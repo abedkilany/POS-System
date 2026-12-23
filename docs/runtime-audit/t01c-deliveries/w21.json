@@ -1,0 +1,1458 @@
+{
+  "workerId": "W21",
+  "managerId": "M03",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "AUX-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "AUX-006",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-START",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "Conversation creation returns a new ID; list contains its title and one turn.",
+      "independentExpectedBehavior": "A newly started, completed conversation is listed with its saved exchange.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-DB-ROWS",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "History reads return exact title, prompt, answer, attachment name, report JSON and status from SQLite.",
+      "independentExpectedBehavior": "Conversation state must be persisted and read back as the exact committed values.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "The DB is shut down and a fresh connection opens the same temp SQLite file before loading the exchange.",
+      "independentExpectedBehavior": "A clean close/reopen must preserve a completed saved conversation.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W21-HISTORY-CONCURRENT-TURNS",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "concurrent exchanges in one conversation retain both prompts",
+      "assertionEvidence": "Two concurrent beginExchange calls return distinct exchange IDs; reload returns both exact prompts.",
+      "independentExpectedBehavior": "Concurrent starts in one conversation must not lose either exchange.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 367,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-HISTORY-AUTH-BOUNDARY",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history refuses list and reopen after the active user signs out",
+      "assertionEvidence": "After logout, listConversations and loadConversation both throw StateError.",
+      "independentExpectedBehavior": "History access without an active signed-in user must be rejected.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 401,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W21-HISTORY-SAME-STORE-USER-SCOPE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history rows stay isolated across users and store identities",
+      "assertionEvidence": "A second signed-in AppStore with the same store identity but a distinct user cannot list or load the first user conversation; its own new exchange does not appear in the original user listing.",
+      "independentExpectedBehavior": "Conversation history must be scoped to the currently signed-in user even when store identity is shared.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-NEW-CONVERSATION",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "beginExchange without an ID creates a new conversation whose title derives from the initial question.",
+      "independentExpectedBehavior": "Starting a conversation creates local identity and an initial title.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-NEW-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "The created ID and title are later retrieved from SQLite by listConversations.",
+      "independentExpectedBehavior": "New conversation identity and title must be persisted and visible to a later read.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-HISTORY-NEW-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "The new conversation remains listable after reopening the same SQLite file.",
+      "independentExpectedBehavior": "A saved conversation must remain available after database restart.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-COMPLETE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "loadConversation after reopen returns one completed exchange with exact answer and report values.",
+      "independentExpectedBehavior": "Reopening a saved conversation reconstructs its completed local exchange.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-READ",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "A new Drift connection reads the exchange through loadConversation.",
+      "independentExpectedBehavior": "Saved history must be read from persisted storage rather than an in-memory draft.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "starts, completes, and reopens one conversation from SQLite after restart",
+      "assertionEvidence": "Shutdown/reopen occurs before loadConversation, which checks exchange ID and values.",
+      "independentExpectedBehavior": "A saved conversation must be reopenable after database restart.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-INVALID-SESSION",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history refuses list and reopen after the active user signs out",
+      "assertionEvidence": "A signed-out session gets StateError when it attempts to load a known conversation ID.",
+      "independentExpectedBehavior": "A known conversation ID does not authorize access after sign-out.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 401,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W21-HISTORY-CROSS-STORE-SCOPE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history rows stay isolated across users and store identities",
+      "assertionEvidence": "A signed-in AppStore with a distinct store identity cannot list or load a conversation created by the original store/user, while the original session can still read its own history.",
+      "independentExpectedBehavior": "Reopening a saved conversation must enforce the current store identity as part of access scope.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W21-HISTORY-REOPEN-CONCURRENCY",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "concurrent exchanges in one conversation retain both prompts",
+      "assertionEvidence": "A load after concurrent writes returns all three prompts, including both concurrent turns.",
+      "independentExpectedBehavior": "A read after concurrent conversation writes must observe every committed exchange.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 367,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-RENAME-TRIM",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "A title with surrounding whitespace reads back as the trimmed title.",
+      "independentExpectedBehavior": "A valid rename is normalized and persisted.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 416,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-HISTORY-RENAME-BOUNDARIES",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "Blank and 101-character titles each throw ArgumentError.",
+      "independentExpectedBehavior": "Empty and over-limit titles must be rejected.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 416,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-RENAME-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "conversationTitle reads the updated title after renameConversation completes.",
+      "independentExpectedBehavior": "The rename must be visible to a subsequent storage read.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 416,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-HISTORY-DELETE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "deleteConversation is followed by an empty list and empty load result.",
+      "independentExpectedBehavior": "Deleting a conversation removes it from scoped history.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 416,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-DELETE-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "rename validates title boundaries and deletion removes scoped history",
+      "assertionEvidence": "After deleteConversation, direct SQL counts zero turns for the deleted conversation, and subsequent list/load queries return no rows.",
+      "independentExpectedBehavior": "Delete must be reflected by subsequent storage reads.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 416,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-HISTORY-RETRY-STATE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "failed exchange retry reuses its row and preserves the original question",
+      "assertionEvidence": "A failed exchange is loaded, retried with the same ID, completed and loaded again.",
+      "independentExpectedBehavior": "Retry updates the existing persisted exchange state and final response.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 243,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W21-HISTORY-RETRY-SAME-ID",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "failed exchange retry reuses its row and preserves the original question",
+      "assertionEvidence": "retryExchange returns the original ID and final load contains one row with the original prompt.",
+      "independentExpectedBehavior": "Retry reuses the failed exchange instead of adding a duplicate user turn.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 243,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-SETTINGS-PROVIDER",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "Preferred provider, trimmed model and thinking level read back as the values saved for Gemini.",
+      "independentExpectedBehavior": "Valid provider settings must be retained and readable.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 574,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-SETTINGS-MODEL-INVALID",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "A blank selected model throws AssistantConversationException with code invalid_model.",
+      "independentExpectedBehavior": "A whitespace-only model must be rejected before persistence.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 574,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-SETTINGS-KEY-INVALID",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "API key removal rejects blank keys and clears only the selected provider",
+      "assertionEvidence": "Saving a whitespace-only key throws AssistantConversationException with code invalid_api_key.",
+      "independentExpectedBehavior": "A blank credential must be rejected before secure storage changes.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 703,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W21-SETTINGS-KEY-DELETE-REPLAY",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "API key removal rejects blank keys and clears only the selected provider",
+      "assertionEvidence": "Deleting the OpenAI key twice leaves it absent while the Gemini key remains unchanged.",
+      "independentExpectedBehavior": "Repeating removal must preserve the same final state and other providers.",
+      "fixture": "AppStore uses deterministic test identity and local in-memory preference backing, while assistant history uses a separate file-backed temporary SQLite database. Secure-storage calls use an in-process fake; no provider network call, production store, or provider key is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 703,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W21-HISTORY-RETRY-CONCURRENT",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "concurrent retries target the same persisted exchange row",
+      "assertionEvidence": "Two retryExchange calls run concurrently for one failed exchange; the stored exchange ID is shared and the direct SQLite query observes one row, original prompt and pending status.",
+      "independentExpectedBehavior": "Concurrent retries of the same failed exchange must not add duplicate user-turn rows.",
+      "fixture": "AppStore uses deterministic local test identity and history data is in a separate file-backed temporary SQLite database; provider calls are not made.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 304,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W21-HISTORY-RETRY-ROLLBACK",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "retry restores failed exchange state when conversation touch fails",
+      "assertionEvidence": "A real SQLite trigger aborts the conversation timestamp update after retryExchange begins; after the operation throws, direct SQL assertions require the exchange to retain its original failed status and message.",
+      "independentExpectedBehavior": "An injected later persistence failure during retry must not leave an exchange partially changed to pending.",
+      "fixture": "AppStore uses deterministic local test identity and history data is in a separate file-backed temporary SQLite database; a test-only SQLite trigger injects the write failure.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 333,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-SETTINGS-SQLITE-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "AssistantProviderSettingsService writes and reads provider/model/thinking settings through SharedPreferences whose test platform adapter commits JSON values to a file-backed SQLite table; OpenAI remains unset after Gemini writes.",
+      "independentExpectedBehavior": "Provider settings must be stored under provider-specific keys and read back from persistent local storage.",
+      "fixture": "The SharedPreferencesStorePlatform test adapter stores only app preference keys in a temporary SQLite file; history and application session are isolated in the same temp fixture; no external provider is contacted.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 574,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-SETTINGS-APP-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "The SQLite connection is closed; SharedPreferences cache is reset; a new file-backed connection and fresh AppStore log in with the same isolated test user and read the prior provider/model/thinking values.",
+      "independentExpectedBehavior": "Valid provider preferences must remain available to a fresh application session after local storage is closed and reopened.",
+      "fixture": "Temporary file-backed SQLite for the SharedPreferencesStorePlatform test adapter; AppStore is recreated using the deterministic local test identity; no provider request occurs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 574,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-CONSENT-SQLITE-PERSIST",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "Consent grant/revoke calls are persisted through the SQLite-backed SharedPreferencesStorePlatform adapter; a fresh connection and AppStore read the grant before revocation.",
+      "independentExpectedBehavior": "Provider-scoped consent changes must be stored locally and read back accurately from persistent storage.",
+      "fixture": "Temporary file-backed SQLite for the SharedPreferencesStorePlatform test adapter; deterministic test user/session; no provider request occurs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 574,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-CONSENT-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "provider preferences and consent are saved independently per provider",
+      "assertionEvidence": "After database close and reopening with a fresh AppStore, hasBusinessDataConsent returns true for Gemini and false for OpenAI; revocation after reopen reads back false.",
+      "independentExpectedBehavior": "Provider-scoped consent must survive storage restart and remain revocable in the fresh session.",
+      "fixture": "Temporary file-backed SQLite for the SharedPreferencesStorePlatform test adapter; AppStore is recreated using the same deterministic local identity; no provider request occurs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 574,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-EXPORT-PARENT-RESULT",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "Excel and PDF export methods each generate the requested output artifact through the assistant report export service.",
+      "independentExpectedBehavior": "A valid assistant report turn is converted to the requested export format.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 88,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-EXPORT-PARENT-EMPTY-CANCEL",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "empty report and picker cancellation produce no output file",
+      "assertionEvidence": "An empty report is rejected before file selection; picker cancellation for nonempty report data raises StateError and creates no output file.",
+      "independentExpectedBehavior": "Empty report data and a cancelled destination must not be reported as a successful export.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 152,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-EXPORT-PARENT-FILES",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "The export service writes actual XLSX/PDF bytes to chosen temporary filesystem paths and the test reads those artifacts back.",
+      "independentExpectedBehavior": "Assistant report export must write the generated artifact bytes to the selected app-owned path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 88,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W21-EXPORT-PARENT-BOUNDARY",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "The test traverses AssistantReportExportService, SqlResultExportService for XLSX, the FilePicker save boundary and the filesystem writer.",
+      "independentExpectedBehavior": "The assistant report output route must carry report values through the export service to the selected output path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 88,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-EXPORT-EXCEL-VALID",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "The XLSX output worksheet contains expected report name, period, section, field and values from the deterministic report fixture.",
+      "independentExpectedBehavior": "A valid Excel export must contain the report data and supplied labels in the worksheet.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 88,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-EXPORT-EXCEL-EMPTY-CANCEL",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "empty report and picker cancellation produce no output file",
+      "assertionEvidence": "Empty report content is rejected without invoking saveFile; cancellation throws and creates no file.",
+      "independentExpectedBehavior": "The export must reject empty rows and must not create output on cancelled selection.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 152,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-EXPORT-EXCEL-FILE",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "The chosen temp XLSX file exists after export and its ZIP worksheet XML is read and checked for exact fixture data.",
+      "independentExpectedBehavior": "Excel export must persist an inspectable workbook at the selected path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 88,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W21-EXPORT-EXCEL-PIPELINE",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "assertionEvidence": "Actual assistant export formatting and SQL XLSX encoding run before the fake picker returns a temp path; application code writes the bytes.",
+      "independentExpectedBehavior": "Report values must flow across the assistant export and local download layers into the selected file.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 88,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-EXPORT-PDF-VALID",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "PDF report export writes a PDF file to the chosen temp path",
+      "assertionEvidence": "The report export call completes using deterministic report data and the test inspects the created PDF signature.",
+      "independentExpectedBehavior": "A valid assistant report turn must produce a PDF document.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 122,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-EXPORT-PDF-CANCEL",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "cancelling the PDF report export leaves no PDF artifact",
+      "assertionEvidence": "Invokes the PDF export route with a canceling file picker, checks the intended cancellation error and no generated target artifact. The separate empty Excel case remains Excel-only.",
+      "independentExpectedBehavior": "Cancelling the native save operation for PDF produces no artifact.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 135,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W21-EXPORT-PDF-FILE",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "PDF report export writes a PDF file to the chosen temp path",
+      "assertionEvidence": "The selected temp PDF file exists, has more than 1000 bytes and starts with the PDF signature.",
+      "independentExpectedBehavior": "PDF export must persist generated PDF bytes at the selected path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 122,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W21-EXPORT-PDF-PIPELINE",
+      "testPath": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "testDeclaration": "PDF report export writes a PDF file to the chosen temp path",
+      "assertionEvidence": "AssistantReportExportService builds PDF bytes, crosses the file-picker selection boundary and writes them through the native download stub to the filesystem.",
+      "independentExpectedBehavior": "The assistant PDF route must deliver locally generated bytes to the selected output path.",
+      "fixture": "Deterministic in-memory assistant report turn with numeric fixture data; fake FilePicker returns a path inside a newly created system temporary directory; real export services generate bytes and app-owned native stub writes them. No live provider or network is used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 122,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-ATTACH-VALID-TEXT",
+      "testPath": "test/runtime_audit_w21_assistant_attachment_behavior_test.dart",
+      "testDeclaration": "accepts supported UTF-8 text and strips BOM and surrounding whitespace",
+      "assertionEvidence": "The real attachment service receives a single selected TXT PlatformFile with UTF-8 bytes and returns the original filename plus normalized text.",
+      "independentExpectedBehavior": "A supported UTF-8 attachment is returned with its content decoded, BOM removed, and whitespace trimmed.",
+      "fixture": "Attachment cases use a deterministic fake FilePicker result and in-memory byte payloads. Retry cases use the existing AppStore test identity and file-backed temporary SQLite database. No provider/network calls or live platform dialogs are used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 64,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-ATTACH-REJECT-BOUNDARIES",
+      "testPath": "test/runtime_audit_w21_assistant_attachment_behavior_test.dart",
+      "testDeclaration": "rejects empty, unsupported, oversized and invalid UTF-8 selections",
+      "assertionEvidence": "Cancellation returns null; unsupported extension, oversize size, malformed UTF-8 and empty content each throw their exact AssistantConversationException code.",
+      "independentExpectedBehavior": "The attachment service must reject each unsupported or unsafe file boundary before accepting content.",
+      "fixture": "Attachment cases use a deterministic fake FilePicker result and in-memory byte payloads. Retry cases use the existing AppStore test identity and file-backed temporary SQLite database. No provider/network calls or live platform dialogs are used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 85,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W21-RETRY-AFTER-FAILURE",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "failed exchange retry reuses its row and preserves the original question",
+      "assertionEvidence": "A failed persisted exchange can be retried using its ID and completed; final reload has the same question and answer status complete.",
+      "independentExpectedBehavior": "A valid failed exchange can transition through retry to one completed exchange.",
+      "fixture": "Attachment cases use a deterministic fake FilePicker result and in-memory byte payloads. Retry cases use the existing AppStore test identity and file-backed temporary SQLite database. No provider/network calls or live platform dialogs are used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 243,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W21-RETRY-UNKNOWN-ID",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "failed exchange retry reuses its row and preserves the original question",
+      "assertionEvidence": "A retry for a nonexistent exchange ID returns null and leaves the failed saved exchange unchanged after restart.",
+      "independentExpectedBehavior": "An unknown retry ID must not create or change an exchange.",
+      "fixture": "Attachment cases use a deterministic fake FilePicker result and in-memory byte payloads. Retry cases use the existing AppStore test identity and file-backed temporary SQLite database. No provider/network calls or live platform dialogs are used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 243,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W21-RETRY-SCOPE-DENIAL",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "history rows stay isolated across users and store identities",
+      "assertionEvidence": "A different signed-in user or store identity receives null when retrying the original exchange ID.",
+      "independentExpectedBehavior": "A retry must be restricted to the current signed-in user and store scope.",
+      "fixture": "Attachment cases use a deterministic fake FilePicker result and in-memory byte payloads. Retry cases use the existing AppStore test identity and file-backed temporary SQLite database. No provider/network calls or live platform dialogs are used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-049",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W21-RETRY-FAILED-RESTART",
+      "testPath": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "testDeclaration": "failed exchange retry reuses its row and preserves the original question",
+      "assertionEvidence": "The SQLite file is closed and reopened while the exchange is failed; reload observes failed state, and the exchange can then be retried and completed.",
+      "independentExpectedBehavior": "A saved failed exchange must retain its state across database restart and remain retryable.",
+      "fixture": "Attachment cases use a deterministic fake FilePicker result and in-memory byte payloads. Retry cases use the existing AppStore test identity and file-backed temporary SQLite database. No provider/network calls or live platform dialogs are used.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 243,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "AUX-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-045",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-046",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-047",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-048",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-050",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-051",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-052",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-053",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-054",
+      "axis": "failure_atomicity"
+    }
+  ],
+  "potentialDefects": [
+    "Provider preference durability is verified through a test SharedPreferences platform adapter backed by an isolated SQLite file; production platform-specific storage behavior is outside this fixture.",
+    "The retry rollback case remains NOT_RUN; source review suggests retryExchange updates the turn before touching its conversation, so injected later failure may expose partial state. No runtime failure is claimed.",
+    "The export tests replace the native file-picker UI with a deterministic selected/cancelled path and do not claim that an operating-system save dialog itself succeeds.",
+    "PDF generation depends on the bundled/fallback font path; output bytes and bundled font validity remain unexecuted."
+  ],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "repairProvenance": {
+    "workerHead": "6f4f9b3535ea04b7b0e79d8bc794dac8bc61ee75",
+    "previouslyRecordedTestCommit": "8b6a8ea1e13072b4a9ad9f9e5068778d55cf9520",
+    "observedWorkerTestCommit": "8b6a8ea1e13072b4a9ad9f9e5068778d55cf9520",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "writtenPairCount": 50,
+  "remainingPairCount": 60
+}

@@ -1,0 +1,656 @@
+[
+  {
+    "original_finding": "W03-SNAPSHOT-MASTER-DATA",
+    "prior_disposition": "REJECTED",
+    "repair_disposition": "REPAIRED_EVIDENCE_IMPLEMENTATION_BLOCKED",
+    "decision": "Removed conflicting success declaration. OD-021 requires same-company delivery; production snapshot mapping is missing. Three axes remain blocked by implementation outside this scope.",
+    "original_affected_pairs": [
+      "ACC-015.sync",
+      "ACC-021.sync",
+      "ACC-022.sync"
+    ],
+    "historical_sources": [
+      {
+        "commit": "be0f3b5b6626bcf9645622047501aa1874d1f9b0",
+        "path": "test/runtime_audit_w03_accounting_sync_test.dart",
+        "line": 244,
+        "path_exists": true
+      },
+      {
+        "commit": "be0f3b5b6626bcf9645622047501aa1874d1f9b0",
+        "path": "test/runtime_audit_w03_accounting_sync_test.dart",
+        "line": 283,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/data/app_store_backup_recovery.dart",
+        "line": 555,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W03-PERIOD-DATE-ORACLE",
+    "prior_disposition": "REJECTED",
+    "repair_disposition": "REPAIRED_EVIDENCE_OWNER_DECISION_PENDING",
+    "decision": "Replaced the incorrect reversed-range success oracle with valid ordered UTC characterization. Reversed input treatment remains unspecified.",
+    "original_affected_pairs": [
+      "ACC-020.invalid_boundary"
+    ],
+    "historical_sources": [
+      {
+        "commit": "be0f3b5b6626bcf9645622047501aa1874d1f9b0",
+        "path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+        "line": 943,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/core/services/accounting_service_cash_drawers.dart",
+        "line": 398,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W02-PURCHASE-REPLAY",
+    "prior_disposition": "REJECTED",
+    "repair_disposition": "REPAIRED_PARTIAL",
+    "decision": "Separated ordinary Duplicate from repeat submission and added a workstation one-draft test. Both entry points are required, so the dialog side remains open.",
+    "original_affected_pairs": [
+      "PUR-001.retry_idempotency"
+    ],
+    "historical_sources": [
+      {
+        "commit": "9556de7a86e48dcc7312e0b8813bfb46678de9f2",
+        "path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "line": 355,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/features/purchases/purchases_page_dialog_actions_02.dart",
+        "line": 431,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/features/purchases/purchase_workstation_page.dart",
+        "line": 250,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W04-OPEN-VS-CLOSE",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "REPAIRED_ACCEPTED",
+    "decision": "Retargeted both claims to opening funding with separate accounts and independent journal, balance and cash ledger assertions.",
+    "original_affected_pairs": [
+      "CSH-001.calculation",
+      "CSH-001.physical_reads_writes"
+    ],
+    "historical_sources": [
+      {
+        "commit": "6f2ccb8083a785034a64110f2c8625eaf325bad2",
+        "path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "line": 849,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W04-CASH-EXPENSE",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_SCOPE",
+    "decision": "Existing callable cash expense evidence retains its bounded scope. A separate indexed cash action and any owner decision concerning that action remain open.",
+    "original_affected_pairs": [],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "docs/runtime-audit/OWNER_DECISIONS.md",
+        "line": null,
+        "path_exists": true
+      },
+      {
+        "commit": "6f2ccb8083a785034a64110f2c8625eaf325bad2",
+        "path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "line": 113,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W07-SHARED-PAGE-GATES",
+    "prior_disposition": "DUPLICATE",
+    "repair_disposition": "DEDUPLICATED_GAPS_RETURNED",
+    "decision": "Removed repeated callback wrappers, kept unique generic page checks and returned all 23 unsupported specific actions to the assignments.",
+    "original_affected_pairs": [],
+    "historical_sources": [
+      {
+        "commit": "1d0060354469fdd1ff9e31d4e444f84447ecd033",
+        "path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "line": 121,
+        "path_exists": true
+      },
+      {
+        "commit": "1d0060354469fdd1ff9e31d4e444f84447ecd033",
+        "path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "line": 1109,
+        "path_exists": true
+      },
+      {
+        "commit": "1d0060354469fdd1ff9e31d4e444f84447ecd033",
+        "path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "line": 1623,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W09-BRAND-REPLACEMENT",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_SCOPE",
+    "decision": "Category/unit replacement retains its original approved scope. Brand deletion is not evidenced by that path. A broader route requires a supported owner specification.",
+    "original_affected_pairs": [],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart",
+        "line": 379,
+        "path_exists": true
+      },
+      {
+        "commit": "8e21290910afb55ca714df9725fd673c88be64dc",
+        "path": "test/runtime_audit_w09_sale_units_test.dart",
+        "line": 43,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "docs/runtime-audit/obligations.json",
+        "line": null,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W10-PRICE-OVERRIDE",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_BOUNDARY_AND_FAILURE",
+    "decision": "Both price-range rejection and write-stage atomicity remain partial. A documented validation oracle and a separate write-failure experiment are needed.",
+    "original_affected_pairs": [
+      "PRD-016.invalid_boundary",
+      "PRD-016.failure_atomicity"
+    ],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/data/app_store_pricing_costing.dart",
+        "line": 520,
+        "path_exists": true
+      },
+      {
+        "commit": "620119fe8537f593e0114be9d721182b243aec1d",
+        "path": "test/runtime_audit_w10_pricing_test.dart",
+        "line": 252,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W11-WASTE-REPLAY",
+    "prior_disposition": "BLOCKED",
+    "repair_disposition": "OPEN_OWNER_DECISION",
+    "decision": "The bounded command creates a fresh operation identity. No deduplication rule was inferred.",
+    "original_affected_pairs": [
+      "INV-006.retry_idempotency"
+    ],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/core/contracts/inventory_domain_port.dart",
+        "line": 71,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/data/app_store_inventory_adjustments_waste.dart",
+        "line": 347,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W12-RECLASSIFICATION-SYNC",
+    "prior_disposition": "BLOCKED",
+    "repair_disposition": "OPEN_OWNER_DECISION",
+    "decision": "Target sync representation remains open for this migration.",
+    "original_affected_pairs": [
+      "AUX-064.sync"
+    ],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/data/app_store_startup_migrations.dart",
+        "line": 111,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/core/services/accounting_service_inventory_setup.dart",
+        "line": 194,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W12-BACKFILL-COMPENSATION",
+    "prior_disposition": "BLOCKED",
+    "repair_disposition": "OPEN_OWNER_DECISION",
+    "decision": "No post-commit recovery was inferred from migration rollback.",
+    "original_affected_pairs": [
+      "AUX-072.reversal"
+    ],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/core/repositories/inventory_reconciliation_repository.dart",
+        "line": null,
+        "path_exists": true
+      },
+      {
+        "commit": "8de78e446ff09645f46a15f537b5fea427a3b802",
+        "path": "test/runtime_audit_w12_migrations_test.dart",
+        "line": 54,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W12-HIDDEN-INDEX",
+    "prior_disposition": "BLOCKED",
+    "repair_disposition": "OPEN_OWNER_DECISION",
+    "decision": "The user cannot supply the raw index through the audited UI. A reachable stale-state case or applicability decision is required.",
+    "original_affected_pairs": [
+      "INV-031.invalid_boundary"
+    ],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/features/inventory/warehouse_transfer_page.dart",
+        "line": null,
+        "path_exists": true
+      },
+      {
+        "commit": "8de78e446ff09645f46a15f537b5fea427a3b802",
+        "path": "test/runtime_audit_w12_traceability_test.dart",
+        "line": 433,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W12-TRANSFER-SYNC",
+    "prior_disposition": "REJECTED",
+    "repair_disposition": "REPAIRED_ACCEPTED",
+    "decision": "Paired the real create route with the exact pending order event and independent source, destination and quantity fields.",
+    "original_affected_pairs": [
+      "INV-018.sync"
+    ],
+    "historical_sources": [
+      {
+        "commit": "8de78e446ff09645f46a15f537b5fea427a3b802",
+        "path": "test/runtime_audit_w12_counts_transfers_test.dart",
+        "line": 468,
+        "path_exists": true
+      },
+      {
+        "commit": "8de78e446ff09645f46a15f537b5fea427a3b802",
+        "path": "test/runtime_audit_w12_counts_transfers_test.dart",
+        "line": 915,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W13-REPLAY-CONTRACT",
+    "prior_disposition": "BLOCKED",
+    "repair_disposition": "UNSUPPORTED_PROBES_WITHDRAWN",
+    "decision": "Removed both invalid equality probes. Request identity needs agreement before accepting replay.",
+    "original_affected_pairs": [
+      "MFG-001.retry_idempotency",
+      "MFG-005.retry_idempotency"
+    ],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/data/app_store_manufacturing.dart",
+        "line": 348,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/data/app_store_manufacturing_order_lifecycle.dart",
+        "line": 91,
+        "path_exists": true
+      },
+      {
+        "commit": "3eac641ef5503aabfb5a5be45fbf4ea002219a15",
+        "path": "test/runtime_audit_w13_retry_idempotency_test.dart",
+        "line": 11,
+        "path_exists": true
+      },
+      {
+        "commit": "3eac641ef5503aabfb5a5be45fbf4ea002219a15",
+        "path": "test/runtime_audit_w13_retry_idempotency_test.dart",
+        "line": 58,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W14-PROFILE-REPLAY-CONTRACT",
+    "prior_disposition": "BLOCKED",
+    "repair_disposition": "OPEN_OWNER_DECISION",
+    "decision": "An unchanged final value by itself does not define timestamp, version or outbox replay semantics. Ten rows stay blocked.",
+    "original_affected_pairs": [
+      "SET-001.retry_idempotency",
+      "SET-002.retry_idempotency",
+      "SET-003.retry_idempotency",
+      "SET-004.retry_idempotency",
+      "SET-005.retry_idempotency",
+      "SET-006.retry_idempotency",
+      "SET-007.retry_idempotency",
+      "SET-008.retry_idempotency",
+      "SET-020.retry_idempotency",
+      "SET-022.retry_idempotency"
+    ],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/core/contracts/runtime_domain_port.dart",
+        "line": null,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/data/app_store_domains_runtime.dart",
+        "line": null,
+        "path_exists": true
+      },
+      {
+        "commit": "1ccc3e712b6b57b03c09c5b4c61e00702b3e5994",
+        "path": "test/runtime_audit_w14_store_currency_test.dart",
+        "line": 790,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W15-TRANSPORT-SCOPE",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_SCOPE",
+    "decision": "Local settings mutation capture does not establish the receiver side where required. Keep bounded source evidence and pending sync scope.",
+    "original_affected_pairs": [
+      "SET-012.sync",
+      "SET-015.sync"
+    ],
+    "historical_sources": [
+      {
+        "commit": "b928bdd2769aeb6673da9c183ed1074743c2dc24",
+        "path": "test/runtime_audit_w15_device_policy_test.dart",
+        "line": 192,
+        "path_exists": true
+      },
+      {
+        "commit": "b928bdd2769aeb6673da9c183ed1074743c2dc24",
+        "path": "test/runtime_audit_w15_device_policy_test.dart",
+        "line": 221,
+        "path_exists": true
+      },
+      {
+        "commit": "b928bdd2769aeb6673da9c183ed1074743c2dc24",
+        "path": "test/runtime_audit_w15_device_policy_test.dart",
+        "line": 508,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W17-PROVIDER-BOUNDARY",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_PROVIDER_WITNESS",
+    "decision": "Mocked errors demonstrate client behavior and do not establish a completed upload, download or restore. Preserve existing scope.",
+    "original_affected_pairs": [
+      "SYS-032.physical_reads_writes",
+      "SYS-033.physical_reads_writes"
+    ],
+    "historical_sources": [
+      {
+        "commit": "fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b",
+        "path": "test/runtime_audit_w17_drive_configuration_test.dart",
+        "line": 309,
+        "path_exists": true
+      },
+      {
+        "commit": "fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b",
+        "path": "test/runtime_audit_w17_drive_configuration_test.dart",
+        "line": 379,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W18-SQL-ACTOR-GATE",
+    "prior_disposition": "REJECTED",
+    "repair_disposition": "REPAIRED_ACCEPTED",
+    "decision": "Replaced statement-category policy with the mounted actor permission gate and unchanged SQLite row.",
+    "original_affected_pairs": [
+      "SYS-036.permissions"
+    ],
+    "historical_sources": [
+      {
+        "commit": "1ee3d9a9460be2c933b6fd98bd108120a379124b",
+        "path": "test/runtime_audit_w18_sql_editor_permissions_reversal_behavior_test.dart",
+        "line": 25,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/features/database/database_page_methods_02.dart",
+        "line": null,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W19-PEER-SCOPE",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_PEER_WITNESS",
+    "decision": "Selection of a configured local transport has no assertion of applied peer data.",
+    "original_affected_pairs": [
+      "SYS-040.sync"
+    ],
+    "historical_sources": [
+      {
+        "commit": "348f972992ba793124686314cccb9b6cc8a4c90f",
+        "path": "test/runtime_audit_w19_sync_permission_behavior_test.dart",
+        "line": 92,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W20-RETRY-AND-ACK",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_TRANSITION_WITNESS",
+    "decision": "Current ACK fixture does not prove simultaneous revoke or aborted delete. Transition-specific concurrency and fault cases remain in the backlog.",
+    "original_affected_pairs": [
+      "SYS-025.concurrency",
+      "SYS-025.failure_atomicity",
+      "SYS-026.failure_atomicity"
+    ],
+    "historical_sources": [
+      {
+        "commit": "680c13c8a9713e897a560de961a3326bf0839504",
+        "path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "line": 1170,
+        "path_exists": true
+      },
+      {
+        "commit": "680c13c8a9713e897a560de961a3326bf0839504",
+        "path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "line": 1278,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W21-PDF-BOUNDARY",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "REPAIRED_PARTIAL",
+    "decision": "New PDF cancellation case closes the boundary axis. Content-level verification of the PDF pipeline stays partial.",
+    "original_affected_pairs": [
+      "AUX-051.invalid_boundary",
+      "AUX-051.cross_module"
+    ],
+    "historical_sources": [
+      {
+        "commit": "6f4f9b3535ea04b7b0e79d8bc794dac8bc61ee75",
+        "path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+        "line": 103,
+        "path_exists": true
+      },
+      {
+        "commit": "6f4f9b3535ea04b7b0e79d8bc794dac8bc61ee75",
+        "path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+        "line": 129,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W22-UPDATE-ENTRY-POINT",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_ENTRY_POINT",
+    "decision": "Parsing is valid supporting evidence. The indexed action and its resulting state need a controlled Settings-route case.",
+    "original_affected_pairs": [
+      "AUX-031.normal",
+      "AUX-031.invalid_boundary"
+    ],
+    "historical_sources": [
+      {
+        "commit": "f6f20c023cd8758afff9414361019055f18b729c",
+        "path": "test/runtime_audit_w22_update_manifest_test.dart",
+        "line": 5,
+        "path_exists": true
+      },
+      {
+        "commit": "f6f20c023cd8758afff9414361019055f18b729c",
+        "path": "test/runtime_audit_w22_update_manifest_test.dart",
+        "line": 35,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W23-INTEGRITY-ORACLE",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "OPEN_INDEPENDENT_ORACLE",
+    "decision": "Same-implementation generation and verification supports the recorded row count. The outstanding decision needs independently specified functional fixtures.",
+    "original_affected_pairs": [
+      "AUX-042.calculation"
+    ],
+    "historical_sources": [
+      {
+        "commit": "e9e31f637269eea4b04c181827812cebc61d0a51",
+        "path": "test/runtime_audit_w23_audit_integrity_test.dart",
+        "line": 19,
+        "path_exists": true
+      },
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/core/security/audit_integrity.dart",
+        "line": null,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W24-ACK-ISOLATION",
+    "prior_disposition": "PARTIAL",
+    "repair_disposition": "REPAIRED_ACCEPTED",
+    "decision": "Added an unacknowledged control above the ACK and asserted exact retained records after compaction/reopen.",
+    "original_affected_pairs": [
+      "AUX-066.cross_module",
+      "AUX-065.sync"
+    ],
+    "historical_sources": [
+      {
+        "commit": "278c1817e2d00c033791f2012d8916238db357e2",
+        "path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "line": 614,
+        "path_exists": true
+      },
+      {
+        "commit": "278c1817e2d00c033791f2012d8916238db357e2",
+        "path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "line": 676,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W14-NONCONSTANT-TEST-FILE",
+    "prior_disposition": "REJECTED",
+    "repair_disposition": "REPAIRED_REASSESSED",
+    "decision": "Removed the nonconstant collection context and repaired selectors. Reassessed all 65 rows; accepted 24 and retained 41 partial.",
+    "original_affected_pairs": [],
+    "historical_sources": [
+      {
+        "commit": "1ccc3e712b6b57b03c09c5b4c61e00702b3e5994",
+        "path": "test/runtime_audit_w14_store_currency_test.dart",
+        "line": 147,
+        "path_exists": true
+      },
+      {
+        "commit": "1ccc3e712b6b57b03c09c5b4c61e00702b3e5994",
+        "path": "test/runtime_audit_w14_store_currency_test.dart",
+        "line": 158,
+        "path_exists": true
+      }
+    ]
+  },
+  {
+    "original_finding": "W02-REFUND-LEDGER-SCHEMA",
+    "prior_disposition": "REJECTED",
+    "repair_disposition": "REPAIRED_ACCEPTED",
+    "decision": "Replaced the unsupported runtime SQL column at all three references and matched ordinary refund and return-refund restart to their separate operations.",
+    "original_affected_pairs": [
+      "PUR-011.restart",
+      "PUR-012.restart"
+    ],
+    "historical_sources": [
+      {
+        "commit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+        "path": "lib/core/storage/sqlite/ventio_drift_database_methods_05.dart",
+        "line": 487,
+        "path_exists": true
+      },
+      {
+        "commit": "9556de7a86e48dcc7312e0b8813bfb46678de9f2",
+        "path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "line": 819,
+        "path_exists": true
+      },
+      {
+        "commit": "9556de7a86e48dcc7312e0b8813bfb46678de9f2",
+        "path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "line": 1314,
+        "path_exists": true
+      }
+    ]
+  }
+]

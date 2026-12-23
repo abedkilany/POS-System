@@ -1,0 +1,1382 @@
+{
+  "workerId": "W14",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SET-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "sync"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "SET-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-006-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-006-S-01 and AUD-T01C-W14-SET-007-S-01 rate edits reach store sync payload",
+      "assertionEvidence": "The actual store profile update yields an app-owned store_profile change with fixed field values in its serialized payload. The obligation credits the mutation capture boundary.",
+      "independentExpectedBehavior": "The actual store_profile sync change is selected and its update operation, fixed rate value, and serialized exchange-rate row are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 143,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-007-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-006-S-01 and AUD-T01C-W14-SET-007-S-01 rate edits reach store sync payload",
+      "assertionEvidence": "The actual store profile update yields an app-owned store_profile change with fixed field values in its serialized payload. The obligation credits the mutation capture boundary.",
+      "independentExpectedBehavior": "The configured USD to LBP rate is asserted in the emitted store_profile payload.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 143,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-020-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-020-S-01 branch creation syncs and reloads once",
+      "assertionEvidence": "The actual store profile update yields an app-owned store_profile change with fixed field values in its serialized payload. The obligation credits the mutation capture boundary.",
+      "independentExpectedBehavior": "Exactly one matching store_profile change and serialized branch code are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 204,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-022-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-022-P-01 settings permission denies currency/default changes",
+      "assertionEvidence": "A user without settings permissions attempts the exact field mutation. The indexed app-owned profile update rejects it, the affected values remain unchanged and no matching profile change is emitted.",
+      "independentExpectedBehavior": "A session with no permissions receives StateError; profile currency/default fields remain unchanged and no store_profile sync row is emitted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; unique W14 ids and fixed profile values; store is shut down by test teardown.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 229,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-003-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-P-01 AUD-T01C-W14-SET-004-P-01 AUD-T01C-W14-SET-005-P-01 AUD-T01C-W14-SET-006-P-01 AUD-T01C-W14-SET-007-P-01 AUD-T01C-W14-SET-008-P-01 AUD-T01C-W14-SET-020-P-01 settings permission gates each profile action",
+      "assertionEvidence": "A restricted session cannot replace the configured branch list; StateError is asserted and branch state remains unchanged.",
+      "independentExpectedBehavior": "A restricted session cannot replace the configured branch list; StateError is asserted and branch state remains unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 262,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-004-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-P-01 AUD-T01C-W14-SET-004-P-01 AUD-T01C-W14-SET-005-P-01 AUD-T01C-W14-SET-006-P-01 AUD-T01C-W14-SET-007-P-01 AUD-T01C-W14-SET-008-P-01 AUD-T01C-W14-SET-020-P-01 settings permission gates each profile action",
+      "assertionEvidence": "A user without settings permissions attempts the exact field mutation. The indexed app-owned profile update rejects it, the affected values remain unchanged and no matching profile change is emitted.",
+      "independentExpectedBehavior": "A restricted session cannot edit legal name; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 262,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-005-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-P-01 AUD-T01C-W14-SET-004-P-01 AUD-T01C-W14-SET-005-P-01 AUD-T01C-W14-SET-006-P-01 AUD-T01C-W14-SET-007-P-01 AUD-T01C-W14-SET-008-P-01 AUD-T01C-W14-SET-020-P-01 settings permission gates each profile action",
+      "assertionEvidence": "A user without settings permissions attempts the exact field mutation. The indexed app-owned profile update rejects it, the affected values remain unchanged and no matching profile change is emitted.",
+      "independentExpectedBehavior": "A restricted session cannot edit logo file metadata; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 262,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-006-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-P-01 AUD-T01C-W14-SET-004-P-01 AUD-T01C-W14-SET-005-P-01 AUD-T01C-W14-SET-006-P-01 AUD-T01C-W14-SET-007-P-01 AUD-T01C-W14-SET-008-P-01 AUD-T01C-W14-SET-020-P-01 settings permission gates each profile action",
+      "assertionEvidence": "A user without settings permissions attempts the exact field mutation. The indexed app-owned profile update rejects it, the affected values remain unchanged and no matching profile change is emitted.",
+      "independentExpectedBehavior": "A restricted session cannot change base currency; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 262,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-007-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-P-01 AUD-T01C-W14-SET-004-P-01 AUD-T01C-W14-SET-005-P-01 AUD-T01C-W14-SET-006-P-01 AUD-T01C-W14-SET-007-P-01 AUD-T01C-W14-SET-008-P-01 AUD-T01C-W14-SET-020-P-01 settings permission gates each profile action",
+      "assertionEvidence": "A user without settings permissions attempts the exact field mutation. The indexed app-owned profile update rejects it, the affected values remain unchanged and no matching profile change is emitted.",
+      "independentExpectedBehavior": "A restricted session cannot change the legacy USD/LBP rate; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 262,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-008-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-P-01 AUD-T01C-W14-SET-004-P-01 AUD-T01C-W14-SET-005-P-01 AUD-T01C-W14-SET-006-P-01 AUD-T01C-W14-SET-007-P-01 AUD-T01C-W14-SET-008-P-01 AUD-T01C-W14-SET-020-P-01 settings permission gates each profile action",
+      "assertionEvidence": "A user without settings permissions attempts the exact field mutation. The indexed app-owned profile update rejects it, the affected values remain unchanged and no matching profile change is emitted.",
+      "independentExpectedBehavior": "A restricted session cannot edit invoice numbering prefix; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 262,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W14-SET-020-P-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-P-01 AUD-T01C-W14-SET-004-P-01 AUD-T01C-W14-SET-005-P-01 AUD-T01C-W14-SET-006-P-01 AUD-T01C-W14-SET-007-P-01 AUD-T01C-W14-SET-008-P-01 AUD-T01C-W14-SET-020-P-01 settings permission gates each profile action",
+      "assertionEvidence": "A user without settings permissions attempts the exact field mutation. The indexed app-owned profile update rejects it, the affected values remain unchanged and no matching profile change is emitted.",
+      "independentExpectedBehavior": "A restricted session cannot add a branch through profile update; StateError and no mutation are asserted.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 262,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-006-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-006-I-01 currency input bounds are normalized",
+      "assertionEvidence": "A serialized currency with whitespace, lower-case code, decimal places above supported maximum, negative cash precision, and unknown rounding method is read back as uppercase/trimmed code, trimmed labels, precision 6/0, and nearest rounding.",
+      "independentExpectedBehavior": "A serialized currency with whitespace, lower-case code, decimal places above supported maximum, negative cash precision, and unknown rounding method is read back as uppercase/trimmed code, trimmed labels, precision 6/0, and nearest rounding.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 342,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-006-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-006-X-01 AUD-T01C-W14-SET-007-X-01 configured currency rate changes sale posting",
+      "assertionEvidence": "After configuring USD base and LBP invoice currency, a USD 10 line posts as LBP 900,000 and base amount USD 10. Expected amount is independently calculated as 10 × 90,000.",
+      "independentExpectedBehavior": "After configuring USD base and LBP invoice currency, a USD 10 line posts as LBP 900,000 and base amount USD 10. Expected amount is independently calculated as 10 × 90,000.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 361,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-007-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-006-X-01 AUD-T01C-W14-SET-007-X-01 configured currency rate changes sale posting",
+      "assertionEvidence": "An independently calculated USD-to-LBP rate affects posted invoice totals across sales and settings.",
+      "independentExpectedBehavior": "An independently calculated USD-to-LBP rate affects posted invoice totals across sales and settings.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 361,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-002-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-C-01 AUD-T01C-W14-SET-006-C-01 concurrent profile writes do not persist a hybrid profile",
+      "assertionEvidence": "Two concurrent writes from the same original snapshot are followed by SQLite reload; assertions require either complete winner, not a merged hybrid.",
+      "independentExpectedBehavior": "Two concurrent writes from the same original snapshot are followed by SQLite reload; assertions require either complete winner, not a merged hybrid.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 422,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-006-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-C-01 AUD-T01C-W14-SET-006-C-01 concurrent profile writes do not persist a hybrid profile",
+      "assertionEvidence": "Concurrent base currency/profile mutations are checked after persistence reload against complete snapshot alternatives.",
+      "independentExpectedBehavior": "Concurrent base currency/profile mutations are checked after persistence reload against complete snapshot alternatives.",
+      "fixtureSetup": "SQLite-backed AppStore from readyPhase5SqliteStore; fixed W14 data and uniquely named records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 422,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-003-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads",
+      "assertionEvidence": "The matching store_profile change payload contains the new branch list and code.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains the new branch list and code.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 447,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-004-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads",
+      "assertionEvidence": "The actual store profile update yields an app-owned store_profile change with fixed field values in its serialized payload. The obligation credits the mutation capture boundary.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains legal name.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 447,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-005-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads",
+      "assertionEvidence": "The actual store profile update yields an app-owned store_profile change with fixed field values in its serialized payload. The obligation credits the mutation capture boundary.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains logo filename and data.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 447,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-008-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads",
+      "assertionEvidence": "The actual store profile update yields an app-owned store_profile change with fixed field values in its serialized payload. The obligation credits the mutation capture boundary.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains the new invoice prefix.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 447,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-022-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads",
+      "assertionEvidence": "The actual store profile update yields an app-owned store_profile change with fixed field values in its serialized payload. The obligation credits the mutation capture boundary.",
+      "independentExpectedBehavior": "The matching store_profile change payload contains currency and default-currency settings.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 447,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-003-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines both branch and country fields.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines both branch and country fields.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 491,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-004-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines the legal-name field.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines the legal-name field.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 491,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-005-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines the logo metadata field.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; the chosen whole-profile winner determines the logo metadata field.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 491,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-007-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; the configured dated FX row is present only when its whole snapshot wins.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; the configured dated FX row is present only when its whole snapshot wins.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 491,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-008-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; numbering prefix follows the whole snapshot winner.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; numbering prefix follows the whole snapshot winner.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 491,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-020-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; branch records follow the whole snapshot winner.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; branch records follow the whole snapshot winner.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 491,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-022-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "assertionEvidence": "Concurrent snapshots are reloaded; sale invoice default follows the whole snapshot winner.",
+      "independentExpectedBehavior": "Concurrent snapshots are reloaded; sale invoice default follows the whole snapshot winner.",
+      "fixtureSetup": "SQLite-backed AppStore; fixed W14 values and deterministic ids; SQLite profile is reloaded before final assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 491,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-002-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "assertionEvidence": "Missing store name in persisted settings recovers to the built-in Ventio profile name.",
+      "independentExpectedBehavior": "Missing store name in persisted settings recovers to the built-in Ventio profile name.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 561,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-003-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "assertionEvidence": "Blank branch names are omitted from the recovered branch list while a nonblank branch remains.",
+      "independentExpectedBehavior": "Blank branch names are omitted from the recovered branch list while a nonblank branch remains.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 561,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-004-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "assertionEvidence": "Omitted legal details recover as empty strings rather than malformed nulls.",
+      "independentExpectedBehavior": "Omitted legal details recover as empty strings rather than malformed nulls.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 561,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-005-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "assertionEvidence": "Omitted logo metadata recovers safely with empty values.",
+      "independentExpectedBehavior": "Omitted logo metadata recovers safely with empty values.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 561,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-007-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "assertionEvidence": "A nonpositive legacy USD/LBP rate recovers to the defined default 89,500.",
+      "independentExpectedBehavior": "A nonpositive legacy USD/LBP rate recovers to the defined default 89,500.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 561,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-008-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "assertionEvidence": "Empty numbering configuration recovers the standard INV- invoice prefix.",
+      "independentExpectedBehavior": "Empty numbering configuration recovers the standard INV- invoice prefix.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 561,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-020-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "assertionEvidence": "A blank-name branch is excluded from persisted settings while valid branch remains.",
+      "independentExpectedBehavior": "A blank-name branch is excluded from persisted settings while valid branch remains.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 561,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-022-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "assertionEvidence": "Unknown base and default currency values fall back to supported USD; price precision is capped at six digits.",
+      "independentExpectedBehavior": "Unknown base and default currency values fall back to supported USD; price precision is capped at six digits.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 561,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-022-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-022-X-01 financial default currency selects the pricing override",
+      "assertionEvidence": "After setting the default sale invoice currency to LBP, the active LBP override of 1,800,000 converts to USD 20 at 90,000 LBP/USD; changing the default back to USD selects stored USD 10 base price. Both expected values are independently calculated.",
+      "independentExpectedBehavior": "After setting the default sale invoice currency to LBP, the active LBP override of 1,800,000 converts to USD 20 at 90,000 LBP/USD; changing the default back to USD selects stored USD 10 base price. Both expected values are independently calculated.",
+      "fixtureSetup": "StoreProfile parser is given an explicit malformed settings map; cross-module case uses SQLite-backed AppStore, fixed USD/LBP rate, fixed prices, and unique W14 ids.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 597,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-003-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A posted sale freezes the configured branch list at posting; a later profile edit removing that branch leaves the snapshot branch unchanged.",
+      "independentExpectedBehavior": "A posted sale freezes the configured branch list at posting; a later profile edit removing that branch leaves the snapshot branch unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 643,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-004-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A posted sale preserves the configured legal and trade names after the current profile is later edited.",
+      "independentExpectedBehavior": "A posted sale preserves the configured legal and trade names after the current profile is later edited.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 643,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-005-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A posted sale preserves the logo file metadata that was configured at posting.",
+      "independentExpectedBehavior": "A posted sale preserves the logo file metadata that was configured at posting.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 643,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-008-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting",
+      "assertionEvidence": "The posted document snapshot preserves the invoice prefix present at posting after the live profile changes.",
+      "independentExpectedBehavior": "The posted document snapshot preserves the invoice prefix present at posting after the live profile changes.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 643,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W14-SET-020-X-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting",
+      "assertionEvidence": "A branch created in store settings is present in a subsequently posted sale snapshot.",
+      "independentExpectedBehavior": "A branch created in store settings is present in a subsequently posted sale snapshot.",
+      "fixtureSetup": "SQLite-backed AppStore, explicit store configuration and one persisted sale line; profile is changed after posting and the returned immutable posted snapshot is inspected.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 643,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W14-SET-001-I-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-I-01 setup identity replaces foreign device id and repairs token",
+      "assertionEvidence": "Attempts to provide a foreign device ID and blank token through initial setup. Asserts the original device ID survives, setup store ID is applied and the invalid token is repaired.",
+      "independentExpectedBehavior": "Setup ignores the requested foreign device id in favor of this local device id and materializes a nonempty token for a blank token input.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 703,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W14-SET-001-C-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-C-01 concurrent setup identities persist one complete identity",
+      "assertionEvidence": "Concurrent setup requests must reload as one of two complete store/branch/token tuples, never a hybrid.",
+      "independentExpectedBehavior": "Concurrent setup requests must reload as one of two complete store/branch/token tuples, never a hybrid.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 744,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-001-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-FA-01 unsafe setup role transition leaves host identity intact",
+      "assertionEvidence": "A disallowed Host-to-Client transition throws and neither in-memory nor reloaded identity changes from Host.",
+      "independentExpectedBehavior": "A disallowed Host-to-Client transition throws and neither in-memory nor reloaded identity changes from Host.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 775,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W14-SET-001-S-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-RI-01 AUD-T01C-W14-SET-001-S-01 replaying setup identity keeps the same effective identity",
+      "assertionEvidence": "The local setup identity update does not emit an app_identity sync record; identity stays device-local during bootstrap.",
+      "independentExpectedBehavior": "The local setup identity update does not emit an app_identity sync record; identity stays device-local during bootstrap.",
+      "fixtureSetup": "SQLite-backed AppStore with deterministic AppIdentity IDs/tokens; setup identity calls and a reload are performed before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 722,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-002-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-003-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-004-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-005-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-006-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-007-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-008-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-020-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W14-SET-022-FA-01",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "assertionEvidence": "A SQLite BEFORE INSERT trigger aborts the settings row write; the test expects the update to throw and asserts unchanged in-memory profile fields, no store_profile sync change, and unchanged reloaded persisted store profile.",
+      "independentExpectedBehavior": "Rejected persistence must leave both memory and persisted settings at the pre-update values and must not append a sync record. This expected behavior is unexecuted.",
+      "fixtureSetup": "SQLite-backed AppStore; inject deterministic abort trigger on settings.key=store_profile_v5, submit changes spanning every profile setting family, then remove trigger and reload.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 855,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-001-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore is initialized after the old SQLite connection is shut down and reopened; exact store id, branch id, and device token are reloaded.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-002-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore reads the persisted store name after a closed SQLite connection is reopened.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-003-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "Fresh AppStore reads the persisted organization branch and code after file-backed database reopen.",
+      "independentExpectedBehavior": "Fresh AppStore reads the persisted organization branch and code after file-backed database reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-004-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore reads the persisted legal name after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-005-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore reads the persisted logo filename after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-006-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore reads base currency and supported currency definitions after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-007-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore reads the dated exchange rate of 91,000 after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-008-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore reads the configured REOPEN invoice prefix after database close/reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-020-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore reads the newly created branch after file-backed database reopen.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W14-SET-022-R-02",
+      "testPath": "test/runtime_audit_w14_store_currency_test.dart",
+      "testDeclaration": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "assertionEvidence": "The exercised identity/profile value is written, SQLite is closed and then opened from the validated file, and a fresh AppStore asserts the exact persisted field.",
+      "independentExpectedBehavior": "Fresh AppStore reads persisted product, sale invoice, and sale payment currency defaults.",
+      "fixtureSetup": "The test writes through the fixture AppStore, calls prepareForShutdown, closes the SQLite connection with SqliteMigrationManager.shutdown, reopens the existing file with initializeFromExistingSqliteIfValidated, reattaches LocalDatabaseService, and constructs a new AppStore before assertions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 913,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SET-001",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_identity_users.dart:333-347"
+      ]
+    },
+    {
+      "functionId": "SET-002",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-003",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-004",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-005",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-006",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-007",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-008",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-020",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    },
+    {
+      "functionId": "SET-022",
+      "axis": "retry_idempotency",
+      "reason": "No stable request/idempotency token or documented replay contract is defined for the assigned operation. The tests submit the same replacement value twice, but that alone cannot establish idempotency across sync side effects.",
+      "sourceRefs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-356"
+      ]
+    }
+  ],
+  "potentialDefects": [
+    "Identical store-profile updates appear to append a fresh store_profile sync change each time; replay tests are retained as unclaimed probes because no stable replay contract exists. They are unexecuted.",
+    "updateStoreProfile mutates in-memory profile and appends sync state before awaiting SQLite persistence. The injected SQLite trigger test expects rollback and may fail, revealing a failure-atomicity defect. This is unexecuted."
+  ],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "latestTestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "repairProvenance": {
+    "workerHead": "1ccc3e712b6b57b03c09c5b4c61e00702b3e5994",
+    "previouslyRecordedTestCommit": "9c26f859780275a007fa57e5c0c4a7416ab51d70",
+    "observedWorkerTestCommit": "9c26f859780275a007fa57e5c0c4a7416ab51d70",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "writtenPairCount": 65,
+  "remainingPairCount": 10
+}

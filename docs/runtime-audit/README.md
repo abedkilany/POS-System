@@ -2,6 +2,10 @@
 
 Baseline `02b8cef554d2caf26b485b6813e366963d97ee49` (v1.0.64). Branch `audit/test-registry-v1`. This is an independent verification workstream, not an application repair or release certification.
 
+## T01c evidence repair
+
+The [repair report](t01c-evidence-repair/REPORT.md) and its [requirements ledger](t01c-evidence-repair/requirements.csv) record the current independent static decisions on the evidence-repair branch. Use the [open gaps](t01c-evidence-repair/gaps.csv) and the [prepared manager assignments](t01c-evidence-repair/summary.json) for the next round. The following sections describe the historical registry and authoring checkpoints.
+
 ## Status
 
 T00 file census complete. T01 registry contains 383 F-IDs, 67 R-IDs, and 142 legacy Dart test-source rows. A source scan enumerated 600 explicit `test`/`testWidgets` declarations. The earlier estimate of 615 registrations remains recorded separately. Neither number is runner discovery.

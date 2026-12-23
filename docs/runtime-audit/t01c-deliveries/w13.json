@@ -1,0 +1,1980 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W13",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "MFG-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "normal"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "sync"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "MFG-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-001-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Queries exactly one durable bill_of_materials create event for the recipe ID.",
+      "independentExpectedBehavior": "A successful BOM create emits one durable create event for that exact ID.",
+      "fixtureSetup": "Admin session; seeded products and created BOM.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 94,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W13-MFG-004-NORMAL",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Asserts current catalog component name and a 10.5 USD unit estimate.",
+      "independentExpectedBehavior": "Three inputs at 7 USD each cost 21 USD; two outputs carry 10.5 USD each.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with raw material at 7 USD, a finished good, and a two-output recipe using three raw units.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 94,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-004-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Zero-output snapshot estimate is asserted as zero.",
+      "independentExpectedBehavior": "Zero finished units have zero per-unit cost.",
+      "fixtureSetup": "Valid recipe copied with output quantity 0.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 94,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-004-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Read-only session obtains the same cost estimate.",
+      "independentExpectedBehavior": "A cost estimate is a read and does not require manufacturing write permission.",
+      "fixtureSetup": "Persisted recipe and empty-permission session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 94,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-004-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Persisted BOM row count before and after estimate remains unchanged.",
+      "independentExpectedBehavior": "Estimation reads costing information without creating/changing BOM rows.",
+      "fixtureSetup": "One saved BOM; one estimate call.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 94,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-004",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-004-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Incoming stale component values are resolved from the catalog row.",
+      "independentExpectedBehavior": "Recipe cost uses the current product name and reference cost from catalog.",
+      "fixtureSetup": "Catalog component cost 7; incoming line has deliberately wrong metadata.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 94,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-001-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe edits and deletion enforce permission and reject invalid boundaries",
+      "assertionEvidence": "Denied create throws before persisted row appears.",
+      "independentExpectedBehavior": "A no-permission user cannot create a BOM.",
+      "fixtureSetup": "Seeded products and read-only user.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 171,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-002-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe edits and deletion enforce permission and reject invalid boundaries",
+      "assertionEvidence": "Denied update throws and the old BOM snapshot remains.",
+      "independentExpectedBehavior": "A no-permission user cannot edit a BOM.",
+      "fixtureSetup": "Persisted BOM; empty-permission session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 171,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-002-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe edits and deletion enforce permission and reject invalid boundaries",
+      "assertionEvidence": "Zero output and zero component quantities throw; previous BOM JSON stays equal.",
+      "independentExpectedBehavior": "Invalid non-positive recipe quantities do not change saved recipe data.",
+      "fixtureSetup": "Persisted recipe with positive output/component quantities.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 171,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe edits and deletion enforce permission and reject invalid boundaries",
+      "assertionEvidence": "Denied delete throws while deleted_at is empty.",
+      "independentExpectedBehavior": "A no-permission user cannot delete a BOM.",
+      "fixtureSetup": "Persisted BOM; empty-permission session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 171,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "two concurrent recipe writes persist separately and recalculate components from products",
+      "assertionEvidence": "Two simultaneous create calls retain distinct IDs and both SQLite rows.",
+      "independentExpectedBehavior": "Concurrent independent recipe creates preserve both requested records.",
+      "fixtureSetup": "Two different recipe names and component records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 278,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W13-MFG-002-CALCULATION",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a recipe recalculates a new component cost from the current catalog row",
+      "assertionEvidence": "Edited component cost is 4; five units cost 20 and four outputs cost 5 each.",
+      "independentExpectedBehavior": "The revised recipe costs 5 USD per output unit from five inputs at 4 USD.",
+      "fixtureSetup": "Alternate raw product cost 4; recipe component quantity 5/output quantity 4.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 329,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-002-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a recipe recalculates a new component cost from the current catalog row",
+      "assertionEvidence": "Exactly one BOM update event is read after edit.",
+      "independentExpectedBehavior": "A committed recipe edit emits one update event.",
+      "fixtureSetup": "One existing BOM with valid component replacement.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 329,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "concurrent recipe edits preserve both independent component snapshots",
+      "assertionEvidence": "Two simultaneous edits preserve both BOM IDs and distinct component rows.",
+      "independentExpectedBehavior": "Concurrent edits of independent recipes retain each distinct component snapshot.",
+      "fixtureSetup": "Two existing recipes; each updated with a different catalog component.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 415,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "a recipe line write failure rolls back both the recipe and its prior component rows",
+      "assertionEvidence": "Trigger-aborted component insert leaves original BOM JSON and original component row.",
+      "independentExpectedBehavior": "A failed component write leaves the recipe unchanged.",
+      "fixtureSetup": "Temporary SQLite trigger rejects replacement component write.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 481,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-003-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "Concurrent deletes plus replay produce one tombstone and one event.",
+      "independentExpectedBehavior": "Replayed recipe deletion does not add another tombstone or event.",
+      "fixtureSetup": "One persisted recipe and repeated delete calls.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 541,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "Two simultaneous deletes end with one durable tombstone/event.",
+      "independentExpectedBehavior": "Concurrent delete requests resolve to one durable outcome.",
+      "fixtureSetup": "One recipe; simultaneous duplicate delete requests.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 541,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-003-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "Queries one bill_of_materials delete event for the recipe ID.",
+      "independentExpectedBehavior": "Recipe deletion emits one durable sync event.",
+      "fixtureSetup": "One saved recipe, deletion repeated.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 541,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-005-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Quantity zero throws before a manufacturing order is persisted.",
+      "independentExpectedBehavior": "A manufacturing order cannot start with zero output quantity.",
+      "fixtureSetup": "Valid BOM/warehouses; zero quantity request.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 609,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-005-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Read-only user is denied; Admin starts valid order.",
+      "independentExpectedBehavior": "Starting an order requires manufacturing management permission.",
+      "fixtureSetup": "BOM and warehouses; viewer session then Admin session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 609,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-005-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Exactly one manufacturing_order create event is present.",
+      "independentExpectedBehavior": "A committed order start emits a single create event.",
+      "fixtureSetup": "Valid start request with both warehouses.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 609,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-006-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Quantity zero throws and original open order remains quantity 2.",
+      "independentExpectedBehavior": "An open order cannot be edited to non-positive quantity.",
+      "fixtureSetup": "Open order at quantity 2; edit quantity 0.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 725,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-006-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Viewer update throws before changing order.",
+      "independentExpectedBehavior": "Editing an order requires manufacturing management permission.",
+      "fixtureSetup": "Open staged order and empty-permission user.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 725,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-006-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "SQLite row contains updated BOM ID, quantity, and notes.",
+      "independentExpectedBehavior": "A successful open-order edit persists its revised fields.",
+      "fixtureSetup": "Existing staged order updated to second BOM and quantity 5.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 725,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-006-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Order is changed to a distinct valid BOM and test asserts its BOM ID.",
+      "independentExpectedBehavior": "An open order can be associated with a different valid recipe.",
+      "fixtureSetup": "Two BOMs for the same output product; order switches to second BOM.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 725,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-006-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "One update sync event is queried for the order.",
+      "independentExpectedBehavior": "A committed order edit emits one durable update event.",
+      "fixtureSetup": "One successful staged-order edit.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 725,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-006-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "a rejected open-order update preserves both the cached and durable order",
+      "assertionEvidence": "Injected update abort is followed by cached and persisted quantity assertions at 2.",
+      "independentExpectedBehavior": "A failed authoritative order write should preserve cached and durable values.",
+      "fixtureSetup": "Open order and trigger rejecting quantity 7 update; execution NOT_RUN.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 887,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-007-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Viewer delete is rejected before the open order is tombstoned.",
+      "independentExpectedBehavior": "Order deletion requires manufacturing management permission.",
+      "fixtureSetup": "Open order and no-permission session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 944,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-007-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Repeated deletes leave a single tombstone and delete event.",
+      "independentExpectedBehavior": "Replaying open-order deletion is idempotent.",
+      "fixtureSetup": "Open order; concurrent requests and one replay.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 944,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-007-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Concurrent duplicate deletes are checked for exactly one event.",
+      "independentExpectedBehavior": "Concurrent deletes cannot duplicate a tombstone or delete event.",
+      "fixtureSetup": "One open order and two simultaneous delete calls.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 944,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-007-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Trigger-aborted tombstone upsert leaves the order active; retry succeeds after trigger removal.",
+      "independentExpectedBehavior": "A failed delete preserves the order and allows later retry.",
+      "fixtureSetup": "Open order and temporary aborting SQLite trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 944,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-007-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "One delete event is counted; posted order still has empty deleted_at.",
+      "independentExpectedBehavior": "Open-order deletion syncs once; completed order remains retained.",
+      "fixtureSetup": "One open order and one completed order.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 944,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-008-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "No-permission finish throws; authorized completion then succeeds.",
+      "independentExpectedBehavior": "Order completion requires manufacturing management permission.",
+      "fixtureSetup": "Open order; viewer then Admin session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1066,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-010-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "The registered completion/reversal case uses the actual reverse event, checks blank reason and restricted actor, injects a transactional write failure, asserts one successful reversal under overlap and replay, compares 84/84 journal totals and reversed original lines, and reopens SQLite.",
+      "independentExpectedBehavior": "A reversal with a whitespace-only reason is rejected without changing the posted order.",
+      "fixtureSetup": "Completed order and blank reason.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1066,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-010-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "The registered completion/reversal case uses the actual reverse event, checks blank reason and restricted actor, injects a transactional write failure, asserts one successful reversal under overlap and replay, compares 84/84 journal totals and reversed original lines, and reopens SQLite.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot reverse a completed order.",
+      "fixtureSetup": "Completed order; empty-permission session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1066,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-010-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "The registered completion/reversal case uses the actual reverse event, checks blank reason and restricted actor, injects a transactional write failure, asserts one successful reversal under overlap and replay, compares 84/84 journal totals and reversed original lines, and reopens SQLite.",
+      "independentExpectedBehavior": "Concurrent and repeated reversal of one completed order does not apply inverse stock effects more than once.",
+      "fixtureSetup": "Completed order with two original movements.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1066,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W13-AUX-073-NORMAL",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Creates legacy active duplicates and proves the newest timestamp/tie-break ID remains after foundation initialization.",
+      "independentExpectedBehavior": "For one current product-cost snapshot, the newest active row is retained; ties resolve to the lexically greatest ID.",
+      "fixtureSetup": "Two active cost rows for one product, equal update times, costs 2 and 5.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-AUX-073-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Asserts two blank/whitespace product-ID snapshots remain outside active-row normalization.",
+      "independentExpectedBehavior": "Rows without a usable product ID are outside per-product deduplication.",
+      "fixtureSetup": "Two legacy rows with blank/whitespace product IDs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-AUX-073-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Queries active/deleted rows and sqlite_master index after normalization.",
+      "independentExpectedBehavior": "Initialization deletes only superseded active rows and creates its unique partial index.",
+      "fixtureSetup": "Legacy duplicate active rows, one tombstone, and two blank product-ID rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-AUX-073-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Reads normalized ProductCost snapshots through LocalDatabaseService repository API.",
+      "independentExpectedBehavior": "Repository consumers see the one retained current snapshot at average cost 5.",
+      "fixtureSetup": "Same SQLite-backed repository used by the initialized store.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-AUX-073-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Runs foundation initialization twice and verifies current active count stays one.",
+      "independentExpectedBehavior": "Repeating the same schema normalization does not delete further rows or duplicate indexes.",
+      "fixtureSetup": "Normalized current row and created partial unique index.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-AUX-073-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "normalization failure rolls back and overlapping foundation retries converge",
+      "assertionEvidence": "Runs two foundation initializations concurrently after injecting then removing a failure and checks one active row.",
+      "independentExpectedBehavior": "Overlapping startup normalization attempts converge to one active row.",
+      "fixtureSetup": "Two duplicate active snapshots; concurrent initializeFoundation calls after recovery.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 153,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-AUX-073-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "normalization failure rolls back and overlapping foundation retries converge",
+      "assertionEvidence": "Abort trigger during duplicate deletion leaves both source rows and no partial unique index.",
+      "independentExpectedBehavior": "A failed normalization transaction preserves every original cost row and index state.",
+      "fixtureSetup": "Two active duplicates; temporary BEFORE DELETE trigger raises ABORT.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 153,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W13-AUX-073-REVERSAL",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Asserts the deleted historical ProductCost row is retained while active duplicate is removed.",
+      "independentExpectedBehavior": "Normalization preserves historical tombstones needed for audit/reversal history.",
+      "fixtureSetup": "Two active rows plus one deleted historical row for same product.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-AUX-081-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Zero actual output is rejected while the zero-cost input batch remains cost zero.",
+      "independentExpectedBehavior": "Invalid completion input cannot trigger a cost repair or consume the batch.",
+      "fixtureSetup": "Open order with zero-cost 0.5-unit count batch; actual quantity 0.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 150,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-AUX-081-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Viewer completion is denied and the input batch remains at cost zero.",
+      "independentExpectedBehavior": "Unauthorized completion cannot start automatic cost repair.",
+      "fixtureSetup": "Open order and empty-permission user; zero-cost input batch.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 150,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-AUX-081-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Replays finish after concurrent successful completion and confirms revaluation count remains one.",
+      "independentExpectedBehavior": "Repeated completion does not repair or value the same zero-cost batch twice.",
+      "fixtureSetup": "One order whose zero-cost input was repaired in successful completion.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 150,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-AUX-081-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Runs same-order finish requests concurrently and asserts one repair/revaluation and one output quantity.",
+      "independentExpectedBehavior": "Concurrent completion requests must not double-consume or double-revalue the input.",
+      "fixtureSetup": "One order, one zero-cost input batch, two simultaneous finish requests.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 150,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-AUX-081-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Injected journal abort leaves batch unit cost zero and manufacturing order in_progress.",
+      "independentExpectedBehavior": "Failure in the owning transaction rolls back the repair and completion together.",
+      "fixtureSetup": "Temporary manufacturing journal trigger aborts completion transaction.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 150,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W13-AUX-081-REVERSAL",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "After reversal, raw batch balance returns to 0.5 and finished stock to zero; repaired cost remains 2.",
+      "independentExpectedBehavior": "Reversing production restores its consumed stock without erasing the corrected historical batch cost.",
+      "fixtureSetup": "Completed order after automatic repair of a zero-cost physical batch.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 150,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-AUX-081-SYNC",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Queries exactly one manufacturing order completion sync event.",
+      "independentExpectedBehavior": "Successful repaired completion is emitted once to durable sync history.",
+      "fixtureSetup": "One order completed after failed and successful retry.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 150,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W13-MFG-009-NORMAL",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Asserts edited version/status, independently derived material cost and unit cost, replacement warehouse balances, and one update sync event.",
+      "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
+      "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1331,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W13-MFG-009-CALCULATION",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Asserts edited version/status, independently derived material cost and unit cost, replacement warehouse balances, and one update sync event.",
+      "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
+      "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1331,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-009-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Asserts edited version/status, independently derived material cost and unit cost, replacement warehouse balances, and one update sync event.",
+      "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
+      "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1331,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-009-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Asserts edited version/status, independently derived material cost and unit cost, replacement warehouse balances, and one update sync event.",
+      "independentExpectedBehavior": "Two runs of a 2-unit recipe consume six raw units at the seeded $7 each; the edited 4-unit output costs $42 total ($10.50 each), leaving 14 raw units and four finished units after the prior two-unit posting is replaced.",
+      "fixtureSetup": "SQLite-backed store; 20 raw units at $7; recipe consumes three raw units per two output units; complete initial two-unit order then edit to four units.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1331,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-009-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completed-order edit rejects invalid and unauthorized changes and rolls back injected storage failure",
+      "assertionEvidence": "Checks denied access and zero quantity rejection, then injects a SQLite trigger failure during reversal and asserts persisted order/version/quantity and both warehouse balances remain at the pre-edit values.",
+      "independentExpectedBehavior": "Unauthorized or non-positive edits leave a completed order unchanged; a failed replacement must atomically preserve its original posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order from a recipe consuming three raw units; seeded 12 raw units at $7.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1408,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-009-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completed-order edit rejects invalid and unauthorized changes and rolls back injected storage failure",
+      "assertionEvidence": "Checks denied access and zero quantity rejection, then injects a SQLite trigger failure during reversal and asserts persisted order/version/quantity and both warehouse balances remain at the pre-edit values.",
+      "independentExpectedBehavior": "Unauthorized or non-positive edits leave a completed order unchanged; a failed replacement must atomically preserve its original posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order from a recipe consuming three raw units; seeded 12 raw units at $7.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1408,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-009-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completed-order edit rejects invalid and unauthorized changes and rolls back injected storage failure",
+      "assertionEvidence": "Checks denied access and zero quantity rejection, then injects a SQLite trigger failure during reversal and asserts persisted order/version/quantity and both warehouse balances remain at the pre-edit values.",
+      "independentExpectedBehavior": "Unauthorized or non-positive edits leave a completed order unchanged; a failed replacement must atomically preserve its original posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order from a recipe consuming three raw units; seeded 12 raw units at $7.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1408,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-009-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "concurrent completed-order edits commit once and stale retries cannot repost reversed movements",
+      "assertionEvidence": "Runs two edits at the same version concurrently and requires one stale-version failure; checks a single version increment, verifies a stale retry leaves both warehouse balances unchanged, and queries reversal rows.",
+      "independentExpectedBehavior": "The first accepted edit replaces the prior posting once; a competing or retried stale version cannot apply another reversal or production posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order with known raw/output warehouses and two simultaneous edits using the same expected version.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1501,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-009-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "concurrent completed-order edits commit once and stale retries cannot repost reversed movements",
+      "assertionEvidence": "Runs two edits at the same version concurrently and requires one stale-version failure; checks a single version increment, verifies a stale retry leaves both warehouse balances unchanged, and queries reversal rows.",
+      "independentExpectedBehavior": "The first accepted edit replaces the prior posting once; a competing or retried stale version cannot apply another reversal or production posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order with known raw/output warehouses and two simultaneous edits using the same expected version.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1501,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W13-MFG-009-REVERSAL",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "concurrent completed-order edits commit once and stale retries cannot repost reversed movements",
+      "assertionEvidence": "Runs two edits at the same version concurrently and requires one stale-version failure; checks a single version increment, verifies a stale retry leaves both warehouse balances unchanged, and queries reversal rows.",
+      "independentExpectedBehavior": "The first accepted edit replaces the prior posting once; a competing or retried stale version cannot apply another reversal or production posting.",
+      "fixtureSetup": "SQLite-backed store; completed one-unit order with known raw/output warehouses and two simultaneous edits using the same expected version.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1501,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-014-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "recipe component add and remove persist aligned rows and retain one component",
+      "assertionEvidence": "Drives component-row addition and removal through the actual manufacturing page; verifies a single component remains and persists with its paired quantity after save.",
+      "independentExpectedBehavior": "A recipe requires at least one component; removing a temporary row must also remove that row’s product and quantity together.",
+      "fixtureSetup": "SQLite-backed AppStore with three stock products; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 30,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-015-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "recipe component add and remove persist aligned rows and retain one component",
+      "assertionEvidence": "Checks the only component delete control is disabled, then adds and removes a second component and verifies the first row persists unchanged.",
+      "independentExpectedBehavior": "Removing a component cannot remove the final recipe component and must not shift another component’s quantity.",
+      "fixtureSetup": "SQLite-backed AppStore with three stock products; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 30,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-014",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-014-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "users without manufacturing permission cannot enter component editing",
+      "assertionEvidence": "Mounts the real manufacturing page under an empty-permission session and verifies the access-denied view and no saved recipe.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot access the component-add workflow.",
+      "fixtureSetup": "SQLite-backed AppStore switched to an empty-permission user session; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 113,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-015",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-015-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "users without manufacturing permission cannot enter component editing",
+      "assertionEvidence": "Mounts the real manufacturing page under an empty-permission session and verifies the access-denied view and no saved recipe.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot access the component-remove workflow.",
+      "fixtureSetup": "SQLite-backed AppStore switched to an empty-permission user session; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 113,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-013-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "order details read persisted recipe and costs without changing stock postings",
+      "assertionEvidence": "Asserts order and linked BOM names, warehouses, component details and quantity are rendered; compares both stock balances and the order movement count before and after opening details.",
+      "independentExpectedBehavior": "Opening details reads persisted order/BOM information and cannot create, reverse, or change operational stock movements.",
+      "fixtureSetup": "SQLite-backed AppStore with a completed order and linked recipe, rendered in the localized ManufacturingPage widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 137,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-013-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "order details read persisted recipe and costs without changing stock postings",
+      "assertionEvidence": "Checks linked recipe component name and its independently scaled per-order quantity alongside the output and warehouse names.",
+      "independentExpectedBehavior": "Manufacturing details resolve the order’s saved recipe and expose component requirements scaled from recipe inputs to the actual order quantity.",
+      "fixtureSetup": "SQLite-backed AppStore with a completed order and linked recipe, rendered in the localized ManufacturingPage widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 137,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-013-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "users without manufacturing permission cannot enter component editing",
+      "assertionEvidence": "Verifies an empty-permission session receives the access-denied screen, so no order detail action is reachable.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot open manufacturing order details.",
+      "fixtureSetup": "SQLite-backed AppStore switched to an empty-permission user; rendered in the localized ManufacturingPage widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 113,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-012-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "selected-order print requires selection and cancellation leaves durable records untouched",
+      "assertionEvidence": "The print action is unavailable with no selected orders; after selecting an order it opens print options, and Cancel leaves order movement and sync-event counts unchanged.",
+      "independentExpectedBehavior": "Printing cannot proceed without a selection; canceling print options creates no external-output side effects or durable inventory/sync changes.",
+      "fixtureSetup": "SQLite-backed store with one completed order; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 223,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-012-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "selected-order print requires selection and cancellation leaves durable records untouched",
+      "assertionEvidence": "Reads order stock-movement and sync-event counts before and after selecting then canceling print; counts are identical.",
+      "independentExpectedBehavior": "The selected-order print prompt reads order display data but does not write business records when canceled.",
+      "fixtureSetup": "SQLite-backed store with one completed order; actual ManufacturingPage rendered in a localized widget test.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 223,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-009-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Queries the SQLite manufacturing_orders row after edit and checks persisted status, version, quantity, total material cost, and unit cost against the observed completed order.",
+      "independentExpectedBehavior": "The accepted completed-order edit is present in the authoritative SQLite row with the independently calculated quantity and costs.",
+      "fixtureSetup": "SQLite-backed store; recipe with two output units per run and three raw units per run; known starting raw stock; injected temporary trigger for the failure case.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1331,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-010-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "The registered completion/reversal case uses the actual reverse event, checks blank reason and restricted actor, injects a transactional write failure, asserts one successful reversal under overlap and replay, compares 84/84 journal totals and reversed original lines, and reopens SQLite.",
+      "independentExpectedBehavior": "A failure in reversal movement storage leaves the completed order and its original stock postings intact; retry reverses them once.",
+      "fixtureSetup": "SQLite-backed store; recipe with two output units per run and three raw units per run; known starting raw stock; injected temporary trigger for the failure case.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1066,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W13-MFG-010-SYNC",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "The registered completion/reversal case uses the actual reverse event, checks blank reason and restricted actor, injects a transactional write failure, asserts one successful reversal under overlap and replay, compares 84/84 journal totals and reversed original lines, and reopens SQLite.",
+      "independentExpectedBehavior": "Exactly one order-specific reverse event is emitted, with a reversed payload.",
+      "fixtureSetup": "SQLite-backed store; recipe with two output units per run and three raw units per run; known starting raw stock; injected temporary trigger for the failure case.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1066,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-009-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a completed order replaces its posted production with the requested quantity",
+      "assertionEvidence": "Creates a fresh AppStore projection against the same authoritative SQLite database, reloads heavy data, then asserts edited version, quantity, and unit cost are restored.",
+      "independentExpectedBehavior": "A completed-order edit survives reconstruction of the application store and reload of its persisted SQLite projection.",
+      "fixtureSetup": "SQLite-backed AppStore with completed manufacturing production and known recipe/stock values; fresh AppStore instance reloads the same SQLite store.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1331,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W13-MFG-010-CALCULATION",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "The registered completion/reversal case uses the actual reverse event, checks blank reason and restricted actor, injects a transactional write failure, asserts one successful reversal under overlap and replay, compares 84/84 journal totals and reversed original lines, and reopens SQLite.",
+      "independentExpectedBehavior": "A $42 completion posting is reversed once: six consumed raw units are restored and four produced units are removed, returning to the independently known starting balances.",
+      "fixtureSetup": "SQLite-backed AppStore with completed manufacturing production and known recipe/stock values; fresh AppStore instance reloads the same SQLite store.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1066,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-010",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-010-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion posts hand-calculated material cost, stock and reverses once",
+      "assertionEvidence": "The registered completion/reversal case uses the actual reverse event, checks blank reason and restricted actor, injects a transactional write failure, asserts one successful reversal under overlap and replay, compares 84/84 journal totals and reversed original lines, and reopens SQLite.",
+      "independentExpectedBehavior": "The persisted reversal state and inverse stock movements remain visible after application-store reconstruction.",
+      "fixtureSetup": "SQLite-backed AppStore with completed manufacturing production and known recipe/stock values; fresh AppStore instance reloads the same SQLite store.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1066,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-011-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_print_test.dart",
+      "testDeclaration": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
+      "assertionEvidence": "Checks zero-output recipe estimation is zero and PDF generation still returns a valid PDF signature instead of throwing.",
+      "independentExpectedBehavior": "An empty output quantity has zero per-unit estimate and remains safely renderable for print preparation.",
+      "fixtureSetup": "SQLite-backed products and recipe, rendered or estimated through the manufacturing report path with known product costs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 17,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W13-MFG-011-CALCULATION",
+      "testPath": "test/runtime_audit_w13_manufacturing_print_test.dart",
+      "testDeclaration": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
+      "assertionEvidence": "Asserts six? No: three input units at $7 are $21 total; divided by two output units, the estimate is $10.50 per unit and a PDF is generated.",
+      "independentExpectedBehavior": "Independent printed recipe estimate: 3 × $7 = $21 total, / 2 output units = $10.50 each.",
+      "fixtureSetup": "SQLite-backed products and recipe, rendered or estimated through the manufacturing report path with known product costs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 17,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W13-MFG-011-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w13_manufacturing_print_test.dart",
+      "testDeclaration": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
+      "assertionEvidence": "Queries durable BOM line count before and after estimate and PDF generation; count stays unchanged.",
+      "independentExpectedBehavior": "Print preparation reads persisted recipe data and does not mutate its durable BOM lines.",
+      "fixtureSetup": "SQLite-backed products and recipe, rendered or estimated through the manufacturing report path with known product costs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 17,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W13-MFG-011-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w13_manufacturing_print_test.dart",
+      "testDeclaration": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
+      "assertionEvidence": "The recipe begins with deliberately stale component name/cost; estimation resolves the current catalog name and $7 reference cost before PDF generation.",
+      "independentExpectedBehavior": "Printed recipe preparation uses current catalog component data rather than stale caller-supplied metadata.",
+      "fixtureSetup": "SQLite-backed products and recipe, rendered or estimated through the manufacturing report path with known product costs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 17,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-011",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-011-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "users without manufacturing permission cannot enter component editing",
+      "assertionEvidence": "An empty-permission session sees the manufacturing access-denied view, so the recipe print control and action are inaccessible.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot access recipe print actions.",
+      "fixtureSetup": "SQLite-backed products and recipe, rendered or estimated through the manufacturing report path with known product costs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 113,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-013",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-013-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "order details remain readable after the linked recipe is unavailable",
+      "assertionEvidence": "Deletes the linked recipe after completion, opens order details, and asserts saved output and warehouse fields remain visible while missing component details are omitted.",
+      "independentExpectedBehavior": "A missing linked recipe does not prevent rendering the manufacturing order’s persisted summary details.",
+      "fixtureSetup": "SQLite-backed completed manufacturing order; linked recipe is deleted before the actual localized ManufacturingPage details dialog is opened.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 317,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-008-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "completion database failure rolls back inventory and retry posts one durable completion event",
+      "assertionEvidence": "The completion rollback/retry declaration asserts the actual complete event, then closes and reopens the isolated SQLite store and observes completed state, 10.5 unit cost and physical balances of seven and two.",
+      "independentExpectedBehavior": "The completed result and stock effects persist on a validated SQLite reopen.",
+      "fixtureSetup": "SQLite-backed order with four finished units, six raw units consumed at a seeded $7 cost, and known starting balances of ten raw and zero finished.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1564,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-001-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "recipe creation snapshots current component name and hand-calculated cost",
+      "assertionEvidence": "Reconstructs the AppStore and confirms the created BOM ID, current component name, and $10.50 recipe unit estimate reload from SQLite.",
+      "independentExpectedBehavior": "A newly created BOM and its independently calculated component snapshot survive application-store reconstruction.",
+      "fixtureSetup": "SQLite-backed AppStore with the corresponding BOM/order lifecycle state; reload uses a newly constructed AppStore on the same database.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 94,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-002-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a recipe recalculates a new component cost from the current catalog row",
+      "assertionEvidence": "Reconstructs the AppStore after BOM update and asserts revised recipe name, component product ID, and $5 unit cost.",
+      "independentExpectedBehavior": "A successfully edited recipe survives application-store reconstruction with its updated component and cost snapshot.",
+      "fixtureSetup": "SQLite-backed AppStore with the corresponding BOM/order lifecycle state; reload uses a newly constructed AppStore on the same database.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 329,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-003-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "Deleting an unknown recipe ID returns without changing an existing BOM or writing a tombstone.",
+      "independentExpectedBehavior": "Deleting a missing BOM is a safe no-op and cannot alter other recipes.",
+      "fixtureSetup": "SQLite-backed AppStore and seeded manufacturing data; delete path is checked against a missing ID or a temporary SQLite trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 541,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "A temporary trigger rejects the delete upsert; the in-memory BOM remains active and SQLite retains its empty deleted_at value before retry.",
+      "independentExpectedBehavior": "A failed BOM delete transaction does not leave the cache or durable row marked deleted.",
+      "fixtureSetup": "SQLite-backed AppStore and seeded manufacturing data; delete path is checked against a missing ID or a temporary SQLite trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 541,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-003-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "deleting a recipe twice leaves one durable tombstone and one event",
+      "assertionEvidence": "Reconstructs AppStore after deletion and verifies the saved BOM tombstone remains deleted.",
+      "independentExpectedBehavior": "The BOM soft-delete state survives application-store reconstruction.",
+      "fixtureSetup": "SQLite-backed AppStore with the corresponding BOM/order lifecycle state; reload uses a newly constructed AppStore on the same database.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 541,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-005-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Reconstructs AppStore after start and verifies the order remains in_progress with quantity four and its saved ID.",
+      "independentExpectedBehavior": "A started manufacturing order survives application-store reconstruction with its requested quantity and status.",
+      "fixtureSetup": "SQLite-backed AppStore with the corresponding BOM/order lifecycle state; reload uses a newly constructed AppStore on the same database.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 609,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-006-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Reconstructs AppStore after open-order edit and verifies the alternate BOM, quantity five, and notes.",
+      "independentExpectedBehavior": "A successful open-order update survives application-store reconstruction with the saved recipe and fields.",
+      "fixtureSetup": "SQLite-backed AppStore with the corresponding BOM/order lifecycle state; reload uses a newly constructed AppStore on the same database.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 725,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W13-MFG-007-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Deleting an unknown order ID is a safe no-op; the valid started order remains available to proceed through the deletion assertions.",
+      "independentExpectedBehavior": "A delete request for a missing order cannot affect another order or create a spurious tombstone.",
+      "fixtureSetup": "SQLite-backed AppStore and seeded manufacturing data; delete path is checked against a missing ID or a temporary SQLite trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 944,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-MFG-007-RESTART",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order delete is idempotent and completed order is retained for audit",
+      "assertionEvidence": "Reconstructs AppStore after the open order deletion and verifies its tombstone remains persisted.",
+      "independentExpectedBehavior": "The soft-delete audit state of a deleted open order survives application-store reconstruction.",
+      "fixtureSetup": "SQLite-backed AppStore with the corresponding BOM/order lifecycle state; reload uses a newly constructed AppStore on the same database.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 944,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W13-MFG-012-PERMISSIONS",
+      "testPath": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "testDeclaration": "users without manufacturing permission cannot enter component editing",
+      "assertionEvidence": "Under an empty-permission session, the manufacturing page displays access denied and no selected-order print control is reachable.",
+      "independentExpectedBehavior": "A user without manufacturing-manage permission cannot access selected-order printing.",
+      "fixtureSetup": "SQLite-backed AppStore and seeded manufacturing data; delete path is checked against a missing ID or a temporary SQLite trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 113,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W13-MFG-005-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "A trigger aborts insertion of the started-order row; after the exception the database contains zero orders for the recipe, and a clean retry then succeeds.",
+      "independentExpectedBehavior": "A failed start transaction leaves no durable draft order or partial create state.",
+      "fixtureSetup": "SQLite-backed fixture with manufacturing recipe/order, known product and warehouse values; failure case uses a temporary trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 609,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W13-MFG-005-REVERSAL",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "assertionEvidence": "Queries zero stock movements for the newly started in-progress order; starting a draft posts no stock to reverse.",
+      "independentExpectedBehavior": "An unposted start operation has no inventory movement effect; the reversal boundary is explicitly empty until completion.",
+      "fixtureSetup": "SQLite-backed fixture with manufacturing recipe/order, known product and warehouse values; failure case uses a temporary trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 609,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-006-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Repeats the identical edit against the same order ID and verifies one durable manufacturing-order row with unchanged saved recipe/quantity fields.",
+      "independentExpectedBehavior": "Replaying an identical open-order edit updates the same entity rather than duplicating the order record.",
+      "fixtureSetup": "SQLite-backed fixture with manufacturing recipe/order, known product and warehouse values; failure case uses a temporary trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 725,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W13-MFG-006-CONCURRENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "open order edit updates its recipe, warehouses and saved quantity atomically",
+      "assertionEvidence": "Two simultaneous updates race on one order; the final SQLite row must be one complete coherent request tuple and exactly one active order row remains.",
+      "independentExpectedBehavior": "Concurrent open-order edits cannot persist a mixed recipe/quantity/notes tuple or duplicate the order row.",
+      "fixtureSetup": "SQLite-backed fixture with manufacturing recipe/order, known product and warehouse values; failure case uses a temporary trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 725,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-073",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-AUX-073-RESTART",
+      "testPath": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "testDeclaration": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "assertionEvidence": "Reconstructs AppStore after foundation normalization and re-queries SQLite product costs, verifying the retained active cost remains $5.",
+      "independentExpectedBehavior": "Normalized active product cost and retained tombstones survive foundation reinitialization and application-store reconstruction.",
+      "fixtureSetup": "SQLite-backed fixture with normalized cost snapshots or zero-cost batch repair and reversal; a new AppStore loads the same database after reinitialization.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-081",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W13-AUX-081-RESTART",
+      "testPath": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "testDeclaration": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "assertionEvidence": "Reconstructs AppStore after reversal and checks reversed order status, restored raw/output balances, and repaired batch cost.",
+      "independentExpectedBehavior": "Zero-cost repair and reversal effects survive application-store reconstruction without losing corrected batch valuation.",
+      "fixtureSetup": "SQLite-backed fixture with normalized cost snapshots or zero-cost batch repair and reversal; a new AppStore loads the same database after reinitialization.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 150,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "MFG-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W13-MFG-002-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w13_manufacturing_test.dart",
+      "testDeclaration": "editing a recipe recalculates a new component cost from the current catalog row",
+      "assertionEvidence": "Repeats an identical same-ID edit with stale caller metadata and checks the replay still resolves current product metadata/cost and leaves exactly one recipe entity.",
+      "independentExpectedBehavior": "A retry of the same edit to the same BOM does not duplicate the BOM and persists the catalog-derived $5 unit estimate.",
+      "fixtureSetup": "SQLite-backed store; BOM updated to five raw units at seeded $4 cost and four output units; replay uses identical business values with deliberately untrusted component metadata.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 329,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "MFG-001",
+      "axis": "retry_idempotency",
+      "reason": "The unsupported equality probes were removed from the repair suite. Separate valid creates can have identical fields. Settle request identity or the approved dispatch boundary before asserting one result."
+    },
+    {
+      "functionId": "MFG-005",
+      "axis": "retry_idempotency",
+      "reason": "The unsupported equality probes were removed from the repair suite. Separate valid creates can have identical fields. Settle request identity or the approved dispatch boundary before asserting one result."
+    }
+  ],
+  "potentialDefects": [
+    {
+      "status": "UNVERIFIED",
+      "functionId": "MFG-006",
+      "description": "A temporary SQLite abort during updateManufacturingOrder may leave the cached order changed because the method mutates its in-memory order before the durable transaction; authored atomicity test is unexecuted."
+    }
+  ],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "repairProvenance": {
+    "workerHead": "3eac641ef5503aabfb5a5be45fbf4ea002219a15",
+    "previouslyRecordedTestCommit": "c4c5669e824766fd761907e32075eb4ad8658a0f",
+    "observedWorkerTestCommit": "c4c5669e824766fd761907e32075eb4ad8658a0f",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "withdrawnClaims": [
+    {
+      "claim": {
+        "functionId": "MFG-001",
+        "axis": "retry_idempotency",
+        "caseId": "AUD-T01C-W13-MFG-001-RETRY_IDEMPOTENCY",
+        "testPath": "test/runtime_audit_w13_retry_idempotency_test.dart",
+        "testDeclaration": "retrying the same BOM create request returns the same recipe without duplication",
+        "assertionEvidence": "The test repeats the same recipe-create payload and requires the same recipe ID and exactly one active recipe with that name.",
+        "independentExpectedBehavior": "Transport replay of one BOM creation is one logical create and must not persist a second recipe identity.",
+        "fixtureSetup": "SQLite-backed AppStore, seeded current catalog products and warehouses, and one identical business request submitted twice.",
+        "relatedRiskIds": []
+      },
+      "reason": "The unsupported equality probes were removed from the repair suite. Separate valid creates can have identical fields. Settle request identity or the approved dispatch boundary before asserting one result.",
+      "disposition": "BLOCKED"
+    },
+    {
+      "claim": {
+        "functionId": "MFG-005",
+        "axis": "retry_idempotency",
+        "caseId": "AUD-T01C-W13-MFG-005-RETRY_IDEMPOTENCY",
+        "testPath": "test/runtime_audit_w13_retry_idempotency_test.dart",
+        "testDeclaration": "retrying the same manufacturing start request returns one draft order",
+        "assertionEvidence": "The test repeats the same start payload and requires the same order ID and exactly one matching draft order.",
+        "independentExpectedBehavior": "Transport replay of one start request is one logical order and must not create duplicate draft orders.",
+        "fixtureSetup": "SQLite-backed AppStore, seeded current catalog products and warehouses, and one identical business request submitted twice.",
+        "relatedRiskIds": []
+      },
+      "reason": "The unsupported equality probes were removed from the repair suite. Separate valid creates can have identical fields. Settle request identity or the approved dispatch boundary before asserting one result.",
+      "disposition": "BLOCKED"
+    }
+  ],
+  "writtenPairCount": 100,
+  "remainingPairCount": 2
+}

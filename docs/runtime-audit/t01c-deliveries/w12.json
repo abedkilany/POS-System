@@ -1,0 +1,2326 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W12",
+  "managerId": "M02",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "INV-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "normal"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "sync"
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "restart"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "AUX-064",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-AUX-064-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart`, the test asserts that two concurrent invocations converge on one completed marker and preserve journal entry count.",
+      "independentExpectedBehavior": "For the isolated fixture, two concurrent invocations converge on one completed marker and preserve journal entry count.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 26,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-AUX-064-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-023 marker write failure is atomic and the migration can retry",
+      "assertionEvidence": "In `AUD-T01C-W12-023 marker write failure is atomic and the migration can retry`, the test asserts that an injected marker write failure leaves no marker and retry completes after the trigger is removed.",
+      "independentExpectedBehavior": "For the isolated fixture, an injected marker write failure leaves no marker and retry completes after the trigger is removed.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 62,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W12-AUX-064-NORMAL",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart`, the test asserts that the zero-balance migration records completion without creating a journal entry.",
+      "independentExpectedBehavior": "For the isolated fixture, the zero-balance migration records completion without creating a journal entry.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 26,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-AUX-064-RESTART",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart`, the test asserts that after reopening the database, the completed marker remains and a subsequent call is a no-op.",
+      "independentExpectedBehavior": "For the isolated fixture, after reopening the database, the completed marker remains and a subsequent call is a no-op.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 26,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-AUX-064-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-023 marker write failure is atomic and the migration can retry",
+      "assertionEvidence": "In `AUD-T01C-W12-023 marker write failure is atomic and the migration can retry`, the test asserts that a repeated invocation leaves one completed marker and no duplicate journal entries.",
+      "independentExpectedBehavior": "For the isolated fixture, a repeated invocation leaves one completed marker and no duplicate journal entries.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore and direct accounting_settings and journal_entries queries; the database marker is reset before the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 62,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-064",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-AUX-064-REVERSAL",
+      "testPath": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "testDeclaration": "AUD-T01C-W12-027 reclassification journal can be reversed without changing physical inventory",
+      "assertionEvidence": "The test `AUD-T01C-W12-027 reclassification journal can be reversed without changing physical inventory` asserts that the posted inventory classification reclassification can be reversed, and the reversal entry is linked to the original while physical units remain unchanged.",
+      "independentExpectedBehavior": "For the fixed inventory and GL values, the posted inventory classification reclassification can be reversed, and the reversal entry is linked to the original while physical units remain unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore with five physical units valued at two each, one explicit general-inventory opening journal, and direct journal-link and warehouse-balance queries.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 93,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-AUX-072-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+      "assertionEvidence": "The test `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry` asserts that simultaneous backfill calls preserve one adjustment and the independently derived warehouse quantity.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry`, simultaneous backfill calls preserve one adjustment and the independently derived warehouse quantity.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 54,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-AUX-072-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried",
+      "assertionEvidence": "The test `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried` asserts that an injected adjustment-table failure rolls back the warehouse row and leaves the marker unset.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried`, an injected adjustment-table failure rolls back the warehouse row and leaves the marker unset.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 95,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-AUX-072-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker",
+      "assertionEvidence": "The test `AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker` asserts that without the retired stock column, backfill records a done marker and creates no inventory rows.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-021 missing legacy stock column records a completed no-op marker`, without the retired stock column, backfill records a done marker and creates no inventory rows.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 137,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-AUX-072-RESTART",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+      "assertionEvidence": "The test `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry` asserts that after reopening the file-backed SQLite database, the nine-unit warehouse balance and single adjustment remain.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry`, after reopening the file-backed SQLite database, the nine-unit warehouse balance and single adjustment remain.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 54,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-AUX-072-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_migrations_test.dart",
+      "testDeclaration": "AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried",
+      "assertionEvidence": "The test `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried` asserts that concurrent and subsequent retries leave one migration adjustment and one reconciliation row.",
+      "independentExpectedBehavior": "For the fixture in `AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried`, concurrent and subsequent retries leave one migration adjustment and one reconciliation row.",
+      "fixtureSetup": "Isolated SQLite database with an explicit legacy products.stock value, marker key, and direct repository reads for resulting warehouse, adjustment, and reconciliation rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 95,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-012",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV012-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-001 count session snapshots only persisted warehouse stock",
+      "assertionEvidence": "The denied create is followed by a direct active-row count of zero; the later permitted create persists its session.",
+      "independentExpectedBehavior": "A rejected create must not leave a durable count row.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 59,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV012-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-001 count session snapshots only persisted warehouse stock",
+      "assertionEvidence": "A denied session create throws and leaves zero active count rows for the warehouse.",
+      "independentExpectedBehavior": "A user without count-management permission cannot create a count session.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 59,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV012-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-001 count session snapshots only persisted warehouse stock",
+      "assertionEvidence": "In `AUD-T01C-W12-001 count session snapshots only persisted warehouse stock`, the test checks that the relevant persisted result is read again after constructing a fresh AppStore.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-001 count session snapshots only persisted warehouse stock, the relevant persisted result is read again after constructing a fresh AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 59,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV013-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "In `AUD-T01C-W12-002 count line rejects negative and unknown products atomically`, the test checks that the operation updates or preserves the related inventory and accounting/traceability state.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-002 count line rejects negative and unknown products atomically, the operation updates or preserves the related inventory and accounting/traceability state.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 141,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV013-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "In `AUD-T01C-W12-002 count line rejects negative and unknown products atomically`, the test checks that a failed operation leaves persisted business state unchanged.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-002 count line rejects negative and unknown products atomically, a failed operation leaves persisted business state unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 141,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV013-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "Negative counted quantity and an absent product both throw, and SQLite still shows the target line uncounted.",
+      "independentExpectedBehavior": "Count quantity must be nonnegative and the product must belong to the session.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 141,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV013-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "An empty-permission user is denied the line update; a fresh store read shows the line is still uncounted.",
+      "independentExpectedBehavior": "A user without count permission cannot mutate the line.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 141,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV013-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "The test reads the persisted count payload after invalid and denied writes and checks the target counted state.",
+      "independentExpectedBehavior": "Only a valid permitted write may change the persisted count line.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 141,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-013",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV013-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
+      "assertionEvidence": "In `AUD-T01C-W12-002 count line rejects negative and unknown products atomically`, the test checks that the relevant persisted result is read again after constructing a fresh AppStore.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-002 count line rejects negative and unknown products atomically, the relevant persisted result is read again after constructing a fresh AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 141,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV014-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "Concurrent reset requests both finish and the persisted line is uncounted.",
+      "independentExpectedBehavior": "Concurrent duplicate resets converge on the reset state.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV014-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "In `AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite`, the test checks that the operation updates or preserves the related inventory and accounting/traceability state.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite, the operation updates or preserves the related inventory and accounting/traceability state.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV014-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "The reset session remains open and has a fully cleared line.",
+      "independentExpectedBehavior": "A reset must leave the count session internally consistent.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV014-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "In `AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite`, the test checks that invalid identifiers or values are rejected before persisted state changes.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite, invalid identifiers or values are rejected before persisted state changes.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV014-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "In `AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite`, the test checks that a user without the required capability is denied and the protected state is unchanged.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite, a user without the required capability is denied and the protected state is unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV014-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "After reset, a BusinessSqliteStore read returns the line with null counted quantity.",
+      "independentExpectedBehavior": "Reset must clear the durable counted value.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV014-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "In `AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite`, the test checks that the relevant persisted result is read again after constructing a fresh AppStore.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite, the relevant persisted result is read again after constructing a fresh AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-014",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV014-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "assertionEvidence": "Two reset requests complete and leave the line uncounted with null counted quantity.",
+      "independentExpectedBehavior": "Repeating a reset is harmless.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-015",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV015-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-004 approval posts counted stock and accounting once",
+      "assertionEvidence": "In `AUD-T01C-W12-004 approval posts counted stock and accounting once`, the test checks that the relevant persisted result is read again after constructing a fresh AppStore.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-004 approval posts counted stock and accounting once, the relevant persisted result is read again after constructing a fresh AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 346,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV016-CALCULATION",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "Reversal restores the balance from five to the explicitly recorded pre-count quantity of eight.",
+      "independentExpectedBehavior": "Reversal must restore the prior quantity of eight.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 682,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV016-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "In `AUD-T01C-W12-009 reversing an approved count restores the previous quantity once`, the test checks that simultaneous operations preserve conservation and reject stale/conflicting writes.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-009 reversing an approved count restores the previous quantity once, simultaneous operations preserve conservation and reject stale/conflicting writes.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 682,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV016-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "The denied reversal leaves balance five and creates no reversal movement.",
+      "independentExpectedBehavior": "A rejected reversal must not partially restore stock.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 682,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV016-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "Reversing an open unapproved count throws and does not create reversal movements.",
+      "independentExpectedBehavior": "Only an approved count can be reversed.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 682,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV016-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "A user without count permission is denied reversal and stock remains at the approved quantity.",
+      "independentExpectedBehavior": "Count reversal requires count-management permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 682,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV016-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "In `AUD-T01C-W12-009 reversing an approved count restores the previous quantity once`, the test checks that the relevant persisted result is read again after constructing a fresh AppStore.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-009 reversing an approved count restores the previous quantity once, the relevant persisted result is read again after constructing a fresh AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 682,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV016-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "The second reversal call leaves exactly one reversal movement.",
+      "independentExpectedBehavior": "Repeating reversal must not apply the quantity twice.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 682,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-016",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W12-INV016-SYNC",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "assertionEvidence": "The persisted event log contains count-session sync events after successful reversal.",
+      "independentExpectedBehavior": "The reversal state change must be represented in the durable sync event log.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 682,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV017-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart`, the test checks that a failed operation leaves persisted business state unchanged.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart, a failed operation leaves persisted business state unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1012,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV017-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart`, the test checks that a user without the required capability is denied and the protected state is unchanged.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart, a user without the required capability is denied and the protected state is unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1012,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV017-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart`, the test checks that the relevant persisted result is read again after constructing a fresh AppStore.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart, the relevant persisted result is read again after constructing a fresh AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1012,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-017",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV017-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "assertionEvidence": "In `AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart`, the test checks that replaying the operation does not duplicate its durable effects.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart, replaying the operation does not duplicate its durable effects.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1012,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV018-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-017 concurrent transfer orders conserve both warehouse totals",
+      "assertionEvidence": "In `AUD-T01C-W12-017 concurrent transfer orders conserve both warehouse totals`, the test checks that simultaneous operations preserve conservation and reject stale/conflicting writes.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-017 concurrent transfer orders conserve both warehouse totals, simultaneous operations preserve conservation and reject stale/conflicting writes.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1078,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV018-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-006 transfer order moves each batch once and remains traceable",
+      "assertionEvidence": "Four units leave the source and arrive at the destination; the incoming batch trace contains this transfer order reference.",
+      "independentExpectedBehavior": "The transfer order, balances, movements, and trace must identify the same four units and order.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 468,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV018-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-008 transfer order validates permissions and unique lines",
+      "assertionEvidence": "A no-permission user is denied order creation; source and destination quantities remain unchanged.",
+      "independentExpectedBehavior": "Transfer-order creation requires warehouse-management permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 601,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV018-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-011 transfer edit optimistic race accepts one version only",
+      "assertionEvidence": "In `AUD-T01C-W12-011 transfer edit optimistic race accepts one version only`, the test checks that the relevant persisted result is read again after constructing a fresh AppStore.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-011 transfer edit optimistic race accepts one version only, the relevant persisted result is read again after constructing a fresh AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 937,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV018-REVERSAL",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "In `AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version`, the test checks that the compensating action restores the pre-operation business state exactly once.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version, the compensating action restores the pre-operation business state exactly once.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-018",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W12-INV018-SYNC",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-006 transfer order moves each batch once and remains traceable",
+      "assertionEvidence": "The transfer creation publishes one matching pending create record with source and destination IDs, product and four base units. Closing or editing a transfer is outside this witness.",
+      "independentExpectedBehavior": "A created warehouse transfer remains represented in the pending sync state with paired stock records.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 468,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV019-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 concurrent individual transfers persist separate destinations",
+      "assertionEvidence": "In `AUD-T01C-W12-018 concurrent individual transfers persist separate destinations`, the test checks that simultaneous operations preserve conservation and reject stale/conflicting writes.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-018 concurrent individual transfers persist separate destinations, simultaneous operations preserve conservation and reject stale/conflicting writes.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1122,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV019-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically",
+      "assertionEvidence": "The test `AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically` asserts that a rejected negative transfer quantity leaves source and destination balances unchanged and writes no transfer movements.",
+      "independentExpectedBehavior": "For the stated fixture, a rejected negative transfer quantity leaves source and destination balances unchanged and writes no transfer movements.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit warehouse balances and a uniquely identified transfer order; direct balance, row, and public history reads are compared.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1197,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV019-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically",
+      "assertionEvidence": "The test `AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically` asserts that a user without warehouse-management permission cannot transfer stock.",
+      "independentExpectedBehavior": "For the stated fixture, a user without warehouse-management permission cannot transfer stock.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit warehouse balances and a uniquely identified transfer order; direct balance, row, and public history reads are compared.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1197,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-019",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV019-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 concurrent individual transfers persist separate destinations",
+      "assertionEvidence": "In `AUD-T01C-W12-018 concurrent individual transfers persist separate destinations`, the test checks that the relevant persisted result is read again after constructing a fresh AppStore.",
+      "independentExpectedBehavior": "For AUD-T01C-W12-018 concurrent individual transfers persist separate destinations, the relevant persisted result is read again after constructing a fresh AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore fixture with explicit W12 quantities; the test checks resulting durable state through the public interface and direct SQLite reads as applicable.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1122,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV020-CALCULATION",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "Twelve source units with a revised five-unit dispatch yield source seven and destination five.",
+      "independentExpectedBehavior": "The revised balances are 12 minus 5 and 5.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV020-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-011 transfer edit optimistic race accepts one version only",
+      "assertionEvidence": "Two edits using the same version produce one success, one failure, and a single version increment.",
+      "independentExpectedBehavior": "Only one edit may commit against the same order version.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 937,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV020-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "The order line and source/destination balances agree on five transferred units.",
+      "independentExpectedBehavior": "Transfer document edits and inventory movements must stay consistent.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W12-INV020-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "Invalid and denied edits leave the accepted version and both stock balances intact.",
+      "independentExpectedBehavior": "A failed edit must roll back document and inventory changes together.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV020-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "An edit containing zero quantity throws ArgumentError.",
+      "independentExpectedBehavior": "A transfer edit cannot contain a zero-quantity line.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W12-INV020-NORMAL",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "The accepted edit increments the order version and replaces its quantity with five.",
+      "independentExpectedBehavior": "A valid edit stores a five-unit transfer.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV020-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "A no-permission user is denied editing and balances remain seven and five.",
+      "independentExpectedBehavior": "A denied transfer edit cannot change the order or stock.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV020-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "A direct SQLite read returns the updated transfer row and version.",
+      "independentExpectedBehavior": "The edit must update the persisted transfer, not only memory.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV020-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-011 transfer edit optimistic race accepts one version only",
+      "assertionEvidence": "A newly initialized AppStore reloads the edited version and the winner quantity from SQLite.",
+      "independentExpectedBehavior": "A committed transfer revision survives AppStore recreation.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 937,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV020-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "Retrying with the previous version is rejected and leaves the accepted edit intact.",
+      "independentExpectedBehavior": "A stale retry cannot apply the transfer edit twice.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV020-REVERSAL",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "The prior transfer movement group has persisted reversal rows before the replacement version.",
+      "independentExpectedBehavior": "Editing a posted transfer reverses the prior operational effect.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-020",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W12-INV020-SYNC",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "assertionEvidence": "Exactly one posted_edit sync event is persisted for the edited order id.",
+      "independentExpectedBehavior": "A committed transfer edit produces a durable sync event.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, deterministic W12 products and warehouses, explicit starting quantities; direct SQLite reads verify persisted outcomes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV021-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "An unknown product and warehouse pair returns zero persisted units.",
+      "independentExpectedBehavior": "A nonexistent stock identity has a zero warehouse balance.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 136,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-021",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV021-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "The Warehouses tab omits the create-warehouse action for a user without warehouse-management permission.",
+      "independentExpectedBehavior": "Warehouse balances and management actions are hidden from a user lacking warehouse access.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 136,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV022-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-015 transfer history is bounded and reads persisted order rows",
+      "assertionEvidence": "A negative requested history limit is clamped to the minimum result window and returns the sole matching order.",
+      "independentExpectedBehavior": "A malformed negative page limit must not produce an unbounded history result.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 230,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV022-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that the transfer page exposes no history or edit fields without warehouse-management permission.",
+      "independentExpectedBehavior": "For the stated fixture, the transfer page exposes no history or edit fields without warehouse-management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit warehouse balances and a uniquely identified transfer order; direct balance, row, and public history reads are compared.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV022-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-015 transfer history is bounded and reads persisted order rows",
+      "assertionEvidence": "The history API returns the created order id and one-unit line, and a direct SQLite query finds that durable row.",
+      "independentExpectedBehavior": "Transfer history must read the persisted document and its stored line quantity.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 230,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-022",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV022-RESTART",
+      "testPath": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "testDeclaration": "AUD-T01C-W12-006 transfer order moves each batch once and remains traceable",
+      "assertionEvidence": "The test `AUD-T01C-W12-006 transfer order moves each batch once and remains traceable` asserts that the created transfer order remains in recent history after reopening the AppStore.",
+      "independentExpectedBehavior": "For the stated fixture, the created transfer order remains in recent history after reopening the AppStore.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit warehouse balances and a uniquely identified transfer order; direct balance, row, and public history reads are compared.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 468,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV023-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "assertionEvidence": "The traced incoming batch has a destination balance of two, one root batch, and at least two paired transfer movements.",
+      "independentExpectedBehavior": "A two-unit incoming batch must report the destination balance as two and retain its two warehouse movement legs.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV023-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "assertionEvidence": "The batch trace references the transfer order id from the transfer-in/out stock movements.",
+      "independentExpectedBehavior": "A transfer batch trace must point to the warehouse-transfer document that moved it.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV023-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "assertionEvidence": "Empty batch id and maxDepth 33 are both rejected with ArgumentError before a trace is returned.",
+      "independentExpectedBehavior": "A trace request requires a nonempty batch id and depth within the supported 0–32 range.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-023",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV023-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "assertionEvidence": "A user without inventory-movement read permission is denied before batch details are returned.",
+      "independentExpectedBehavior": "Batch trace data requires inventory-movement read permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 55,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV024-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "For a valid two-unit transfer the audit reports healthy, zero issues, and a persisted movement count; after a one-unit mismatch it reports an issue.",
+      "independentExpectedBehavior": "Equal two-unit transfer legs reconcile; an outgoing two and incoming one do not.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 136,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV024-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "After changing the incoming transfer movement from two units to one, the audit reports warehouse_transfer_traceability_mismatch.",
+      "independentExpectedBehavior": "A transfer whose incoming and outgoing quantities differ must be flagged as a traceability integrity issue.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 136,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-024",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV024-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "assertionEvidence": "An empty-permission session is denied the integrity audit call.",
+      "independentExpectedBehavior": "Traceability integrity details require inventory-movement read permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore, one product, two warehouses, explicitly seeded quantity, and a persisted two-unit transfer. Traceability mismatch is introduced only by direct SQLite fixture mutation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 136,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV025-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "assertionEvidence": "The test `AUD-T01C-W12-024 warehouse inventory report builds without changing stock` asserts that concurrent report builds return valid PDF documents and do not mutate stock.",
+      "independentExpectedBehavior": "For the fixed print fixture, concurrent report builds return valid PDF documents and do not mutate stock.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 30,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV025-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "assertionEvidence": "The test `AUD-T01C-W12-024 warehouse inventory report builds without changing stock` asserts that the inventory PDF builder returns a valid PDF header for a report with no rows.",
+      "independentExpectedBehavior": "For the fixed print fixture, the inventory PDF builder returns a valid PDF header for a report with no rows.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 30,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV025-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "assertionEvidence": "The test `AUD-T01C-W12-024 warehouse inventory report builds without changing stock` asserts that the warehouse print action is absent when only general inventory-view permission is granted.",
+      "independentExpectedBehavior": "For the fixed print fixture, the warehouse print action is absent when only general inventory-view permission is granted.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 30,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-025",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV025-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "assertionEvidence": "The test `AUD-T01C-W12-024 warehouse inventory report builds without changing stock` asserts that repeated PDF generation does not add stock movements.",
+      "independentExpectedBehavior": "For the fixed print fixture, repeated PDF generation does not add stock movements.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 30,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV026-CALCULATION",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that the independently folded base quantity for the order is three units.",
+      "independentExpectedBehavior": "For the fixed print fixture, the independently folded base quantity for the order is three units.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 109,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV026-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that concurrent PDF generation returns valid documents without extra rows.",
+      "independentExpectedBehavior": "For the fixed print fixture, concurrent PDF generation returns valid documents without extra rows.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 109,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV026-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that printing leaves the transfer document and its source/destination stock effects intact.",
+      "independentExpectedBehavior": "For the fixed print fixture, printing leaves the transfer document and its source/destination stock effects intact.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 109,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV026-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that an empty transfer document still produces a valid printable PDF.",
+      "independentExpectedBehavior": "For the fixed print fixture, an empty transfer document still produces a valid printable PDF.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 109,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV026-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that the transfer-print flow is only reachable through the warehouse-management-gated transfer page.",
+      "independentExpectedBehavior": "For the fixed print fixture, the transfer-print flow is only reachable through the warehouse-management-gated transfer page.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 109,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV026-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that PDF generation leaves persisted order and movement row counts unchanged.",
+      "independentExpectedBehavior": "For the fixed print fixture, PDF generation leaves persisted order and movement row counts unchanged.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 109,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV026-RESTART",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that a PDF can be generated from the transfer order reloaded after AppStore restart.",
+      "independentExpectedBehavior": "For the fixed print fixture, a PDF can be generated from the transfer order reloaded after AppStore restart.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 109,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-026",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV026-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_printing_test.dart",
+      "testDeclaration": "AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart",
+      "assertionEvidence": "The test `AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart` asserts that repeated PDF generation leaves the original order count unchanged.",
+      "independentExpectedBehavior": "For the fixed print fixture, repeated PDF generation leaves the original order count unchanged.",
+      "fixtureSetup": "SQLite-backed store with known inventory and transfer quantities; PDF bytes are checked for the PDF signature while persisted rows and balances are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 109,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV027-CALCULATION",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that the export row preserves the independently expected four-unit batch quantity.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, the export row preserves the independently expected four-unit batch quantity.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 24,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W12-INV027-CONCURRENCY",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that two concurrent exports produce complete matching CSV contents in separate files.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, two concurrent exports produce complete matching CSV contents in separate files.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 24,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV027-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that the exported row carries the product, supplier batch, and warehouse values read from the batch report.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, the exported row carries the product, supplier batch, and warehouse values read from the batch report.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 24,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV027-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that exporting an empty batch list is rejected before a file can be written.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, exporting an empty batch list is rejected before a file can be written.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 24,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV027-RESTART",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that the persisted expiry batch is readable from the export source after AppStore restart.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, the persisted expiry batch is readable from the export source after AppStore restart.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 24,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-027",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W12-INV027-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w12_expiry_export_test.dart",
+      "testDeclaration": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "assertionEvidence": "The test `AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows` asserts that re-exporting the same read model produces identical CSV content.",
+      "independentExpectedBehavior": "For the explicit four-unit expiry fixture, re-exporting the same read model produces identical CSV content.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product and batch; export calls save to three isolated temporary CSV paths through the picker method-channel fixture.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 24,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV028-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "assertionEvidence": "The test `AUD-T01C-W12-017 movement history denies access and filters persisted adjustments` asserts that the stored two-unit adjustment is displayed with the independently expected positive quantity.",
+      "independentExpectedBehavior": "For the fixed fixture, the stored two-unit adjustment is displayed with the independently expected positive quantity.",
+      "fixtureSetup": "SQLite-backed AppStore containing one explicit two-unit adjustment and a session switched between denied and movement-read roles.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 275,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV028-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "assertionEvidence": "The test `AUD-T01C-W12-017 movement history denies access and filters persisted adjustments` asserts that an unmatched search query returns no movement rows.",
+      "independentExpectedBehavior": "For the fixed fixture, an unmatched search query returns no movement rows.",
+      "fixtureSetup": "SQLite-backed AppStore containing one explicit two-unit adjustment and a session switched between denied and movement-read roles.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 275,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-028",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV028-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "assertionEvidence": "The test `AUD-T01C-W12-017 movement history denies access and filters persisted adjustments` asserts that a user without movement-view permission sees no history search controls or movement rows.",
+      "independentExpectedBehavior": "For the fixed fixture, a user without movement-view permission sees no history search controls or movement rows.",
+      "fixtureSetup": "SQLite-backed AppStore containing one explicit two-unit adjustment and a session switched between denied and movement-read roles.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 275,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV029-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity",
+      "assertionEvidence": "The test `AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity` asserts that the persisted four-unit batch is displayed as quantity four.",
+      "independentExpectedBehavior": "For the explicit batch fixture, the persisted four-unit batch is displayed as quantity four.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product, one warehouse, and a batch inserted via BatchInventoryService; direct SQLite reads assert rejected and accepted rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 332,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV029-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity",
+      "assertionEvidence": "The test `AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity` asserts that the batch report joins its persisted batch, warehouse balance, and catalog product.",
+      "independentExpectedBehavior": "For the explicit batch fixture, the batch report joins its persisted batch, warehouse balance, and catalog product.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product, one warehouse, and a batch inserted via BatchInventoryService; direct SQLite reads assert rejected and accepted rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 332,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV029-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity",
+      "assertionEvidence": "The test `AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity` asserts that an allocation whose quantities do not equal the expected receipt is rejected without creating a batch row.",
+      "independentExpectedBehavior": "For the explicit batch fixture, an allocation whose quantities do not equal the expected receipt is rejected without creating a batch row.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product, one warehouse, and a batch inserted via BatchInventoryService; direct SQLite reads assert rejected and accepted rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 332,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-029",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV029-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity",
+      "assertionEvidence": "The test `AUD-T01C-W12-018 unified batch view enforces inventory access and shows persisted quantity` asserts that a session without inventory-view permission cannot see batch information.",
+      "independentExpectedBehavior": "For the explicit batch fixture, a session without inventory-view permission cannot see batch information.",
+      "fixtureSetup": "SQLite-backed AppStore with one expiry-tracked product, one warehouse, and a batch inserted via BatchInventoryService; direct SQLite reads assert rejected and accepted rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 332,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV030-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the displayed transfer total follows the entered quantity against known fixture balances.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the displayed transfer total follows the entered quantity against known fixture balances.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV030-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer draft remains separate from durable warehouse stock and transfer documents.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer draft remains separate from durable warehouse stock and transfer documents.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W12-INV030-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that a quantity above the fixture’s available stock is rejected without persisting a transfer order.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that a quantity above the fixture’s available stock is rejected without persisting a transfer order.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV030-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV030-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that direct SQLite row counts confirm the draft did not create a durable order.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that direct SQLite row counts confirm the draft did not create a durable order.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV030-RESTART",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "independentExpectedBehavior": "After restart, transient transfer draft state is empty and persisted warehouse balances remain unchanged; a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "fixtureSetup": "SQLite-backed AppStore with a known source balance, one draft line, and a changed draft quantity before a fresh AppStore is initialized.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-030",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV030-REVERSAL",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that removing the draft item returns the displayed total and line count to zero without changing persisted stock.",
+      "independentExpectedBehavior": "For the given fixture, removing the draft item returns the displayed total and line count to zero without changing persisted stock.",
+      "fixtureSetup": "Permission-switched SQLite-backed AppStore with a known source balance and an in-memory transfer draft; direct reads confirm persisted stock remains unchanged.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV031-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that the empty draft has a zero total after the selected line is removed.",
+      "independentExpectedBehavior": "For the given fixture, the empty draft has a zero total after the selected line is removed.",
+      "fixtureSetup": "Permission-switched SQLite-backed AppStore with a known source balance and an in-memory transfer draft; direct reads confirm persisted stock remains unchanged.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W12-INV031-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer draft remains separate from durable warehouse stock and transfer documents.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer draft remains separate from durable warehouse stock and transfer documents.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV031-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W12-INV031-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that direct SQLite row counts confirm the draft did not create a durable order.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that direct SQLite row counts confirm the draft did not create a durable order.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV031-RESTART",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "independentExpectedBehavior": "After restart, transient transfer draft state is empty and persisted warehouse balances remain unchanged; a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "fixtureSetup": "SQLite-backed AppStore with a known source balance, one draft line, and a changed draft quantity before a fresh AppStore is initialized.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV031-REVERSAL",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that removing a draft line returns its visible line count and total to zero while stock remains unchanged.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that removing a draft line returns its visible line count and total to zero while stock remains unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W12-INV032-CALCULATION",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the displayed transfer total follows the entered quantity against known fixture balances.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the displayed transfer total follows the entered quantity against known fixture balances.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W12-INV032-PERMISSIONS",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that the transfer page hides its editing controls when warehouse management permission is absent.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W12-INV032-RESTART",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "The test `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated` asserts that a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "independentExpectedBehavior": "After restart, transient transfer draft state is empty and persisted warehouse balances remain unchanged; a transfer draft with its line and edited quantity is discarded after constructing a new AppStore, while no transfer document or stock movement is persisted.",
+      "fixtureSetup": "SQLite-backed AppStore with a known source balance, one draft line, and a changed draft quantity before a fresh AppStore is initialized.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "INV-032",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W12-INV032-REVERSAL",
+      "testPath": "test/runtime_audit_w12_traceability_test.dart",
+      "testDeclaration": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "assertionEvidence": "In `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the test asserts that removing a draft line returns its visible line count and total to zero while stock remains unchanged.",
+      "independentExpectedBehavior": "For `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`, the expected behavior is that removing a draft line returns its visible line count and total to zero while stock remains unchanged.",
+      "fixtureSetup": "SQLite-backed AppStore with explicit W12 product quantity and warehouses; the widget is exercised with permission states and durable rows are queried directly.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 433,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "AUX-064",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "invalid_boundary"
+    }
+  ],
+  "potentialDefects": [
+    {
+      "functionId": "AUX-064",
+      "axis": "sync",
+      "status": "REMAINING_CONTRACT_UNSPECIFIED",
+      "blocker": "Startup invokes the migration and reconciliation, but the migration posting path exposes no sync event or queue call. The indexed obligation requires a sync boundary, yet it does not specify the expected remote payload/event or whether accounting audit rows are the sync source. A behavioral assertion would otherwise invent the contract.",
+      "evidence": [
+        "lib/data/app_store_startup_migrations.dart:111-120",
+        "lib/core/services/accounting_service_inventory_setup.dart:196-207",
+        "lib/core/services/accounting_service_inventory_setup.dart:333-361",
+        "lib/core/services/accounting_service_voucher_posting.dart:447-459",
+        "lib/core/services/accounting_service_accounting_helpers.dart:149-183"
+      ]
+    },
+    {
+      "functionId": "AUX-072",
+      "axis": "reversal",
+      "status": "REMAINING_NO_REVERSAL_ENTRY_POINT",
+      "blocker": "The backfill is a one-time startup conversion. Its repository exposes no reverse or compensation operation, and the adjustment table stores the applied delta without a reversal link/status. No owner-specified expected inverse operation or restoration policy exists in the reachable contract.",
+      "evidence": [
+        "lib/core/repositories/inventory_reconciliation_repository.dart:172-197",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:285-333",
+        "lib/core/storage/sqlite/ventio_drift_database_methods_03.dart:328-342",
+        "lib/core/services/local_database_service_impl_01.dart:205-214"
+      ]
+    },
+    {
+      "functionId": "INV-031",
+      "axis": "invalid_boundary",
+      "status": "REMAINING_NO_REACHABLE_INVALID_INPUT",
+      "blocker": "Removal is private UI state mutation invoked only for a currently rendered cart row. The user-facing flow cannot supply an index; no public API or documented behavior specifies how a stale/out-of-range index should be rejected or handled. Existing behavioral coverage verifies valid removal and restart reset only.",
+      "evidence": [
+        "lib/features/inventory/warehouse_transfer_page.dart:144-148",
+        "lib/features/inventory/warehouse_transfer_page.dart:561-624"
+      ]
+    }
+  ],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "repairProvenance": {
+    "workerHead": "8de78e446ff09645f46a15f537b5fea427a3b802",
+    "previouslyRecordedTestCommit": "39ae863",
+    "observedWorkerTestCommit": "39ae863fc0ec613fb0e46a846a5839b1775138f9",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "writtenPairCount": 118,
+  "remainingPairCount": 3
+}

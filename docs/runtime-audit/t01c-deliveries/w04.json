@@ -1,0 +1,2099 @@
+{
+  "schemaVersion": 1,
+  "workerId": "W04",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "CSH-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "CSH-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "ACC-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-008-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cash location retries with one code leave one location",
+      "assertionEvidence": "Two concurrent create requests using one code are expected to leave exactly one matching row.",
+      "independentExpectedBehavior": "Concurrent duplicate location setup should not persist multiple locations with the same code.",
+      "fixtureSetup": "Fresh SQLite; launch two identical createCashLocation calls and count matching cash_locations rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 780,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-008-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location creation with an invalid account leaves no partial row",
+      "assertionEvidence": "A nonexistent accounting account causes StateError and no row is stored for W04-BAD-LINK.",
+      "independentExpectedBehavior": "Invalid linked-account data must fail before a cash location is persisted.",
+      "fixtureSetup": "Fresh SQLite; call createCashLocation with absent account ID then count matching code rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 766,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-ACC-008-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A whitespace-only cash-location name throws ArgumentError; the valid location is then queryable by normalized code.",
+      "independentExpectedBehavior": "Cash location creation rejects an empty name and accepts a nonempty name.",
+      "fixtureSetup": "Fresh in-memory SQLite; call createCashLocation with blank name then a valid name and query normalized code.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-008-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location and opening metadata survive SQLite restart",
+      "assertionEvidence": "After reopening, W04-DURABLE remains with its $90 opening balance and the related journal entry is present.",
+      "independentExpectedBehavior": "A committed cash location and opening posting must remain durable after database restart.",
+      "fixtureSetup": "Temporary file-backed SQLite; create location and opening balance, close/reopen, and query location/journal.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-008-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cash location retries with one code leave one location",
+      "assertionEvidence": "Two identical create requests for W04-RETRY-DRAWER are expected to leave one row.",
+      "independentExpectedBehavior": "Retrying a location create with the same location code must not duplicate the location.",
+      "fixtureSetup": "Fresh SQLite; concurrently call createCashLocation twice with same type, code, name and account, then count rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 780,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-ACC-008-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-009-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent opening balance retries keep one journal reference",
+      "assertionEvidence": "After two simultaneous $18.50 opening attempts, SQL finds exactly one opening journal and location balance 18.50.",
+      "independentExpectedBehavior": "Concurrent attempts to initialize one location must not duplicate the opening journal or opening balance.",
+      "fixtureSetup": "Fresh SQLite and new location; concurrently call recordOpeningCashLocationBalance twice for same location, then query journal count and balance.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 249,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-009-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A zero opening amount throws ArgumentError and a pre-posting SQL query finds zero opening journal entries.",
+      "independentExpectedBehavior": "Rejecting invalid opening cash should not leave a journal or balance mutation.",
+      "fixtureSetup": "Fresh SQLite; create zero-balance location, attempt zero opening and query its opening-balance journal before valid posting.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-ACC-009-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "An opening amount of zero throws ArgumentError before any opening posting.",
+      "independentExpectedBehavior": "Opening balance must be strictly greater than zero.",
+      "fixtureSetup": "Fresh in-memory SQLite with a valid zero-balance cash location; attempt zero opening then post positive opening.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-009-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "The location balance and the two opening-balance journal lines are read from SQLite after service completion.",
+      "independentExpectedBehavior": "The opening cash operation should write both the new balance and its journal entry durably.",
+      "fixtureSetup": "Fresh in-memory SQLite; create a new cash location, post an opening balance, and query both affected tables.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-009-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location and opening metadata survive SQLite restart",
+      "assertionEvidence": "After reopening, the location balance is 90 and exactly one opening-balance journal entry remains.",
+      "independentExpectedBehavior": "A committed opening balance and journal must survive restart without duplication.",
+      "fixtureSetup": "Temporary file-backed SQLite; create location, post $90 opening balance, close/reopen and query balance/journal.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-009-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A second opening-balance call for the same location throws StateError; persisted balance remains 25.35 and the journal still has the original two balanced lines.",
+      "independentExpectedBehavior": "A location can have one opening-balance posting; retry must not duplicate initial cash.",
+      "fixtureSetup": "Fresh SQLite; create location, post $25.35 opening amount, repeat identical posting and query balance/journal.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-ACC-009-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-010-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent payment account creation retries keep one account record",
+      "assertionEvidence": "Two simultaneous identical create calls are asserted to leave one payment-account row and one active default.",
+      "independentExpectedBehavior": "Concurrent duplicate account setup should leave one active default and no duplicate account record.",
+      "fixtureSetup": "Fresh SQLite; launch two identical createPaymentAccount requests together and query persisted payment_accounts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1388,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-ACC-010-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "The payment account is stored with account_id acc_cash and requested default flag 1.",
+      "independentExpectedBehavior": "Payment account setup should retain its linked accounting account identity.",
+      "fixtureSetup": "Fresh SQLite foundation; create payment account linked to acc_cash and read it back from payment_accounts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-010-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "The invalid linked account raises StateError and SQL finds zero matching payment-account rows.",
+      "independentExpectedBehavior": "Failed validation of a linked accounting account must not leave a partially created payment-account row.",
+      "fixtureSetup": "Fresh SQLite; call createPaymentAccount with nonexistent account ID, catch StateError and query the named row.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-ACC-010-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A payment-account create call with missing-account throws StateError and leaves zero matching rows.",
+      "independentExpectedBehavior": "Payment account metadata must not persist with a nonexistent accounting account link.",
+      "fixtureSetup": "Fresh SQLite; call createPaymentAccount with absent account ID and query payment_accounts by requested name.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-010-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location opening amount and payment account persist with linked accounts",
+      "assertionEvidence": "A SQL read of the created payment account returns account_id acc_cash and default flag 1.",
+      "independentExpectedBehavior": "Successful payment-account creation persists the account link and requested default selection.",
+      "fixtureSetup": "Fresh in-memory SQLite; create one default payment account linked to acc_cash and read it back.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 832,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-010-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash location and opening metadata survive SQLite restart",
+      "assertionEvidence": "After reopening, W04 durable card remains linked to acc_cash.",
+      "independentExpectedBehavior": "A committed payment account configuration must persist across database restart.",
+      "fixtureSetup": "Temporary file-backed SQLite; create linked payment account, close/reopen and query payment_accounts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 795,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-010-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent payment account creation retries keep one account record",
+      "assertionEvidence": "Two simultaneous identical requests are expected to leave one account row by name and one active default of type card.",
+      "independentExpectedBehavior": "A retried creation of one payment-account request should not create duplicates and should retain one default.",
+      "fixtureSetup": "Fresh SQLite; concurrently call createPaymentAccount twice with same name/type/account/default and query row and default counts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1388,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-ACC-010-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-011-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cheque create retries do not duplicate the cheque number",
+      "assertionEvidence": "After simultaneous creates, the SQL count for cheque number W04-REPLAY is asserted to equal one.",
+      "independentExpectedBehavior": "Concurrent duplicate creation requests should not leave duplicate cheques for one external cheque number.",
+      "fixtureSetup": "Fresh SQLite; submit two identical createCheque requests concurrently, then query the cheque table by number.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1052,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-ACC-011-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "The stored cheque links customer party type and cust-1 while preserving bank and due-date context in the same persisted entity.",
+      "independentExpectedBehavior": "Creating a customer cheque should preserve the customer identity on the cheque record.",
+      "fixtureSetup": "In-memory SQLite foundation; create one received cheque and read its persisted party fields.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 925,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-011-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "A zero cheque amount throws ArgumentError and SQL finds zero W04-BAD rows before a valid cheque is created.",
+      "independentExpectedBehavior": "Rejected cheque creation must not leave an invalid cheque row.",
+      "fixtureSetup": "Fresh SQLite; createCheques with amount zero, query row count by bad cheque number, then create a positive cheque.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 925,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-011-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque amount is rounded and party linkage persists with pending state",
+      "assertionEvidence": "A SQL read finds the accepted cheque with direction, party type/id, rounded amount and pending status.",
+      "independentExpectedBehavior": "Successful creation should persist the supplied party association and normalized money as a pending cheque.",
+      "fixtureSetup": "In-memory SQLite foundation; direct cheque service call and SQL query of the created cheque.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 925,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-011-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cheque status survives closing and reopening the SQLite database",
+      "assertionEvidence": "After closing and reopening the file-backed SQLite database, the cheque remains present with party cust-restart, amount 31.40 and pending status.",
+      "independentExpectedBehavior": "A created cheque must remain durably available after the database is reopened.",
+      "fixtureSetup": "Create a temporary file-backed SQLite database, initialize the foundation, insert one cheque through AccountingService, close, reopen and query the record.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 992,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-011-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cheque create retries do not duplicate the cheque number",
+      "assertionEvidence": "Two concurrent identical createCheque requests for W04-REPLAY are expected to leave one cheque row.",
+      "independentExpectedBehavior": "A retried cheque creation should not create duplicate business records for the same cheque number.",
+      "fixtureSetup": "Fresh SQLite; launch two identical AccountingService.createCheque requests together and count rows by cheque number.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1052,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-012-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "Two simultaneous settle attempts for one pending cheque leave it cleared; later bounce leaves state and notes unchanged.",
+      "independentExpectedBehavior": "Concurrent settlement requests should result in one stable cleared cheque state.",
+      "fixtureSetup": "Fresh SQLite; create one pending issued cheque, call settleCheque concurrently twice, then inspect status and notes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1068,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-012-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "After a cleared cheque receives a bounce request, status remains cleared and notes remain empty.",
+      "independentExpectedBehavior": "A disallowed transition from cleared state must leave the cheque unchanged.",
+      "fixtureSetup": "Fresh SQLite; create pending issued cheque, settle it, request bounce, then query status and notes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1068,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-012-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "After settleCheque, SQL reads cleared; a subsequent bounce request leaves status cleared and notes empty.",
+      "independentExpectedBehavior": "A pending cheque can become cleared once; later state transition requests for a non-pending cheque leave it unchanged.",
+      "fixtureSetup": "In-memory SQLite foundation; create issued cheque, settle it, attempt bounce, and query persisted status/notes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1068,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-012-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cleared and bounced cheque states survive SQLite reopen",
+      "assertionEvidence": "After reopening, the settled cheque remains cleared.",
+      "independentExpectedBehavior": "A committed cheque settlement must survive database restart as cleared.",
+      "fixtureSetup": "Temporary file-backed SQLite; create one pending issued cheque and one pending received cheque, settle and bounce them, close/reopen and query both rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1018,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-ACC-013-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "Concurrent bounce requests leave one bounced state with one reason marker, and a subsequent settlement call cannot change it.",
+      "independentExpectedBehavior": "Concurrent requests should not duplicate cheque state effects or allow a bounced cheque to become cleared.",
+      "fixtureSetup": "Fresh SQLite; create pending received cheque; issue two simultaneous bounce calls and then settle, query final row.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1068,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-ACC-013-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "After a bounced cheque receives a settlement request, status remains bounced and its recorded reason is preserved.",
+      "independentExpectedBehavior": "A disallowed transition from bounced state must not change status or remove reason.",
+      "fixtureSetup": "Fresh SQLite; create pending received cheque, bounce it, request settlement, then query status and notes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1068,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-ACC-013-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "After bounceCheque, SQL reads bounced and the reason; a subsequent settle request preserves bounced status.",
+      "independentExpectedBehavior": "A pending cheque can become bounced once with its reason; later settle requests leave it unchanged.",
+      "fixtureSetup": "In-memory SQLite foundation; create received cheque, bounce it, attempt settle, and query persisted status/notes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1068,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-ACC-013-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cleared and bounced cheque states survive SQLite reopen",
+      "assertionEvidence": "After reopening, the bounced cheque remains bounced and retains its NSF reason.",
+      "independentExpectedBehavior": "A committed cheque bounce must survive database restart with its recorded reason.",
+      "fixtureSetup": "Temporary file-backed SQLite; create one pending issued cheque and one pending received cheque, settle and bounce them, close/reopen and query both rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1018,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-ACC-013-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "settled or bounced cheques cannot transition twice",
+      "assertionEvidence": "Two bounce requests for the same pending cheque result in bounced status and exactly one occurrence of the reason text.",
+      "independentExpectedBehavior": "Repeating a bounce operation should not duplicate the appended reason.",
+      "fixtureSetup": "Fresh SQLite; create one pending received cheque, concurrently bounce with same reason and inspect notes/status.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1068,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-AUX-018-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven report records migration of an empty database",
+      "assertionEvidence": "The migration report returns zero legacy receipts, zero legacy payments and zero created ledger rows without errors.",
+      "independentExpectedBehavior": "An empty legacy dataset has zero payment rows to migrate and therefore zero new ledger movements.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite with no legacy payments; run CashPhase7MigrationService and inspect its report.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1406,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-AUX-018-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven migration replays legacy cash once",
+      "assertionEvidence": "Two migration runs launched together plus a subsequent run leave exactly one receipt voucher and ledger row; live location balance remains 321.",
+      "independentExpectedBehavior": "Concurrent and repeated migration attempts should materialize a legacy payment once and not alter live cash.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite with one default active cash drawer and one legacy $50 customer paymentReceived row; launch two migration runs together, then run once more and query vouchers, cash ledger and live balance.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1325,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-AUX-018-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "phase seven missing cash location blocks receipt migration atomically",
+      "assertionEvidence": "Migration reports a blocking missing cash location and run status blocked; no receipt voucher or cash-ledger row for the legacy receipt is inserted.",
+      "independentExpectedBehavior": "Without a resolvable cash location, migration must stop before partially materializing a receipt or cash movement.",
+      "fixtureSetup": "Fresh SQLite containing one legacy cash receipt account_transaction but no cash location; run CashPhase7MigrationService and query run, voucher and ledger tables.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1295,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-AUX-018-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven migration replays legacy cash once",
+      "assertionEvidence": "After two concurrent migration runs, SQLite is closed/reopened; a subsequent run creates zero vouchers/ledger rows, and one voucher/ledger row and original $321 live cash balance remain.",
+      "independentExpectedBehavior": "Migration results and the no-double-movement guarantee persist across restart; replay after reopening should not duplicate historical cash.",
+      "fixtureSetup": "Temporary file-backed SQLite with one default cash location at $321 and one $50 legacy receipt; run migration concurrently, reopen database, rerun, then query voucher, ledger and balance.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1325,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-AUX-018-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven migration replays legacy cash once",
+      "assertionEvidence": "A later migration report contains zero created vouchers and ledger rows; only one receipt voucher and one ledger row exist and location balance remains 321.",
+      "independentExpectedBehavior": "Rerunning migration should not duplicate the legacy receipt or move historical cash again.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite with one default active cash drawer and one legacy $50 customer paymentReceived row; launch two migration runs together, then run once more and query vouchers, cash ledger and live balance.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1325,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W04-AUX-018-REVERSAL",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash phase seven migration replays legacy cash once",
+      "assertionEvidence": "After migration survives restart, reversing the created receipt voucher returns one, marks it reversed and appends one opposite ledger row.",
+      "independentExpectedBehavior": "A migrated voucher should retain normal reversal behavior after migration and restart.",
+      "fixtureSetup": "File-backed SQLite with legacy receipt migration; restart, ensure no duplicate replay, reverse receipt_voucher and query voucher/ledger state.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1325,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-AUX-018-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "The full-store snapshot includes the receipt voucher created by migration from a legacy cash receipt.",
+      "independentExpectedBehavior": "Migrated voucher data should be present in the outbound snapshot with the corresponding cash/accounting state.",
+      "fixtureSetup": "Isolated SQLite AppStore with a default cash location and legacy paymentReceived transaction; run migration then export full-store snapshot and inspect receiptVouchers.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-AUX-071-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash materialization rerun preserves stable transaction count",
+      "assertionEvidence": "Two concurrent legacy ledger backfill calls and a later rerun leave exactly one RC-W04 cash-ledger row.",
+      "independentExpectedBehavior": "Concurrent or repeated compatibility materialization should not duplicate a legacy receipt movement.",
+      "fixtureSetup": "Fresh SQLite with one legacy paymentReceived account transaction and one cash location; concurrently run PaymentVoucherService.backfillLegacyCashLedger and count resulting rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1252,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-AUX-071-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash history backfill failure leaves no orphan ledger row",
+      "assertionEvidence": "Missing cash drawer causes compatibility backfill failure; no cash-ledger row for the source receipt is persisted.",
+      "independentExpectedBehavior": "Compatibility repair should fail atomically instead of creating an orphan ledger entry.",
+      "fixtureSetup": "Fresh SQLite with one legacy receipt and no cash locations; attempt PaymentVoucherService.backfillLegacyCashLedger and query ledger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1227,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-AUX-071-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash materialization rerun preserves stable transaction count",
+      "assertionEvidence": "After concurrent legacy history materialization, closing/reopening the file-backed database and rerunning leaves one visible history row.",
+      "independentExpectedBehavior": "Materialized legacy cash history should survive restart and remain idempotent.",
+      "fixtureSetup": "Temporary file-backed SQLite with one legacy receipt and drawer; backfill concurrently, reopen DB, rerun backfill and query history.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1252,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W04-AUX-071-REVERSAL",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "materialized legacy cash history can be reversed without moving live balance",
+      "assertionEvidence": "The reversal returns one, ledger contains original and opposite $11 movement, and the live drawer remains $100.",
+      "independentExpectedBehavior": "Reversing a historical cash-history row appends an inverse without moving already-posted live cash a second time.",
+      "fixtureSetup": "Fresh SQLite with $100 drawer and legacy $11 receipt row; materialize then reverse its legacy_account_transaction reference.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1196,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-CSH-001-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening funding posts linked cash transfer from vault",
+      "assertionEvidence": "Opens a drawer funded with 75 from a 200 vault. Independently observes 75 and 125 balances, 75 opening count, two linked ledger legs, and exactly one debit and credit for the separate mapped accounts.",
+      "independentExpectedBehavior": "Expected cash 100 minus counted cash 93 yields a shortage of 7, represented as counted-minus-expected difference -7.",
+      "fixtureSetup": "Fresh in-memory SQLite with one cash drawer and one open shift; query persisted expected/count/difference values.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 528,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-001-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent drawer open and close requests each commit one shift transition",
+      "assertionEvidence": "Exactly one of two concurrent opens succeeds, exactly one of two concurrent closes succeeds, and exactly one session row remains closed.",
+      "independentExpectedBehavior": "Concurrent requests must not create duplicate active sessions or commit the same close twice.",
+      "fixtureSetup": "Fresh in-memory SQLite with one cash location; launch two open operations concurrently, query the single open session, launch two close operations concurrently and query the single closed session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 601,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-CSH-001-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening funding posts linked cash transfer from vault",
+      "assertionEvidence": "Opening the drawer at $75 from a $200 vault leaves drawer/vault balances 75/125, creates a $75 transfer to the drawer, and links two cash-ledger legs.",
+      "independentExpectedBehavior": "Opening funding transfers the counted $75 from vault to drawer, conserving total cash: 200 = 125 + 75.",
+      "fixtureSetup": "Fresh SQLite with new drawer and vault; set vault to $200, open shift with $75 funding from vault, query both balances, transfer and ledger legs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 528,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-001-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "An opening balance of -0.01 throws ArgumentError before a session is created.",
+      "independentExpectedBehavior": "Cash drawer opening must reject negative physical cash counts.",
+      "fixtureSetup": "Fresh in-memory SQLite; create one cash location, call open with negative then positive cash, and query session state.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 884,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-001-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "An authorization context with no permissions gets StateError before the drawer session is opened.",
+      "independentExpectedBehavior": "Opening a cash drawer requires the cash management permission.",
+      "fixtureSetup": "Fresh SQLite with one cash location; attempt to open with empty permissions, then open with allowed session and query the shift.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 645,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-CSH-001-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening funding posts linked cash transfer from vault",
+      "assertionEvidence": "Opens a drawer funded with 75 from a 200 vault. Independently observes 75 and 125 balances, 75 opening count, two linked ledger legs, and exactly one debit and credit for the separate mapped accounts.",
+      "independentExpectedBehavior": "Opening creates durable shift state; closing persists final count and a linked shortage adjustment.",
+      "fixtureSetup": "Fresh in-memory SQLite with cash location linked to acc_cash; open then close and query session and journal tables.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 528,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-001-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "A second open attempt for the same location throws StateError; the database still has one open session.",
+      "independentExpectedBehavior": "Repeating open on an already-open drawer must not create another active session.",
+      "fixtureSetup": "Fresh SQLite with one cash location; open once, retry opening same location and count open sessions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 645,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-001-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-002-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent drawer open and close requests each commit one shift transition",
+      "assertionEvidence": "Exactly one of two concurrent opens succeeds, exactly one of two concurrent closes succeeds, and exactly one session row remains closed.",
+      "independentExpectedBehavior": "Concurrent requests must not create duplicate active sessions or commit the same close twice.",
+      "fixtureSetup": "Fresh in-memory SQLite with one cash location; launch two open operations concurrently, query the single open session, launch two close operations concurrently and query the single closed session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 601,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-002-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "After invalid negative close, session status is still open and counted_cash remains null.",
+      "independentExpectedBehavior": "A rejected close must not partially change the session state.",
+      "fixtureSetup": "Fresh SQLite with one open drawer; attempt negative count then query persisted session status/count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 645,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-002-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "Closing with counted cash -0.01 throws ArgumentError.",
+      "independentExpectedBehavior": "A cash count below zero is invalid and must be rejected.",
+      "fixtureSetup": "Fresh SQLite with a valid open drawer session; request close with counted cash -0.01.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 645,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-002-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer open replay and negative close preserve one open session",
+      "assertionEvidence": "Closing the shift with an empty permission set throws StateError and leaves the session open with no counted_cash value.",
+      "independentExpectedBehavior": "A user without cash management permission cannot close a drawer session.",
+      "fixtureSetup": "Fresh in-memory SQLite with one open $50 drawer; attempt close with empty permissions and query persisted session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 645,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-002-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "drawer opening and close reconcile counted cash against recorded movements",
+      "assertionEvidence": "A repeated close call for the already-closed session throws StateError; session close fields and one reconciliation journal remain the saved result.",
+      "independentExpectedBehavior": "Closing one shift twice should not post two close transitions or two reconciliation entries.",
+      "fixtureSetup": "Fresh in-memory SQLite; open and close one shift with shortage, retry close, then query close row and journal count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 884,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-002-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "The exported cashDrawerSessions collection contains the session with status closed and counted_cash 23.",
+      "independentExpectedBehavior": "A closed drawer session and its final count must be included in the full-store snapshot.",
+      "fixtureSetup": "Initialize isolated SQLite AppStore; open shift, post cash events, reverse one movement, close at 23, export full_store and inspect snapshot session item.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-003-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent cash deposit retries create one deposit",
+      "assertionEvidence": "Two simultaneous $9 deposits with one key return the same operation ID, drawer balance is 109, and one cash_operations row exists.",
+      "independentExpectedBehavior": "Concurrent duplicate deposit requests should apply one $9 inflow: 100+9=109.",
+      "fixtureSetup": "Fresh SQLite with open $100 drawer; concurrently invoke CashOperationService.deposit twice with the same idempotency key and query balance/row count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 180,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-003-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "With valid authorization, a zero deposit throws ArgumentError; a separate denied request also leaves the drawer at 100 and cash_operations empty.",
+      "independentExpectedBehavior": "Invalid deposit amount or denied request should leave all cash state unchanged.",
+      "fixtureSetup": "Fresh SQLite with open drawer; use a permitted service for zero deposit and an empty-permission service for deposit, then query balance and operations.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 144,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-003-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "A context with no permissions receives StateError; drawer balance stays 100 and cash_operations remains empty.",
+      "independentExpectedBehavior": "A caller without cash management permission cannot create a deposit or mutate cash state.",
+      "fixtureSetup": "Fresh SQLite fixture with open shift; invoke CashOperationService.deposit with empty authorization permission set and inspect writes.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 144,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-003-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "posted deposit withdrawal and cash expense survive SQLite reopen",
+      "assertionEvidence": "After reopening, all three operations remain; their amounts are 20, 10 and 5, the drawer balance is 105, and the three cash-ledger rows remain linked.",
+      "independentExpectedBehavior": "Durably committed cash operations and ledger movements remain present after SQLite is closed and reopened; 100 + 20 - 10 - 5 = 105.",
+      "fixtureSetup": "Temporary file-backed SQLite database; seed an open $100 drawer, post $20 deposit, $10 withdrawal and $5 expense, close database, reopen and query cash_operations, cash_locations and ledger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 951,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-003-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash deposit retry is one balanced cash and journal movement",
+      "assertionEvidence": "A repeated deposit with the same key returns the same operation ID; balance is 117.25 and exactly one operation row is counted.",
+      "independentExpectedBehavior": "Applying the same deposit request twice with the same idempotency key should cause one $17.25 inflow.",
+      "fixtureSetup": "In-memory SQLite foundation; drawer starts at $100; call CashOperationService.deposit twice with key w04-deposit-once; query independent cash, operation and journal records.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 63,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-003",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-003-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-004-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "An empty-permission context cannot withdraw; balance stays 100 and no cash operation row is written.",
+      "independentExpectedBehavior": "Withdrawal requires cash management permission.",
+      "fixtureSetup": "Fresh SQLite with open drawer; invoke withdrawal with empty permission set and query balance/operations.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 144,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-004-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "posted deposit withdrawal and cash expense survive SQLite reopen",
+      "assertionEvidence": "After reopening, all three operations remain; their amounts are 20, 10 and 5, the drawer balance is 105, and the three cash-ledger rows remain linked.",
+      "independentExpectedBehavior": "Durably committed cash operations and ledger movements remain present after SQLite is closed and reopened; 100 + 20 - 10 - 5 = 105.",
+      "fixtureSetup": "Temporary file-backed SQLite database; seed an open $100 drawer, post $20 deposit, $10 withdrawal and $5 expense, close database, reopen and query cash_operations, cash_locations and ledger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 951,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-004-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash withdrawal replay with the same key removes cash once",
+      "assertionEvidence": "Both withdrawal calls return one operation ID; balance falls from 100 to 92 and exactly one keyed operation exists.",
+      "independentExpectedBehavior": "Replaying an identical $8 withdrawal with the same idempotency key should reduce cash only once.",
+      "fixtureSetup": "Fresh in-memory SQLite with $100 open drawer; invoke withdrawal twice with identical key and query balance/operation rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 201,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-004",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-004-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-005-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash transfer atomically moves value once across two cash locations",
+      "assertionEvidence": "Two simultaneous requests with one idempotency key return the same transfer ID; balances become 70 and 50 and exactly two opposite $30 ledger legs exist.",
+      "independentExpectedBehavior": "Concurrent duplicate $30 transfer requests should produce a single transfer: source 100-30=70 and destination 20+30=50.",
+      "fixtureSetup": "Fresh SQLite with two locations at 100 and 20; launch two createCashTransfer calls together with the same idempotency key, then query balances and ledger legs.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 278,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-005-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash transfer rejects an unauthorised and unfunded request without partial writes",
+      "assertionEvidence": "A $11 transfer from a location holding $10 fails; source and destination remain 10 and 20 and no transfer row is present.",
+      "independentExpectedBehavior": "An unfunded transfer should leave both cash locations unchanged and persist no partial transfer.",
+      "fixtureSetup": "Fresh SQLite with source balance $10 and destination balance $20; invoke transfer for $11 and inspect both locations and cash_transfers.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 452,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-005-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash transfer rejects an unauthorised and unfunded request without partial writes",
+      "assertionEvidence": "A context with no permissions gets StateError, and the query confirms no transfer rows or balance changes.",
+      "independentExpectedBehavior": "A caller without cash-box management permission cannot transfer cash.",
+      "fixtureSetup": "Fresh SQLite with two cash locations; call AccountingService.createCashTransfer with a no-permission session and query balances/transfer rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 452,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-005-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash transfer balances and ledger survive SQLite reopen",
+      "assertionEvidence": "After reopening SQLite, source and destination balances are 86 and 34, the $14 transfer is posted, and two ledger legs remain.",
+      "independentExpectedBehavior": "A completed $14 transfer from balances $100 and $20 leaves 86 and 34 and persists through restart.",
+      "fixtureSetup": "Temporary file-backed SQLite with source/destination balances 100 and 20; create a transfer, close/reopen database and query balances, transfer and ledger rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 405,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-005",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-005-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-006-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "direct cash expense retry is one expense and one balance change",
+      "assertionEvidence": "Two concurrent $5 expense requests with one key return the same operation ID; balance is 75 and one operation row exists.",
+      "independentExpectedBehavior": "Concurrent duplicate expense requests should reduce an $80 drawer only once, leaving $75.",
+      "fixtureSetup": "Fresh SQLite with open $80 drawer; concurrently invoke expense twice using one idempotency key and query drawer/operations.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-006-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "A permitted $101 expense from a $100 drawer throws StateError; balance remains 100 and no operation row is written.",
+      "independentExpectedBehavior": "An unfunded cash expense should leave cash and operation records unchanged.",
+      "fixtureSetup": "Fresh SQLite with open $100 drawer; call expense for $101 and query drawer balance and cash_operations.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 144,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W04-CSH-006-PERMISSIONS",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash movement requires manage permission before persisting",
+      "assertionEvidence": "An empty-permission context cannot record an expense; balance stays 100 and no cash operation row is written.",
+      "independentExpectedBehavior": "Direct cash expense requires cash management permission.",
+      "fixtureSetup": "Fresh SQLite with open drawer; invoke expense with empty permission set and query balance/operations.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 144,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-006-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "posted deposit withdrawal and cash expense survive SQLite reopen",
+      "assertionEvidence": "After reopening, all three operations remain; their amounts are 20, 10 and 5, the drawer balance is 105, and the three cash-ledger rows remain linked.",
+      "independentExpectedBehavior": "Durably committed cash operations and ledger movements remain present after SQLite is closed and reopened; 100 + 20 - 10 - 5 = 105.",
+      "fixtureSetup": "Temporary file-backed SQLite database; seed an open $100 drawer, post $20 deposit, $10 withdrawal and $5 expense, close database, reopen and query cash_operations, cash_locations and ledger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 951,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W04-CSH-006-RETRY_IDEMPOTENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "direct cash expense retry is one expense and one balance change",
+      "assertionEvidence": "Repeated expense returns the original operation ID; balance becomes 75 from 80 and only one keyed operation persists.",
+      "independentExpectedBehavior": "A repeated direct $5 cash expense with the same key should be applied once.",
+      "fixtureSetup": "Fresh in-memory SQLite with $80 open drawer; invoke expense twice using one idempotency key and query balance/rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 224,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W04-CSH-006-REVERSAL",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash expense reversal restores posted state and appends inverse ledger",
+      "assertionEvidence": "Reversal returns 1; operation is reversed with reason; ledger has one in and one out $10 leg; original and reversal journals are present; drawer returns to $100.",
+      "independentExpectedBehavior": "Canceling the posted $10 expense should reverse its document and balanced journal/ledger effects and restore cash from 90 to 100.",
+      "fixtureSetup": "Fresh SQLite with open $100 drawer; post a $10 cash expense then call CashReversalService.reverseReference and query operation, journal, ledger and location.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1136,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-006-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-007-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "concurrent reversal requests append one opposite cash movement",
+      "assertionEvidence": "Two concurrent reverse requests return a summed result of one; SQL shows one original and one row linked by reversal_of_id.",
+      "independentExpectedBehavior": "A repeated concurrent request to reverse one cash reference should append a single opposite cash movement.",
+      "fixtureSetup": "Fresh in-memory SQLite with open drawer; post one $6 deposit then concurrently call CashReversalService.reverseReference twice and query ledger rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1168,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-007-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash reversal survives SQLite reopen with original and inverse rows",
+      "assertionEvidence": "After reopen the cash operation remains reversed and two ledger rows remain, one linked by reversal_of_id.",
+      "independentExpectedBehavior": "A committed reversal must persist with its source and one inverse movement through restart.",
+      "fixtureSetup": "Temporary file-backed SQLite; post $6 deposit, reverse it, close/reopen and query operation and cash-ledger rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1102,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-007-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W04-CSH-008-CONCURRENCY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash materialization rerun preserves stable transaction count",
+      "assertionEvidence": "Two concurrent backfill calls leave one ledger row, and CashLedgerService.list finds its materialized legacy receipt by reference search.",
+      "independentExpectedBehavior": "Concurrent cash-history compatibility materialization should expose one visible history item without duplicates.",
+      "fixtureSetup": "Fresh SQLite with one legacy cash receipt and open drawer; concurrently backfill, then query ledger count and list history by RC-W04 search.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1252,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W04-CSH-008-FAILURE_ATOMICITY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash history backfill failure leaves no orphan ledger row",
+      "assertionEvidence": "Backfill of a legacy cash receipt with no available drawer throws and no ledger row or history item is present afterward.",
+      "independentExpectedBehavior": "An unresolved legacy cash movement must not be partially materialized into cash history.",
+      "fixtureSetup": "Fresh SQLite with a legacy paymentReceived row but no cash location; call backfillLegacyCashLedger, catch failure and query ledger/history.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1227,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-008-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash history clamps zero page size and returns one matching movement",
+      "assertionEvidence": "A zero page size returns the one matching movement rather than causing an invalid SQL limit; count independently returns one.",
+      "independentExpectedBehavior": "A requested page size below one should be safely clamped and still permit cash-history retrieval.",
+      "fixtureSetup": "Fresh SQLite with open drawer and one appended receipt movement; call CashLedgerService.list(limit:0) and count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 488,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W04-CSH-008-RESTART",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "posted deposit withdrawal and cash expense survive SQLite reopen",
+      "assertionEvidence": "After database reopen, CashLedgerService.list for the shift returns all three persisted movements.",
+      "independentExpectedBehavior": "Cash history should continue to expose committed operation movements after restart.",
+      "fixtureSetup": "File-backed SQLite; post deposit/withdrawal/expense, close and reopen database, then list cash history for the session.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 951,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W04-CSH-008-SYNC",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash/accounting mutations appear in the exported sync snapshot",
+      "assertionEvidence": "Snapshot payload contains the affected cash location(s), open shift, payment account, operation/transfer rows, cash ledger including reversal, and journal reference for the posted deposit.",
+      "independentExpectedBehavior": "A full-store snapshot should carry the records changed by this cash/accounting workflow so another device can reconstruct the committed state.",
+      "fixtureSetup": "Initialize isolated Phase 5 SQLite AppStore, create cash locations and payment account, post opening balance, open shift, deposit/withdraw/expense/transfer and reverse deposit; export full_store chunks and read payload collection rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 685,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W04-CSH-010-CALCULATION",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "closed shift report returns persisted count, variance and drawer identity",
+      "assertionEvidence": "The report returns expected cash 60, counted cash 57 and difference -3.",
+      "independentExpectedBehavior": "With no movements after a $60 opening, counted-minus-expected is 57-60=-3.",
+      "fixtureSetup": "Fresh SQLite with one cash location and one closed shift opened at $60 and counted at $57; query listClosedCashDrawerSessions with limit zero.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 377,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W04-CSH-010-CROSS_MODULE",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "closed shift report returns persisted count, variance and drawer identity",
+      "assertionEvidence": "The report result joins the cash location and returns its saved name alongside the session totals.",
+      "independentExpectedBehavior": "A shift report should identify the cash location associated with its session.",
+      "fixtureSetup": "Fresh SQLite with one cash location and one closed shift opened at $60 and counted at $57; query listClosedCashDrawerSessions with limit zero.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 377,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-010-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "closed shift report returns persisted count, variance and drawer identity",
+      "assertionEvidence": "A zero report limit is clamped to one and still returns the sole eligible closed shift.",
+      "independentExpectedBehavior": "A report page limit below one must not cause an unbounded or empty result when one closed shift exists.",
+      "fixtureSetup": "Fresh SQLite with one cash location and one closed shift opened at $60 and counted at $57; query listClosedCashDrawerSessions with limit zero.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 377,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W04-CSH-010-PHYSICAL_READS_WRITES",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "closed shift report returns persisted count, variance and drawer identity",
+      "assertionEvidence": "Report data is read back from the persisted closed session row and includes its fields.",
+      "independentExpectedBehavior": "A closed shift report should return the stored close snapshot.",
+      "fixtureSetup": "Fresh SQLite with one cash location and one closed shift opened at $60 and counted at $57; query listClosedCashDrawerSessions with limit zero.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 377,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-011-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "shift report PDF summary and detail outputs follow requested mode",
+      "assertionEvidence": "A detailed shift report with an empty movement list still returns a valid PDF header.",
+      "independentExpectedBehavior": "A closed shift with no movements must still produce a printable report instead of throwing.",
+      "fixtureSetup": "Construct a closed shift report session with an empty CashLedgerTransaction list; invoke CashShiftReportPdfService.buildShiftPdf in detailed mode.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 327,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W04-CSH-012-INVALID_BOUNDARY",
+      "testPath": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "testDeclaration": "cash receipt PDF is produced for the selected ledger transaction",
+      "assertionEvidence": "The PDF builder returns a valid PDF header for both a populated receipt and a sparse zero-amount transaction with empty optional fields.",
+      "independentExpectedBehavior": "Receipt output generation must handle empty optional receipt data without crashing.",
+      "fixtureSetup": "Construct one populated and one sparse CashLedgerTransaction and invoke CashReceiptPdfService.buildReceiptPdf for each.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 359,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "CSH-001",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "CSH-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-011",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "CSH-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-009",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-011",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-013",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-071",
+      "axis": "permissions"
+    }
+  ],
+  "potentialDefects": [
+    "No runtime execution was performed; the behavioral assertions remain unexecuted per instruction.",
+    "CSH-006 is recorded in OWNER_DECISIONS.md as unresolved independent UI scope; this suite tests the callable CashOperationService expense path but does not claim a missing menu action.",
+    "Cheque creation currently inserts a fresh ID without a visible duplicate-number or request idempotency guard; the concurrent replay test is NOT_RUN and may reveal a duplicate-record defect.",
+    "Cheque settle/bounce read pending state before updating it without an encompassing transaction; concurrent status races may duplicate audit or bounce-reason side effects. The concurrent cheque tests are NOT_RUN.",
+    "Payment-account creation inserts a fresh ID on each request and has no visible request idempotency key; the concurrent replay test is NOT_RUN and may expose duplicate account rows.",
+    "CashReversalService reverses the journal with adjustCashLocationBalance=false, and CashLedgerService refreshes session expected cash without visibly applying the inverse to cash_locations.current_balance. The explicit balance-restore assertion is NOT_RUN.",
+    "Cash location creation generates a fresh ID and inserts the supplied code without a visible uniqueness/idempotency guard; the same-code concurrent test is NOT_RUN and may reveal duplicate locations."
+  ],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "repairProvenance": {
+    "workerHead": "6f2ccb8083a785034a64110f2c8625eaf325bad2",
+    "previouslyRecordedTestCommit": "9085750253edddcd07a519f5e84ed37f39a8f9e1",
+    "observedWorkerTestCommit": "9085750253edddcd07a519f5e84ed37f39a8f9e1",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "writtenPairCount": 97,
+  "remainingPairCount": 28
+}

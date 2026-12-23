@@ -1,0 +1,2134 @@
+{
+  "workerId": "W02",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "PUR-001",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "sync"
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "PUR-001",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-001",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase draft rejects invalid line sets without writing a document",
+      "assertionEvidence": "Empty and unknown-product lines raise ArgumentError.",
+      "independentExpectedBehavior": "The draft creation boundary rejects an empty line set and nonexistent product.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1474,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-002",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase draft rejects invalid line sets without writing a document",
+      "assertionEvidence": "Both invalid create attempts leave purchase row count unchanged, stock zero and no journal rows.",
+      "independentExpectedBehavior": "Input rejection occurs before any purchase, inventory or ledger state is committed.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1474,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-003",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "A user with purchase-view only is denied createPurchase and no additional purchase row appears.",
+      "independentExpectedBehavior": "A view-only session cannot create a purchase draft.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-004",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "Three units at 7 each yield subtotal 21 and paid amount 5 in the returned purchase and durable SQL row.",
+      "independentExpectedBehavior": "Line extension is independently calculated as 3×7=21; entered payment remains 5.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1760,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-005",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "A stale expected version is rejected and the durable item count stays one.",
+      "independentExpectedBehavior": "Rejecting a stale update leaves the newer draft values intact.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1760,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-004",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-006",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent purchase creation reserves unique identities and receipts",
+      "assertionEvidence": "Two concurrent received purchases have distinct IDs and numbers, four units in stock and two purchase journals.",
+      "independentExpectedBehavior": "Two separate two-unit receipts represent four units and two distinct documents.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1719,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-005",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-007",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "A purchase-view-only user cannot receive the previously stored draft; stock remains zero.",
+      "independentExpectedBehavior": "Receiving stock requires purchase management permission.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-008",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase cancellation reverses physical stock and is replay safe",
+      "assertionEvidence": "Second cancel call leaves stock at 0 and posted journal row count unchanged.",
+      "independentExpectedBehavior": "Replaying the same cancellation must not apply a second stock or ledger reversal.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2050,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-009",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase edit retains payment and blocks underfunded reduction",
+      "assertionEvidence": "Reducing edited total below its 10 already allocated payment throws StateError and persisted quantity remains 5.",
+      "independentExpectedBehavior": "A received invoice cannot be reduced to a 6 total while 10 is already paid.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2538,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-010",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase edit retains payment and blocks underfunded reduction",
+      "assertionEvidence": "Rejected reduction leaves five-unit item, paid amount 10 and stock 5 unchanged.",
+      "independentExpectedBehavior": "Rejected edit must leave purchase, payment and stock state unchanged.",
+      "fixtureSetup": "Isolated fresh SQLite-backed AppStore; fixture product and supplier; public commerce method calls; resulting AppStore and/or SQLite state queried after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 2538,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-014",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "A purchase-view-only session receives StateError on updatePurchaseDraft for a persisted draft.",
+      "independentExpectedBehavior": "A view-only user cannot alter a purchase draft.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore; create draft as owner, then log in as view-only role and attempt update.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-012",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "deleting a received invoice is rejected without changing stock or row",
+      "assertionEvidence": "Attempting draft deletion on a received invoice throws StateError; status, deleted_at, version and two stock units are unchanged.",
+      "independentExpectedBehavior": "A received invoice cannot be deleted as a draft; rejection preserves its persisted state and inventory.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore; receive a two-unit purchase and read purchase row before and after attempted deletion.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1908,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-013",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "failed purchase cancellation rolls back ledger and physical reversal",
+      "assertionEvidence": "An injected SQLite trigger aborts cancellation journal insert; status, reversal_applied, posted journal count and stock remain unchanged.",
+      "independentExpectedBehavior": "A failed reversal must preserve the original two-unit receipt and original posted journal state.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with received purchase; temp trigger aborts journal entry insertion during cancellation and is dropped in finally.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1941,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-015",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "The purchase-view-only user gets StateError from deleteDraftPurchase on a valid persisted draft.",
+      "independentExpectedBehavior": "A view-only session cannot delete a purchase draft.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-016",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "deleting a received invoice is rejected without changing stock or row",
+      "assertionEvidence": "Attempting to delete a received purchase leaves status, deleted_at, version and stock unchanged.",
+      "independentExpectedBehavior": "Rejected draft deletion preserves a received invoice and its inventory effects.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1908,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-017",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "The purchase-view-only user cannot cancel a received invoice; stock remains two units.",
+      "independentExpectedBehavior": "A session without purchase permissions cannot reverse a purchase receipt.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-018",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "The purchase-view-only user cannot create a return against a valid received purchase.",
+      "independentExpectedBehavior": "Creating a purchase return requires purchase management authorization.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-019",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "A posted two-unit return is edited into a separate valid three-unit return document.",
+      "independentExpectedBehavior": "Valid posted return edit increments the version and retains a source linked return.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2321,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-020",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "Three returned units at unit cost 6 have subtotal 18.",
+      "independentExpectedBehavior": "Return subtotal is independently 3×6=18.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2321,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-021",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "Before and after the denied settlement, voucher rows for the idempotency key, related allocations, cash ledger rows, purchase journal rows, and payment account transactions are unchanged; purchase count and stock also remain unchanged.",
+      "independentExpectedBehavior": "Supplier payment settlement is unavailable without the supplier payment permission.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-022",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "After return edit, reload shows three return units and stock is two units against the original five.",
+      "independentExpectedBehavior": "Purchase return persistence and on-hand stock both reflect the edited three-unit return.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2321,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-023",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "Changing the return quantity updates both the return document and inventory from three to two available units.",
+      "independentExpectedBehavior": "Editing a supplier return changes the inventory projection consistently with the return record.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore seeded with W02 product/supplier; invoke public commerce method under owner then switch to a purchase-view-only role or edit a posted return; read durable state and inventory after operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 2321,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-024",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "created purchase draft has a durable purchase sync event",
+      "assertionEvidence": "SQLite sync_events has a purchase/create event tied to the new draft ID; draft leaves physical stock at zero.",
+      "independentExpectedBehavior": "Persisting a draft records the operation for sync while leaving inventory untouched until receipt.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with one seeded product; create a credit draft and query sync_events by entity_type/entity_id.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1511,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-025",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "partial purchase return reduces available units and preserves source",
+      "assertionEvidence": "SQLite sync_events contains the create_return operation for the linked return ID.",
+      "independentExpectedBehavior": "A created purchase return is represented in the durable synchronization event log.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore; receive five source units, authorize return workflow, return two linked units, query event by return ID.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2263,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-026",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent draft creation persists distinct unreceived purchases",
+      "assertionEvidence": "Two concurrent draft calls produce two unique IDs/numbers, two durable draft rows and zero stock.",
+      "independentExpectedBehavior": "Independent draft requests create distinct unreceived documents without changing physical inventory.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1525,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-027",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "A view-only role is denied editPurchaseReturn on a valid persisted return.",
+      "independentExpectedBehavior": "A user without return edit permissions cannot edit a purchase return.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-028",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "cancel rejects an unknown purchase without writing financial rows",
+      "assertionEvidence": "Cancelling a missing ID throws ArgumentError and writes no purchase, journal or stock rows.",
+      "independentExpectedBehavior": "A nonexistent purchase cannot be cancelled and creates no durable accounting or inventory effect.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1997,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-029",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "Replaying the identical draft edit with its old version is rejected; row count and newer values remain unchanged.",
+      "independentExpectedBehavior": "Retry of an already applied versioned update cannot duplicate the update.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1760,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-030",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "An empty replacement return line list raises ArgumentError and the stored three-unit return and stock remain unchanged.",
+      "independentExpectedBehavior": "A return cannot be edited to contain no lines; rejection preserves the prior return and inventory.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2321,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-031",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase cancellation reverses physical stock and is replay safe",
+      "assertionEvidence": "SQLite sync_events contains a purchase/cancel operation for the cancelled source purchase.",
+      "independentExpectedBehavior": "Cancellation persists its business change to the synchronization event log.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with W02 fixture product/supplier; test invokes actual commerce API and reads durable rows, inventory or sync events after the operation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2050,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-032",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase workstation clear cart removes only transient lines",
+      "assertionEvidence": "After adding one product and confirming clear, the cart row disappears from the UI.",
+      "independentExpectedBehavior": "Clearing a populated workstation cart empties transient line state.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore seeded with a product; widget test pumps PurchaseWorkstationPage, adds a cart line, confirms clear, and inspects UI and database/inventory.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 135,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-033",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase workstation clear cart removes only transient lines",
+      "assertionEvidence": "No purchase row is persisted and stock remains zero after add-to-cart then clear-cart.",
+      "independentExpectedBehavior": "Clearing the unsaved cart leaves business records and inventory unchanged.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore seeded with a product; widget test pumps PurchaseWorkstationPage, adds a cart line, confirms clear, and inspects UI and database/inventory.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 135,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-034",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The user selects a catalog product and adds a two-unit line to the purchase dialog.",
+      "independentExpectedBehavior": "Adding a valid product line places the selected product and quantity into the purchase draft form.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-035",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Two units at cost 6 persist with a total of 12.",
+      "independentExpectedBehavior": "Line total is independently 2×6=12.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-036",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Saved draft has exactly one SQLite purchase_items row with quantity 2 and unit cost 6; no stock is received.",
+      "independentExpectedBehavior": "Persisted line values match the final draft and draft creation does not change inventory.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-037",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The line editor changes the selected line from two units at 6 to three units at 7 in the active form.",
+      "independentExpectedBehavior": "Editing a draft line updates its quantity and unit cost in the form.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-038",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Three units at cost 7 display an independently expected line total of 21.",
+      "independentExpectedBehavior": "Edited line total is independently 3×7=21.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-039",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Delete icon removes the currently displayed product line from the form.",
+      "independentExpectedBehavior": "Removing a selected line empties its row from the draft form.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-040",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Only the new two-unit line is written to the final draft; deleted/edited transient line is absent and stock remains zero.",
+      "independentExpectedBehavior": "Persisting after removal writes only the remaining line and leaves inventory untouched.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with catalog product and supplier; widget test opens PurchasesPage purchase form, selects product, edits/removes line, saves a draft and inspects SQLite rows and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-041",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "From the purchase details page the duplicate action opens the editable purchase form and saves a second draft with a distinct ID/number.",
+      "independentExpectedBehavior": "Duplicating a purchase creates a new editable draft while preserving source record identity.",
+      "fixtureSetup": "SQLite-backed AppStore with supplier and source draft; pump PurchasesPage, open source detail, choose duplicate, save and query both in-memory model and SQLite rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 419,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-042",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "Duplicate line product and quantity match the source and duplicate subtotal equals source subtotal.",
+      "independentExpectedBehavior": "Duplicated document reproduces source line amounts before further edits.",
+      "fixtureSetup": "SQLite-backed AppStore with supplier and source draft; pump PurchasesPage, open source detail, choose duplicate, save and query both in-memory model and SQLite rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 419,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-043",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "SQLite contains two purchase rows and one item row for the duplicate; stock remains zero because it is saved as draft.",
+      "independentExpectedBehavior": "Duplicate persistence is separate from the source and does not receive inventory.",
+      "fixtureSetup": "SQLite-backed AppStore with supplier and source draft; pump PurchasesPage, open source detail, choose duplicate, save and query both in-memory model and SQLite rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 419,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W02-044",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase invoice print service returns a PDF document",
+      "assertionEvidence": "PurchasePdfService builds a document larger than 1000 bytes with the standard %PDF header for a known 12-unit invoice.",
+      "independentExpectedBehavior": "A valid purchase invoice can be rendered as a nonempty PDF artifact with the known fixture document total.",
+      "fixtureSetup": "Isolated SQLite-backed AppStore with one draft purchase containing two items at unit cost 6; use the real PDF builder with current store profile and English locale.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 2791,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-045",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "The view-only role cannot call returnPurchase on a valid received invoice with no earlier return.",
+      "independentExpectedBehavior": "Purchase reversal/return requires the dedicated cancellation permission.",
+      "fixtureSetup": "SQLite-backed AppStore with received purchase; explicit fresh sensitive authorization for each protected return action; inspect durable supplier ledger, purchase snapshot, stock and sync rows after first operation and replay.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-046",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "full purchase return reverses payable, stock, and replay once",
+      "assertionEvidence": "For two received units at 6 each, the supplier purchaseReturn transaction posts debit 12 and credit 0.",
+      "independentExpectedBehavior": "The full purchase return reverses the $12 payable for an independently known 2×6 purchase.",
+      "fixtureSetup": "SQLite-backed AppStore with received purchase; explicit fresh sensitive authorization for each protected return action; inspect durable supplier ledger, purchase snapshot, stock and sync rows after first operation and replay.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2158,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-047",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "full purchase return reverses payable, stock, and replay once",
+      "assertionEvidence": "A repeat return call leaves stock at zero and exactly one supplier purchaseReturn account transaction.",
+      "independentExpectedBehavior": "Replaying a completed full return must not reverse inventory or supplier balance again.",
+      "fixtureSetup": "SQLite-backed AppStore with received purchase; explicit fresh sensitive authorization for each protected return action; inspect durable supplier ledger, purchase snapshot, stock and sync rows after first operation and replay.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2158,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-048",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "full purchase return reverses payable, stock, and replay once",
+      "assertionEvidence": "Sync log has exactly one purchase/return event for the source purchase after initial return and replay.",
+      "independentExpectedBehavior": "A full purchase return is durably synchronized once.",
+      "fixtureSetup": "SQLite-backed AppStore with received purchase; explicit fresh sensitive authorization for each protected return action; inspect durable supplier ledger, purchase snapshot, stock and sync rows after first operation and replay.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2158,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-049",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "Replaying the same edit with the original version raises StateError and reload confirms quantity 3 and stock 2 remain unchanged.",
+      "independentExpectedBehavior": "Same posted-return edit request cannot apply a second stock or return mutation.",
+      "fixtureSetup": "SQLite-backed AppStore with received purchase; explicit fresh sensitive authorization for each protected return action; inspect durable supplier ledger, purchase snapshot, stock and sync rows after first operation and replay.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2321,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-051",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase management permission is enforced before draft persistence",
+      "assertionEvidence": "View-only role is denied refundPurchaseReturnCash for an existing return with a refundable entitlement.",
+      "independentExpectedBehavior": "Cash refund collection on a supplier return requires supplier payment permission.",
+      "fixtureSetup": "SQLite-backed AppStore with seeded product/supplier and open cash drawer; create a one-unit linked purchase return; exercise refund API or restricted role; inspect cash ledger, posted journal and sync status.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1543,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-054",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase return cash refund settles the supplier refund entitlement",
+      "assertionEvidence": "SQLite cash_ledger_transactions contains one supplier_refund/in row with sync_status pending after refund.",
+      "independentExpectedBehavior": "The supplier cash refund is persisted with pending sync state.",
+      "fixtureSetup": "SQLite-backed AppStore with seeded product/supplier and open cash drawer; create a one-unit linked purchase return; exercise refund API or restricted role; inspect cash ledger, posted journal and sync status.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2808,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-055",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase cancellation reverses physical stock and is replay safe",
+      "assertionEvidence": "Two units at cost 6 create one supplier cancel debit of 12 and credit 0.",
+      "independentExpectedBehavior": "Cancellation supplier-ledger adjustment is independently 2×6=12.",
+      "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2050,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W02-056",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "After empty-line edit is rejected, reloaded return remains quantity 3/subtotal 18 and stock remains 2.",
+      "independentExpectedBehavior": "Rejected posted return edit preserves return, supplier, and physical state.",
+      "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 2321,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-057",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Line editor remains open and original row intact when quantity 0 is submitted.",
+      "independentExpectedBehavior": "Zero quantity is outside the purchase line edit boundary and cannot replace an existing line.",
+      "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-058",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase settlement replay with same key posts only one supplier payment",
+      "assertionEvidence": "SQLite sync_events contains a purchase/payment_cache_update event after settlement replay.",
+      "independentExpectedBehavior": "Settled purchase cache changes are recorded for synchronization.",
+      "fixtureSetup": "SQLite-backed AppStore; invoke cancel/posted-return edit/draft line editor/payment settlement; independently calculate $12 and inspect ledger, persisted rows, inventory or sync events after both accepted and rejected attempts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2698,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-059",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "A logged-in purchase-view-only user opens the purchase detail, sees no print invoice action, and SQLite still holds one purchase.",
+      "independentExpectedBehavior": "Purchase viewing alone does not grant invoice printing.",
+      "fixtureSetup": "SQLite-backed AppStore with a persisted draft, isolated view-only role/user authenticated in the test, and PurchasesPage detail screen opened; inspect visible action controls and durable purchase count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-060",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "The view-only user taps the visible duplicate action, but no save form opens and the durable purchase count remains one.",
+      "independentExpectedBehavior": "A visible duplicate affordance must not create or open an editable duplicate for a user without purchase management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with a persisted draft, isolated view-only role/user authenticated in the test, and PurchasesPage detail screen opened; inspect visible action controls and durable purchase count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-061",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "replaying draft deletion preserves one durable delete event",
+      "assertionEvidence": "Two delete calls leave the draft soft-deleted, stock at zero, and exactly one purchase/delete sync event.",
+      "independentExpectedBehavior": "Repeating deletion of a deleted draft is a no-op and must not emit duplicate durable delete events.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with a one-line unreceived draft; invoke public delete API twice and query persisted purchase, sync, and inventory state.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1436,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-062",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "The edited draft has at least one durable purchase/update sync event after the successful update and rejected stale replay.",
+      "independentExpectedBehavior": "A committed draft edit is recorded for synchronization.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with a one-line draft; apply one valid versioned edit, reject stale replay, then inspect sync events and durable purchase state.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1760,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W02-063",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "editing a posted purchase return reposts its changed quantity",
+      "assertionEvidence": "The SQLite sync log contains exactly one purchase/edit_return event for the edited return after rejected edit and stale replay attempts.",
+      "independentExpectedBehavior": "A committed posted-return edit is durably synchronized once; rejected updates add no event.",
+      "fixtureSetup": "SQLite-backed AppStore with a received source purchase and linked return; authorize and edit the posted return, then attempt rejected empty and stale edits and inspect durable sync events, return rows, source and inventory.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2321,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-064",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent cancellation reverses one purchase only once",
+      "assertionEvidence": "Two concurrent cancelPurchase calls leave stock at zero, exactly one active purchase_cancel stock movement, two posted purchase journal rows total including original and reversal, and the source marked cancelled with reversal_applied.",
+      "independentExpectedBehavior": "Concurrent attempts to reverse one two-unit receipt must not duplicate inventory, payable or reversal accounting effects.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with a two-unit received credit purchase; authorize purchase reversal and issue two concurrent public cancel calls, then inspect source, stock movements and posted journals.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2112,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-065",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent posted return edits accept only the current version",
+      "assertionEvidence": "Two simultaneous posted-return edits from one source version produce exactly one successful commit and one StateError; persisted version increments once and stock matches the winning quantity.",
+      "independentExpectedBehavior": "Optimistic version control permits only one competing edit to a posted supplier return.",
+      "fixtureSetup": "SQLite-backed AppStore with a five-unit received purchase and one-unit linked return; submit two public edit calls concurrently with the same expected version but independent quantities, then inspect durable version and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2456,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-066",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent supplier settlements cannot exceed invoice balance",
+      "assertionEvidence": "Two concurrent distinct-key $8 settlements against a $12 invoice yield one success and one StateError; persisted paid amount is $8, balance due $4, and one payment voucher exists.",
+      "independentExpectedBehavior": "Only $12 total is payable on the two-unit $6 invoice; concurrent $8 requests cannot collectively exceed that entitlement.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with a two-unit received credit purchase; settle two distinct-key $8 bank-transfer payments concurrently, then inspect persisted purchase balance and payment voucher count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2746,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-067",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "cash page disables supplier return refund without payment grant",
+      "assertionEvidence": "A logged-in cashier with cash-box management but no supplier-payment permission sees the purchase return refund action disabled; cash ledger row count does not change.",
+      "independentExpectedBehavior": "Cash-box access alone does not authorize posting a supplier cash refund.",
+      "fixtureSetup": "SQLite-backed AppStore with an open cash drawer and linked purchase/return fixture; persist a custom cash-box-only role/user and open CashPage as that user, then inspect refund action and durable cash rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 562,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-069",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "Submitting a zero-quantity new line through the purchase line dialog leaves no editable line entry before the valid line is added.",
+      "independentExpectedBehavior": "A purchase line with quantity zero cannot be added to the transient draft.",
+      "fixtureSetup": "SQLite-backed AppStore with a catalog product and supplier; use PurchasesPage dialog to attempt zero quantity, then add a valid two-unit line and inspect form and durable draft state.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-070",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The added line uses the selected catalog product id/name and persists that identity with quantity two and unit cost six.",
+      "independentExpectedBehavior": "A new purchase line retains the identity and values of the catalog product selected in the form.",
+      "fixtureSetup": "SQLite-backed AppStore with a seeded catalog product, supplier, and purchase dialog; choose the catalog product and inspect line plus persisted purchase item.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-071",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The line added to the unsaved dialog is removed before any purchase row exists; the form shows no product line and purchase count remains zero.",
+      "independentExpectedBehavior": "Removing a line added in the same transient draft restores the no-line form state.",
+      "fixtureSetup": "SQLite-backed AppStore and purchase dialog; add a valid product line, remove it, then inspect form line state and durable purchase count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-072",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The unsaved quantity/cost edit and edit-back sequence leaves zero purchase rows and stock zero before the separate save operation.",
+      "independentExpectedBehavior": "Editing a transient line does not persist a purchase or receive inventory before the user saves the purchase form.",
+      "fixtureSetup": "SQLite-backed AppStore with an open purchase dialog; edit an existing transient line and inspect purchase/item rows and stock before separate save.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-073",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "After editing quantity and cost, the row remains attached to the original catalog product and the saved item preserves that product identity.",
+      "independentExpectedBehavior": "Editing line amount values does not change the selected catalog product identity.",
+      "fixtureSetup": "SQLite-backed AppStore with seeded product selected into purchase dialog; update quantity/cost and inspect product identity in form and saved purchase row.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-068",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The edit from 2×6 to 3×7 is then reversed to 2×6; the visible quantity and total return to 2 and 12.",
+      "independentExpectedBehavior": "Editing a transient line back to its starting values restores the independently calculated original line amount.",
+      "fixtureSetup": "Purchase dialog with a selected catalog product line; change quantity and cost, then edit back and assert form values and totals before save.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-074",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "After removing the edited transient row, adding the same catalog product again restores one line with the original quantity and cost.",
+      "independentExpectedBehavior": "A removed transient line can be independently re-added to restore the intended purchase form contents.",
+      "fixtureSetup": "Purchase dialog with a catalog-backed line; remove the line, re-add the product, then save and inspect the single persisted item and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-075",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase history denies a user without view permission",
+      "assertionEvidence": "An authenticated role without purchases.view sees the purchase-record access denial and no source purchase number.",
+      "independentExpectedBehavior": "Purchase history/detail data is not visible without the purchase-view permission.",
+      "fixtureSetup": "SQLite-backed AppStore with a persisted draft and a logged-in role with no purchase-view permission; pump PurchasesPage and inspect access-denied text and visible purchase rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1019,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-013",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-076",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "empty purchase history handles a missing result set",
+      "assertionEvidence": "A purchase history query with zero records renders the localized empty-state label and leaves SQLite purchase count at zero.",
+      "independentExpectedBehavior": "An empty history result is handled as an empty state without a missing-record crash or fabricated row.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with supplier fixture and no purchases; pump PurchasesPage and inspect empty-state UI and durable purchase count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1086,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-077",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent draft editors cannot both commit the same version",
+      "assertionEvidence": "Two concurrent draft edits using the same version produce exactly one Purchase result and one StateError; persisted version increases once and one item remains.",
+      "independentExpectedBehavior": "Two editors cannot both commit replacements from a stale shared draft version.",
+      "fixtureSetup": "SQLite-backed isolated AppStore with one unreceived draft; issue two concurrent public edits with the same expected version and different supplier/quantity/cost values, then inspect durable version and row counts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1849,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-078",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase edit retains payment and blocks underfunded reduction",
+      "assertionEvidence": "Replaying a received-purchase edit with the original stale version raises StateError; durable version, five-unit quantity and stock stay at the single committed edit.",
+      "independentExpectedBehavior": "Retrying a posted purchase update from a stale version cannot apply a second inventory change.",
+      "fixtureSetup": "SQLite-backed AppStore with four received units and a $10 existing payment; commit one safe received edit, replay it with the stale source version, and inspect purchase, stock and payment.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2538,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-079",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "draft edit uses version compare and persists replacement line values",
+      "assertionEvidence": "After applying a draft edit, the test edits it back to original supplier, two units at cost six, subtotal twelve.",
+      "independentExpectedBehavior": "A valid edit-back restores the original draft values and independently expected $12 subtotal.",
+      "fixtureSetup": "SQLite-backed isolated draft; apply a versioned supplier/line/payment edit, reject stale replay, then commit a second versioned edit restoring original supplier and line values.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1760,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-080",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-081",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-082",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-006",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-083",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-084",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-085",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-009",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-086",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-087",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-089",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-090",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase writes survive closing and reopening the SQLite app store",
+      "assertionEvidence": "The original multi-purchase restart assertions are usable with the actual cash ledger type column. The isolated SQLite database is reopened and each draft, deletion, cancellation, return, payment or edit result is explicitly re-read; the return cash receipt is linked to the return ID.",
+      "independentExpectedBehavior": "Committed purchase, return, cancellation, payment and deletion state is restored from the same validated SQLite store after the old AppStore and database connection are shut down and recreated.",
+      "fixtureSetup": "Create and edit the referenced purchase workflow in a file-backed Flutter test SQLite store; call shutdownPhase5SqliteStoreForTesting, reopen via initializeFromExistingSqliteIfValidated, reconstruct AppStore, and reload the durable record and linked rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1186,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W02-091",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "received purchase edit retains payment and blocks underfunded reduction",
+      "assertionEvidence": "After a successful five-unit received edit and rejected underfunded reduction, a valid edit back to four units restores stock to four and keeps the original $10 paid amount.",
+      "independentExpectedBehavior": "A received purchase edit back to four six-dollar units restores 24 total cost, $10 payment and $14 payable without losing inventory units.",
+      "fixtureSetup": "SQLite-backed AppStore with four received units at $6 and $10 already paid; edit to five, reject an edit below paid value, then commit an edit back to four and inspect stock/payment/balance.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 2538,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-020",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-094",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent received purchase edits accept one versioned replacement",
+      "assertionEvidence": "Two concurrent received edits with the same version produce one Purchase result and one StateError; version increments once and durable stock equals the winning quantity.",
+      "independentExpectedBehavior": "A received purchase cannot accept two concurrent inventory-affecting edits from one version.",
+      "fixtureSetup": "SQLite-backed AppStore with a four-unit received credit purchase; issue two public quantity edits concurrently against one expected version and inspect durable version, item quantity and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2641,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-096",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent draft deletions preserve a single deleted purchase row",
+      "assertionEvidence": "Two concurrent deleteDraftPurchase calls leave one durable purchase identity in the deleted state, no stock, and no duplicate live purchase.",
+      "independentExpectedBehavior": "Concurrent deletion does not create duplicate purchase records or inventory effects.",
+      "fixtureSetup": "SQLite-backed AppStore with one unreceived draft; issue two public delete calls concurrently and inspect the durable row and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1456,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-095",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "concurrent full returns reverse payable and stock once",
+      "assertionEvidence": "Two concurrent full return calls result in returned source state, zero stock, and exactly one supplier purchaseReturn transaction.",
+      "independentExpectedBehavior": "A full return of one two-unit receipt reverses its $12 payable and two stock units once despite overlapping requests.",
+      "fixtureSetup": "SQLite-backed AppStore with a two-unit received credit purchase; authorize purchase reverse and issue two full-return calls concurrently, then inspect stock, source and supplier ledger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 2228,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-097",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "The purchase dialog exposes no line-delete action before any line is selected and again after its sole line is removed.",
+      "independentExpectedBehavior": "Removing a purchase line requires an existing selected line; empty form state has no removable item.",
+      "fixtureSetup": "PurchasesPage with unsaved dialog; inspect line deletion controls before adding a line and after removing the only line.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W02-100",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "After removing an edited line and adding one two-unit/$6 line, saved draft subtotal is $12 rather than a duplicated $24; SQLite contains one item.",
+      "independentExpectedBehavior": "Removing a draft line removes its contribution; the remaining one line independently totals 2×$6=$12.",
+      "fixtureSetup": "SQLite-backed purchase dialog; edit then remove a transient row, re-add one two-unit/$6 line, save and inspect subtotal and item count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-098",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase workstation clear cart removes only transient lines",
+      "assertionEvidence": "Tapping clear on an already empty workstation cart opens no confirmation dialog.",
+      "independentExpectedBehavior": "Clear-cart confirmation is required only when transient cart lines exist; empty-cart clear is a no-op.",
+      "fixtureSetup": "PurchaseWorkstationPage after confirming removal of its only cart line; invoke clear again and inspect dialog and durable purchase count.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 135,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-102",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF handles a source with no lines",
+      "assertionEvidence": "Building a PDF for an empty-line draft with missing supplier identity returns valid PDF bytes and creates no purchase row.",
+      "independentExpectedBehavior": "A missing-line source is handled without a crash or fabricated persistent purchase.",
+      "fixtureSetup": "SQLite-backed AppStore plus an independent zero-line Purchase model; call PurchasePdfService.buildPurchasePdf and inspect PDF signature and unchanged SQLite purchase state.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1162,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W02-108",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
+      "assertionEvidence": "Two sequential and two overlapping PDF builds return valid documents while purchase row and single item row counts remain unchanged.",
+      "independentExpectedBehavior": "PDF rendering produces output bytes without mutating or duplicating persisted purchase data.",
+      "fixtureSetup": "SQLite-backed AppStore with one two-unit purchase draft; render repeated and concurrent PDFs, inspect byte signatures and durable purchase/item counts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1118,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-111",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
+      "assertionEvidence": "PDF byte digests differ when only the supplied StoreProfile business name differs, showing profile content is included in the rendered document.",
+      "independentExpectedBehavior": "Purchase invoice PDF output incorporates the supplied store-profile identity alongside the purchase document.",
+      "fixtureSetup": "SQLite-backed AppStore and one draft; render with two otherwise identical profile copies bearing different names and compare output digests.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1118,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-109",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
+      "assertionEvidence": "A repeated build for the same source returns a valid PDF and leaves the one purchase and one item row unchanged.",
+      "independentExpectedBehavior": "Retrying PDF generation does not duplicate the underlying purchase or its items.",
+      "fixtureSetup": "SQLite-backed AppStore with one purchase draft; build the invoice PDF twice and inspect returned signatures and durable purchase/item counts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1118,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-014",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W02-110",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase PDF retries and overlapping builds leave business rows intact",
+      "assertionEvidence": "Two overlapping builds for one purchase both return valid PDF byte streams and do not change durable purchase/item row counts.",
+      "independentExpectedBehavior": "Overlapping render requests for one invoice can complete without corrupting the source purchase or duplicating its records.",
+      "fixtureSetup": "SQLite-backed AppStore with one purchase draft; execute two PDF builds concurrently and inspect each output signature plus persisted row counts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1118,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W02-103",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "empty purchase history handles a missing result set",
+      "assertionEvidence": "With no source purchase rows, the page shows an empty history state and no duplicate action is available.",
+      "independentExpectedBehavior": "Duplicate-template creation requires an existing source purchase.",
+      "fixtureSetup": "Fresh SQLite-backed AppStore with zero purchase rows; pump PurchasesPage and inspect empty history and absence of duplicate action.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1086,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-019",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-112",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "duplicate purchase creates a separate editable draft",
+      "assertionEvidence": "The saved duplicate has a new purchase number while copying source supplier, warehouse, product identity, quantity and independently equal subtotal.",
+      "independentExpectedBehavior": "A duplicate template carries the original supplier, warehouse and catalog product context into a separate purchase draft.",
+      "fixtureSetup": "SQLite-backed AppStore with source draft; duplicate through PurchasesPage, save, then inspect copied supplier, warehouse, product and amount fields.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 419,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-105",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "A purchases-view-only role sees the new purchase button disabled, so no line-add dialog can be opened.",
+      "independentExpectedBehavior": "Adding a purchase draft line is unavailable without purchase management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with a persisted source draft and logged-in purchase-view-only user; pump PurchasesPage and inspect new-purchase action state.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-106",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "The same view-only user sees no edit purchase action in source detail and no purchase line edit dialog.",
+      "independentExpectedBehavior": "Editing a purchase line is unavailable without purchase management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with persisted source draft and purchase-view-only role; open purchase detail and inspect edit controls and line editor state.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-107",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase print and duplicate actions require grants",
+      "assertionEvidence": "The view-only user cannot open an editable purchase dialog and therefore has no line removal control.",
+      "independentExpectedBehavior": "Removing a purchase line is unavailable without purchase management permission.",
+      "fixtureSetup": "SQLite-backed AppStore with persisted source draft and purchase-view-only role; open detail and inspect absent edit route and line delete controls.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W02-116",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "purchase dialog adds edits and removes draft lines",
+      "assertionEvidence": "With two catalog-backed product rows in the transient purchase form, removing one removes only the fixture product and leaves the distinct catalog product row; removing that row then empties the form.",
+      "independentExpectedBehavior": "A draft-line removal targets the selected catalog product line and does not remove a different product.",
+      "fixtureSetup": "SQLite-backed AppStore with two seeded catalog products and purchase dialog; add both, remove the first line, inspect remaining product identity, then remove the remaining line.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-015",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-117",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "unsaved purchase line operations do not survive AppStore restart",
+      "assertionEvidence": "After adding a new line, editing its quantity/cost, removing it and reopening the app store, purchase history is empty and stock is zero.",
+      "independentExpectedBehavior": "Unsaved purchase-line add state is transient and creates no durable purchase when the application restarts.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchasesPage; add a catalog line, then shut down and reopen the existing SQLite store with a fresh AppStore and inspect history and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 655,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-016",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-118",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "unsaved purchase line operations do not survive AppStore restart",
+      "assertionEvidence": "An edited unsaved line (three units at $7) is removed during the form flow and no purchase/item rows or stock survive the fresh AppStore restart.",
+      "independentExpectedBehavior": "Transient edit form state is not durable before the separate purchase save action.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchasesPage; edit a line in an unsaved draft, shut down/reopen AppStore against validated SQLite, then inspect empty history and zero stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 655,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-119",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "unsaved purchase line operations do not survive AppStore restart",
+      "assertionEvidence": "After removing the only unsaved line and restarting, SQLite contains no purchase and the fresh purchase history is empty.",
+      "independentExpectedBehavior": "Removing a transient line before save leaves no persistent row to restore after restart.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchasesPage; add/edit/remove a line in an unsaved form, close and reopen the AppStore and inspect purchase rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 655,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-120",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "cleared workstation cart remains empty after AppStore restart",
+      "assertionEvidence": "After adding three transient units, confirming clear, and reopening AppStore, the workstation has no cart item, no purchase row and zero stock.",
+      "independentExpectedBehavior": "A cleared transient workstation cart remains empty across AppStore restart and never becomes a received purchase.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchaseWorkstationPage; add and clear one cart line, reopen the existing SQLite store into a fresh AppStore and inspect cart, purchases and stock.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 760,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-011",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W02-121",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "ordinary cash refund persists after reopening a cancelled purchase",
+      "assertionEvidence": "Calls refundPurchaseCash for a cancelled purchase with a recorded cash payment. Closing and reopening SQLite retains the exact six-unit incoming ordinary refund with the purchase-specific key.",
+      "independentExpectedBehavior": "After reopening SQLite the cancelled purchase has a single incoming ordinary supplier cash refund for six.",
+      "fixtureSetup": "SQLite-backed AppStore with open cash drawer, source purchase and one-unit linked return; use CashPage refund dialog, close and reopen the validated database with a fresh AppStore, then re-query linked cash rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 902,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-001",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-122",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "workstation suppresses a second in-flight draft submission",
+      "assertionEvidence": "Workstation exercises two calls to the same in-flight Save callback and asserts exactly one durable draft. The separate purchase dialog Create/Save route does not expose the workstation guard or a stable request identity. The requirement explicitly covers both entry points.",
+      "independentExpectedBehavior": "Two overlapping Save dispatches in Purchase Workstation persist one draft. Dialog retry stays uncovered.",
+      "fixtureSetup": "SQLite-backed AppStore and PurchasesPage with one source draft; duplicate it, invoke the same real save callback twice before pumping completion, then inspect purchase and item counts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 193,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-123",
+      "testPath": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "testDeclaration": "workstation cart clear requires purchase management grant",
+      "assertionEvidence": "The assertion expects a logged-in purchases-view-only role to see clear-cart disabled, with no purchase row or stock mutation.",
+      "independentExpectedBehavior": "Only an authorized purchase manager can clear purchase workstation cart contents.",
+      "fixtureSetup": "SQLite-backed AppStore with a logged-in role lacking purchases.manage; pump PurchaseWorkstationPage and inspect clear-button callback plus durable purchase and stock rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 956,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "PUR-014",
+      "axis": "calculation"
+    }
+  ],
+  "potentialDefects": [
+    {
+      "functionId": "PUR-001",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W02-122",
+      "description": "The behavioral double-dispatch case expects one new draft from one repeated Save callback. Source path appears to call createPurchase for each callback without a stable submission key or save-in-progress guard. The unexecuted test may expose duplicate drafts; this pair remains unclaimed and no PASS is recorded."
+    },
+    {
+      "functionId": "PUR-018",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W02-123",
+      "description": "The behavioral role test expects a purchase-view-only user to have clear-cart disabled. The UI callback appears directly wired to clear the transient cart without checking purchases.manage. The unexecuted test may fail; this pair remains unclaimed and no PASS is recorded."
+    }
+  ],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "repairProvenance": {
+    "workerHead": "9556de7a86e48dcc7312e0b8813bfb46678de9f2",
+    "previouslyRecordedTestCommit": "a46e1b7a53b1619241478cbd023dfc02278e5612",
+    "observedWorkerTestCommit": "a46e1b7a53b1619241478cbd023dfc02278e5612",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "writtenPairCount": 110,
+  "remainingPairCount": 1
+}

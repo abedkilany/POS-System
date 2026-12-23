@@ -1,0 +1,133 @@
+{
+  "repository": "abedkilany/POS-System",
+  "repair_branch": "audit/t01c/evidence-repair",
+  "architect_commit": "9adeb3c9066a58238a3ffd99f922bf100dad2917",
+  "repair_source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "execution": "NOT_RUN",
+  "required": 3428,
+  "before": {
+    "PARTIAL": 1225,
+    "REJECTED": 75,
+    "BLOCKED": 16,
+    "ACCEPTED_NOT_RUN": 1270,
+    "MISSING": 822,
+    "DUPLICATE": 20
+  },
+  "after": {
+    "PARTIAL": 1241,
+    "ACCEPTED_NOT_RUN": 1323,
+    "BLOCKED": 20,
+    "MISSING": 844
+  },
+  "accepted_delta": 53,
+  "open_required_pairs": 2105,
+  "open_historical_planning_pairs": 828,
+  "separate_partial_historical_dispositions": 298,
+  "retired_manifest_claims": 29,
+  "imported_worker_test_files": 42,
+  "imported_test_declarations": 340,
+  "handoffs": {
+    "M01": {
+      "manager": "M01",
+      "state": "READY_NOT_DISPATCHED",
+      "base_branch": "audit/t01c/evidence-repair",
+      "pinned_test_source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "parent_architect_commit": "9adeb3c9066a58238a3ffd99f922bf100dad2917",
+      "manifest": "M01_assignment.json",
+      "proposed_integration_branch": "audit/t01c/next/m01/integration",
+      "required_pairs": 898,
+      "historical_planning_gaps": 421,
+      "historical_dispositions": 95,
+      "statuses": {
+        "PARTIAL": 649,
+        "MISSING": 245,
+        "BLOCKED": 4
+      },
+      "lanes": [
+        {
+          "lane": "M01-W1",
+          "pairs": 299,
+          "historical": 32
+        },
+        {
+          "lane": "M01-W2",
+          "pairs": 299,
+          "historical": 34
+        },
+        {
+          "lane": "M01-W3",
+          "pairs": 300,
+          "historical": 29
+        }
+      ]
+    },
+    "M02": {
+      "manager": "M02",
+      "state": "READY_NOT_DISPATCHED",
+      "base_branch": "audit/t01c/evidence-repair",
+      "pinned_test_source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "parent_architect_commit": "9adeb3c9066a58238a3ffd99f922bf100dad2917",
+      "manifest": "M02_assignment.json",
+      "proposed_integration_branch": "audit/t01c/next/m02/integration",
+      "required_pairs": 571,
+      "historical_planning_gaps": 303,
+      "historical_dispositions": 81,
+      "statuses": {
+        "PARTIAL": 457,
+        "BLOCKED": 16,
+        "MISSING": 98
+      },
+      "lanes": [
+        {
+          "lane": "M02-W1",
+          "pairs": 191,
+          "historical": 22
+        },
+        {
+          "lane": "M02-W2",
+          "pairs": 190,
+          "historical": 30
+        },
+        {
+          "lane": "M02-W3",
+          "pairs": 190,
+          "historical": 29
+        }
+      ]
+    },
+    "M03": {
+      "manager": "M03",
+      "state": "READY_NOT_DISPATCHED",
+      "base_branch": "audit/t01c/evidence-repair",
+      "pinned_test_source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "parent_architect_commit": "9adeb3c9066a58238a3ffd99f922bf100dad2917",
+      "manifest": "M03_assignment.json",
+      "proposed_integration_branch": "audit/t01c/next/m03/integration",
+      "required_pairs": 636,
+      "historical_planning_gaps": 104,
+      "historical_dispositions": 122,
+      "statuses": {
+        "PARTIAL": 135,
+        "MISSING": 501
+      },
+      "lanes": [
+        {
+          "lane": "M03-W1",
+          "pairs": 212,
+          "historical": 41
+        },
+        {
+          "lane": "M03-W2",
+          "pairs": 212,
+          "historical": 37
+        },
+        {
+          "lane": "M03-W3",
+          "pairs": 212,
+          "historical": 44
+        }
+      ]
+    }
+  },
+  "coverage_scope": "Independent static evidence from the architect snapshot plus newly certified repairs. Unchanged approved witnesses keep their SHA or are rebased to the exact imported/repaired declarations. This is not a test outcome."
+}

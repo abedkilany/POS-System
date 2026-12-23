@@ -1,0 +1,1400 @@
+{
+  "workerId": "W18",
+  "managerId": "M03",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SYS-009",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-009",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-010",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-010",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-034",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-034",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-034",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-034",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-035",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-035",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "testPath": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+      "fixture": "A fresh temporary directory and isolated file-backed VentioDriftDatabase are initialized for each test; fixture table and expected labels are seeded directly; no production files or services are used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-035",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-SQL-READ-WRITE-DENIAL",
+      "testDeclaration": "read mode returns persisted rows and rejects a write without changing data",
+      "assertionEvidence": "An UPDATE passed with allowWrites=false throws ArgumentError; a subsequent database read still returns before.",
+      "independentExpectedBehavior": "Read mode must reject a mutation before it changes persisted state.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 33,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+      "fixture": "A fresh temporary directory and isolated file-backed VentioDriftDatabase are initialized for each test; fixture table and expected labels are seeded directly; no production files or services are used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-FAILURE-BOUNDARY",
+      "testDeclaration": "write scripts roll back partial failure and successful retries survive reopen",
+      "assertionEvidence": "Second statement targets missing_fixture; the script fails and persisted first-row label remains before.",
+      "independentExpectedBehavior": "A write script that encounters a later invalid database operation must surface failure and retain prior committed state.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 71,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+      "fixture": "A fresh temporary directory and isolated file-backed VentioDriftDatabase are initialized for each test; fixture table and expected labels are seeded directly; no production files or services are used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-RETRY",
+      "testDeclaration": "write scripts roll back partial failure and successful retries survive reopen",
+      "assertionEvidence": "The same deterministic UPDATE is invoked twice; reopened state contains one expected scalar value and leaves id 2 unchanged.",
+      "independentExpectedBehavior": "Repeating an identical set-value write must not create a different final state or modify unrelated rows.",
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 71,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+      "fixture": "A fresh temporary directory and isolated file-backed VentioDriftDatabase are initialized for each test; fixture table and expected labels are seeded directly; no production files or services are used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-ATOMIC",
+      "testDeclaration": "write scripts roll back partial failure and successful retries survive reopen",
+      "assertionEvidence": "After the first statement updates id 1, a second failing statement causes the script to throw; a direct query confirms id 1 is before.",
+      "independentExpectedBehavior": "The multi-statement write transaction must roll back all earlier writes in that script on later failure.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 71,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+      "fixture": "A fresh temporary directory and isolated file-backed VentioDriftDatabase are initialized for each test; fixture table and expected labels are seeded directly; no production files or services are used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-RESTART",
+      "testDeclaration": "write scripts roll back partial failure and successful retries survive reopen",
+      "assertionEvidence": "After successful writes, the manager shuts down, a new VentioDriftDatabase opens the same temp file, and exact labels are checked.",
+      "independentExpectedBehavior": "Committed SQL changes must survive a clean database close and reopening of the same file.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 71,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-036",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-CONCURRENT",
+      "testPath": "test/runtime_audit_w18_database_sql_behavior_test.dart",
+      "testDeclaration": "concurrent write scripts preserve each committed increment",
+      "assertionEvidence": "Two concurrent UPDATE transactions increment the same persisted counter; the final database read must be exactly 2.",
+      "independentExpectedBehavior": "Both successful serialized writes must be reflected in durable state; neither increment may be lost.",
+      "fixture": "A fresh temporary directory and isolated file-backed VentioDriftDatabase with two seeded records; an integer counter is added to a test-only table.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 121,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-INIT-CORRUPT-DB",
+      "testPath": "test/runtime_audit_w18_database_startup_behavior_test.dart",
+      "testDeclaration": "startup fails closed on corrupt SQLite and concurrent retry initializes once",
+      "assertionEvidence": "Two concurrent initializer calls against a file containing non-SQLite bytes both fail with StateError; readiness remains false and no manager database is exposed.",
+      "independentExpectedBehavior": "An invalid SQLite file must not be treated as a successfully initialized application store.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 17,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W18-INIT-COALESCED-RETRY",
+      "testPath": "test/runtime_audit_w18_database_startup_behavior_test.dart",
+      "testDeclaration": "startup fails closed on corrupt SQLite and concurrent retry initializes once",
+      "assertionEvidence": "After the corrupt file is removed, three concurrent initialize calls all complete and the temporary database has exactly one completed fresh-run record.",
+      "independentExpectedBehavior": "Concurrent startup callers must coalesce around one successful initialization.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 17,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-010",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-INIT-NO-PARTIAL-STATE",
+      "testPath": "test/runtime_audit_w18_database_startup_behavior_test.dart",
+      "testDeclaration": "startup fails closed on corrupt SQLite and concurrent retry initializes once",
+      "assertionEvidence": "After failed initialization, manager database is null, SQLite-ready is false, and the corrupt file contents are unchanged before recovery.",
+      "independentExpectedBehavior": "A failed startup must leave no ready handle or partial write to the rejected database file.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 17,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-DRAIN",
+      "testPath": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "testDeclaration": "graceful shutdown drains local state and reopened SQLite retains it",
+      "assertionEvidence": "AppStore.runtime.prepareForShutdown completes, then the SQLite migration manager checkpoints and closes the isolated database.",
+      "independentExpectedBehavior": "The graceful shutdown path must complete its application write-drain boundary before database close.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 18,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-PERSIST",
+      "testPath": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "testDeclaration": "graceful shutdown drains local state and reopened SQLite retains it",
+      "assertionEvidence": "A key is written through LocalDatabaseService to the isolated file; after shutdown, useSqliteDatabaseForTesting reads the exact value from a new connection.",
+      "independentExpectedBehavior": "Committed local state must be readable from SQLite after graceful shutdown.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 18,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-REOPEN",
+      "testPath": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "testDeclaration": "graceful shutdown drains local state and reopened SQLite retains it",
+      "assertionEvidence": "The test closes the first DB connection, creates a new VentioDriftDatabase on the same temporary file, and verifies the saved key.",
+      "independentExpectedBehavior": "Committed local state must survive a clean close and reopen.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 18,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-APP-DB-BOUNDARY",
+      "testPath": "test/runtime_audit_w18_graceful_shutdown_behavior_test.dart",
+      "testDeclaration": "graceful shutdown drains local state and reopened SQLite retains it",
+      "assertionEvidence": "AppStore runtime shutdown is invoked before SQLite shutdown; persisted data is then read through LocalDatabaseService after reopening.",
+      "independentExpectedBehavior": "The app runtime and database service shutdown boundary must preserve a committed application value across close.",
+      "fixture": "Temporary isolated SQLite files only. The startup test corrupts a test-only file and retries after removing it; shutdown test uses a file-backed VentioDriftDatabase and LocalDatabaseService. No production store or service is accessed.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 18,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_shutdown_checkpoint_failure_behavior_test.dart",
+      "fixture": "Two independent Drift connections use one SQLite file under a fresh temporary directory. A read transaction holds a WAL snapshot while the managed connection commits another value; no production files or services are used.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-058",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-BUSY-CHECKPOINT",
+      "testDeclaration": "busy shutdown checkpoint closes safely and preserves committed WAL data",
+      "assertionEvidence": "A separate open reader holds a transaction during shutdown; the manager clears its database and records a checkpoint StateError. After releasing the reader, a fresh connection reads the committed value and PRAGMA integrity_check returns ok.",
+      "independentExpectedBehavior": "A failed bounded WAL checkpoint must still close the managed database safely without losing committed data or corrupting the reopened SQLite file.",
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_editor_permissions_reversal_behavior_test.dart",
+      "fixture": "Fresh temporary directory with a file-backed SQLite fixture table and two independent rows; SQL editor service is attached to that fixture only.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W18-SQL-ACTOR-WRITE-GATE",
+      "testDeclaration": "database view permission cannot enable SQL write mode",
+      "assertionEvidence": "The authorized account enables write mode, then the database-view session cannot enable it. A benign write submitted through the mounted editor is rejected and the isolated SQL row is unchanged.",
+      "independentExpectedBehavior": "An authorized actor can enable the write mode. A database-view actor cannot and the attempted benign change leaves the row intact.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 61,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_editor_permissions_reversal_behavior_test.dart",
+      "fixture": "Fresh temporary directory with a file-backed SQLite fixture table containing a target row and an unrelated row; SQL editor is attached to that isolated database.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W18-SQL-WRITE-REVERSAL",
+      "testDeclaration": "a corrective SQL write reverses its prior row edit durably",
+      "assertionEvidence": "An allowed UPDATE changes the target value, a second allowed UPDATE restores the original value, the unrelated row remains unchanged, and a fresh connection after close/reopen reads the original value.",
+      "independentExpectedBehavior": "An operator can reverse a committed SQL row edit with a corrective write while preserving unrelated rows and the restored state across reopen.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 141,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_export_behavior_test.dart",
+      "fixture": "Rows are deterministic in-memory export inputs and the selected output is a file inside a fresh temporary directory. The file-picker platform is replaced by a test double that returns only that isolated path and is restored in finally.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-010",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-SQL-EXPORT-JSON",
+      "testDeclaration": "JSON SQL results are written to the selected isolated file",
+      "assertionEvidence": "Exporting one row with a normalized JSON format requests the expected filename/extension and writes the independently encoded JSON string to the selected temp file.",
+      "independentExpectedBehavior": "A non-empty SQL result exported as JSON must create the requested file with the selected rows represented as JSON.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 39,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_export_behavior_test.dart",
+      "fixture": "Rows are deterministic in-memory export inputs and the selected output is a file inside a fresh temporary directory. The file-picker platform is replaced by a test double that returns only that isolated path and is restored in finally.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-010",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-SQL-EXPORT-PHYSICAL-FILE",
+      "testDeclaration": "JSON SQL results are written to the selected isolated file",
+      "assertionEvidence": "The test checks that the selected temp file physically exists and its bytes decode to the exact independently encoded row content.",
+      "independentExpectedBehavior": "The local export boundary must write the generated result bytes to the selected destination file.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 39,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_export_behavior_test.dart",
+      "fixture": "Rows are deterministic in-memory export inputs and the selected output is a file inside a fresh temporary directory. The file-picker platform is replaced by a test double that returns only that isolated path and is restored in finally.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-SQL-EXPORT-EMPTY-CANCEL",
+      "testDeclaration": "empty results and cancelled save do not create an export file",
+      "assertionEvidence": "Empty rows fail before invoking the picker; a null path returned by the picker surfaces StateError and no destination file is created.",
+      "independentExpectedBehavior": "Empty export input and user cancellation must surface failure without creating a misleading output file.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 71,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sqlite_file_isolation_behavior_test.dart",
+      "fixture": "Two independent file-backed VentioDriftDatabase instances are created under one fresh temporary directory with distinct seeded markers; the SQL editor global manager is attached to each in turn. No production file or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-009",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-SQL-VIEW-ATTACHED-DB",
+      "testDeclaration": "SQL views read only the currently attached isolated SQLite file",
+      "assertionEvidence": "A read-only query through DatabaseSqlEditorService returns database-one-marker while the first file is attached, then database-two-marker after attaching the second file.",
+      "independentExpectedBehavior": "A SQL view must read rows from the SQLite database currently connected to the database service.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 25,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sqlite_file_isolation_behavior_test.dart",
+      "fixture": "Two independent file-backed VentioDriftDatabase instances are created under one fresh temporary directory with distinct seeded markers; the SQL editor global manager is attached to each in turn. No production file or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-009",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-SQL-VIEW-FILE-ISOLATION",
+      "testDeclaration": "SQL views read only the currently attached isolated SQLite file",
+      "assertionEvidence": "Both actual temporary SQLite files exist; the query returns distinct values from each, and the first database still contains its original marker after the service is attached to the second.",
+      "independentExpectedBehavior": "File-backed database reads must remain isolated so selecting another SQLite file does not replace or leak data into the first file.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 25,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_shutdown_edge_behavior_test.dart",
+      "fixture": "Each case uses a fresh temporary directory and a real file-backed VentioDriftDatabase with one deterministic fixture row. Shutdown and reopen operate only on that local SQLite file.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-058",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-REPEAT-CLOSE",
+      "testDeclaration": "repeated graceful close is idempotent and keeps committed state",
+      "assertionEvidence": "The first shutdown closes the attached database; a second call with no attached database completes and leaves manager state uninitialized; a fresh connection reads the originally committed row value.",
+      "independentExpectedBehavior": "Repeating a completed shutdown request must not fail, reopen stale state, or lose committed SQLite data.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 25,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_shutdown_edge_behavior_test.dart",
+      "fixture": "Each case uses a fresh temporary directory and a real file-backed VentioDriftDatabase with one deterministic fixture row. Shutdown and reopen operate only on that local SQLite file.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-058",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-SHUTDOWN-ZERO-ATTEMPTS",
+      "testDeclaration": "zero checkpoint attempts still closes and leaves WAL state recoverable",
+      "assertionEvidence": "Shutdown with maxAttempts set to zero clears the manager and closes the connection; after reopen the latest committed value is readable and PRAGMA integrity_check reports ok.",
+      "independentExpectedBehavior": "At the zero-attempt boundary, shutdown must still close safely and preserve SQLite committed state for normal recovery on the next open.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 58,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_local_sql_cross_module_behavior_test.dart",
+      "fixture": "One fresh temporary directory and one isolated file-backed VentioDriftDatabase. LocalDatabaseService writes a deterministic scalar; DatabaseSqlEditorService reads the settings table; the database is closed and reopened before both app and SQL reads are repeated.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-036",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W18-LOCAL-STORE-SQL-EDITOR",
+      "testDeclaration": "application scalar writes are visible through SQL after reopen",
+      "assertionEvidence": "The value written via LocalDatabaseService appears in a read-only SQL editor query; after LocalDatabaseService reset closes the first connection and a fresh file-backed DB is attached, LocalDatabaseService.getString and a second SQL query both return the exact expected value.",
+      "independentExpectedBehavior": "The application scalar store and database SQL view must share the same committed SQLite state across a clean close and reopen.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_sql_query_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory with a file-backed VentioDriftDatabase and a seeded one-row fixture table. The SQL editor is attached to that isolated database; no production file or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-SQL-UNKNOWN-TABLE-RECOVERY",
+      "testDeclaration": "unknown-table query fails without damaging the database or later reads",
+      "assertionEvidence": "A read-only query against a missing table surfaces an error; the next valid SQL view returns the original fixture row, and SQLite integrity_check reports ok.",
+      "independentExpectedBehavior": "An invalid database query must fail without corrupting stored rows or preventing later valid reads from the same database.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_snapshot_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase. BusinessSqliteStore.upsertEntityPayload writes a deterministic customer directly to the typed customers table; LocalDatabaseService.adminEntries and SQL read that row, then the database is closed and reopened before repeating the checks. No production data or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-034",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-ADMIN-SNAPSHOT-ROW",
+      "testDeclaration": "database admin snapshot reads typed rows and schema after reopen",
+      "assertionEvidence": "BusinessSqliteStore.upsertEntityPayload inserts the customer through the supported typed-row API; LocalDatabaseService.adminEntries returns its id/name before and after reopen, and a SQL editor query returns those same values from the typed table.",
+      "independentExpectedBehavior": "The database admin data view must expose persisted typed business rows and continue to show them after a clean close and reopen.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_snapshot_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase. BusinessSqliteStore.upsertEntityPayload writes a deterministic customer directly to the typed customers table; LocalDatabaseService.adminEntries and SQL read that row, then the database is closed and reopened before repeating the checks. No production data or service is used.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-034",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-ADMIN-SNAPSHOT-PHYSICAL",
+      "testDeclaration": "database admin snapshot reads typed rows and schema after reopen",
+      "assertionEvidence": "A typed customer row is physically inserted with BusinessSqliteStore.upsertEntityPayload into a temporary SQLite file; PRAGMA table_info confirms expected customers columns, and after reopen the admin snapshot and SQL query read the row from that file; integrity_check is ok.",
+      "independentExpectedBehavior": "The admin browser must reflect actual file-backed table structure and row contents from SQLite, not only a serialized test fixture.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row inserted through BusinessSqliteStore.upsertEntityPayload. LocalDatabaseService is attached to that file; a SQLite BEFORE INSERT trigger rejects one controlled update, then is removed for successful updates. The file is closed and reopened before final verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-EDIT",
+      "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
+      "assertionEvidence": "A successful LocalDatabaseService.setString update changes the typed customer name/address; the test reads the updated values through SQL and adminEntries after reopen.",
+      "independentExpectedBehavior": "Editing a database row through the application storage API must update the intended typed row and preserve it across reopen.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row inserted through BusinessSqliteStore.upsertEntityPayload. LocalDatabaseService is attached to that file; a SQLite BEFORE INSERT trigger rejects one controlled update, then is removed for successful updates. The file is closed and reopened before final verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-EDIT-PHYSICAL",
+      "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
+      "assertionEvidence": "The original and updated values are read directly from the file-backed customers table, then the reopened admin snapshot reads the final values from that same file.",
+      "independentExpectedBehavior": "A database row edit must be reflected in actual SQLite storage and remain present after a fresh connection opens the file.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row inserted through BusinessSqliteStore.upsertEntityPayload. LocalDatabaseService is attached to that file; a SQLite BEFORE INSERT trigger rejects one controlled update, then is removed for successful updates. The file is closed and reopened before final verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-EDIT-RETRY",
+      "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
+      "assertionEvidence": "The same full-list edit is applied twice; one row remains for the same id and its name/address remain the expected values after reopen.",
+      "independentExpectedBehavior": "Repeating the same deterministic edit must not duplicate the row or produce a different final value.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_atomicity_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row inserted through BusinessSqliteStore.upsertEntityPayload. LocalDatabaseService is attached to that file; a SQLite BEFORE INSERT trigger rejects one controlled update, then is removed for successful updates. The file is closed and reopened before final verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-EDIT-ROLLBACK",
+      "testDeclaration": "typed row edits roll back on write failure and repeat idempotently",
+      "assertionEvidence": "A trigger rejects an insert-or-replace edit; the write surfaces an error and subsequent SQL reads show the original row name/address unchanged.",
+      "independentExpectedBehavior": "A failed typed-row edit must roll back without partially replacing or deleting the previously committed row.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows inserted using BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService applies a selected-list omission as the app does; the same file is closed and reopened before observing the deleted row and restoring it.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-DELETE",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "After the selected-list write omits one customer, the active BusinessSqliteStore query returns only the retained row while adminEntries still exposes both rows and a deletedAt value for the omitted row.",
+      "independentExpectedBehavior": "Deleting a selected typed business row must remove it from active queries while preserving its recoverable record in the database admin view.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows inserted using BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService applies a selected-list omission as the app does; the same file is closed and reopened before observing the deleted row and restoring it.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-DELETE-PHYSICAL",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "SQL reads the nonempty deleted_at timestamp from the file-backed customers table; after reopen the admin snapshot still contains both rows and marks the omitted row deleted.",
+      "independentExpectedBehavior": "A selected row deletion must be represented in persisted SQLite state and survive a fresh connection.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows inserted using BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService applies a selected-list omission as the app does; the same file is closed and reopened before observing the deleted row and restoring it.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-DELETE-RETRY",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "The same omitted-row list is written twice; the deleted row timestamp remains exactly unchanged and no additional row is created.",
+      "independentExpectedBehavior": "Repeating the same typed row deletion must not create duplicate rows or change its established deletion state.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows inserted using BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService applies a selected-list omission as the app does; the same file is closed and reopened before observing the deleted row and restoring it.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-RESTORE",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "The previously omitted customer is included again through LocalDatabaseService; its deleted_at becomes empty and the active query returns both original ids.",
+      "independentExpectedBehavior": "Restoring a recoverable typed row must clear its deletion marker and return it to active business queries.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_boundary_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with two typed customer rows seeded through BusinessSqliteStore.upsertEntityPayloads. LocalDatabaseService is attached to that isolated file; malformed or wrong-shaped list payloads are submitted without production data or services.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W18-TYPED-DELETE-MALFORMED-LIST",
+      "testDeclaration": "malformed delete-list payload is rejected and keeps rows active",
+      "assertionEvidence": "Malformed JSON and a JSON object instead of a list both throw FormatException; afterward the active customer query still returns both original ids and SQL counts two rows with two active markers.",
+      "independentExpectedBehavior": "A malformed selected-row deletion payload must be rejected before it can soft-delete or remove valid database rows.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_reversal_restart_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and a typed customer row seeded through BusinessSqliteStore.upsertEntityPayload. Two row edits run through LocalDatabaseService; the file is closed and reopened before final SQL verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W18-TYPED-EDIT-REVERSE",
+      "testDeclaration": "corrective row edit survives close and does not restore intermediate data",
+      "assertionEvidence": "The row is updated to a temporary name/address and then edited back; direct SQL checks show the original values before and after close/reopen.",
+      "independentExpectedBehavior": "A corrective edit must restore the target row values and leave the restored values as the committed final state.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_reversal_restart_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and a typed customer row seeded through BusinessSqliteStore.upsertEntityPayload. Two row edits run through LocalDatabaseService; the file is closed and reopened before final SQL verification.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-TYPED-EDIT-RESTART",
+      "testDeclaration": "corrective row edit survives close and does not restore intermediate data",
+      "assertionEvidence": "After the corrected row is committed, LocalDatabaseService reset closes SQLite; a new connection reads the original name/address and integrity_check reports ok.",
+      "independentExpectedBehavior": "The final edited database row must survive a clean close and reopen without restoring the superseded intermediate edit.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_add_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService is attached and writes a new typed customer record through the application storage API. A SQLite BEFORE INSERT trigger rejects a controlled second row in a multi-row save; the same file is reopened for final admin-view and integrity checks.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-037",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-ADMIN-ADD-ROW",
+      "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
+      "assertionEvidence": "A new customer submitted through LocalDatabaseService appears as one typed row with the expected id/name in the admin snapshot after reopen.",
+      "independentExpectedBehavior": "Adding a database admin record must persist the new row and make it visible in the reopened admin data view.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_add_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService is attached and writes a new typed customer record through the application storage API. A SQLite BEFORE INSERT trigger rejects a controlled second row in a multi-row save; the same file is reopened for final admin-view and integrity checks.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-037",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-ADMIN-ADD-PHYSICAL",
+      "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
+      "assertionEvidence": "The accepted id is counted directly in the file-backed customers table; after reopen, adminEntries reads the accepted row from SQLite and integrity_check reports ok.",
+      "independentExpectedBehavior": "The newly added row must be written to physical SQLite storage and remain readable after a fresh connection.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_add_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService is attached and writes a new typed customer record through the application storage API. A SQLite BEFORE INSERT trigger rejects a controlled second row in a multi-row save; the same file is reopened for final admin-view and integrity checks.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-037",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-ADMIN-ADD-RETRY",
+      "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
+      "assertionEvidence": "The identical full-list payload is submitted twice and SQL confirms exactly one row exists for the accepted id.",
+      "independentExpectedBehavior": "Repeating the same add payload must not create duplicate customer rows.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_admin_add_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService is attached and writes a new typed customer record through the application storage API. A SQLite BEFORE INSERT trigger rejects a controlled second row in a multi-row save; the same file is reopened for final admin-view and integrity checks.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-037",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W18-ADMIN-ADD-ROLLBACK",
+      "testDeclaration": "adding a typed row retries safely and rolls back a rejected batch",
+      "assertionEvidence": "A trigger rejects the second row after a preceding update in the same typed payload batch; the operation errors, SQL shows the original row name and no rejected id, and the admin snapshot after reopen still contains only the original accepted row.",
+      "independentExpectedBehavior": "A failed multi-row add must roll back earlier statements in the same batch rather than leave partial row changes.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-RAW-JSON-EDIT",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "LocalDatabaseService changes the raw JSON text from the initial value to the expected edited value, and a read-only SQL query returns that exact text.",
+      "independentExpectedBehavior": "Editing a raw JSON database value must persist the requested scalar content.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-RAW-JSON-PHYSICAL",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "SQL reads the edited JSON string from the settings table in the isolated file before and after a fresh connection opens the file.",
+      "independentExpectedBehavior": "The edited raw JSON value must exist in actual SQLite storage and remain readable from the file.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W18-RAW-JSON-CROSS-MODULE",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "The value is written through LocalDatabaseService and independently read through DatabaseSqlEditorService, then LocalDatabaseService rehydrates the same value after reopen.",
+      "independentExpectedBehavior": "Application storage and the database SQL view must observe the same committed raw JSON value.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-RAW-JSON-RETRY",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "The exact same edited JSON scalar is written twice; SQL still returns one settings row with the exact expected value.",
+      "independentExpectedBehavior": "Repeating the same raw JSON edit must not create duplicate settings rows or change the final scalar value.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_raw_json_edit_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase. LocalDatabaseService writes a scalar containing deterministic raw JSON text to the settings table; DatabaseSqlEditorService reads the stored value, then the service/database are reset and reopened against the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-038",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-RAW-JSON-RESTART",
+      "testDeclaration": "raw JSON value edit is shared, retry-safe and durable",
+      "assertionEvidence": "After LocalDatabaseService reset closes SQLite, reopening the same file causes LocalDatabaseService.getString and the SQL query to return the edited value; integrity_check reports ok.",
+      "independentExpectedBehavior": "A committed raw JSON database edit must survive close and reopen without integrity errors.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-DELETE",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "LocalDatabaseService.deleteString removes the target key from the settings table and getString returns null.",
+      "independentExpectedBehavior": "Deleting a selected database key must remove its persisted setting and make the application store report it absent.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-DELETE-PHYSICAL",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "SQL counts zero settings rows after deletion and after reopen; after restoration SQL reads the exact original raw value.",
+      "independentExpectedBehavior": "Key delete and restore operations must be reflected in actual file-backed SQLite storage.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-DELETE-RETRY",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "The same delete is issued twice; both reads show zero rows for the key and the repeat causes no error or duplicate state.",
+      "independentExpectedBehavior": "Repeating a delete for an already absent database key must remain safe and idempotent.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "reversal",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-RESTORE",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "After deletion and reopen, LocalDatabaseService.setString restores the original raw value; SQL reads that exact value.",
+      "independentExpectedBehavior": "A deleted database key can be restored by writing its intended value again.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_database_key_delete_restore_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains a file-backed VentioDriftDatabase with one settings key written through LocalDatabaseService. The test deletes the key, repeats deletion, resets/closes and reopens the same database file, then restores the original value.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-039",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-DATABASE-KEY-RESTART",
+      "testDeclaration": "database key deletion is repeat-safe and can be restored after reopen",
+      "assertionEvidence": "After deleting the key, LocalDatabaseService reset closes the database; after reopen getString remains null and SQL confirms zero settings rows.",
+      "independentExpectedBehavior": "A committed database key deletion must remain in effect across close and reopen.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 12,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_edit_concurrency_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase and one typed customer row. Two complete, conflicting customer versions are concurrently submitted through LocalDatabaseService.setString to that isolated file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-011",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W18-TYPED-ROW-CONCURRENT-EDIT",
+      "testDeclaration": "concurrent typed row edits leave one complete committed version",
+      "assertionEvidence": "After both writes complete, SQL reads exactly one row for the id; its name/address pair equals either complete submitted version, never a mixed pair, and PRAGMA integrity_check reports ok.",
+      "independentExpectedBehavior": "Concurrent row edits must leave a structurally valid database with one complete committed row version and no torn fields or duplicate ids.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase with two typed customers. LocalDatabaseService applies the selected-list deletion; LocalDatabaseService.adminEntries and BusinessSqliteStore.queryCustomers observe the result before and after closing/reopening the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W18-TYPED-DELETE-CROSS-MODULE",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "A deletion written through LocalDatabaseService leaves the omitted customer visible as a tombstone in adminEntries while BusinessSqliteStore.queryCustomers excludes it from active results after reopen.",
+      "independentExpectedBehavior": "The app database write path and the active business query must agree on deleted-row status while the admin diagnostic view preserves the tombstone.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w18_typed_row_delete_recovery_behavior_test.dart",
+      "fixture": "A fresh temporary directory contains one file-backed VentioDriftDatabase with two typed customers. LocalDatabaseService applies the selected-list deletion; LocalDatabaseService.adminEntries and BusinessSqliteStore.queryCustomers observe the result before and after closing/reopening the same file.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W18-TYPED-DELETE-RESTART",
+      "testDeclaration": "typed row delete is idempotent, recoverable and durable",
+      "assertionEvidence": "After reset closes the first SQLite connection, a fresh connection still sees the deleted_at marker and the active query continues to return only the retained customer.",
+      "independentExpectedBehavior": "A committed row deletion must remain excluded from active queries after the database closes and reopens.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 14,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SYS-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-010",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-011",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-012",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-034",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-034",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-035",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-037",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-038",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-039",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-004",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-058",
+      "axis": "concurrency"
+    }
+  ],
+  "potentialDefects": [
+    "W18 database admin page write/read permissions, raw row editing, key deletion, and cross-module undo/reversal behaviors remain without behavioral coverage.",
+    "The busy-checkpoint shutdown recovery case is authored against two local file-backed SQLite connections but remains unexecuted; blocking-reader scheduling and checkpoint error delivery are therefore not confirmed.",
+    "SQL editor transaction failure and concurrency cases, and shutdown busy-checkpoint recovery, are authored but unexecuted.",
+    "SQL editor permission and corrective-write reversal cases are authored against isolated files but remain unexecuted.",
+    "SQL result export tests exercise the local file-writing boundary with a controlled picker path; picker UI/provider behavior is not claimed, and these tests remain unexecuted.",
+    "SQL view file-isolation behavior is authored with two independent local SQLite files but remains unexecuted.",
+    "Repeated-close and zero-checkpoint-attempt shutdown edge cases are authored against isolated SQLite files but remain unexecuted.",
+    "LocalDatabaseService and SQL editor cross-module persistence is authored against an isolated file but remains unexecuted.",
+    "SQL query failure and integrity recovery is authored against an isolated SQLite file but remains unexecuted.",
+    "Admin snapshot typed-row/schema recovery is authored against an isolated SQLite file but remains unexecuted.",
+    "Typed-row edit rollback and repeat-write behavior is authored with a local SQLite failure trigger but remains unexecuted.",
+    "Typed-row soft delete, repeat, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
+    "Malformed typed-row deletion boundary behavior is authored against an isolated SQLite file but remains unexecuted.",
+    "Corrective typed-row edit and restart durability are authored against an isolated SQLite file but remain unexecuted.",
+    "Typed-row admin add retries and trigger-driven batch rollback are authored against isolated SQLite but remain unexecuted.",
+    "Raw JSON scalar edit, cross-module read, repeated write, and reopen behavior is authored against isolated SQLite but remains unexecuted.",
+    "Database key delete repeat, reopen persistence, and restore behavior is authored against an isolated SQLite file but remains unexecuted.",
+    "Concurrent typed-row edit behavior is authored against an isolated file but remains unexecuted; winning version ordering is deliberately unspecified.",
+    "Typed-row delete visibility across app query, admin snapshot and reopen is authored against an isolated SQLite file but remains unexecuted."
+  ],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "repairProvenance": {
+    "workerHead": "1ee3d9a9460be2c933b6fd98bd108120a379124b",
+    "previouslyRecordedTestCommit": "afe73dc7c9731a093918fc7cf9a4191651c81634",
+    "observedWorkerTestCommit": "afe73dc7c9731a093918fc7cf9a4191651c81634",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "writtenPairCount": 55,
+  "remainingPairCount": 39
+}

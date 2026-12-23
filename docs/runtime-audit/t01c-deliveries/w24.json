@@ -1,0 +1,1450 @@
+{
+  "workerId": "W24",
+  "managerId": "M03",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "SYS-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-001",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-001",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SYS-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-002",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "normal"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "sync"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "SYS-001",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W24-001",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "export permission is denied without an active authorized session",
+      "assertionEvidence": [
+        "Exporting with an AppStore that has no active user fails with StateError."
+      ],
+      "independentExpectedBehavior": "Backup export requires an active session with backupExport permission.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 169,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-001",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W24-002",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "concurrent backup exports contain the same isolated saved product and survive file reopen",
+      "assertionEvidence": [
+        "Two concurrent exports each contain one product with the expected name and equal product rows."
+      ],
+      "independentExpectedBehavior": "Concurrent local exports read a consistent product snapshot.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 179,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-001",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-002",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "concurrent backup exports contain the same isolated saved product and survive file reopen",
+      "assertionEvidence": [
+        "After AppStore prepare/dispose and SQLite close/reopen from the same file, export contains the saved product."
+      ],
+      "independentExpectedBehavior": "A persisted product remains exportable after graceful database close/reopen.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 179,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-002",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W24-RESTORE-AUTH",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "backup restore requires fresh sensitive authorization and preserves current data on denial",
+      "assertionEvidence": "The distinct restore authorization case requires sensitive authorization and leaves the current product unchanged after rejection.",
+      "independentExpectedBehavior": "Restore cannot mutate local business data without a fresh sensitive-action grant.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 206,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-002",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-003",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "selected products restore replaces only the requested section and persists after reopen",
+      "assertionEvidence": [
+        "A selected restore replaces the requested product value while preserving the unrelated current customer value.",
+        "The backup payload carries foreign store and branch IDs plus a foreign device ID in appIdentity; the paired local host store, branch and device IDs remain unchanged before and after file-backed database reopen."
+      ],
+      "independentExpectedBehavior": "A selected-section restore survives database reopen, preserves unrelated business sections, and cannot replace the paired host store or device identity with backup-supplied foreign identity values.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 221,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W24-004",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "malformed backup merge throws without altering the saved product",
+      "assertionEvidence": [
+        "Malformed JSON throws FormatException."
+      ],
+      "independentExpectedBehavior": "A malformed merge payload is rejected.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 280,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W24-011",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "merge persistence failure leaves the pre-merge product in SQLite after reopen",
+      "assertionEvidence": [
+        "A SQLite trigger aborts the incoming product upsert; the test catches the failure, removes the trigger, closes/reopens the file-backed database, and observes the pre-merge product value."
+      ],
+      "independentExpectedBehavior": "A failed per-product persistence transaction leaves the previously committed local product row intact after recovery/reopen.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 335,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W24-005",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "business reset clears business and queue state locally while retaining store profile",
+      "assertionEvidence": [
+        "Authorized reset clears the product and local queue while preserving store profile name."
+      ],
+      "independentExpectedBehavior": "Local business reset clears business data and retains configured store profile.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 369,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W24-005",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "business reset clears business and queue state locally while retaining store profile",
+      "assertionEvidence": [
+        "Reset without sensitive databaseDestructive authorization throws and does not change the product."
+      ],
+      "independentExpectedBehavior": "Business reset requires sensitive destructive authorization.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 369,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-005",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "business reset clears business and queue state locally while retaining store profile",
+      "assertionEvidence": [
+        "Product remains absent and profile remains present after file close/reopen."
+      ],
+      "independentExpectedBehavior": "Business reset persists scoped deletions while preserving profile state.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 369,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-005",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "business reset clears business and queue state locally while retaining store profile",
+      "assertionEvidence": [
+        "Sync queue is empty and sync change count does not increase after reset."
+      ],
+      "independentExpectedBehavior": "Local reset clears queue state and does not enqueue propagated business deletes.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 369,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W24-005",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "business reset clears business and queue state locally while retaining store profile",
+      "assertionEvidence": [
+        "A second authorized reset leaves product absent and queue empty."
+      ],
+      "independentExpectedBehavior": "Repeating a completed local reset does not recreate or duplicate business data.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 369,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-005",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "business reset clears business and queue state locally while retaining store profile",
+      "assertionEvidence": [
+        "After file reopen, products remain empty and profile name is retained."
+      ],
+      "independentExpectedBehavior": "Reset outcome remains durable after database reopen.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 369,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W24-006",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "factory reset clears the local device and changes its identity on the isolated file",
+      "assertionEvidence": [
+        "Authorized factory reset clears products and changes device role to standalone/localOnly."
+      ],
+      "independentExpectedBehavior": "Factory reset clears local business state and returns device to standalone identity.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 400,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W24-006",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "factory reset clears the local device and changes its identity on the isolated file",
+      "assertionEvidence": [
+        "Reset without sensitive authorization throws; product and device ID remain unchanged."
+      ],
+      "independentExpectedBehavior": "Factory reset requires sensitive destructive authorization.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 400,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-006",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "factory reset clears the local device and changes its identity on the isolated file",
+      "assertionEvidence": [
+        "New device identity and empty business state are read after database reopen."
+      ],
+      "independentExpectedBehavior": "Factory reset persists the new local identity and cleared business state.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 400,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-006",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "factory reset clears the local device and changes its identity on the isolated file",
+      "assertionEvidence": [
+        "Sync queue is empty after reset."
+      ],
+      "independentExpectedBehavior": "Factory reset clears local sync work with reset data.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 400,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-006",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "factory reset clears the local device and changes its identity on the isolated file",
+      "assertionEvidence": [
+        "After file close/reopen, device ID remains changed and role remains standalone."
+      ],
+      "independentExpectedBehavior": "Factory-reset identity survives graceful database reopen.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 400,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W24-007",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "checkpoint and latest-backup verification use only a temporary local directory",
+      "assertionEvidence": [
+        "Creating a checkpoint returns ok with a local artifact path."
+      ],
+      "independentExpectedBehavior": "A valid Host with recovery key can create a verified local checkpoint.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 429,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-007",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "checkpoint and latest-backup verification use only a temporary local directory",
+      "assertionEvidence": [
+        "Returned .vtb file exists beneath the test-owned temporary backup path."
+      ],
+      "independentExpectedBehavior": "Checkpoint creation writes a local backup artifact to the configured directory.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 429,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W24-007",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "checkpoint and latest-backup verification use only a temporary local directory",
+      "assertionEvidence": [
+        "Verification of the created latest backup returns ok and the same path/version."
+      ],
+      "independentExpectedBehavior": "A valid local recovery artifact is discovered and verified.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 429,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W24-007",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "checkpoint and latest-backup verification use only a temporary local directory",
+      "assertionEvidence": [
+        "Before checkpoint creation, verification reports no local .vtb file with ok=false."
+      ],
+      "independentExpectedBehavior": "Verification reports missing-backup condition without inventing an artifact.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 429,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-007",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "checkpoint and latest-backup verification use only a temporary local directory",
+      "assertionEvidence": [
+        "Verification result references exact temp-file path created in the same fixture."
+      ],
+      "independentExpectedBehavior": "Latest-backup verification reads the artifact from the configured local directory.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 429,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W24-007",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "checkpoint and latest-backup verification use only a temporary local directory",
+      "assertionEvidence": [
+        "Readiness exposes host, health, recovery-key, backup-enabled, recent-backup and recent-restore checks."
+      ],
+      "independentExpectedBehavior": "Recovery readiness reports each required local readiness dimension.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 429,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-009",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+      "assertionEvidence": [
+        "Host queue row recovers to pending and is read as pending with recovery error after file reopen."
+      ],
+      "independentExpectedBehavior": "Stale queue recovery persists updated status and failure context.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 779,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-009",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+      "assertionEvidence": [
+        "A product change is related to the Host queue row and recovery updates that row through sync domain."
+      ],
+      "independentExpectedBehavior": "Recovery coordinates local change and its sync queue row.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 779,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W24-009",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+      "assertionEvidence": [
+        "Repeated recovery leaves already recovered queue row updatedAt unchanged."
+      ],
+      "independentExpectedBehavior": "A recovered pending row is not reprocessed as stale on a repeated call.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 779,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-003",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W24-010",
+      "testDeclaration": "newer backup merge is concurrency-safe for duplicate IDs and durable across reopen",
+      "assertionEvidence": [
+        "Two concurrent merges of the same newer product resolve to a single product row with the newer name."
+      ],
+      "independentExpectedBehavior": "Concurrent replay of an entity with the same stable ID does not create duplicate local products.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 295,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-003",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-010",
+      "testDeclaration": "newer backup merge is concurrency-safe for duplicate IDs and durable across reopen",
+      "assertionEvidence": [
+        "The merged product name is read after reopening the file-backed SQLite database."
+      ],
+      "independentExpectedBehavior": "Successful merge results are persisted locally.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 295,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-003",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-010",
+      "testDeclaration": "newer backup merge is concurrency-safe for duplicate IDs and durable across reopen",
+      "assertionEvidence": [
+        "The merged product is updated while the unrelated customer record remains present and unchanged."
+      ],
+      "independentExpectedBehavior": "Merge reconciles data across product and customer domains without overwriting an unrelated local customer.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 295,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "SYS-003",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-010",
+      "testDeclaration": "newer backup merge is concurrency-safe for duplicate IDs and durable across reopen",
+      "assertionEvidence": [
+        "A new AppStore opened on the same SQLite file reads the newer merged product value."
+      ],
+      "independentExpectedBehavior": "The merged product survives graceful database close/reopen.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 295,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "Before a peer ACK exists, compaction returns skipped=1 and leaves the sync-change count unchanged."
+      ],
+      "independentExpectedBehavior": "Host history compaction does not remove authoritative history when no active peer acknowledgment floor is available.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 706,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "Compaction reports removed history, and the resulting sync-change count is unchanged after file reopen."
+      ],
+      "independentExpectedBehavior": "Acknowledged sync history compaction persists its local result.",
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 706,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "A second compaction reports removedChanges=0 and preserves the remaining count."
+      ],
+      "independentExpectedBehavior": "Replaying compaction after it reached its retention floor does not remove additional history.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 706,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": [
+        "After database close/reopen, the compacted sync-change count is retained."
+      ],
+      "independentExpectedBehavior": "The acknowledged compaction result survives graceful database reopen.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 706,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-065",
+      "axis": "sync",
+      "caseId": "AUD-T01C-W24-013",
+      "testDeclaration": "successful sync compaction keeps recent changes at the active peer acknowledgment floor",
+      "assertionEvidence": "The peer ACK floor equals the second fixture change. Compaction removes the older one while retaining the floor and both newer entities, with the same exact retained set after SQLite reopen.",
+      "independentExpectedBehavior": "Only synchronized history at or below the active peer ACK floor is eligible for compaction; pending or unacknowledged work remains protected.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 706,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "A locally recorded ACK sequence settles two matching Host-target queue items and marks their changes synced."
+      ],
+      "independentExpectedBehavior": "A Host queue item at or below the peer acknowledgment floor settles as synced.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 614,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "After close/reopen, both queue statuses and sync-change synced flags remain persisted."
+      ],
+      "independentExpectedBehavior": "Peer-ACK settlement persists queue and change state locally.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 614,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": "The host settles the two acknowledged queue rows; the later control event has a higher sequence and retains its pending host row before settlement, after settlement and after reopening.",
+      "independentExpectedBehavior": "Peer ACK settlement updates the sync history and outbox consistently.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 614,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "A second settlement call returns zero after the matching queue rows are synced."
+      ],
+      "independentExpectedBehavior": "Applying an already-applied peer ACK does not settle the same queue work twice.",
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 614,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. No external Direct/LAN service is contacted.",
+      "relatedRiskIds": [],
+      "functionId": "AUX-066",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W24-012",
+      "testDeclaration": "Direct Host peer acknowledgment settles only acknowledged queued changes and persists idempotently",
+      "assertionEvidence": [
+        "A new AppStore opened on the same temp SQLite file reads the settled queue and synced changes."
+      ],
+      "independentExpectedBehavior": "Peer-ACK settlement survives graceful database close/reopen.",
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 614,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W24-014",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "failed recovery verification does not mark the restore drill as recent",
+      "assertionEvidence": [
+        "A corrupt local .vtb archive produces ok=false and names the exact configured fixture file.",
+        "The recovery readiness check remains recentRestoreDrill=false after the failed verification."
+      ],
+      "independentExpectedBehavior": "A failed local archive verification must not flow into recovery readiness as evidence of a successful restore drill.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 476,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-059",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W24-015",
+      "testPath": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "testDeclaration": "concurrent failed-queue retries recover only the Host row once and persist",
+      "assertionEvidence": [
+        "Two concurrent Host retries transition the failed target row to pending, clear nextRetryAt and leave its attempts unchanged.",
+        "A replay remains pending, and the same queue status and attempts survive close/reopen of the isolated SQLite file."
+      ],
+      "independentExpectedBehavior": "Concurrent retry calls must not duplicate a failed queue item or alter its retry count, and the recovered local queue state must persist.",
+      "fixtureSetup": "Each store test owns a unique temporary SQLite file, mocked SharedPreferences and mocked secure storage. The fixture releases each AppStore through runtime.prepareForShutdown and dispose, then checkpoints/closes SQLite; reopen tests use a new Drift handle on the same file. Backup artifacts live under the temporary fixture directory, and teardown removes all fixture files.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 571,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "SYS-002",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SYS-002",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "SYS-003",
+      "axis": "sync"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-005",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-006",
+      "axis": "restart"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-007",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "SYS-008",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-013",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-014",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-016",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-065",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-066",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-070",
+      "axis": "sync"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "normal"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-082",
+      "axis": "sync"
+    }
+  ],
+  "potentialDefects": [],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "notes": [
+    "Tests were authored and statically reviewed only; no tests, analyzer, build, app or Actions were executed.",
+    "Temporary files/database are created under a unique test-owned directory; AppStores are prepared and disposed before SQLite close/reopen.",
+    "The SQL-trigger merge failure test checks a pre-existing product after close/reopen. Peer ACKs are seeded locally as fixture inputs; no Direct/LAN service behavior or external acceptance is asserted.",
+    "The corrupt archive test checks only local verification/readiness handling. The concurrent queue retry test exercises local retry transitions and persistence without making transport success claims.",
+    "Further obligations remain for SYS-005/006 and AUX-070/082, plus the exact unclaimed axes listed in remainingPairs."
+  ],
+  "repairProvenance": {
+    "workerHead": "278c1817e2d00c033791f2012d8916238db357e2",
+    "previouslyRecordedTestCommit": "46736f51ad94d10d4d7d6ee560f2bd54e325d096",
+    "observedWorkerTestCommit": "46736f51ad94d10d4d7d6ee560f2bd54e325d096",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "writtenPairCount": 43,
+  "remainingPairCount": 65
+}

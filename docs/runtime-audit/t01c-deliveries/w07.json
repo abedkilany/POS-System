@@ -1,0 +1,1761 @@
+{
+  "workerId": "W07",
+  "managerId": "M01",
+  "baselineCommit": "578b9281841d620c112d2af5b7b497e1e48a6f8c",
+  "latestCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "exactAssignedPairs": [
+    {
+      "functionId": "ACC-017",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "normal"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "restart"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "sync"
+    },
+    {
+      "functionId": "RPT-001",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-002",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-005",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-006",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-014",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "restart"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "restart"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "permissions"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "cross_module"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "retry_idempotency"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "concurrency"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "restart"
+    }
+  ],
+  "claims": [
+    {
+      "functionId": "ACC-017",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W07-ACC017-NORMAL",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-NORMAL acquisition writes the asset and balanced journal",
+      "assertionEvidence": "Queries active fixed_assets and posted journal lines linked by reference_id.",
+      "independentExpectedBehavior": "A $125.50 purchase creates one active asset with balanced $125.50 acquisition posting.",
+      "fixtureSetup": "Fresh in-memory SQLite; fixed-equipment asset account, cash payment account, date, store and branch.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 164,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W07-ACC017-CALC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-CALC stores the independently specified purchase amount",
+      "assertionEvidence": "Compares stored asset value and GL debit/credit to fixture value 125.50.",
+      "independentExpectedBehavior": "The asset and journal both represent the independently specified $125.50 purchase.",
+      "fixtureSetup": "Same successful acquisition fixture.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 241,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W07-ACC017-PHYSICAL",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-PHYSICAL persists an acquisition record and posted journal",
+      "assertionEvidence": "Queries fixed_assets, journal_entries and journal_lines after the call.",
+      "independentExpectedBehavior": "The asset and posted journal rows persist with their acquisition reference.",
+      "fixtureSetup": "Same successful acquisition fixture; direct SQLite reads.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 260,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W07-ACC017-CROSS",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-CROSS reconciles asset account and payment account",
+      "assertionEvidence": "Matches fixed asset account debit and cash credit in the persisted journal.",
+      "independentExpectedBehavior": "Fixed-asset subledger and GL acquisition amounts reconcile.",
+      "fixtureSetup": "Same successful acquisition fixture with explicit detail asset and cash accounts.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 284,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-ACC017-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-BOUNDARY nonpositive purchase is rejected without persistence",
+      "assertionEvidence": "Expects ArgumentError for zero purchase value, then queries asset and journal counts.",
+      "independentExpectedBehavior": "A zero-value purchase is rejected without creating asset or journal rows.",
+      "fixtureSetup": "Fresh in-memory SQLite; valid asset account; purchase value zero.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 215,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W07-ACC018-NORMAL",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018-NORMAL concurrent depreciation caps each month at remaining cost",
+      "assertionEvidence": "Checks three persisted periods and aggregate balanced depreciation journal lines.",
+      "independentExpectedBehavior": "A $100 three-month asset depreciates through three periods and its schedule balances to $100.",
+      "fixtureSetup": "Fresh SQLite; $100 asset, 3-month life, acquired Jan 1, cutoff Mar 15, fixed store/branch.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 319,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-ACC018-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018-ATOMIC depreciation journal and schedule fail atomically",
+      "assertionEvidence": "SQLite trigger aborts the schedule insert; after the error checks zero schedule and depreciation journal rows.",
+      "independentExpectedBehavior": "The journal insertion rolls back when its paired schedule row fails.",
+      "fixtureSetup": "Fresh database, one valid asset, deterministic BEFORE INSERT failure trigger.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 415,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-ACC019-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019-BOUNDARY future and zero-life assets receive no depreciation",
+      "assertionEvidence": "Calls all-assets operation before acquisition month with future and zero-life assets; checks zero result and no rows.",
+      "independentExpectedBehavior": "No elapsed month or no positive life yields no depreciation periods.",
+      "fixtureSetup": "Fresh SQLite; future-dated $60 asset and $60 zero-life asset; cutoff Dec 31 2025.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 383,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-ACC019-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019-ATOMIC all-asset failure leaves no partial depreciation rows",
+      "assertionEvidence": "Injects schedule insert abort, catches failure, checks schedule and depreciation-journal counts.",
+      "independentExpectedBehavior": "The failed first schedule transaction leaves no journal or schedule partial rows.",
+      "fixtureSetup": "Fresh SQLite; two valid assets; trigger aborts the first schedule insert.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 449,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT017-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT017-PERM reports page denies a session without report permission",
+      "assertionEvidence": "Renders ReportsPage for a store session with reports.view removed; requires the localized access-denied message and absence of report data content.",
+      "independentExpectedBehavior": "A user without the report-view permission cannot read the operational summary through the Reports page.",
+      "fixtureSetup": "Initialized Phase 5 SQLite test store and authenticated test user; apply a session permission set copied from all permissions minus reports.view; mount localized ReportsPage.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 580,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "permissions",
+      "caseId": "AUD-T01C-W07-RPT003-PERM",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT003-PERM accounting report page denies an unauthorized reader",
+      "assertionEvidence": "Renders AccountingPage after removing accounting.view from the authenticated session; asserts the localized access-denied message and absence of the balance-sheet view.",
+      "independentExpectedBehavior": "A session without accounting-view permission cannot open the accounting page or its balance-sheet report.",
+      "fixtureSetup": "Initialized Phase 5 SQLite test store and authenticated test user; apply all permissions except accounting.view; mount localized AccountingPage.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 616,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-005",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT005-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT005-BOUNDARY reversed tax-report range has no period activity",
+      "assertionEvidence": "Calls the tax report with from=2026-06-02 and to=2026-06-01; checks output, input, net and payable movement are zero and date bounds are retained.",
+      "independentExpectedBehavior": "A reversed range includes no journal activity and must not fabricate tax totals.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite with standard account-role mappings and no journal rows.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 652,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT007-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT007-BOUNDARY journal list excludes entries outside a reversed date range",
+      "assertionEvidence": "Persists a balanced $25 journal dated 2026-06-01; reversed date query returns empty while unbounded query finds exactly that journal by reference.",
+      "independentExpectedBehavior": "A posted journal outside a reversed range is excluded, while the same journal remains available without date filters.",
+      "fixtureSetup": "Fresh in-memory SQLite; explicit revenue account and balanced cash/revenue journal; fixture date is before the requested range start.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 670,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-003",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT003-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT003-BOUNDARY balance sheet excludes a later journal date",
+      "assertionEvidence": "Persists a balanced cash/revenue journal dated June 1 then reads balance sheet as of May 31; checks assets, liabilities, equity and difference are zero.",
+      "independentExpectedBehavior": "The later journal must not affect a balance sheet whose cutoff is the preceding day.",
+      "fixtureSetup": "Fresh in-memory SQLite; explicit revenue account and $30 balanced journal on 2026-06-01; report cutoff 2026-05-31 23:59:59.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 716,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT008-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT008-BOUNDARY customer aging excludes a receivable after the cutoff",
+      "assertionEvidence": "Persists an $80 customer receivable invoice on June 1 and checks customer aging as of May 31 returns no rows, open documents or total.",
+      "independentExpectedBehavior": "A receivable dated after the as-of cutoff cannot appear in historical customer aging.",
+      "fixtureSetup": "Fresh in-memory SQLite; configured customer receivable account; balanced receivable/revenue journal with customer party metadata on 2026-06-01; cutoff 2026-05-31.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 758,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT009-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT009-BOUNDARY supplier aging excludes a payable after the cutoff",
+      "assertionEvidence": "Persists a $90 supplier payable invoice on June 1 and checks supplier aging as of May 31 returns no rows, open documents or total.",
+      "independentExpectedBehavior": "A payable dated after the as-of cutoff cannot appear in historical supplier aging.",
+      "fixtureSetup": "Fresh in-memory SQLite; configured supplier payable account; balanced expense/payable journal with supplier party metadata on 2026-06-01; cutoff 2026-05-31.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 812,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W07-RPT016-CALC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT016-CALC approved count report shows independent variance value",
+      "assertionEvidence": "Creates system stock 5 at fixed $4 cost, approves count 6, then asserts +1 variance and $4 report value with linked approval journal.",
+      "independentExpectedBehavior": "One additional counted item multiplied by its independently fixed $4 carrying cost produces a $4 variance.",
+      "fixtureSetup": "Phase 5 SQLite store; one product at $4 unit cost; five units seeded to a warehouse, count observes six, approval runs through inventory workflow.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 866,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT016-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT016-BOUNDARY inventory count report omits an unchanged count line",
+      "assertionEvidence": "Creates system quantity 5, records and approves counted quantity 5, then asserts the report has no row for the unchanged product.",
+      "independentExpectedBehavior": "A zero quantity difference creates no variance report row.",
+      "fixtureSetup": "Phase 5 SQLite store; one $7 product at quantity 5; approved inventory count records the same quantity.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 912,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-ACC018-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018-RESTART persisted depreciation remains idempotent after reopen",
+      "assertionEvidence": "Runs one $120/3-month asset installment on a file-backed SQLite database, closes/reopens the same file, confirms the persisted $40 installment and $80 book value, and verifies a repeated run posts zero rows.",
+      "independentExpectedBehavior": "A persisted January installment survives process/database reopen and is not posted a second time for the same period.",
+      "fixtureSetup": "Temporary file-backed SQLite, fixed asset acquired 2026-01-01 for $120 with 3-month life, depreciation cutoff 2026-01-31; manager is rebound to reopened database before read/retry.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 532,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-ACC017-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-ATOMIC audit failure rolls asset and acquisition journal back",
+      "assertionEvidence": "SQLite trigger aborts the final fixed-asset audit row insertion; the workflow throws and direct SQL confirms neither fixed_assets nor fixed_asset journal rows remain.",
+      "independentExpectedBehavior": "An audit-write failure inside the acquisition transaction cannot leave an asset or its journal committed alone.",
+      "fixtureSetup": "Fresh in-memory SQLite; eligible detail asset account, cash account, $75 acquisition and trigger on create_fixed_asset audit action.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 479,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-ACC018-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC018-BOUNDARY missing asset id is rejected without a schedule",
+      "assertionEvidence": "Calls per-asset depreciation with an unknown asset ID, expects ArgumentError and checks the schedule table remains empty.",
+      "independentExpectedBehavior": "A nonexistent asset cannot produce a depreciation installment.",
+      "fixtureSetup": "Fresh in-memory SQLite; no asset or schedule rows; through date 2026-03-31.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 513,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-RPT017-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT017-RETRY repeated operational summary reads do not duplicate totals",
+      "assertionEvidence": "Builds reports snapshot twice around a real $20 credit sale and verifies both read values agree and daily_metrics remains one row with the independently computed $12 profit and count one.",
+      "independentExpectedBehavior": "Repeated summary retrieval for the same stable revision returns the same operational sales and profit without duplicating persisted daily totals.",
+      "fixtureSetup": "Phase 5 SQLite AppStore, $4 unit-cost product, received five-unit purchase, two-unit $10 sale; query persisted daily_metrics before and after repeated summaryFor call.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 951,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-RPT020-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT020-RETRY repeated dashboard builds preserve the persisted summary",
+      "assertionEvidence": "Builds the dashboard twice around a real sale; compares today sales/profit and persisted dashboard cache summary and revision across both reads.",
+      "independentExpectedBehavior": "Repeated dashboard builds over the same store revision retain the same $20 sales/$12 profit summary and do not change the cached revision.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; $4 unit-cost product, received five units, two-unit $10 credit sale; dashboard cache read through LocalDatabaseService.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 977,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-RPT020-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT020-RESTART startup cache reload restores persisted dashboard totals",
+      "assertionEvidence": "Builds the dashboard from the SQLite sale fixture, loads the serialized dashboard snapshot via a fresh loadCachedSummary call, and checks persisted revision, sales, profit and reference time.",
+      "independentExpectedBehavior": "The startup cache loader restores the same persisted $20/$12 dashboard totals and revision for the store/date.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with received five-unit purchase and two-unit $10 sale; cache persisted by DashboardSnapshotService and retrieved through loadCachedSummary.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1000,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-RPT017-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT017-ATOMIC failed metrics rebuild retains the previous report rows",
+      "assertionEvidence": "After seeding real SQLite sale and purchase metrics, a trigger aborts daily_metrics insertion during refresh; the test checks the previous metrics row and all values remain intact.",
+      "independentExpectedBehavior": "A failed report read-model rebuild cannot delete the previously committed daily totals.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with persisted sale and purchase; snapshot current metrics; deterministic BEFORE INSERT abort trigger on daily_metrics; refresh invoked through BusinessSqliteStore.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1022,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W07-AUX079-CROSS",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-CROSS dashboard margin agrees with posted accounting result",
+      "assertionEvidence": "Creates a received purchase and paid-by-credit sale through AppStore; compares dashboard $20/$12 totals with the independently queried income statement net profit of $12.",
+      "independentExpectedBehavior": "Two units sold for $20 with $8 known cost produce $12 gross/net profit, consistent across dashboard and ledger report.",
+      "fixtureSetup": "Phase 5 SQLite AppStore, five purchased units at $4 and two sold units at $10; same sale date used for dashboard and income statement window.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1167,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "physical_reads_writes",
+      "caseId": "AUD-T01C-W07-AUX079-PHYSICAL",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-PHYSICAL dashboard cache contains SQLite-backed totals",
+      "assertionEvidence": "Builds dashboard from persisted sale data, reloads serialized cache through loadCachedSummary, and asserts sales, profit, and invoice count.",
+      "independentExpectedBehavior": "Dashboard totals are durably cached with the values produced by the SQLite sales and cost records.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with a $20 sale, $8 cost, and one invoice; load persisted dashboard cache by store ID.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1185,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-AUX079-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-RESTART dashboard startup loader restores cached totals",
+      "assertionEvidence": "Builds cache through one service instance and uses a new DashboardSnapshotService instance to reload the persisted cache and verify totals.",
+      "independentExpectedBehavior": "A new service startup path restores persisted dashboard sales/profit totals for the same store.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with $20 sale and $12 margin; first service writes cache, second service loads by store ID.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1202,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W07-AUX083-CROSS",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-CROSS embedded report totals reconcile sales and purchasing",
+      "assertionEvidence": "Reads SQLite embedded report after a five-unit received purchase and two-unit sale; checks $20 sales, $20 purchases and $12 independently reconciled income statement result.",
+      "independentExpectedBehavior": "Persisted operational totals reflect purchase and sale documents while ledger profit is sales $20 minus known COGS $8.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; purchase five units at $4 and sell two at $10; report and accounting statement use same date window.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1219,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-AUX083-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-RETRY rebuilding a populated summary does not add totals twice",
+      "assertionEvidence": "Invokes the persisted report-summary builder twice and checks both results remain $20 sales and $20 purchases.",
+      "independentExpectedBehavior": "Re-reading/rebuilding an already populated daily summary must not double previously committed totals.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with five-unit purchase and two-unit sale on the test date.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1261,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "failure_atomicity",
+      "caseId": "AUD-T01C-W07-AUX083-ATOMIC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-ATOMIC failed cold rebuild restores previous persisted metrics",
+      "assertionEvidence": "Injects a daily_metrics insert failure during refresh and verifies the pre-existing metrics date, sales, and purchase amounts survive.",
+      "independentExpectedBehavior": "A failed embedded summary rebuild rolls back its delete and retains the last committed report read-model rows.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with existing sale/purchase daily totals; trigger aborts a refresh insertion transaction.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1281,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-AUX079-EMPTY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-EMPTY empty dashboard builds zero totals safely",
+      "assertionEvidence": "Builds dashboard on an initialized empty AppStore and checks sales, profit and invoice count are zero.",
+      "independentExpectedBehavior": "An empty operational store has no dashboard sales/profit/transactions and must produce zero totals.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with no sale or purchase records and a fixed reference date.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1054,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W07-AUX079-CALC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-CALC dashboard reconciles sale revenue and margin",
+      "assertionEvidence": "After real purchase/sale workflows, asserts $20 sales, $12 profit, and one invoice.",
+      "independentExpectedBehavior": "Two units at $10 and $4 cost produce $20 sales and $12 margin.",
+      "fixtureSetup": "Phase 5 SQLite AppStore; five units received at $4, two units sold at $10.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1070,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W07-AUX079-CONCURRENT",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-CONCURRENT overlapping dashboard builds share one stable total",
+      "assertionEvidence": "Runs three dashboard builds concurrently for the same store/revision/date and checks every result plus loaded cache.",
+      "independentExpectedBehavior": "Concurrent overlapping reads for a stable revision return $20 sales/$12 profit and one invoice.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with fixed received purchase and sale; identical store/revision/date across all futures.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1087,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-AUX083-EMPTY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-EMPTY empty persisted report summary has no activity",
+      "assertionEvidence": "Builds report summary on a new empty SQLite database and checks sales, purchases, and expenses totals are zero.",
+      "independentExpectedBehavior": "An empty store yields no report activity and no nonzero summary totals.",
+      "fixtureSetup": "Fresh initialized in-memory SQLite database, no business rows, fixed June 2026 reference.",
+      "relatedRiskIds": [],
+      "repairOpinion": "PARTIAL",
+      "declarationLine": 1123,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "calculation",
+      "caseId": "AUD-T01C-W07-AUX083-CALC",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-CALC persisted report summary reconciles purchase and sale totals",
+      "assertionEvidence": "Builds persisted report summary after a five-unit purchase at $4 and two-unit sale at $10; checks daily/month sales and purchase amounts.",
+      "independentExpectedBehavior": "Independent arithmetic yields $20 sale value and $20 purchase value.",
+      "fixtureSetup": "Phase 5 SQLite AppStore real purchase/sale workflows and sale date reference.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1108,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W07-AUX083-CONCURRENT",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-CONCURRENT concurrent cold summary rebuilds preserve totals",
+      "assertionEvidence": "Deletes daily_metrics then concurrently triggers two cold report summary builders; both return $20 sales/$20 purchases and one metric row remains.",
+      "independentExpectedBehavior": "Concurrent initial summary rebuilds serialize/read through the daily model without doubled totals or duplicate day rows.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with known purchase/sale rows; empty metrics table before both concurrent calls.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1139,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-AUX083-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX083-RESTART rebuilt report totals survive SQLite reopen",
+      "assertionEvidence": "Writes a persisted sale payload and daily metric, closes/reopens the same file DB, then verifies summary totals and stored sales/profit/count.",
+      "independentExpectedBehavior": "Persisted June 30 sale totals of $20/$12/count 1 remain available after database reopen.",
+      "fixtureSetup": "Temporary file-backed SQLite; Sale model with two units at $10/$4 cost; report read model built before close and read after reopen.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1309,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "concurrency",
+      "caseId": "AUD-T01C-W07-ACC017-CONCURRENT",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-CONCURRENT competing identical asset codes commit only one acquisition",
+      "assertionEvidence": "Races two identical createFixedAsset workflows and requires one success; direct SQL confirms one asset and one acquisition journal.",
+      "independentExpectedBehavior": "Two concurrent acquisitions with the same active business code cannot create two assets or two journal postings.",
+      "fixtureSetup": "Fresh SQLite; one eligible detail asset account; two concurrent $50 creations with the same normalized fixed-asset code.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1369,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-ACC017-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-RETRY repeated asset code cannot duplicate acquisition posting",
+      "assertionEvidence": "Runs the same create request twice; second fails unique-code constraint and persisted asset/journal counts remain one each.",
+      "independentExpectedBehavior": "A repeated create request keyed by the same active asset code cannot duplicate the acquisition or journal.",
+      "fixtureSetup": "Fresh SQLite; one eligible detail asset account; two sequential identical $50 requests for the same fixed-asset code.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1408,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-ACC017-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC017-RESTART fixed asset record survives SQLite reopen",
+      "assertionEvidence": "Persists a fixed asset in file-backed SQLite, closes/reopens the database, and reads the same ID, code, value and active status.",
+      "independentExpectedBehavior": "A committed fixed-asset record survives process/database restart with its key business fields intact.",
+      "fixtureSetup": "Temporary file-backed SQLite; $300 fixed asset, acquired 2026-01-01, twelve-month life; service rebound to reopened DB.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1578,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "normal",
+      "caseId": "AUD-T01C-W07-ACC019-NORMAL",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019-NORMAL all-assets depreciation posts each eligible installment",
+      "assertionEvidence": "Runs the all-assets workflow through February for a $120/3-month asset; checks two periods, $40 installments and $80/$40 remaining book values.",
+      "independentExpectedBehavior": "Two elapsed months each depreciate $40, leaving $40 after February.",
+      "fixtureSetup": "Fresh in-memory SQLite; active asset acquired 2026-01-01 for $120 with three-month life.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1436,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-ACC019-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-ACC019-RESTART all-assets retry remains empty after SQLite reopen",
+      "assertionEvidence": "Runs all-assets depreciation for one period on file-backed SQLite, closes/reopens, reruns and verifies zero new postings and one row.",
+      "independentExpectedBehavior": "A committed period installment survives reopen and is not duplicated by the all-assets workflow.",
+      "fixtureSetup": "Temporary file-backed SQLite; $100 asset, two-month life, cutoff 2026-01-31; same database file reopened.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1611,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT010-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT010-BOUNDARY cash movement report is empty without movements",
+      "assertionEvidence": "No posted cash/bank journal movements are seeded; the movement report returns no rows.",
+      "independentExpectedBehavior": "No cash/bank postings yield an empty movement report.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with standard accounts and no journal entries.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1468,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT011-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT011-BOUNDARY drawer variance report is empty without closed sessions",
+      "assertionEvidence": "With no cash-drawer sessions the variance report returns no rows.",
+      "independentExpectedBehavior": "No closed sessions means there is no drawer variance to display.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with no cash drawer sessions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1477,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT012-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT012-BOUNDARY transfer audit report is empty without transfers",
+      "assertionEvidence": "With no cash transfers persisted, the transfer audit query returns no rows.",
+      "independentExpectedBehavior": "No transfer records produce an empty transfer audit.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with no cash transfers.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1486,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT015-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT015-BOUNDARY manufacturing waste report is empty without waste",
+      "assertionEvidence": "With no completed manufacturing or waste rows the waste report returns no rows.",
+      "independentExpectedBehavior": "No waste events produce no waste report entries.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with no manufacturing waste events.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1495,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT022-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT022-BOUNDARY open drawer report is empty without open sessions",
+      "assertionEvidence": "With no cash drawer session rows the open-drawer report returns no rows.",
+      "independentExpectedBehavior": "An empty drawer-session set produces no open drawer result.",
+      "fixtureSetup": "Fresh initialized SQLite accounting DB with no open sessions.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1504,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT023-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT023-BOUNDARY chart rejects an account with an empty code",
+      "assertionEvidence": "Attempts account creation with whitespace-only code, expects ArgumentError, and queries that no matching account was inserted.",
+      "independentExpectedBehavior": "A chart account requires a nonblank code and invalid input leaves no row.",
+      "fixtureSetup": "Fresh initialized SQLite DB; createAccount called with valid type/balance and whitespace code.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1513,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "cross_module",
+      "caseId": "AUD-T01C-W07-RPT023-CROSS",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT023-CROSS used chart account cannot be removed from its journal",
+      "assertionEvidence": "Persists balanced journal lines using a new expense account, attempts deletion, expects StateError, and checks deleted_at stays blank.",
+      "independentExpectedBehavior": "An account referenced by a posted journal cannot be removed from the chart.",
+      "fixtureSetup": "Fresh SQLite DB; new expense and revenue accounts with balanced posted journal referencing the expense account.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1536,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-RPT022-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT022-RESTART open drawer report survives database reopen",
+      "assertionEvidence": "Opens a $45 drawer in file-backed SQLite, closes/reopens the file, and confirms the report still has the same open drawer number and opening amount.",
+      "independentExpectedBehavior": "The open drawer session remains visible with its $45 opening balance after reopen.",
+      "fixtureSetup": "Temporary file-backed SQLite; cash drawer location, authorized session and open drawer session created before close.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1649,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-017",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-RPT017-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT017-RESTART report summary survives SQLite process restart",
+      "assertionEvidence": "Persists a two-unit $10 sale with $4 unit cost, builds report totals, reopens the same SQLite file and checks daily/month sales remain $20.",
+      "independentExpectedBehavior": "Persisted operational report totals survive SQLite close/reopen and still reflect the stored sale.",
+      "fixtureSetup": "Temporary file-backed SQLite; Sale model payload inserted into sales key and daily_metrics built before database reopen.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1692,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "retry_idempotency",
+      "caseId": "AUD-T01C-W07-AUX079-RETRY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-AUX079-RETRY repeated dashboard requests return one cached result",
+      "assertionEvidence": "Builds the same dashboard twice for an unchanged store/revision/date and verifies both results match the loaded cached invoice summary.",
+      "independentExpectedBehavior": "Repeated dashboard reads are stable and keep one invoice in the cached summary.",
+      "fixtureSetup": "Phase 5 SQLite AppStore with known received purchase and sale; repeated same-day buildState calls.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1743,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "invalid_boundary",
+      "caseId": "AUD-T01C-W07-RPT021-BOUNDARY",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT021-BOUNDARY cash balance report handles an empty location set",
+      "assertionEvidence": "Queries the cash-location balance report on a fresh initialized SQLite database with no cash locations; expects no rows.",
+      "independentExpectedBehavior": "With no cash locations there are no location balances to report.",
+      "fixtureSetup": "Fresh in-memory initialized SQLite database; no cash location creation.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1760,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "restart",
+      "caseId": "AUD-T01C-W07-RPT012-RESTART",
+      "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+      "testDeclaration": "AUD-T01C-W07-RPT012-RESTART transfer audit row survives SQLite reopen",
+      "assertionEvidence": "Creates two cash locations, records $100 opening source balance, creates a $20 transfer, then verifies the audit row remains after closing/reopening the database.",
+      "independentExpectedBehavior": "A committed transfer remains present in the transfer audit with its $20 amount after database reopen.",
+      "fixtureSetup": "Temporary file-backed SQLite; two cash locations; opening balance journal; authorized $20 vault transfer dated June 30 2026; report queried before and after reopen.",
+      "relatedRiskIds": [],
+      "repairOpinion": "ACCEPTED_NOT_RUN",
+      "declarationLine": 1769,
+      "testCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remainingPairs": [
+    {
+      "functionId": "ACC-017",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "sync"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "reversal"
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "sync"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "invalid_boundary"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "calculation"
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "physical_reads_writes"
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "failure_atomicity"
+    },
+    {
+      "functionId": "RPT-001",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-002",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-006",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-007",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-008",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-009",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-010",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-011",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-012",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-014",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-015",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-021",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-022",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-023",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-016",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-018",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-019",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "RPT-020",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "AUX-079",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "AUX-083",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "ACC-017",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "ACC-018",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    },
+    {
+      "functionId": "ACC-019",
+      "axis": "permissions",
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance."
+    }
+  ],
+  "potentialDefects": [],
+  "status": "RECONCILED_STATIC_NOT_RUN",
+  "execution": "NOT_RUN",
+  "remainingNotes": [
+    {
+      "pairs": [
+        "ACC-017.reversal",
+        "ACC-018.reversal",
+        "ACC-019.reversal"
+      ],
+      "reason": "Fixed-asset and depreciation reversal semantics are not specified by an owned workflow contract; no reversal API behavior is assumed."
+    },
+    {
+      "pairs": [
+        "ACC-017.sync",
+        "ACC-018.sync",
+        "ACC-019.sync"
+      ],
+      "reason": "The source audit marks fixed-asset/depreciation sync mapping unresolved; no sync claim is made without an approved mapping."
+    },
+    {
+      "pairs": [
+        "RPT-018.invalid_boundary",
+        "RPT-018.physical_reads_writes",
+        "RPT-019.invalid_boundary",
+        "RPT-019.calculation",
+        "RPT-019.physical_reads_writes"
+      ],
+      "reason": "These obligations validate print/PDF output values and boundaries; the worker has no behavioral PDF decoding/capture oracle, so source assertions are not counted."
+    },
+    {
+      "pairs": [
+        "RPT-020.failure_atomicity",
+        "AUX-079.failure_atomicity"
+      ],
+      "reason": "Dashboard cache/report generation has no owned deterministic failure-injection boundary for proving cache-write atomicity; no failure claim is made."
+    }
+  ],
+  "repairProvenance": {
+    "workerHead": "1d0060354469fdd1ff9e31d4e444f84447ecd033",
+    "previouslyRecordedTestCommit": "dea95567f9e702eb6534159247b7cc47449f77a1",
+    "observedWorkerTestCommit": "dea95567f9e702eb6534159247b7cc47449f77a1",
+    "reviewedRepairSourceCommit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9"
+  },
+  "withdrawnClaims": [
+    {
+      "claim": {
+        "functionId": "RPT-001",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT001-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT001-PERM trial balance is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the trial balance.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-002",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT002-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT002-PERM income statement is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the income statement.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-006",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT006-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT006-PERM general ledger is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the general ledger.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-007",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT007-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT007-PERM journal report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the journal report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-008",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT008-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT008-PERM customer aging is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the customer aging.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-009",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT009-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT009-PERM supplier aging is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the supplier aging.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-010",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT010-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT010-PERM cash movement report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the cash movement report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-011",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT011-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT011-PERM drawer variance report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the drawer variance report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-012",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT012-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT012-PERM transfer audit report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the transfer audit report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-014",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT014-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT014-PERM manufacturing cost report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the manufacturing cost report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-015",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT015-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT015-PERM manufacturing waste report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the manufacturing waste report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-021",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT021-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT021-PERM cash balance report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the cash balance report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-022",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT022-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT022-PERM open cash drawer report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the open cash drawer report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-023",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT023-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT023-PERM chart of accounts is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the chart of accounts.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-016",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT016-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT016-PERM inventory count report is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the inventory count report.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-018",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT018-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT018-PERM operational summary printing is gated by report permission",
+        "assertionEvidence": "Mounts the real ReportsPage under an authenticated session with reports.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the report-view permission cannot access the operational summary printing.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except reports.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-019",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT019-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT019-PERM accounting report printing is gated by accounting view permission",
+        "assertionEvidence": "Mounts the real AccountingPage under an authenticated session with accounting.view removed; helper asserts the localized access-denied view and no widget exception.",
+        "independentExpectedBehavior": "A user without the accounting-view permission cannot access the accounting report printing.",
+        "fixtureSetup": "Phase 5 isolated SQLite AppStore and authenticated test user; session permissions are all standard permissions except accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "RPT-020",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-RPT020-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-RPT020-PERM dashboard access is hidden without dashboard permission",
+        "assertionEvidence": "Mounts MainShell with dashboard.view removed and asserts the DashboardPage keyed route is not created and no widget exception occurs.",
+        "independentExpectedBehavior": "A session without dashboard-view permission cannot enter the dashboard that provides the metrics/charts report.",
+        "fixtureSetup": "Authenticated Phase 5 SQLite AppStore, all permissions except dashboard.view, localized MainShell widget.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "AUX-079",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-AUX079-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-AUX079-PERM dashboard refresh page is unavailable without dashboard permission",
+        "assertionEvidence": "Mounts MainShell under an authenticated session lacking dashboard.view and asserts the DashboardPage route is absent.",
+        "independentExpectedBehavior": "The dashboard refresh/cache behavior cannot be entered by a session denied dashboard access.",
+        "fixtureSetup": "Authenticated Phase 5 SQLite AppStore; remove dashboard.view and render MainShell.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "AUX-083",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-AUX083-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-AUX083-PERM persisted report summary is not exposed without report permission",
+        "assertionEvidence": "Renders ReportsPage without reports.view and asserts localized access denial with no exception, so persisted report summary is not surfaced.",
+        "independentExpectedBehavior": "A user denied report-view access cannot read the persisted operational summary through the Reports page.",
+        "fixtureSetup": "Authenticated Phase 5 SQLite AppStore; remove reports.view and render localized ReportsPage.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "ACC-017",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-ACC017-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-ACC017-PERM fixed asset workflow is hidden without accounting permission",
+        "assertionEvidence": "Mounts AccountingPage without accounting.view and asserts the access-denied page.",
+        "independentExpectedBehavior": "A user without accounting-view permission cannot access fixed-asset workflows under AccountingPage.",
+        "fixtureSetup": "Phase 5 SQLite AppStore; authenticated session excluding accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "ACC-018",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-ACC018-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-ACC018-PERM per-asset depreciation is hidden without accounting permission",
+        "assertionEvidence": "Mounts AccountingPage without accounting.view and asserts the access-denied page.",
+        "independentExpectedBehavior": "A user without accounting-view permission cannot access per-asset depreciation through the accounting UI.",
+        "fixtureSetup": "Phase 5 SQLite AppStore; authenticated session excluding accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    },
+    {
+      "claim": {
+        "functionId": "ACC-019",
+        "axis": "permissions",
+        "caseId": "AUD-T01C-W07-ACC019-PERM",
+        "testPath": "test/runtime_audit_w07_assets_reports_test.dart",
+        "testDeclaration": "AUD-T01C-W07-ACC019-PERM all-assets depreciation is hidden without accounting permission",
+        "assertionEvidence": "Mounts AccountingPage without accounting.view and asserts the access-denied page.",
+        "independentExpectedBehavior": "A user without accounting-view permission cannot access all-assets depreciation through the accounting UI.",
+        "fixtureSetup": "Phase 5 SQLite AppStore; authenticated session excluding accounting.view.",
+        "relatedRiskIds": []
+      },
+      "reason": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "disposition": "MISSING"
+    }
+  ],
+  "writtenPairCount": 55,
+  "remainingPairCount": 36
+}
