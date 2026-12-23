@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/app_logging_service.dart';
 import 'package:ventio/features/maintenance/maintenance_service.dart';
 import 'package:ventio/features/maintenance/maintenance_models.dart';
 import 'package:ventio/models/product.dart';
@@ -51,6 +52,7 @@ void main() {
           cost: 7,
         ),
       );
+      await AuditLogger.flushPending();
       final before = <String, int>{
         for (final table in [
           'products',
