@@ -19,9 +19,9 @@
   },
   {
     "requirement_id": "RPT-009.cross_module",
-    "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
-    "selector": "supplier aging allocates a later payment FIFO across open purchases",
-    "reason": "The test posts supplier purchase and payment journal entries through AccountingService.createPostedEntry, then inspects the supplier aging report and per-document open amounts."
+    "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
+    "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
+    "reason": "The test creates a credit purchase through store.commerce.createPurchase, applies a supplier payment through PaymentVoucherService.createPayment with an allocation to that purchase, then checks the report output for the purchase ID, original amount 60, open amount 40, and supplier total 40. This observes the commerce purchase and voucher posting paths feeding supplier aging."
   },
   {
     "requirement_id": "RPT-009.physical_reads_writes",
@@ -34,5 +34,35 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
     "selector": "supplier aging allocates a later payment FIFO across open purchases",
     "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances."
+  },
+  {
+    "requirement_id": "PUR-011.normal",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase return cash refund settles the supplier refund entitlement",
+    "reason": "The test creates a purchase and return through the commerce owner path, then refunds the exact 6 cash entitlement. It observes the first refund and confirms the repeated intent returns the same amount."
+  },
+  {
+    "requirement_id": "PUR-011.permissions",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "cash page disables supplier return refund without payment grant",
+    "reason": "The widget test opens the cash refund flow under an actor without the payment grant and asserts the supplier-return refund action is disabled. This claim is scoped to that exact UI action and restricted actor scenario."
+  },
+  {
+    "requirement_id": "PUR-011.retry_idempotency",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase return cash refund settles the supplier refund entitlement",
+    "reason": "The test replays the same purchase-return refund with the same idempotency key, then independently reads SQLite and asserts one supplier-refund ledger row and one posted refund journal entry."
+  },
+  {
+    "requirement_id": "PUR-011.physical_reads_writes",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase return cash refund settles the supplier refund entitlement",
+    "reason": "After the owner-path refund, the test reads the cash ledger amount and sync status from SQLite and counts the matching posted journal entry, asserting 6 and one respectively."
+  },
+  {
+    "requirement_id": "PUR-011.sync",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase return cash refund settles the supplier refund entitlement",
+    "reason": "The test independently reads the created supplier-refund cash-ledger row and asserts sync_status is pending for the refund event."
   }
 ]
