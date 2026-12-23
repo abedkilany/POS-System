@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/payment_voucher_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
@@ -385,5 +386,83 @@ void main() {
       await _countRows('journal_entries', where: "reference_type = 'payment_voucher'"),
       1,
     );
+  });
+
+  test('reversing an allocated supplier voucher restores the open purchase debt',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedPurchaseProduct(store);
+    final original = await _createPurchaseWithFailedInitialPayment(store);
+    final db = SqliteMigrationManager.database!;
+    const paymentKey = 'audit-purchase-settlement-reversal';
+
+    final paid = await store.commerce.settlePurchasePayment(
+      purchaseId: original.id,
+      amount: 12,
+      discount: 3,
+      paymentMethod: 'Bank transfer',
+      idempotencyKey: paymentKey,
+    );
+    expect(paid.balanceDue, 25);
+    final voucher = await db.customSelect(
+      'SELECT id FROM payment_vouchers WHERE idempotency_key = ?',
+      variables: const [Variable<String>(paymentKey)],
+    ).getSingle();
+    final voucherId = voucher.read<String>('id');
+    final journal = await db.customSelect(
+      "SELECT id FROM journal_entries WHERE reference_type = 'payment_voucher' "
+      "AND reference_id = ? AND status = 'posted' AND deleted_at = ''",
+      variables: [Variable<String>(voucherId)],
+    ).getSingle();
+
+    Future<bool> reverse() => PaymentVoucherService(db).reversePaymentVoucher(
+          voucherId: voucherId,
+          reason: 'Incorrect purchase settlement',
+        );
+    expect(await reverse(), isTrue);
+    expect(await reverse(), isFalse);
+    final unpaid = (await BusinessSqliteStore.readPurchases(db)).single;
+    expect(unpaid.id, original.id);
+    expect(unpaid.paidAmount, 0);
+    expect(unpaid.balanceDue, 40);
+    expect(await store.inventory.totalStockFromSqlite('audit-initial-payment-product'), 10);
+    final reversed = await db.customSelect(
+      '''
+      SELECT voucher.status AS voucher_status, voucher.reversal_reason,
+             allocation.status AS allocation_status, allocation.reference_amount
+      FROM payment_vouchers voucher
+      JOIN payment_allocations allocation ON voucher.id = allocation.voucher_id
+      WHERE voucher.id = ? AND allocation.reference_id = ?
+        AND allocation.allocation_kind = 'allocation'
+      ''',
+      variables: [Variable<String>(voucherId), Variable<String>(original.id)],
+    ).getSingle();
+    expect(reversed.data, {
+      'voucher_status': 'reversed',
+      'reversal_reason': 'Incorrect purchase settlement',
+      'allocation_status': 'reversed',
+      'reference_amount': 15,
+    });
+
+    final compensation = await db.customSelect(
+      '''
+      SELECT lines.account_id, lines.debit, lines.credit
+      FROM journal_entries reverse_entry
+      JOIN journal_lines lines ON lines.entry_id = reverse_entry.id
+      WHERE reverse_entry.reversed_entry_id = ?
+        AND reverse_entry.status = 'posted' AND reverse_entry.deleted_at = ''
+      ORDER BY lines.line_no
+      ''',
+      variables: [Variable<String>(journal.read<String>('id'))],
+    ).get();
+    expect(compensation.map((line) => (
+      line.read<String>('account_id'),
+      line.read<double>('debit'),
+      line.read<double>('credit'),
+    )), [
+      ('acc_suppliers', 0, 15),
+      ('acc_bank', 12, 0),
+      ('acc_supplier_settlement_discount', 3, 0),
+    ]);
   });
 }
