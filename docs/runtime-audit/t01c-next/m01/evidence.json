@@ -1,0 +1,552 @@
+{
+  "manager": "M01",
+  "base_commit": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
+  "execution": "NOT_RUN",
+  "claims": [
+    {
+      "requirement_id": "ACC-010.normal",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "payment account default is exclusive per payment type",
+      "line": 219,
+      "reason": "Three live creates persist separate bank and cash rows; the ordered bank result makes the newer bank default and the cash default survives.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-011.invalid_boundary",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cheque creation records a pending issued cheque and rejects non-positive amounts",
+      "line": 256,
+      "reason": "The create action writes a 62.50 issued pending cheque with exact supplier, date and scope; zero throws ArgumentError and creates no cheque row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-011.normal",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cheque creation records a pending issued cheque and rejects non-positive amounts",
+      "line": 256,
+      "reason": "The create action writes a 62.50 issued pending cheque with exact supplier, date and scope; zero throws ArgumentError and creates no cheque row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-011.physical_reads_writes",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "cheque creation records a pending issued cheque and rejects non-positive amounts",
+      "line": 256,
+      "reason": "The create action writes a 62.50 issued pending cheque with exact supplier, date and scope; zero throws ArgumentError and creates no cheque row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-012.normal",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "settling a cheque changes only a pending cheque and is safe to retry",
+      "line": 303,
+      "reason": "The same pending cheque is settled twice; a later bounce cannot replace its cleared status or notes.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-012.retry_idempotency",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "settling a cheque changes only a pending cheque and is safe to retry",
+      "line": 303,
+      "reason": "The same pending cheque is settled twice; a later bounce cannot replace its cleared status or notes.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-013.invalid_boundary",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "bouncing a cheque records the reason once and prevents a later settlement",
+      "line": 330,
+      "reason": "The pending cheque is marked bounced, two reason submissions leave only the first reason, and later settlement cannot reclassify it.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-013.normal",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "bouncing a cheque records the reason once and prevents a later settlement",
+      "line": 330,
+      "reason": "The pending cheque is marked bounced, two reason submissions leave only the first reason, and later settlement cannot reclassify it.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-014.concurrency",
+      "test_path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "concurrent close and in-period posting have a serializable outcome",
+      "line": 331,
+      "reason": "Across eight independent dates close persists, and the competing journal either posts no later than closure or is refused with no durable row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-014.failure_atomicity",
+      "test_path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "period status remains open when writing its close audit record fails",
+      "line": 492,
+      "reason": "A trigger fails the close audit insert after the period mutation path is entered; SQLite still shows the open period, empty timestamp and zero successful close audit rows.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-014.normal",
+      "test_path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "concurrent close and in-period posting have a serializable outcome",
+      "line": 331,
+      "reason": "Across eight independent dates close persists, and the competing journal either posts no later than closure or is refused with no durable row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-014.physical_reads_writes",
+      "test_path": "test/runtime_audit_accounting_period_scope_atomicity_test.dart",
+      "selector": "period status remains open when writing its close audit record fails",
+      "line": 492,
+      "reason": "A trigger fails the close audit insert after the period mutation path is entered; SQLite still shows the open period, empty timestamp and zero successful close audit rows.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-015.invalid_boundary",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting master data accepts cost centers and branches and rejects other tables",
+      "line": 362,
+      "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-015.normal",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting master data accepts cost centers and branches and rejects other tables",
+      "line": 362,
+      "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-015.physical_reads_writes",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting master data accepts cost centers and branches and rejects other tables",
+      "line": 362,
+      "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-020.normal",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting period creation persists normalized name, UTC bounds and organizational scope",
+      "line": 405,
+      "reason": "An ordered annual period persists normalized name, open status, exact UTC dates and store/branch fields.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-020.physical_reads_writes",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting period creation persists normalized name, UTC bounds and organizational scope",
+      "line": 405,
+      "reason": "An ordered annual period persists normalized name, open status, exact UTC dates and store/branch fields.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-021.normal",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting master data accepts cost centers and branches and rejects other tables",
+      "line": 362,
+      "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.normal",
+      "test_path": "test/runtime_audit_accounting_operations_test.dart",
+      "selector": "accounting master data accepts cost centers and branches and rejects other tables",
+      "line": 362,
+      "reason": "The shared entry point creates both cost-center and branch records, then checks their normalized codes, names and active flags in the exact SQLite tables; an unsupported table is rejected without a row.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-001.invalid_boundary",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "cancelled sale cannot create a delivery note",
+      "line": 102,
+      "reason": "Cancels the sale then verifies the delivery-note creation refuses that source, produces no note and leaves five units in SQLite.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-002.retry_idempotency",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "delivery note creation is idempotent and never posts stock a second time",
+      "line": 80,
+      "reason": "Marks the same delivery note delivered twice; neither dispatch creates an extra physical stock effect.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-011.calculation",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "concurrent ordinary supplier refunds cannot consume the same overpayment twice",
+      "line": 664,
+      "reason": "Two keys compete for a single 20 overpayment; exactly one 20 cash and balanced journal commits, no invoice allocation is reversed, and durable purchase paid amount 40 and drawer 60 agree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-011.concurrency",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "concurrent ordinary supplier refunds cannot consume the same overpayment twice",
+      "line": 664,
+      "reason": "Two keys compete for a single 20 overpayment; exactly one 20 cash and balanced journal commits, no invoice allocation is reversed, and durable purchase paid amount 40 and drawer 60 agree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-011.cross_module",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "concurrent ordinary supplier refunds cannot consume the same overpayment twice",
+      "line": 664,
+      "reason": "Two keys compete for a single 20 overpayment; exactly one 20 cash and balanced journal commits, no invoice allocation is reversed, and durable purchase paid amount 40 and drawer 60 agree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-011.failure_atomicity",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "supplier refund accounting failure rolls back cash and permits same-key retry",
+      "line": 57,
+      "reason": "Injects failure specifically on the supplier-ledger refund write; cash, journal, supplier rows and the 20 entitlement remain unchanged, while removing the trigger and retrying the same key yields exactly one balanced 20 refund.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-011.normal",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "concurrent ordinary supplier refunds cannot consume the same overpayment twice",
+      "line": 664,
+      "reason": "Two keys compete for a single 20 overpayment; exactly one 20 cash and balanced journal commits, no invoice allocation is reversed, and durable purchase paid amount 40 and drawer 60 agree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-011.physical_reads_writes",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "concurrent ordinary supplier refunds cannot consume the same overpayment twice",
+      "line": 664,
+      "reason": "Two keys compete for a single 20 overpayment; exactly one 20 cash and balanced journal commits, no invoice allocation is reversed, and durable purchase paid amount 40 and drawer 60 agree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-011.retry_idempotency",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "supplier refund accounting failure rolls back cash and permits same-key retry",
+      "line": 57,
+      "reason": "Injects failure specifically on the supplier-ledger refund write; cash, journal, supplier rows and the 20 entitlement remain unchanged, while removing the trigger and retrying the same key yields exactly one balanced 20 refund.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.calculation",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "purchase-return refund replay returns its original amount after entitlement is used",
+      "line": 597,
+      "reason": "Replaying a 40 refund on the exact return and key returns the original amount, one persisted incoming refund and one linked journal with no second payout.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.concurrency",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "concurrent purchase-return refunds cannot spend the same entitlement twice",
+      "line": 630,
+      "reason": "Distinct concurrent keys on a single 40 return entitlement converge to one durable 40 refund and one journal.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.physical_reads_writes",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "purchase-return refund replay returns its original amount after entitlement is used",
+      "line": 597,
+      "reason": "Replaying a 40 refund on the exact return and key returns the original amount, one persisted incoming refund and one linked journal with no second payout.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.retry_idempotency",
+      "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+      "selector": "purchase-return refund replay returns its original amount after entitlement is used",
+      "line": 597,
+      "reason": "Replaying a 40 refund on the exact return and key returns the original amount, one persisted incoming refund and one linked journal with no second payout.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-001.calculation",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "quotation draft has no stock or accounting effect until conversion",
+      "line": 44,
+      "reason": "Two 10-unit-price items less the fixed 2 discount produce a draft and a linked invoice of 18; draft leaves sales and SQLite stock unchanged and conversion moves stock from five to three.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-001.cross_module",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "quotation draft has no stock or accounting effect until conversion",
+      "line": 44,
+      "reason": "Two 10-unit-price items less the fixed 2 discount produce a draft and a linked invoice of 18; draft leaves sales and SQLite stock unchanged and conversion moves stock from five to three.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-001.invalid_boundary",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "quotation validation rejects empty, missing-product and excessive discount inputs",
+      "line": 28,
+      "reason": "Empty lines, a nonexistent product and discount exceeding 20 each throw ArgumentError and leave quotation count and inventory unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-001.normal",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "quotation draft has no stock or accounting effect until conversion",
+      "line": 44,
+      "reason": "Two 10-unit-price items less the fixed 2 discount produce a draft and a linked invoice of 18; draft leaves sales and SQLite stock unchanged and conversion moves stock from five to three.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-002.normal",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "quotation draft has no stock or accounting effect until conversion",
+      "line": 44,
+      "reason": "Two 10-unit-price items less the fixed 2 discount produce a draft and a linked invoice of 18; draft leaves sales and SQLite stock unchanged and conversion moves stock from five to three.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-002.retry_idempotency",
+      "test_path": "test/runtime_audit_quotation_conversion_recovery_test.dart",
+      "selector": "quotation link write failure can recover from SQLite without a second sale",
+      "line": 203,
+      "reason": "A fixture trigger interrupts the quotation-to-sale linkage before durable association; retry reconciles the same one invoice and exact source quotation link.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-003.cross_module",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "deleting a quotation has no effect on sales or stock",
+      "line": 68,
+      "reason": "The exact quotation is soft deleted, while the sales list remains unchanged and persisted stock remains five.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-003.normal",
+      "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+      "selector": "deleting a quotation has no effect on sales or stock",
+      "line": 68,
+      "reason": "The exact quotation is soft deleted, while the sales list remains unchanged and persisted stock remains five.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-004.calculation",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "cash flow report classifies journal movements and reconciles opening to closing cash",
+      "line": 194,
+      "reason": "The report reads six independently seeded journals and distinguishes a 40 opening balance, 70 operating, -20 investing and 50 financing net, exact closing 140 and only four in-range lines.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-004.cross_module",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "cash flow report classifies journal movements and reconciles opening to closing cash",
+      "line": 194,
+      "reason": "The report reads six independently seeded journals and distinguishes a 40 opening balance, 70 operating, -20 investing and 50 financing net, exact closing 140 and only four in-range lines.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-004.normal",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "cash flow report classifies journal movements and reconciles opening to closing cash",
+      "line": 194,
+      "reason": "The report reads six independently seeded journals and distinguishes a 40 opening balance, 70 operating, -20 investing and 50 financing net, exact closing 140 and only four in-range lines.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-004.physical_reads_writes",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "cash flow report classifies journal movements and reconciles opening to closing cash",
+      "line": 194,
+      "reason": "The report reads six independently seeded journals and distinguishes a 40 opening balance, 70 operating, -20 investing and 50 financing net, exact closing 140 and only four in-range lines.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-005.normal",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "tax report reads mapped tax accounts and excludes entries outside the selected period",
+      "line": 289,
+      "reason": "The report reads explicitly mapped tax journals within one day and returns output 15, input 5, net/payable movement 10 and exact selected bounds despite the out-of-range control postings.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-005.physical_reads_writes",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "tax report reads mapped tax accounts and excludes entries outside the selected period",
+      "line": 289,
+      "reason": "The report reads explicitly mapped tax journals within one day and returns output 15, input 5, net/payable movement 10 and exact selected bounds despite the out-of-range control postings.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-007.calculation",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "journal entry summary and detail amounts match persisted posting lines",
+      "line": 370,
+      "reason": "A two-line persisted posting is read through separate summary and detail paths with exact 25 debit and credit, reference, count and opposing cash/revenue account lines.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-007.cross_module",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "journal entry summary and detail amounts match persisted posting lines",
+      "line": 370,
+      "reason": "A two-line persisted posting is read through separate summary and detail paths with exact 25 debit and credit, reference, count and opposing cash/revenue account lines.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-007.normal",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "journal entry summary and detail amounts match persisted posting lines",
+      "line": 370,
+      "reason": "A two-line persisted posting is read through separate summary and detail paths with exact 25 debit and credit, reference, count and opposing cash/revenue account lines.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-007.physical_reads_writes",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "journal entry summary and detail amounts match persisted posting lines",
+      "line": 370,
+      "reason": "A two-line persisted posting is read through separate summary and detail paths with exact 25 debit and credit, reference, count and opposing cash/revenue account lines.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-010.calculation",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash and bank movement report derives inflow, outflow, and net from posted journal lines",
+      "line": 229,
+      "reason": "The SQLite-backed movement report reads two posted journals and returns exactly 30 in, 8 out and 22 closing for the cash ledger account.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-010.cross_module",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash and bank movement report derives inflow, outflow, and net from posted journal lines",
+      "line": 229,
+      "reason": "The SQLite-backed movement report reads two posted journals and returns exactly 30 in, 8 out and 22 closing for the cash ledger account.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-010.normal",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash and bank movement report derives inflow, outflow, and net from posted journal lines",
+      "line": 229,
+      "reason": "The SQLite-backed movement report reads two posted journals and returns exactly 30 in, 8 out and 22 closing for the cash ledger account.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-010.physical_reads_writes",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash and bank movement report derives inflow, outflow, and net from posted journal lines",
+      "line": 229,
+      "reason": "The SQLite-backed movement report reads two posted journals and returns exactly 30 in, 8 out and 22 closing for the cash ledger account.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.calculation",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
+      "line": 349,
+      "reason": "A real funded 25-unit transfer appears on the audit report under its exact ID and both location names, with posted state and a journal reference.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.cross_module",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
+      "line": 349,
+      "reason": "A real funded 25-unit transfer appears on the audit report under its exact ID and both location names, with posted state and a journal reference.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.normal",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
+      "line": 349,
+      "reason": "A real funded 25-unit transfer appears on the audit report under its exact ID and both location names, with posted state and a journal reference.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.physical_reads_writes",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash transfer audit report links the transfer amount to both named locations and its journal",
+      "line": 349,
+      "reason": "A real funded 25-unit transfer appears on the audit report under its exact ID and both location names, with posted state and a journal reference.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-014.calculation",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "manufacturing cost and waste reports expose the completed order and its waste line",
+      "line": 393,
+      "reason": "A completed warehouse order consumes four units at cost two and wastes one; the report yields 8 gross, 2 waste, 6 eligible and unit cost 6, and the waste row retains product, quantity, value and reason.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-014.normal",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "manufacturing cost and waste reports expose the completed order and its waste line",
+      "line": 393,
+      "reason": "A completed warehouse order consumes four units at cost two and wastes one; the report yields 8 gross, 2 waste, 6 eligible and unit cost 6, and the waste row retains product, quantity, value and reason.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-015.calculation",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "manufacturing cost and waste reports expose the completed order and its waste line",
+      "line": 393,
+      "reason": "A completed warehouse order consumes four units at cost two and wastes one; the report yields 8 gross, 2 waste, 6 eligible and unit cost 6, and the waste row retains product, quantity, value and reason.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-015.normal",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "manufacturing cost and waste reports expose the completed order and its waste line",
+      "line": 393,
+      "reason": "A completed warehouse order consumes four units at cost two and wastes one; the report yields 8 gross, 2 waste, 6 eligible and unit cost 6, and the waste row retains product, quantity, value and reason.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-021.calculation",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "cash balance monitoring report reads the linked location balance and account",
+      "line": 276,
+      "reason": "An independent 75-unit opening cash location is reflected on the exact linked-vault report row as 75.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-007.concurrency",
+      "test_path": "test/runtime_audit_sale_return_concurrency_test.dart",
+      "selector": "concurrent sale returns cannot credit or restore more than the sold quantity (R02)",
+      "line": 13,
+      "reason": "Two parallel returns of the one sold unit leave exactly one credit note, one restored unit, 10 customer credit and a single 14/14 linked journal.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-011.calculation",
+      "test_path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "concurrent sale refunds cannot spend one return entitlement twice",
+      "line": 326,
+      "reason": "A fully collected 30 sale returns one 10 item; parallel refund requests yield one 10 outflow and one journal, clear refundable liability and leave drawer at 1020 and customer at zero.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-011.concurrency",
+      "test_path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "concurrent sale refunds cannot spend one return entitlement twice",
+      "line": 326,
+      "reason": "A fully collected 30 sale returns one 10 item; parallel refund requests yield one 10 outflow and one journal, clear refundable liability and leave drawer at 1020 and customer at zero.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-011.normal",
+      "test_path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "concurrent sale refunds cannot spend one return entitlement twice",
+      "line": 326,
+      "reason": "A fully collected 30 sale returns one 10 item; parallel refund requests yield one 10 outflow and one journal, clear refundable liability and leave drawer at 1020 and customer at zero.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-011.retry_idempotency",
+      "test_path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "concurrent sale-refund retries with the same key keep one financial effect",
+      "line": 477,
+      "reason": "Two dispatches with the same reference and idempotency key yield exactly one 10 drawer outflow, a single two-line journal and a zero remaining refund entitlement.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "historical": []
+}
