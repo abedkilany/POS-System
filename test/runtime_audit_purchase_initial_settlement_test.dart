@@ -6,6 +6,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/purchase.dart';
 import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/sensitive_action.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -77,6 +78,114 @@ Future<int> _countRows(
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test('purchase settlement rejects invalid amounts and nonpayable documents',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedPurchaseProduct(store);
+    final db = SqliteMigrationManager.database!;
+    Future<Purchase> createInvoice({required bool received}) =>
+        store.commerce.createPurchase(
+          supplierId: 'audit-initial-payment-supplier',
+          supplierName: 'Audit supplier',
+          receiveNow: received,
+          paymentStatus: 'credit',
+          paymentMethod: 'Credit',
+          items: const [
+            PurchaseItem(
+              productId: 'audit-initial-payment-product',
+              productName: 'Coffee',
+              quantity: 5,
+              unitCost: 4,
+            ),
+          ],
+        );
+    Future<void> authorizeReversal() async {
+      expect(await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ), isTrue);
+    }
+
+    final received = await createInvoice(received: true);
+    final draft = await createInvoice(received: false);
+    final cancelled = await createInvoice(received: true);
+    await authorizeReversal();
+    await store.commerce.cancelPurchase(cancelled.id, reason: 'Audit fixture');
+    await authorizeReversal();
+    final returned = await store.commerce.createPurchaseReturn(
+      sourcePurchaseId: received.id,
+      items: [
+        PurchaseItem(
+          sourceLineId: received.items.single.lineId,
+          productId: 'audit-initial-payment-product',
+          productName: 'Coffee',
+          quantity: 1,
+          unitCost: 4,
+        ),
+      ],
+      reason: 'Audit fixture',
+    );
+    expect(returned.isPurchaseReturn, isTrue);
+    const rejectedKey = 't01c-rejected-purchase-settlement';
+    Future<Purchase> attempt(String id, double amount, {double discount = 0}) =>
+        store.commerce.settlePurchasePayment(
+          purchaseId: id,
+          amount: amount,
+          discount: discount,
+          paymentMethod: 'Bank transfer',
+          idempotencyKey: rejectedKey,
+        );
+
+    Future<List<Map<String, Object?>>> purchaseCaches() async {
+      final rows = await db.customSelect(
+        'SELECT id, status, paid_amount, payment_status FROM purchases ORDER BY id',
+      ).get();
+      return rows.map((row) => row.data).toList();
+    }
+
+    final before = await purchaseCaches();
+    final beforeVouchers = await _countRows('payment_vouchers');
+    final beforeAllocations = await _countRows('payment_allocations');
+    for (final (amount, discount) in [
+      (0.0, 0.0),
+      (-1.0, 2.0),
+      (double.nan, 0.0),
+      (1.0, -0.01),
+      (1.0, double.infinity),
+    ]) {
+      await expectLater(
+        attempt(received.id, amount, discount: discount),
+        throwsArgumentError,
+      );
+    }
+    for (final id in ['t01c-purchase-not-found', draft.id, cancelled.id]) {
+      await expectLater(
+        attempt(id, 1),
+        throwsA(isA<StateError>().having(
+          (error) => error.message, 'message',
+          'Purchase is not available for payment.',
+        )),
+      );
+    }
+    await expectLater(
+      attempt(returned.id, 1),
+      throwsA(isA<StateError>().having(
+        (error) => error.message, 'message',
+        'Purchase returns are settled through the purchase return refund action.',
+      )),
+    );
+    await expectLater(
+      attempt(received.id, 99),
+      throwsA(isA<StateError>().having(
+        (error) => error.message, 'message',
+        'Payment exceeds the remaining purchase balance.',
+      )),
+    );
+    expect(await purchaseCaches(), before);
+    expect(await _countRows('payment_vouchers'), beforeVouchers);
+    expect(await _countRows('payment_allocations'), beforeAllocations);
+  });
 
   test(
     'failed initial payment leaves the posted purchase snapshot unpaid',
