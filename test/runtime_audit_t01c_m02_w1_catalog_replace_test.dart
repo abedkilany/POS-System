@@ -17,7 +17,10 @@ void main() {
   test('M02-W1 replacing a used category changes product code before delete', () async {
     final store = await support.readyPhase5SqliteStore();
     final db = SqliteMigrationManager.database!;
-    const permissions = {AppPermission.catalogManage};
+    const permissions = {
+      AppPermission.catalogManage,
+      AppPermission.productsCreate,
+    };
     await store.security.applySessionUser(
       activeUser: const AppUser(
         id: 'm02-w1-category-editor',
@@ -62,13 +65,13 @@ void main() {
 
     // The live catalog and product cache are distinct from the database reads below.
     expect(store.catalog.productById(product.id)?.category, replacement.code);
-    expect(store.catalog.categories.singleWhere((item) => item.id == oldCategory.id).isDeleted, isTrue);
+    expect(store.catalog.categories.any((item) => item.id == oldCategory.id), isFalse);
     final persistedCategories = await BusinessSqliteStore.readCatalogItems(db, 'catalog_categories');
     final persistedProducts = await BusinessSqliteStore.readProducts(db);
     expect(persistedCategories.singleWhere((item) => item.id == oldCategory.id).isDeleted, isTrue);
     expect(persistedProducts.singleWhere((item) => item.id == product.id).category, replacement.code);
 
-    final events = await db.customSelect(
+    Future<List<QueryRow>> readEvents() => db.customSelect(
       '''
       SELECT entity_type, entity_id, operation, payload_json
       FROM sync_events
@@ -78,6 +81,7 @@ void main() {
       ''',
       variables: [Variable<String>(oldCategory.id), Variable<String>(product.id)],
     ).get();
+    final events = await readEvents();
     expect(events, hasLength(2));
     final deletedCategory = events.singleWhere((row) => row.read<String>('entity_type') == 'category');
     expect(deletedCategory.read<String>('entity_id'), oldCategory.id);
@@ -85,5 +89,15 @@ void main() {
     expect(productEvent.read<String>('entity_id'), product.id);
     final productPayload = jsonDecode(productEvent.read<String>('payload_json')) as Map<String, dynamic>;
     expect(productPayload['category'], replacement.code);
+
+    await store.catalog.replaceAndDeleteCatalogItem(
+      type: 'category', item: oldCategory, replacement: replacement,
+    );
+    final replayEvents = await readEvents();
+    expect(replayEvents.map((row) => row.data), events.map((row) => row.data));
+    final replayCategory = (await BusinessSqliteStore.readCatalogItems(db, 'catalog_categories'))
+        .singleWhere((item) => item.id == oldCategory.id);
+    expect(replayCategory.deletedAt,
+        persistedCategories.singleWhere((item) => item.id == oldCategory.id).deletedAt);
   });
 }
