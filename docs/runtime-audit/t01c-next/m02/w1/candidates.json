@@ -228,6 +228,28 @@
         "lib/data/app_store_domains_sync.dart:197-213",
         "lib/data/app_store_backup_recovery.dart:555-642"
       ]
+    },
+    {
+      "requirement_id": "SET-017.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
+      "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
+      "reason": "Drives the actual Devices settings control to unlink an assigned cash drawer and checks the assignment is cleared.",
+      "source_refs": [
+        "lib/features/settings/settings_page_cash_widgets.dart:141-173",
+        "lib/core/services/accounting_service_cash_transfers.dart:146-158"
+      ]
+    },
+    {
+      "requirement_id": "SET-017.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
+      "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
+      "reason": "A viewer without cashBoxManage sees a disabled unlink control and leaves the independent cash_locations row assigned; an authorized manager enables the Settings control, its accounting mutation callback fires, and a direct SQLite read sees device_id cleared.",
+      "source_refs": [
+        "lib/features/settings/settings_page_cash_widgets.dart:141-173",
+        "lib/core/services/accounting_service_cash_transfers.dart:146-158",
+        "lib/core/services/accounting_service_inventory_setup.dart:5-10",
+        "lib/app_split_01.dart:52-55"
+      ]
     }
   ],
   "blocked": [
