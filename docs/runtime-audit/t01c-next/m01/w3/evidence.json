@@ -1,8 +1,44 @@
 [
   {
+    "requirement_id": "SUP-004.normal",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+    "reason": "The test invokes the supplier account-payment domain operation reached by the supplier subledger action with no invoice allocations. It observes one posted supplier voucher with the expected supplier, amount and payment method, plus one independently persisted supplier ledger payment."
+  },
+  {
+    "requirement_id": "SUP-004.calculation",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+    "reason": "For the fixture amount 17.25, the unallocated voucher and supplier ledger debit each equal 17.25, and the independently queried payment journal balances at 17.25 debit and 17.25 credit."
+  },
+  {
+    "requirement_id": "SUP-004.cross_module",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+    "reason": "The supplier subledger payment operation reaches the payment-voucher service; the same voucher identity is observed in the supplier ledger and the posted accounting journal. The test also verifies that no purchase allocation is created."
+  },
+  {
+    "requirement_id": "SUP-004.invalid_boundary",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+    "reason": "A zero amount is rejected with ArgumentError before persistence; a direct SQLite count confirms that the invalid supplier payment created no voucher."
+  },
+  {
+    "requirement_id": "SUP-004.permissions",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier subledger payment requires supplier payment permission",
+    "reason": "A restricted actor with no permissions invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written."
+  },
+  {
+    "requirement_id": "SUP-004.physical_reads_writes",
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+    "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the journal rows through SQLite after the owning operation returns."
+  },
+  {
     "requirement_id": "SUP-004.retry_idempotency",
-    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
-    "selector": "purchase settlement replay with same key posts only one supplier payment",
-    "reason": "The test invokes the supplier purchase settlement path twice with the same idempotency key and date. It independently checks the resulting paid amount and balance, one voucher for the key, one active allocation for the purchase, and the emitted payment-cache sync event."
+    "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+    "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+    "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one two-line journal."
   }
 ]
