@@ -4,5 +4,35 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
     "selector": "receipt posting consumes the configured receivable account role",
     "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation."
+  },
+  {
+    "requirement_id": "RPT-009.reversal",
+    "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
+    "selector": "supplier aging preserves a payable until its reversal date",
+    "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document."
+  },
+  {
+    "requirement_id": "RPT-009.calculation",
+    "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+    "selector": "supplier aging allocates a later payment FIFO across open purchases",
+    "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61\u201390 and 31\u201360 day buckets."
+  },
+  {
+    "requirement_id": "RPT-009.cross_module",
+    "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+    "selector": "supplier aging allocates a later payment FIFO across open purchases",
+    "reason": "The test posts supplier purchase and payment journal entries through AccountingService.createPostedEntry, then inspects the supplier aging report and per-document open amounts."
+  },
+  {
+    "requirement_id": "RPT-009.physical_reads_writes",
+    "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+    "selector": "supplier aging allocates a later payment FIFO across open purchases",
+    "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references."
+  },
+  {
+    "requirement_id": "RPT-009.normal",
+    "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
+    "selector": "supplier aging allocates a later payment FIFO across open purchases",
+    "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances."
   }
 ]
