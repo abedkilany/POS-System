@@ -43,16 +43,10 @@
       "reason": "The real manager creates the report; a maintenance-view-only actor sees the same export control disabled, and attempting the same control causes no second picker request or file change."
     },
     {
-      "requirement_id": "SYS-027.cross_module",
-      "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
-      "selector": "SYS-027 local backup settings save and reload use the same durable keys",
-      "reason": "Static witness traces the settings save action through LocalAutoBackupService.saveSettings to LocalDatabaseService keys, then confirms the service reload reads those same persisted keys into the settings card."
-    },
-    {
       "requirement_id": "SYS-027.restart",
       "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
-      "selector": "SYS-027 local backup settings save and reload use the same durable keys",
-      "reason": "Static witness verifies each saved enabled/path/retention key is read back by loadSettings and that a newly initialized settings card invokes loadSettings to repopulate all displayed values."
+      "selector": "SYS-027 local backup settings survive reopening the SQLite store",
+      "reason": "Calls the real local backup settings service, verifies five preference rows in the local SQLite file, resets and reopens that same file through the supported test database fixture, and asserts the settings service reloads every saved value."
     }
   ]
 }
