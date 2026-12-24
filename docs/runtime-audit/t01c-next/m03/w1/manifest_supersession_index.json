@@ -1,13 +1,23 @@
 {
   "index_id": "M03-W1-manifest-duplicate-supersession-index-01",
   "lane": "M03-W1",
-  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
-  "selection_rule": "Canonical points to the most recently committed W1 manifest containing the ID. Central status/reason are the latest queue disposition; older references are retained for history and are superseded for navigation only.",
+  "central_queue_head": "437949058f1f8b9fa311c3eb820d5e94b4b5279e",
+  "selection_rule": "For repeated references, canonical points to the most recently committed W1 manifest. The current_central_dispositions section records current accepted states from the central queue even when a key occurs in only one worker manifest. Older duplicate references are retained for history and navigation only.",
   "summary": {
     "duplicate_requirement_ids": 36,
     "references_across_duplicates": 98,
+    "centrally_accepted_manifest_ids": 1,
     "execution": "NOT_RUN"
   },
+  "current_central_dispositions": [
+    {
+      "requirement_id": "AUX-025.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": "durable_state_lifecycle_manifest.json"
+    }
+  ],
   "duplicates": [
     {
       "requirement_id": "AUX-012.concurrency",
