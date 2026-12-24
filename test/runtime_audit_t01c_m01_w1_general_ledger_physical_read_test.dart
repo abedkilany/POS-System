@@ -67,4 +67,42 @@ void main() {
       expect(report.single.lines.single.credit, 0);
     },
   );
+
+  test(
+    'general ledger reversed date interval has no period lines and keeps opening balance',
+    () async {
+      const referenceId = 'm01-w1-general-ledger-invalid-range';
+      final postedAt = DateTime.utc(2041, 7, 12, 9);
+      final cashId = await AccountingService.resolveAccountRole('cash');
+      final revenueId =
+          await AccountingService.resolveAccountRole('sales_revenue');
+      await AccountingService.createPostedEntry(
+        JournalEntryDraft(
+          entryDate: postedAt,
+          referenceType: 'm01_w1_report_fixture',
+          referenceId: referenceId,
+          referenceNo: referenceId,
+          description: 'M01 W1 reversed-range general-ledger fixture',
+          lines: <JournalLineDraft>[
+            JournalLineDraft(accountId: cashId, debit: 19.50, credit: 0),
+            JournalLineDraft(accountId: revenueId, debit: 0, credit: 19.50),
+          ],
+        ),
+      );
+
+      final report = await AccountingService.generalLedgerReport(
+        accountId: cashId,
+        from: DateTime.utc(2041, 7, 13),
+        to: DateTime.utc(2041, 7, 11, 23, 59, 59),
+      );
+      expect(report, hasLength(1));
+      expect(report.single.accountId, cashId);
+      expect(report.single.totalDebit, 0);
+      expect(report.single.totalCredit, 0);
+      expect(report.single.lines, isEmpty);
+      expect(report.single.openingBalance, 19.50);
+      expect(report.single.closingBalance, 19.50);
+    },
+  );
+
 }
