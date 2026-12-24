@@ -4,8 +4,8 @@
   "central_queue_head": "3203fa27ed25819860466ad6a2f73903ab274c2b",
   "selection_rule": "For repeated references, canonical points to the most recently committed W1 manifest. The current_central_dispositions section records current accepted states from the central queue even when a key occurs in only one worker manifest. Older duplicate references are retained for history and navigation only.",
   "summary": {
-    "duplicate_requirement_ids": 57,
-    "references_across_duplicates": 144,
+    "duplicate_requirement_ids": 65,
+    "references_across_duplicates": 160,
     "centrally_accepted_manifest_ids": 59,
     "execution": "NOT_RUN"
   },
@@ -597,6 +597,94 @@
         "partial_axis_review_manifest.json",
         "partial_transport_recovery_review_manifest.json",
         "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-027.concurrency",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux027_drive_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "8845635fb56f19755ddfe6db069872646481e730",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-027.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux027_drive_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "8845635fb56f19755ddfe6db069872646481e730",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-027.failure_atomicity",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux027_drive_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "8845635fb56f19755ddfe6db069872646481e730",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-027.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux027_drive_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "8845635fb56f19755ddfe6db069872646481e730",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-027.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux027_drive_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "8845635fb56f19755ddfe6db069872646481e730",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-027.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux027_drive_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "8845635fb56f19755ddfe6db069872646481e730",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-027.restart",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux027_drive_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "8845635fb56f19755ddfe6db069872646481e730",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-027.retry_idempotency",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux027_drive_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "8845635fb56f19755ddfe6db069872646481e730",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
