@@ -1,0 +1,1292 @@
+{
+  "index_id": "M03-W1-manifest-duplicate-supersession-index-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "selection_rule": "For repeated references, canonical_manifest is the manifest most recently committed on the W1 lane. central_current_status and central_latest_disposition are read from the central queue at central_queue_head and remain authoritative. Older references are retained and listed as superseded for navigation only.",
+  "summary": {
+    "duplicate_requirement_ids": 32,
+    "references_across_duplicates": 83,
+    "unique_ids_with_any_manifest": 151,
+    "execution": "NOT_RUN"
+  },
+  "duplicates": [
+    {
+      "requirement_id": "AUX-012.concurrency",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-012.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-012.failure_atomicity",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-012.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-012.normal",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-012.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Read the exact persisted state or output artifact through an independent observer.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-012.restart",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-012.retry_idempotency",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-012.sync",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
+      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "file_artifact_lifecycle_manifest.json",
+          "manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+          "manifest_commit_utc": "1798105091",
+          "commit_subject": "docs(audit): map M03 file artifact evidence [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-021.failure_atomicity",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "partial_transport_recovery_review_manifest.json",
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-025.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "partial_transport_recovery_review_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-025.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "partial_transport_recovery_review_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-025.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "partial_transport_recovery_review_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-025.retry_idempotency",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "partial_transport_recovery_review_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-051.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "CANDIDATE_AXIS_UNPROVEN",
+      "central_latest_disposition": "The corrected picker lets the production path write the actual PDF, and the filename, requested extension and file framing are observed. A decoded report-to-file content oracle is still needed.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "ACCEPTED_NOT_RUN",
+      "superseded_manifests": [
+        "assistant_pdf_export_open_axes_manifest.json",
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "ACCEPTED_NOT_RUN",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "assistant_pdf_export_open_axes_manifest.json",
+          "manifest_commit": "c75978311bcb2beec965534919a5a90a87c3ab82",
+          "manifest_commit_utc": "1798107024",
+          "commit_subject": "docs(audit): map open assistant PDF export axes [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "AUX-052.normal",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "ACCEPTED_NOT_RUN",
+      "superseded_manifests": [
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "ACCEPTED_NOT_RUN",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-002.sync",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "disjoint_recovery_partial_manifest.json",
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "disjoint_recovery_partial_manifest.json",
+          "manifest_commit": "d26204d7a710179d08e82f6a9f240ee10e9aadb7",
+          "manifest_commit_utc": "1798106482",
+          "commit_subject": "docs(audit): retain M03 recovery boundary partial [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-005.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "disjoint_recovery_partial_manifest.json",
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "disjoint_recovery_partial_manifest.json",
+          "manifest_commit": "d26204d7a710179d08e82f6a9f240ee10e9aadb7",
+          "manifest_commit_utc": "1798106482",
+          "commit_subject": "docs(audit): retain M03 recovery boundary partial [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-005.normal",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "disjoint_recovery_partial_manifest.json",
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "disjoint_recovery_partial_manifest.json",
+          "manifest_commit": "d26204d7a710179d08e82f6a9f240ee10e9aadb7",
+          "manifest_commit_utc": "1798106482",
+          "commit_subject": "docs(audit): retain M03 recovery boundary partial [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-005.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "disjoint_recovery_partial_manifest.json",
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "disjoint_recovery_partial_manifest.json",
+          "manifest_commit": "d26204d7a710179d08e82f6a9f240ee10e9aadb7",
+          "manifest_commit_utc": "1798106482",
+          "commit_subject": "docs(audit): retain M03 recovery boundary partial [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-005.restart",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "disjoint_recovery_partial_manifest.json",
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "disjoint_recovery_partial_manifest.json",
+          "manifest_commit": "d26204d7a710179d08e82f6a9f240ee10e9aadb7",
+          "manifest_commit_utc": "1798106482",
+          "commit_subject": "docs(audit): retain M03 recovery boundary partial [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-005.sync",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "ACCEPTED_NOT_RUN",
+      "superseded_manifests": [
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "ACCEPTED_NOT_RUN",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-007.retry_idempotency",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "central_latest_disposition": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-013.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "partial_transport_recovery_review_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-013.normal",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "disjoint_recovery_partial_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "disjoint_recovery_partial_manifest.json",
+          "manifest_commit": "d26204d7a710179d08e82f6a9f240ee10e9aadb7",
+          "manifest_commit_utc": "1798106482",
+          "commit_subject": "docs(audit): retain M03 recovery boundary partial [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-013.permissions",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "disjoint_recovery_partial_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "disjoint_recovery_partial_manifest.json",
+          "manifest_commit": "d26204d7a710179d08e82f6a9f240ee10e9aadb7",
+          "manifest_commit_utc": "1798106482",
+          "commit_subject": "docs(audit): retain M03 recovery boundary partial [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-013.sync",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "ACCEPTED_NOT_RUN",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "ACCEPTED_NOT_RUN",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-016.normal",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "central_latest_disposition": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "ACCEPTED_NOT_RUN",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "ACCEPTED_NOT_RUN",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-026.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "central_latest_disposition": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "permanent_device_delete_open_axes_manifest.json",
+        "partial_transport_recovery_review_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "permanent_device_delete_open_axes_manifest.json",
+          "manifest_commit": "44a026359040238e62e904a1637643d16cadc2d9",
+          "manifest_commit_utc": "1798106960",
+          "commit_subject": "docs(audit): map permanent device delete gaps [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-026.failure_atomicity",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "W20-RETRY-AND-ACK",
+      "central_latest_disposition": "Isolated LAN response and pending-record assertions show acknowledgement handling. They do not drive a concurrent revoke or permanent-delete transition, inject a failure after these commands have changed state, or verify client wipe completion.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "permanent_device_delete_open_axes_manifest.json",
+        "partial_transport_recovery_review_manifest.json",
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "permanent_device_delete_open_axes_manifest.json",
+          "manifest_commit": "44a026359040238e62e904a1637643d16cadc2d9",
+          "manifest_commit_utc": "1798106960",
+          "commit_subject": "docs(audit): map permanent device delete gaps [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-026.permissions",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "central_latest_disposition": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "canonical_manifest": "permanent_device_delete_open_axes_manifest.json",
+      "canonical_manifest_commit": "44a026359040238e62e904a1637643d16cadc2d9",
+      "canonical_pair_current_status": "MISSING",
+      "canonical_pair_proposed_status": "MISSING",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "permanent_device_delete_open_axes_manifest.json",
+          "manifest_commit": "44a026359040238e62e904a1637643d16cadc2d9",
+          "manifest_commit_utc": "1798106960",
+          "commit_subject": "docs(audit): map permanent device delete gaps [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "durable_state_lifecycle_manifest.json",
+          "manifest_commit": "ae0aab47e3e34b99783341f14aa7378696213d13",
+          "manifest_commit_utc": "1798104264",
+          "commit_subject": "docs(audit): map M03 sync lifecycle witnesses [skip ci]",
+          "pair_status": "MISSING",
+          "proposed_status": "MISSING",
+          "execution": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "requirement_id": "SYS-033.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_current_status": "PARTIAL",
+      "central_reason_code": "W17-PROVIDER-BOUNDARY",
+      "central_latest_disposition": "Synthetic provider failures validate app-owned request/error handling. The asserted request and 404/503 responses establish no completed upload/download, durable restore, or provider data mutation.",
+      "canonical_manifest": "partial_axis_review_manifest.json",
+      "canonical_manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+      "canonical_pair_current_status": "PARTIAL",
+      "canonical_pair_proposed_status": "PARTIAL",
+      "superseded_manifests": [
+        "partial_transport_recovery_review_manifest.json",
+        "partial_backup_recovery_review_manifest.json"
+      ],
+      "manifest_references": [
+        {
+          "manifest": "partial_axis_review_manifest.json",
+          "manifest_commit": "7a22023d83075c3a95f0ce5dff83076bb20577a9",
+          "manifest_commit_utc": "1798107558",
+          "commit_subject": "docs(audit): correct factory reset retry evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_transport_recovery_review_manifest.json",
+          "manifest_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+          "manifest_commit_utc": "1798106140",
+          "commit_subject": "docs(audit): map M03 transport partial witnesses [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        },
+        {
+          "manifest": "partial_backup_recovery_review_manifest.json",
+          "manifest_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+          "manifest_commit_utc": "1798104560",
+          "commit_subject": "docs(audit): map M03 partial recovery evidence [skip ci]",
+          "pair_status": "PARTIAL",
+          "proposed_status": "PARTIAL",
+          "execution": "NOT_RUN"
+        }
+      ]
+    }
+  ]
+}
