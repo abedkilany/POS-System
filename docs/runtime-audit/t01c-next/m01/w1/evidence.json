@@ -354,6 +354,14 @@
       "line": 179,
       "reason": "Applies only purchases.view, verifies PurchasesPage access remains available while canManagePurchases is false, and asserts the draft-delete menu item is omitted and the persisted draft remains undeleted.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-004.sync",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_sync_test.dart",
+      "selector": "unallocated customer receipt persists its amount and pending sync state",
+      "line": 35,
+      "reason": "Performs the indexed customer-account receipt through the AppStore payment path, then independently reads receipt_vouchers by stable idempotency key and asserts the exact customer, amount, unallocated amount and persisted pending sync_status.",
+      "execution": "NOT_RUN"
     }
   ]
 }
