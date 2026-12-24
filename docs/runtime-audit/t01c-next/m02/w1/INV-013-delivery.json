@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "exact historical witness revision linked to the current M02-W1 queue key",
+    "evidence_update": "target count-line test segment and referenced implementation blobs match the recorded W12 source and current M02-W1 tree; failure-injection gap remains",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -34,7 +34,7 @@
       ],
       "verification_logic": "A negative counted quantity and an unknown product both throw before changing the persisted line; an actor lacking inventoryCountsManage also receives StateError and the independent SQLite read still shows the line uncounted. After an authorized count of 3, the test checks that warehouse stock remains 0 and that the count value rehydrates as 3 after an AppStore restart.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The failure cases cover validation and authorization refusals before the write, not an injected SQLite persistence failure after in-memory mutation. Retain PARTIAL until the in-memory row, durable count line, and save error path are checked under a write failure.",
+      "blocker": "The exact target test function lines 141–222 match the recorded W12 source; its file-level hash differs only because separate transfer test lines were added later. Referenced implementation files match the recorded commit and current M02-W1 blobs. The failure cases cover validation/authorization refusals, not injected persistence failure after in-memory mutation; keep PARTIAL pending that failure boundary.",
       "execution": "NOT_RUN"
     }
   ]
