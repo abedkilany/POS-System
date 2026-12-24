@@ -30,6 +30,13 @@
       "execution": "NOT_RUN",
       "worker_status_claim": "NONE",
       "note": "Removed from active M02-W1 worker manifests after central acceptance."
+    },
+    {
+      "requirement_id": "BAR-003.cross_module",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from the active M02-W1 worker manifest after central acceptance."
     }
   ]
 }

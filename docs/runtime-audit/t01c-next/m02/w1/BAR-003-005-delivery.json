@@ -5,38 +5,15 @@
   "base_lane_head": "bdbe47b188d31268cfb67cb27f0877520f546ae3",
   "bundle_summary": {
     "component": "Product barcode generation and editor access",
-    "bundle_size": 3,
+    "bundle_size": 2,
     "current_status_counts": {
-      "PARTIAL": 3
+      "PARTIAL": 2
     },
-    "evidence_update": "test segments and cited implementation files match recorded W10 commit and current M02-W1 tree; semantic/route-specific limits remain open",
+    "evidence_update": "test segments and cited implementation files match recorded W10 commit and current M02-W1 tree; semantic/route-specific limits remain open; BAR-003.cross_module removed after central acceptance",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
   "items": [
-    {
-      "requirement_id": "BAR-003.cross_module",
-      "axis": "cross_module",
-      "current_status": "PARTIAL",
-      "witness": {
-        "test_path": "test/runtime_audit_w10_barcode_test.dart",
-        "selector": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
-        "line_start": 79,
-        "line_end": 140,
-        "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
-        "source_branch": "audit/t01c/m02/w10",
-        "line": 79
-      },
-      "source_reference": [
-        "lib/features/barcode/barcode_labels_page.dart:138-159",
-        "lib/data/app_store_catalog_parties_expenses.dart:78-130",
-        "test/runtime_audit_w10_barcode_test.dart:79-140"
-      ],
-      "verification_logic": "Drives the confirmation dialog for missing-barcode generation; checks generated 13-digit EAN check-digit arithmetic, existing and deleted product exclusions, independent SQLite product barcode, product sync change, and sale barcode lookup. This is direct page-to-catalog-to-storage/consumer evidence for this bounded generation route.",
-      "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness test segment and cited page/catalog implementation blobs exactly match the recorded W10 commit and current M02-W1 tree. It directly covers the batch generation path; keep PARTIAL pending independent semantic review of whether the sale lookup assertion fully establishes the receiving-module boundary.",
-      "execution": "NOT_RUN"
-    },
     {
       "requirement_id": "BAR-004.permissions",
       "axis": "permissions",
