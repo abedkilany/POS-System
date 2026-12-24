@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "18d9122aec2287781a1feda45c9f94facd4600a1",
+  "scope": "Expense statement and individual expense PDF print paths: source-only review of 15 live axes; no W05 witness files opened or used",
+  "bundle_summary": {
+    "keys": 15,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-010.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:282-289; lib/features/accounts/account_statement_actions.dart:53-85,88-109; lib/core/services/account_statement_pdf_service.dart:87-142,181-213,247-249",
+      "verification_logic": "The statement button routes to printExpenseStatementForPeriod and the individual card routes to _printExpense. These source paths show dispatch only; no M01-W3 witness drives the exact operation and observes output.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:282-289; lib/features/accounts/account_statement_actions.dart:53-85,88-109; lib/core/services/account_statement_pdf_service.dart:87-142,181-213,247-249",
+      "verification_logic": "Statement rows filter deleted/draft/out-of-date records and the statement flow can be cancelled at range/account selection; individual PDF source has no visible invalid-input rejection contract. No M01-W3 witness supplies boundary inputs and asserts the defined result/invariants.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:282-289; lib/features/accounts/account_statement_actions.dart:53-85,88-109; lib/core/services/account_statement_pdf_service.dart:87-142,181-213,247-249",
+      "verification_logic": "The statement print button has no visible permission guard in this source; individual _printExpense dispatch has no visible actor guard. Source inspection cannot establish actor admission/denial or absence of side effects.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:282-289; lib/features/accounts/account_statement_actions.dart:53-85,88-109; lib/core/services/account_statement_pdf_service.dart:87-142,181-213,247-249",
+      "verification_logic": "Statement row logic maps cancelled items to credit and other items to debit, then folds totals; individual PDF formats original/reference amounts. No M01-W3 witness independently asserts exact expected arithmetic/rounding values.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:282-289; lib/features/accounts/account_statement_actions.dart:53-85,88-109; lib/core/services/account_statement_pdf_service.dart:87-142,181-213,247-249",
+      "verification_logic": "Statement flow resolves accounting role mappings and passes selected expenses/profile into the PDF service; individual PDF uses profile and expense data. No M01-W3 witness checks the receiving report/PDF values against persisted workflow/account mappings.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:282-289; lib/features/accounts/account_statement_actions.dart:53-85,88-109; lib/core/services/account_statement_pdf_service.dart:87-142,181-213,247-249",
+      "verification_logic": "Both print paths call external PDF/print services. Source contains no stable replay key or duplicate-operation guard; no M01-W3 witness asserts repeat request cardinality/side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:282-289; lib/features/accounts/account_statement_actions.dart:53-85,88-109; lib/core/services/account_statement_pdf_service.dart:87-142,181-213,247-249",
+      "verification_logic": "Both paths build/print PDFs asynchronously. The inspected source does not establish concurrent operation isolation or shared-state invariants; no M01-W3 witness overlaps requests and checks outcomes.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:435-440,747-763; lib/core/services/expense_pdf_service.dart:13-109",
+      "verification_logic": "The statement button routes to printExpenseStatementForPeriod and the individual card routes to _printExpense. These source paths show dispatch only; no M01-W3 witness drives the exact operation and observes output.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:435-440,747-763; lib/core/services/expense_pdf_service.dart:13-109",
+      "verification_logic": "Statement rows filter deleted/draft/out-of-date records and the statement flow can be cancelled at range/account selection; individual PDF source has no visible invalid-input rejection contract. No M01-W3 witness supplies boundary inputs and asserts the defined result/invariants.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:435-440,747-763; lib/core/services/expense_pdf_service.dart:13-109",
+      "verification_logic": "The statement print button has no visible permission guard in this source; individual _printExpense dispatch has no visible actor guard. Source inspection cannot establish actor admission/denial or absence of side effects.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:435-440,747-763; lib/core/services/expense_pdf_service.dart:13-109",
+      "verification_logic": "Statement row logic maps cancelled items to credit and other items to debit, then folds totals; individual PDF formats original/reference amounts. No M01-W3 witness independently asserts exact expected arithmetic/rounding values.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:435-440,747-763; lib/core/services/expense_pdf_service.dart:13-109",
+      "verification_logic": "Print path reads supplied expense/report data and emits PDF bytes; it does not perform persistence writes in the inspected operation. No M01-W3 witness independently reads durable state before/after printing to establish no mutation.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:435-440,747-763; lib/core/services/expense_pdf_service.dart:13-109",
+      "verification_logic": "Statement flow resolves accounting role mappings and passes selected expenses/profile into the PDF service; individual PDF uses profile and expense data. No M01-W3 witness checks the receiving report/PDF values against persisted workflow/account mappings.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:435-440,747-763; lib/core/services/expense_pdf_service.dart:13-109",
+      "verification_logic": "Both print paths call external PDF/print services. Source contains no stable replay key or duplicate-operation guard; no M01-W3 witness asserts repeat request cardinality/side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:435-440,747-763; lib/core/services/expense_pdf_service.dart:13-109",
+      "verification_logic": "Both paths build/print PDFs asynchronously. The inspected source does not establish concurrent operation isolation or shared-state invariants; no M01-W3 witness overlaps requests and checks outcomes.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; no M01-W3 behavioral witness was used. The indexed axis requires direct input/actor/output/state assertions not established by these source paths.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
