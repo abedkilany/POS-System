@@ -416,7 +416,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
       "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
       "line": 69,
-      "reason": "Drives CashPage’s Closed shift reports action for a persisted closed session, selects its Print button, and captures the resulting named A4 PDF at PrintingPlatform.layoutPdf with valid PDF framing.",
+      "reason": "Drives CashPage\u2019s Closed shift reports action for a persisted closed session, selects its Print button, and captures the resulting named A4 PDF at PrintingPlatform.layoutPdf with valid PDF framing.",
       "execution": "NOT_RUN"
     },
     {
@@ -424,7 +424,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
       "selector": "closed shift report shows the empty state without a print action",
       "line": 180,
-      "reason": "Exercises CashPage’s closed-shift report route with no closed session, asserts the explicit empty-report message, and verifies that no shift Print action is available.",
+      "reason": "Exercises CashPage\u2019s closed-shift report route with no closed session, asserts the explicit empty-report message, and verifies that no shift Print action is available.",
       "execution": "NOT_RUN"
     },
     {
@@ -482,6 +482,14 @@
       "execution": "NOT_RUN",
       "requirement_id": "PUR-006.cross_module",
       "reason": "Drives cancellation of a received purchase, verifies its purchase state and warehouse quantity, checks the exact linked stock-movement reversal, confirms the original and reversed journal net to zero by account, and asserts the supplier cancel account movement is a $20 debit."
+    },
+    {
+      "requirement_id": "CSH-010.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+      "selector": "cash view grant opens shift reports and a restricted actor cannot reach them",
+      "line": 214,
+      "reason": "Applies only cash_box.view for the authorized actor, opens CashPage and its exact Reports action, then asserts the empty shift-report state. Removing all grants makes canViewCashBox false; MainShell omits CashPage and the Reports action entirely.",
+      "execution": "NOT_RUN"
     }
   ]
 }

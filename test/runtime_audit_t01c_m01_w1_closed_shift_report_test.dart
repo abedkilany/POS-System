@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/app.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/src/callback.dart';
 import 'package:printing/src/interface.dart';
@@ -14,6 +15,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_page.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -62,6 +64,17 @@ Widget _wrapCashPage(Widget child) => MaterialApp(
       supportedLocales: const [Locale('en'), Locale('ar')],
       home: child,
     );
+
+Future<void> _setCashReportActor(AppStore store, {required bool allowed}) async {
+  final grants = allowed ? <String>{AppPermission.cashBoxView} : <String>{};
+  final actorId = allowed ? 'm01-w1-cash-report-viewer' : 'm01-w1-cash-report-denied';
+  await store.security.applySessionUser(
+    activeUser: store.security.activeUser!,
+    currentRole: actorId,
+    permissions: grants,
+    rememberLogin: false,
+  );
+}
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
@@ -194,6 +207,69 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('No closed shifts found.'), findsOneWidget);
       expect(find.widgetWithText(FilledButton, 'Print'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'cash view grant opens shift reports and a restricted actor cannot reach them',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await _setCashReportActor(ready, allowed: true);
+        return ready;
+      });
+      expect(store, isNotNull);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: MainShell(
+          onLocaleChanged: (_) {},
+          onThemeModeChanged: (_) {},
+          themeMode: ThemeMode.light,
+          store: store!,
+        ),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(store.security.canViewCashBox, isTrue);
+      expect(find.byType(CashPage), findsOneWidget);
+      final reportAction = find.widgetWithText(OutlinedButton, 'Reports');
+      expect(reportAction, findsOneWidget);
+      await tester.tap(reportAction);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('No closed shifts found.'), findsOneWidget);
+
+      await tester.runAsync(() => _setCashReportActor(store, allowed: false));
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: MainShell(
+          onLocaleChanged: (_) {},
+          onThemeModeChanged: (_) {},
+          themeMode: ThemeMode.light,
+          store: store,
+        ),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(store.security.canViewCashBox, isFalse);
+      expect(find.byType(CashPage), findsNothing);
+      expect(find.widgetWithText(OutlinedButton, 'Reports'), findsNothing);
     },
   );
 
