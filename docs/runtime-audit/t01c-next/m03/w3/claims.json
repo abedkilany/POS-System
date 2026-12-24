@@ -70,5 +70,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
     "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
     "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback."
+  },
+  {
+    "requirement_id": "AUX-001.normal",
+    "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
+    "selector": "M03 Phase 10 health check returns the initialized database checks",
+    "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result."
   }
 ]
