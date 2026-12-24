@@ -70806,6 +70806,132 @@
         "line": 154,
         "execution": "NOT_RUN"
       }
+    },
+    "SAL-006.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Checks missing sale rejection, verifies a repeated cancellation leaves restored stock and journal reversal cardinality unchanged, and confirms cancellation after a posted return is rejected without changing the returned stock quantity.",
+      "case": {
+        "manager": "M01",
+        "head": "0d14b935ef322a7de22e6ff88256a4900125f7d6",
+        "requirement_id": "SAL-006.invalid_boundary",
+        "witness_ref": "0d14b935ef322a7de22e6ff88256a4900125f7d6",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cancel_invalid_boundary_test.dart",
+        "selector": "sale cancel rejects missing identity and replay leaves its reversal unchanged",
+        "reason": "Checks missing sale rejection, verifies a repeated cancellation leaves restored stock and journal reversal cardinality unchanged, and confirms cancellation after a posted return is rejected without changing the returned stock quantity.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 05; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-006.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Posts a two-unit sale at 10 with 4 unit cost, confirms its 20 transaction/base amount survives cancellation, then independently asserts original AR debit/revenue credit 20 and COGS debit/inventory credit 8, with exact opposite values in the reversal journal.",
+      "case": {
+        "manager": "M01",
+        "head": "0d14b935ef322a7de22e6ff88256a4900125f7d6",
+        "requirement_id": "SAL-006.calculation",
+        "witness_ref": "0d14b935ef322a7de22e6ff88256a4900125f7d6",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cancel_calculation_test.dart",
+        "selector": "sale cancellation preserves invoice amount and offsets its posted journal lines",
+        "reason": "Posts a two-unit sale at 10 with 4 unit cost, confirms its 20 transaction/base amount survives cancellation, then independently asserts original AR debit/revenue credit 20 and COGS debit/inventory credit 8, with exact opposite values in the reversal journal.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 05; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-026.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An inventory-only actor is denied by the WarehouseTransferPage gate and cannot see the persisted transfer order or its Print action.",
+      "case": {
+        "manager": "M02",
+        "head": "206400051a939a839d3203f3e6b75e086133e499",
+        "requirement_id": "INV-026.permissions",
+        "witness_ref": "206400051a939a839d3203f3e6b75e086133e499",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_print_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-026 transfer print is denied without warehouse management access",
+        "reason": "An inventory-only actor is denied by the WarehouseTransferPage gate and cannot see the persisted transfer order or its Print action.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 05; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 30,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-026.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Directly compares the persisted transfer header and stock movement count before and after printing, confirming the print read does not change the order payload or inventory movements.",
+      "case": {
+        "manager": "M02",
+        "head": "206400051a939a839d3203f3e6b75e086133e499",
+        "requirement_id": "INV-026.physical_reads_writes",
+        "witness_ref": "206400051a939a839d3203f3e6b75e086133e499",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-026 transfer history print sends the selected PDF",
+        "reason": "Directly compares the persisted transfer header and stock movement count before and after printing, confirming the print read does not change the order payload or inventory movements.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 05; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 92,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-026.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The selected transfer row reaches the PrintingPlatform layout callback with its order number, and the downstream callback produces the PDF artifact.",
+      "case": {
+        "manager": "M02",
+        "head": "206400051a939a839d3203f3e6b75e086133e499",
+        "requirement_id": "INV-026.cross_module",
+        "witness_ref": "206400051a939a839d3203f3e6b75e086133e499",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-026 transfer history print sends the selected PDF",
+        "reason": "The selected transfer row reaches the PrintingPlatform layout callback with its order number, and the downstream callback produces the PDF artifact.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 05; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 92,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-037.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The maintenance.view-only session cannot activate the Diagnostics route, which contains the indexed Copy diagnostics report action. The restricted actor therefore cannot reach the report-copy control; this is route-level authorization evidence only and remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "d8ce5cfa033eb13fec931a87bf9e125e20fc2186",
+        "requirement_id": "AUX-037.permissions",
+        "witness_ref": "d8ce5cfa033eb13fec931a87bf9e125e20fc2186",
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+        "selector": "maintenance viewer cannot open technical diagnostics",
+        "reason": "The maintenance.view-only session cannot activate the Diagnostics route, which contains the indexed Copy diagnostics report action. The restricted actor therefore cannot reach the report-copy control; this is route-level authorization evidence only and remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 05; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 46,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-033.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The source-contract witness proves the Google Drive settings card, including its download control, is rendered only inside the backup section guarded by backupExport, backupRestore, or backupManage. A session without those grants cannot reach the indexed download action; runtime execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "d8ce5cfa033eb13fec931a87bf9e125e20fc2186",
+        "requirement_id": "SYS-033.permissions",
+        "witness_ref": "d8ce5cfa033eb13fec931a87bf9e125e20fc2186",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
+        "selector": "Google Drive backup settings require an authorized backup section",
+        "reason": "The source-contract witness proves the Google Drive settings card, including its download control, is rendered only inside the backup section guarded by backupExport, backupRestore, or backupManage. A session without those grants cannot reach the indexed download action; runtime execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 05; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 6,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -72766,6 +72892,62 @@
       "head": "eb0a5110734bb0a15e872a91c22b3d927febc6d5",
       "line": 154,
       "sha256": "92eafd41cefc740a3cd44a24df2c8fff6b3b1a12feb0465a968f701dc0c1db50",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_sale_cancel_invalid_boundary_test.dart",
+      "selector": "sale cancel rejects missing identity and replay leaves its reversal unchanged",
+      "head": "0d14b935ef322a7de22e6ff88256a4900125f7d6",
+      "line": 19,
+      "sha256": "1c8c727c68050b9cf8b513e9f8ab76ff2d45d06b7ae85d95a9b64c4f9bba10c8",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_sale_cancel_calculation_test.dart",
+      "selector": "sale cancellation preserves invoice amount and offsets its posted journal lines",
+      "head": "0d14b935ef322a7de22e6ff88256a4900125f7d6",
+      "line": 19,
+      "sha256": "ead680a1118cda5f9662308e26134e9086c2c4e723b0bdfd4225798ee7d6749e",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_print_permission_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-026 transfer print is denied without warehouse management access",
+      "head": "206400051a939a839d3203f3e6b75e086133e499",
+      "line": 30,
+      "sha256": "d461cff6d36bb3867dcc17b702a157d53cf9565097158cb835bef929c4a0a2a4",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-026 transfer history print sends the selected PDF",
+      "head": "206400051a939a839d3203f3e6b75e086133e499",
+      "line": 92,
+      "sha256": "fc6f9af4b5691c4b3450fffb81bc66540ff3b007f1ac8f45878ef41c6f8b2f46",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-026 transfer history print sends the selected PDF",
+      "head": "206400051a939a839d3203f3e6b75e086133e499",
+      "line": 92,
+      "sha256": "fc6f9af4b5691c4b3450fffb81bc66540ff3b007f1ac8f45878ef41c6f8b2f46",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+      "selector": "maintenance viewer cannot open technical diagnostics",
+      "head": "d8ce5cfa033eb13fec931a87bf9e125e20fc2186",
+      "line": 46,
+      "sha256": "c439db8d0a744b508330976d669bda76720abfcd7224710c17f2f7e8f758d18e",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
+      "selector": "Google Drive backup settings require an authorized backup section",
+      "head": "d8ce5cfa033eb13fec931a87bf9e125e20fc2186",
+      "line": 6,
+      "sha256": "ea029ec2f4260e6dcfd603c5c752a0d306410ab28b01f6f23d230793316a55f5",
       "is_accepted_support": true
     }
   ],

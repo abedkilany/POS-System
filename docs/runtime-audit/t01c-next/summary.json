@@ -11,23 +11,23 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 1787,
-    "PARTIAL": 871,
-    "MISSING": 725,
+    "ACCEPTED_NOT_RUN": 1794,
+    "PARTIAL": 866,
+    "MISSING": 723,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 52.1295,
-  "newly_accepted": 475,
+  "accepted_percent_after": 52.3337,
+  "newly_accepted": 482,
   "reopened_or_unanchored": 11,
-  "net_change": 464,
-  "open_mandatory": 1641,
-  "open_historical_planning": 530,
+  "net_change": 471,
+  "open_mandatory": 1634,
+  "open_historical_planning": 528,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 439,
+    "ACCEPTED_NOT_RUN": 446,
     "PARTIAL": 14,
     "DUPLICATE": 4,
     "PENDING": 1,
@@ -36,22 +36,22 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 230,
-    "M02": 145,
-    "M03": 100
+    "M01": 232,
+    "M02": 148,
+    "M03": 102
   },
   "remaining_by_responsibility": {
-    "M01": 669,
-    "M02": 436,
-    "M03": 536
+    "M01": 667,
+    "M02": 433,
+    "M03": 534
   },
-  "accepted_distinct_witnesses_now": 867,
+  "accepted_distinct_witnesses_now": 870,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 242,
+  "new_distinct_accepted_witnesses": 245,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 151,
-  "worker_authored_distinct_accepted": 139,
+  "worker_authored_distinct_declarations": 154,
+  "worker_authored_distinct_accepted": 142,
   "managers": {
     "m01": {
       "branch": "audit/t01c/next/m01/integration",
@@ -608,5 +608,6 @@
   "continuation_02_newly_accepted": 20,
   "active_workers_now": 3,
   "continuation_03_newly_accepted": 29,
-  "continuation_04_newly_accepted": 24
+  "continuation_04_newly_accepted": 24,
+  "continuation_05_newly_accepted": 7
 }

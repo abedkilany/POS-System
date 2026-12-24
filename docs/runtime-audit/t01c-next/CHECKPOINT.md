@@ -34,13 +34,13 @@
 
 | العامل | آخر Commit مُراجع | مرشحات | قبول ساكن | المتبقي في الحصة |
 | --- | --- | ---: | ---: | ---: |
-| M01-W1 | [eb0a511](https://github.com/abedkilany/POS-System/commit/eb0a5110734bb0a15e872a91c22b3d927febc6d5) | 56 | 55 | 186 |
+| M01-W1 | [0d14b93](https://github.com/abedkilany/POS-System/commit/0d14b935ef322a7de22e6ff88256a4900125f7d6) | 58 | 57 | 186 |
 | M01-W2 | [5035bec](https://github.com/abedkilany/POS-System/commit/5035bec549a6e298826db51e2c3aeb329a0d956c) | 15 | 9 | 249 |
 | M01-W3 | [7e00f1d](https://github.com/abedkilany/POS-System/commit/7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e) | 29 | 26 | 241 |
-| M02-W1 | [0e079c3](https://github.com/abedkilany/POS-System/commit/0e079c372764d7e307917ddfd81c0b1ee38e6259) | 95 | 91 | 104 |
+| M02-W1 | [2064000](https://github.com/abedkilany/POS-System/commit/206400051a939a839d3203f3e6b75e086133e499) | 98 | 94 | 104 |
 | M02-W2 | [1613695](https://github.com/abedkilany/POS-System/commit/161369537e134cf0dd5ac242b40b04ef81fd8658) | 11 | 8 | 169 |
 | M02-W3 | [06509ae](https://github.com/abedkilany/POS-System/commit/06509aeca1e1725ef71f36c1f4d1228ec439d30f) | 8 | 8 | 155 |
-| M03-W1 | [fa4fe8d](https://github.com/abedkilany/POS-System/commit/fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc) | 17 | 14 | 187 |
+| M03-W1 | [d8ce5cf](https://github.com/abedkilany/POS-System/commit/d8ce5cfa033eb13fec931a87bf9e125e20fc2186) | 19 | 16 | 187 |
 | M03-W2 | [804aa23](https://github.com/abedkilany/POS-System/commit/804aa232fe46e14043c2e6f044dd986147fe75e7) | 17 | 16 | 178 |
 | M03-W3 | [c78a70a](https://github.com/abedkilany/POS-System/commit/c78a70aab40f483d12ca35efeb64a04827e100c2) | 25 | 25 | 173 |
 
@@ -79,3 +79,10 @@
 أُضيفت 8 شواهد مقبولة ساكناً بعد التحقق الهندسي المستقل، منها تحديث شاهد `SET-010.normal` الذي كان مقبولاً بالفعل وسُجل عليه تعارض في وصف المعماري. الحصيلة الآن 1771 مقبولاً من 3,428 (51.6628%)، و880 جزئية، و732 مفقودة، و45 محجوبة. بقي 1657 مفتوحاً، ومنها 538 من المخطط التاريخي. الخانات التاريخية 298، المغلق منها 0. القبول التراكمي 459، وصافي الزيادة 448.
 
 المتبقي: M01=677، M02=439، M03=541. رؤوس فروع W1 المنشورة: M01 `eb0a5110734bb0a15e872a91c22b3d927febc6d5`، M02 `0e079c372764d7e307917ddfd81c0b1ee38e6259`، M03 `fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc`. ثلاثة عمال نشطون فعلياً بإعداد `gpt-6-luna` / `high`، ولا توجد مقاعد لمدراء منفصلين. جميع الشواهد `NOT_RUN`، ولم تُشغّل الاختبارات أو Analyzer أو Build أو التطبيق أو Actions.
+
+
+## متابعة المعماري 05
+
+أُضيفت 7 شواهد ساكنة جديدة بعد المراجعة الهندسية. الحصيلة الآن 1794 مقبولاً (52.3337%)، 866 جزئية، 723 مفقودة، و45 محجوبة. المفتوح 1634، منه 528 رابطاً تاريخياً. الخانات التاريخية 298، المغلق منها صفر. المتبقي حسب المجموعة: M01=667، M02=433، M03=534. التنفيذ `NOT_RUN`.
+
+آخر رؤوس W1 منشورة: M01 `0d14b935ef322a7de22e6ff88256a4900125f7d6`، M02 `206400051a939a839d3203f3e6b75e086133e499`، M03 `d8ce5cfa033eb13fec931a87bf9e125e20fc2186`. العمال الثلاثة نشطون بإعداد `gpt-6-luna` / `high`. لم تُشغّل الاختبارات أو Analyzer أو Build أو التطبيق أو Actions.
