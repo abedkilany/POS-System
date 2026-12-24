@@ -6,5 +6,16 @@
       "selector": "client cannot access automatic local backup or create its files",
       "reason": "Additional host/client boundary observation retained as supporting evidence. It is not a second canonical claim row; the effective settingsView-only actor test is the canonical SYS-027.permissions candidate."
     }
+  ],
+  "blocker_notes": [
+    {
+      "related_requirement": "SYS-006.failure_atomicity",
+      "reason": "The LAN rebuild applies the snapshot, marks sync changes synced, records cursor/device state, sends the Host ACK, and runs maintenance in sequential awaits. Snapshot import is wrapped in its own SQLite transaction, but these later effects are outside that transaction. The current local fixture has no supported fault injection at those boundaries, so it cannot establish rollback of application state, durable business rows, queue state, cursor state, and ACK together. Keep this pair open; no atomicity claim is made.",
+      "sources": [
+        "lib/core/services/lan_sync_service_io_methods_03.dart:57-74",
+        "lib/core/sync_unified/unified_snapshot_lifecycle.dart:35-42",
+        "lib/core/services/local_database_service_impl_03.dart:232-241"
+      ]
+    }
   ]
 }
