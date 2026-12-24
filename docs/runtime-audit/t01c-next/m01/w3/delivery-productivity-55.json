@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "bed1f94",
+  "scope": "PUR-001 draft-purchase calculation/reversal source review with owner-lane witness gap",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-001.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_purchases_create.dart:4-107; lib/data/app_store_purchases_draft_edit.dart:4-80; lib/data/app_store_purchases_reversal.dart:369-430",
+      "verification_logic": "createPurchase sums item line totals, normalizes payment status/method, derives normalized paidAmount (paid total, credit zero, otherwise clamped supplied amount), and passes these values to PurchaseDraftService. The current source is clear, but no M01-W3 witness independently computes the fixture\u2019s expected persisted draft amounts and item totals for this create path.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact owner-lane calculation witness for create draft purchase; source transformations are not an independent expected-value assertion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-001.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_purchases_create.dart:4-107; lib/data/app_store_purchases_draft_edit.dart:4-80; lib/data/app_store_purchases_reversal.dart:369-430",
+      "verification_logic": "createPurchase can create an immediate received purchase when receiveNow is true or a draft otherwise; draft editing and received-purchase cancellation/reversal are separate operations. No M01-W3 test drives a purchase created by this indexed action through its supported reversal and asserts compensating values, original links and preserved history.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No create-then-reverse behavior witness for the indexed purchase creation variants; keep the owner/reversal contract unresolved.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
