@@ -1,0 +1,33 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-INV-032-draft-edit-restart",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "3c80ed125a611aca5c6ba1055fae2b9ce9e1d67c",
+  "bundle_summary": {
+    "component": "Warehouse transfer draft line edit and persistence boundary",
+    "bundle_size": 1,
+    "current_status_counts": {"PARTIAL": 1},
+    "evidence_update": "current lane UI witness verifies line quantity/unit changes remain a draft without order or stock writes",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "INV-032.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+        "line": 31,
+        "line_start": 31,
+        "line_end": 163
+      },
+      "source_reference": ["lib/features/inventory/warehouse_transfer_page.dart:587-618"],
+      "verification_logic": "The UI case changes the draft's selected unit and quantity, asserts the converted availability and totals, then independently queries warehouse_transfer_orders and inventory_batch_balances and proves no order was created and stock is unchanged. The source stores unit changes in setState and quantity in a TextField controller in the draft row.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The witness establishes the edit is still a local draft and therefore produces no durable transfer state to reopen. It does not exercise a committed transfer-line edit across process restart; keep the restart axis partial until the indexed restart applicability/expectation is resolved with a direct lifecycle witness or an approved applicability disposition.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
