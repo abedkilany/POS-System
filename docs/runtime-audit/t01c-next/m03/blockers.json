@@ -54,5 +54,12 @@
     "status": "BLOCKED",
     "reason": "The client wipe trigger trusts a response containing wipeRequired=true or action=wipe_local_data without validating an echoed store, branch, or device scope against the local identity. The ACK is then constructed from the local identity and the local reset runs with permission enforcement disabled. The isolated route witness confirms the trigger and reset but cannot establish authorization and tenant/device scoping. Owner review or an application-side scope check is needed before this permission pair can close.",
     "sources": ["lib/core/services/lan_sync_service_io_methods_03.dart#L176-L197", "lib/core/services/lan_sync_service_io_methods_03.dart#L209-L226"]
+  },
+  {
+    "id": "M03-LAN-REVOCATION-ACK-RESET-ATOMICITY",
+    "requirement_ids": ["SYS-044.failure_atomicity"],
+    "status": "BLOCKED",
+    "reason": "The Host wipe ACK is awaited before factoryResetLocalDevice runs. ACK transport errors are swallowed and the reset proceeds; if the local reset fails after a successful ACK, the Host may believe the device was wiped while local data remains. The reset path has no safe failure-injection seam to establish the durable ACK/reset invariant without application changes.",
+    "sources": ["lib/core/services/lan_sync_service_io_methods_03.dart#L187-L197", "lib/core/services/lan_sync_service_io_methods_03.dart#L218-L229"]
   }
 ]
