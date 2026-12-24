@@ -1,0 +1,106 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-AUX-072",
+  "source_checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "worktree_head": "c91872171d89903d4863c170f31e5d73a203c2c9",
+  "bundle_size": 4,
+  "component": "Retire legacy products.stock in native SQLite startup",
+  "scope": "Evidence link/review only. No central ledger disposition, acceptance, application code change, or test execution.",
+  "items": [
+    {
+      "requirement_id": "AUX-072.normal",
+      "axis": "normal",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Test invokes repository directly; does not initialize LocalDatabaseService via the production startup route.",
+      "execution": "NOT_RUN",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w12_migrations_test.dart",
+        "selector": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+        "lines": [
+          54,
+          74
+        ]
+      },
+      "source_reference": [
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:172-194,197-217,226-334,336-422"
+      ],
+      "verification_logic": "Seeds a SQLite product with legacy stock 9, calls InventoryReconciliationRepository.backfillFromLegacyData twice concurrently, then asserts warehouse inventory quantity 9 and exactly one adjustment and reconciliation row. This demonstrates positive direct-repository migration behavior only; native startup trigger integration remains uncovered."
+    },
+    {
+      "requirement_id": "AUX-072.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Direct repository path does not establish all physical effects of the production startup caller or retired-column removal.",
+      "execution": "NOT_RUN",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w12_migrations_test.dart",
+        "selector": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+        "lines": [
+          68,
+          90
+        ]
+      },
+      "source_reference": [
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:172-194,197-217,226-334,336-422"
+      ],
+      "verification_logic": "Reads the destination warehouse identity and exact quantity through WarehouseInventoryRepository, then independently queries inventory_migration_adjustments and inventory_reconciliations row counts before and after close/reopen. Physical effects are checked through the SQLite-backed repositories and direct SQL count queries."
+    },
+    {
+      "requirement_id": "AUX-072.cross_module",
+      "axis": "cross_module",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Direct repository test does not establish broader AppStore startup integration, costing policy, or accounting consumer behavior.",
+      "execution": "NOT_RUN",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w12_migrations_test.dart",
+        "selector": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+        "lines": [
+          68,
+          76,
+          82,
+          90
+        ]
+      },
+      "source_reference": [
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:172-194,197-217,226-334,336-422"
+      ],
+      "verification_logic": "The source legacy product stock seeds the migration; the test observes the destination warehouse-inventory balance plus migration-adjustment and reconciliation records on the same product identity, including after DB reopen. This supports data-flow into inventory consumers and migration records, without asserting startup wiring."
+    },
+    {
+      "requirement_id": "AUX-072.reversal",
+      "axis": "reversal",
+      "proposed_status": "BLOCKED_RETAIN",
+      "blocker": "Owner Decision 05 requires an applicable reversal/recovery disposition; this rollback is failure atomicity, not reversal of a committed migration.",
+      "execution": "NOT_RUN",
+      "current_status": "BLOCKED",
+      "witness": {
+        "test_path": "test/runtime_audit_w12_migrations_test.dart",
+        "selector": "AUD-T01C-W12-020 failed legacy backfill rolls back and can be retried",
+        "lines": [
+          95,
+          134
+        ]
+      },
+      "source_reference": [
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:172-194,197-217,226-334,336-422"
+      ],
+      "verification_logic": "Injected abort proves atomic rollback then successful retry, but does not implement an owner-authorized reverse of already-applied inventory migration. Decision 05 requires recovery/compensation boundaries for durable inventory state."
+    }
+  ],
+  "bundle_summary": {
+    "bundle_size": 4,
+    "current_status_counts": {
+      "PARTIAL": 3,
+      "BLOCKED": 1
+    },
+    "execution": "NOT_RUN",
+    "disposition": "supporting evidence inventory only; no acceptance claims"
+  }
+}
