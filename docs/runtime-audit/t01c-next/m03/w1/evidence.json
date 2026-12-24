@@ -53,6 +53,12 @@
       "test_path": "test/runtime_audit_sync_settings_test.dart",
       "selector": "saving sync settings persists role and transport only after permission and configuration checks",
       "reason": "The static contract test extracts _saveSyncSettings and asserts that AppPermission.syncManage is required before the save flow, then checks the guarded host/client persistence branches. It witnesses the SYS-016 save-action permission contract; runtime execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-009.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 database route denies a session without database grants",
+      "reason": "Applies a session with no permissions and proves the DatabasePage displays its access-denied state while exposing neither the database export action nor the unlocked database route. This witnesses only route-level authorization for SYS-009."
     }
   ]
 }
