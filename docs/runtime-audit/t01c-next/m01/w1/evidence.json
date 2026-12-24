@@ -466,6 +466,22 @@
       "line": 19,
       "reason": "Posts a two-unit sale at 10 with 4 unit cost, confirms its 20 transaction/base amount survives cancellation, then independently asserts original AR debit/revenue credit 20 and COGS debit/inventory credit 8, with exact opposite values in the reversal journal.",
       "execution": "NOT_RUN"
+    },
+    {
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_cancel_trace_test.dart",
+      "selector": "received purchase cancellation traces its durable stock and accounting reversals",
+      "line": 19,
+      "execution": "NOT_RUN",
+      "requirement_id": "PUR-006.physical_reads_writes",
+      "reason": "After cancelPurchase on a received five-unit purchase, independently reads the persisted canceled/reversal-applied purchase row and exact +5 receipt / -5 linked reversal stock movements, then confirms the SQLite warehouse inventory projection is zero."
+    },
+    {
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_cancel_trace_test.dart",
+      "selector": "received purchase cancellation traces its durable stock and accounting reversals",
+      "line": 19,
+      "execution": "NOT_RUN",
+      "requirement_id": "PUR-006.cross_module",
+      "reason": "Drives cancellation of a received purchase, verifies its purchase state and warehouse quantity, checks the exact linked stock-movement reversal, confirms the original and reversed journal net to zero by account, and asserts the supplier cancel account movement is a $20 debit."
     }
   ]
 }
