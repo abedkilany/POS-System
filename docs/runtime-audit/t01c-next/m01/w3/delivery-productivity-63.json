@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "6f0b330",
+  "scope": "AUX-079 dashboard summary cache failure atomicity source gap review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-079.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/dashboard/dashboard_snapshot_service.dart:18-21; lib/features/dashboard/dashboard_snapshot_service_methods_01.dart:42-60,598-637; lib/core/services/local_database_service_impl_03.dart:99-121",
+      "verification_logic": "Summary computation attempts SQL-first aggregation, falls back to an in-memory summary on SQL read/build error, then awaits _saveCachedSummary. Cache persistence delegates to storage-specific scalar writes; no surrounding transaction or catch establishes rollback/retention of the prior cached summary if persistence fails. No owner-lane witness injects a cache-write failure and compares durable cache, current UI state, or queued refresh state before and after.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No failure injection or durable/application-visible before/after invariant for the cache refresh path; source fallback only covers SQL summary failure, not cache persistence failure.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
