@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "8d2b8e7",
+  "scope": "CUS-001 create-customer exact route, consumer and retry evidence review",
+  "bundle_summary": {
+    "keys": 3,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-001.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_customer_shift.dart:307-329; lib/data/app_store_catalog_parties_expenses.dart:500-574; test/runtime_audit_t01c_m01_w3_quick_customer_storage_test.dart:11-38",
+      "verification_logic": "The witness calls the same addOrUpdateCustomer store operation used by the Sales quick-customer route, then independently compares the returned in-memory customer fields with the persisted SQLite row. It establishes successful domain persistence for the same operation, but it does not mount or drive the indexed Customers/Sales UI path.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Existing test is a direct store call, so route selection/dialog/returned customer ID behavior remains unproven for this indexed action.",
+      "execution": "NOT_RUN",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_quick_customer_storage_test.dart",
+        "selector": "quick customer creation persists the selected customer fields",
+        "line": 11
+      }
+    },
+    {
+      "requirement_id": "CUS-001.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_customer_shift.dart:307-329; lib/data/app_store_catalog_parties_expenses.dart:500-574; test/runtime_audit_t01c_m01_w3_quick_customer_storage_test.dart:11-38",
+      "verification_logic": "The witness creates a customer through the commerce store and reads its customer row; it does not drive the Sales quick-customer flow into a sale or assert a receiving sales consumer contains/selects that customer.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No test observes the named receiving Sales module outcome for the created customer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-001.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_customer_shift.dart:307-329; lib/data/app_store_catalog_parties_expenses.dart:500-574; test/runtime_audit_t01c_m01_w3_quick_customer_storage_test.dart:11-38",
+      "verification_logic": "The test invokes addOrUpdateCustomer once for one fixed ID and confirms one matching row, but does not replay the same create intent or assert duplicate/cardinality and side-effect invariants across retries.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No same-intent retry witness for customer creation.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
