@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Store owner identity recovery restart durability",
     "bundle_size": 1,
-    "current_status_counts": {"PARTIAL": 1},
-    "evidence_update": "linked existing successful recovery fixture; restart checkpoint remains absent",
+    "current_status_counts": {
+      "PARTIAL": 1
+    },
+    "evidence_update": "Exact registration/provision witness proves same-instance local owner persistence and login but no durable reopen; PARTIAL/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -23,10 +25,13 @@
         "line_start": 16,
         "line_end": 89
       },
-      "source_reference": ["lib/data/app_store_access_auth.dart:298-421", "lib/features/security/login_gate_page_methods_01.dart:95-296"],
-      "verification_logic": "The existing witness completes registration and a single local recovery call, then independently reads the persisted local owner row and verifies owner login. It does not close/reopen the validated business database or construct a fresh AppStore to assert recovered store/branch identity and owner state after restart.",
+      "source_reference": [
+        "lib/data/app_store_access_auth.dart:298-421",
+        "lib/features/security/login_gate_page_methods_01.dart:95-296"
+      ],
+      "verification_logic": "The mocked registration result is passed to recoverOnlineStoreOwnerIdentity with activateUser=false, then the test checks store/branch identity, local-only mode, no active session, successful owner login, and a persisted admin user/password hash. These assertions occur in the same AppStore/database lifetime; no database close/reopen or fresh AppStore follows.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Historical planning link has no independent semantic certification for this exact recovery/restart pair. The current successful-flow witness has no lifecycle checkpoint. Preserve PARTIAL pending fresh application/service instances across durable file reopen and assertions on identity, state, and required side effects.",
+      "blocker": "This registration-to-provision flow is not a restart witness. Keep PARTIAL until a fresh process/service instance reopens the durable database and verifies recovered identity and owner state.",
       "execution": "NOT_RUN"
     }
   ]

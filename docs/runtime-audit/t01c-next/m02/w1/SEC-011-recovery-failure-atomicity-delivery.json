@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "malformed-identity failure test and cited recovery source match recorded base/current W1; post-remote/local rollback boundary remains untested",
+    "evidence_update": "Exact witness demonstrates malformed-ID rejection before local identity mutation only; no remote-success/local-failure compensation witness. Test and source remain source-current; PARTIAL/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -35,11 +35,11 @@
       },
       "source_reference": [
         "lib/data/app_store_access_auth.dart:298-329",
-        "lib/features/security/login_gate_page_methods_01.dart:95-296"
+        "test/runtime_audit_w16_security_accounts_test.dart:651-661"
       ],
-      "verification_logic": "The test records the pre-call store ID, invokes owner identity recovery with malformed store ID while supplying otherwise plausible recovery fields, asserts ArgumentError, and then independently asserts the local store ID is unchanged. The implementation validates the normalized store ID and throws before the subsequent identity mutation path.",
+      "verification_logic": "The witness captures the prior store ID, invokes recovery with malformed store ID while supplying plausible branch/name/credentials, asserts ArgumentError, and verifies the local store ID is unchanged. Source validates normalized IDs and credentials at lines 311-328 before platform handling and subsequent identity/user persistence. This establishes pre-mutation rejection only; no failure is injected after remote reset success.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "This proves rejection before local mutation for a malformed store ID. It does not exercise a failure after remote recovery succeeds or prove rollback across remote and local persistence boundaries, so retain PARTIAL.",
+      "blocker": "No witness for failure after remote state changes or for rollback/compensation across local identity, owner rows, and sync state. Keep PARTIAL; source validation does not prove cross-boundary atomicity.",
       "execution": "NOT_RUN"
     }
   ]
