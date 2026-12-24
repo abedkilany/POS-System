@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "65b191b4e0ed6192e028fd4e26bc72b73b157571",
+  "scope": "Current live CSH-001.restart only",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-001.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "selector": "AUD-T01C-W07-RPT022-RESTART open drawer report survives database reopen",
+        "line": 1650
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_drawers.dart:75-123; test/runtime_audit_w07_assets_reports_test.dart:1661-1688",
+      "verification_logic": "The test creates a cash location, opens a drawer session with opening balance 45, captures the report row, closes the SQLite database, reopens the same file, and calls listOpenCashDrawersReport again. It asserts one restored row with the exact drawer name and debit 45. The session identity and opening amount therefore remain observable through a fresh database instance after restart.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The reopened observer is the open-drawer report service rather than a direct cash_drawer_sessions row query; Architect should confirm it covers the required restart state and identity contract.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
