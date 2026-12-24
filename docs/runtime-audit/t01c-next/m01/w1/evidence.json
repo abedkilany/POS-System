@@ -306,6 +306,30 @@
       "line": 116,
       "reason": "Independently reads the exact persisted sales header and sale_items fields, then confirms the invoice detail path displays that item and compares SQLite counts for sales, sale_items, stock_movements and sync_events before and after the history read; no durable write is expected.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-003.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "deleting a draft expense soft-deletes and records one sync event",
+      "line": 83,
+      "reason": "Drives the ExpensesPage action menu and confirmation for an exact Draft expense, then observes the expense disappear from the active list. The operation is limited to draft deletion; posted and cancelled expense paths are not claimed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-003.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expenses viewer cannot access draft deletion action",
+      "line": 151,
+      "reason": "Applies only expenses.view to an actor and verifies ExpensesPage remains accessible while the expense card menu omits Delete. An independent SQLite read confirms the draft remains undeleted.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-003.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "deleting a draft expense soft-deletes and records one sync event",
+      "line": 119,
+      "reason": "Independently queries SQLite for the retained expense row with Draft status, nonempty deleted_at and matching payload, and for exactly one expense/delete sync_events row whose payload carries the same ID/deletion timestamp.",
+      "execution": "NOT_RUN"
     }
   ]
 }
