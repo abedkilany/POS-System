@@ -1,0 +1,65 @@
+{
+  "bundle_id": "M03-W1-permanent-device-delete-open-axes-03",
+  "lane": "M03-W1",
+  "base_commit": "03bd21b",
+  "central_queue_head": "2b0b41588f34dca8dcd1d662db34174780a364c9",
+  "scope": "SYS-026 permanent device deletion, limited to the three current-open pairs owned by M03-W1. The queue's historical W20 behavioral test revision is explicitly recorded because the witness file is absent from the current W1 head.",
+  "summary": {
+    "pairs": 3,
+    "partial": 2,
+    "missing": 1,
+    "historical_witnesses_mapped": 2,
+    "current_head_witness_files_present": 0,
+    "axes_proved": 0,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-026.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L275-L304",
+      "verification_logic": "The owning route calls requirePermission(syncManage) before confirmation. No current-head test declaration was located that drives permanent deletion as a restricted actor and asserts denial plus absence of local/remote side effects.",
+      "proposed_status": "MISSING",
+      "blocker": "No exact restricted-actor behavior witness; historical W20 test file is not present in the current W1 tree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-026.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "selector": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+        "line_range": [837, 910],
+        "witness_revision": "680c13c8a9713e897a560de961a3326bf0839504",
+        "present_at_current_w1_head": false
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L275-L304",
+      "verification_logic": "The historical test directly drives SyncDeviceAccessStore lifecycle flags and token state across owners/reopen. It does not drive _permanentDeleteDevice through confirmation or assert the receiving control-plane or LAN module's outcome for that indexed parent route. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical witness is absent from current W1 HEAD, and its direct store operation does not prove the indexed UI route's receiving-module effect.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-026.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "selector": "LAN wipe acknowledgments require the addressed device token and retain pending records",
+        "line_range": [1170, 1276],
+        "witness_revision": "680c13c8a9713e897a560de961a3326bf0839504",
+        "present_at_current_w1_head": false
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L275-L304",
+      "verification_logic": "The historical test drives LAN ACK requests, checks the addressed device token, pending/deleted flags, and preserved change count across reopen. It does not inject a failure after permanent deletion has changed local/remote state; it exercises ACK validation rather than the indexed delete transaction. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical witness is absent from current W1 HEAD and does not inject a failure within the permanent-delete operation.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
