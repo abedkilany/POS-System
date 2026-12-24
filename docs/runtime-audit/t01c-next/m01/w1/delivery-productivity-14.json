@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "3b64dae0dce1b9e2f5f1d0040b7d653213d55685",
+  "scope": "Remove sale cart line: source-only review of three remaining live axes after central accepted-key filter; excluded W01 witness",
+  "bundle_summary": {
+    "keys": 3,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-017.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_cart_panel.dart:45-105; lib/features/sales/sales_page_shortcuts_cart.dart:138-174",
+      "verification_logic": "Both removal handlers ignore negative/out-of-range indices; decrementing a line above one reduces quantity, while a quantity-one line requires a second delete intent before removal. No M01-owned witness drives invalid indices and repeated delete confirmation and asserts resulting cart selection/contents.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W01-owned behavioral witness was not opened or used. The handlers show index and confirmation branches but no owner-lane assertions for actor restrictions or restart persistence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-017.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_cart_panel.dart:45-105; lib/features/sales/sales_page_shortcuts_cart.dart:138-174",
+      "verification_logic": "The line-action handlers mutate local cart state and show no explicit role/permission check in the indexed route. No M01-owned witness drives a restricted actor through this action and proves denial/no mutation.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W01-owned behavioral witness was not opened or used. The handlers show index and confirmation branches but no owner-lane assertions for actor restrictions or restart persistence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-017.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_cart_panel.dart:45-105; lib/features/sales/sales_page_shortcuts_cart.dart:138-174",
+      "verification_logic": "Removal edits the in-memory sale cart via setState and clears pending-delete/selection state. No M01-owned witness confirms whether this cart is persisted and, if required, that deletion survives an app restart.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W01-owned behavioral witness was not opened or used. The handlers show index and confirmation branches but no owner-lane assertions for actor restrictions or restart persistence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
