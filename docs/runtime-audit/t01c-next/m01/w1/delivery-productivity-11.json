@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "c3dc3138460b1e767bfe6fe6663ed68c66381d24",
+  "scope": "Edit draft purchase: source-only review of seven live axes; excluded W02 test witness",
+  "bundle_summary": {
+    "keys": 7,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-002.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:431-512; lib/data/app_store_purchases_draft_edit.dart:4-141,418-449",
+      "verification_logic": "The dialog validates form state, computes line totals/payment values, and dispatches editPurchase to updatePurchaseDraft with supplier, items, payment and warehouse values. The AppStore route validates and updates a draft before persisting. No M01-owned witness drives the indexed update and observes the saved draft result.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavior witnesses were not opened or used. Exact saved draft state and the indexed boundary/consumer/rollback behavior are not independently asserted in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-002.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:431-512; lib/data/app_store_purchases_draft_edit.dart:4-141,418-449",
+      "verification_logic": "The AppStore requires purchasesManage, validates purchase lines/product existence, rejects cancelled/stale drafts and blocks payment/supplier changes that conflict with received purchase allocations. The dialog validates partial paid amount. No M01-owned witness exercises these boundaries and asserts all purchase state remains unchanged.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavior witnesses were not opened or used. Exact saved draft state and the indexed boundary/consumer/rollback behavior are not independently asserted in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-002.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:431-512; lib/data/app_store_purchases_draft_edit.dart:4-141,418-449",
+      "verification_logic": "For draft rows, updatePurchaseDraft persists the updated purchase payload in a SQLite transaction; after branching, it updates AppStore state, records sync, and saves dirty state. No M01-owned witness independently queries the persisted draft after update.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavior witnesses were not opened or used. Exact saved draft state and the indexed boundary/consumer/rollback behavior are not independently asserted in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-002.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:431-512; lib/data/app_store_purchases_draft_edit.dart:4-141,418-449",
+      "verification_logic": "Draft edit updates purchase payload and supplier/warehouse/payment metadata, then records a purchase sync change. No M01-owned witness verifies receiving supplier/accounting or sync consumers see the edited fields consistently.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavior witnesses were not opened or used. Exact saved draft state and the indexed boundary/consumer/rollback behavior are not independently asserted in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-002.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:431-512; lib/data/app_store_purchases_draft_edit.dart:4-141,418-449",
+      "verification_logic": "The draft branch writes the purchase payload in a transaction; the caller catches failures and leaves the dialog open. No M01-owned witness injects payload persistence or later sync failure and verifies in-memory, database and sync state remain aligned.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavior witnesses were not opened or used. Exact saved draft state and the indexed boundary/consumer/rollback behavior are not independently asserted in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-002.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:431-512; lib/data/app_store_purchases_draft_edit.dart:4-141,418-449",
+      "verification_logic": "The indexed draft path uses PurchaseDraftService.updateDraft and does not post financial/inventory effects that require reversal. Source does not prove a compensating path for any previously posted effects; the registered reversal witness is W02-owned and was not opened.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavior witnesses were not opened or used. Exact saved draft state and the indexed boundary/consumer/rollback behavior are not independently asserted in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-002.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:431-512; lib/data/app_store_purchases_draft_edit.dart:4-141,418-449",
+      "verification_logic": "After update, AppStore records one purchase update sync change and saves purchases/sync state. No M01-owned witness inspects the durable outbox payload or a receiving device\u2019s applied purchase state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavior witnesses were not opened or used. Exact saved draft state and the indexed boundary/consumer/rollback behavior are not independently asserted in this lane.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
