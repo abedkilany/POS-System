@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "79bcf84",
+  "scope": "RPT-017 operational summary reversal axis source-gap review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-017.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/reports/reports_snapshot_service.dart:26-79; lib/core/services/local_database_service_impl_02.dart:737-744; lib/data/app_store_sales_returns_cancel_sale.dart",
+      "verification_logic": "ReportsSnapshotService delegates to SQL summary when available and falls back to a store summary; neither path is exercised by a lane-owned reversal scenario here. The reversal axis requires compensating values, links to the original operation, and preserved history in the operational summary. No inspected M01-W3 report witness establishes those exact post-reversal outputs.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No lane-owned test drives a reversible business operation through reversal and independently asserts the reports summary values, reference links, and historical attribution; source routes alone do not prove the reversal output contract.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
