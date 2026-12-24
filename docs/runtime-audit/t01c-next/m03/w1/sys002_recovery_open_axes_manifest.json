@@ -1,0 +1,52 @@
+{
+  "bundle_id": "M03-W1-SYS-002-recovery-open-axes-01",
+  "lane": "M03-W1",
+  "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
+  "scope": "Compact same-component review of three currently blocked axes for selected-section backup import. The bundle records exact current source boundaries and why source/neighboring tests do not prove these axes.",
+  "summary": {
+    "pairs": 3,
+    "blocked": 3,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-002.cross_module",
+      "axis": "cross_module",
+      "current_status": "BLOCKED",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": null,
+      "source_reference": "lib/data/app_store_backup_recovery_import.dart#L4-L180; lib/features/settings/settings_page_backup.dart#L4-L699",
+      "verification_logic": "Current-source inspection shows selected-section backup import is an AppStore operation with permission/authorization and local data decoding. The indexed Direct recovery route is separately source-checked in runtime_audit_recovery_maintenance_test.dart, but that declaration only searches for permission tokens and method calls; it does not invoke a Direct recovery route, observe its response, or connect a Direct result to selected-section import state. No exact test declaration proving this cross-module path was found in the current checkout.",
+      "proposed_status": "BLOCKED",
+      "blocker": "No current exact route-to-import behavior witness is identified for the indexed cross-module Direct recovery operation; source presence and local import tests do not establish the consumer path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-002.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "BLOCKED",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": null,
+      "source_reference": "lib/data/app_store_backup_recovery_import.dart#L4-L31",
+      "verification_logic": "The source entry point requires backup-restore permission and sensitive-action authorization, but neither source text nor the nearby selected-section restore declarations replay the same import intent and compare resulting rows, sync events, or queue cardinality. No exact test declaration for same-intent replay of this indexed operation was found in the current checkout.",
+      "proposed_status": "BLOCKED",
+      "blocker": "No same-intent import replay witness with a resulting-state or side-effect/cardinality oracle is identified; retain the central blocked status.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-002.reversal",
+      "axis": "reversal",
+      "current_status": "BLOCKED",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": null,
+      "source_reference": "lib/data/app_store_backup_recovery_import.dart#L4-L31; docs/runtime-audit/DECISIONS.md#owner-authorization-2026-01-08",
+      "verification_logic": "The indexed source is the selected-section backup import entry point. No exact current test declaration was found that exercises a compensating/reversal operation for this import and compares the relevant before/after durable state. The existing owner-authorization decision remains the controlling boundary.",
+      "proposed_status": "BLOCKED",
+      "blocker": "No exact reversal witness is identified, and the associated owner-authorization boundary requires an explicit approved decision before changing the central status.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
