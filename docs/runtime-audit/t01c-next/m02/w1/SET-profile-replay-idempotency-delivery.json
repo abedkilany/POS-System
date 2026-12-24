@@ -1,0 +1,49 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SET-profile-replay-idempotency",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "137bdfc2fe6701e45ec2d3ebb546d10492677d5f",
+  "bundle_summary": {
+    "component": "Store profile branch and currency replay",
+    "bundle_size": 3,
+    "current_status_counts": {"BLOCKED": 3},
+    "evidence_update": "linked existing exact duplicate-update witness; no test authored",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "SET-003.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "BLOCKED",
+      "witness": {"test_path": "test/runtime_audit_w14_store_currency_test.dart", "selector": "AUD-T01C-W14-SET-002-RI-01 AUD-T01C-W14-SET-003-RI-01 AUD-T01C-W14-SET-004-RI-01 AUD-T01C-W14-SET-005-RI-01 AUD-T01C-W14-SET-006-RI-01 AUD-T01C-W14-SET-007-RI-01 AUD-T01C-W14-SET-008-RI-01 AUD-T01C-W14-SET-020-RI-01 AUD-T01C-W14-SET-022-RI-01 replaying profile configuration retains one logical setting value", "line": 801, "line_start": 801, "line_end": 852},
+      "source_reference": ["lib/features/settings/settings_page_financial_actions.dart:22-574", "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357"],
+      "verification_logic": "The same profile update containing a replacement branch is invoked twice. After reload, the test asserts the exact branch value and independently asserts one store_profile sync change, showing the replay does not duplicate the logical branch setting or sync entry.",
+      "proposed_status": "PARTIAL_CANDIDATE",
+      "blocker": "This exercises replay through the shared profile update API, not the indexed branch-edit UI operation or all retry failure points; retain open pending owner review of whether the shared replay witness is sufficient.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SET-006.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "BLOCKED",
+      "witness": {"test_path": "test/runtime_audit_w14_store_currency_test.dart", "selector": "AUD-T01C-W14-SET-002-RI-01 AUD-T01C-W14-SET-003-RI-01 AUD-T01C-W14-SET-004-RI-01 AUD-T01C-W14-SET-005-RI-01 AUD-T01C-W14-SET-006-RI-01 AUD-T01C-W14-SET-007-RI-01 AUD-T01C-W14-SET-008-RI-01 AUD-T01C-W14-SET-020-RI-01 AUD-T01C-W14-SET-022-RI-01 replaying profile configuration retains one logical setting value", "line": 801, "line_start": 801, "line_end": 852},
+      "source_reference": ["lib/features/settings/settings_page_financial_actions.dart:22-574", "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357"],
+      "verification_logic": "The identical currency/profile update is invoked twice, then the profile is reloaded. Assertions independently verify base currency, currency lookup, a single matching LBP currency, default sale currency, and one store_profile sync change after replay.",
+      "proposed_status": "PARTIAL_CANDIDATE",
+      "blocker": "The test covers a replay of one combined currency/profile payload, but not every indexed currency mutation or failure/retry boundary; retain open pending owner review of scope and axis sufficiency.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SET-020.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "BLOCKED",
+      "witness": {"test_path": "test/runtime_audit_w14_store_currency_test.dart", "selector": "AUD-T01C-W14-SET-002-RI-01 AUD-T01C-W14-SET-003-RI-01 AUD-T01C-W14-SET-004-RI-01 AUD-T01C-W14-SET-005-RI-01 AUD-T01C-W14-SET-006-RI-01 AUD-T01C-W14-SET-007-RI-01 AUD-T01C-W14-SET-008-RI-01 AUD-T01C-W14-SET-020-RI-01 AUD-T01C-W14-SET-022-RI-01 replaying profile configuration retains one logical setting value", "line": 801, "line_start": 801, "line_end": 852},
+      "source_reference": ["lib/features/settings/settings_page_organization_actions.dart:68-100", "lib/features/settings/settings_page_organization_actions.dart:461-464", "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357"],
+      "verification_logic": "The same profile update containing a newly created branch is invoked twice. After reload, the test asserts one branch with the intended ID and one store_profile sync change, showing replay retains one logical branch setting and does not add another sync change.",
+      "proposed_status": "PARTIAL_CANDIDATE",
+      "blocker": "This tests the shared profile update replay, not the indexed UI branch-creation flow under each retry boundary; retain open pending owner review of scope and axis sufficiency.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
