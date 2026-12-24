@@ -626,6 +626,38 @@
       "line": 265,
       "reason": "Injects a SQLite abort at the final cash_operations status update after reversal work begins, then independently confirms transaction rollback preserves posted operation/journal, exactly the original inbound $12 movement, no reversal link, and the pre-reversal $62 drawer balance.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-002.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "closing a shift reconciles the counted amount against its ledger",
+      "line": 49,
+      "reason": "Drives CashPage\u2019s actual Close shift action for the seeded open device session and observes the completed closed session after a counted amount is entered.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-002.calculation",
+      "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "closing a shift reconciles the counted amount against its ledger",
+      "line": 49,
+      "reason": "The session opens at 75 and its persisted +12 receipt yields expected cash 87; the entered count 82 results in the exact -5 shortage. Journal lines assert the shortage-account debit 5 and cash-account credit 5.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-002.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "closing a shift reconciles the counted amount against its ledger",
+      "line": 49,
+      "reason": "Independently queries SQLite for the closed session status/expected/count/difference, its original and reconciliation cash-ledger rows, reconciliation journal lines and final cash-location balance.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-002.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "closing a shift reconciles the counted amount against its ledger",
+      "line": 49,
+      "reason": "The close action reconciles the session\u2019s cash ledger to counted cash, posts the cash_reconciliation journal, writes a shortage ledger entry and adjusts the linked cash-location balance from 87 to 82.",
+      "execution": "NOT_RUN"
     }
   ]
 }
