@@ -308,17 +308,17 @@
       "historical_planning_gap": false,
       "historical_candidate_ids": [],
       "witness": {
-        "test_path": "test/runtime_audit_w17_drive_configuration_test.dart",
-        "selector": "Drive download requires local authorization and maps a mock 404",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_download_contract_test.dart",
+        "selector": "Google Drive download passes selected bytes to the save path",
         "line_range": [
-          379,
-          449
+          6,
+          28
         ]
       },
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L608",
-      "verification_logic": "Exercises unauthorized download and mock provider 404 handling. It proves no successful artifact read/write; retain PARTIAL.",
+      "source_reference": "lib/features/settings/settings_page_backup_widgets.dart#L608-L680",
+      "verification_logic": "Current W1 test extracts _downloadFromDrive source and checks the selected backup bytes and filename are passed to downloadBinaryFile, plus success-message text. It is a source contract, not a runtime artifact readback. The prior candidate test/runtime_audit_w17_drive_configuration_test.dart is absent at the current W1 HEAD and therefore is not a live witness here.",
       "proposed_status": "PARTIAL",
-      "blocker": "Synthetic provider failures validate app-owned request/error handling. The asserted request and 404/503 responses establish no completed upload/download, durable restore, or provider data mutation.",
+      "blocker": "No current-head behavioral declaration reads the saved output artifact or provider object independently; the current candidate only checks source fragments. Keep PARTIAL.",
       "execution": "NOT_RUN"
     },
     {
