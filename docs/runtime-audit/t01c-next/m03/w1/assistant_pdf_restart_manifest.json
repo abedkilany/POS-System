@@ -1,0 +1,33 @@
+{
+  "bundle_id": "M03-W1-assistant-pdf-restart-01",
+  "lane": "M03-W1",
+  "base_commit": "d6fe3c4",
+  "central_queue_head": "2b0b41588f34dca8dcd1d662db34174780a364c9",
+  "scope": "Single current-open M03-W1 AUX-051 restart pair. Existing artifact tests are mapped to show their checkpoint and limit; status remains MISSING.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "candidate_behavioral_witnesses_mapped": 1,
+    "axes_proved": 0,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-051.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+        "selector": "PDF report export writes a PDF file to the chosen temp path",
+        "line_range": [122, 133]
+      },
+      "source_reference": "lib/features/assistant/assistant_chat_page_split_02.dart#L498-L523; lib/features/assistant/assistant_report_export_service.dart",
+      "verification_logic": "The test calls the export service and immediately reads the chosen temporary PDF for existence, size and signature. It does not close/reopen the relevant app or service and then assert the artifact remains available with its identity and required contents.",
+      "proposed_status": "MISSING",
+      "blocker": "No fresh-instance/restart checkpoint or post-restart artifact assertion located.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
