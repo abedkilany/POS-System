@@ -251,6 +251,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_boundary_test.dart",
       "selector": "backup-only actor cannot reach assistant model refresh",
       "reason": "The test applies a session granted only backupExport and pumps the owning SettingsPage. The assistant provider settings section containing the business-data consent switch is absent to this actor. This witnesses the parent route authorization boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-054.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_data_consent_failure_test.dart",
+      "selector": "failed consent persistence rolls back the visible switch",
+      "reason": "The test injects a failure at the SharedPreferences write boundary while activating the consent switch. It verifies the UI rolls back to false, reports the failure, and leaves no consent key persisted. Execution remains NOT_RUN."
     }
   ]
 }
