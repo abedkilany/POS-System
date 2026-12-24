@@ -70518,6 +70518,294 @@
         "line": 76,
         "execution": "NOT_RUN"
       }
+    },
+    "RPT-006.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates one posted period entry, independently reads the exact persisted account journal line, then queries the general ledger for that account and period and verifies the returned reference, line count and debit/credit totals match SQLite.",
+      "case": {
+        "manager": "M01",
+        "head": "0c5013d97c17260a885d86097c16b8649766ea95",
+        "requirement_id": "RPT-006.physical_reads_writes",
+        "witness_ref": "0c5013d97c17260a885d86097c16b8649766ea95",
+        "test_path": "test/runtime_audit_t01c_m01_w1_general_ledger_physical_read_test.dart",
+        "selector": "general ledger reads the persisted account journal line for its period",
+        "reason": "Creates one posted period entry, independently reads the exact persisted account journal line, then queries the general ledger for that account and period and verifies the returned reference, line count and debit/credit totals match SQLite.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-006.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds a balanced posted journal between the reversed endpoints and asserts the account-scoped general ledger excludes it from period lines and debit/credit totals while retaining its value in opening and closing balances before the supplied from-date.",
+      "case": {
+        "manager": "M01",
+        "head": "0c5013d97c17260a885d86097c16b8649766ea95",
+        "requirement_id": "RPT-006.invalid_boundary",
+        "witness_ref": "0c5013d97c17260a885d86097c16b8649766ea95",
+        "test_path": "test/runtime_audit_t01c_m01_w1_general_ledger_physical_read_test.dart",
+        "selector": "general ledger reversed date interval has no period lines and keeps opening balance",
+        "reason": "Seeds a balanced posted journal between the reversed endpoints and asserts the account-scoped general ledger excludes it from period lines and debit/credit totals while retaining its value in opening and closing balances before the supplied from-date.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 71,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-006.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies only accounting.view, exercises the exact General ledger tab while canManageAccounting is false, then removes the grant and verifies AccountingPage displays its denial state with the general-ledger tab absent.",
+      "case": {
+        "manager": "M01",
+        "head": "0c5013d97c17260a885d86097c16b8649766ea95",
+        "requirement_id": "RPT-006.permissions",
+        "witness_ref": "0c5013d97c17260a885d86097c16b8649766ea95",
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_permissions_test.dart",
+        "selector": "accounting view grant opens general ledger and a denied actor cannot access it",
+        "reason": "Applies only accounting.view, exercises the exact General ledger tab while canManageAccounting is false, then removes the grant and verifies AccountingPage displays its denial state with the general-ledger tab absent.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 90,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-004.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Refreshes an existing three-unit BOM component from $4 to $7 and checks the independent two-unit estimate of $10.50 while the source BOM snapshot remains $4.",
+      "case": {
+        "manager": "M02",
+        "head": "da27dd09b614046da5f94a053f173c4425b74e1f",
+        "requirement_id": "MFG-004.calculation",
+        "witness_ref": "da27dd09b614046da5f94a053f173c4425b74e1f",
+        "test_path": "test/runtime_audit_t01c_m02_w1_bom_cost_estimate_test.dart",
+        "selector": "AUD-T01C-M02-W1-MFG-004 recipe estimate uses current component cost",
+        "reason": "Refreshes an existing three-unit BOM component from $4 to $7 and checks the independent two-unit estimate of $10.50 while the source BOM snapshot remains $4.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-030.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The lane-owned source-contract witness checks that _startConnect awaits GoogleDriveBackupService.connectWithServer, then on a normal return updates the card settings, clears saving and pending-change state, and shows the connected confirmation. This covers the owning UI success branch only; provider connectivity remains unexecuted and NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "0d2bd7f6a35e14d3f71bca9dd2d10a71f483de07",
+        "requirement_id": "SYS-030.normal",
+        "witness_ref": "0d2bd7f6a35e14d3f71bca9dd2d10a71f483de07",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_connection_success_contract_test.dart",
+        "selector": "Google Drive connect publishes the successful connection state",
+        "reason": "The lane-owned source-contract witness checks that _startConnect awaits GoogleDriveBackupService.connectWithServer, then on a normal return updates the card settings, clears saving and pending-change state, and shows the connected confirmation. This covers the owning UI success branch only; provider connectivity remains unexecuted and NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 6,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-010.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives CashPage’s Closed shift reports action for a persisted closed session, selects its Print button, and captures the resulting named A4 PDF at PrintingPlatform.layoutPdf with valid PDF framing.",
+      "case": {
+        "manager": "M01",
+        "head": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+        "requirement_id": "CSH-010.normal",
+        "witness_ref": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+        "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+        "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
+        "reason": "Drives CashPage’s Closed shift reports action for a persisted closed session, selects its Print button, and captures the resulting named A4 PDF at PrintingPlatform.layoutPdf with valid PDF framing.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 69,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-010.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Exercises CashPage’s closed-shift report route with no closed session, asserts the explicit empty-report message, and verifies that no shift Print action is available.",
+      "case": {
+        "manager": "M01",
+        "head": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+        "requirement_id": "CSH-010.invalid_boundary",
+        "witness_ref": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+        "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+        "selector": "closed shift report shows the empty state without a print action",
+        "reason": "Exercises CashPage’s closed-shift report route with no closed session, asserts the explicit empty-report message, and verifies that no shift Print action is available.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 180,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-011.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates a sale with a valid returned-cash entitlement, submits a zero refund request, asserts ArgumentError, and independently verifies no sale-refund cash-ledger row was added, refundable entitlement remains 10, and drawer balance is unchanged.",
+      "case": {
+        "manager": "M01",
+        "head": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+        "requirement_id": "SAL-011.invalid_boundary",
+        "witness_ref": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_refund_invalid_boundary_test.dart",
+        "selector": "zero cash refund request rejects without consuming return entitlement",
+        "reason": "Creates a sale with a valid returned-cash entitlement, submits a zero refund request, asserts ArgumentError, and independently verifies no sale-refund cash-ledger row was added, refundable entitlement remains 10, and drawer balance is unchanged.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-011.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Taps the ManufacturingPage recipe print action, captures the PrintingPlatform layout callback, and verifies the callback produces a nontrivial PDF under the persisted recipe name.",
+      "case": {
+        "manager": "M02",
+        "head": "248e0aefc6cbc130276fb2966d6686ae8aae6496",
+        "requirement_id": "MFG-011.normal",
+        "witness_ref": "248e0aefc6cbc130276fb2966d6686ae8aae6496",
+        "test_path": "test/runtime_audit_t01c_m02_w1_bom_print_output_test.dart",
+        "selector": "AUD-T01C-M02-W1-MFG-011 recipe row sends its estimated PDF to printing",
+        "reason": "Taps the ManufacturingPage recipe print action, captures the PrintingPlatform layout callback, and verifies the callback produces a nontrivial PDF under the persisted recipe name.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 90,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-044.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The source-contract witness follows the DiagnosticsPage save action through StartupTimingService to the I/O implementation, which creates the startup_reports directory, writes the generated report content to a timestamped file, returns its path, and shows the success notification. It proves the static normal-path contract; no file write was executed and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+        "requirement_id": "AUX-044.normal",
+        "witness_ref": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+        "test_path": "test/runtime_audit_t01c_m03_w1_startup_report_save_contract_test.dart",
+        "selector": "startup timing report save reaches its file-writing success path",
+        "reason": "The source-contract witness follows the DiagnosticsPage save action through StartupTimingService to the I/O implementation, which creates the startup_reports directory, writes the generated report content to a timestamped file, returns its path, and shows the success notification. It proves the static normal-path contract; no file write was executed and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 6,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-044.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The static contract extracts the DiagnosticsPage save handler branch for a null or empty returned path and checks it reports the not-saved outcome and returns before the success message. This covers the picker-cancellation/empty-path boundary; it remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+        "requirement_id": "AUX-044.invalid_boundary",
+        "witness_ref": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+        "test_path": "test/runtime_audit_t01c_m03_w1_startup_report_save_contract_test.dart",
+        "selector": "cancelled startup report save returns without a success message",
+        "reason": "The static contract extracts the DiagnosticsPage save handler branch for a null or empty returned path and checks it reports the not-saved outcome and returns before the success message. This covers the picker-cancellation/empty-path boundary; it remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 38,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-044.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The restricted maintenance.view session cannot activate the parent Diagnostics route, which contains the Save startup timing report action. This witnesses that a viewer lacking maintenance management permission cannot reach the indexed report-save UI; no report save was attempted and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+        "requirement_id": "AUX-044.permissions",
+        "witness_ref": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+        "selector": "maintenance viewer cannot open technical diagnostics",
+        "reason": "The restricted maintenance.view session cannot activate the parent Diagnostics route, which contains the Save startup timing report action. This witnesses that a viewer lacking maintenance management permission cannot reach the indexed report-save UI; no report save was attempted and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 46,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-031.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The source-contract witness proves the Google Drive settings card, including its disconnect control, is rendered only inside the backup section guarded by backupExport, backupRestore, or backupManage. A session without those grants cannot reach the indexed disconnect action; runtime execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+        "requirement_id": "SYS-031.permissions",
+        "witness_ref": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
+        "selector": "Google Drive backup settings require an authorized backup section",
+        "reason": "The source-contract witness proves the Google Drive settings card, including its disconnect control, is rendered only inside the backup section guarded by backupExport, backupRestore, or backupManage. A session without those grants cannot reach the indexed disconnect action; runtime execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 6,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-018.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Uses an empty business-data fixture and independently asserts zero sales, purchases, expenses, profit and cash totals from the operational summary before printing the named report PDF; the empty boundary still produces a valid report output.",
+      "case": {
+        "manager": "M01",
+        "head": "6dd1bbde968d59a614d805fa694ed1bf00aa44d4",
+        "requirement_id": "RPT-018.invalid_boundary",
+        "witness_ref": "6dd1bbde968d59a614d805fa694ed1bf00aa44d4",
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print captures a PDF for an authorized report viewer",
+        "reason": "Uses an empty business-data fixture and independently asserts zero sales, purchases, expenses, profit and cash totals from the operational summary before printing the named report PDF; the empty boundary still produces a valid report output.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 92,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-026.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Taps the selected transfer order's Print action, captures the PrintingPlatform layout callback, and verifies it produces a nontrivial PDF under that order number.",
+      "case": {
+        "manager": "M02",
+        "head": "0e079c372764d7e307917ddfd81c0b1ee38e6259",
+        "requirement_id": "INV-026.normal",
+        "witness_ref": "0e079c372764d7e307917ddfd81c0b1ee38e6259",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-026 transfer history print sends the selected PDF",
+        "reason": "Taps the selected transfer order's Print action, captures the PrintingPlatform layout callback, and verifies it produces a nontrivial PDF under that order number.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 90,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-018.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Builds a five-unit purchase at 4 and a two-unit sale at 10, independently checks operational summary month purchases 20, month/today sales 20 and ledger-derived net profit 12, then drives ReportsPage print and observes its PDF output.",
+      "case": {
+        "manager": "M01",
+        "head": "eb0a5110734bb0a15e872a91c22b3d927febc6d5",
+        "requirement_id": "RPT-018.calculation",
+        "witness_ref": "eb0a5110734bb0a15e872a91c22b3d927febc6d5",
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print carries fixture-derived sale and profit totals",
+        "reason": "Builds a five-unit purchase at 4 and a two-unit sale at 10, independently checks operational summary month purchases 20, month/today sales 20 and ledger-derived net profit 12, then drives ReportsPage print and observes its PDF output.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 154,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -72350,6 +72638,134 @@
       "head": "2181db7ce81fc2f9516855604d20541063e93ef5",
       "line": 76,
       "sha256": "e21274c69f1bf4ca1995ac229b4ab04173ae75ec94f1f6d5cbaf6f6ec360f41b",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_general_ledger_physical_read_test.dart",
+      "selector": "general ledger reads the persisted account journal line for its period",
+      "head": "0c5013d97c17260a885d86097c16b8649766ea95",
+      "line": 17,
+      "sha256": "58d516378e085c1977aec9eda707654d0fda1e19b9d5783e6eb2342e439f8a94",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_general_ledger_physical_read_test.dart",
+      "selector": "general ledger reversed date interval has no period lines and keeps opening balance",
+      "head": "0c5013d97c17260a885d86097c16b8649766ea95",
+      "line": 71,
+      "sha256": "58d516378e085c1977aec9eda707654d0fda1e19b9d5783e6eb2342e439f8a94",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_trial_balance_permissions_test.dart",
+      "selector": "accounting view grant opens general ledger and a denied actor cannot access it",
+      "head": "0c5013d97c17260a885d86097c16b8649766ea95",
+      "line": 90,
+      "sha256": "62199453dec46127b4530a595decde4d77078cfdb23ad3c9ec5eabb4e999fbcc",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_bom_cost_estimate_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-004 recipe estimate uses current component cost",
+      "head": "da27dd09b614046da5f94a053f173c4425b74e1f",
+      "line": 12,
+      "sha256": "3279a4ce510b498a79a2b669fedaf9a5e4b5112832c5ce653bde315f76c28ca1",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_google_drive_connection_success_contract_test.dart",
+      "selector": "Google Drive connect publishes the successful connection state",
+      "head": "0d2bd7f6a35e14d3f71bca9dd2d10a71f483de07",
+      "line": 6,
+      "sha256": "e4b45c5c59f039566493fdef56f9be9ff67258dc414a36cf01a383c435f5be84",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+      "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
+      "head": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+      "line": 69,
+      "sha256": "63d543a86469ab94b64f936dc51ae8d5f803f69e8e588c5c59fcc90bf639a3ad",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+      "selector": "closed shift report shows the empty state without a print action",
+      "head": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+      "line": 180,
+      "sha256": "63d543a86469ab94b64f936dc51ae8d5f803f69e8e588c5c59fcc90bf639a3ad",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_sale_refund_invalid_boundary_test.dart",
+      "selector": "zero cash refund request rejects without consuming return entitlement",
+      "head": "c3ec6ac9e211ad5e3ed03b0ae4fcd8b84231f6dc",
+      "line": 20,
+      "sha256": "e29ac7ad48b9b8b0ff584f7b4e0340e1221ec14c4d41205e537e813b8860b315",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_bom_print_output_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-011 recipe row sends its estimated PDF to printing",
+      "head": "248e0aefc6cbc130276fb2966d6686ae8aae6496",
+      "line": 90,
+      "sha256": "04ee6ac2eb75be4caba979c0723f48fcc27b92e1c7f6f9655f9b170a9a4d2e9a",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_startup_report_save_contract_test.dart",
+      "selector": "startup timing report save reaches its file-writing success path",
+      "head": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+      "line": 6,
+      "sha256": "cd7e51fcf04946cd38658e9a89d3cb9a75a107ab2b50c442368481403a3a4c05",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_startup_report_save_contract_test.dart",
+      "selector": "cancelled startup report save returns without a success message",
+      "head": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+      "line": 38,
+      "sha256": "cd7e51fcf04946cd38658e9a89d3cb9a75a107ab2b50c442368481403a3a4c05",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+      "selector": "maintenance viewer cannot open technical diagnostics",
+      "head": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+      "line": 46,
+      "sha256": "c439db8d0a744b508330976d669bda76720abfcd7224710c17f2f7e8f758d18e",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
+      "selector": "Google Drive backup settings require an authorized backup section",
+      "head": "fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc",
+      "line": 6,
+      "sha256": "ea029ec2f4260e6dcfd603c5c752a0d306410ab28b01f6f23d230793316a55f5",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "head": "6dd1bbde968d59a614d805fa694ed1bf00aa44d4",
+      "line": 92,
+      "sha256": "4964f2bb3c0b66e53b902be5d3cc0bdd0b86f3d97872ff109072d96e2cb8398d",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-026 transfer history print sends the selected PDF",
+      "head": "0e079c372764d7e307917ddfd81c0b1ee38e6259",
+      "line": 90,
+      "sha256": "3e8acdb16c3abeda061e54494aad45c182cb653258695b86b71d93ae3226dba0",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print carries fixture-derived sale and profit totals",
+      "head": "eb0a5110734bb0a15e872a91c22b3d927febc6d5",
+      "line": 154,
+      "sha256": "92eafd41cefc740a3cd44a24df2c8fff6b3b1a12feb0465a968f701dc0c1db50",
       "is_accepted_support": true
     }
   ],

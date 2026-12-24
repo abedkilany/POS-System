@@ -65,13 +65,13 @@ The nine current worker lanes have published checkpoints. `Accepted` is the numb
 
 | Lane | Branch | Latest commit | Claims | Accepted | Open lane keys |
 | --- | --- | --- | ---: | ---: | ---: |
-| M01-W1 | `audit/t01c/next/m01/w1` | `2181db7ce81fc2f9516855604d20541063e93ef5` | 48 | 47 | 186 |
+| M01-W1 | `audit/t01c/next/m01/w1` | `eb0a5110734bb0a15e872a91c22b3d927febc6d5` | 56 | 55 | 186 |
 | M01-W2 | `audit/t01c/next/m01/w2` | `5035bec549a6e298826db51e2c3aeb329a0d956c` | 15 | 9 | 249 |
 | M01-W3 | `audit/t01c/next/m01/w3` | `7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e` | 29 | 26 | 241 |
-| M02-W1 | `audit/t01c/next/m02/w1` | `53c23e4ecdb9869a41cc6644ac3429dfa8cf8a18` | 92 | 88 | 104 |
+| M02-W1 | `audit/t01c/next/m02/w1` | `0e079c372764d7e307917ddfd81c0b1ee38e6259` | 95 | 91 | 104 |
 | M02-W2 | `audit/t01c/next/m02/w2` | `161369537e134cf0dd5ac242b40b04ef81fd8658` | 11 | 8 | 169 |
 | M02-W3 | `audit/t01c/next/m02/w3` | `06509aeca1e1725ef71f36c1f4d1228ec439d30f` | 8 | 8 | 155 |
-| M03-W1 | `audit/t01c/next/m03/w1` | `dc0f687b035a31cc688f77b16c88ca7dabcf2a1e` | 12 | 9 | 187 |
+| M03-W1 | `audit/t01c/next/m03/w1` | `fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc` | 17 | 14 | 187 |
 | M03-W2 | `audit/t01c/next/m03/w2` | `804aa232fe46e14043c2e6f044dd986147fe75e7` | 17 | 16 | 178 |
 | M03-W3 | `audit/t01c/next/m03/w3` | `c78a70aab40f483d12ca35efeb64a04827e100c2` | 25 | 25 | 173 |
 
@@ -99,7 +99,7 @@ The published continuation lane commits are M01-W1 `496516d4c77a76cf4cc0a58868ca
 
 اعتُمدت 8 شواهد ساكنة إضافية مع مراجعة مستقلة. آخر حالة: 1771 مقبولاً، 880 جزئية، 732 مفقودة، 45 محجوبة، و1657 مفتوحة. روابط المخطط التاريخي المفتوحة 538؛ الخانات التاريخية 298، المغلق منها 0. المتبقي حسب المجموعة: M01=677، M02=439، M03=541. تبقى كل الأدلة `NOT_RUN`.
 
-رؤوس الفروع المنشورة والمتحقق منها: M01-W1 `2181db7ce81fc2f9516855604d20541063e93ef5`، M02-W1 `53c23e4ecdb9869a41cc6644ac3429dfa8cf8a18`، M03-W1 `dc0f687b035a31cc688f77b16c88ca7dabcf2a1e`. ثلاثة عمال يواصلون مباشرة على الملكيات المسندة. لم يتغير كود التطبيق.
+رؤوس الفروع المنشورة والمتحقق منها: M01-W1 `eb0a5110734bb0a15e872a91c22b3d927febc6d5`، M02-W1 `0e079c372764d7e307917ddfd81c0b1ee38e6259`، M03-W1 `fa4fe8d362fdcac6584c6d43d8c8d40e2c84f4fc`. ثلاثة عمال يواصلون مباشرة على الملكيات المسندة. لم يتغير كود التطبيق.
 
 ## Direct resumption instructions
 
