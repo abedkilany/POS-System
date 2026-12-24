@@ -11,7 +11,7 @@
       "requirement_id": "AUX-072.normal",
       "axis": "normal",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Test invokes repository directly; does not initialize LocalDatabaseService via the production startup route.",
+      "blocker": "Keep PARTIAL: the startup caller is linked in source, but the witness does not initialize the production LocalDatabaseService path or inspect the post-startup schema after dropping products.stock.",
       "execution": "NOT_RUN",
       "current_status": "PARTIAL",
       "witness": {
@@ -20,13 +20,21 @@
         "lines": [
           54,
           74
+        ],
+        "assertion_lines": [
+          59,
+          74,
+          75,
+          76,
+          77,
+          90
         ]
       },
       "source_reference": [
         "lib/core/services/local_database_service_impl_01.dart:203-216",
         "lib/core/repositories/inventory_reconciliation_repository.dart:172-194,197-217,226-334,336-422"
       ],
-      "verification_logic": "Seeds a SQLite product with legacy stock 9, calls InventoryReconciliationRepository.backfillFromLegacyData twice concurrently, then asserts warehouse inventory quantity 9 and exactly one adjustment and reconciliation row. This demonstrates positive direct-repository migration behavior only; native startup trigger integration remains uncovered."
+      "verification_logic": "The W12 test builds a legacy SQLite file and invokes backfillFromLegacyData twice concurrently (64-67), then checks warehouse quantity 9 and exactly one adjustment/reconciliation row (68-76), closes/reopens the DB, retries and verifies the same durable quantity and counts (77-90). It calls the repository directly rather than LocalDatabaseService startup."
     },
     {
       "requirement_id": "AUX-072.physical_reads_writes",
@@ -41,13 +49,17 @@
         "lines": [
           68,
           90
+        ],
+        "assertion_lines": [
+          68,
+          90
         ]
       },
       "source_reference": [
         "lib/core/services/local_database_service_impl_01.dart:203-216",
         "lib/core/repositories/inventory_reconciliation_repository.dart:172-194,197-217,226-334,336-422"
       ],
-      "verification_logic": "Reads the destination warehouse identity and exact quantity through WarehouseInventoryRepository, then independently queries inventory_migration_adjustments and inventory_reconciliations row counts before and after close/reopen. Physical effects are checked through the SQLite-backed repositories and direct SQL count queries."
+      "verification_logic": "SQLite-backed repository reads verify exact warehouse identity/quantity and SQL row counts for migration adjustments and reconciliations before and after reopen. These prove those records, but not the physical drop of products.stock through the startup caller."
     },
     {
       "requirement_id": "AUX-072.cross_module",
@@ -64,19 +76,25 @@
           76,
           82,
           90
+        ],
+        "assertion_lines": [
+          68,
+          76,
+          82,
+          90
         ]
       },
       "source_reference": [
         "lib/core/services/local_database_service_impl_01.dart:203-216",
         "lib/core/repositories/inventory_reconciliation_repository.dart:172-194,197-217,226-334,336-422"
       ],
-      "verification_logic": "The source legacy product stock seeds the migration; the test observes the destination warehouse-inventory balance plus migration-adjustment and reconciliation records on the same product identity, including after DB reopen. This supports data-flow into inventory consumers and migration records, without asserting startup wiring."
+      "verification_logic": "The legacy product stock is converted to warehouse inventory and accompanied by adjustment/reconciliation rows for the same product/store/warehouse identity, including after reopen. No AppStore startup, costing/accounting consumer, or broader UI route is asserted."
     },
     {
       "requirement_id": "AUX-072.reversal",
       "axis": "reversal",
       "proposed_status": "BLOCKED_RETAIN",
-      "blocker": "Owner Decision 05 requires an applicable reversal/recovery disposition; this rollback is failure atomicity, not reversal of a committed migration.",
+      "blocker": "This rollback is failure atomicity, not an owner-approved reversal of an already applied migration. Keep BLOCKED until Decision 05 supplies a safe recovery/compensation contract and a direct witness.",
       "execution": "NOT_RUN",
       "current_status": "BLOCKED",
       "witness": {
@@ -91,7 +109,7 @@
         "lib/core/services/local_database_service_impl_01.dart:203-216",
         "lib/core/repositories/inventory_reconciliation_repository.dart:172-194,197-217,226-334,336-422"
       ],
-      "verification_logic": "Injected abort proves atomic rollback then successful retry, but does not implement an owner-authorized reverse of already-applied inventory migration. Decision 05 requires recovery/compensation boundaries for durable inventory state."
+      "verification_logic": "The W12 failure test proves transaction rollback and retry after an injected adjustment insert failure, but does not reverse an already committed migration or restore pre-cutover stock state. Preserve BLOCKED under Owner Decision 05."
     }
   ],
   "bundle_summary": {
@@ -101,7 +119,7 @@
       "BLOCKED": 1
     },
     "execution": "NOT_RUN",
-    "disposition": "supporting evidence inventory only; witness and cited implementation blobs exactly match recorded worktree head and current W1; no acceptance claims",
+    "disposition": "Existing W12 witness verified for direct-repository concurrency/reopen/retry and failure rollback; production startup wiring and actual stock-column retirement remain unobserved. PARTIAL/BLOCKED/NOT_RUN preserved.",
     "source_current_check": {
       "base": "c91872171d89903d4863c170f31e5d73a203c2c9",
       "files_match_current_w1": [
