@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "9a3fcea55f0a8f2fb86dd91c02095b34fa6216bf",
+  "scope": "Current live ACC-012.failure_atomicity evidence review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "settled or bounced cheques cannot transition twice",
+        "line": "1068-1100"
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:497-550",
+      "verification_logic": "The witness starts two settle calls concurrently and then attempts bounce, finally asserting the cheque remains cleared with empty notes. It similarly starts two bounce calls and then attempts settle, asserting bounced status and exactly one visible reason suffix. The source queries only pending cheques and returns when no pending row is found. This establishes a terminal-state guard and some visible state invariants, but the parallel calls are not serialized in an explicit transaction and the test does not inspect audit-log row count or other effects.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The required partial-failure atomicity evidence is absent: no commit-stage failure is injected and concurrent attempts may write audit entries that the test never checks. The existing locator does not establish durable state, audit, and notification effects are atomic.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
