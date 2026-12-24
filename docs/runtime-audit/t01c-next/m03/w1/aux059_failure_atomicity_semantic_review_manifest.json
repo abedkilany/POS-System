@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-AUX-059-failure-atomicity-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
+  "scope": "Independent semantic review of the current stale-sync-queue recovery witness for the failure-atomicity axis.",
+  "summary": {
+    "pairs": 1,
+    "blocked": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-059.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "BLOCKED",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "persisted Host sync work recovers stale state once and leaves unrelated targets unchanged",
+        "line_range": [779, 822]
+      },
+      "source_reference": "lib/core/sync_unified/unified_auto_sync_controller.dart#L70-L81; lib/data/app_store_sync_apply_queue_recovery.dart#L224-L238",
+      "verification_logic": "The behavior test persists an in-progress Host queue item, calls recoverStale twice, asserts the first call changes it to pending with the recovery error, asserts the second call leaves updatedAt unchanged, and reopens the fixture to assert the recovered row persisted. This proves normal recovery, repeated-call stability, and restart persistence for the recovered queue item. It does not inject a failure during state persistence or compare the in-memory queue, sync changes, and durable tables after a partially failed save. Source tracing shows recoverStale mutates the in-memory queue before awaiting _saveSyncStateOnly, matching the central atomicity blocker.",
+      "proposed_status": "BLOCKED",
+      "blocker": "No failure-injection witness establishes simultaneous rollback of in-memory state and all touched durable sync tables. The central owner-action blocker remains; keep BLOCKED.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
