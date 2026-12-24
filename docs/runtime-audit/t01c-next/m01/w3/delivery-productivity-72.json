@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "da8aaf82fe2a32017907801c0bdd83ff9c749e93",
+  "scope": "Expense draft create/edit calculation, persistence handoff, replay and failure source review; six live partial axes",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-001.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:77-99,350-385; lib/features/expenses/expenses_page_split_01.dart:765-808; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:400-477",
+      "verification_logic": "The dialog validates and constructs an Expense in Draft status; _openExpenseForm then calls addOrUpdateExpense for a new or draft record. No M01-W3 witness drives the indexed create action and asserts the saved draft result.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral test locators were not opened or used. Exact input/result, replay, receiving consumer, or failure-injection assertions remain unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-001.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:77-99,350-385; lib/features/expenses/expenses_page_split_01.dart:765-808; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:400-477",
+      "verification_logic": "The dialog parses the original amount, converts it through toUsdReferencePrice, and carries currency/rate metadata. addOrUpdateExpense validates positive finite amount. No M01-W3 witness asserts exact expected amounts and retained metadata for create or edit.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral test locators were not opened or used. Exact input/result, replay, receiving consumer, or failure-injection assertions remain unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-001.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:77-99,350-385; lib/features/expenses/expenses_page_split_01.dart:765-808; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:400-477",
+      "verification_logic": "The save method updates the expense list, records a sync change, persists expense and sync state, and notifies listeners. No M01-W3 witness verifies the receiving sync/consumer projection matches the saved draft.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral test locators were not opened or used. Exact input/result, replay, receiving consumer, or failure-injection assertions remain unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-001.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:77-99,350-385; lib/features/expenses/expenses_page_split_01.dart:765-808; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:400-477",
+      "verification_logic": "addOrUpdateExpense looks up by ID and chooses create vs update, while the dialog creates a time-based ID on new entries. No M01-W3 witness replays the same intent and checks cardinality/state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral test locators were not opened or used. Exact input/result, replay, receiving consumer, or failure-injection assertions remain unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-001.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:77-99,350-385; lib/features/expenses/expenses_page_split_01.dart:765-808; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:400-477",
+      "verification_logic": "The source mutates the in-memory list and records sync change before awaiting _saveDirty; no rollback is shown here. No M01-W3 witness injects a persistence failure and checks list, sync, and durable invariants.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral test locators were not opened or used. Exact input/result, replay, receiving consumer, or failure-injection assertions remain unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-002.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:77-99,350-385; lib/features/expenses/expenses_page_split_01.dart:765-808; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:400-477",
+      "verification_logic": "The dialog parses the original amount, converts it through toUsdReferencePrice, and carries currency/rate metadata. addOrUpdateExpense validates positive finite amount. No M01-W3 witness asserts exact expected amounts and retained metadata for create or edit.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral test locators were not opened or used. Exact input/result, replay, receiving consumer, or failure-injection assertions remain unobserved for this axis.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
