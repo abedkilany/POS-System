@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "6e9e420",
+  "scope": "ACC-012 cheque settlement permission/reversal/sync source and exact-witness gap review",
+  "bundle_summary": {
+    "keys": 3,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-012.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page_advanced_operations.dart:188-211; lib/core/services/accounting_service_cash_transfers.dart:497-523; test/runtime_audit_t01c_m01_w3_cheque_sync_gap_test.dart:15-69",
+      "verification_logic": "The indexed UI helper calls requirePermission(accountingManage) before confirmation and calls settleCheque only after user confirmation. No reviewed M01 cheque test runs this exact settle action as allowed/restricted actors and asserts the denial/allowed outcome and side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source declaration alone does not prove permission behavior; existing cheque tests create cheques or inspect a created cheque, not settlement actor access.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-012.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page_advanced_operations.dart:188-211; lib/core/services/accounting_service_cash_transfers.dart:497-523; test/runtime_audit_t01c_m01_w3_cheque_sync_gap_test.dart:15-69",
+      "verification_logic": "settleCheque reads a pending cheque and updates its status to cleared; source has a separate bounce path, but no reviewed test drives settle and a defined reverse/compensating action. The owner decision basis remains outstanding.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No settlement reversal witness; do not infer a reversal contract from bounce/create behavior or make an owner decision.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-012.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page_advanced_operations.dart:188-211; lib/core/services/accounting_service_cash_transfers.dart:497-523; test/runtime_audit_t01c_m01_w3_cheque_sync_gap_test.dart:15-69",
+      "verification_logic": "settleCheque calls _notifyMutation after the cleared-status update, but there is no reviewed settle-specific sync test that observes a resulting event/receiving snapshot. The local sync-gap test calls createCheque and confirms cheques are absent from accounting snapshot families; that is a distinct operation and cannot establish settlement sync.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No settle-specific receiving sync artifact is independently observed; keep the reported create-cheque snapshot gap as context only.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
