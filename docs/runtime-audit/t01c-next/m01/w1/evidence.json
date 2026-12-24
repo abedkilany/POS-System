@@ -452,6 +452,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "RPT-006.reversal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_general_ledger_reversal_test.dart",
+      "selector": "general ledger retains the original and compensating reversal amounts",
+      "line": 20,
+      "reason": "Posts a $37.25 journal, reverses it through the indexed reference route and independently verifies the reversed original plus its linked posted compensating entry in SQLite. The General Ledger report retains both matching cash lines (debit and credit $37.25) with net zero, preserving attributable history.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "CSH-010.normal",
       "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
       "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
