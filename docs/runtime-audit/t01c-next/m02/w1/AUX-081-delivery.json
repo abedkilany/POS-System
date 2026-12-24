@@ -1,0 +1,38 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-AUX-081",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "546c477f99068071aa29c142386b479917a0228f",
+  "bundle_summary": {
+    "component": "Zero-cost input repair during manufacturing completion",
+    "bundle_size": 1,
+    "current_status_counts": {
+      "PARTIAL": 1
+    },
+    "evidence_update": "existing exact sync-event witness linked to current W1 test file",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "AUX-081.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+        "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+        "line": 150,
+        "line_start": 150,
+        "line_end": 361
+      },
+      "source_reference": [
+        "lib/data/app_store_manufacturing_completion.dart:138-163",
+        "lib/data/app_store_manufacturing_completion.dart:592-605"
+      ],
+      "verification_logic": "After the injected journal failure, the test verifies the batch cost and manufacturing order status are unchanged. Two overlapping successful completion calls then repair the batch once, produce stock changes once, and persist exactly one sync_events row for the manufacturing_order complete event. A later replay keeps the one revaluation journal.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The sync assertion verifies one manufacturing-order completion event but does not independently inspect the event payload for zero-cost repair/revaluation details or the downstream sync consumer. Retain PARTIAL until that scoped sync effect is explicit.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
