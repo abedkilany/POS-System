@@ -70932,6 +70932,150 @@
         "line": 6,
         "execution": "NOT_RUN"
       }
+    },
+    "PUR-006.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After cancelPurchase on a received five-unit purchase, independently reads the persisted canceled/reversal-applied purchase row and exact +5 receipt / -5 linked reversal stock movements, then confirms the SQLite warehouse inventory projection is zero.",
+      "case": {
+        "manager": "M01",
+        "head": "17dc3d15842f020625d6e6240d794381cd9de126",
+        "requirement_id": "PUR-006.physical_reads_writes",
+        "witness_ref": "17dc3d15842f020625d6e6240d794381cd9de126",
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_cancel_trace_test.dart",
+        "selector": "received purchase cancellation traces its durable stock and accounting reversals",
+        "reason": "After cancelPurchase on a received five-unit purchase, independently reads the persisted canceled/reversal-applied purchase row and exact +5 receipt / -5 linked reversal stock movements, then confirms the SQLite warehouse inventory projection is zero.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 06; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-006.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives cancellation of a received purchase, verifies its purchase state and warehouse quantity, checks the exact linked stock-movement reversal, confirms the original and reversed journal net to zero by account, and asserts the supplier cancel account movement is a $20 debit.",
+      "case": {
+        "manager": "M01",
+        "head": "17dc3d15842f020625d6e6240d794381cd9de126",
+        "requirement_id": "PUR-006.cross_module",
+        "witness_ref": "17dc3d15842f020625d6e6240d794381cd9de126",
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_cancel_trace_test.dart",
+        "selector": "received purchase cancellation traces its durable stock and accounting reversals",
+        "reason": "Drives cancellation of a received purchase, verifies its purchase state and warehouse quantity, checks the exact linked stock-movement reversal, confirms the original and reversed journal net to zero by account, and asserts the supplier cancel account movement is a $20 debit.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 06; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-032.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Three cases exceed the two-case available threshold, display Max 2, and are rejected with no transfer order created.",
+      "case": {
+        "manager": "M02",
+        "head": "625db589584a954733e84b4d09e4cf78b4b94512",
+        "requirement_id": "INV-032.invalid_boundary",
+        "witness_ref": "625db589584a954733e84b4d09e4cf78b4b94512",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-032 overstock draft is rejected without creating an order",
+        "reason": "Three cases exceed the two-case available threshold, display Max 2, and are rejected with no transfer order created.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 06; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 158,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-032.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Direct SQLite snapshots of the source batch balance and transfer-order rows bracket the unit/quantity draft edit and confirm no durable order or stock change.",
+      "case": {
+        "manager": "M02",
+        "head": "625db589584a954733e84b4d09e4cf78b4b94512",
+        "requirement_id": "INV-032.physical_reads_writes",
+        "witness_ref": "625db589584a954733e84b4d09e4cf78b4b94512",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+        "reason": "Direct SQLite snapshots of the source batch balance and transfer-order rows bracket the unit/quantity draft edit and confirm no durable order or stock change.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 06; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-033.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The lane-owned source-contract test follows the selected Drive backup through list/selection, downloadBackupFile, and downloadBinaryFile using the selected filename and returned bytes, then checks the completion notification. It witnesses the static normal UI path; provider download and file writing remain unexecuted and NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "56c8eeb15ed53ecb8093e09d2642ff5ca44eec96",
+        "requirement_id": "SYS-033.normal",
+        "witness_ref": "56c8eeb15ed53ecb8093e09d2642ff5ca44eec96",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_download_contract_test.dart",
+        "selector": "Google Drive download passes selected bytes to the save path",
+        "reason": "The lane-owned source-contract test follows the selected Drive backup through list/selection, downloadBackupFile, and downloadBinaryFile using the selected filename and returned bytes, then checks the completion notification. It witnesses the static normal UI path; provider download and file writing remain unexecuted and NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 06; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 6,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-010.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies only cash_box.view for the authorized actor, opens CashPage and its exact Reports action, then asserts the empty shift-report state. Removing all grants makes canViewCashBox false; MainShell omits CashPage and the Reports action entirely.",
+      "case": {
+        "manager": "M01",
+        "head": "53ff398c235ec35c6eec6164de3c2dacab699a71",
+        "requirement_id": "CSH-010.permissions",
+        "witness_ref": "53ff398c235ec35c6eec6164de3c2dacab699a71",
+        "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+        "selector": "cash view grant opens shift reports and a restricted actor cannot reach them",
+        "reason": "Applies only cash_box.view for the authorized actor, opens CashPage and its exact Reports action, then asserts the empty shift-report state. Removing all grants makes canViewCashBox false; MainShell omits CashPage and the Reports action entirely.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 07; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 223,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-032.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The restricted actor cannot reach the existing transfer order or see draft quantity fields and the transfer completion action.",
+      "case": {
+        "manager": "M02",
+        "head": "ac4dfd26a06708a5772c55dfd0c2cc9d0a50f220",
+        "requirement_id": "INV-032.permissions",
+        "witness_ref": "ac4dfd26a06708a5772c55dfd0c2cc9d0a50f220",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_print_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-026 transfer print is denied without warehouse management access",
+        "reason": "The restricted actor cannot reach the existing transfer order or see draft quantity fields and the transfer completion action.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 07; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 30,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-032.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The draft quantity is edited from two cases (12 base units) back to one case (6 base units), restoring the prior line value without creating a durable order.",
+      "case": {
+        "manager": "M02",
+        "head": "0722c8d08f7bdfb93240e06c08cf1106cf6f2a4f",
+        "requirement_id": "INV-032.reversal",
+        "witness_ref": "0722c8d08f7bdfb93240e06c08cf1106cf6f2a4f",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+        "reason": "The draft quantity is edited from two cases (12 base units) back to one case (6 base units), restoring the prior line value without creating a durable order.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 07; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -72948,6 +73092,70 @@
       "head": "d8ce5cfa033eb13fec931a87bf9e125e20fc2186",
       "line": 6,
       "sha256": "ea029ec2f4260e6dcfd603c5c752a0d306410ab28b01f6f23d230793316a55f5",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_purchase_cancel_trace_test.dart",
+      "selector": "received purchase cancellation traces its durable stock and accounting reversals",
+      "head": "17dc3d15842f020625d6e6240d794381cd9de126",
+      "line": 19,
+      "sha256": "12e32eb30d7a870a5f95d67cf35d7a2e1302aedb60a83a7e0a6d4cde9e998099",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_purchase_cancel_trace_test.dart",
+      "selector": "received purchase cancellation traces its durable stock and accounting reversals",
+      "head": "17dc3d15842f020625d6e6240d794381cd9de126",
+      "line": 19,
+      "sha256": "12e32eb30d7a870a5f95d67cf35d7a2e1302aedb60a83a7e0a6d4cde9e998099",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-032 overstock draft is rejected without creating an order",
+      "head": "625db589584a954733e84b4d09e4cf78b4b94512",
+      "line": 158,
+      "sha256": "054ef8075d98fb158037c25d01639bc9dbafa258bca39c076cb23d9327643129",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+      "head": "625db589584a954733e84b4d09e4cf78b4b94512",
+      "line": 32,
+      "sha256": "054ef8075d98fb158037c25d01639bc9dbafa258bca39c076cb23d9327643129",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_google_drive_download_contract_test.dart",
+      "selector": "Google Drive download passes selected bytes to the save path",
+      "head": "56c8eeb15ed53ecb8093e09d2642ff5ca44eec96",
+      "line": 6,
+      "sha256": "fba9a01f3442bf260cc4467715f20900429dc23eb82a5e8c1b7a7faa1aa3a647",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+      "selector": "cash view grant opens shift reports and a restricted actor cannot reach them",
+      "head": "53ff398c235ec35c6eec6164de3c2dacab699a71",
+      "line": 223,
+      "sha256": "ea9cec041fd0b81ecdfd966e21564ceb61b4f4a809ce5e7298c53f2b173479a6",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_print_permission_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-026 transfer print is denied without warehouse management access",
+      "head": "ac4dfd26a06708a5772c55dfd0c2cc9d0a50f220",
+      "line": 30,
+      "sha256": "15be659af4f6a9aa62d9ee13a9363afca302c66b0abaab9f9c1a6f1b288b1467",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+      "head": "0722c8d08f7bdfb93240e06c08cf1106cf6f2a4f",
+      "line": 32,
+      "sha256": "165bbd1335ca49f6b2a328fb432102247cc15efce07df62219658e584b24fad0",
       "is_accepted_support": true
     }
   ],

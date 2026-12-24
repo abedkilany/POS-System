@@ -119,3 +119,11 @@ The published continuation lane commits are M01-W1 `496516d4c77a76cf4cc0a58868ca
 ## T01c closure conditions
 
 T01c remains open until every mandatory pair has a valid scoped witness or an authorized final disposition; no `MISSING`, `PARTIAL`, or `BLOCKED` pair is silently counted as accepted. Every historical cell must have an exact reviewed witness or an authorized final disposition with its scope preserved. The aggregate ledger must reconcile to 3,428 unique mandatory pairs, all witness references and branch heads must be reproducible, and the final checkpoint must be committed and remotely verified. Execution results must remain labeled `NOT_RUN` until execution is separately authorized.
+
+## Continuation 07 — current architect checkpoint
+
+The central ledger now records 1,802 statically accepted pairs (52.57%), 860 partial, 721 missing, and 45 blocked. There are 1,626 open mandatory pairs. The groups have 664, 429, and 533 remaining pairs for M01, M02, and M03 respectively. The 298 historical cells remain in scope with 0 fully closed; 524 historical planning links remain open. Every evidence entry is still `NOT_RUN`.
+
+Continuation 07 independently reviewed eight new acceptances accumulated since checkpoint 06: M01-W1 `PUR-006.physical_reads_writes`, `PUR-006.cross_module`, and `CSH-010.permissions`; M02-W1 `INV-032.invalid_boundary`, `INV-032.physical_reads_writes`, `INV-032.permissions`, and `INV-032.reversal`; M03-W1 `SYS-033.normal`. The current lane heads are M01-W1 `53ff398c235ec35c6eec6164de3c2dacab699a71`, M02-W1 `0722c8d08f7bdfb93240e06c08cf1106cf6f2a4f`, and M03-W1 `56c8eeb15ed53ecb8093e09d2642ff5ca44eec96`.
+
+Three workers are active with `gpt-6-luna` / `high`, managed directly. No separate manager-agent seats are used. No application code changed and no tests, Analyzer, Build, app, or GitHub Actions were run. Checkpoint 07 is a continuation only; T01c remains open.
