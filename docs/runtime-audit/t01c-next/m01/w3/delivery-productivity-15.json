@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "40e95990d5ab752431496b2ee9dbab1c903cb454",
+  "scope": "Current live CSH-001.sync only",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-001.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash/accounting mutations appear in the exported sync snapshot",
+        "line": "685-764"
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_drawers.dart:75-123; lib/core/snapshot/unified_snapshot.dart:140-160",
+      "verification_logic": "The case invokes openCashDrawer for the created drawer and later exports the full_store snapshot. It looks up the same drawer session ID in the serialized cashDrawerSessions collection and independently asserts its closed status and counted_cash=23; separate assertions confirm the cashLocations, cashOperations, cashTransfers, cashLedgerTransactions and journalEntries collections contain matching records. The source writes a cash_drawer_sessions row for openCashDrawer, and the snapshot section explicitly lists each corresponding collection. This proves an observable serialized receiving payload for the indexed cash-session operation and related cash/accounting mutations.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The case aggregates multiple cash/accounting operations; Architect should confirm its direct openCashDrawer invocation and session-ID assertion meet the indexed Sales shift quick-action path without requiring a mounted UI route.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
