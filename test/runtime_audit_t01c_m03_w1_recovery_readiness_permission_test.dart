@@ -29,15 +29,19 @@ void main() {
     await tester.pumpWidget(m03App(MaintenancePage(store: fixture.store)));
     await tester.pumpAndSettle();
 
-    final tr = AppLocalizations.of(tester.element(find.byType(MaintenancePage)));
+    final tr = AppLocalizations.of(
+      tester.element(find.byType(MaintenancePage)),
+    );
     final action = tester.widget<OutlinedButton>(
-      find.widgetWithText(OutlinedButton, tr.text('disaster_recovery_readiness')),
+      find.widgetWithText(
+        OutlinedButton,
+        tr.text('disaster_recovery_readiness'),
+      ),
     );
     expect(fixture.store.security.canManageMaintenance, isFalse);
     expect(action.onPressed, isNull);
     expect(find.text(tr.text('disaster_recovery_not_ready')), findsNothing);
   });
-}
 
   testWidgets('maintenance viewer cannot open technical diagnostics',
       (tester) async {
@@ -59,10 +63,13 @@ void main() {
     await tester.pumpWidget(m03App(MaintenancePage(store: fixture.store)));
     await tester.pumpAndSettle();
 
-    final tr = AppLocalizations.of(tester.element(find.byType(MaintenancePage)));
+    final tr = AppLocalizations.of(
+      tester.element(find.byType(MaintenancePage)),
+    );
     final diagnostics = tester.widget<OutlinedButton>(
       find.widgetWithText(OutlinedButton, tr.text('diagnostics')),
     );
     expect(fixture.store.security.canManageMaintenance, isFalse);
     expect(diagnostics.onPressed, isNull);
   });
+}
