@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "e7ced3c",
+  "scope": "ACC-022 branch creation invalid-input/consumer/atomicity/sync source and blocker review",
+  "bundle_summary": {
+    "keys": 4,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-022.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_advanced.dart:249-257; lib/core/services/accounting_service_accounting_helpers.dart:3-31; docs/runtime-audit/OWNER_DECISIONS.md:185-198",
+      "verification_logic": "The advanced-accounting dialog dispatches the accounting_branches table to createSimpleMasterData; that service accepts only cost_centers/accounting_branches, trims/uppercases code and trims name, and inserts a row. No owner-lane test drives malformed/empty/duplicate branch values through this dialog and asserts the accepted or rejected durable outcome.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact boundary witness for branch creation; source normalization and table allow-list do not independently establish UI/service behavior.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_advanced.dart:249-257; lib/core/services/accounting_service_accounting_helpers.dart:3-31; docs/runtime-audit/OWNER_DECISIONS.md:185-198",
+      "verification_logic": "Branch creation inserts into accounting_branches and notifies the mutation listener; the M01 permission test covers accounting chart controls, not a branch creation reaching the named branch consumer or report/filter context.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No independent receiving-module observation for the created branch identity.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "BLOCKED",
+      "source_reference": "lib/features/accounting/accounting_page_advanced.dart:249-257; lib/core/services/accounting_service_accounting_helpers.dart:3-31; docs/runtime-audit/OWNER_DECISIONS.md:185-198",
+      "verification_logic": "createSimpleMasterData inserts the row, then notifies mutation listeners, then awaits an audit-log insert; no transaction wraps row creation and audit insertion. A late audit failure can therefore occur after the master row persists, matching the central BLOCKED reason.",
+      "proposed_status": "KEEP_BLOCKED",
+      "blocker": "The source-visible insert-before-audit ordering lacks a failure-injection witness and the current ledger keeps this key BLOCKED; no status change proposed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.sync",
+      "axis": "sync",
+      "current_status": "BLOCKED",
+      "source_reference": "lib/features/accounting/accounting_page_advanced.dart:249-257; lib/core/services/accounting_service_accounting_helpers.dart:3-31; docs/runtime-audit/OWNER_DECISIONS.md:185-198",
+      "verification_logic": "The UI routes accounting_branches to createSimpleMasterData, which inserts a master row and notifies mutation listeners. The central blocker records that audited full-store/snapshot source omits the accounting_branches family despite owner policy 06 requiring same-company sync. No authorized implementation or receiving sync payload for this row is evidenced here.",
+      "proposed_status": "KEEP_BLOCKED",
+      "blocker": "Current central status is BLOCKED by missing required master-data sync implementation evidence; preserve blocker and do not alter application code or central ledger.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
