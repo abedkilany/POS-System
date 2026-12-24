@@ -75,7 +75,8 @@ void main() {
       expect(saleRow.read<double>('paid_amount'), 0);
 
       final journal = await db.customSelect(
-        'SELECT je.id, je.reversed_entry_id, jl.account_id, jl.debit, jl.credit '
+        'SELECT je.id, je.reference_type, je.reference_id, '
+        'je.reversed_entry_id, jl.account_id, jl.debit, jl.credit '
         'FROM journal_entries je JOIN journal_lines jl ON jl.entry_id = je.id '
         "WHERE je.deleted_at = '' AND je.status IN ('posted', 'reversed') "
         "AND (je.reference_type = 'sale' AND je.reference_id = ? "
@@ -87,22 +88,40 @@ void main() {
         ],
       ).get();
       expect(journal, isNotEmpty);
-      final netByAccount = <String, (double, double)>{};
-      var grossDebit = 0.0;
-      var grossCredit = 0.0;
+      final receivables =
+          await AccountingService.resolveAccountRole('accounts_receivable');
+      final revenue =
+          await AccountingService.resolveAccountRole('sales_revenue');
+      final cogs = await AccountingService.resolveAccountRole('cogs');
+      final inventory =
+          await AccountingService.resolveAccountRole('inventory_merchandise');
+      final originalEntryId = journal
+          .singleWhere((row) => row.read<String>('reference_type') == 'sale')
+          .read<String>('id');
+      final originalByAccount = <String, (double, double)>{};
+      final reversalByAccount = <String, (double, double)>{};
       for (final row in journal) {
         final accountId = row.read<String>('account_id');
         final debit = row.read<double>('debit');
         final credit = row.read<double>('credit');
-        final current = netByAccount[accountId] ?? (0.0, 0.0);
-        netByAccount[accountId] = (current.$1 + debit, current.$2 + credit);
-        grossDebit += debit;
-        grossCredit += credit;
+        final target = row.read<String>('id') == originalEntryId
+            ? originalByAccount
+            : reversalByAccount;
+        final current = target[accountId] ?? (0.0, 0.0);
+        target[accountId] = (current.$1 + debit, current.$2 + credit);
       }
-      expect(grossDebit, greaterThan(0));
-      expect(grossDebit, grossCredit);
-      expect(netByAccount.values.every((value) =>
-          (value.$1 - value.$2).abs() < 0.000001), isTrue);
+      expect(originalByAccount, <String, (double, double)>{
+        receivables: (20, 0),
+        revenue: (0, 20),
+        cogs: (8, 0),
+        inventory: (0, 8),
+      });
+      expect(reversalByAccount, <String, (double, double)>{
+        receivables: (0, 20),
+        revenue: (20, 0),
+        cogs: (0, 8),
+        inventory: (8, 0),
+      });
     },
   );
 }

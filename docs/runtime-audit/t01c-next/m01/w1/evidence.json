@@ -464,7 +464,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_sale_cancel_calculation_test.dart",
       "selector": "sale cancellation preserves invoice amount and offsets its posted journal lines",
       "line": 19,
-      "reason": "Posts a two-unit sale at 10, confirms its 20 transaction/base amount survives cancellation, then independently aggregates original and reversal journal lines per account and asserts balanced gross totals and zero net for every account.",
+      "reason": "Posts a two-unit sale at 10 with 4 unit cost, confirms its 20 transaction/base amount survives cancellation, then independently asserts original AR debit/revenue credit 20 and COGS debit/inventory credit 8, with exact opposite values in the reversal journal.",
       "execution": "NOT_RUN"
     }
   ]
