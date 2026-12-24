@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "56eff222f4b79c9f424cf627eb7a9b8f7c6cf0f9",
+  "scope": "Current live M01-W3 SUP-004.invalid_boundary key only",
+  "bundle_summary": {
+    "keys": 1,
+    "proposed_static_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-004.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+        "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+        "line": 52
+      },
+      "source_reference": "lib/data/app_store_warehouse_cash_settlement.dart:68-145; lib/core/services/payment_voucher_service_methods_01.dart:159-190",
+      "verification_logic": "Drives the supplier subledger account-payment owner path with zero amount, unsupported account type, non-finite amount, and non-finite discount. Each call is expected to throw ArgumentError. A direct SQLite count of payment_vouchers for the supplier remains zero after all invalid calls. The same test later drives the valid payment path separately.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
