@@ -131,6 +131,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_startup_report_file_behavior_test.dart",
       "selector": "startup report save writes readable content to its returned file",
       "reason": "Uses a test-only path-provider seam to direct StartupTimingService.saveTextReport into an isolated temporary support directory, then independently opens the returned file and checks its path and report contents. The test is authored only; no report file was written during this audit and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-031.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_boundary_test.dart",
+      "selector": "Drive disconnect tolerates invalid schedule counts and clears auth",
+      "reason": "Uses an isolated M03 fixture with malformed/nonpositive persisted schedule counts and existing Drive credentials, invokes GoogleDriveBackupService.disconnect, then independently reloads settings. It asserts disconnect completes, disables backup, clears tokens/expiry, preserves client/folder configuration, and resolves invalid counts to defined defaults. The test remains unrun/NOT_RUN."
     }
   ]
 }
