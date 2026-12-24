@@ -68,6 +68,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "SAL-001.reversal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_cancel_calculation_test.dart",
+      "selector": "sale cancellation preserves invoice amount and offsets its posted journal lines",
+      "line": 19,
+      "reason": "Posts a $20 credit sale and cancels that stable sale ID, then verifies the cancelled sale retains invoice amount and exact original journal account amounts have linked opposite-sign reversal amounts for receivables, revenue, COGS and inventory. This asserts compensation and retained history for the posted sale.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "SAL-002.normal",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "holding a sale cart persists its item and empties the active cart",
