@@ -141,10 +141,10 @@
     },
     {
       "requirement_id": "CUS-003.sync",
-      "test_path": "test/runtime_audit_t01c_m01_w1_customer_sync_test.dart",
-      "selector": "customer create records one exact durable sync payload",
-      "line": 21,
-      "reason": "Creates a customer through the commerce catalog owner path, then independently queries SQLite for exactly one customer create sync event and decodes its payload to assert the same customer ID, normalized name, phone and address.",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
+      "selector": "customer delete confirmation updates durable identity and active lookup",
+      "line": 88,
+      "reason": "After the actual CustomersPage delete confirmation, independently queries SQLite for exactly one customer delete event and decodes its payload to assert the stable customer ID and nonempty deletedAt value. The durable row is also independently read as soft-deleted. This declaration is scoped to CUS-003 delete synchronization, not customer creation or replay.",
       "execution": "NOT_RUN"
     },
     {
