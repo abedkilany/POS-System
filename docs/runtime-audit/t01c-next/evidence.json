@@ -28611,9 +28611,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "ACC-005.invalid_boundary",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
       "selector": "account role rejects a blank account ID without changing its binding",
       "reason": "The W2-scoped test calls the accounting account-role owner API with whitespace as the account ID, expects ArgumentError, and independently rereads the prior accounts_receivable binding to verify it remains unchanged. This is a distinct invalid-input candidate; it is authored but not run.",
@@ -28643,9 +28643,9 @@
         "reason": "The actual accounting account-role owner API receives a whitespace-only account id and raises ArgumentError. A separate owner lookup confirms the existing accounts_receivable binding is unchanged after the rejected call.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "ACC-005.invalid_boundary",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
           "selector": "account role rejects a blank account ID without changing its binding",
           "reason": "The W2-scoped test calls the accounting account-role owner API with whitespace as the account ID, expects ArgumentError, and independently rereads the prior accounts_receivable binding to verify it remains unchanged. This is a distinct invalid-input candidate; it is authored but not run.",
@@ -28675,9 +28675,73 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
+      "requirement_id": "ACC-005.retry_idempotency",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
+      "selector": "replaying the same account role update retains one setting row",
+      "reason": "The W2-scoped test applies the same account-role intent twice, then reads the role setting directly from SQLite and asserts one row with the selected account ID. Candidate is authored but not run.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 44,
+      "assertions": [
+        {
+          "line": 41,
+          "expression": "expect(setting, hasLength(1))"
+        },
+        {
+          "line": 42,
+          "expression": "expect(setting.single.read<String>('account_id'), account.id)"
+        },
+        {
+          "line": 43,
+          "expression": "expect(await AccountingService.resolveAccountRole(role.key), account.id)"
+        }
+      ],
+      "declaration_sha256": "5625ea4207ac17c35458ad6a147da0c50a5683552e059149fe400bea80a72ce0",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The real account-role owner receives the identical role-to-account update twice. A direct SQLite query confirms exactly one setting row points to the chosen account, and the production role resolver returns that account id.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
+          "requirement_id": "ACC-005.retry_idempotency",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
+          "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
+          "selector": "replaying the same account role update retains one setting row",
+          "reason": "The W2-scoped test applies the same account-role intent twice, then reads the role setting directly from SQLite and asserts one row with the selected account ID. Candidate is authored but not run.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 44,
+          "assertions": [
+            {
+              "line": 41,
+              "expression": "expect(setting, hasLength(1))"
+            },
+            {
+              "line": 42,
+              "expression": "expect(setting.single.read<String>('account_id'), account.id)"
+            },
+            {
+              "line": 43,
+              "expression": "expect(await AccountingService.resolveAccountRole(role.key), account.id)"
+            }
+          ],
+          "declaration_sha256": "5625ea4207ac17c35458ad6a147da0c50a5683552e059149fe400bea80a72ce0",
+          "worker": "M01-W2"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "ACC-005.cross_module",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
       "selector": "receipt posting consumes the configured receivable account role",
       "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -28723,9 +28787,9 @@
         "reason": "The actual voucher service reads the configured receivables role through a valid open cash drawer. The exact receipt journal debits cash and credits the selected account by 23.45 with balanced totals.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "ACC-005.cross_module",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
           "selector": "receipt posting consumes the configured receivable account role",
           "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -28771,9 +28835,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "RPT-009.reversal",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
       "selector": "supplier aging preserves a payable until its reversal date",
       "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
@@ -28790,9 +28854,9 @@
         "reason": "The indexed historical cutoff is contradicted by supplierAgingReport: the SQL filters the original row when any posted reversal exists without comparing its date to the cutoff. The existing assertion cannot support historical preservation.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "RPT-009.reversal",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
           "selector": "supplier aging preserves a payable until its reversal date",
           "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
@@ -28809,9 +28873,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "RPT-009.calculation",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
@@ -28865,9 +28929,9 @@
         "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "RPT-009.calculation",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
           "selector": "supplier aging allocates a later payment FIFO across open purchases",
           "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
@@ -28921,9 +28985,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "RPT-009.cross_module",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
       "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
       "reason": "The test creates a credit purchase through store.commerce.createPurchase, applies a supplier payment through PaymentVoucherService.createPayment with an allocation to that purchase, then checks the report output for the purchase ID, original amount 60, open amount 40, and supplier total 40. This observes the commerce purchase and voucher posting paths feeding supplier aging.",
@@ -28973,9 +29037,9 @@
         "reason": "The actual received credit purchase of five times twelve posts the supplier payable. The real allocated supplier voucher consumes 20, and the accounting aging report reports the original purchase ID and exact remaining 40.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "RPT-009.cross_module",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
           "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
           "reason": "The test creates a credit purchase through store.commerce.createPurchase, applies a supplier payment through PaymentVoucherService.createPayment with an allocation to that purchase, then checks the report output for the purchase ID, original amount 60, open amount 40, and supplier total 40. This observes the commerce purchase and voucher posting paths feeding supplier aging.",
@@ -29025,9 +29089,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "RPT-009.physical_reads_writes",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
@@ -29081,9 +29145,9 @@
         "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "RPT-009.physical_reads_writes",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
           "selector": "supplier aging allocates a later payment FIFO across open purchases",
           "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
@@ -29137,9 +29201,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "RPT-009.normal",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
@@ -29193,9 +29257,9 @@
         "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "RPT-009.normal",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
           "selector": "supplier aging allocates a later payment FIFO across open purchases",
           "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
@@ -29249,9 +29313,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "PUR-011.normal",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "purchase return cash refund settles the supplier refund entitlement",
       "reason": "The test creates a purchase and return through the commerce owner path, then refunds the exact 6 cash entitlement. It observes the first refund and confirms the repeated intent returns the same amount.",
@@ -29301,9 +29365,9 @@
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "PUR-011.normal",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "purchase return cash refund settles the supplier refund entitlement",
           "reason": "The test creates a purchase and return through the commerce owner path, then refunds the exact 6 cash entitlement. It observes the first refund and confirms the repeated intent returns the same amount.",
@@ -29353,9 +29417,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "PUR-011.permissions",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "cash page disables supplier return refund without payment grant",
       "reason": "The widget test opens the cash refund flow under an actor without the payment grant and asserts the supplier-return refund action is disabled. This claim is scoped to that exact UI action and restricted actor scenario.",
@@ -29401,9 +29465,9 @@
         "reason": "The W02 candidate exercises collecting cash on a purchase return (PUR-012) and does not evidence the scoped supplier-overpayment refund operation.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "PUR-011.permissions",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "cash page disables supplier return refund without payment grant",
           "reason": "The widget test opens the cash refund flow under an actor without the payment grant and asserts the supplier-return refund action is disabled. This claim is scoped to that exact UI action and restricted actor scenario.",
@@ -29449,9 +29513,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "PUR-011.retry_idempotency",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "purchase return cash refund settles the supplier refund entitlement",
       "reason": "The test replays the same purchase-return refund with the same idempotency key, then independently reads SQLite and asserts one supplier-refund ledger row and one posted refund journal entry.",
@@ -29501,9 +29565,9 @@
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "PUR-011.retry_idempotency",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "purchase return cash refund settles the supplier refund entitlement",
           "reason": "The test replays the same purchase-return refund with the same idempotency key, then independently reads SQLite and asserts one supplier-refund ledger row and one posted refund journal entry.",
@@ -29553,9 +29617,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "PUR-011.physical_reads_writes",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "purchase return cash refund settles the supplier refund entitlement",
       "reason": "After the owner-path refund, the test reads the cash ledger amount and sync status from SQLite and counts the matching posted journal entry, asserting 6 and one respectively.",
@@ -29605,9 +29669,9 @@
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "PUR-011.physical_reads_writes",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "purchase return cash refund settles the supplier refund entitlement",
           "reason": "After the owner-path refund, the test reads the cash ledger amount and sync status from SQLite and counts the matching posted journal entry, asserting 6 and one respectively.",
@@ -29657,9 +29721,9 @@
     },
     {
       "manager": "M01",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "requirement_id": "PUR-011.sync",
-      "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "purchase return cash refund settles the supplier refund entitlement",
       "reason": "The test independently reads the created supplier-refund cash-ledger row and asserts sync_status is pending for the refund event.",
@@ -29709,9 +29773,9 @@
         "reason": "The W02 candidate exercises collecting cash on a purchase return (PUR-012) and does not evidence the scoped supplier-overpayment refund operation.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "requirement_id": "PUR-011.sync",
-          "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+          "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "purchase return cash refund settles the supplier refund entitlement",
           "reason": "The test independently reads the created supplier-refund cash-ledger row and asserts sync_status is pending for the refund event.",
@@ -36765,9 +36829,9 @@
     },
     {
       "manager": "M02",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "requirement_id": "SET-013.retry_idempotency",
-      "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
       "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
       "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -36797,9 +36861,9 @@
         "reason": "The real shortcut owner saves the identical searchProduct to F6 setting twice. The persisted preference string is identical after both writes, and the production shortcut loader resolves the exact F6 binding.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "requirement_id": "SET-013.retry_idempotency",
-          "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
           "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
           "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -36829,9 +36893,9 @@
     },
     {
       "manager": "M02",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "requirement_id": "INV-008.invalid_boundary",
-      "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
       "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
       "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
@@ -36869,9 +36933,9 @@
         "reason": "The real inventory path seeds an active batch, then submits unsupported status recalled for that existing batch. It asserts the specific domain rejection and independently verifies SQLite status/version and status-envelope count remain unchanged.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "requirement_id": "INV-008.invalid_boundary",
-          "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
           "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
           "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
@@ -36909,9 +36973,9 @@
     },
     {
       "manager": "M02",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "requirement_id": "INV-008.normal",
-      "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
       "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
       "reason": "Creates a real active batch through stock adjustment, sets its supported status to blocked, then reads the durable status/version and matching in-memory status envelope by batch identity.",
@@ -36949,9 +37013,9 @@
         "reason": "The real inventory path seeds an active expiry batch, changes its supported status to blocked, and independently verifies the durable status plus version increment and the matching in-memory sync envelope identity and payload.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "requirement_id": "INV-008.normal",
-          "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
           "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
           "reason": "Creates a real active batch through stock adjustment, sets its supported status to blocked, then reads the durable status/version and matching in-memory status envelope by batch identity.",
@@ -36989,9 +37053,65 @@
     },
     {
       "manager": "M02",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
+      "requirement_id": "INV-008.restart",
+      "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
+      "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
+      "reason": "Creates and blocks a real batch through the owner, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and independently reads the same batch status from SQLite.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 56,
+      "assertions": [
+        {
+          "line": 41,
+          "expression": "expect(status.sqliteFoundationReady, isTrue)"
+        },
+        {
+          "line": 55,
+          "expression": "expect(persisted.read<String>('status'), 'blocked')"
+        }
+      ],
+      "declaration_sha256": "36d62f68a978e7ae07d3340c177c56a9011dacce6bcfa8fd467ece746b871c78",
+      "worker": "M02-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "After the real batch status changes to blocked, the test shuts down the original SQLite/AppStore and initializes a fresh AppStore from the validated SQLite store. An independent query against the reopened database finds the same batch id with status blocked.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
+          "requirement_id": "INV-008.restart",
+          "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
+          "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
+          "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
+          "reason": "Creates and blocks a real batch through the owner, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and independently reads the same batch status from SQLite.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 56,
+          "assertions": [
+            {
+              "line": 41,
+              "expression": "expect(status.sqliteFoundationReady, isTrue)"
+            },
+            {
+              "line": 55,
+              "expression": "expect(persisted.read<String>('status'), 'blocked')"
+            }
+          ],
+          "declaration_sha256": "36d62f68a978e7ae07d3340c177c56a9011dacce6bcfa8fd467ece746b871c78",
+          "worker": "M02-W3"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "requirement_id": "MFG-005.concurrency",
-      "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
       "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
       "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -37029,9 +37149,9 @@
         "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "requirement_id": "MFG-005.concurrency",
-          "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
           "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
           "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -37069,9 +37189,9 @@
     },
     {
       "manager": "M02",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "requirement_id": "SET-013.restart",
-      "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
       "selector": "M02-W3 edited sale shortcut survives a fresh local store",
       "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -37101,9 +37221,9 @@
         "reason": "The shortcuts owner saves searchProduct as F6 instead of its default F2. Local persistence reset clears the runtime mirror and closes SQLite; a fresh AppStore reopens the same validated file and the shortcut loader returns F6.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "requirement_id": "SET-013.restart",
-          "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+          "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
           "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
           "selector": "M02-W3 edited sale shortcut survives a fresh local store",
           "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -37133,9 +37253,9 @@
     },
     {
       "manager": "M03",
-      "head": "756aec158a214dc79241605545d6c5b0852d1e29",
+      "head": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
       "requirement_id": "AUX-051.cross_module",
-      "witness_ref": "756aec158a214dc79241605545d6c5b0852d1e29",
+      "witness_ref": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
       "selector": "assistant PDF export writes a PDF to the selected report file",
       "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified.",
@@ -37177,9 +37297,9 @@
         "reason": "The corrected picker lets the production path write the actual PDF, and the filename, requested extension and file framing are observed. A decoded report-to-file content oracle is still needed.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "756aec158a214dc79241605545d6c5b0852d1e29",
+          "head": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
           "requirement_id": "AUX-051.cross_module",
-          "witness_ref": "756aec158a214dc79241605545d6c5b0852d1e29",
+          "witness_ref": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
           "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
           "selector": "assistant PDF export writes a PDF to the selected report file",
           "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified.",
@@ -37217,6 +37337,54 @@
           "declaration_sha256": "e6f2db9bc7ab0242637071ae5f53a7cfe7481d74a6c161542d4adb054d515393",
           "worker": "M03-W1"
         }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
+      "requirement_id": "AUX-051.normal",
+      "witness_ref": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
+      "selector": "assistant PDF export writes a PDF to the selected report file",
+      "reason": "Drives the owning assistant PDF export service with a populated report fixture through the selected-file path and asserts a completed PDF artifact with a valid header and EOF marker.",
+      "structural_issues": [
+        "CLAIM_OUTSIDE_WORKER_ASSIGNMENT"
+      ],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 36,
+      "end_line": 86,
+      "assertions": [
+        {
+          "line": 74,
+          "expression": "expect(picker.requestedNames, ['sales-summary.pdf'])"
+        },
+        {
+          "line": 75,
+          "expression": "expect(picker.requestedExtensions, [['pdf']])"
+        },
+        {
+          "line": 76,
+          "expression": "expect(await output.exists(), isTrue)"
+        },
+        {
+          "line": 78,
+          "expression": "expect(bytes.length, greaterThan(1000))"
+        },
+        {
+          "line": 80,
+          "expression": "expect(pdf, startsWith('%PDF-'))"
+        },
+        {
+          "line": 81,
+          "expression": "expect(pdf.trimRight(), endsWith('%%EOF'))"
+        }
+      ],
+      "declaration_sha256": "e6f2db9bc7ab0242637071ae5f53a7cfe7481d74a6c161542d4adb054d515393",
+      "worker": "M03-W1",
+      "architect_review": {
+        "status": "REJECTED",
+        "reason": "This pair is outside the frozen worker gap assignment. Preserve previous independent status and evidence."
       }
     },
     {
@@ -54622,14 +54790,48 @@
         "worker": "M01-W1"
       }
     },
+    "ACC-005.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real account-role owner receives the identical role-to-account update twice. A direct SQLite query confirms exactly one setting row points to the chosen account, and the production role resolver returns that account id.",
+      "case": {
+        "manager": "M01",
+        "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
+        "requirement_id": "ACC-005.retry_idempotency",
+        "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
+        "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
+        "selector": "replaying the same account role update retains one setting row",
+        "reason": "The W2-scoped test applies the same account-role intent twice, then reads the role setting directly from SQLite and asserts one row with the selected account ID. Candidate is authored but not run.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 44,
+        "assertions": [
+          {
+            "line": 41,
+            "expression": "expect(setting, hasLength(1))"
+          },
+          {
+            "line": 42,
+            "expression": "expect(setting.single.read<String>('account_id'), account.id)"
+          },
+          {
+            "line": 43,
+            "expression": "expect(await AccountingService.resolveAccountRole(role.key), account.id)"
+          }
+        ],
+        "declaration_sha256": "5625ea4207ac17c35458ad6a147da0c50a5683552e059149fe400bea80a72ce0",
+        "worker": "M01-W2"
+      }
+    },
     "ACC-005.cross_module": {
       "status": "ACCEPTED_NOT_RUN",
       "reason": "The actual voucher service reads the configured receivables role through a valid open cash drawer. The exact receipt journal debits cash and credits the selected account by 23.45 with balanced totals.",
       "case": {
         "manager": "M01",
-        "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "requirement_id": "ACC-005.cross_module",
-        "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
         "selector": "receipt posting consumes the configured receivable account role",
         "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -54677,9 +54879,9 @@
       "reason": "The indexed historical cutoff is contradicted by supplierAgingReport: the SQL filters the original row when any posted reversal exists without comparing its date to the cutoff. The existing assertion cannot support historical preservation.",
       "case": {
         "manager": "M01",
-        "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "requirement_id": "RPT-009.reversal",
-        "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
         "selector": "supplier aging preserves a payable until its reversal date",
         "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
@@ -54698,9 +54900,9 @@
       "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
       "case": {
         "manager": "M01",
-        "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "requirement_id": "RPT-009.calculation",
-        "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
         "selector": "supplier aging allocates a later payment FIFO across open purchases",
         "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
@@ -54756,9 +54958,9 @@
       "reason": "The actual received credit purchase of five times twelve posts the supplier payable. The real allocated supplier voucher consumes 20, and the accounting aging report reports the original purchase ID and exact remaining 40.",
       "case": {
         "manager": "M01",
-        "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "requirement_id": "RPT-009.cross_module",
-        "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
         "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
         "reason": "The test creates a credit purchase through store.commerce.createPurchase, applies a supplier payment through PaymentVoucherService.createPayment with an allocation to that purchase, then checks the report output for the purchase ID, original amount 60, open amount 40, and supplier total 40. This observes the commerce purchase and voucher posting paths feeding supplier aging.",
@@ -54810,9 +55012,9 @@
       "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
       "case": {
         "manager": "M01",
-        "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "requirement_id": "RPT-009.physical_reads_writes",
-        "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
         "selector": "supplier aging allocates a later payment FIFO across open purchases",
         "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
@@ -54868,9 +55070,9 @@
       "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
       "case": {
         "manager": "M01",
-        "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "requirement_id": "RPT-009.normal",
-        "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
         "selector": "supplier aging allocates a later payment FIFO across open purchases",
         "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
@@ -55043,9 +55245,9 @@
       "reason": "The W02 candidate exercises collecting cash on a purchase return (PUR-012) and does not evidence the scoped supplier-overpayment refund operation.",
       "case": {
         "manager": "M01",
-        "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "requirement_id": "PUR-011.sync",
-        "witness_ref": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+        "witness_ref": "136037149d0efebd3bb8d61d4649a9492996f6e2",
         "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
         "selector": "purchase return cash refund settles the supplier refund entitlement",
         "reason": "The test independently reads the created supplier-refund cash-ledger row and asserts sync_status is pending for the refund event.",
@@ -58321,9 +58523,9 @@
       "reason": "The real shortcut owner saves the identical searchProduct to F6 setting twice. The persisted preference string is identical after both writes, and the production shortcut loader resolves the exact F6 binding.",
       "case": {
         "manager": "M02",
-        "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "requirement_id": "SET-013.retry_idempotency",
-        "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
         "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
         "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -58355,9 +58557,9 @@
       "reason": "The real inventory path seeds an active batch, then submits unsupported status recalled for that existing batch. It asserts the specific domain rejection and independently verifies SQLite status/version and status-envelope count remain unchanged.",
       "case": {
         "manager": "M02",
-        "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "requirement_id": "INV-008.invalid_boundary",
-        "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
         "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
         "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
@@ -58397,9 +58599,9 @@
       "reason": "The real inventory path seeds an active expiry batch, changes its supported status to blocked, and independently verifies the durable status plus version increment and the matching in-memory sync envelope identity and payload.",
       "case": {
         "manager": "M02",
-        "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "requirement_id": "INV-008.normal",
-        "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
         "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
         "reason": "Creates a real active batch through stock adjustment, sets its supported status to blocked, then reads the durable status/version and matching in-memory status envelope by batch identity.",
@@ -58434,14 +58636,44 @@
         "worker": "M02-W3"
       }
     },
+    "INV-008.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the real batch status changes to blocked, the test shuts down the original SQLite/AppStore and initializes a fresh AppStore from the validated SQLite store. An independent query against the reopened database finds the same batch id with status blocked.",
+      "case": {
+        "manager": "M02",
+        "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
+        "requirement_id": "INV-008.restart",
+        "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
+        "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
+        "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
+        "reason": "Creates and blocks a real batch through the owner, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and independently reads the same batch status from SQLite.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 56,
+        "assertions": [
+          {
+            "line": 41,
+            "expression": "expect(status.sqliteFoundationReady, isTrue)"
+          },
+          {
+            "line": 55,
+            "expression": "expect(persisted.read<String>('status'), 'blocked')"
+          }
+        ],
+        "declaration_sha256": "36d62f68a978e7ae07d3340c177c56a9011dacce6bcfa8fd467ece746b871c78",
+        "worker": "M02-W3"
+      }
+    },
     "MFG-005.concurrency": {
       "status": "ACCEPTED_NOT_RUN",
       "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
       "case": {
         "manager": "M02",
-        "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "requirement_id": "MFG-005.concurrency",
-        "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
         "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
         "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -58481,9 +58713,9 @@
       "reason": "The shortcuts owner saves searchProduct as F6 instead of its default F2. Local persistence reset clears the runtime mirror and closes SQLite; a fresh AppStore reopens the same validated file and the shortcut loader returns F6.",
       "case": {
         "manager": "M02",
-        "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "requirement_id": "SET-013.restart",
-        "witness_ref": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+        "witness_ref": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
         "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
         "selector": "M02-W3 edited sale shortcut survives a fresh local store",
         "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -58515,9 +58747,9 @@
       "reason": "The corrected picker lets the production path write the actual PDF, and the filename, requested extension and file framing are observed. A decoded report-to-file content oracle is still needed.",
       "case": {
         "manager": "M03",
-        "head": "756aec158a214dc79241605545d6c5b0852d1e29",
+        "head": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
         "requirement_id": "AUX-051.cross_module",
-        "witness_ref": "756aec158a214dc79241605545d6c5b0852d1e29",
+        "witness_ref": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
         "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
         "selector": "assistant PDF export writes a PDF to the selected report file",
         "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified.",
@@ -64762,7 +64994,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
       "selector": "account role rejects a blank account ID without changing its binding",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "line": 10,
       "sha256": "d67e8953f024adc9e1da8e2480c409a42dc28e1178b171600a23e126908bada5",
       "is_accepted_support": false
@@ -64770,15 +65002,23 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
       "selector": "receipt posting consumes the configured receivable account role",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "line": 12,
       "sha256": "ba57ffbbd9a2e94a15e69362d00c90f2bf21610a681056b872280c53334d3d9a",
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
+      "selector": "replaying the same account role update retains one setting row",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
+      "line": 12,
+      "sha256": "5625ea4207ac17c35458ad6a147da0c50a5683552e059149fe400bea80a72ce0",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "line": 13,
       "sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
       "is_accepted_support": true
@@ -64786,7 +65026,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
       "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
-      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
+      "head": "136037149d0efebd3bb8d61d4649a9492996f6e2",
       "line": 15,
       "sha256": "0294f7225c49fdc731f57e9618e69c127362fbaaf6ea0244816fadf8b68c499e",
       "is_accepted_support": true
@@ -65010,7 +65250,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
       "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "line": 11,
       "sha256": "4462e8e0f7433d1d7e63919e22cf7d3bfd920e66dc4fa5d1be0fd40fc096d931",
       "is_accepted_support": true
@@ -65018,15 +65258,23 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
       "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "line": 10,
       "sha256": "06bf3417be16f4ecb01c8970f7948e911e9dafcbb189ebefbd87b7f896796f81",
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
+      "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
+      "line": 12,
+      "sha256": "36d62f68a978e7ae07d3340c177c56a9011dacce6bcfa8fd467ece746b871c78",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
       "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "line": 16,
       "sha256": "7a8015c1e0fa171602526d007a7c334f8804dddd0e866237347883080ac7482c",
       "is_accepted_support": true
@@ -65034,7 +65282,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
       "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "line": 10,
       "sha256": "b11a292678694a47d75f783fc03de6f96f5abefe88fb76b1b3ebda5a549c7b97",
       "is_accepted_support": true
@@ -65042,7 +65290,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
       "selector": "M02-W3 edited sale shortcut survives a fresh local store",
-      "head": "060d842a2ba1e63d2a89073ce2e32227c3e508b9",
+      "head": "91022291228b65ddac3ce0d8a42c54e138e6b9db",
       "line": 12,
       "sha256": "766929166192ffd804bf8ec2ba3a380822de1de7801cbcc6c3b328b95ee7f1f9",
       "is_accepted_support": true
@@ -65050,7 +65298,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
       "selector": "assistant PDF export writes a PDF to the selected report file",
-      "head": "756aec158a214dc79241605545d6c5b0852d1e29",
+      "head": "ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba",
       "line": 36,
       "sha256": "e6f2db9bc7ab0242637071ae5f53a7cfe7481d74a6c161542d4adb054d515393",
       "is_accepted_support": false
