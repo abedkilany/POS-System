@@ -8,7 +8,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "line": 34,
-      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1\u201330 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
       "execution": "NOT_RUN"
     },
     {
@@ -16,7 +16,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "line": 34,
-      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1\u201330 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
       "execution": "NOT_RUN"
     },
     {
@@ -24,7 +24,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "line": 34,
-      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1\u201330 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
       "execution": "NOT_RUN"
     },
     {
