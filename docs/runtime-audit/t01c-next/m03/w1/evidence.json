@@ -215,6 +215,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
       "selector": "repeating MainShell refresh preserves product cardinality",
       "reason": "The test repeats the exact MainShell refresh intent twice against one externally changed product row, then checks the refreshed catalog remains a single row with the same value and independently confirms SQLite cardinality remains one. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-055.cross_module",
+      "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+      "selector": "main shell refresh reloads externally changed store data",
+      "reason": "The MainShell refresh trigger reloads the externally changed SQLite products row into the receiving AppStore catalog; the test asserts the exact product value at both the persistence layer and catalog consumer. Execution remains NOT_RUN."
     }
   ]
 }
