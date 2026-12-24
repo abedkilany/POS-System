@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "68c61fb",
+  "scope": "SAL-014 quick-product grid edit/save/use source-only review across eight axes",
+  "bundle_summary": {
+    "keys": 8,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-014.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_quick_products.dart:5-29,120-165,202-240,294-340; lib/features/sales/sales_page_desktop_layout.dart:138-158; lib/features/sales/sales_page.dart:113-119,244",
+      "verification_logic": "Quick-grid edit mode exposes configure/add/remove/reorder actions, and save serializes the current page/slot list to local storage. Outside edit mode, a populated tile calls _addProduct with its product. No owner-lane witness was used to drive the exact edit/save path and assert the resulting configuration and tile behavior.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact owner-lane behavioral witness for configure/save and tile-use result.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_quick_products.dart:5-29,120-165,202-240,294-340; lib/features/sales/sales_page_desktop_layout.dart:138-158; lib/features/sales/sales_page.dart:113-119,244",
+      "verification_logic": "Loading reads the stored quick-page JSON; non-list payloads return, decode errors clear the in-memory pages, and preferences default/clamp values. No owner-lane witness exercises malformed storage or boundary page/slot values and asserts the defined fallback while preserving unrelated data.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No owner-lane malformed-storage/boundary behavior witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_quick_products.dart:5-29,120-165,202-240,294-340; lib/features/sales/sales_page_desktop_layout.dart:138-158; lib/features/sales/sales_page.dart:113-119,244",
+      "verification_logic": "The edit-layout and tile configuration controls are shown from UI edit mode; the inspected quick-grid source contains no explicit permission check at these callbacks. No owner-lane actor test establishes which roles may configure or use these actions; do not infer permission intent from UI visibility alone.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact actor permission witness; source alone does not establish intent or role outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_quick_products.dart:5-29,120-165,202-240,294-340; lib/features/sales/sales_page_desktop_layout.dart:138-158; lib/features/sales/sales_page.dart:113-119,244",
+      "verification_logic": "Configuration saves the encoded pages under sale_quick_product_pages_v1 via LocalDatabaseService.setString, while tile size and panel fraction use separate scalar keys. No owner-lane witness independently reads persisted values after each edit action or proves unrelated preference keys are unchanged.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No independent persisted-preference observation for the exact save action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_quick_products.dart:5-29,120-165,202-240,294-340; lib/features/sales/sales_page_desktop_layout.dart:138-158; lib/features/sales/sales_page.dart:113-119,244",
+      "verification_logic": "Outside edit mode a configured tile calls _addProduct(product!), connecting the grid selection to the active sales cart. Source shows the call edge, but no owner-lane test asserts the resulting cart line/product/quantity for the configured tile.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No cart consumer assertion for the configured product tile.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_quick_products.dart:5-29,120-165,202-240,294-340; lib/features/sales/sales_page_desktop_layout.dart:138-158; lib/features/sales/sales_page.dart:113-119,244",
+      "verification_logic": "Save serializes the page list and writes the preference key; no same-intent save replay is observed for stable configuration identity, and no duplicate tile/cardinality invariant is tested by an owner-lane witness.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No same-intent replay/cardinality witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_quick_products.dart:5-29,120-165,202-240,294-340; lib/features/sales/sales_page_desktop_layout.dart:138-158; lib/features/sales/sales_page.dart:113-119,244",
+      "verification_logic": "Grid save calls are launched unawaited from multiple edit mutations and no in-flight lock is visible in the inspected code. No owner-lane witness overlaps saves/reorders and verifies that the final persisted layout matches the latest intended state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No overlapping save/reorder test of last-write or stale-write invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_quick_products.dart:5-29,120-165,202-240,294-340; lib/features/sales/sales_page_desktop_layout.dart:138-158; lib/features/sales/sales_page.dart:113-119,244",
+      "verification_logic": "The widget loads the same local preference key during initialization; no owner-lane witness closes/reopens the app/store and confirms saved page order, slot identity and labels are restored after restart.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No restart observation of saved layout identity/order.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
