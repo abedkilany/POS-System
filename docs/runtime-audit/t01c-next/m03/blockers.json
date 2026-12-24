@@ -47,5 +47,12 @@
     "status": "BLOCKED",
     "reason": "The widget action constructs AssistantProviderTransport internally and exposes no transport injection seam, so a deterministic successful provider response cannot be driven through the owning UI without production changes. The current path also uses models.first without an empty-list guard; the existing source-contract suite expects a guard that is absent. Provider network access is not a valid substitute for deterministic evidence.",
     "sources": ["lib/features/assistant/assistant_provider_settings_page.dart#L204-L245", "lib/features/assistant/assistant_provider_transport.dart#L11-L15", "test/runtime_audit_assistant_settings_export_test.dart#L116-L135"]
+  },
+  {
+    "id": "M03-LAN-REVOCATION-SCOPE",
+    "requirement_ids": ["SYS-044.permissions"],
+    "status": "BLOCKED",
+    "reason": "The client wipe trigger trusts a response containing wipeRequired=true or action=wipe_local_data without validating an echoed store, branch, or device scope against the local identity. The ACK is then constructed from the local identity and the local reset runs with permission enforcement disabled. The isolated route witness confirms the trigger and reset but cannot establish authorization and tenant/device scoping. Owner review or an application-side scope check is needed before this permission pair can close.",
+    "sources": ["lib/core/services/lan_sync_service_io_methods_03.dart#L176-L197", "lib/core/services/lan_sync_service_io_methods_03.dart#L209-L226"]
   }
 ]
