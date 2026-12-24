@@ -261,4 +261,89 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'cash reversal failure rolls back ledger journal and balance together',
+    (tester) async {
+      final setup = await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        final db = SqliteMigrationManager.database!;
+        final deviceId = ready.runtime.identity.deviceId;
+        final branchId = ready.runtime.identity.branchId;
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id, code, name, type, account_id, current_balance, created_at,
+             updated_at, store_id, branch_id, device_id)
+          VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 50, ?, ?, ?, ?, ?)
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-cash-reversal-atomic-location'),
+          const Variable<String>('M01-W1-CASH-REVERSAL-ATOMIC'),
+          const Variable<String>('M01 W1 atomicity drawer'),
+          const Variable<String>('2042-03-06T10:00:00.000Z'),
+          const Variable<String>('2042-03-06T11:00:00.000Z'),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+        ]);
+        final deposit = await CashOperationService(
+          db,
+          authorization: TestBusinessSessionContext(),
+        ).deposit(
+          cashLocationId: 'm01-w1-cash-reversal-atomic-location',
+          amount: 12,
+          counterpartAccountId: 'acc_owner_capital',
+          deviceId: deviceId,
+          branchId: branchId,
+          storeId: ready.runtime.identity.storeId,
+          idempotencyKey: 'm01-w1-cash-history-atomicity',
+        );
+        await db.customStatement('''
+          CREATE TRIGGER m01_fail_cash_reversal
+          BEFORE UPDATE OF status ON cash_operations
+          WHEN NEW.status = 'reversed'
+          BEGIN
+            SELECT RAISE(ABORT, 'fixture reversal failure');
+          END
+          ''');
+        return (db: db, operationId: deposit.id);
+      });
+      expect(setup, isNotNull);
+      final fixture = setup!;
+
+      await expectLater(
+        CashReversalService(fixture.db).reverseReference(
+          referenceType: 'cash_deposit',
+          referenceId: fixture.operationId,
+          reason: 'Cash history reversal',
+        ),
+        throwsA(anything),
+      );
+      final operation = await fixture.db.customSelect(
+        'SELECT status FROM cash_operations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(fixture.operationId)],
+      ).getSingle();
+      expect(operation.read<String>('status'), 'posted');
+      final movements = await fixture.db.customSelect(
+        "SELECT direction, amount, reversal_of_id FROM cash_ledger_transactions WHERE reference_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(fixture.operationId)],
+      ).get();
+      expect(movements, hasLength(1));
+      expect(movements.single.read<String>('direction'), 'in');
+      expect(movements.single.read<double>('amount'), 12);
+      expect(movements.single.read<String>('reversal_of_id'), '');
+      final journal = await fixture.db.customSelect(
+        "SELECT status FROM journal_entries WHERE reference_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(fixture.operationId)],
+      ).get();
+      expect(journal.map((row) => row.read<String>('status')).toSet(),
+          <String>{'posted'});
+      final location = await fixture.db.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-cash-reversal-atomic-location'),
+        ],
+      ).getSingle();
+      expect(location.read<double>('current_balance'), 62);
+    },
+  );
 }
