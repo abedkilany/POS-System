@@ -44,6 +44,13 @@
       "execution": "NOT_RUN",
       "worker_status_claim": "NONE",
       "note": "Removed from active M02-W1 worker manifest after central acceptance."
+    },
+    {
+      "requirement_id": "INV-032.restart",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from active M02-W1 worker manifest after central acceptance based on existing W12 restart witness."
     }
   ]
 }
