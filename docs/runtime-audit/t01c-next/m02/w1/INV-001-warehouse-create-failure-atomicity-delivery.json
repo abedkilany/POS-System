@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Warehouse creation duplicate submission boundary",
     "bundle_size": 1,
-    "current_status_counts": {"PARTIAL": 1},
-    "evidence_update": "current lane test proves duplicate submission rejects without adding another durable row or sync event",
+    "current_status_counts": {
+      "PARTIAL": 1
+    },
+    "evidence_update": "warehouse replay witness and create implementation blobs match recorded W1 base and current tree; persistence-failure and concurrency gaps remain",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -23,10 +25,12 @@
         "line_start": 32,
         "line_end": 60
       },
-      "source_reference": ["lib/data/app_store_warehouse_cash.dart:14-59"],
+      "source_reference": [
+        "lib/data/app_store_warehouse_cash.dart:14-59"
+      ],
       "verification_logic": "The test successfully creates one warehouse, retries the same name/code request and expects ArgumentError, then independently reads durable warehouse rows and sync_events. It asserts exactly one row retains the original ID and code and exactly one create event exists for that ID.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "This covers duplicate replay rejection before a second mutation and independently verifies durable state and sync count. It does not inject a persistence failure after the live projection is updated or exercise concurrent competing requests, so it does not establish full failure atomicity.",
+      "blocker": "The witness test and warehouse-create implementation have exact blob matches with the recorded W1 base and current W1 tree. It covers duplicate replay rejection before a second mutation and independently verifies durable state and sync count. It does not inject persistence failure after live projection mutation or exercise concurrent competing requests; retain PARTIAL.",
       "execution": "NOT_RUN"
     }
   ]
