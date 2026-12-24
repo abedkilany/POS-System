@@ -1,0 +1,83 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-BAR-003-005",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "bdbe47b188d31268cfb67cb27f0877520f546ae3",
+  "bundle_summary": {
+    "component": "Product barcode generation and editor access",
+    "bundle_size": 3,
+    "current_status_counts": {
+      "PARTIAL": 3
+    },
+    "evidence_update": "exact witness source revision and per-axis assertion limits mapped",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "BAR-003.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w10_barcode_test.dart",
+        "selector": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+        "line_start": 79,
+        "line_end": 140,
+        "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
+        "source_branch": "audit/t01c/m02/w10"
+      },
+      "source_reference": [
+        "lib/features/barcode/barcode_labels_page.dart:138-159",
+        "lib/data/app_store_catalog_parties_expenses.dart:78-130",
+        "test/runtime_audit_w10_barcode_test.dart:79-140"
+      ],
+      "verification_logic": "Drives the confirmation dialog for missing-barcode generation; checks generated 13-digit EAN check-digit arithmetic, existing and deleted product exclusions, independent SQLite product barcode, product sync change, and sale barcode lookup. This is direct page-to-catalog-to-storage/consumer evidence for this bounded generation route.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The test is on frozen W10 source branch, not current W1. This covers batch missing-barcode generation, not the individual editor barcode routes or their concurrency/failure behavior.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "BAR-004.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w10_barcode_test.dart",
+        "selector": "product editor entry is disabled without product management permission",
+        "line_start": 230,
+        "line_end": 249,
+        "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
+        "source_branch": "audit/t01c/m02/w10"
+      },
+      "source_reference": [
+        "lib/features/products/products_page_methods_03.dart:85-105",
+        "test/runtime_audit_w10_barcode_test.dart:230-249"
+      ],
+      "verification_logic": "With a session lacking product-management permission, pumps ProductsPage and checks the product-editor Add action has no handler. This blocks access to the parent editor route that contains the individual barcode generator.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Does not enter the product editor or assert the individual barcode-generation handler is denied through base, extra-unit, and purchase quick-form routes; keep PARTIAL.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "BAR-005.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w10_barcode_test.dart",
+        "selector": "product editor entry is disabled without product management permission",
+        "line_start": 230,
+        "line_end": 249,
+        "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
+        "source_branch": "audit/t01c/m02/w10"
+      },
+      "source_reference": [
+        "lib/features/products/products_page_methods_03.dart:75-82",
+        "lib/features/products/products_page_methods_01.dart:178-248",
+        "test/runtime_audit_w10_barcode_test.dart:230-249"
+      ],
+      "verification_logic": "With a session lacking product-management permission, checks the product-editor Add action is disabled. This demonstrates the parent editor route cannot be opened from this ProductsPage entry.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Does not directly invoke or assert a denied copy-to-clipboard callback through the editor, nor cover every documented route; keep PARTIAL.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
