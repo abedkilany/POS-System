@@ -152,5 +152,12 @@
     "selector": "reversing supplier on-account payment preserves linked history",
     "reason": "The witness posts one supplier on-account voucher with a 23.40 payment and 1.60 discount, then reverses it through PaymentVoucherService. It verifies the source voucher remains as reversed with the recorded reason, the original supplier-ledger debit of 25.00 is preserved alongside one linked paymentReversal credit of 25.00, and the posted reversal journal points to the original payment journal. A repeated reversal returns false and leaves exactly those two supplier movements and two linked journal rows. This covers the reversal effects and retry invariant only; it is NOT_RUN.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "AUX-060.normal",
+    "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+    "selector": "committed cash location mutation enters the accounting sync payload",
+    "reason": "The witness creates a cash location through AccountingService while the app-shell accounting mutation callback is connected to AppStore.sync.recordPhase8AccountingMutationForSync. After awaiting the callback, it reads the persisted cash_accounting_delta event and verifies that the exact new cash-location ID and code are present in its cashLocations collection. This proves the mutation reaches its local sync artifact; it makes no claim of remote acceptance or execution.",
+    "execution": "NOT_RUN"
   }
 ]
