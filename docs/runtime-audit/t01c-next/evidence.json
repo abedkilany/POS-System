@@ -28611,9 +28611,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "ACC-005.invalid_boundary",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
       "selector": "account role rejects a blank account ID without changing its binding",
       "reason": "The W2-scoped test calls the accounting account-role owner API with whitespace as the account ID, expects ArgumentError, and independently rereads the prior accounts_receivable binding to verify it remains unchanged. This is a distinct invalid-input candidate; it is authored but not run.",
@@ -28643,9 +28643,9 @@
         "reason": "The actual accounting account-role owner API receives a whitespace-only account id and raises ArgumentError. A separate owner lookup confirms the existing accounts_receivable binding is unchanged after the rejected call.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "ACC-005.invalid_boundary",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
           "selector": "account role rejects a blank account ID without changing its binding",
           "reason": "The W2-scoped test calls the accounting account-role owner API with whitespace as the account ID, expects ArgumentError, and independently rereads the prior accounts_receivable binding to verify it remains unchanged. This is a distinct invalid-input candidate; it is authored but not run.",
@@ -28675,9 +28675,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "ACC-005.retry_idempotency",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
       "selector": "replaying the same account role update retains one setting row",
       "reason": "The W2-scoped test applies the same account-role intent twice, then reads the role setting directly from SQLite and asserts one row with the selected account ID. Candidate is authored but not run.",
@@ -28707,9 +28707,9 @@
         "reason": "The real account-role owner receives the identical role-to-account update twice. A direct SQLite query confirms exactly one setting row points to the chosen account, and the production role resolver returns that account id.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "ACC-005.retry_idempotency",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
           "selector": "replaying the same account role update retains one setting row",
           "reason": "The W2-scoped test applies the same account-role intent twice, then reads the role setting directly from SQLite and asserts one row with the selected account ID. Candidate is authored but not run.",
@@ -28739,9 +28739,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "ACC-005.physical_reads_writes",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
       "selector": "replaying the same account role update retains one setting row",
       "reason": "The W2-scoped test reads accounting_settings directly through SQLite after the role update and asserts the exact persisted account_id and row cardinality. This is a distinct physical persistence candidate for the account-role configuration operation; it is authored but not run.",
@@ -28771,9 +28771,9 @@
         "reason": "The account-role operation is followed by an independent SQLite query of accounting_settings. It checks exactly one key row and the literal persisted account_id linked to the accounting role.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "ACC-005.physical_reads_writes",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
           "selector": "replaying the same account role update retains one setting row",
           "reason": "The W2-scoped test reads accounting_settings directly through SQLite after the role update and asserts the exact persisted account_id and row cardinality. This is a distinct physical persistence candidate for the account-role configuration operation; it is authored but not run.",
@@ -28803,9 +28803,73 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
+      "requirement_id": "ACC-005.normal",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
+      "selector": "replaying the same account role update retains one setting row",
+      "reason": "The W2-scoped test performs a successful accounts_receivable role update to a valid postable account, then independently observes that the role resolves to the selected account and that the persisted setting names it. This is a normal-path candidate; it is authored but not run.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 44,
+      "assertions": [
+        {
+          "line": 41,
+          "expression": "expect(setting, hasLength(1))"
+        },
+        {
+          "line": 42,
+          "expression": "expect(setting.single.read<String>('account_id'), account.id)"
+        },
+        {
+          "line": 43,
+          "expression": "expect(await AccountingService.resolveAccountRole(role.key), account.id)"
+        }
+      ],
+      "declaration_sha256": "5625ea4207ac17c35458ad6a147da0c50a5683552e059149fe400bea80a72ce0",
+      "worker": "M01-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The real AccountingService role update targets a valid, created postable account. The persisted setting and the service resolver both return exactly that account id.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
+          "requirement_id": "ACC-005.normal",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
+          "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
+          "selector": "replaying the same account role update retains one setting row",
+          "reason": "The W2-scoped test performs a successful accounts_receivable role update to a valid postable account, then independently observes that the role resolves to the selected account and that the persisted setting names it. This is a normal-path candidate; it is authored but not run.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 44,
+          "assertions": [
+            {
+              "line": 41,
+              "expression": "expect(setting, hasLength(1))"
+            },
+            {
+              "line": 42,
+              "expression": "expect(setting.single.read<String>('account_id'), account.id)"
+            },
+            {
+              "line": 43,
+              "expression": "expect(await AccountingService.resolveAccountRole(role.key), account.id)"
+            }
+          ],
+          "declaration_sha256": "5625ea4207ac17c35458ad6a147da0c50a5683552e059149fe400bea80a72ce0",
+          "worker": "M01-W2"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "ACC-005.cross_module",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
       "selector": "receipt posting consumes the configured receivable account role",
       "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -28851,9 +28915,9 @@
         "reason": "The actual voucher service reads the configured receivables role through a valid open cash drawer. The exact receipt journal debits cash and credits the selected account by 23.45 with balanced totals.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "ACC-005.cross_module",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
           "selector": "receipt posting consumes the configured receivable account role",
           "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -28899,9 +28963,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "RPT-009.reversal",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
       "selector": "supplier aging preserves a payable until its reversal date",
       "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
@@ -28918,9 +28982,9 @@
         "reason": "The indexed historical cutoff is contradicted by supplierAgingReport: the SQL filters the original row when any posted reversal exists without comparing its date to the cutoff. The existing assertion cannot support historical preservation.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "RPT-009.reversal",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
           "selector": "supplier aging preserves a payable until its reversal date",
           "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
@@ -28937,9 +29001,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "RPT-009.calculation",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
@@ -28993,9 +29057,9 @@
         "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "RPT-009.calculation",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
           "selector": "supplier aging allocates a later payment FIFO across open purchases",
           "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
@@ -29049,9 +29113,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "RPT-009.cross_module",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
       "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
       "reason": "The test creates a credit purchase through store.commerce.createPurchase, applies a supplier payment through PaymentVoucherService.createPayment with an allocation to that purchase, then checks the report output for the purchase ID, original amount 60, open amount 40, and supplier total 40. This observes the commerce purchase and voucher posting paths feeding supplier aging.",
@@ -29101,9 +29165,9 @@
         "reason": "The actual received credit purchase of five times twelve posts the supplier payable. The real allocated supplier voucher consumes 20, and the accounting aging report reports the original purchase ID and exact remaining 40.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "RPT-009.cross_module",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
           "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
           "reason": "The test creates a credit purchase through store.commerce.createPurchase, applies a supplier payment through PaymentVoucherService.createPayment with an allocation to that purchase, then checks the report output for the purchase ID, original amount 60, open amount 40, and supplier total 40. This observes the commerce purchase and voucher posting paths feeding supplier aging.",
@@ -29153,9 +29217,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "RPT-009.physical_reads_writes",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
@@ -29209,9 +29273,9 @@
         "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "RPT-009.physical_reads_writes",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
           "selector": "supplier aging allocates a later payment FIFO across open purchases",
           "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
@@ -29265,9 +29329,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "RPT-009.normal",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
       "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
@@ -29321,9 +29385,9 @@
         "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "RPT-009.normal",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
           "selector": "supplier aging allocates a later payment FIFO across open purchases",
           "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
@@ -29377,9 +29441,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "PUR-011.normal",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "purchase return cash refund settles the supplier refund entitlement",
       "reason": "The test creates a purchase and return through the commerce owner path, then refunds the exact 6 cash entitlement. It observes the first refund and confirms the repeated intent returns the same amount.",
@@ -29429,9 +29493,9 @@
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "PUR-011.normal",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "purchase return cash refund settles the supplier refund entitlement",
           "reason": "The test creates a purchase and return through the commerce owner path, then refunds the exact 6 cash entitlement. It observes the first refund and confirms the repeated intent returns the same amount.",
@@ -29481,9 +29545,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "PUR-011.permissions",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "cash page disables supplier return refund without payment grant",
       "reason": "The widget test opens the cash refund flow under an actor without the payment grant and asserts the supplier-return refund action is disabled. This claim is scoped to that exact UI action and restricted actor scenario.",
@@ -29529,9 +29593,9 @@
         "reason": "The W02 candidate exercises collecting cash on a purchase return (PUR-012) and does not evidence the scoped supplier-overpayment refund operation.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "PUR-011.permissions",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "cash page disables supplier return refund without payment grant",
           "reason": "The widget test opens the cash refund flow under an actor without the payment grant and asserts the supplier-return refund action is disabled. This claim is scoped to that exact UI action and restricted actor scenario.",
@@ -29577,9 +29641,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "PUR-011.retry_idempotency",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "purchase return cash refund settles the supplier refund entitlement",
       "reason": "The test replays the same purchase-return refund with the same idempotency key, then independently reads SQLite and asserts one supplier-refund ledger row and one posted refund journal entry.",
@@ -29629,9 +29693,9 @@
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "PUR-011.retry_idempotency",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "purchase return cash refund settles the supplier refund entitlement",
           "reason": "The test replays the same purchase-return refund with the same idempotency key, then independently reads SQLite and asserts one supplier-refund ledger row and one posted refund journal entry.",
@@ -29681,9 +29745,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "PUR-011.physical_reads_writes",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "purchase return cash refund settles the supplier refund entitlement",
       "reason": "After the owner-path refund, the test reads the cash ledger amount and sync status from SQLite and counts the matching posted journal entry, asserting 6 and one respectively.",
@@ -29733,9 +29797,9 @@
         "reason": "This inherited selector exercises collecting cash on a purchase return (PUR-012), an independent operation. Keep the accepted manager supplier-overpayment witness for PUR-011.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "PUR-011.physical_reads_writes",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "purchase return cash refund settles the supplier refund entitlement",
           "reason": "After the owner-path refund, the test reads the cash ledger amount and sync status from SQLite and counts the matching posted journal entry, asserting 6 and one respectively.",
@@ -29785,9 +29849,9 @@
     },
     {
       "manager": "M01",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "requirement_id": "PUR-011.sync",
-      "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
       "selector": "purchase return cash refund settles the supplier refund entitlement",
       "reason": "The test independently reads the created supplier-refund cash-ledger row and asserts sync_status is pending for the refund event.",
@@ -29837,9 +29901,9 @@
         "reason": "The W02 candidate exercises collecting cash on a purchase return (PUR-012) and does not evidence the scoped supplier-overpayment refund operation.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "requirement_id": "PUR-011.sync",
-          "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+          "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
           "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
           "selector": "purchase return cash refund settles the supplier refund entitlement",
           "reason": "The test independently reads the created supplier-refund cash-ledger row and asserts sync_status is pending for the refund event.",
@@ -36893,9 +36957,9 @@
     },
     {
       "manager": "M02",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "requirement_id": "SET-013.retry_idempotency",
-      "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
       "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
       "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -36925,9 +36989,9 @@
         "reason": "The real shortcut owner saves the identical searchProduct to F6 setting twice. The persisted preference string is identical after both writes, and the production shortcut loader resolves the exact F6 binding.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "requirement_id": "SET-013.retry_idempotency",
-          "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
           "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
           "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -36957,9 +37021,9 @@
     },
     {
       "manager": "M02",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "requirement_id": "INV-008.invalid_boundary",
-      "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
       "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
       "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
@@ -36997,9 +37061,9 @@
         "reason": "The real inventory path seeds an active batch, then submits unsupported status recalled for that existing batch. It asserts the specific domain rejection and independently verifies SQLite status/version and status-envelope count remain unchanged.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "requirement_id": "INV-008.invalid_boundary",
-          "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
           "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
           "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
@@ -37037,9 +37101,9 @@
     },
     {
       "manager": "M02",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "requirement_id": "INV-008.normal",
-      "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
       "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
       "reason": "Creates a real active batch through stock adjustment, sets its supported status to blocked, then reads the durable status/version and matching in-memory status envelope by batch identity.",
@@ -37077,9 +37141,9 @@
         "reason": "The real inventory path seeds an active expiry batch, changes its supported status to blocked, and independently verifies the durable status plus version increment and the matching in-memory sync envelope identity and payload.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "requirement_id": "INV-008.normal",
-          "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
           "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
           "reason": "Creates a real active batch through stock adjustment, sets its supported status to blocked, then reads the durable status/version and matching in-memory status envelope by batch identity.",
@@ -37117,9 +37181,9 @@
     },
     {
       "manager": "M02",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "requirement_id": "INV-008.restart",
-      "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
       "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
       "reason": "Creates and blocks a real batch through the owner, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and independently reads the same batch status from SQLite.",
@@ -37145,9 +37209,9 @@
         "reason": "After the real batch status changes to blocked, the test shuts down the original SQLite/AppStore and initializes a fresh AppStore from the validated SQLite store. An independent query against the reopened database finds the same batch id with status blocked.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "requirement_id": "INV-008.restart",
-          "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
           "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
           "reason": "Creates and blocks a real batch through the owner, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and independently reads the same batch status from SQLite.",
@@ -37173,9 +37237,9 @@
     },
     {
       "manager": "M02",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "requirement_id": "MFG-008.invalid_boundary",
-      "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_waste_boundary_test.dart",
       "selector": "M02-W3 negative manufacturing waste leaves the open order unchanged",
       "reason": "Finishes a real open order with negative waste, checks the precise validation error, and verifies the transaction leaves order status, both warehouse quantities, stock movements, journal entries, and order event history unchanged.",
@@ -37221,9 +37285,9 @@
         "reason": "The actual manufacturing owner is invoked with negative waste for a real open order. It rejects the value with the exact validation error; direct reads confirm status remains in progress, raw/finished quantities, movement/journal counts, and order event history are unchanged.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "requirement_id": "MFG-008.invalid_boundary",
-          "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_waste_boundary_test.dart",
           "selector": "M02-W3 negative manufacturing waste leaves the open order unchanged",
           "reason": "Finishes a real open order with negative waste, checks the precise validation error, and verifies the transaction leaves order status, both warehouse quantities, stock movements, journal entries, and order event history unchanged.",
@@ -37269,9 +37333,81 @@
     },
     {
       "manager": "M02",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
+      "requirement_id": "INV-008.failure_atomicity",
+      "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_atomicity_test.dart",
+      "selector": "M02-W3 failed expiry status write leaves the real batch unchanged",
+      "reason": "Injects failure at the durable status update for a real batch and checks status, version, and matching in-memory status-envelope count remain unchanged.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 10,
+      "end_line": 70,
+      "assertions": [
+        {
+          "line": 48,
+          "expression": "expectLater( store.inventory.setExpiryBatchStatus(batchId, 'blocked'), throwsA(predicate<Object>((error) => error.toString().contains('m02 w3 injected expiry status failure'))), )"
+        },
+        {
+          "line": 61,
+          "expression": "expect(persisted.read<String>('status'), originalStatus)"
+        },
+        {
+          "line": 62,
+          "expression": "expect(persisted.read<int>('version'), originalVersion)"
+        },
+        {
+          "line": 63,
+          "expression": "expect( store.sync.changes.where((event) => event.entityType == 'inventory_batch' && event.entityId == batchId && event.operation == 'status').length, beforeEvents, )"
+        }
+      ],
+      "declaration_sha256": "7762a53a7a19b661362129d3aa5f3ee4357059907fe7983d8367b363939470e9",
+      "worker": "M02-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "A temporary SQLite trigger aborts status update for a real batch. Direct reads confirm original status/version and the application status-envelope count are unchanged after the failed owner call.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
+          "requirement_id": "INV-008.failure_atomicity",
+          "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
+          "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_atomicity_test.dart",
+          "selector": "M02-W3 failed expiry status write leaves the real batch unchanged",
+          "reason": "Injects failure at the durable status update for a real batch and checks status, version, and matching in-memory status-envelope count remain unchanged.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 10,
+          "end_line": 70,
+          "assertions": [
+            {
+              "line": 48,
+              "expression": "expectLater( store.inventory.setExpiryBatchStatus(batchId, 'blocked'), throwsA(predicate<Object>((error) => error.toString().contains('m02 w3 injected expiry status failure'))), )"
+            },
+            {
+              "line": 61,
+              "expression": "expect(persisted.read<String>('status'), originalStatus)"
+            },
+            {
+              "line": 62,
+              "expression": "expect(persisted.read<int>('version'), originalVersion)"
+            },
+            {
+              "line": 63,
+              "expression": "expect( store.sync.changes.where((event) => event.entityType == 'inventory_batch' && event.entityId == batchId && event.operation == 'status').length, beforeEvents, )"
+            }
+          ],
+          "declaration_sha256": "7762a53a7a19b661362129d3aa5f3ee4357059907fe7983d8367b363939470e9",
+          "worker": "M02-W3"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "requirement_id": "MFG-005.concurrency",
-      "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
       "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
       "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -37309,9 +37445,9 @@
         "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "requirement_id": "MFG-005.concurrency",
-          "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
           "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
           "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -37349,9 +37485,9 @@
     },
     {
       "manager": "M02",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "requirement_id": "SET-013.restart",
-      "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
       "selector": "M02-W3 edited sale shortcut survives a fresh local store",
       "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -37381,9 +37517,9 @@
         "reason": "The shortcuts owner saves searchProduct as F6 instead of its default F2. Local persistence reset clears the runtime mirror and closes SQLite; a fresh AppStore reopens the same validated file and the shortcut loader returns F6.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "requirement_id": "SET-013.restart",
-          "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+          "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
           "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
           "selector": "M02-W3 edited sale shortcut survives a fresh local store",
           "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -39437,9 +39573,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-042.calculation",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action reports a known invalid stored record",
       "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -39461,9 +39597,9 @@
         "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-042.calculation",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action reports a known invalid stored record",
           "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -39485,9 +39621,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-042.normal",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
       "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -39517,9 +39653,9 @@
         "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-042.normal",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action accepts a flushed audit record",
           "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -39549,9 +39685,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-042.physical_reads_writes",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
       "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -39581,9 +39717,9 @@
         "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-042.physical_reads_writes",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action accepts a flushed audit record",
           "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -39613,9 +39749,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-003.normal",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -39661,9 +39797,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-003.normal",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -39709,9 +39845,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-003.cross_module",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -39757,9 +39893,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-003.cross_module",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -39805,9 +39941,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-003.physical_reads_writes",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -39853,9 +39989,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-003.physical_reads_writes",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -39901,9 +40037,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-003.invalid_boundary",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "maintenance business integrity identifies both absent price references",
       "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -39941,9 +40077,9 @@
         "reason": "The actual business integrity scan reports exactly two missing-reference warnings for the fixed nonexisting product and supplier, preserving the original stored price row.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-003.invalid_boundary",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "maintenance business integrity identifies both absent price references",
           "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -39981,9 +40117,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-057.normal",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
       "selector": "M03 connection indicator refresh displays the local-only client role",
       "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -40009,9 +40145,9 @@
         "reason": "The real HostConnectionIndicator is mounted with an isolated local-only client. Opening its actual status menu renders the client role and disabled sync state from the supplied application session.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-057.normal",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
           "selector": "M03 connection indicator refresh displays the local-only client role",
           "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -40037,9 +40173,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-013.permissions",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
       "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
       "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -40073,9 +40209,9 @@
         "reason": "The real disaster-recovery checkpoint owner is invoked under a session with neither maintenanceManage nor backupExport. The service denies before checkpoint work and the direct audit_logs row count remains unchanged.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-013.permissions",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
           "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
           "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -40109,9 +40245,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-013.invalid_boundary",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
       "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
       "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -40145,9 +40281,9 @@
         "reason": "With the real Host and both required grants present, checkpoint creation receives a five-character recovery key below the source minimum of eight. The service rejects it and audit row count remains unchanged.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-013.invalid_boundary",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
           "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
           "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -40181,9 +40317,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "AUX-039.invalid_boundary",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
       "selector": "M03 all diagnostics export remains valid when the search has no matches",
       "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -40221,9 +40357,9 @@
         "reason": "The real Diagnostics export action is invoked after applying a search that matches none of two known seeded log records. The saved JSON contains empty technical/audit log arrays and a maintenance summary, matching the owner’s active search filter behavior.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "AUX-039.invalid_boundary",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
           "selector": "M03 all diagnostics export remains valid when the search has no matches",
           "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -40261,9 +40397,9 @@
     },
     {
       "manager": "M03",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "requirement_id": "SYS-028.normal",
-      "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
       "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
       "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -40293,9 +40429,9 @@
         "reason": "The actual Settings backup-now button writes one nonempty .vtb checkpoint into the configured temporary directory and shows the localized success feedback.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "requirement_id": "SYS-028.normal",
-          "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
           "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
           "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
           "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -40319,6 +40455,70 @@
             }
           ],
           "declaration_sha256": "dece55e37ea252d3cd5489552536daa1f380452d108c9f13492755d143f38179",
+          "worker": "M03-W3"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
+      "requirement_id": "AUX-001.normal",
+      "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
+      "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
+      "selector": "M03 Phase 10 health check returns the initialized database checks",
+      "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 7,
+      "end_line": 25,
+      "assertions": [
+        {
+          "line": 14,
+          "expression": "expect(report.generatedAt.isUtc, isTrue)"
+        },
+        {
+          "line": 15,
+          "expression": "expect(ids, containsAll([ 'phase10_sqlite_integrity', 'phase10_foreign_keys', 'phase10_audit_chain', 'phase10_business_data', 'phase10_inventory_traceability', 'phase10_accounting_integrity', ]))"
+        },
+        {
+          "line": 23,
+          "expression": "expect(ids, isNot(contains('phase10_sqlite_unavailable')))"
+        }
+      ],
+      "declaration_sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
+      "worker": "M03-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The actual Phase10HealthService runs against the initialized isolated store and returns its expected SQLite, foreign-key, audit, business, inventory, and accounting check identities without the unavailable-database fallback.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
+          "requirement_id": "AUX-001.normal",
+          "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
+          "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
+          "selector": "M03 Phase 10 health check returns the initialized database checks",
+          "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 7,
+          "end_line": 25,
+          "assertions": [
+            {
+              "line": 14,
+              "expression": "expect(report.generatedAt.isUtc, isTrue)"
+            },
+            {
+              "line": 15,
+              "expression": "expect(ids, containsAll([ 'phase10_sqlite_integrity', 'phase10_foreign_keys', 'phase10_audit_chain', 'phase10_business_data', 'phase10_inventory_traceability', 'phase10_accounting_integrity', ]))"
+            },
+            {
+              "line": 23,
+              "expression": "expect(ids, isNot(contains('phase10_sqlite_unavailable')))"
+            }
+          ],
+          "declaration_sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
           "worker": "M03-W3"
         }
       }
@@ -40927,9 +41127,9 @@
       "reason": "The account-role operation is followed by an independent SQLite query of accounting_settings. It checks exactly one key row and the literal persisted account_id linked to the accounting role.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "ACC-005.physical_reads_writes",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
         "selector": "replaying the same account role update retains one setting row",
         "reason": "The W2-scoped test reads accounting_settings directly through SQLite after the role update and asserts the exact persisted account_id and row cardinality. This is a distinct physical persistence candidate for the account-role configuration operation; it is authored but not run.",
@@ -55012,9 +55212,9 @@
       "reason": "The real account-role owner receives the identical role-to-account update twice. A direct SQLite query confirms exactly one setting row points to the chosen account, and the production role resolver returns that account id.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "ACC-005.retry_idempotency",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
         "selector": "replaying the same account role update retains one setting row",
         "reason": "The W2-scoped test applies the same account-role intent twice, then reads the role setting directly from SQLite and asserts one row with the selected account ID. Candidate is authored but not run.",
@@ -55046,9 +55246,9 @@
       "reason": "The actual voucher service reads the configured receivables role through a valid open cash drawer. The exact receipt journal debits cash and credits the selected account by 23.45 with balanced totals.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "ACC-005.cross_module",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
         "selector": "receipt posting consumes the configured receivable account role",
         "reason": "The test configures a postable accounts_receivable role, posts a cash receipt through PaymentVoucherService, and reads the resulting journal rows independently. The fixture-derived expected outcome is a 23.45 debit to the cash account and a 23.45 credit to the configured receivable account, with both sides balanced. This records a scoped consumer observation for the account-role configuration operation.",
@@ -55096,9 +55296,9 @@
       "reason": "The indexed historical cutoff is contradicted by supplierAgingReport: the SQL filters the original row when any posted reversal exists without comparing its date to the cutoff. The existing assertion cannot support historical preservation.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "RPT-009.reversal",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_aging_reversal_cutoff_test.dart",
         "selector": "supplier aging preserves a payable until its reversal date",
         "reason": "The supplier case posts a surviving older payable and a later payable that is then reversed. It independently reads the posted reversal row and compares aging snapshots at historical and later cutoffs, checking that the historical payable remains visible and the later report excludes the reversed debt while retaining the older document.",
@@ -55117,9 +55317,9 @@
       "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "RPT-009.calculation",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
         "selector": "supplier aging allocates a later payment FIFO across open purchases",
         "reason": "The test posts supplier payables of 100 dated May 20 and 80 dated June 20 plus a 50 payment dated July 1, then observes aging as of August 1. It independently derives the FIFO result: 50 remains on the older purchase and 80 on the newer one, totaling 130 across the 61–90 and 31–60 day buckets.",
@@ -55175,9 +55375,9 @@
       "reason": "The actual received credit purchase of five times twelve posts the supplier payable. The real allocated supplier voucher consumes 20, and the accounting aging report reports the original purchase ID and exact remaining 40.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "RPT-009.cross_module",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
         "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
         "reason": "The test creates a credit purchase through store.commerce.createPurchase, applies a supplier payment through PaymentVoucherService.createPayment with an allocation to that purchase, then checks the report output for the purchase ID, original amount 60, open amount 40, and supplier total 40. This observes the commerce purchase and voucher posting paths feeding supplier aging.",
@@ -55229,9 +55429,9 @@
       "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "RPT-009.physical_reads_writes",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
         "selector": "supplier aging allocates a later payment FIFO across open purchases",
         "reason": "The report output is inspected at party, total, bucket, and open-document levels, with exact remaining amounts asserted for both purchase references.",
@@ -55287,9 +55487,9 @@
       "reason": "A later payable debit of 50 leaves 50 and 80 from supplier credits of 100 and 80, in the exact respective aging buckets. The governing report reads the intended party and documents from postings independently checked in SQLite.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "RPT-009.normal",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
         "selector": "supplier aging allocates a later payment FIFO across open purchases",
         "reason": "The test exercises supplier aging after two posted purchases and a later payment and asserts the resulting report total, party, bucket amounts, and document balances.",
@@ -55462,9 +55662,9 @@
       "reason": "The W02 candidate exercises collecting cash on a purchase return (PUR-012) and does not evidence the scoped supplier-overpayment refund operation.",
       "case": {
         "manager": "M01",
-        "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "requirement_id": "PUR-011.sync",
-        "witness_ref": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+        "witness_ref": "5035bec549a6e298826db51e2c3aeb329a0d956c",
         "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
         "selector": "purchase return cash refund settles the supplier refund entitlement",
         "reason": "The test independently reads the created supplier-refund cash-ledger row and asserts sync_status is pending for the refund event.",
@@ -58740,9 +58940,9 @@
       "reason": "The real shortcut owner saves the identical searchProduct to F6 setting twice. The persisted preference string is identical after both writes, and the production shortcut loader resolves the exact F6 binding.",
       "case": {
         "manager": "M02",
-        "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "requirement_id": "SET-013.retry_idempotency",
-        "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
         "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
         "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -58774,9 +58974,9 @@
       "reason": "The real inventory path seeds an active batch, then submits unsupported status recalled for that existing batch. It asserts the specific domain rejection and independently verifies SQLite status/version and status-envelope count remain unchanged.",
       "case": {
         "manager": "M02",
-        "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "requirement_id": "INV-008.invalid_boundary",
-        "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
         "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
         "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
@@ -58816,9 +59016,9 @@
       "reason": "The real inventory path seeds an active expiry batch, changes its supported status to blocked, and independently verifies the durable status plus version increment and the matching in-memory sync envelope identity and payload.",
       "case": {
         "manager": "M02",
-        "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "requirement_id": "INV-008.normal",
-        "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
         "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
         "reason": "Creates a real active batch through stock adjustment, sets its supported status to blocked, then reads the durable status/version and matching in-memory status envelope by batch identity.",
@@ -58858,9 +59058,9 @@
       "reason": "After the real batch status changes to blocked, the test shuts down the original SQLite/AppStore and initializes a fresh AppStore from the validated SQLite store. An independent query against the reopened database finds the same batch id with status blocked.",
       "case": {
         "manager": "M02",
-        "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "requirement_id": "INV-008.restart",
-        "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
         "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
         "reason": "Creates and blocks a real batch through the owner, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and independently reads the same batch status from SQLite.",
@@ -58888,9 +59088,9 @@
       "reason": "The actual manufacturing owner is invoked with negative waste for a real open order. It rejects the value with the exact validation error; direct reads confirm status remains in progress, raw/finished quantities, movement/journal counts, and order event history are unchanged.",
       "case": {
         "manager": "M02",
-        "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "requirement_id": "MFG-008.invalid_boundary",
-        "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_waste_boundary_test.dart",
         "selector": "M02-W3 negative manufacturing waste leaves the open order unchanged",
         "reason": "Finishes a real open order with negative waste, checks the precise validation error, and verifies the transaction leaves order status, both warehouse quantities, stock movements, journal entries, and order event history unchanged.",
@@ -58933,14 +59133,52 @@
         "worker": "M02-W3"
       }
     },
+    "INV-008.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A temporary SQLite trigger aborts status update for a real batch. Direct reads confirm original status/version and the application status-envelope count are unchanged after the failed owner call.",
+      "case": {
+        "manager": "M02",
+        "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
+        "requirement_id": "INV-008.failure_atomicity",
+        "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
+        "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_atomicity_test.dart",
+        "selector": "M02-W3 failed expiry status write leaves the real batch unchanged",
+        "reason": "Injects failure at the durable status update for a real batch and checks status, version, and matching in-memory status-envelope count remain unchanged.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 10,
+        "end_line": 70,
+        "assertions": [
+          {
+            "line": 48,
+            "expression": "expectLater( store.inventory.setExpiryBatchStatus(batchId, 'blocked'), throwsA(predicate<Object>((error) => error.toString().contains('m02 w3 injected expiry status failure'))), )"
+          },
+          {
+            "line": 61,
+            "expression": "expect(persisted.read<String>('status'), originalStatus)"
+          },
+          {
+            "line": 62,
+            "expression": "expect(persisted.read<int>('version'), originalVersion)"
+          },
+          {
+            "line": 63,
+            "expression": "expect( store.sync.changes.where((event) => event.entityType == 'inventory_batch' && event.entityId == batchId && event.operation == 'status').length, beforeEvents, )"
+          }
+        ],
+        "declaration_sha256": "7762a53a7a19b661362129d3aa5f3ee4357059907fe7983d8367b363939470e9",
+        "worker": "M02-W3"
+      }
+    },
     "MFG-005.concurrency": {
       "status": "ACCEPTED_NOT_RUN",
       "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
       "case": {
         "manager": "M02",
-        "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "requirement_id": "MFG-005.concurrency",
-        "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
         "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
         "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -58980,9 +59218,9 @@
       "reason": "The shortcuts owner saves searchProduct as F6 instead of its default F2. Local persistence reset clears the runtime mirror and closes SQLite; a fresh AppStore reopens the same validated file and the shortcut loader returns F6.",
       "case": {
         "manager": "M02",
-        "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "requirement_id": "SET-013.restart",
-        "witness_ref": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+        "witness_ref": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
         "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
         "selector": "M02-W3 edited sale shortcut survives a fresh local store",
         "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -60038,9 +60276,9 @@
       "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-042.calculation",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action reports a known invalid stored record",
         "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -60064,9 +60302,9 @@
       "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-042.normal",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action accepts a flushed audit record",
         "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -60098,9 +60336,9 @@
       "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-042.physical_reads_writes",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action accepts a flushed audit record",
         "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -60132,9 +60370,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-003.normal",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -60182,9 +60420,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-003.cross_module",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -60232,9 +60470,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-003.physical_reads_writes",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -60282,9 +60520,9 @@
       "reason": "The actual business integrity scan reports exactly two missing-reference warnings for the fixed nonexisting product and supplier, preserving the original stored price row.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-003.invalid_boundary",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "maintenance business integrity identifies both absent price references",
         "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -60324,9 +60562,9 @@
       "reason": "The real HostConnectionIndicator is mounted with an isolated local-only client. Opening its actual status menu renders the client role and disabled sync state from the supplied application session.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-057.normal",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
         "selector": "M03 connection indicator refresh displays the local-only client role",
         "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -60354,9 +60592,9 @@
       "reason": "The real disaster-recovery checkpoint owner is invoked under a session with neither maintenanceManage nor backupExport. The service denies before checkpoint work and the direct audit_logs row count remains unchanged.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-013.permissions",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
         "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
         "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -60392,9 +60630,9 @@
       "reason": "With the real Host and both required grants present, checkpoint creation receives a five-character recovery key below the source minimum of eight. The service rejects it and audit row count remains unchanged.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-013.invalid_boundary",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
         "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
         "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -60430,9 +60668,9 @@
       "reason": "The real Diagnostics export action is invoked after applying a search that matches none of two known seeded log records. The saved JSON contains empty technical/audit log arrays and a maintenance summary, matching the owner’s active search filter behavior.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "AUX-039.invalid_boundary",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
         "selector": "M03 all diagnostics export remains valid when the search has no matches",
         "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -60472,9 +60710,9 @@
       "reason": "The actual Settings backup-now button writes one nonempty .vtb checkpoint into the configured temporary directory and shows the localized success feedback.",
       "case": {
         "manager": "M03",
-        "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "requirement_id": "SYS-028.normal",
-        "witness_ref": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
         "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
         "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
         "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -60498,6 +60736,40 @@
           }
         ],
         "declaration_sha256": "dece55e37ea252d3cd5489552536daa1f380452d108c9f13492755d143f38179",
+        "worker": "M03-W3"
+      }
+    },
+    "AUX-001.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Phase10HealthService runs against the initialized isolated store and returns its expected SQLite, foreign-key, audit, business, inventory, and accounting check identities without the unavailable-database fallback.",
+      "case": {
+        "manager": "M03",
+        "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
+        "requirement_id": "AUX-001.normal",
+        "witness_ref": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
+        "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
+        "selector": "M03 Phase 10 health check returns the initialized database checks",
+        "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 7,
+        "end_line": 25,
+        "assertions": [
+          {
+            "line": 14,
+            "expression": "expect(report.generatedAt.isUtc, isTrue)"
+          },
+          {
+            "line": 15,
+            "expression": "expect(ids, containsAll([ 'phase10_sqlite_integrity', 'phase10_foreign_keys', 'phase10_audit_chain', 'phase10_business_data', 'phase10_inventory_traceability', 'phase10_accounting_integrity', ]))"
+          },
+          {
+            "line": 23,
+            "expression": "expect(ids, isNot(contains('phase10_sqlite_unavailable')))"
+          }
+        ],
+        "declaration_sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
         "worker": "M03-W3"
       }
     },
@@ -65295,7 +65567,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
       "selector": "account role rejects a blank account ID without changing its binding",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "line": 10,
       "sha256": "d67e8953f024adc9e1da8e2480c409a42dc28e1178b171600a23e126908bada5",
       "is_accepted_support": false
@@ -65303,7 +65575,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
       "selector": "receipt posting consumes the configured receivable account role",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "line": 12,
       "sha256": "ba57ffbbd9a2e94a15e69362d00c90f2bf21610a681056b872280c53334d3d9a",
       "is_accepted_support": true
@@ -65311,7 +65583,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
       "selector": "replaying the same account role update retains one setting row",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "line": 12,
       "sha256": "5625ea4207ac17c35458ad6a147da0c50a5683552e059149fe400bea80a72ce0",
       "is_accepted_support": true
@@ -65319,7 +65591,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
       "selector": "supplier aging allocates a later payment FIFO across open purchases",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "line": 13,
       "sha256": "58cd18957a598dcdfeee35f4109b0649915a6fd1794946f416a5c024439e6c0b",
       "is_accepted_support": true
@@ -65327,7 +65599,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
       "selector": "supplier aging reflects a purchase and allocated voucher from owner paths",
-      "head": "1e7e5dc7319e3b6df7af6ff066b6bf1bdf2d58c9",
+      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
       "line": 15,
       "sha256": "0294f7225c49fdc731f57e9618e69c127362fbaaf6ea0244816fadf8b68c499e",
       "is_accepted_support": true
@@ -65549,9 +65821,17 @@
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m02_w3_expiry_status_atomicity_test.dart",
+      "selector": "M02-W3 failed expiry status write leaves the real batch unchanged",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
+      "line": 10,
+      "sha256": "7762a53a7a19b661362129d3aa5f3ee4357059907fe7983d8367b363939470e9",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
       "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "line": 11,
       "sha256": "4462e8e0f7433d1d7e63919e22cf7d3bfd920e66dc4fa5d1be0fd40fc096d931",
       "is_accepted_support": true
@@ -65559,7 +65839,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
       "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "line": 10,
       "sha256": "06bf3417be16f4ecb01c8970f7948e911e9dafcbb189ebefbd87b7f896796f81",
       "is_accepted_support": true
@@ -65567,7 +65847,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
       "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "line": 12,
       "sha256": "36d62f68a978e7ae07d3340c177c56a9011dacce6bcfa8fd467ece746b871c78",
       "is_accepted_support": true
@@ -65575,7 +65855,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
       "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "line": 16,
       "sha256": "7a8015c1e0fa171602526d007a7c334f8804dddd0e866237347883080ac7482c",
       "is_accepted_support": true
@@ -65583,7 +65863,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_manufacturing_waste_boundary_test.dart",
       "selector": "M02-W3 negative manufacturing waste leaves the open order unchanged",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "line": 15,
       "sha256": "a7c8b70ac3840d6773156b0dd036e4bca81e804bd2a317a8ee12e304edf9a4fe",
       "is_accepted_support": true
@@ -65591,7 +65871,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
       "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "line": 10,
       "sha256": "b11a292678694a47d75f783fc03de6f96f5abefe88fb76b1b3ebda5a549c7b97",
       "is_accepted_support": true
@@ -65599,7 +65879,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
       "selector": "M02-W3 edited sale shortcut survives a fresh local store",
-      "head": "e799c89b7d3022bdc0a2968b20278ae2814059ea",
+      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
       "line": 12,
       "sha256": "766929166192ffd804bf8ec2ba3a380822de1de7801cbcc6c3b328b95ee7f1f9",
       "is_accepted_support": true
@@ -65711,7 +65991,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
       "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 8,
       "sha256": "799333a6c401f28ff9a22273292b37a7269cbe941c59874b892b62620a171d5e",
       "is_accepted_support": true
@@ -65719,7 +65999,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
       "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 9,
       "sha256": "8d59476a59f15b05a96dc81bac71fc0180f731caaa03478d915857e48cc58d4a",
       "is_accepted_support": true
@@ -65727,7 +66007,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
       "selector": "M03 connection indicator refresh displays the local-only client role",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 10,
       "sha256": "6093718ffe9af51e2423d19e43ad707faef36be61fe67bb4c0780c3a589bf2ba",
       "is_accepted_support": true
@@ -65735,7 +66015,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
       "selector": "M03 all diagnostics export remains valid when the search has no matches",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 35,
       "sha256": "9f4d9261d26f976cf409a602aa0de14c868955255b6f46d66151d8f10172f72e",
       "is_accepted_support": true
@@ -65743,7 +66023,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 27,
       "sha256": "3eb34caf934af4e2977333738509426892a3a4cf97be938504300d405fc9a239",
       "is_accepted_support": true
@@ -65751,7 +66031,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "maintenance business integrity identifies both absent price references",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 107,
       "sha256": "2525f5db9527dbc0951a19d82ed16c705dd929701e23488fd4cd5633779f9b5b",
       "is_accepted_support": true
@@ -65759,7 +66039,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 10,
       "sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
       "is_accepted_support": true
@@ -65767,7 +66047,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action reports a known invalid stored record",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 54,
       "sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
       "is_accepted_support": true
@@ -65775,9 +66055,17 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
       "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
-      "head": "9304eb30c3b1625262426bf67c3c05f8b4a84076",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
       "line": 12,
       "sha256": "dece55e37ea252d3cd5489552536daa1f380452d108c9f13492755d143f38179",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
+      "selector": "M03 Phase 10 health check returns the initialized database checks",
+      "head": "7953e2828889016bc45cab6e5fd3f5c7446c56d3",
+      "line": 7,
+      "sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
       "is_accepted_support": true
     }
   ],
