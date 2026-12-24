@@ -674,6 +674,14 @@
       "line": 197,
       "reason": "Injects a SQLite abort on the final open-to-closed session update after the shortage reconciliation is prepared, then verifies rollback preserves the open session\u2019s prior values, the single original +12 receipt, zero reconciliation journal rows and the unchanged $87 location balance.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-002.restart",
+      "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "closing a shift reconciles the counted amount against its ledger",
+      "line": 49,
+      "reason": "After closing the shift and disposing the original store/SQLite connection, reopens the validated database, initializes a fresh AppStore and verifies the same session ID, closed status, expected87/count82/difference-5 survive the restart.",
+      "execution": "NOT_RUN"
     }
   ]
 }

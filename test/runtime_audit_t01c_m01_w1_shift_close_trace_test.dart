@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_page.dart';
@@ -103,6 +104,7 @@ void main() {
         await _setShiftCloseManager(ready);
         return ready;
       }))!;
+      final originalDatabase = SqliteMigrationManager.database!;
 
       await tester.pumpWidget(_wrapCashPage(CashPage(store: store)));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -191,6 +193,40 @@ void main() {
       ).getSingle();
       expect(location.read<double>('current_balance'), 82);
       expect(find.widgetWithText(OutlinedButton, 'Close shift'), findsNothing);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedStore = await tester.runAsync(() async {
+        await support.shutdownPhase5SqliteStoreForTesting();
+        final foundation =
+            await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+        expect(foundation.sqliteFoundationReady, isTrue);
+        final reopenedDatabase = SqliteMigrationManager.database!;
+        expect(identical(reopenedDatabase, originalDatabase), isFalse);
+        await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+        await LocalDatabaseService.initialize();
+        final reopened = AppStore();
+        addTearDown(() async {
+          await reopened.runtime.prepareForShutdown();
+          reopened.dispose();
+        });
+        await reopened.runtime.initialize();
+        expect(await reopened.security.login('owner', 'OwnerPass123'), isTrue);
+        await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
+        return reopened;
+      });
+      expect(reopenedStore, isNotNull);
+      final reopenedSession = await SqliteMigrationManager.database!.customSelect(
+        'SELECT status, expected_cash, counted_cash, difference '
+        'FROM cash_drawer_sessions WHERE id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-shift-close-session'),
+        ],
+      ).getSingle();
+      expect(reopenedSession.read<String>('status'), 'closed');
+      expect(reopenedSession.read<double>('expected_cash'), 87);
+      expect(reopenedSession.read<double>('counted_cash'), 82);
+      expect(reopenedSession.read<double>('difference'), -5);
     },
   );
 
