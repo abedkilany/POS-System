@@ -161,6 +161,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_calculation_test.dart",
       "selector": "recovery readiness aggregates independently prepared checks",
       "reason": "The witness invokes DisasterRecoveryService.assessReadiness and independently runs Phase10HealthService, then asserts the receiving health report\u2019s criticalCount determines the readiness healthGate before the aggregate is evaluated. This verifies the health-module integration used by recovery readiness; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-016.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_persistence_test.dart",
+      "selector": "recovery readiness reads the persisted backup and drill markers",
+      "reason": "The witness seeds the readiness timestamps in the fixture SQLite settings table, invokes the exact readiness operation, then independently queries SQLite for both stored key/value pairs and checks their corresponding recentBackup and recentRestoreDrill results. It records the physical read path and observed state without claiming any file backup or restore execution; execution remains NOT_RUN."
     }
   ]
 }
