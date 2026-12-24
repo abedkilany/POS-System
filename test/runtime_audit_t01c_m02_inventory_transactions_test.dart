@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/localized_domain_exception.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/storage/sqlite/ventio_drift_database.dart';
@@ -421,33 +422,25 @@ void main() {
     expect(await _operations(db, 'warehouse_transfer_order'), isEmpty);
   });
 
-  test('M02 approval without a counted line preserves the open session', () async {
-    final (:store, :warehouse) = await _stockFixture();
-    final db = SqliteMigrationManager.database!;
-    final count = await store.inventory.createInventoryCountSession(warehouseId: warehouse);
-    await expectLater(
-      store.inventory.approveInventoryCount(count.id),
-      throwsA(isA<StateError>().having(
-        (error) => error.message, 'response', 'No counted products to approve.',
-      )),
-    );
-    expect((await _durableCount(db, count.id)).isOpen, isTrue);
-    expect(await _quantity(store, warehouse), 8);
-    expect(await _batchQuantity(db, warehouse), 8);
-    expect(await _journals(db, 'inventory_count'), isEmpty);
-    expect(await _operations(db, 'inventory_count'), isEmpty);
-  });
-
   // Static T01c witnesses only; all execution evidence remains NOT_RUN.
   test(
-    'AUD-T01C-M02-W1-INV-015-INVALID_BOUNDARY: empty count cannot be approved',
+    'AUD-T01C-M02-W1-INV-015-INVALID_BOUNDARY: empty and expiry counts stay open',
     () async {
       final (:store, :warehouse) = await _stockFixture();
       final db = SqliteMigrationManager.database!;
+      final expiryProduct = support
+          .phase5Product(
+            id: 't01c-m02-expiry-count-product',
+            code: 'M02-EXP-COUNT',
+            name: 'M02 expiry count product',
+            stock: 0,
+            cost: 4,
+          )
+          .copyWith(expiryTrackingEnabled: true, expiryEntryRequired: true);
+      await store.catalog.addOrUpdateProduct(expiryProduct);
       final count = await store.inventory.createInventoryCountSession(
         warehouseId: warehouse,
       );
-
       await expectLater(
         store.inventory.approveInventoryCount(count.id),
         throwsA(isA<StateError>().having(
@@ -456,10 +449,42 @@ void main() {
           'No counted products to approve.',
         )),
       );
+      expect((await _durableCount(db, count.id)).isOpen, isTrue);
+      expect(await _quantity(store, warehouse), 8);
+      expect(await _batchQuantity(db, warehouse), 8);
+      expect(await _journals(db, 'inventory_count'), isEmpty);
+      expect(await _operations(db, 'inventory_count'), isEmpty);
+
+      final syncRowsBeforeExpiryRejection = await db.customSelect(
+        '''
+        SELECT id FROM sync_events
+        WHERE entity_type = 'inventory_count' AND entity_id = ?
+        ''',
+        variables: [Variable<String>(count.id)],
+      ).get();
+      await store.inventory.countInventoryLine(
+        sessionId: count.id,
+        productId: expiryProduct.id,
+        countedQty: 1,
+      );
+      await expectLater(
+        store.inventory.approveInventoryCount(count.id),
+        throwsA(isA<LocalizedDomainException>().having(
+          (error) => error.key,
+          'expiry count rejection',
+          'error_count_expiry_product_by_batch',
+        )),
+      );
 
       final persisted = await _durableCount(db, count.id);
       expect(persisted.isOpen, isTrue);
-      expect(persisted.lines.where((line) => line.isCounted), isEmpty);
+      expect(
+        persisted
+            .lines
+            .singleWhere((line) => line.productId == expiryProduct.id)
+            .countedQty,
+        1,
+      );
       expect(await _quantity(store, warehouse), 8);
       expect(await _batchQuantity(db, warehouse), 8);
       expect(await _journals(db, 'inventory_count'), isEmpty);
@@ -472,7 +497,7 @@ void main() {
           ''',
           variables: [Variable<String>(count.id)],
         ).get(),
-        isEmpty,
+        hasLength(syncRowsBeforeExpiryRejection.length),
       );
     },
   );

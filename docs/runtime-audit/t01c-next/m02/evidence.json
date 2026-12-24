@@ -273,8 +273,8 @@
     {
       "requirement_id": "INV-015.invalid_boundary",
       "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
-      "selector": "M02 approval without a counted line preserves the open session",
-      "reason": "True open empty-count boundary: exact business error, no approved transition, no movement/journal event and no stock delta."
+      "selector": "AUD-T01C-M02-W1-INV-015-INVALID_BOUNDARY: empty and expiry counts stay open",
+      "reason": "Rejects an empty aggregate count and a counted expiry-tracked product at the indexed approval route. Both rejections leave the session open and preserve stock, journal, movement and inventory-count sync-event state."
     },
     {
       "requirement_id": "MFG-002.normal",
@@ -383,6 +383,12 @@
       "test_path": "test/runtime_audit_manufacturing_completion_race_test.dart",
       "selector": "concurrent finish requests for one order create one material output and journal set",
       "reason": "Overlaps completion of one order and checks only one outcome is reflected in its completed inventory and journal, with exact negative two and positive one stock movements."
+    },
+    {
+      "requirement_id": "INV-015.sync",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-015-SYNC: approval publishes the approved count payload",
+      "reason": "Queries inventory_count sync_events directly by the approved count ID and checks the emitted payload contains the approved state, warehouse, counted product, counted quantity and exact quantity/value variance."
     }
   ],
   "historical": [
