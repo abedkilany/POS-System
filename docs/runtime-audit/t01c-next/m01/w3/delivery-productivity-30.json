@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "9c593e764810cc2edbfafdea3c048e77144eb720",
+  "scope": "Current live RPT-017 report summary witness bundle",
+  "bundle_summary": {
+    "keys": 5,
+    "review_candidates": 5,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-017.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w07_assets_reports_test.dart", "selector": "AUD-T01C-W07-RPT017-RETRY repeated operational summary reads do not duplicate totals", "line": 952},
+      "source_reference": "lib/features/reports/reports_snapshot_service.dart:26-78; test/runtime_audit_w07_assets_reports_test.dart:952-974",
+      "verification_logic": "For a fixture with one $20 sale, ReportsSnapshotService.summaryFor returns todaySales=20 and monthSales=20. A second summary request returns the same values. This proves the successful sale-backed operational summary path.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The fixture exercises the sales contribution only; purchases, expenses, cash, and stock fields listed in the summary contract are not independently asserted.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-017.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w07_assets_reports_test.dart", "selector": "AUD-T01C-W07-RPT017-RETRY repeated operational summary reads do not duplicate totals", "line": 952},
+      "source_reference": "test/runtime_audit_w07_assets_reports_test.dart:955-974; lib/features/reports/reports_snapshot_service.dart:50-79",
+      "verification_logic": "The known sale fixture has two units at $10 with $4 unit cost each. The case asserts daily_metrics sales_total=20, sales_profit=12, and sales_count=1 after the summary requests; it also asserts report today/month sales totals are 20. These are fixture-derived summary and persisted metric values for the sales component.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness does not independently assert the calculations for purchases, expenses, cash, and stock portions of the operational summary.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-017.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w07_assets_reports_test.dart", "selector": "AUD-T01C-W07-RPT017-RETRY repeated operational summary reads do not duplicate totals", "line": 952},
+      "source_reference": "test/runtime_audit_w07_assets_reports_test.dart:958-973; lib/features/reports/reports_snapshot_service.dart:54-65",
+      "verification_logic": "The test independently reads daily_metrics rows from SQLite before and after two summary requests and checks row count and exact sales_total, sales_profit, and sales_count values. The report service takes the SQLite summary path when available. This traces persisted metric state around the report reads.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Only daily_metrics fields for sales are observed; exact read/write effects for the other domains and any output artifact are outside this witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-017.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w07_assets_reports_test.dart", "selector": "AUD-T01C-W07-RPT017-RETRY repeated operational summary reads do not duplicate totals", "line": 952},
+      "source_reference": "lib/features/reports/reports_snapshot_service.dart:50-65; test/runtime_audit_w07_assets_reports_test.dart:955-973",
+      "verification_logic": "The test creates a sale through the fixture and then reads the operational summary; separately it inspects daily_metrics generated for the same sale. It asserts matching report sales totals and persisted metric sales/profit/count values, showing the sale-to-metrics-to-report path for the sales component.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This establishes only the sale/daily-metrics contribution; no independent purchase, expense, cash, or stock consumer results are asserted.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-017.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_snapshot_inflight_revision_test.dart", "selector": "an older in-flight report cannot be published under a newer revision", "line": 111},
+      "source_reference": "lib/features/reports/reports_snapshot_service.dart:13-43,50-79; test/runtime_audit_snapshot_inflight_revision_test.dart:111-145",
+      "verification_logic": "The test holds an older summary read in flight, inserts a second invoice and confirms reportsRevision changed, then releases the old read and requests a fresh summary. It asserts current cached/fresh sales are 40 after the original 10 and added 30 invoice, and no stale 10 result is labeled current. This exercises an overlapping report build against a revision change.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The test verifies stale-result exclusion and current sales totals but does not assert all summary fields or behavior for simultaneous same-revision report callers.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
