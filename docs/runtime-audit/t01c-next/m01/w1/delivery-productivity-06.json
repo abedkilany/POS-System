@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "dc4893a26c83f4829a44f529b31ae9b08749e50a",
+  "scope": "Expense category/type creation through the shared catalog manager: source-only review of 18 live axes; no W06 tests used",
+  "bundle_summary": {
+    "keys": 18,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-013.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Category/type manager opens the shared catalog dialog, adds a validated catalog item, and persists the category and type maps when the dialog reports changes. No M01-owned witness executes the exact indexed create action and observes its catalog consumer result.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "The editor rejects blank English names and the manager rejects case-insensitive duplicate active names; used items are archived on delete. No M01-owned witness exercises invalid names/duplicate/used-item boundaries and checks both maps and consumers.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "The source shows the manager dialog can be opened from the expense editor, but it does not establish actor grants or denial at this operation boundary. No M01-owned witness asserts admitted/restricted actor behavior and no side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "On a changed dialog, _saveCatalog writes serialized category and type maps under separate keys. No M01-owned witness independently reads both durable keys after category/type creation and reconciles them with UI state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Category and type additions update the collections consumed by the expense entry form; category renames also move the associated type list. No M01-owned witness verifies the new catalog values are received by expense creation and persist on an expense.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Repeated add actions rely on case-insensitive duplicate rejection for active catalog entries, then save both maps. No M01-owned witness replays the same add intent and checks exactly one durable entry and stable consumer state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Dialog mutations share mutable in-memory lists/maps and save via sequential writes to two keys. No M01-owned witness overlaps create operations or checks race-free map and storage results.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "The dialog mutates in-memory lists before _saveCatalog sequentially writes category and type keys. The source does not show a transaction/rollback across both writes. No M01-owned failure-injection witness proves rollback or consistent recovery after partial persistence.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Catalog load decodes the two stored keys with defaults/fallbacks, but no M01-owned witness restarts after create and verifies the new category/type values and relationship survive.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Category/type manager opens the shared catalog dialog, adds a validated catalog item, and persists the category and type maps when the dialog reports changes. No M01-owned witness executes the exact indexed create action and observes its catalog consumer result.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "The editor rejects blank English names and the manager rejects case-insensitive duplicate active names; used items are archived on delete. No M01-owned witness exercises invalid names/duplicate/used-item boundaries and checks both maps and consumers.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "The source shows the manager dialog can be opened from the expense editor, but it does not establish actor grants or denial at this operation boundary. No M01-owned witness asserts admitted/restricted actor behavior and no side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "On a changed dialog, _saveCatalog writes serialized category and type maps under separate keys. No M01-owned witness independently reads both durable keys after category/type creation and reconciles them with UI state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Category and type additions update the collections consumed by the expense entry form; category renames also move the associated type list. No M01-owned witness verifies the new catalog values are received by expense creation and persist on an expense.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Repeated add actions rely on case-insensitive duplicate rejection for active catalog entries, then save both maps. No M01-owned witness replays the same add intent and checks exactly one durable entry and stable consumer state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Dialog mutations share mutable in-memory lists/maps and save via sequential writes to two keys. No M01-owned witness overlaps create operations or checks race-free map and storage results.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "The dialog mutates in-memory lists before _saveCatalog sequentially writes category and type keys. The source does not show a transaction/rollback across both writes. No M01-owned failure-injection witness proves rollback or consistent recovery after partial persistence.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,533-598; lib/features/expenses/expenses_page_split_03.dart:177-184",
+      "verification_logic": "Catalog load decodes the two stored keys with defaults/fallbacks, but no M01-owned witness restarts after create and verifies the new category/type values and relationship survive.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W06-owned witness registrations were not opened or used. Exact create/result, actor, durable readback, consumer use, repeat, overlap, failure or restart assertions are not available in this M01-W1 review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
