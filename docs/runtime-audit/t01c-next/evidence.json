@@ -72534,6 +72534,420 @@
         "line": 32,
         "execution": "NOT_RUN"
       }
+    },
+    "ACC-003.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Overlaps account deactivation with a posted-journal request for the same account. If deactivation wins, the journal post is denied and no posted row exists; if posting wins, the post succeeds and the account remains active. The assertions tie the account-status operation to the downstream journal consumer.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "ACC-003.cross_module",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+        "selector": "deactivating a ledger account prevents a cross-module journal post without side effects",
+        "reason": "Overlaps account deactivation with a posted-journal request for the same account. If deactivation wins, the journal post is denied and no posted row exists; if posting wins, the post succeeds and the account remains active. The assertions tie the account-status operation to the downstream journal consumer.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 245,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-003.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Runs setAccountActive(false) and createPostedEntry concurrently against one account, then verifies the allowed outcome pair and exact account active state / posted journal cardinality. This checks relevant shared-state invariants after the overlap.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "ACC-003.concurrency",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+        "selector": "deactivating a ledger account prevents a cross-module journal post without side effects",
+        "reason": "Runs setAccountActive(false) and createPostedEntry concurrently against one account, then verifies the allowed outcome pair and exact account active state / posted journal cardinality. This checks relevant shared-state invariants after the overlap.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 245,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-003.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Invokes setAccountActive(false) twice with the same stable account ID and directly queries SQLite. Exactly one account row remains inactive, and its version increases by two, exposing the repeated mutation side effect while the target state stays stable.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "ACC-003.retry_idempotency",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_t01c_m01_w1_account_status_replay_test.dart",
+        "selector": "replaying the same account deactivation keeps one inactive row",
+        "reason": "Invokes setAccountActive(false) twice with the same stable account ID and directly queries SQLite. Exactly one account row remains inactive, and its version increases by two, exposing the repeated mutation side effect while the target state stays stable.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-013.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the inventory valuation report through a meaningful negative-stock boundary (−2 then −1 units) and exact partial/final receipt recovery. The report assertions preserve the negative provisional valuation while deficit is open and the resolved 3-unit/$18 value after receipts, with zero inventory-GL mismatch throughout.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "RPT-013.invalid_boundary",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_inventory_deficit_reconciliation_test.dart",
+        "selector": "negative-stock valuation reconciles through partial and final receipt",
+        "reason": "Drives the inventory valuation report through a meaningful negative-stock boundary (−2 then −1 units) and exact partial/final receipt recovery. The report assertions preserve the negative provisional valuation while deficit is open and the resolved 3-unit/$18 value after receipts, with zero inventory-GL mismatch throughout.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 145,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-001.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates an account, updates its name, closes the durable SQLite file, opens a new database connection and reads the same generated account ID with the edited name from a fresh service view. The reopened account row demonstrates stable identity and value survival.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "ACC-001.restart",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+        "selector": "accounting records survive a real SQLite close and reopen",
+        "reason": "Creates an account, updates its name, closes the durable SQLite file, opens a new database connection and reads the same generated account ID with the edited name from a fresh service view. The reopened account row demonstrates stable identity and value survival.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1412,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-015.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates cost-center and accounting-branch master data before closing the real SQLite file, then opens a new database connection and directly queries each master table for its durable row. The count assertions confirm both master records survive the restart boundary.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "ACC-015.restart",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+        "selector": "accounting records survive a real SQLite close and reopen",
+        "reason": "Creates cost-center and accounting-branch master data before closing the real SQLite file, then opens a new database connection and directly queries each master table for its durable row. The count assertions confirm both master records survive the restart boundary.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1412,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-001.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Repeats createAccount with the same account code and fields, observes the second request is rejected, and independently queries SQLite to verify exactly one active account row remains with the first generated ID and requested values.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "ACC-001.retry_idempotency",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_t01c_m01_w1_account_create_replay_test.dart",
+        "selector": "replaying account creation with the same code leaves one durable account",
+        "reason": "Repeats createAccount with the same account code and fields, observes the second request is rejected, and independently queries SQLite to verify exactly one active account row remains with the first generated ID and requested values.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-015.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates cost-center and accounting-branch master rows through the indexed master-data service, then posts a balanced journal using the created center and branch IDs. Independent SQLite reads verify the posted journal header retains the branch ID and both journal lines retain the cost-center ID.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "ACC-015.cross_module",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_t01c_m01_w1_accounting_masterdata_journal_test.dart",
+        "selector": "created cost center and branch are consumed by the posted journal",
+        "reason": "Creates cost-center and accounting-branch master rows through the indexed master-data service, then posts a balanced journal using the created center and branch IDs. Independent SQLite reads verify the posted journal header retains the branch ID and both journal lines retain the cost-center ID.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-015.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Starts two same-code cost-center creates concurrently and two same-code branch creates concurrently. Each pair has exactly one successful operation and direct SQLite counts confirm one durable row for each code, covering duplicate concurrent insert cardinality.",
+      "case": {
+        "manager": "M01",
+        "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "requirement_id": "ACC-015.concurrency",
+        "witness_ref": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+        "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+        "selector": "cost center and branch creation persist independently and reject duplicate codes",
+        "reason": "Starts two same-code cost-center creates concurrently and two same-code branch creates concurrently. Each pair has exactly one successful operation and direct SQLite counts confirm one durable row for each code, covering duplicate concurrent insert cardinality.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1059,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-006.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the owning Settings currency dialog: a two-letter code leaves the dialog open, then a three-letter code with blank labels and 99 decimal places is saved with fallback labels and clamped precision, verified in cache and persisted profile JSON.",
+      "case": {
+        "manager": "M02",
+        "head": "853897df153033919945c85493f943094b138e28",
+        "requirement_id": "SET-006.invalid_boundary",
+        "witness_ref": "853897df153033919945c85493f943094b138e28",
+        "test_path": "test/runtime_audit_t01c_m02_w1_currency_settings_boundary_test.dart",
+        "selector": "M02-W1 currency dialog rejects short code and clamps decimal bounds",
+        "reason": "Drives the owning Settings currency dialog: a two-letter code leaves the dialog open, then a three-letter code with blank labels and 99 decimal places is saved with fallback labels and clamped precision, verified in cache and persisted profile JSON.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 39,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-010.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the LoginGate support-reset dialog with a login name lacking the required @store form, verifies the explicit validation message and dialog retention, and confirms the local owner credential and active-session state are unchanged.",
+      "case": {
+        "manager": "M02",
+        "head": "853897df153033919945c85493f943094b138e28",
+        "requirement_id": "SEC-010.invalid_boundary",
+        "witness_ref": "853897df153033919945c85493f943094b138e28",
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_boundary_test.dart",
+        "selector": "M02-W1 support password reset rejects a local-only login name",
+        "reason": "Drives the LoginGate support-reset dialog with a login name lacking the required @store form, verifies the explicit validation message and dialog retention, and confirms the local owner credential and active-session state are unchanged.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-054.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test replays the same granted business-data consent with stable store/user/provider identity, including overlapping calls, then verifies one provider-scoped preference key retains the exact consent revision and reads back as granted. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+        "requirement_id": "AUX-054.retry_idempotency",
+        "witness_ref": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_data_consent_replay_test.dart",
+        "selector": "concurrent consent grants converge to one persisted provider value",
+        "reason": "The test replays the same granted business-data consent with stable store/user/provider identity, including overlapping calls, then verifies one provider-scoped preference key retains the exact consent revision and reads back as granted. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-054.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two same-intent consent grants overlap against the same scoped preference key. The test checks the final preference value is the single defined provider revision and the consent service reads it as granted. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+        "requirement_id": "AUX-054.concurrency",
+        "witness_ref": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_data_consent_replay_test.dart",
+        "selector": "concurrent consent grants converge to one persisted provider value",
+        "reason": "Two same-intent consent grants overlap against the same scoped preference key. The test checks the final preference value is the single defined provider revision and the consent service reads it as granted. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-054.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test applies a session granted only backupExport and pumps the owning SettingsPage. The assistant provider settings section containing the business-data consent switch is absent to this actor. This witnesses the parent route authorization boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+        "requirement_id": "AUX-054.permissions",
+        "witness_ref": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_boundary_test.dart",
+        "selector": "backup-only actor cannot reach assistant model refresh",
+        "reason": "The test applies a session granted only backupExport and pumps the owning SettingsPage. The assistant provider settings section containing the business-data consent switch is absent to this actor. This witnesses the parent route authorization boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-054.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test injects a failure at the SharedPreferences write boundary while activating the consent switch. It verifies the UI rolls back to false, reports the failure, and leaves no consent key persisted. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+        "requirement_id": "AUX-054.failure_atomicity",
+        "witness_ref": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_data_consent_failure_test.dart",
+        "selector": "failed consent persistence rolls back the visible switch",
+        "reason": "The test injects a failure at the SharedPreferences write boundary while activating the consent switch. It verifies the UI rolls back to false, reports the failure, and leaves no consent key persisted. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 63,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-013.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds an exact pending cheque, applies accounting.view plus accounting.manage and observes the cheque Bounce action, then switches to an accounting.view-only actor and confirms the same action is absent while the durable cheque remains pending. This checks action availability/denial without claiming a bounce outcome.",
+      "case": {
+        "manager": "M01",
+        "head": "6a3b8fdfcd568db9afccdaeef8605d5102755909",
+        "requirement_id": "ACC-013.permissions",
+        "witness_ref": "6a3b8fdfcd568db9afccdaeef8605d5102755909",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cheque_bounce_permissions_test.dart",
+        "selector": "accounting manager sees cheque bounce while view-only actor is denied",
+        "reason": "Seeds an exact pending cheque, applies accounting.view plus accounting.manage and observes the cheque Bounce action, then switches to an accounting.view-only actor and confirms the same action is absent while the durable cheque remains pending. This checks action availability/denial without claiming a bounce outcome.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 12; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 58,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-001.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Posts a $20 credit sale and cancels that stable sale ID, then verifies the cancelled sale retains invoice amount and exact original journal account amounts have linked opposite-sign reversal amounts for receivables, revenue, COGS and inventory. This asserts compensation and retained history for the posted sale.",
+      "case": {
+        "manager": "M01",
+        "head": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+        "requirement_id": "SAL-001.reversal",
+        "witness_ref": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cancel_calculation_test.dart",
+        "selector": "sale cancellation preserves invoice amount and offsets its posted journal lines",
+        "reason": "Posts a $20 credit sale and cancels that stable sale ID, then verifies the cancelled sale retains invoice amount and exact original journal account amounts have linked opposite-sign reversal amounts for receivables, revenue, COGS and inventory. This asserts compensation and retained history for the posted sale.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c final handover continuation; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-006.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Posts a $37.25 journal, reverses it through the indexed reference route and independently verifies the reversed original plus its linked posted compensating entry in SQLite. The General Ledger report retains both matching cash lines (debit and credit $37.25) with net zero, preserving attributable history.",
+      "case": {
+        "manager": "M01",
+        "head": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+        "requirement_id": "RPT-006.reversal",
+        "witness_ref": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+        "test_path": "test/runtime_audit_t01c_m01_w1_general_ledger_reversal_test.dart",
+        "selector": "general ledger retains the original and compensating reversal amounts",
+        "reason": "Posts a $37.25 journal, reverses it through the indexed reference route and independently verifies the reversed original plus its linked posted compensating entry in SQLite. The General Ledger report retains both matching cash lines (debit and credit $37.25) with net zero, preserving attributable history.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c final handover continuation; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-018.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds an active fixed asset, grants accounting.view plus accounting.manage and observes its exact per-asset Depreciate action. Replacing the actor with accounting.view only leaves the fixed-assets section available but removes Depreciate. The witness does not execute the action or claim a depreciation result.",
+      "case": {
+        "manager": "M01",
+        "head": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+        "requirement_id": "ACC-018.permissions",
+        "witness_ref": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+        "test_path": "test/runtime_audit_t01c_m01_w1_depreciation_permissions_test.dart",
+        "selector": "accounting manager sees per-asset depreciation while viewer is denied",
+        "reason": "Seeds an active fixed asset, grants accounting.view plus accounting.manage and observes its exact per-asset Depreciate action. Replacing the actor with accounting.view only leaves the fixed-assets section available but removes Depreciate. The witness does not execute the action or claim a depreciation result.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c final handover continuation; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 59,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-044.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An isolated loopback Host returns the indexed wipe_required response to the client pull action. The test observes the failure result, exact device-wipe ACK identity payload, cleared local-store data, regenerated device identity, and standalone/local-only role after the remote trigger.",
+      "case": {
+        "manager": "M03",
+        "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+        "requirement_id": "SYS-044.normal",
+        "witness_ref": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+        "selector": "LAN Host revocation triggers an isolated client reset and ACK",
+        "reason": "An isolated loopback Host returns the indexed wipe_required response to the client pull action. The test observes the failure result, exact device-wipe ACK identity payload, cleared local-store data, regenerated device identity, and standalone/local-only role after the remote trigger.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c final handover continuation; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-044.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The exact LAN pull operation consumes the Host revocation response and sends the device-wipe ACK with the fixture store, branch, device, and token before asserting the resulting isolated client reset. No remote production peer is used.",
+      "case": {
+        "manager": "M03",
+        "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+        "requirement_id": "SYS-044.sync",
+        "witness_ref": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+        "selector": "LAN Host revocation triggers an isolated client reset and ACK",
+        "reason": "The exact LAN pull operation consumes the Host revocation response and sends the device-wipe ACK with the fixture store, branch, device, and token before asserting the resulting isolated client reset. No remote production peer is used.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c final handover continuation; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-044.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The isolated LAN pull receives a malformed Host denial payload and verifies it does not trigger the wipe acknowledgement or reset the client identity, role, sync mode, or local store data.",
+      "case": {
+        "manager": "M03",
+        "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+        "requirement_id": "SYS-044.invalid_boundary",
+        "witness_ref": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+        "selector": "malformed LAN access response does not reset the client",
+        "reason": "The isolated LAN pull receives a malformed Host denial payload and verifies it does not trigger the wipe acknowledgement or reset the client identity, role, sync mode, or local store data.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c final handover continuation; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 69,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-044.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The isolated client receives the Host wipe response on a file-backed SQLite fixture, then the first AppStore/database are closed and a fresh database/AppStore reopens the same file. The reopened identity remains standalone/local-only and local business data and sync queue remain cleared.",
+      "case": {
+        "manager": "M03",
+        "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+        "requirement_id": "SYS-044.restart",
+        "witness_ref": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+        "selector": "LAN Host revocation reset survives a fresh application store",
+        "reason": "The isolated client receives the Host wipe response on a file-backed SQLite fixture, then the first AppStore/database are closed and a fresh database/AppStore reopens the same file. The reopened identity remains standalone/local-only and local business data and sync queue remain cleared.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c final handover continuation; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 105,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -75038,6 +75452,142 @@
       "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
       "line": 32,
       "sha256": "a100c2563f89d057b38c25d342b8e1d7329032f7376e2f62f1ee3362cafaeeb6",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "deactivating a ledger account prevents a cross-module journal post without side effects",
+      "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+      "line": 245,
+      "sha256": "7ddf77d2cc5e5a41115ac4f2b44f765cfb6b8f271fba6a337b9b60b5fece9c5c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_account_status_replay_test.dart",
+      "selector": "replaying the same account deactivation keeps one inactive row",
+      "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+      "line": 20,
+      "sha256": "69084e2a8c92f6b3e3919d5422632490bd7721c99540440ec0083466eac07300",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_inventory_deficit_reconciliation_test.dart",
+      "selector": "negative-stock valuation reconciles through partial and final receipt",
+      "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+      "line": 145,
+      "sha256": "c0076c5ba30eeca1242f7501572789a358d08a84becd56b35df7761d5388ee76",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "accounting records survive a real SQLite close and reopen",
+      "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+      "line": 1412,
+      "sha256": "7ddf77d2cc5e5a41115ac4f2b44f765cfb6b8f271fba6a337b9b60b5fece9c5c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_account_create_replay_test.dart",
+      "selector": "replaying account creation with the same code leaves one durable account",
+      "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+      "line": 19,
+      "sha256": "a8c10b1bbaa42a56976b327fadfea69923e3f85bb69e16741415d1947e39e2a3",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_accounting_masterdata_journal_test.dart",
+      "selector": "created cost center and branch are consumed by the posted journal",
+      "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+      "line": 19,
+      "sha256": "08aa30899026542c88670d0d54e08187e1b6337a140f90503a86a138e5f6e17d",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "cost center and branch creation persist independently and reject duplicate codes",
+      "head": "00b6e96a2b5f05126730e807c93f23688ffb6d85",
+      "line": 1059,
+      "sha256": "7ddf77d2cc5e5a41115ac4f2b44f765cfb6b8f271fba6a337b9b60b5fece9c5c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_currency_settings_boundary_test.dart",
+      "selector": "M02-W1 currency dialog rejects short code and clamps decimal bounds",
+      "head": "853897df153033919945c85493f943094b138e28",
+      "line": 39,
+      "sha256": "fef35b76afb228b7aa212a0a5bdade0155233fb2b411eefa3c2754496b006c53",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_support_password_reset_boundary_test.dart",
+      "selector": "M02-W1 support password reset rejects a local-only login name",
+      "head": "853897df153033919945c85493f943094b138e28",
+      "line": 14,
+      "sha256": "9e1aaf43f985bdfc3cba8295a9fea51cb0c3f7fa4bcec5063f6c0d6130ade655",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_assistant_data_consent_replay_test.dart",
+      "selector": "concurrent consent grants converge to one persisted provider value",
+      "head": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+      "line": 9,
+      "sha256": "a83c70e692e43a4f71a9220a5001cc483d5d02d20ff2ffd4226b6a46e9fd9d24",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_assistant_data_consent_failure_test.dart",
+      "selector": "failed consent persistence rolls back the visible switch",
+      "head": "df4c76d409b21c6e0f0a70aa85d1f3044b348c0f",
+      "line": 63,
+      "sha256": "1e1edcf330a032a9e88ef918e3403175441c728cd758fe415565e456400e4d31",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_cheque_bounce_permissions_test.dart",
+      "selector": "accounting manager sees cheque bounce while view-only actor is denied",
+      "head": "6a3b8fdfcd568db9afccdaeef8605d5102755909",
+      "line": 58,
+      "sha256": "31f23ee567ca621abb5639863b3e7684f44245e0d175905f1a13967e381511fa",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_general_ledger_reversal_test.dart",
+      "selector": "general ledger retains the original and compensating reversal amounts",
+      "head": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+      "line": 20,
+      "sha256": "4b976ab378653e76f459004d38493f6b4c94bd8cf27480ae3b9cd46e9e901511",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_depreciation_permissions_test.dart",
+      "selector": "accounting manager sees per-asset depreciation while viewer is denied",
+      "head": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+      "line": 59,
+      "sha256": "b7001543297752a1d40a0d0d2538fe9fda8ec8c16720552ae0a9c83e7b18c1fa",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "LAN Host revocation triggers an isolated client reset and ACK",
+      "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+      "line": 20,
+      "sha256": "b5c50c6e3da9ea3df411260b3d6d810dcca929131e2a42afb4513b32108fe5a7",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "malformed LAN access response does not reset the client",
+      "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+      "line": 69,
+      "sha256": "b5c50c6e3da9ea3df411260b3d6d810dcca929131e2a42afb4513b32108fe5a7",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "LAN Host revocation reset survives a fresh application store",
+      "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
+      "line": 105,
+      "sha256": "b5c50c6e3da9ea3df411260b3d6d810dcca929131e2a42afb4513b32108fe5a7",
       "is_accepted_support": true
     }
   ],

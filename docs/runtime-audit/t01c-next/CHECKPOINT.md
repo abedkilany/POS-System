@@ -115,3 +115,13 @@
 ## Continuation 11 — 2026-12-24 08:20 UTC
 
 17 independently reviewed static witnesses were reconciled. Ledger status: 1,883 accepted, 808 partial, 692 missing, 45 blocked; 1,545 mandatory pairs remain open. Historical planning links open: 483 of 298 historical cells; none closed. All evidence is `NOT_RUN`. Active W1 heads: M01 `e1d0794faff75003872880f07c83432075b985d4`, M02 `5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9`, M03 `9459d5e991af7348aeda73723b05a0be26ebecb6`. Three `gpt-6-luna` / `high` workers remain active. No application code or execution activity was added.
+
+
+## Continuation 12 — 2026-12-24 08:35 UTC
+
+16 new static witnesses were independently reviewed and reconciled. Ledger status: 1,899 accepted, 796 partial, 688 missing, 45 blocked; 1,529 mandatory pairs remain open. Historical planning links open: 478 of 298 cells; none closed. All evidence remains `NOT_RUN`. Current W1 heads: M01 `6a3b8fdfcd568db9afccdaeef8605d5102755909`, M02 `853897df153033919945c85493f943094b138e28`, M03 `df4c76d409b21c6e0f0a70aa85d1f3044b348c0f`; three workers active. No application code or runtime execution was added.
+
+
+## Final handover — round ended by user instruction
+
+تم إغلاق الجولة بطلب المستخدم بعد إنهاء الدفعات الجارية. يسجل الدفتر المركزي 1,906 قبولاً ساكناً من 3,428 (55.6009%)، و795 جزئية، و682 مفقودة، و45 محجوبة؛ بقي 1,522 زوجاً مفتوحاً (M01=612، M02=404، M03=506). الخانات التاريخية 298، لم يُحسم منها أيٌّ؛ وروابط المخطط المفتوحة 477. كل الأدلة `NOT_RUN`. عند تثبيت نقطة التسليم كان العمال الثلاثة نشطين بإعداد `gpt-6-luna` / `high`، ثم أُوقفوا بعد نشرها والتحقق منها. رؤوس المسارات: M01-W1 `46efa378a9c59ba1ad1a968d45417c03340372a7`، M02-W1 `c91872171d89903d4863c170f31e5d73a203c2c9`، M03-W1 `399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5`. لا تغيير في كود التطبيق ولا تشغيل للاختبارات أو Analyzer أو Build أو التطبيق أو Actions؛ T01c ما زالت مفتوحة.

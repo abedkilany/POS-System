@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 1883,
-    "PARTIAL": 808,
-    "MISSING": 692,
+    "ACCEPTED_NOT_RUN": 1906,
+    "PARTIAL": 795,
+    "MISSING": 682,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 54.93,
-  "newly_accepted": 571,
+  "accepted_percent_after": 55.6009,
+  "newly_accepted": 594,
   "reopened_or_unanchored": 11,
-  "net_change": 560,
-  "open_mandatory": 1545,
-  "open_historical_planning": 483,
+  "net_change": 583,
+  "open_mandatory": 1522,
+  "open_historical_planning": 477,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,22 +36,22 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 243,
-    "M02": 153,
-    "M03": 108
+    "M01": 256,
+    "M02": 155,
+    "M03": 116
   },
   "remaining_by_responsibility": {
-    "M01": 625,
-    "M02": 406,
-    "M03": 514
+    "M01": 612,
+    "M02": 404,
+    "M03": 506
   },
-  "accepted_distinct_witnesses_now": 945,
+  "accepted_distinct_witnesses_now": 960,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 526,
+  "new_distinct_accepted_witnesses": 541,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 171,
-  "worker_authored_distinct_accepted": 159,
+  "worker_authored_distinct_declarations": 188,
+  "worker_authored_distinct_accepted": 176,
   "managers": {
     "m01": {
       "branch": "audit/t01c/next/m01/integration",
@@ -275,9 +275,9 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w1",
-      "head": "e1d0794faff75003872880f07c83432075b985d",
+      "head": "46efa378a9c59ba1ad1a968d45417c03340372a7",
       "assigned_keys": 299,
-      "state": "ACTIVE_CONTINUATION",
+      "state": "STOPPED_AFTER_FINAL_HANDOVER",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
@@ -304,9 +304,9 @@
         "PARTIAL": 1
       },
       "closed_in_ledger": 28,
-      "open_lane_keys": 134,
-      "authored_declarations": 21,
-      "accepted_authored_declarations": 18
+      "open_lane_keys": 121,
+      "authored_declarations": 30,
+      "accepted_authored_declarations": 27
     },
     "M01-W2": {
       "model": "gpt-6-luna",
@@ -373,9 +373,9 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m02/w1",
-      "head": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+      "head": "c91872171d89903d4863c170f31e5d73a203c2c9",
       "assigned_keys": 191,
-      "state": "ACTIVE_CONTINUATION",
+      "state": "STOPPED_AFTER_FINAL_HANDOVER",
       "authored_paths": [
         "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
         "test/runtime_audit_t01c_m02_w1_barcode_feedback_route_test.dart",
@@ -419,9 +419,9 @@
         "PARTIAL": 1
       },
       "closed_in_ledger": 51,
-      "open_lane_keys": 72,
-      "authored_declarations": 35,
-      "accepted_authored_declarations": 33
+      "open_lane_keys": 70,
+      "authored_declarations": 37,
+      "accepted_authored_declarations": 35
     },
     "M02-W2": {
       "model": "gpt-6-luna",
@@ -483,9 +483,9 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m03/w1",
-      "head": "356250832d58ba7af5da5c5ba68ca8bcb5f84b98",
+      "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
       "assigned_keys": 212,
-      "state": "ACTIVE_CONTINUATION",
+      "state": "STOPPED_AFTER_FINAL_HANDOVER",
       "authored_paths": [
         "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
         "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
@@ -503,9 +503,9 @@
         "ACCEPTED_NOT_RUN": 3
       },
       "closed_in_ledger": 3,
-      "open_lane_keys": 163,
-      "authored_declarations": 8,
-      "accepted_authored_declarations": 7
+      "open_lane_keys": 155,
+      "authored_declarations": 13,
+      "accepted_authored_declarations": 12
     },
     "M03-W2": {
       "model": "gpt-6-luna",
@@ -606,7 +606,7 @@
     "W12-BACKFILL-COMPENSATION": 1
   },
   "continuation_02_newly_accepted": 20,
-  "active_workers_now": 3,
+  "active_workers_now": 0,
   "continuation_03_newly_accepted": 29,
   "continuation_04_newly_accepted": 24,
   "continuation_05_newly_accepted": 7,
@@ -615,5 +615,9 @@
   "continuation_08_newly_accepted": 17,
   "continuation_09_newly_accepted": 26,
   "continuation_10_newly_accepted": 21,
-  "continuation_11_newly_accepted": 17
+  "continuation_11_newly_accepted": 17,
+  "continuation_12_newly_accepted": 23,
+  "workers_active_at_final_checkpoint": 3,
+  "final_checkpoint": "pending publication",
+  "round_status": "Ended at user instruction; workers stopped after final central checkpoint publication."
 }
