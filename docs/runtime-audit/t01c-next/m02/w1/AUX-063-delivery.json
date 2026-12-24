@@ -5,11 +5,11 @@
   "base_lane_head": "6f2f879114c34f6e1aa1e3b9ee33de3220270bd6",
   "bundle_summary": {
     "component": "Unified Batch Phase 4 startup closure and costing lock",
-    "bundle_size": 8,
+    "bundle_size": 7,
     "current_status_counts": {
-      "PARTIAL": 8
+      "PARTIAL": 7
     },
-    "evidence_update": "all Phase 4 service tests and cited startup/closure implementation files match recorded base/current W1; axis-specific startup/consumer gaps remain",
+    "evidence_update": "retry_idempotency removed after central acceptance from direct W12 service replay witness; remaining AUX-063 axes stay open.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -125,27 +125,6 @@
       "verification_logic": "Queries warehouse_inventory, inventory_batch_balances, inventory_stock_deficits, and inventory_batches after the closure service, checking conversion from warehouse shortage to deficit records.",
       "proposed_status": "PARTIAL_RETAIN",
       "blocker": "Direct service fixture does not prove the AppStore startup route or downstream accounting/reconciliation consumers.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-063.retry_idempotency",
-      "axis": "retry_idempotency",
-      "current_status": "PARTIAL",
-      "witness": {
-        "test_path": "test/unified_batch_phase4_test.dart",
-        "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
-        "lines": [
-          73,
-          114
-        ]
-      },
-      "source_reference": [
-        "lib/data/app_store_startup_migrations.dart:73-105",
-        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
-      ],
-      "verification_logic": "Calls close twice with different close timestamps; asserts second creates zero cutovers and the persisted closure marker/history keep the first timestamp.",
-      "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Same service instance and DB fixture; production restart/concurrent retry behavior is not established.",
       "execution": "NOT_RUN"
     },
     {

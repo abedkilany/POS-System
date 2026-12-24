@@ -79,6 +79,13 @@
       "execution": "NOT_RUN",
       "worker_status_claim": "NONE",
       "note": "Removed from active M02-W1 worker manifest after central acceptance based on existing W12 selected-warehouse witness."
+    },
+    {
+      "requirement_id": "AUX-063.retry_idempotency",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from active M02-W1 worker manifest after central acceptance of direct idempotent Phase 4 service replay witness."
     }
   ]
 }
