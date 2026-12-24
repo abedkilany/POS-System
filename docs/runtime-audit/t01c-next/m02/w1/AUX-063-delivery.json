@@ -1,0 +1,179 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-AUX-063",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "6f2f879114c34f6e1aa1e3b9ee33de3220270bd6",
+  "bundle_summary": {
+    "component": "Unified Batch Phase 4 startup closure and costing lock",
+    "bundle_size": 8,
+    "current_status_counts": {
+      "PARTIAL": 8
+    },
+    "evidence_update": "existing service-level static tests mapped by exact axis and limitation",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "AUX-063.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
+        "lines": [
+          64,
+          115
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
+      ],
+      "verification_logic": "Builds a product and warehouse stock 7, invokes the closure service, confirms the first call creates one cutover and the second none, then queries batch balances and costing settings/history/migration timestamp.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Keep partial because this instantiates the service directly and does not exercise AppStore startup identity/SQLite gating.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-063.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 still rejects negative warehouse stock when policy disables it",
+        "lines": [
+          274,
+          306
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
+      ],
+      "verification_logic": "Seeds negative warehouse quantity -2 with negative stock disallowed, expects StateError, then independently checks no deficit row and no closure timestamp marker.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Service-level negative-policy boundary only; production startup handling and other invalid input boundaries remain unproven.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-063.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 converts allowed negative warehouse stock into a tracked deficit",
+        "lines": [
+          213,
+          272
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
+      ],
+      "verification_logic": "Seeds warehouse balance -3 with negative stock allowed; checks source balance remains -3, batch quantity remains 0, deficit quantity is 3 with one open row, and the generated deficit batch classification.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Covers this negative-stock conversion fixture, not all Phase 4 costing calculations or startup path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-063.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
+        "lines": [
+          89,
+          114
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
+      ],
+      "verification_logic": "Direct SQL reads independently check resulting inventory_batch_balances quantity, settings inventory-costing value, open costing history, and migration_meta close timestamp after service invocation.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Direct service DB effects are observed; startup gating, sync side effects, and native production DB mode are not exercised.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-063.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 converts allowed negative warehouse stock into a tracked deficit",
+        "lines": [
+          242,
+          272
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
+      ],
+      "verification_logic": "Queries warehouse_inventory, inventory_batch_balances, inventory_stock_deficits, and inventory_batches after the closure service, checking conversion from warehouse shortage to deficit records.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Direct service fixture does not prove the AppStore startup route or downstream accounting/reconciliation consumers.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-063.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
+        "lines": [
+          73,
+          114
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
+      ],
+      "verification_logic": "Calls close twice with different close timestamps; asserts second creates zero cutovers and the persisted closure marker/history keep the first timestamp.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Same service instance and DB fixture; production restart/concurrent retry behavior is not established.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-063.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 can participate in an outer snapshot transaction rollback",
+        "lines": [
+          308,
+          340
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
+      ],
+      "verification_logic": "Runs the closure in an outer transaction after writing a probe, induces a StateError, and verifies the probe is absent afterward. This verifies transactional rollback participation in the fixture.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Service transaction behavior only; AppStore startup catch/blocked marker and cache/session state are not exercised.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-063.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
+      ],
+      "verification_logic": "No exact test assertion checks the startup service sync/outbox payload or resulting sync state. The SQL migration/service tests above do not claim sync coverage.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Keep partial until a scoped sync consumer or explicit no-sync behavior is independently asserted.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
