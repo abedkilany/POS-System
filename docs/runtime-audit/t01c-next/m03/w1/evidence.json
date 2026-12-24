@@ -155,6 +155,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_calculation_test.dart",
       "selector": "recovery readiness aggregates independently prepared checks",
       "reason": "Uses an isolated host fixture and independently prepares a valid recovery key, enabled local backup, recent backup timestamp, and recent verification timestamp. It derives the expected aggregate from an independent Phase10HealthService result and verifies the readiness flag equals the conjunction of all six named checks. The test remains unrun/NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-016.cross_module",
+      "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_calculation_test.dart",
+      "selector": "recovery readiness aggregates independently prepared checks",
+      "reason": "The witness invokes DisasterRecoveryService.assessReadiness and independently runs Phase10HealthService, then asserts the receiving health report\u2019s criticalCount determines the readiness healthGate before the aggregate is evaluated. This verifies the health-module integration used by recovery readiness; execution remains NOT_RUN."
     }
   ]
 }
