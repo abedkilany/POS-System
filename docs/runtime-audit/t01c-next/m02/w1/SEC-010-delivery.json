@@ -10,9 +10,20 @@
       "PARTIAL": 1,
       "MISSING": 5
     },
-    "evidence_added": "one static test witness; keys already accepted centrally removed from worker delivery",
+    "evidence_added": "one static witness; success/failure witnesses and cited implementations verified source-current; accepted keys centrally removed",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "source_current_check": {
+      "success_test_introduced_at": "f10547e681cf1e6891fa5d51ed37505ea3b46a85",
+      "success_test_matches_current_w1": true,
+      "failure_test_matches_recorded_base_and_current_w1": true,
+      "implementation_files_match_recorded_base_and_current_w1": [
+        "lib/features/security/login_gate_page_methods_02.dart",
+        "lib/core/services/account_auth_service.dart",
+        "lib/data/app_store_identity_users_authentication.dart"
+      ],
+      "statuses_preserved": true
+    }
   },
   "items": [
     {
@@ -34,7 +45,7 @@
       ],
       "verification_logic": "Mocks a successful remote password-reset response, verifies normalized request fields, applies the password to the local owner through AppStore, confirms the old login fails and the new login succeeds, and independently reads the persisted user row. It exercises the service and local mutation boundaries in sequence, not the full LoginGate UI route.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The test does not drive the LoginGate dialog or a real remote control plane; keep the pair partial pending exact UI/owner-policy evidence.",
+      "blocker": "The success witness test introduced at f10547e and all cited implementation files match current W1. It composes service and local mutation operations directly, without the LoginGate dialog or real remote control plane. Keep PARTIAL pending exact UI/policy evidence.",
       "execution": "NOT_RUN"
     },
     {
@@ -101,7 +112,7 @@
       ],
       "verification_logic": "A mocked remote confirmation succeeds but local user application returns false; the existing owner still authenticates. This demonstrates the no-local-match outcome and unchanged local account, but not rollback of the already completed remote reset.",
       "proposed_status": "PARTIAL_CANDIDATE",
-      "blocker": "Cross-system failure atomicity is not achieved or disproved by this no-local-user case; no authorized compensation contract is established.",
+      "blocker": "The existing convergence test and cited implementation files match the recorded base and current W1. It demonstrates remote success with no matching local user leaves the prior local account usable; it does not establish rollback/compensation after remote state has already changed. Keep the MISSING axis open pending an authorized compensation contract and direct partial-failure witness.",
       "execution": "NOT_RUN"
     },
     {
