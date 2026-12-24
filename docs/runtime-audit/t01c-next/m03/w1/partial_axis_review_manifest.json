@@ -76,10 +76,36 @@
         ]
       },
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
-      "verification_logic": "Passes an empty manifest to shared snapshot transfer and asserts StateError. Does not exercise the Direct UI route or all malformed boundaries; retain PARTIAL.",
+      "verification_logic": "The behavioral test supplies a zero-chunk manifest directly to UnifiedSnapshotTransferService.downloadEnvelope and expects StateError. Source tracing confirms the indexed recoverExistingStoreFromDirect route calls _downloadDirectSnapshotEnvelopeViaRelay, which delegates to the same downloadEnvelope helper. The test verifies the helper boundary only: it does not invoke the Direct recovery operation or assert its result, preserved identity/business rows, queue state, or UI outcome. Keep PARTIAL.",
       "proposed_status": "PARTIAL",
-      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
-      "execution": "NOT_RUN"
+      "blocker": "The test calls the shared helper directly rather than recoverExistingStoreFromDirect; no Direct recovery result or invariant is asserted. Keep PARTIAL.",
+      "execution": "NOT_RUN",
+      "source_chain": [
+        {
+          "path": "lib/core/services/direct_control_plane_service_methods_02.dart",
+          "line_range": [
+            305,
+            305
+          ],
+          "assertion": "recoverExistingStoreFromDirect is the indexed service entry point; its relay call is at lines 402-410"
+        },
+        {
+          "path": "lib/core/services/direct_control_plane_service_methods_05.dart",
+          "line_range": [
+            406,
+            413
+          ],
+          "assertion": "_downloadDirectSnapshotEnvelopeViaRelay calls UnifiedSnapshotTransferService.downloadEnvelope"
+        },
+        {
+          "path": "lib/core/snapshot/unified_snapshot_transfer.dart",
+          "line_range": [
+            81,
+            86
+          ],
+          "assertion": "downloadEnvelope rejects manifests whose totalChunks is zero"
+        }
+      ]
     },
     {
       "requirement_id": "SYS-005.physical_reads_writes",
