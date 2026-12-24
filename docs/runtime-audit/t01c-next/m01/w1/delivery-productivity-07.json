@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "6fed4fe914f5deb8f52bef9480140251347448ed",
+  "scope": "Posted sale/purchase document snapshot backfill across page/heavy-data load: source-only review of ten live axes",
+  "bundle_summary": {
+    "keys": 10,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-068.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "Sales and Purchases page load plus heavy data load call _backfillPostedDocumentSnapshotsIfNeeded. In one SQLite transaction, it derives missing snapshots for nondeleted sales and nondeleted, non-draft purchases and writes them only when the persisted snapshot is empty. No M01-owned witness drives these load paths and observes all backfilled snapshots.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "The source skips non-SQLite stores, null databases, deleted documents, purchases still in draft and rows with existing snapshots. No M01-owned witness asserts each skip boundary leaves rows unchanged.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "Backfill is invoked during page/heavy-data load and the source shows no operation-level actor permission check. No M01-owned witness establishes the intended actor admission boundary or no-write behavior for restricted actors.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "The migration reads already-loaded sales, purchases, customers and suppliers; writes posted_snapshot_json only when currently empty; and updates in-memory lists only when SQL reports an updated row. No M01-owned witness independently reads affected SQLite records before and after.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "Sale snapshot creation receives profile and matching active customer; purchase snapshot creation receives profile and matching active supplier. No M01-owned witness verifies snapshots against source documents and their linked customer/supplier/profile data.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "The SQL update predicate requires posted_snapshot_json = empty and source skips non-null in-memory snapshots, making the backfill append-once by design. No M01-owned witness repeats the load and asserts stable row counts and snapshot values.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "Both page load and heavy-data load can invoke the same backfill operation; the source wraps work in a SQLite transaction and guards updates by empty snapshot. No M01-owned witness overlaps those triggers and checks final snapshots remain consistent.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "The routine writes sales and purchase snapshots within one transaction; in-memory values update per successful row update. No M01-owned witness injects a mid-batch failure and verifies rollback of both tables and in-memory state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586; docs/runtime-audit/DECISIONS.md:60-73",
+      "verification_logic": "The backfill adds legacy document snapshots and contains no compensation or reversal operation. Owner authorization policy 05 requires recovery or compensation appropriate to migrations and repairs; the policy is resolved, but this source path does not show a rollback or compensating migration.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Operation-specific migration recovery behavior is not implemented or evidenced in this source path; owner policy 05 requires safe recovery/compensation, so retain MISSING.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_core_loading.dart:147-167,185-205; lib/data/app_store_startup_migrations.dart:518-586",
+      "verification_logic": "The method persists snapshots to SQLite and page/heavy-load entry points rerun it on loaded data. No M01-owned witness restarts between backfill and read and asserts snapshot durability and no duplicate mutation.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only inspection; no W08 owner witness is registered for this batch and no test was opened. Exact row selection, durable readback, linked-data consistency, replay/overlap, rollback, reversal authorization or restart behavior remains unobserved.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
