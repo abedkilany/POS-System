@@ -4,8 +4,8 @@
   "base_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
   "scope": "Assistant file inputs and report exports; local/Drive backup triggers; update download/startup checks; database/Drive export and recovery operation gaps. Each claim is independently keyed; no witness is shared across requirements.",
   "summary": {
-    "pairs": 63,
-    "missing": 63,
+    "pairs": 62,
+    "missing": 62,
     "partial": 0,
     "blocked": 0,
     "distinct_exact_witness_declarations": 7,
@@ -283,17 +283,6 @@
       "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
       "proposed_status": "MISSING",
       "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-012.invalid_boundary",
-      "axis": "invalid_boundary",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
-      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
-      "proposed_status": "MISSING",
-      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
       "execution": "NOT_RUN"
     },
     {
@@ -755,6 +744,44 @@
       "proposed_status": "MISSING",
       "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
       "execution": "NOT_RUN"
+    }
+  ],
+  "worker_delivery_history": {
+    "original_bundle_id": "M03-W1-file-artifact-lifecycle-03",
+    "original_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+    "original_worker_summary": {
+      "pairs": 63,
+      "missing": 63,
+      "partial": 0,
+      "blocked": 0,
+      "accepted_by_worker": 0,
+      "status_changes": 0,
+      "execution": "NOT_RUN"
+    },
+    "archived_rows": [
+      {
+        "requirement_id": "AUX-012.invalid_boundary",
+        "axis": "invalid_boundary",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+        "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+        "proposed_status": "MISSING",
+        "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+        "execution": "NOT_RUN"
+      }
+    ]
+  },
+  "central_disposition_sync": [
+    {
+      "requirement_id": "AUX-012.invalid_boundary",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "SCOPED_DIRECT_WITNESS",
+      "central_queue_head": "3203fa27ed25819860466ad6a2f73903ab274c2b",
+      "worker_delivery_status": "MISSING",
+      "worker_proposed_status": "MISSING",
+      "worker_delivery_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "note": "Architect accepted this axis; original source-only row is preserved in worker_delivery_history.archived_rows and removed from active pairs."
     }
   ]
 }
