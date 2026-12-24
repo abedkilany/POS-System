@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "4bbaff202e15d61093dc80fb13e934f582843eb9",
+  "scope": "Current live PUR-008 Edit purchase return keys only",
+  "bundle_summary": {
+    "keys": 3,
+    "review_candidates": 1,
+    "open_no_exact_witness": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-008.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "editing a posted purchase return reposts its changed quantity",
+        "line": 2321
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:454-480; lib/data/app_store_purchases_return_edit.dart:4-18,49-67",
+      "verification_logic": "Creates and posts a return against a received purchase, edits its quantity from 2 to 3 through the commerce owner path, and asserts the SQLite-backed inventory quantity changes from 3 to 2. It reloads the return from SQLite and verifies the new quantity and subtotal.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The named receiving inventory state is directly checked; the test does not independently inspect the replacement journal rows.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-008.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "editing a posted purchase return reposts its changed quantity",
+        "line": 2321
+      },
+      "source_reference": "lib/data/app_store_purchases_return_edit.dart:16-35,67-119",
+      "verification_logic": "An empty item list is rejected and a stale expectedVersion is rejected; the test rereads the return quantity, subtotal, inventory, and edit event count after those errors. Both rejections happen before a write-stage failure is injected, so this does not exercise a partial-commit rollback boundary.",
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "No relevant post-write failure is injected; the existing assertions only cover validation/version rejection before committing the edit.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-008.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "editing a posted purchase return reposts its changed quantity",
+        "line": 2321
+      },
+      "source_reference": "lib/data/app_store_purchases_return_edit.dart:67-119",
+      "verification_logic": "The test verifies the edited return quantity and downstream stock level. It does not independently inspect original and replacement journal entries, reversal links, or the retained accounting history for the edited return.",
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Stock quantity alone does not prove the required compensating accounting values and linked reversal history.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
