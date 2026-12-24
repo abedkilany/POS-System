@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "29a45e6",
+  "scope": "ACC-011 cheque creation reversal applicability source review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-011.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:448-495,497-523,525-550; test/runtime_audit_t01c_m01_w3_cheque_audit_failure_test.dart:10-64; docs/runtime-audit/OWNER_DECISIONS.md:185-198",
+      "verification_logic": "createCheque inserts a pending cheque and notifies mutation/audit listeners. The reviewed lane-owned cheque audit-failure test verifies persistence when the create audit insert fails, not a same-ID reversal. The inspected cheque service exposes settle (pending to cleared) and bounce (pending to bounced) status updates; no delete/void/restore/reversal route was found in the bounded cheque-service search.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No exact create-then-reverse witness or source-backed same-ID inverse was found. Settlement/bounce are distinct terminal operations and do not prove compensation of cheque creation; keep applicability open per owner reversal policy rather than inferring N/A.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
