@@ -500,18 +500,22 @@
   "blocked": [
     {
       "requirement_id": "SET-003.failure_atomicity",
-      "reason": "Open implementation blocker; keep the central requirement PARTIAL. updateStoreProfile assigns the cached profile and records its sync change before _saveDirty persists SQLite. A persistence failure can leave cache/sync state ahead of the durable settings row; closing requires an application fix and a valid post-fix witness, which are outside this test-only lane.",
+      "reason": "Keep the central requirement PARTIAL. Static source order assigns the cached profile and appends _syncChanges before _saveDirty; the SQLite hot path clears dirty sync queues before awaiting persistence and has no visible rollback catch. The indexed W14 injected-failure witness (test/runtime_audit_w14_store_currency_test.dart, 'injected store-profile persistence failure leaves profile unchanged') asserts the profile is unchanged and store-profile sync changes are empty, contradicting that static order. The witness is NOT_RUN, so neither the source risk nor the test expectation settles runtime behavior; independent executable evidence or an application-level reconciliation is needed before closure.",
       "source_refs": [
         "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
-        "lib/data/app_store_persistence_sync_core_outbox.dart:45-145"
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-156",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:364-479",
+        "test/runtime_audit_w14_store_currency_test.dart:895-934"
       ]
     },
     {
       "requirement_id": "SET-006.failure_atomicity",
-      "reason": "Open implementation blocker; keep the central requirement PARTIAL. Currency is edited through updateStoreProfile, which assigns the cached profile and records its sync change before _saveDirty persists SQLite. A persistence failure can leave currency cache/accounting policy and sync projection ahead of the durable settings row; closing requires an application fix and a valid post-fix witness, which are outside this test-only lane.",
+      "reason": "Keep the central requirement PARTIAL. Static source order assigns the cached profile/accounting policy and appends _syncChanges before _saveDirty; the SQLite hot path clears dirty sync queues before awaiting persistence and has no visible rollback catch. The indexed W14 injected-failure witness (test/runtime_audit_w14_store_currency_test.dart, 'injected store-profile persistence failure leaves profile unchanged') asserts profile currency and sync state are unchanged, contradicting that static order. The witness is NOT_RUN, so neither the source risk nor the test expectation settles runtime behavior; independent executable evidence or an application-level reconciliation is needed before closure.",
       "source_refs": [
         "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
-        "lib/data/app_store_persistence_sync_core_outbox.dart:45-145"
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-156",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:364-479",
+        "test/runtime_audit_w14_store_currency_test.dart:895-934"
       ]
     },
     {
@@ -524,11 +528,13 @@
     },
     {
       "requirement_id": "SET-020.failure_atomicity",
-      "reason": "Open implementation blocker; keep the central requirement PARTIAL. The Add Branch route builds the next StoreProfile and calls updateStoreProfile, which updates cache/accounting policy and records the sync change before _saveDirty persists SQLite. A persistence failure can leave the branch in cache/sync state without a matching durable profile; closure needs an application fix and a post-fix witness.",
+      "reason": "Keep the central requirement PARTIAL. The Add Branch route calls updateStoreProfile; static source order updates profile/accounting policy and appends _syncChanges before _saveDirty, whose SQLite hot path clears dirty sync queues before awaiting persistence and has no visible rollback catch. The indexed W14 injected-failure witness (test/runtime_audit_w14_store_currency_test.dart, 'injected store-profile persistence failure leaves profile unchanged') asserts unchanged profile and empty sync changes, contradicting that static order. The witness is NOT_RUN, so this conflict does not establish runtime outcome; independent executable evidence or application-level reconciliation is needed before closure.",
       "source_refs": [
         "lib/features/settings/settings_page_organization_actions.dart:68-100",
         "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
-        "lib/data/app_store_persistence_sync_core_outbox.dart:45-145"
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-156",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:364-479",
+        "test/runtime_audit_w14_store_currency_test.dart:895-934"
       ]
     },
     {
