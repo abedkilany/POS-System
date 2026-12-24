@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 7
     },
-    "evidence_update": "retry_idempotency removed after central acceptance from direct W12 service replay witness; remaining AUX-063 axes stay open.",
+    "evidence_update": "Failure witness scoped to outer transaction rollback on negative-stock StateError; no startup blocked-state or post-write failure result. Remaining axes and PARTIAL status unchanged.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -137,15 +137,19 @@
         "lines": [
           308,
           340
+        ],
+        "assertion_lines": [
+          308,
+          340
         ]
       },
       "source_reference": [
         "lib/data/app_store_startup_migrations.dart:73-105",
         "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
       ],
-      "verification_logic": "Runs the closure in an outer transaction after writing a probe, induces a StateError, and verifies the probe is absent afterward. This verifies transactional rollback participation in the fixture.",
+      "verification_logic": "The test places a probe insert and closure call inside an outer SQLite transaction, invokes close with negative stock disallowed, expects StateError, and verifies the probe row is absent afterward. This proves the service can participate in outer transaction rollback for this precondition-failure fixture. It does not assert cutover-specific rows/marker or AppStore startup state after failure.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Service transaction behavior only; AppStore startup catch/blocked marker and cache/session state are not exercised.",
+      "blocker": "Keep PARTIAL: the witness covers outer transaction rollback only, not the startup caller\u2019s blocked marker/no-further-stock-mutation contract or a failure after partial cutover writes.",
       "execution": "NOT_RUN"
     },
     {
