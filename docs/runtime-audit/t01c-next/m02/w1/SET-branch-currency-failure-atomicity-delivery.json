@@ -1,0 +1,49 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SET-profile-failure-atomicity",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "558d199155c54fe2c631e12c1c6910af337e2fac",
+  "bundle_summary": {
+    "component": "Store profile branch and currency persistence failure",
+    "bundle_size": 3,
+    "current_status_counts": {"PARTIAL": 3},
+    "evidence_update": "same injected failure test explicitly asserts each targeted profile field after the failed write",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "SET-003.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w14_store_currency_test.dart", "selector": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged", "line": 855, "line_start": 855, "line_end": 910},
+      "source_reference": ["lib/features/settings/settings_page_financial_actions.dart:22-574", "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357"],
+      "verification_logic": "The injected settings-row abort occurs during a store-profile update that proposes a replacement organization branch. After the failure, the test independently asserts the branch list equals its prior value, the in-memory profile fields remain unchanged, the sync queue is empty, and a reload retains the prior profile. This directly covers branch edit failure atomicity at the profile persistence boundary.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "This is a store-profile persistence failure, not a UI-level edit of an existing branch or an independently injected failure at each branch sub-operation; retain PARTIAL for the narrower indexed branch edit semantics.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SET-006.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w14_store_currency_test.dart", "selector": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged", "line": 855, "line_start": 855, "line_end": 910},
+      "source_reference": ["lib/features/settings/settings_page_financial_actions.dart:22-574", "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357"],
+      "verification_logic": "The injected settings-row abort occurs while proposing a currency configuration change. The test explicitly asserts baseCurrency and currencies equal their pre-call values, then checks the remaining profile projection, empty sync queue, and unchanged profile after reload.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The tested failure is at the shared store-profile persistence boundary and does not inject failure at each currency configuration sub-operation or prove the UI's field-level outcome; retain PARTIAL.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SET-020.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w14_store_currency_test.dart", "selector": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged", "line": 855, "line_start": 855, "line_end": 910},
+      "source_reference": ["lib/features/settings/settings_page_organization_actions.dart:68-100", "lib/features/settings/settings_page_organization_actions.dart:461-464", "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357"],
+      "verification_logic": "The failed profile update proposes a replacement branch list; the post-failure assertion independently checks branches still equal the pre-call list, with the sync queue empty and the persisted profile unchanged after reload.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The failure witness operates through the shared profile update persistence path and does not directly exercise the indexed branch-creation UI flow or prove all side effects of a failed branch creation; retain PARTIAL.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
