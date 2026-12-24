@@ -25265,9 +25265,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "RPT-008.calculation",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25349,9 +25349,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "RPT-008.calculation",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25433,9 +25433,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "RPT-008.normal",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25517,9 +25517,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "RPT-008.normal",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25601,9 +25601,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "RPT-008.physical_reads_writes",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25685,9 +25685,9 @@
         "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "RPT-008.physical_reads_writes",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
           "selector": "customer aging allocates a later receipt FIFO across dated invoices",
           "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -25769,9 +25769,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "RPT-005.permissions",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
       "selector": "accounting viewer can open the tax report without posting controls",
       "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -25829,9 +25829,9 @@
         "reason": "Real accounting UI exposes the correctly localized tax tab and accrued tax report to an actor with effective accounting view and no manage grant, through both precise tab controls.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "RPT-005.permissions",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
           "selector": "accounting viewer can open the tax report without posting controls",
           "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -25889,9 +25889,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "RPT-018.normal",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
       "selector": "operational summary print captures a PDF for an authorized report viewer",
       "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
@@ -25953,9 +25953,9 @@
         "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "RPT-018.normal",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
           "selector": "operational summary print captures a PDF for an authorized report viewer",
           "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
@@ -26017,9 +26017,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "RPT-018.physical_reads_writes",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
       "selector": "operational summary print captures a PDF for an authorized report viewer",
       "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
@@ -26081,9 +26081,9 @@
         "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "RPT-018.physical_reads_writes",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
           "selector": "operational summary print captures a PDF for an authorized report viewer",
           "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
@@ -26145,9 +26145,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "RPT-018.permissions",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
       "selector": "operational summary print captures a PDF for an authorized report viewer",
       "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
@@ -26209,9 +26209,9 @@
         "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "RPT-018.permissions",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
           "selector": "operational summary print captures a PDF for an authorized report viewer",
           "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
@@ -26273,9 +26273,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "SAL-002.normal",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "holding a sale cart persists its item and empties the active cart",
       "reason": "Drives the actual SalesPage cart and Hold action, names the held cart, then asserts one serialized cart with the exact product identity/name/quantity and an empty active cart count.",
@@ -26437,9 +26437,9 @@
         "reason": "The real SalesPage scanner selects the seeded product, the Hold dialog saves a named cart, and an independent SQLite settings row contains the exact product and quantity while the active cart count returns to zero.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "SAL-002.normal",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
           "selector": "holding a sale cart persists its item and empties the active cart",
           "reason": "Drives the actual SalesPage cart and Hold action, names the held cart, then asserts one serialized cart with the exact product identity/name/quantity and an empty active cart count.",
@@ -26601,9 +26601,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "SAL-002.physical_reads_writes",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "holding a sale cart persists its item and empties the active cart",
       "reason": "Reads the local persisted sale_held_carts_v1 value through LocalDatabaseService after the UI action and checks the exact JSON cart/item fields independently of the page state.",
@@ -26765,9 +26765,9 @@
         "reason": "The real SalesPage scanner selects the seeded product, the Hold dialog saves a named cart, and an independent SQLite settings row contains the exact product and quantity while the active cart count returns to zero.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "SAL-002.physical_reads_writes",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
           "selector": "holding a sale cart persists its item and empties the active cart",
           "reason": "Reads the local persisted sale_held_carts_v1 value through LocalDatabaseService after the UI action and checks the exact JSON cart/item fields independently of the page state.",
@@ -26929,9 +26929,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "SAL-002.restart",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "holding a sale cart persists its item and empties the active cart",
       "reason": "After holding and flushing the persisted cart, shuts down the original store/database, reinitializes the validated SQLite database through LocalDatabaseService, constructs a fresh AppStore and SalesPage, and checks the saved cart name, exact product/unit/quantity, empty cart count and visible Restore (1) affordance.",
@@ -27093,9 +27093,9 @@
         "reason": "A held cart is written through SalesPage, the first store and SQLite close, and a fresh authorized SalesPage loads the same named cart and exact product/unit/quantity with a visible restore affordance and empty active cart.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "SAL-002.restart",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
           "selector": "holding a sale cart persists its item and empties the active cart",
           "reason": "After holding and flushing the persisted cart, shuts down the original store/database, reinitializes the validated SQLite database through LocalDatabaseService, constructs a fresh AppStore and SalesPage, and checks the saved cart name, exact product/unit/quantity, empty cart count and visible Restore (1) affordance.",
@@ -27257,9 +27257,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "SAL-002.cross_module",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "holding a sale cart persists its item and empties the active cart",
       "reason": "The held item retains the exact catalog product ID/name and sale-unit payload; the fresh catalog remains at its original stock and the sales collection stays unchanged after reopening, showing the hold did not post inventory or a sale.",
@@ -27421,9 +27421,9 @@
         "reason": "Holding through SalesPage records the scanned catalog product and base sale unit. After catalog rename, selecting the saved cart resolves the same product/unit and exact quantity against the current catalog name; no original sale or stock change was posted by the hold.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "SAL-002.cross_module",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
           "selector": "holding a sale cart persists its item and empties the active cart",
           "reason": "The held item retains the exact catalog product ID/name and sale-unit payload; the fresh catalog remains at its original stock and the sales collection stays unchanged after reopening, showing the hold did not post inventory or a sale.",
@@ -27585,9 +27585,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "SAL-002.invalid_boundary",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
       "reason": "After adding a real scanner-selected item, cancels the hold dialog and directly queries SQLite to prove the active item remains while no sale_held_carts_v1 settings row was written.",
@@ -27641,9 +27641,9 @@
         "reason": "The real scanner loads one item. Cancelling the hold dialog leaves the active item count and no serialized held-cart row in SQLite.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "SAL-002.invalid_boundary",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
           "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
           "reason": "After adding a real scanner-selected item, cancels the hold dialog and directly queries SQLite to prove the active item remains while no sale_held_carts_v1 settings row was written.",
@@ -27697,9 +27697,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "SAL-002.permissions",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
       "reason": "After a real cart item exists, applies only sales.view, confirms the active SalesPage rebuilt with canViewSales true/canSell false, and asserts the exact Hold button is disabled while SQLite has no held-cart settings row.",
@@ -27753,9 +27753,9 @@
         "reason": "The same real hold control opens the dialog for the authorized operator. With an effective sales-view-only actor and an active cart, that control is disabled and no cart is persisted.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "SAL-002.permissions",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
           "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
           "reason": "After a real cart item exists, applies only sales.view, confirms the active SalesPage rebuilt with canViewSales true/canSell false, and asserts the exact Hold button is disabled while SQLite has no held-cart settings row.",
@@ -27809,9 +27809,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "CUS-002.physical_reads_writes",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
       "selector": "customer edit persists one stable identity row with the submitted fields",
       "reason": "After an existing customer edit through the commerce customer persistence path, independently queries SQLite for the single stable customer row, service-normalized name, exact contact fields and the single update sync event.",
@@ -27869,9 +27869,9 @@
         "reason": "An actual edit of the earlier customer identity changes its name and contact fields. Independent SQL checks exactly one row with that same customer identity and the literal changed fields, and one corresponding update event.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "CUS-002.physical_reads_writes",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
           "selector": "customer edit persists one stable identity row with the submitted fields",
           "reason": "After an existing customer edit through the commerce customer persistence path, independently queries SQLite for the single stable customer row, service-normalized name, exact contact fields and the single update sync event.",
@@ -27929,9 +27929,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "CUS-002.cross_module",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
       "selector": "customer edit persists one stable identity row with the submitted fields",
       "reason": "The Sales-domain resolveCustomerName production lookup returns the pre-edit name, then after the same-ID customer edit and direct SQLite read returns the updated name for that ID. Production callers include sales-page sale creation and posted-sale customer selection/edit.",
@@ -27989,9 +27989,9 @@
         "reason": "The indexed customer edit keeps its stable identity and rewrites the durable customer record. The commerce lookup used by production sale creation and posted-sale editing returns the literal prior name before the edit and the literal changed name afterwards.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "requirement_id": "CUS-002.cross_module",
-          "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
           "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
           "selector": "customer edit persists one stable identity row with the submitted fields",
           "reason": "The Sales-domain resolveCustomerName production lookup returns the pre-edit name, then after the same-ID customer edit and direct SQLite read returns the updated name for that ID. Production callers include sales-page sale creation and posted-sale customer selection/edit.",
@@ -28049,9 +28049,9 @@
     },
     {
       "manager": "M01",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "requirement_id": "QUO-001.physical_reads_writes",
-      "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "test_path": "test/runtime_audit_t01c_m01_w1_quotation_sqlite_test.dart",
       "selector": "quotation create writes one durable header and exact item row",
       "reason": "Creates the quotation through the commerce path, then independently queries SQLite for exactly one header and one item row with stable quotation/customer/product IDs, draft status, currency, discount, note, quantity, unit price and unit relationship; physical stock remains at its pre-quotation quantity.",
@@ -28143,6 +28143,94 @@
       "architect_review": {
         "status": "PENDING",
         "reason": "No independent semantic disposition for this declaration."
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
+      "requirement_id": "CUS-003.restart",
+      "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_restart_test.dart",
+      "selector": "new customer identity and contact fields survive SQLite reopen",
+      "reason": "Creates a customer through the commerce catalog path, shuts down the fixture store and SQLite connection, reopens the validated database, initializes a fresh AppStore and asserts exactly one customer retains the same ID, name, phone and address.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 18,
+      "end_line": 55,
+      "assertions": [
+        {
+          "line": 34,
+          "expression": "expect(foundation.sqliteFoundationReady, isTrue)"
+        },
+        {
+          "line": 44,
+          "expression": "expect(await reopened.security.login('owner', 'OwnerPass123'), isTrue)"
+        },
+        {
+          "line": 50,
+          "expression": "expect(matches, hasLength(1))"
+        },
+        {
+          "line": 51,
+          "expression": "expect(matches.single.name, 'W1 Restart Customer')"
+        },
+        {
+          "line": 52,
+          "expression": "expect(matches.single.phone, '555-4100')"
+        },
+        {
+          "line": 53,
+          "expression": "expect(matches.single.address, '41 W1 Restart Road')"
+        }
+      ],
+      "declaration_sha256": "353a8cfac49932def680fdc27610a6c21fd1ec341e89675d9d6579b5409afde0",
+      "worker": "M01-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The real commerce customer owner creates the record, then the test closes SQLite and AppStore, reopens the validated same database into a fresh AppStore, and checks exactly one customer with the persisted id, name, phone, and address after authorized loading.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
+          "requirement_id": "CUS-003.restart",
+          "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
+          "test_path": "test/runtime_audit_t01c_m01_w1_customer_restart_test.dart",
+          "selector": "new customer identity and contact fields survive SQLite reopen",
+          "reason": "Creates a customer through the commerce catalog path, shuts down the fixture store and SQLite connection, reopens the validated database, initializes a fresh AppStore and asserts exactly one customer retains the same ID, name, phone and address.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 18,
+          "end_line": 55,
+          "assertions": [
+            {
+              "line": 34,
+              "expression": "expect(foundation.sqliteFoundationReady, isTrue)"
+            },
+            {
+              "line": 44,
+              "expression": "expect(await reopened.security.login('owner', 'OwnerPass123'), isTrue)"
+            },
+            {
+              "line": 50,
+              "expression": "expect(matches, hasLength(1))"
+            },
+            {
+              "line": 51,
+              "expression": "expect(matches.single.name, 'W1 Restart Customer')"
+            },
+            {
+              "line": 52,
+              "expression": "expect(matches.single.phone, '555-4100')"
+            },
+            {
+              "line": 53,
+              "expression": "expect(matches.single.address, '41 W1 Restart Road')"
+            }
+          ],
+          "declaration_sha256": "353a8cfac49932def680fdc27610a6c21fd1ec341e89675d9d6579b5409afde0",
+          "worker": "M01-W1"
+        }
       }
     },
     {
@@ -30785,9 +30873,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "MFG-001.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -30849,9 +30937,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "MFG-001.normal",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -30913,9 +31001,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "MFG-001.calculation",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -30977,9 +31065,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "MFG-001.calculation",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -31041,9 +31129,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "MFG-001.physical_reads_writes",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -31105,9 +31193,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "MFG-001.physical_reads_writes",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -31169,9 +31257,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "MFG-001.cross_module",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
       "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -31233,9 +31321,9 @@
         "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "MFG-001.cross_module",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
           "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -31297,9 +31385,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "MFG-001.failure_atomicity",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
       "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -31337,9 +31425,9 @@
         "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "MFG-001.failure_atomicity",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
           "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
           "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -31377,9 +31465,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "SET-006.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
       "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
       "reason": "Exercises the store-profile settings route with a real settingsManage session grant and observes the requested currency configuration.",
@@ -31461,9 +31549,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "SET-006.calculation",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
       "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
       "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
@@ -31541,9 +31629,9 @@
         "reason": "The actual profile update persists two independently chosen dated rates. Direct conversion uses the applicable historical rate to produce 210325 and 216200 LBP from 2.35 USD, and reverse conversion of 179000 yields exactly 2 USD. The persisted settings contain both rate identities.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "SET-006.calculation",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
           "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
           "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
@@ -31621,9 +31709,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-004.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
       "selector": "M02-W1 category and unit create persist product references",
       "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -31677,9 +31765,9 @@
         "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-004.normal",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
           "selector": "M02-W1 category and unit create persist product references",
           "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -31733,9 +31821,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-004.physical_reads_writes",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
       "selector": "M02-W1 category and unit create persist product references",
       "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -31789,9 +31877,9 @@
         "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-004.physical_reads_writes",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
           "selector": "M02-W1 category and unit create persist product references",
           "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -31845,9 +31933,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-004.cross_module",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
       "selector": "M02-W1 category and unit create persist product references",
       "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -31901,9 +31989,9 @@
         "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-004.cross_module",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
           "selector": "M02-W1 category and unit create persist product references",
           "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -31957,9 +32045,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-010.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
       "selector": "M02-W1 category and unit create persist product references",
       "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -32013,9 +32101,9 @@
         "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-010.normal",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
           "selector": "M02-W1 category and unit create persist product references",
           "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -32069,9 +32157,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-010.cross_module",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
       "selector": "M02-W1 category and unit create persist product references",
       "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -32125,9 +32213,9 @@
         "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-010.cross_module",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
           "selector": "M02-W1 category and unit create persist product references",
           "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -32181,9 +32269,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-006.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
       "selector": "M02-W1 replacing a used category changes product code before delete",
       "reason": "Runs the public replaceAndDeleteCatalogItem operation on a used category with a valid, distinct replacement and asserts the application-visible completion.",
@@ -32249,9 +32337,9 @@
         "reason": "The catalog owner replaces a used category with an existing distinct code and then deletes the old identity. Independent SQLite reads show the exact category tombstone and rewritten product reference; durable category delete and product update payloads both identify the affected rows.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-006.normal",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
           "selector": "M02-W1 replacing a used category changes product code before delete",
           "reason": "Runs the public replaceAndDeleteCatalogItem operation on a used category with a valid, distinct replacement and asserts the application-visible completion.",
@@ -32317,9 +32405,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-006.cross_module",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
       "selector": "M02-W1 replacing a used category changes product code before delete",
       "reason": "Uses code-backed catalog references, then asserts the receiving product is rewritten to the replacement code in both the AppStore view and an independent SQLite product read; it also checks the durable category tombstone and category/product sync event payloads.",
@@ -32385,9 +32473,9 @@
         "reason": "The catalog owner replaces a used category with an existing distinct code and then deletes the old identity. Independent SQLite reads show the exact category tombstone and rewritten product reference; durable category delete and product update payloads both identify the affected rows.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-006.cross_module",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
           "selector": "M02-W1 replacing a used category changes product code before delete",
           "reason": "Uses code-backed catalog references, then asserts the receiving product is rewritten to the replacement code in both the AppStore view and an independent SQLite product read; it also checks the durable category tombstone and category/product sync event payloads.",
@@ -32453,9 +32541,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-006.retry_idempotency",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
       "selector": "M02-W1 replacing a used category changes product code before delete",
       "reason": "Replays the same replaced category identity and confirms the exact same durable product update and category delete events and the unchanged original tombstone timestamp.",
@@ -32521,9 +32609,9 @@
         "reason": "Repeating the same already-deleted category identity with the same replacement leaves the original tombstone timestamp and exact persisted delete/update event footprint unchanged.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-006.retry_idempotency",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
           "selector": "M02-W1 replacing a used category changes product code before delete",
           "reason": "Replays the same replaced category identity and confirms the exact same durable product update and category delete events and the unchanged original tombstone timestamp.",
@@ -32589,9 +32677,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-011.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
       "selector": "M02-W1 catalog code edits persist and propagate to product",
       "reason": "Edits an existing unit through addOrUpdateUnit, verifies the exact changed code on the unit row and product reference, and separately reads both from SQLite.",
@@ -32673,9 +32761,9 @@
         "reason": "The real catalog edit changes the existing unit from Pack/UNIT-PACK to Box/UNIT-BOX and preserves the unit identity. Independent SQLite product and unit reads plus the distinct catalog and product update payloads establish the cross-module rewrite.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-011.normal",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
           "selector": "M02-W1 catalog code edits persist and propagate to product",
           "reason": "Edits an existing unit through addOrUpdateUnit, verifies the exact changed code on the unit row and product reference, and separately reads both from SQLite.",
@@ -32757,9 +32845,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-011.cross_module",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
       "selector": "M02-W1 catalog code edits persist and propagate to product",
       "reason": "Changes the unit code from UNIT-PACK to UNIT-BOX, verifies the dependent product reference is rewritten in memory and SQLite, and checks both product update payloads alongside the changed unit payload.",
@@ -32841,9 +32929,9 @@
         "reason": "The real catalog edit changes the existing unit from Pack/UNIT-PACK to Box/UNIT-BOX and preserves the unit identity. Independent SQLite product and unit reads plus the distinct catalog and product update payloads establish the cross-module rewrite.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-011.cross_module",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
           "selector": "M02-W1 catalog code edits persist and propagate to product",
           "reason": "Changes the unit code from UNIT-PACK to UNIT-BOX, verifies the dependent product reference is rewritten in memory and SQLite, and checks both product update payloads alongside the changed unit payload.",
@@ -32925,9 +33013,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-011.restart",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_catalog_restart_test.dart",
       "selector": "M02-W1 edited unit reference survives fresh AppStore and SQLite reopen",
       "reason": "Renames the unit code referenced by a product, closes the SQLite-backed store, creates and initializes a fresh AppStore from the existing SQLite file, and checks both catalog and product values after restart.",
@@ -32969,9 +33057,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-013.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
       "selector": "M02-W1 default product price reaches pricing consumer and SQLite",
       "reason": "Uses the indexed default-price operation for a real product and checks the normalized amount and currency via the owning pricing lookup.",
@@ -33041,9 +33129,9 @@
         "reason": "An explicitly authorized product editor uses the owning default-price mutation on an existing product. The pricing consumer resolves 27.5 USD and independent SQLite reads show the same base-unit price and exact manual change from 3 USD.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-013.normal",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
           "selector": "M02-W1 default product price reaches pricing consumer and SQLite",
           "reason": "Uses the indexed default-price operation for a real product and checks the normalized amount and currency via the owning pricing lookup.",
@@ -33113,9 +33201,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-013.cross_module",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
       "selector": "M02-W1 default product price reaches pricing consumer and SQLite",
       "reason": "Verifies the pricing consumer conversion result and independently reads the persisted product price and price-history entry from SQLite for the same product.",
@@ -33185,9 +33273,9 @@
         "reason": "An explicitly authorized product editor uses the owning default-price mutation on an existing product. The pricing consumer resolves 27.5 USD and independent SQLite reads show the same base-unit price and exact manual change from 3 USD.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-013.cross_module",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
           "selector": "M02-W1 default product price reaches pricing consumer and SQLite",
           "reason": "Verifies the pricing consumer conversion result and independently reads the persisted product price and price-history entry from SQLite for the same product.",
@@ -33257,9 +33345,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-013.sync",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
       "selector": "M02-W1 default price and history appear in the pricing snapshot section",
       "reason": "Exports the products_customers_suppliers snapshot section after a default-price edit, decodes its collections, and checks the exact product price and prior/new price-history values for the fixture product.",
@@ -33297,9 +33385,9 @@
         "reason": "The actual Products snapshot serializer exports the exact changed default base-unit price of 27.5 USD and the manual history entry from 3 USD for the same product. The decoded snapshot is the observed boundary.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-013.sync",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
           "selector": "M02-W1 default price and history appear in the pricing snapshot section",
           "reason": "Exports the products_customers_suppliers snapshot section after a default-price edit, decodes its collections, and checks the exact product price and prior/new price-history values for the fixture product.",
@@ -33337,9 +33425,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "SET-017.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
       "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
       "reason": "Drives the actual Devices settings control to unlink an assigned cash drawer and checks the assignment is cleared.",
@@ -33397,9 +33485,9 @@
         "reason": "The actual Devices Settings control reads the seeded drawer linked to the current device. The restricted actor sees disabled unlink. The authorized tap reaches the accounting mutation callback, and direct SQLite verifies a cleared device assignment with the exact branch preserved.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "SET-017.normal",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
           "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
           "reason": "Drives the actual Devices settings control to unlink an assigned cash drawer and checks the assignment is cleared.",
@@ -33457,9 +33545,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "SET-017.cross_module",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
       "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
       "reason": "A viewer without cashBoxManage sees a disabled unlink control and leaves the independent cash_locations row assigned; an authorized manager enables the Settings control, its accounting mutation callback fires, and a direct SQLite read sees device_id cleared.",
@@ -33517,9 +33605,9 @@
         "reason": "The actual Devices Settings control reads the seeded drawer linked to the current device. The restricted actor sees disabled unlink. The authorized tap reaches the accounting mutation callback, and direct SQLite verifies a cleared device assignment with the exact branch preserved.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "SET-017.cross_module",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
           "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
           "reason": "A viewer without cashBoxManage sees a disabled unlink control and leaves the independent cash_locations row assigned; an authorized manager enables the Settings control, its accounting mutation callback fires, and a direct SQLite read sees device_id cleared.",
@@ -33577,9 +33665,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "SET-019.restart",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_shortcut_reset_restart_test.dart",
       "selector": "M02-W1 shortcut reset survives SQLite and AppStore reopen",
       "reason": "Starts with a persisted nondefault searchProduct shortcut, uses the Settings Shortcuts Restore defaults control, awaits the durable value, reopens the validated SQLite file into a fresh AppStore, and reads the default binding again.",
@@ -33613,9 +33701,9 @@
         "reason": "The actual Settings Shortcuts reset action changes the nondefault search key from F6 back to the literal default F2, and LocalDatabaseService persists the settings. A fresh authorized AppStore reopens the same validated SQLite file and the real shortcut reader returns F2.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "SET-019.restart",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_shortcut_reset_restart_test.dart",
           "selector": "M02-W1 shortcut reset survives SQLite and AppStore reopen",
           "reason": "Starts with a persisted nondefault searchProduct shortcut, uses the Settings Shortcuts Restore defaults control, awaits the durable value, reopens the validated SQLite file into a fresh AppStore, and reads the default binding again.",
@@ -33649,48 +33737,48 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-016.normal",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
       "selector": "M02-W1 currency price override converts through pricing consumer",
       "reason": "Creates a USD base price, sets an LBP override through the public product pricing operation, and verifies that the configured invoice currency selects the override.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
-      "line": 13,
-      "end_line": 73,
+      "line": 14,
+      "end_line": 74,
       "assertions": [
         {
-          "line": 62,
+          "line": 63,
           "expression": "expect(effectiveOverride, isNotNull)"
         },
         {
-          "line": 63,
+          "line": 64,
           "expression": "expect(effectiveOverride!.amount, 180000)"
         },
         {
-          "line": 64,
+          "line": 65,
           "expression": "expect(effectiveOverride.currencyCode, 'LBP')"
         },
         {
-          "line": 66,
+          "line": 67,
           "expression": "expect(store.catalog.defaultProductUsdPrice(product), 2)"
         },
         {
-          "line": 69,
+          "line": 70,
           "expression": "expect(persisted.productPriceId, price.id)"
         },
         {
-          "line": 70,
+          "line": 71,
           "expression": "expect(persisted.currencyCode, 'LBP')"
         },
         {
-          "line": 71,
+          "line": 72,
           "expression": "expect(persisted.amount, 180000)"
         },
         {
-          "line": 72,
+          "line": 73,
           "expression": "expect(persisted.isActive, isTrue)"
         }
       ],
@@ -33701,48 +33789,48 @@
         "reason": "An explicitly authorized product editor sets an LBP price override using the real product pricing operation. With 90,000 LBP per USD and a literal 180,000 LBP override, the pricing consumer returns exactly $2.00 and a direct SQLite read verifies the persisted override row.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-016.normal",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
           "selector": "M02-W1 currency price override converts through pricing consumer",
           "reason": "Creates a USD base price, sets an LBP override through the public product pricing operation, and verifies that the configured invoice currency selects the override.",
           "structural_issues": [],
           "notes": null,
           "disposition": "PENDING_INDEPENDENT_REVIEW",
-          "line": 13,
-          "end_line": 73,
+          "line": 14,
+          "end_line": 74,
           "assertions": [
             {
-              "line": 62,
+              "line": 63,
               "expression": "expect(effectiveOverride, isNotNull)"
             },
             {
-              "line": 63,
+              "line": 64,
               "expression": "expect(effectiveOverride!.amount, 180000)"
             },
             {
-              "line": 64,
+              "line": 65,
               "expression": "expect(effectiveOverride.currencyCode, 'LBP')"
             },
             {
-              "line": 66,
+              "line": 67,
               "expression": "expect(store.catalog.defaultProductUsdPrice(product), 2)"
             },
             {
-              "line": 69,
+              "line": 70,
               "expression": "expect(persisted.productPriceId, price.id)"
             },
             {
-              "line": 70,
+              "line": 71,
               "expression": "expect(persisted.currencyCode, 'LBP')"
             },
             {
-              "line": 71,
+              "line": 72,
               "expression": "expect(persisted.amount, 180000)"
             },
             {
-              "line": 72,
+              "line": 73,
               "expression": "expect(persisted.isActive, isTrue)"
             }
           ],
@@ -33753,48 +33841,48 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "PRD-016.calculation",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
       "selector": "M02-W1 currency price override converts through pricing consumer",
       "reason": "With a fixture rate of 90,000 LBP per USD, the pricing consumer converts the exact 180,000 LBP override to $2.00 and an independent SQLite read confirms the stored override value.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
-      "line": 13,
-      "end_line": 73,
+      "line": 14,
+      "end_line": 74,
       "assertions": [
         {
-          "line": 62,
+          "line": 63,
           "expression": "expect(effectiveOverride, isNotNull)"
         },
         {
-          "line": 63,
+          "line": 64,
           "expression": "expect(effectiveOverride!.amount, 180000)"
         },
         {
-          "line": 64,
+          "line": 65,
           "expression": "expect(effectiveOverride.currencyCode, 'LBP')"
         },
         {
-          "line": 66,
+          "line": 67,
           "expression": "expect(store.catalog.defaultProductUsdPrice(product), 2)"
         },
         {
-          "line": 69,
+          "line": 70,
           "expression": "expect(persisted.productPriceId, price.id)"
         },
         {
-          "line": 70,
+          "line": 71,
           "expression": "expect(persisted.currencyCode, 'LBP')"
         },
         {
-          "line": 71,
+          "line": 72,
           "expression": "expect(persisted.amount, 180000)"
         },
         {
-          "line": 72,
+          "line": 73,
           "expression": "expect(persisted.isActive, isTrue)"
         }
       ],
@@ -33805,48 +33893,48 @@
         "reason": "An explicitly authorized product editor sets an LBP price override using the real product pricing operation. With 90,000 LBP per USD and a literal 180,000 LBP override, the pricing consumer returns exactly $2.00 and a direct SQLite read verifies the persisted override row.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "PRD-016.calculation",
-          "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
           "selector": "M02-W1 currency price override converts through pricing consumer",
           "reason": "With a fixture rate of 90,000 LBP per USD, the pricing consumer converts the exact 180,000 LBP override to $2.00 and an independent SQLite read confirms the stored override value.",
           "structural_issues": [],
           "notes": null,
           "disposition": "PENDING_INDEPENDENT_REVIEW",
-          "line": 13,
-          "end_line": 73,
+          "line": 14,
+          "end_line": 74,
           "assertions": [
             {
-              "line": 62,
+              "line": 63,
               "expression": "expect(effectiveOverride, isNotNull)"
             },
             {
-              "line": 63,
+              "line": 64,
               "expression": "expect(effectiveOverride!.amount, 180000)"
             },
             {
-              "line": 64,
+              "line": 65,
               "expression": "expect(effectiveOverride.currencyCode, 'LBP')"
             },
             {
-              "line": 66,
+              "line": 67,
               "expression": "expect(store.catalog.defaultProductUsdPrice(product), 2)"
             },
             {
-              "line": 69,
+              "line": 70,
               "expression": "expect(persisted.productPriceId, price.id)"
             },
             {
-              "line": 70,
+              "line": 71,
               "expression": "expect(persisted.currencyCode, 'LBP')"
             },
             {
-              "line": 71,
+              "line": 72,
               "expression": "expect(persisted.amount, 180000)"
             },
             {
-              "line": 72,
+              "line": 73,
               "expression": "expect(persisted.isActive, isTrue)"
             }
           ],
@@ -33857,7 +33945,63 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
+      "requirement_id": "PRD-016.sync",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
+      "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
+      "selector": "M02-W1 currency override appears in product pricing snapshot",
+      "reason": "Creates a supported currency override, exports the products_customers_suppliers section, and checks the exact productPriceOverrides item payload and active state.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 76,
+      "end_line": 127,
+      "assertions": [
+        {
+          "line": 125,
+          "expression": "expect(override['amount'], 180000)"
+        },
+        {
+          "line": 126,
+          "expression": "expect(override['isActive'], isTrue)"
+        }
+      ],
+      "declaration_sha256": "407b06f9a0b8ad9a75e2cf2772859f75b75fc229c4d822f9a54885380469e123",
+      "worker": "M02-W1",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The actual Products snapshot exporter serializes the configured LBP override in the products_customers_suppliers section. The decoded payload contains the exact price id, currency code, amount, and active flag.",
+        "reviewed_case": {
+          "manager": "M02",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
+          "requirement_id": "PRD-016.sync",
+          "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
+          "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
+          "selector": "M02-W1 currency override appears in product pricing snapshot",
+          "reason": "Creates a supported currency override, exports the products_customers_suppliers section, and checks the exact productPriceOverrides item payload and active state.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 76,
+          "end_line": 127,
+          "assertions": [
+            {
+              "line": 125,
+              "expression": "expect(override['amount'], 180000)"
+            },
+            {
+              "line": 126,
+              "expression": "expect(override['isActive'], isTrue)"
+            }
+          ],
+          "declaration_sha256": "407b06f9a0b8ad9a75e2cf2772859f75b75fc229c4d822f9a54885380469e123",
+          "worker": "M02-W1"
+        }
+      }
+    },
+    {
+      "manager": "M02",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "SET-010.normal",
       "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
       "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -33889,7 +34033,7 @@
         "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "SET-010.normal",
           "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
           "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -33921,7 +34065,7 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "SET-010.restart",
       "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
       "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -33953,7 +34097,7 @@
         "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "66162064164b5883dab47bc618b171e26d33f597",
+          "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
           "requirement_id": "SET-010.restart",
           "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
           "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -33985,9 +34129,9 @@
     },
     {
       "manager": "M02",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "requirement_id": "SET-006.permissions",
-      "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+      "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
       "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
       "reason": "A session whose AppUser.extraPermissions and effective permissions contain settingsView but not settingsManage is denied with no profile mutation; a settingsManage actor is then allowed.",
@@ -34701,9 +34845,9 @@
     },
     {
       "manager": "M02",
-      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "requirement_id": "SET-013.retry_idempotency",
-      "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
       "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
       "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -34733,9 +34877,9 @@
         "reason": "The real shortcut owner saves the identical searchProduct to F6 setting twice. The persisted preference string is identical after both writes, and the production shortcut loader resolves the exact F6 binding.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+          "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
           "requirement_id": "SET-013.retry_idempotency",
-          "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+          "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
           "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
           "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
           "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -34765,65 +34909,89 @@
     },
     {
       "manager": "M02",
-      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "requirement_id": "INV-008.invalid_boundary",
-      "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
       "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
-      "reason": "Sends an unsupported expiry-batch status to the owner method and verifies its domain rejection occurs without adding an inventory-batch status envelope.",
+      "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
       "structural_issues": [],
       "notes": null,
       "disposition": "PENDING_INDEPENDENT_REVIEW",
-      "line": 9,
-      "end_line": 24,
+      "line": 11,
+      "end_line": 62,
       "assertions": [
         {
-          "line": 14,
-          "expression": "expectLater( store.inventory.setExpiryBatchStatus('m02-w3-no-such-batch', 'recalled'), throwsA(isA<LocalizedDomainException>()), )"
+          "line": 36,
+          "expression": "expect(batch.read<String>('status'), 'active')"
         },
         {
-          "line": 19,
+          "line": 41,
+          "expression": "expectLater( store.inventory.setExpiryBatchStatus(batchId, 'recalled'), throwsA(isA<LocalizedDomainException>().having( (error) => error.fallback, 'fallback', 'Unsupported batch status.', )), )"
+        },
+        {
+          "line": 54,
+          "expression": "expect(persisted.read<String>('status'), 'active')"
+        },
+        {
+          "line": 55,
+          "expression": "expect(persisted.read<int>('version'), startingVersion)"
+        },
+        {
+          "line": 57,
           "expression": "expect( store.sync.changes.where((event) => event.entityType == 'inventory_batch' && event.operation == 'status').length, before, )"
         }
       ],
-      "declaration_sha256": "d3a64cba485ae46b48e81addc576f0b7388739c40524ed39c51596aa84493fc8",
+      "declaration_sha256": "4462e8e0f7433d1d7e63919e22cf7d3bfd920e66dc4fa5d1be0fd40fc096d931",
       "worker": "M02-W3",
       "architect_review": {
-        "status": "PARTIAL",
-        "reason": "The current candidate uses a nonexistent batch id, so it establishes only the missing-batch rejection and unchanged sync-envelope count. It does not prove rejection of the unsupported status value; keep status partial until a valid existing batch is used.",
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The real inventory path seeds an active batch, then submits unsupported status recalled for that existing batch. It asserts the specific domain rejection and independently verifies SQLite status/version and status-envelope count remain unchanged.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+          "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
           "requirement_id": "INV-008.invalid_boundary",
-          "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+          "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
           "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
           "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
-          "reason": "Sends an unsupported expiry-batch status to the owner method and verifies its domain rejection occurs without adding an inventory-batch status envelope.",
+          "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
           "structural_issues": [],
           "notes": null,
           "disposition": "PENDING_INDEPENDENT_REVIEW",
-          "line": 9,
-          "end_line": 24,
+          "line": 11,
+          "end_line": 62,
           "assertions": [
             {
-              "line": 14,
-              "expression": "expectLater( store.inventory.setExpiryBatchStatus('m02-w3-no-such-batch', 'recalled'), throwsA(isA<LocalizedDomainException>()), )"
+              "line": 36,
+              "expression": "expect(batch.read<String>('status'), 'active')"
             },
             {
-              "line": 19,
+              "line": 41,
+              "expression": "expectLater( store.inventory.setExpiryBatchStatus(batchId, 'recalled'), throwsA(isA<LocalizedDomainException>().having( (error) => error.fallback, 'fallback', 'Unsupported batch status.', )), )"
+            },
+            {
+              "line": 54,
+              "expression": "expect(persisted.read<String>('status'), 'active')"
+            },
+            {
+              "line": 55,
+              "expression": "expect(persisted.read<int>('version'), startingVersion)"
+            },
+            {
+              "line": 57,
               "expression": "expect( store.sync.changes.where((event) => event.entityType == 'inventory_batch' && event.operation == 'status').length, before, )"
             }
           ],
-          "declaration_sha256": "d3a64cba485ae46b48e81addc576f0b7388739c40524ed39c51596aa84493fc8",
+          "declaration_sha256": "4462e8e0f7433d1d7e63919e22cf7d3bfd920e66dc4fa5d1be0fd40fc096d931",
           "worker": "M02-W3"
         }
       }
     },
     {
       "manager": "M02",
-      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "requirement_id": "MFG-005.concurrency",
-      "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
       "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
       "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -34861,9 +35029,9 @@
         "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+          "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
           "requirement_id": "MFG-005.concurrency",
-          "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+          "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
           "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
           "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
           "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -34901,9 +35069,9 @@
     },
     {
       "manager": "M02",
-      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "requirement_id": "SET-013.restart",
-      "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
       "selector": "M02-W3 edited sale shortcut survives a fresh local store",
       "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -34933,9 +35101,9 @@
         "reason": "The shortcuts owner saves searchProduct as F6 instead of its default F2. Local persistence reset clears the runtime mirror and closes SQLite; a fresh AppStore reopens the same validated file and the shortcut loader returns F6.",
         "reviewed_case": {
           "manager": "M02",
-          "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+          "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
           "requirement_id": "SET-013.restart",
-          "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+          "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
           "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
           "selector": "M02-W3 edited sale shortcut survives a fresh local store",
           "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -50235,9 +50403,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "RPT-008.calculation",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -50321,9 +50489,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "RPT-008.normal",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -50407,9 +50575,9 @@
       "reason": "Real aging service reads independently posted 100 and 60 receivables and a 120 receipt. FIFO leaves 40 only on the March 25 item in the appropriate bucket; direct SQLite query verifies exact journals and party attribution.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "RPT-008.physical_reads_writes",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "selector": "customer aging allocates a later receipt FIFO across dated invoices",
         "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
@@ -50493,9 +50661,9 @@
       "reason": "Real accounting UI exposes the correctly localized tax tab and accrued tax report to an actor with effective accounting view and no manage grant, through both precise tab controls.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "RPT-005.permissions",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
         "selector": "accounting viewer can open the tax report without posting controls",
         "reason": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
@@ -50555,9 +50723,9 @@
       "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "RPT-018.normal",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
         "selector": "operational summary print captures a PDF for an authorized report viewer",
         "reason": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
@@ -50621,9 +50789,9 @@
       "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "RPT-018.physical_reads_writes",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
         "selector": "operational summary print captures a PDF for an authorized report viewer",
         "reason": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
@@ -50687,9 +50855,9 @@
       "reason": "Actual ReportsPage print action sends a named A4 PDF with valid header and footer to the isolated layout observer under an effective reporting grant. A separate actor without report access sees a denied view and no print control. The observed boundary is the application print handoff.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "RPT-018.permissions",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
         "selector": "operational summary print captures a PDF for an authorized report viewer",
         "reason": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
@@ -50753,9 +50921,9 @@
       "reason": "The real SalesPage scanner selects the seeded product, the Hold dialog saves a named cart, and an independent SQLite settings row contains the exact product and quantity while the active cart count returns to zero.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "SAL-002.normal",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
         "selector": "holding a sale cart persists its item and empties the active cart",
         "reason": "Drives the actual SalesPage cart and Hold action, names the held cart, then asserts one serialized cart with the exact product identity/name/quantity and an empty active cart count.",
@@ -50919,9 +51087,9 @@
       "reason": "The real SalesPage scanner selects the seeded product, the Hold dialog saves a named cart, and an independent SQLite settings row contains the exact product and quantity while the active cart count returns to zero.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "SAL-002.physical_reads_writes",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
         "selector": "holding a sale cart persists its item and empties the active cart",
         "reason": "Reads the local persisted sale_held_carts_v1 value through LocalDatabaseService after the UI action and checks the exact JSON cart/item fields independently of the page state.",
@@ -51085,9 +51253,9 @@
       "reason": "A held cart is written through SalesPage, the first store and SQLite close, and a fresh authorized SalesPage loads the same named cart and exact product/unit/quantity with a visible restore affordance and empty active cart.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "SAL-002.restart",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
         "selector": "holding a sale cart persists its item and empties the active cart",
         "reason": "After holding and flushing the persisted cart, shuts down the original store/database, reinitializes the validated SQLite database through LocalDatabaseService, constructs a fresh AppStore and SalesPage, and checks the saved cart name, exact product/unit/quantity, empty cart count and visible Restore (1) affordance.",
@@ -51251,9 +51419,9 @@
       "reason": "Holding through SalesPage records the scanned catalog product and base sale unit. After catalog rename, selecting the saved cart resolves the same product/unit and exact quantity against the current catalog name; no original sale or stock change was posted by the hold.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "SAL-002.cross_module",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
         "selector": "holding a sale cart persists its item and empties the active cart",
         "reason": "The held item retains the exact catalog product ID/name and sale-unit payload; the fresh catalog remains at its original stock and the sales collection stays unchanged after reopening, showing the hold did not post inventory or a sale.",
@@ -51417,9 +51585,9 @@
       "reason": "The real scanner loads one item. Cancelling the hold dialog leaves the active item count and no serialized held-cart row in SQLite.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "SAL-002.invalid_boundary",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
         "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
         "reason": "After adding a real scanner-selected item, cancels the hold dialog and directly queries SQLite to prove the active item remains while no sale_held_carts_v1 settings row was written.",
@@ -51475,9 +51643,9 @@
       "reason": "The same real hold control opens the dialog for the authorized operator. With an effective sales-view-only actor and an active cart, that control is disabled and no cart is persisted.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "SAL-002.permissions",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
         "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
         "reason": "After a real cart item exists, applies only sales.view, confirms the active SalesPage rebuilt with canViewSales true/canSell false, and asserts the exact Hold button is disabled while SQLite has no held-cart settings row.",
@@ -51533,9 +51701,9 @@
       "reason": "An actual edit of the earlier customer identity changes its name and contact fields. Independent SQL checks exactly one row with that same customer identity and the literal changed fields, and one corresponding update event.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "CUS-002.physical_reads_writes",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
         "selector": "customer edit persists one stable identity row with the submitted fields",
         "reason": "After an existing customer edit through the commerce customer persistence path, independently queries SQLite for the single stable customer row, service-normalized name, exact contact fields and the single update sync event.",
@@ -51595,9 +51763,9 @@
       "reason": "The indexed customer edit keeps its stable identity and rewrites the durable customer record. The commerce lookup used by production sale creation and posted-sale editing returns the literal prior name before the edit and the literal changed name afterwards.",
       "case": {
         "manager": "M01",
-        "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "requirement_id": "CUS-002.cross_module",
-        "witness_ref": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
         "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
         "selector": "customer edit persists one stable identity row with the submitted fields",
         "reason": "The Sales-domain resolveCustomerName production lookup returns the pre-edit name, then after the same-ID customer edit and direct SQLite read returns the updated name for that ID. Production callers include sales-page sale creation and posted-sale customer selection/edit.",
@@ -51649,6 +51817,52 @@
           }
         ],
         "declaration_sha256": "21985152b3e86c16f087cde54fdf712896b3535f8669bd78bd4e8230aaa5dd46",
+        "worker": "M01-W1"
+      }
+    },
+    "CUS-003.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real commerce customer owner creates the record, then the test closes SQLite and AppStore, reopens the validated same database into a fresh AppStore, and checks exactly one customer with the persisted id, name, phone, and address after authorized loading.",
+      "case": {
+        "manager": "M01",
+        "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
+        "requirement_id": "CUS-003.restart",
+        "witness_ref": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_restart_test.dart",
+        "selector": "new customer identity and contact fields survive SQLite reopen",
+        "reason": "Creates a customer through the commerce catalog path, shuts down the fixture store and SQLite connection, reopens the validated database, initializes a fresh AppStore and asserts exactly one customer retains the same ID, name, phone and address.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 18,
+        "end_line": 55,
+        "assertions": [
+          {
+            "line": 34,
+            "expression": "expect(foundation.sqliteFoundationReady, isTrue)"
+          },
+          {
+            "line": 44,
+            "expression": "expect(await reopened.security.login('owner', 'OwnerPass123'), isTrue)"
+          },
+          {
+            "line": 50,
+            "expression": "expect(matches, hasLength(1))"
+          },
+          {
+            "line": 51,
+            "expression": "expect(matches.single.name, 'W1 Restart Customer')"
+          },
+          {
+            "line": 52,
+            "expression": "expect(matches.single.phone, '555-4100')"
+          },
+          {
+            "line": 53,
+            "expression": "expect(matches.single.address, '41 W1 Restart Road')"
+          }
+        ],
+        "declaration_sha256": "353a8cfac49932def680fdc27610a6c21fd1ec341e89675d9d6579b5409afde0",
         "worker": "M01-W1"
       }
     },
@@ -52891,9 +53105,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "MFG-001.normal",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Creates the indexed BOM through the owning AppStore path and independently checks its normalized result and visible store entry.",
@@ -52957,9 +53171,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "MFG-001.calculation",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Uses fixture-derived expectations: three units at 7 plus two units at 4 gives total cost 29 and unit cost 14.5 for two outputs.",
@@ -53023,9 +53237,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "MFG-001.physical_reads_writes",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Reads the persisted BOM and ordered component rows directly from SQLite and compares their saved values with the result.",
@@ -53089,9 +53303,9 @@
       "reason": "Real recipe creation normalizes fields and uses catalog costs instead of stale requested values. Its exact component rows stand at three times seven plus two times four, yielding 14.50 across two output units.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "MFG-001.cross_module",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
         "reason": "Supplied component labels and costs are replaced by catalog-resolved product names and costs, and the output product name is resolved from the catalog.",
@@ -53155,9 +53369,9 @@
       "reason": "A schema-verified component insert aborts after the header write. Marker-specific rejection leaves no durable or application recipe and no event in either storage view.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "MFG-001.failure_atomicity",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
         "reason": "Injects failure during the transactional component write and checks that durable BOM rows, in-memory BOM state, and sync effects remain absent.",
@@ -53197,9 +53411,9 @@
       "reason": "The actual profile update persists two independently chosen dated rates. Direct conversion uses the applicable historical rate to produce 210325 and 216200 LBP from 2.35 USD, and reverse conversion of 179000 yields exactly 2 USD. The persisted settings contain both rate identities.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "SET-006.calculation",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
         "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
         "reason": "Persists a dated USD to LBP rate and checks the profile rate lookup for a date within its effective interval against the fixture-derived rate of 89500.",
@@ -53279,9 +53493,9 @@
       "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-004.normal",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
         "selector": "M02-W1 category and unit create persist product references",
         "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -53337,9 +53551,9 @@
       "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-004.physical_reads_writes",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
         "selector": "M02-W1 category and unit create persist product references",
         "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -53395,9 +53609,9 @@
       "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-004.cross_module",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
         "selector": "M02-W1 category and unit create persist product references",
         "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -53453,9 +53667,9 @@
       "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-010.normal",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
         "selector": "M02-W1 category and unit create persist product references",
         "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -53511,9 +53725,9 @@
       "reason": "An effective catalog and product creator uses the owning create flows to persist distinct coded category and unit rows, then creates a product linked to both. Independent SQLite reads resolve the literal codes and exact product references.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-010.cross_module",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
         "selector": "M02-W1 category and unit create persist product references",
         "reason": "Exercises creation of a coded category/unit and a dependent product, then independently reads the created rows and references from SQLite.",
@@ -53569,9 +53783,9 @@
       "reason": "The catalog owner replaces a used category with an existing distinct code and then deletes the old identity. Independent SQLite reads show the exact category tombstone and rewritten product reference; durable category delete and product update payloads both identify the affected rows.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-006.normal",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
         "selector": "M02-W1 replacing a used category changes product code before delete",
         "reason": "Runs the public replaceAndDeleteCatalogItem operation on a used category with a valid, distinct replacement and asserts the application-visible completion.",
@@ -53639,9 +53853,9 @@
       "reason": "The catalog owner replaces a used category with an existing distinct code and then deletes the old identity. Independent SQLite reads show the exact category tombstone and rewritten product reference; durable category delete and product update payloads both identify the affected rows.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-006.cross_module",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
         "selector": "M02-W1 replacing a used category changes product code before delete",
         "reason": "Uses code-backed catalog references, then asserts the receiving product is rewritten to the replacement code in both the AppStore view and an independent SQLite product read; it also checks the durable category tombstone and category/product sync event payloads.",
@@ -53709,9 +53923,9 @@
       "reason": "Repeating the same already-deleted category identity with the same replacement leaves the original tombstone timestamp and exact persisted delete/update event footprint unchanged.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-006.retry_idempotency",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
         "selector": "M02-W1 replacing a used category changes product code before delete",
         "reason": "Replays the same replaced category identity and confirms the exact same durable product update and category delete events and the unchanged original tombstone timestamp.",
@@ -53779,9 +53993,9 @@
       "reason": "The real catalog edit changes the existing unit from Pack/UNIT-PACK to Box/UNIT-BOX and preserves the unit identity. Independent SQLite product and unit reads plus the distinct catalog and product update payloads establish the cross-module rewrite.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-011.normal",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
         "selector": "M02-W1 catalog code edits persist and propagate to product",
         "reason": "Edits an existing unit through addOrUpdateUnit, verifies the exact changed code on the unit row and product reference, and separately reads both from SQLite.",
@@ -53865,9 +54079,9 @@
       "reason": "The real catalog edit changes the existing unit from Pack/UNIT-PACK to Box/UNIT-BOX and preserves the unit identity. Independent SQLite product and unit reads plus the distinct catalog and product update payloads establish the cross-module rewrite.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-011.cross_module",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
         "selector": "M02-W1 catalog code edits persist and propagate to product",
         "reason": "Changes the unit code from UNIT-PACK to UNIT-BOX, verifies the dependent product reference is rewritten in memory and SQLite, and checks both product update payloads alongside the changed unit payload.",
@@ -53951,9 +54165,9 @@
       "reason": "An explicitly authorized product editor uses the owning default-price mutation on an existing product. The pricing consumer resolves 27.5 USD and independent SQLite reads show the same base-unit price and exact manual change from 3 USD.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-013.normal",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
         "selector": "M02-W1 default product price reaches pricing consumer and SQLite",
         "reason": "Uses the indexed default-price operation for a real product and checks the normalized amount and currency via the owning pricing lookup.",
@@ -54025,9 +54239,9 @@
       "reason": "An explicitly authorized product editor uses the owning default-price mutation on an existing product. The pricing consumer resolves 27.5 USD and independent SQLite reads show the same base-unit price and exact manual change from 3 USD.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-013.cross_module",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
         "selector": "M02-W1 default product price reaches pricing consumer and SQLite",
         "reason": "Verifies the pricing consumer conversion result and independently reads the persisted product price and price-history entry from SQLite for the same product.",
@@ -54099,9 +54313,9 @@
       "reason": "The actual Products snapshot serializer exports the exact changed default base-unit price of 27.5 USD and the manual history entry from 3 USD for the same product. The decoded snapshot is the observed boundary.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-013.sync",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
         "selector": "M02-W1 default price and history appear in the pricing snapshot section",
         "reason": "Exports the products_customers_suppliers snapshot section after a default-price edit, decodes its collections, and checks the exact product price and prior/new price-history values for the fixture product.",
@@ -54141,9 +54355,9 @@
       "reason": "The actual Devices Settings control reads the seeded drawer linked to the current device. The restricted actor sees disabled unlink. The authorized tap reaches the accounting mutation callback, and direct SQLite verifies a cleared device assignment with the exact branch preserved.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "SET-017.normal",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
         "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
         "reason": "Drives the actual Devices settings control to unlink an assigned cash drawer and checks the assignment is cleared.",
@@ -54203,9 +54417,9 @@
       "reason": "The actual Devices Settings control reads the seeded drawer linked to the current device. The restricted actor sees disabled unlink. The authorized tap reaches the accounting mutation callback, and direct SQLite verifies a cleared device assignment with the exact branch preserved.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "SET-017.cross_module",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
         "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
         "reason": "A viewer without cashBoxManage sees a disabled unlink control and leaves the independent cash_locations row assigned; an authorized manager enables the Settings control, its accounting mutation callback fires, and a direct SQLite read sees device_id cleared.",
@@ -54265,9 +54479,9 @@
       "reason": "The actual Settings Shortcuts reset action changes the nondefault search key from F6 back to the literal default F2, and LocalDatabaseService persists the settings. A fresh authorized AppStore reopens the same validated SQLite file and the real shortcut reader returns F2.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "SET-019.restart",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_shortcut_reset_restart_test.dart",
         "selector": "M02-W1 shortcut reset survives SQLite and AppStore reopen",
         "reason": "Starts with a persisted nondefault searchProduct shortcut, uses the Settings Shortcuts Restore defaults control, awaits the durable value, reopens the validated SQLite file into a fresh AppStore, and reads the default binding again.",
@@ -54303,48 +54517,48 @@
       "reason": "An explicitly authorized product editor sets an LBP price override using the real product pricing operation. With 90,000 LBP per USD and a literal 180,000 LBP override, the pricing consumer returns exactly $2.00 and a direct SQLite read verifies the persisted override row.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-016.normal",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
         "selector": "M02-W1 currency price override converts through pricing consumer",
         "reason": "Creates a USD base price, sets an LBP override through the public product pricing operation, and verifies that the configured invoice currency selects the override.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 13,
-        "end_line": 73,
+        "line": 14,
+        "end_line": 74,
         "assertions": [
           {
-            "line": 62,
+            "line": 63,
             "expression": "expect(effectiveOverride, isNotNull)"
           },
           {
-            "line": 63,
+            "line": 64,
             "expression": "expect(effectiveOverride!.amount, 180000)"
           },
           {
-            "line": 64,
+            "line": 65,
             "expression": "expect(effectiveOverride.currencyCode, 'LBP')"
           },
           {
-            "line": 66,
+            "line": 67,
             "expression": "expect(store.catalog.defaultProductUsdPrice(product), 2)"
           },
           {
-            "line": 69,
+            "line": 70,
             "expression": "expect(persisted.productPriceId, price.id)"
           },
           {
-            "line": 70,
+            "line": 71,
             "expression": "expect(persisted.currencyCode, 'LBP')"
           },
           {
-            "line": 71,
+            "line": 72,
             "expression": "expect(persisted.amount, 180000)"
           },
           {
-            "line": 72,
+            "line": 73,
             "expression": "expect(persisted.isActive, isTrue)"
           }
         ],
@@ -54357,52 +54571,82 @@
       "reason": "An explicitly authorized product editor sets an LBP price override using the real product pricing operation. With 90,000 LBP per USD and a literal 180,000 LBP override, the pricing consumer returns exactly $2.00 and a direct SQLite read verifies the persisted override row.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "PRD-016.calculation",
-        "witness_ref": "66162064164b5883dab47bc618b171e26d33f597",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
         "selector": "M02-W1 currency price override converts through pricing consumer",
         "reason": "With a fixture rate of 90,000 LBP per USD, the pricing consumer converts the exact 180,000 LBP override to $2.00 and an independent SQLite read confirms the stored override value.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 13,
-        "end_line": 73,
+        "line": 14,
+        "end_line": 74,
         "assertions": [
           {
-            "line": 62,
+            "line": 63,
             "expression": "expect(effectiveOverride, isNotNull)"
           },
           {
-            "line": 63,
+            "line": 64,
             "expression": "expect(effectiveOverride!.amount, 180000)"
           },
           {
-            "line": 64,
+            "line": 65,
             "expression": "expect(effectiveOverride.currencyCode, 'LBP')"
           },
           {
-            "line": 66,
+            "line": 67,
             "expression": "expect(store.catalog.defaultProductUsdPrice(product), 2)"
           },
           {
-            "line": 69,
+            "line": 70,
             "expression": "expect(persisted.productPriceId, price.id)"
           },
           {
-            "line": 70,
+            "line": 71,
             "expression": "expect(persisted.currencyCode, 'LBP')"
           },
           {
-            "line": 71,
+            "line": 72,
             "expression": "expect(persisted.amount, 180000)"
           },
           {
-            "line": 72,
+            "line": 73,
             "expression": "expect(persisted.isActive, isTrue)"
           }
         ],
         "declaration_sha256": "aa9a237a8a15ad51fe341022976659266c84d5a866c9977707f8af3144fee636",
+        "worker": "M02-W1"
+      }
+    },
+    "PRD-016.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Products snapshot exporter serializes the configured LBP override in the products_customers_suppliers section. The decoded payload contains the exact price id, currency code, amount, and active flag.",
+      "case": {
+        "manager": "M02",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
+        "requirement_id": "PRD-016.sync",
+        "witness_ref": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
+        "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
+        "selector": "M02-W1 currency override appears in product pricing snapshot",
+        "reason": "Creates a supported currency override, exports the products_customers_suppliers section, and checks the exact productPriceOverrides item payload and active state.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 76,
+        "end_line": 127,
+        "assertions": [
+          {
+            "line": 125,
+            "expression": "expect(override['amount'], 180000)"
+          },
+          {
+            "line": 126,
+            "expression": "expect(override['isActive'], isTrue)"
+          }
+        ],
+        "declaration_sha256": "407b06f9a0b8ad9a75e2cf2772859f75b75fc229c4d822f9a54885380469e123",
         "worker": "M02-W1"
       }
     },
@@ -54411,7 +54655,7 @@
       "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "SET-010.normal",
         "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
         "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -54445,7 +54689,7 @@
       "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
       "case": {
         "manager": "M02",
-        "head": "66162064164b5883dab47bc618b171e26d33f597",
+        "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
         "requirement_id": "SET-010.restart",
         "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
         "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
@@ -54633,9 +54877,9 @@
       "reason": "The real shortcut owner saves the identical searchProduct to F6 setting twice. The persisted preference string is identical after both writes, and the production shortcut loader resolves the exact F6 binding.",
       "case": {
         "manager": "M02",
-        "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+        "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
         "requirement_id": "SET-013.retry_idempotency",
-        "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+        "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
         "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
         "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
         "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
@@ -54663,32 +54907,44 @@
       }
     },
     "INV-008.invalid_boundary": {
-      "status": "PARTIAL",
-      "reason": "The current candidate uses a nonexistent batch id, so it establishes only the missing-batch rejection and unchanged sync-envelope count. It does not prove rejection of the unsupported status value; keep status partial until a valid existing batch is used.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real inventory path seeds an active batch, then submits unsupported status recalled for that existing batch. It asserts the specific domain rejection and independently verifies SQLite status/version and status-envelope count remain unchanged.",
       "case": {
         "manager": "M02",
-        "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+        "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
         "requirement_id": "INV-008.invalid_boundary",
-        "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+        "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
         "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
         "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
-        "reason": "Sends an unsupported expiry-batch status to the owner method and verifies its domain rejection occurs without adding an inventory-batch status envelope.",
+        "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
         "structural_issues": [],
         "notes": null,
         "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 9,
-        "end_line": 24,
+        "line": 11,
+        "end_line": 62,
         "assertions": [
           {
-            "line": 14,
-            "expression": "expectLater( store.inventory.setExpiryBatchStatus('m02-w3-no-such-batch', 'recalled'), throwsA(isA<LocalizedDomainException>()), )"
+            "line": 36,
+            "expression": "expect(batch.read<String>('status'), 'active')"
           },
           {
-            "line": 19,
+            "line": 41,
+            "expression": "expectLater( store.inventory.setExpiryBatchStatus(batchId, 'recalled'), throwsA(isA<LocalizedDomainException>().having( (error) => error.fallback, 'fallback', 'Unsupported batch status.', )), )"
+          },
+          {
+            "line": 54,
+            "expression": "expect(persisted.read<String>('status'), 'active')"
+          },
+          {
+            "line": 55,
+            "expression": "expect(persisted.read<int>('version'), startingVersion)"
+          },
+          {
+            "line": 57,
             "expression": "expect( store.sync.changes.where((event) => event.entityType == 'inventory_batch' && event.operation == 'status').length, before, )"
           }
         ],
-        "declaration_sha256": "d3a64cba485ae46b48e81addc576f0b7388739c40524ed39c51596aa84493fc8",
+        "declaration_sha256": "4462e8e0f7433d1d7e63919e22cf7d3bfd920e66dc4fa5d1be0fd40fc096d931",
         "worker": "M02-W3"
       }
     },
@@ -54697,9 +54953,9 @@
       "reason": "Two concurrent starts preserve distinct durable order IDs and exact quantities, notes and status. Matching event identities and payloads are observed at the actual staged queue boundary.",
       "case": {
         "manager": "M02",
-        "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+        "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
         "requirement_id": "MFG-005.concurrency",
-        "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+        "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
         "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
         "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
         "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity.",
@@ -54739,9 +54995,9 @@
       "reason": "The shortcuts owner saves searchProduct as F6 instead of its default F2. Local persistence reset clears the runtime mirror and closes SQLite; a fresh AppStore reopens the same validated file and the shortcut loader returns F6.",
       "case": {
         "manager": "M02",
-        "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+        "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
         "requirement_id": "SET-013.restart",
-        "witness_ref": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+        "witness_ref": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
         "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
         "selector": "M02-W3 edited sale shortcut survives a fresh local store",
         "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load.",
@@ -60632,7 +60888,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "line": 34,
       "sha256": "38e1e3462dc85474b5a188f632cea626440ac4b44ffcc95ad88a594676586a1a",
       "is_accepted_support": true
@@ -60640,15 +60896,23 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
       "selector": "customer edit persists one stable identity row with the submitted fields",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "line": 18,
       "sha256": "21985152b3e86c16f087cde54fdf712896b3535f8669bd78bd4e8230aaa5dd46",
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m01_w1_customer_restart_test.dart",
+      "selector": "new customer identity and contact fields survive SQLite reopen",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
+      "line": 18,
+      "sha256": "353a8cfac49932def680fdc27610a6c21fd1ec341e89675d9d6579b5409afde0",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "holding a sale cart persists its item and empties the active cart",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "line": 38,
       "sha256": "7752aeb52c767f64f34cf500a6d2e2b8a7008ad7ca08bba5ecbd8f06057d6710",
       "is_accepted_support": true
@@ -60656,7 +60920,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "hold-cart cancel preserves the active cart and a view-only actor cannot hold it",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "line": 212,
       "sha256": "e28281e41d6ffab429b5d268be3f3fc5d66d6fcc6b7c8f05efdc55313134cd97",
       "is_accepted_support": true
@@ -60664,7 +60928,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
       "selector": "operational summary print captures a PDF for an authorized report viewer",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "line": 92,
       "sha256": "5c8d2a4d83fa892c286709aa0f9c5e08a1392588a2b0cb3645f85123f39ca7da",
       "is_accepted_support": true
@@ -60672,7 +60936,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_quotation_sqlite_test.dart",
       "selector": "quotation create writes one durable header and exact item row",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "line": 41,
       "sha256": "7f3df9ff3092da73d2a4b8b5e6e5ee87e62eb3d62c7732f0d521def1e798c512",
       "is_accepted_support": false
@@ -60680,7 +60944,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
       "selector": "accounting viewer can open the tax report without posting controls",
-      "head": "11093570d7e6aba7f941d20b265cf692f1cfe985",
+      "head": "8cd674d083f9fe6fdb8f008e90cd571f3e4b6ab7",
       "line": 52,
       "sha256": "d492d6bd9bcbe91b74d9fdc0832a9c037c0d49ddf85bb3d710c0a3aed99fe895",
       "is_accepted_support": true
@@ -60760,7 +61024,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
       "selector": "M02-W1 Settings unlink clears the linked drawer assignment",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 71,
       "sha256": "d885b1c1949773c571c9ec34ad80b7cfa44e51347fdcb2eca005507ee7100bb6",
       "is_accepted_support": true
@@ -60768,7 +61032,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
       "selector": "M02-W1 category and unit create persist product references",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 14,
       "sha256": "b571a433a93d44894d0d04169d730f6eb5b3f48844252ad3c2eb267bfe86bc07",
       "is_accepted_support": true
@@ -60776,7 +61040,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
       "selector": "M02-W1 replacing a used category changes product code before delete",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 17,
       "sha256": "d02c93d9c95f9d27fb5451473b80b1cc45dc97492a889b5712fda54c5215e638",
       "is_accepted_support": true
@@ -60784,7 +61048,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_catalog_restart_test.dart",
       "selector": "M02-W1 edited unit reference survives fresh AppStore and SQLite reopen",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 15,
       "sha256": "4624417f28055ef9559418200c6da114a03e65e1b6ca23726cb45583cadb5ee9",
       "is_accepted_support": false
@@ -60792,7 +61056,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
       "selector": "M02-W1 catalog code edits persist and propagate to product",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 17,
       "sha256": "003666164ae95f9406193ee82bf19b4c35bdfca4a4b637edaf61055991a5112f",
       "is_accepted_support": true
@@ -60800,15 +61064,23 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
       "selector": "M02-W1 currency price override converts through pricing consumer",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
-      "line": 13,
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
+      "line": 14,
       "sha256": "aa9a237a8a15ad51fe341022976659266c84d5a866c9977707f8af3144fee636",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
+      "selector": "M02-W1 currency override appears in product pricing snapshot",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
+      "line": 76,
+      "sha256": "407b06f9a0b8ad9a75e2cf2772859f75b75fc229c4d822f9a54885380469e123",
       "is_accepted_support": true
     },
     {
       "path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
       "selector": "M02-W1 default product price reaches pricing consumer and SQLite",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 14,
       "sha256": "b37f8876c6d92efff4e13ee2216937fe02c4f79c050460bff7f5cf53bd5266fa",
       "is_accepted_support": true
@@ -60816,7 +61088,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
       "selector": "M02-W1 default price and history appear in the pricing snapshot section",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 74,
       "sha256": "f4747db657d0772f5e258ec22e982452acab4bd7cc294810d320fac5c19def45",
       "is_accepted_support": true
@@ -60824,7 +61096,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 BOM create snapshots catalog inputs and persists calculated output",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 51,
       "sha256": "2f2021927c77fd618d335c2bca8400a3dd00ac5622e5baaa0c1cae772d3ee9d9",
       "is_accepted_support": true
@@ -60832,7 +61104,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
       "selector": "M02-W1 failed BOM line write leaves no row, visible BOM, or sync event",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 112,
       "sha256": "9889b9419804e3e4e04505222d575daf9e0dae07bea450c2f3adc5da16023277",
       "is_accepted_support": true
@@ -60840,7 +61112,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_shortcut_reset_restart_test.dart",
       "selector": "M02-W1 shortcut reset survives SQLite and AppStore reopen",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 38,
       "sha256": "4cde560ab0bd7cb947b3c2b2fb70ca4b832079e667b8339a6a4453764b526b04",
       "is_accepted_support": true
@@ -60848,7 +61120,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
       "selector": "M02-W1 settings grant saves currency profile and SQLite matches cache",
-      "head": "66162064164b5883dab47bc618b171e26d33f597",
+      "head": "8b73175e45b849f7e10a7bbc47b7e97b783e9fd4",
       "line": 42,
       "sha256": "373a3c224e8afe3b06904e648ea4a11b296b32c433185f29a9db2c9f0f6c7ac2",
       "is_accepted_support": true
@@ -60880,15 +61152,15 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
       "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
-      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
-      "line": 9,
-      "sha256": "d3a64cba485ae46b48e81addc576f0b7388739c40524ed39c51596aa84493fc8",
-      "is_accepted_support": false
+      "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
+      "line": 11,
+      "sha256": "4462e8e0f7433d1d7e63919e22cf7d3bfd920e66dc4fa5d1be0fd40fc096d931",
+      "is_accepted_support": true
     },
     {
       "path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
       "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
-      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "line": 16,
       "sha256": "7a8015c1e0fa171602526d007a7c334f8804dddd0e866237347883080ac7482c",
       "is_accepted_support": true
@@ -60896,7 +61168,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
       "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
-      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "line": 10,
       "sha256": "b11a292678694a47d75f783fc03de6f96f5abefe88fb76b1b3ebda5a549c7b97",
       "is_accepted_support": true
@@ -60904,7 +61176,7 @@
     {
       "path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
       "selector": "M02-W3 edited sale shortcut survives a fresh local store",
-      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
+      "head": "458fbc3f493f4f8cbdc83b56625a4492c000bdae",
       "line": 12,
       "sha256": "766929166192ffd804bf8ec2ba3a380822de1de7801cbcc6c3b328b95ee7f1f9",
       "is_accepted_support": true
