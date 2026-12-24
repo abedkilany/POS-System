@@ -204,6 +204,12 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       final db = SqliteMigrationManager.database!;
+      final retried = await CashReversalService(db).reverseReference(
+        referenceType: 'cash_deposit',
+        referenceId: setup.operationId,
+        reason: 'Cash history replay',
+      );
+      expect(retried, 0);
       final operation = await db.customSelect(
         'SELECT status, reversal_reason FROM cash_operations WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(setup.operationId)],
@@ -237,6 +243,22 @@ void main() {
         ],
       ).getSingle();
       expect(location.read<double>('current_balance'), 50);
+
+      final chunks = await setup.store.sync.exportSnapshotChunks(
+        kind: 'full_store',
+      );
+      final payload = setup.store.sync.snapshotPayloadFromChunks(chunks);
+      final snapshotMovements =
+          (payload['cashLedgerTransactions'] as List<dynamic>)
+              .cast<Map<String, dynamic>>()
+              .where((row) => row['reference_id'] == setup.operationId)
+              .toList(growable: false);
+      expect(snapshotMovements, hasLength(2));
+      expect(
+        snapshotMovements
+            .where((row) => (row['reversal_of_id'] as String).isNotEmpty),
+        hasLength(1),
+      );
     },
   );
 }

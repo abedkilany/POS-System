@@ -610,6 +610,22 @@
       "line": 147,
       "reason": "Asserts the original cash operation is retained and marked reversed, the original inbound $12 remains with exactly one linked opposite outbound $12 row, posted/reversed journals remain, and the cash location is restored to $50.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-007.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+      "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+      "line": 147,
+      "reason": "Replays the exact cash_deposit reversal reference after UI success and observes a zero result with unchanged cardinality: one original and one inverse ledger movement, the same operation/journal states and restored balance.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-007.sync",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+      "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+      "line": 147,
+      "reason": "Exports the unified full-store snapshot after reversal and independently verifies the cashLedgerTransactions collection contains exactly the original and one reversal-linked movement for the target operation.",
+      "execution": "NOT_RUN"
     }
   ]
 }
