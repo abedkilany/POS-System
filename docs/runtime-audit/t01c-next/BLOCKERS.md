@@ -90,3 +90,7 @@
 The W14 `SET-003/006/020.failure_atomicity` case is `NOT_RUN` and expects the cached StoreProfile to remain unchanged and the sync list to stay empty after an injected SQLite settings insert failure. The static owner path first assigns the cache and accounting policy, then `_recordSyncChange` appends the sync change, then awaits `_saveDirty`; the hot path clears dirty queue lists before awaiting writes and no visible rollback catch surrounds that sequence. Keep these rows `PARTIAL`; the unrun expectation is not sufficient to overturn the source ordering.
 
 `SYS-044.permissions` remains `MISSING`: `_handleLanAccessResponse` accepts the remote wipe marker without checking its store/branch/device scope against the local client identity, then sends an ACK using local identity values. A scoped remote trigger or an owner decision is needed. `SYS-044.failure_atomicity` remains open because ACK failures are swallowed and reset proceeds, while a reset failure after ACK has no deterministic injection seam. See `m03/blockers.json`.
+
+### Continuation 21 — PRD-016 failure atomicity
+
+`PRD-016.failure_atomicity` remains `PARTIAL` and requires an application/owner resolution. The W1 witness injects an SQLite abort on a new product-price override, observes active LBP `180000` in the in-memory cache, and independently reads no matching durable override row. Source ordering assigns the cache before awaiting persistence. This is a concrete cache/SQLite divergence; no application fix was made in this audit round.

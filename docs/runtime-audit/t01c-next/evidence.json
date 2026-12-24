@@ -44078,6 +44078,81 @@
       "line": 278,
       "end_line": 325,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "79fa797de0cc9807b5e3373b20a06e255879a5f6",
+      "requirement_id": "AUX-060.physical_reads_writes",
+      "witness_ref": "6196bec7cf38ff8a24fc80a0bec47ab470a11d52",
+      "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+      "selector": "committed cash location mutation enters the accounting sync payload",
+      "reason": "After the accounting mutation, the test independently reads the persisted cash_locations row and sync_events.payload_json, then decodes collections.cashLocations and finds the exact created ID and code. This proves the source row and generated durable outbox payload are physically written and readable.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 66,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "79fa797de0cc9807b5e3373b20a06e255879a5f6",
+      "requirement_id": "AUX-060.cross_module",
+      "witness_ref": "6196bec7cf38ff8a24fc80a0bec47ab470a11d52",
+      "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+      "selector": "committed cash location mutation enters the accounting sync payload",
+      "reason": "The test invokes AccountingService.createCashLocation, runs the same mutation listener callback registered in app_split_01, waits for recordPhase8AccountingMutationForSync, and verifies the created location in the resulting outbox event. This directly proves the accounting-to-sync receiving boundary.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 66,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "79fa797de0cc9807b5e3373b20a06e255879a5f6",
+      "requirement_id": "AUX-060.sync",
+      "witness_ref": "6196bec7cf38ff8a24fc80a0bec47ab470a11d52",
+      "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+      "selector": "committed cash location mutation enters the accounting sync payload",
+      "reason": "The test waits for mutation-triggered sync recording, reads the cash_accounting_delta event, decodes payload_json, and finds the exact created cash location in the serialized collections.cashLocations section. The indexed sync contract requires this local event/payload; remote delivery or acknowledgement is not part of the asserted contract.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 66,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "c7ad512d4eb1fff77e1fab2599f4dcf867a0dbe3",
+      "requirement_id": "CSH-001.restart",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "selector": "AUD-T01C-W07-RPT022-RESTART open drawer report survives database reopen",
+      "reason": "The test invokes openCashDrawer, closes and reopens the same SQLite file in a fresh database instance, then queries the report and observes one restored row with the unique drawer name and opening amount 45. This directly verifies the operation's durable session state across reopen.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1650,
+      "end_line": 1688,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "91aa6ff522920c2e1cff8af8344ebfab9231d29e",
+      "requirement_id": "RPT-014.cross_module",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+      "selector": "manufacturing reports preserve output, status, journal and waste detail fields",
+      "reason": "The test starts and finishes a manufacturing order through the inventory workflow, then queries accounting cost and waste reports for that exact order. It matches output quantity, material and waste cost details, completion status, and waste product/quantity/reason, directly proving the inventory-to-accounting-report boundary.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 653,
+      "end_line": 746,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -73804,6 +73879,101 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 278,
         "end_line": 325,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-060.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the accounting mutation, the test independently reads the persisted cash_locations row and sync_events.payload_json, then decodes collections.cashLocations and finds the exact created ID and code. This proves the source row and generated durable outbox payload are physically written and readable.",
+      "case": {
+        "manager": "M01",
+        "head": "79fa797de0cc9807b5e3373b20a06e255879a5f6",
+        "requirement_id": "AUX-060.physical_reads_writes",
+        "witness_ref": "6196bec7cf38ff8a24fc80a0bec47ab470a11d52",
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+        "selector": "committed cash location mutation enters the accounting sync payload",
+        "reason": "After the accounting mutation, the test independently reads the persisted cash_locations row and sync_events.payload_json, then decodes collections.cashLocations and finds the exact created ID and code. This proves the source row and generated durable outbox payload are physically written and readable.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 66,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-060.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test invokes AccountingService.createCashLocation, runs the same mutation listener callback registered in app_split_01, waits for recordPhase8AccountingMutationForSync, and verifies the created location in the resulting outbox event. This directly proves the accounting-to-sync receiving boundary.",
+      "case": {
+        "manager": "M01",
+        "head": "79fa797de0cc9807b5e3373b20a06e255879a5f6",
+        "requirement_id": "AUX-060.cross_module",
+        "witness_ref": "6196bec7cf38ff8a24fc80a0bec47ab470a11d52",
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+        "selector": "committed cash location mutation enters the accounting sync payload",
+        "reason": "The test invokes AccountingService.createCashLocation, runs the same mutation listener callback registered in app_split_01, waits for recordPhase8AccountingMutationForSync, and verifies the created location in the resulting outbox event. This directly proves the accounting-to-sync receiving boundary.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 66,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-060.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test waits for mutation-triggered sync recording, reads the cash_accounting_delta event, decodes payload_json, and finds the exact created cash location in the serialized collections.cashLocations section. The indexed sync contract requires this local event/payload; remote delivery or acknowledgement is not part of the asserted contract.",
+      "case": {
+        "manager": "M01",
+        "head": "79fa797de0cc9807b5e3373b20a06e255879a5f6",
+        "requirement_id": "AUX-060.sync",
+        "witness_ref": "6196bec7cf38ff8a24fc80a0bec47ab470a11d52",
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+        "selector": "committed cash location mutation enters the accounting sync payload",
+        "reason": "The test waits for mutation-triggered sync recording, reads the cash_accounting_delta event, decodes payload_json, and finds the exact created cash location in the serialized collections.cashLocations section. The indexed sync contract requires this local event/payload; remote delivery or acknowledgement is not part of the asserted contract.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 66,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-001.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test invokes openCashDrawer, closes and reopens the same SQLite file in a fresh database instance, then queries the report and observes one restored row with the unique drawer name and opening amount 45. This directly verifies the operation's durable session state across reopen.",
+      "case": {
+        "manager": "M01",
+        "head": "c7ad512d4eb1fff77e1fab2599f4dcf867a0dbe3",
+        "requirement_id": "CSH-001.restart",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "selector": "AUD-T01C-W07-RPT022-RESTART open drawer report survives database reopen",
+        "reason": "The test invokes openCashDrawer, closes and reopens the same SQLite file in a fresh database instance, then queries the report and observes one restored row with the unique drawer name and opening amount 45. This directly verifies the operation's durable session state across reopen.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1650,
+        "end_line": 1688,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-014.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test starts and finishes a manufacturing order through the inventory workflow, then queries accounting cost and waste reports for that exact order. It matches output quantity, material and waste cost details, completion status, and waste product/quantity/reason, directly proving the inventory-to-accounting-report boundary.",
+      "case": {
+        "manager": "M01",
+        "head": "91aa6ff522920c2e1cff8af8344ebfab9231d29e",
+        "requirement_id": "RPT-014.cross_module",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
+        "selector": "manufacturing reports preserve output, status, journal and waste detail fields",
+        "reason": "The test starts and finishes a manufacturing order through the inventory workflow, then queries accounting cost and waste reports for that exact order. It matches output quantity, material and waste cost details, completion status, and waste product/quantity/reason, directly proving the inventory-to-accounting-report boundary.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 653,
+        "end_line": 746,
         "execution": "NOT_RUN"
       }
     }
