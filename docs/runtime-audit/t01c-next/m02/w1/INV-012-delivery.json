@@ -5,59 +5,15 @@
   "base_lane_head": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
   "bundle_summary": {
     "component": "Create inventory count session",
-    "bundle_size": 5,
+    "bundle_size": 3,
     "current_status_counts": {
-      "PARTIAL": 5
+      "PARTIAL": 3
     },
-    "evidence_update": "Reviewed exact source ordering for creation concurrency and failure atomicity. Existing success/row witnesses remain partial; source-only race and split-state risks are unverified, NOT_RUN.",
+    "evidence_update": "Normal and physical_reads_writes removed after central acceptance from W12 selected-warehouse witness; remaining retry/concurrency/failure axes remain PARTIAL/NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
   "items": [
-    {
-      "requirement_id": "INV-012.normal",
-      "axis": "normal",
-      "current_status": "PARTIAL",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
-        "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
-        "lines": [
-          49,
-          59
-        ]
-      },
-      "source_reference": [
-        "lib/data/app_store_inventory.dart:16-64",
-        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
-        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
-      ],
-      "verification_logic": "Uses the selected warehouse and a fixture stock quantity 5, then checks the session names, line identity, and persisted opening quantity visible in the returned session.",
-      "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness and cited implementation files have exact blob matches with the recorded W1 base and current W1 tree. It confirms the direct AppStore operation and persisted snapshot; retain PARTIAL pending independent semantic review of complete indexed normal-route coverage.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "INV-012.physical_reads_writes",
-      "axis": "physical_reads_writes",
-      "current_status": "PARTIAL",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
-        "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
-        "lines": [
-          61,
-          88
-        ]
-      },
-      "source_reference": [
-        "lib/data/app_store_inventory.dart:16-64",
-        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
-        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
-      ],
-      "verification_logic": "Independently queries SQLite inventory_counts and inventory_count_lines by session/product ID; verifies warehouse, status, notes, product identity, opening snapshot 5, and null counted_qty.",
-      "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Direct read checks exact rows after the write, but it does not inject a persistence failure or reopen the database.",
-      "execution": "NOT_RUN"
-    },
     {
       "requirement_id": "INV-012.retry_idempotency",
       "axis": "retry_idempotency",

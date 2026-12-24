@@ -65,6 +65,20 @@
       "execution": "NOT_RUN",
       "worker_status_claim": "NONE",
       "note": "Central accepted W11 AppStore restart witness; no active worker claim."
+    },
+    {
+      "requirement_id": "INV-012.normal",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from active M02-W1 worker manifest after central acceptance based on existing W12 selected-warehouse witness."
+    },
+    {
+      "requirement_id": "INV-012.physical_reads_writes",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from active M02-W1 worker manifest after central acceptance based on existing W12 selected-warehouse witness."
     }
   ]
 }
