@@ -352,6 +352,16 @@
         "lib/core/storage/sqlite/business_sqlite_store_impl.dart:150-190"
       ],
       "status": "NOT_RUN_PARTIAL_CANDIDATE"
+    },
+    {
+      "requirement_id": "PRD-016.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_concurrency_test.dart",
+      "selector": "M02-W1 concurrent currency overrides for one price both persist",
+      "reason": "Overlaps distinct LBP and EUR override writes for one existing product price, then checks each exact active amount in cache and independent SQLite reads; this does not assert retry behavior.",
+      "source_refs": [
+        "lib/data/app_store_pricing_costing.dart:520-553",
+        "lib/core/storage/sqlite/business_sqlite_store.dart:340-343"
+      ]
     }
   ],
   "blocked": [
