@@ -25,6 +25,25 @@
       "owner_decision": "Reconcile the injected SQLite insert-failure outcome with the observed live-cache/durable-row split; decide the required rollback or recovery behavior and authorize any application change.",
       "worker_action": "Keep PARTIAL/open; do not change application code or claim acceptance. Existing static witness shows active cached LBP 180000 while SQLite has no matching durable override after the insert abort.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_ids": [
+        "SET-003.failure_atomicity",
+        "SET-006.failure_atomicity",
+        "SET-020.failure_atomicity"
+      ],
+      "status": "PARTIAL",
+      "reason_code": "APP_FAILURE_ATOMICITY_DIVERGENCE",
+      "owner_decision": "Reconcile the static contradiction in the shared store-profile persistence failure path and decide required rollback/recovery behavior; authorize any application change separately.",
+      "evidence": {
+        "witness": "test/runtime_audit_w14_store_currency_test.dart:855-910",
+        "source": "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357; lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+        "base_lane_head": "558d199155c54fe2c631e12c1c6910af337e2fac",
+        "source_and_witness_match_base_and_current_w1": true,
+        "observation": "updateStoreProfile assigns _storeProfile (347-348) and records the store_profile sync change (350-355) before awaiting _saveDirty (356). The injected SQLite settings insert aborts at the save boundary (test 861-865). The witness then asserts the old profile and empty sync collection (894-906), which conflicts with the preceding mutation order if that abort propagates without rollback. This mismatch is source-derived; the test was not executed."
+      },
+      "worker_action": "Preserve PARTIAL/open for all three axes; do not claim the expected rollback assertions as proven. Resolve implementation/test contradiction under owner direction.",
+      "execution": "NOT_RUN"
     }
   ],
   "acceptance_claims": 0

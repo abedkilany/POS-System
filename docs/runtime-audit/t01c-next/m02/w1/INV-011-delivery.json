@@ -5,37 +5,15 @@
   "base_lane_head": "8d273306db1f681a3324db7ddbcd24155b317402",
   "bundle_summary": {
     "component": "Review auto-correction movement",
-    "bundle_size": 2,
+    "bundle_size": 1,
     "current_status_counts": {
-      "PARTIAL": 2
+      "PARTIAL": 1
     },
-    "evidence_update": "exact historical W11 test and referenced implementation blobs match both the recorded commit and current M02-W1 tree; failure-axis gap remains",
+    "evidence_update": "failure_atomicity remains open; normal axis removed from worker manifest after central acceptance",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
   "items": [
-    {
-      "requirement_id": "INV-011.normal",
-      "axis": "normal",
-      "current_status": "PARTIAL",
-      "witness": {
-        "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
-        "selector": "AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent",
-        "line_start": 1413,
-        "line_end": 1530,
-        "source_commit": "637081c527aded0938d048648c3e806bc5574b68",
-        "source_branch": "audit/t01c/m02/w11",
-        "line": 1413
-      },
-      "source_reference": [
-        "lib/data/app_store_inventory_count_reversal_batches.dart:248-285",
-        "test/runtime_audit_w11_stock_expiry_test.dart:1413-1530"
-      ],
-      "verification_logic": "Creates an auto-correction movement, verifies denied and wrong-type attempts do not alter review metadata/version, grants inventoryCorrectionsManage, runs two overlapping reviews and a later replay, then reads reviewer, note, version, pending sync status, one sync event, and the review after SQLite restart. This is the normal successful operation plus replay/restart evidence.",
-      "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The test and referenced implementation files have exact blob matches with the recorded W11 commit and current M02-W1 tree. The successful/review/replay/restart scenario is therefore source-current; retain PARTIAL pending independent semantic review of whether the witness covers the complete indexed normal operation.",
-      "execution": "NOT_RUN"
-    },
     {
       "requirement_id": "INV-011.failure_atomicity",
       "axis": "failure_atomicity",
