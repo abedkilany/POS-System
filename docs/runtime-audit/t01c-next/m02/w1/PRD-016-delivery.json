@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "mapped current W1 injected-persistence-failure witness plus older invalid-input support witness",
+    "evidence_update": "current W1 failure injection retained; supporting W10 invalid-input test and cited implementation source match the recorded historical commit and current M02-W1 tree",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -43,7 +43,7 @@
       ],
       "verification_logic": "The W1 witness injects an abort at INSERT on product_price_overrides, observes the setter throw, then verifies the cache contains active LBP 180000 while an independent SQLite read contains no matching override. This explicitly proves a split failure state; the older W10 fixture adds only validation-boundary support.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The current injected-write witness demonstrates lack of failure atomicity. Keep the requirement open until application behavior is reconciled and a scoped witness supports the required outcome; this task has no authority to change application code.",
+      "blocker": "The primary W1 injected-write witness demonstrates a cache/durable-row split. The supporting invalid-input test and cited implementation files match the recorded W10 commit and current W1 tree, but that support only covers validation before persistence. Keep PARTIAL until the failure behavior is reconciled and an approved outcome is directly witnessed; no application change is authorized here.",
       "execution": "NOT_RUN"
     }
   ]
