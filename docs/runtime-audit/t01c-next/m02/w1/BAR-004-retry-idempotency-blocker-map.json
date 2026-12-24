@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Repeated individual barcode generation in product, unit, and quick-purchase drafts",
     "bundle_size": 1,
-    "current_status_counts": {"MISSING": 1},
-    "evidence_update": "mapped existing source-contract test and exact replay assertions still absent",
+    "current_status_counts": {
+      "MISSING": 1
+    },
+    "evidence_update": "Grouped static witness review: test/runtime_audit_security_barcode_test.dart:434-455 is source-string inspection only; no route is behaviorally driven. MISSING/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -21,16 +23,20 @@
         "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
         "line": 434,
         "line_start": 434,
-        "line_end": 455
+        "line_end": 455,
+        "assertion_lines": [
+          434,
+          455
+        ]
       },
       "source_reference": [
         "lib/features/products/products_page_methods_03.dart:85-105",
         "lib/features/products/products_page_components_04.dart:15-32",
         "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217"
       ],
-      "verification_logic": "The existing source-contract test checks that each route has a generator and avoids known used values, and checks the quick-purchase route assigns a generated value to its controller. Source shows generated values are assigned to the product controller, sale-unit draft, or quick-purchase controller. The existing test does not invoke any route twice or assert the value after a repeated generation attempt.",
+      "verification_logic": "The source-contract test establishes generation and used-value avoidance, but never invokes a route twice or asserts a stable retry identity or receiver value.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No existing witness establishes retry identity, repeated-generation behavior, or what value should be retained after a repeated action for any of the three routes. Keep MISSING until an exact replay contract and receiver-state assertions are available.",
+      "blocker": "No replay contract or repeated-action witness exists for the three distinct routes. Keep MISSING until the owner defines retry identity and an exact receiver-state result is asserted.",
       "execution": "NOT_RUN"
     }
   ]

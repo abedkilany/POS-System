@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Individual barcode generation route into editor and purchase drafts",
     "bundle_size": 1,
-    "current_status_counts": {"MISSING": 1},
-    "evidence_update": "mapped existing source-contract test and exact missing behavioral assertion",
+    "current_status_counts": {
+      "MISSING": 1
+    },
+    "evidence_update": "Grouped static witness review: test/runtime_audit_security_barcode_test.dart:434-455 is source-string inspection only; no route is behaviorally driven. MISSING/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -21,16 +23,20 @@
         "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
         "line": 434,
         "line_start": 434,
-        "line_end": 455
+        "line_end": 455,
+        "assertion_lines": [
+          434,
+          455
+        ]
       },
       "source_reference": [
         "lib/features/products/products_page_methods_03.dart:85-105",
         "lib/features/products/products_page_components_04.dart:15-32",
         "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217"
       ],
-      "verification_logic": "The existing static source-contract test reads the product editor, sale-unit editor, and purchase quick-form source separately; it checks each generator entry point and check-digit/used-value logic, and checks that quick-purchase generation assigns the value to barcodeQuickController and later passes that controller value into the draft product. These are explicit route/source anchors, not a runtime assertion of the receiving controller or saved product.",
+      "verification_logic": "The test checks source strings in three separate files for a generator method, check-digit/used-value logic, and quick-purchase controller assignment. It invokes no generator and observes no value in a receiving product, unit draft, or purchase form.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "The current witness inspects source text only. It does not drive each entry point and assert the generated barcode reaches the correct product base/unit editor or quick-purchase draft value. Keep MISSING pending behavioral receiver assertions for the distinct routes.",
+      "blocker": "No behavioral route assertion proves that a generated barcode reaches and persists in the intended product base/unit field or purchase draft. Keep MISSING pending receiver-state assertions for each route.",
       "execution": "NOT_RUN"
     }
   ]

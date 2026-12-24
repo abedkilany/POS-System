@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Concurrent individual barcode generation in product, unit, and purchase drafts",
     "bundle_size": 1,
-    "current_status_counts": {"MISSING": 1},
-    "evidence_update": "mapped existing uniqueness source-contract checks and missing overlapping-draft observation",
+    "current_status_counts": {
+      "MISSING": 1
+    },
+    "evidence_update": "Grouped static witness review: test/runtime_audit_security_barcode_test.dart:434-455 is source-string inspection only; no route is behaviorally driven. MISSING/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -21,16 +23,20 @@
         "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
         "line": 434,
         "line_start": 434,
-        "line_end": 455
+        "line_end": 455,
+        "assertion_lines": [
+          434,
+          455
+        ]
       },
       "source_reference": [
         "lib/features/products/products_page_methods_03.dart:85-105",
         "lib/features/products/products_page_components_04.dart:15-32",
         "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217"
       ],
-      "verification_logic": "The existing source-contract test asserts the three generator routes consult current product or unit barcode values and avoid values found in those sets. It does not create overlapping drafts, coordinate concurrent generation, or assert distinct reservations at the receiving product/unit/purchase boundaries.",
+      "verification_logic": "The test only checks source code for used-value loops; no two UI generation attempts overlap and no reservation/uniqueness outcome is observed.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "The current witness checks only the source loop against values already visible when each generator runs. It does not establish synchronization or reservation between overlapping drafts, so keep MISSING pending a direct concurrent behavior witness.",
+      "blocker": "No direct concurrent generation witness proves distinct barcode reservation across product/unit/purchase draft routes. Keep MISSING until overlapping action and resulting state are observed.",
       "execution": "NOT_RUN"
     }
   ]
