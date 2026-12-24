@@ -76,5 +76,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
     "selector": "M03 Phase 10 health check returns the initialized database checks",
     "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result."
+  },
+  {
+    "requirement_id": "AUX-053.normal",
+    "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+    "selector": "M03 assistant settings remove the selected provider key",
+    "reason": "Seeds a fixture provider credential through the local secure-storage service, invokes the owning AssistantProviderSettingsPage remove action, then checks secure storage and rendered controls after completion."
   }
 ]
