@@ -507,6 +507,14 @@
       ]
     },
     {
+      "requirement_id": "SET-006.failure_atomicity",
+      "reason": "Open implementation blocker; keep the central requirement PARTIAL. Currency is edited through updateStoreProfile, which assigns the cached profile and records its sync change before _saveDirty persists SQLite. A persistence failure can leave currency cache/accounting policy and sync projection ahead of the durable settings row; closing requires an application fix and a valid post-fix witness, which are outside this test-only lane.",
+      "source_refs": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:45-145"
+      ]
+    },
+    {
       "requirement_id": "MFG-001.retry_idempotency",
       "reason": "Retained owner-blocked; this fixture has no request identity or approved replay boundary."
     },
