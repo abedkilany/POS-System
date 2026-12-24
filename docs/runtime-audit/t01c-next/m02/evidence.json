@@ -595,6 +595,12 @@
       "reason": "Drives the warehouse transfer draft UI, selects the six-unit case, and verifies quantity two and one produce the displayed 12-unit and six-unit totals while the draft remains local."
     },
     {
+      "requirement_id": "INV-026.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-026 concurrent transfer prints preserve one order",
+      "reason": "Overlaps two real history-row Print actions behind a held PrintingPlatform boundary, verifies both selected-order callbacks produce PDFs, and directly checks the transfer row and stock-movement count remain unchanged."
+    },
+    {
       "requirement_id": "MFG-013.permissions",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_order_detail_test.dart",
       "selector": "AUD-T01C-M02-W1-MFG-013 order details are gated by manufacturing access",
