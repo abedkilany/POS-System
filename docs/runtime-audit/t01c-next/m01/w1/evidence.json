@@ -140,6 +140,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "QUO-001.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_create_replay_test.dart",
+      "selector": "replaying quotation creation persists two documents for the same intent",
+      "line": 26,
+      "reason": "Invokes createSaleQuotation twice with the same customer, item, price, quantity, discount, currency and note. Direct SQLite reads assert two distinct quotation IDs/numbers, two matching headers and item rows, while inventory stock stays unchanged, documenting duplicate-document replay behavior.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "CUS-003.restart",
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_restart_test.dart",
       "selector": "new customer identity and contact fields survive SQLite reopen",
