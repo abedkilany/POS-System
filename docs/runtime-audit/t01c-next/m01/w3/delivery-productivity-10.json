@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "8f0efb5e37b85757f9f67a6e0ca19047f66ee7d0",
+  "scope": "Current live ACC-010 Create payment account keys only",
+  "bundle_summary": {
+    "keys": 3,
+    "review_candidates": 2,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-010.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "concurrent payment account creation retries keep one account record",
+        "line": 1388
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:397-446",
+      "verification_logic": "Runs the same payment-account create intent twice concurrently and directly queries SQLite for the natural-name row and default row, asserting one of each. The exact persisted cardinality is explicit; the test does not independently assert absence of duplicate audit or mutation events.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Architect should decide whether row cardinality alone proves retry idempotency without asserting repeated side-effect cardinality.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-010.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "concurrent payment account creation retries keep one account record",
+        "line": 1388
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:397-446",
+      "verification_logic": "The test overlaps two createPaymentAccount calls with Future.wait, then directly reads both payment_accounts row counts and asserts one named account and one active default for the type. Both calls must finish before those durable invariants are checked.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The direct row counts cover the named record and default invariant; architect should assess whether any additional observable side effect is required for this concurrency axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-010.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash location opening amount and payment account persist with linked accounts",
+        "line": 832
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:397-446",
+      "verification_logic": "The cited selector validates and creates a cash location and opening balance; it does not inject a failure into createPaymentAccount or compare its durable row, default transition, and audit state after failure.",
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The existing locator is for cash-location/opening-balance work rather than the indexed Create payment account failure boundary.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
