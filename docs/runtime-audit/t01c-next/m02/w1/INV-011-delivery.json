@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 2
     },
-    "evidence_update": "exact witness revision and per-axis assertions mapped from frozen historical M02 branch",
+    "evidence_update": "exact historical W11 test and referenced implementation blobs match both the recorded commit and current M02-W1 tree; failure-axis gap remains",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -33,7 +33,7 @@
       ],
       "verification_logic": "Creates an auto-correction movement, verifies denied and wrong-type attempts do not alter review metadata/version, grants inventoryCorrectionsManage, runs two overlapping reviews and a later replay, then reads reviewer, note, version, pending sync status, one sync event, and the review after SQLite restart. This is the normal successful operation plus replay/restart evidence.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness is from published historical branch audit/t01c/m02/w11, not the current W1 lane; keep PARTIAL until the architect confirms its source revision and scope against the current central requirement.",
+      "blocker": "The test and referenced implementation files have exact blob matches with the recorded W11 commit and current M02-W1 tree. The successful/review/replay/restart scenario is therefore source-current; retain PARTIAL pending independent semantic review of whether the witness covers the complete indexed normal operation.",
       "execution": "NOT_RUN"
     },
     {
