@@ -160,7 +160,7 @@
       "requirement_id": "AUX-016.cross_module",
       "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_calculation_test.dart",
       "selector": "recovery readiness aggregates independently prepared checks",
-      "reason": "The witness invokes DisasterRecoveryService.assessReadiness and independently runs Phase10HealthService, then asserts the receiving health report\u2019s criticalCount determines the readiness healthGate before the aggregate is evaluated. This verifies the health-module integration used by recovery readiness; execution remains NOT_RUN."
+      "reason": "The witness invokes DisasterRecoveryService.assessReadiness and independently runs Phase10HealthService, then asserts the receiving health report’s criticalCount determines the readiness healthGate before the aggregate is evaluated. This verifies the health-module integration used by recovery readiness; execution remains NOT_RUN."
     },
     {
       "requirement_id": "AUX-016.physical_reads_writes",
@@ -281,6 +281,66 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
       "selector": "LAN Host revocation reset survives a fresh application store",
       "reason": "The isolated client receives the Host wipe response on a file-backed SQLite fixture, then the first AppStore/database are closed and a fresh database/AppStore reopens the same file. The reopened identity remains standalone/local-only and local business data and sync queue remain cleared."
+    },
+    {
+      "requirement_id": "SYS-013.normal",
+      "test_path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "LAN and Direct connect flows validate the pairing target and preserve the other active transport",
+      "reason": "Source assertion: connect action checks sync permission, pairing target, existing identity, and transport routing. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "SYS-013.invalid_boundary",
+      "test_path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "LAN and Direct connect flows validate the pairing target and preserve the other active transport",
+      "reason": "Source assertion: _validateExpectedPairingTarget and _validateAgainstExistingClientIdentity are present on the connect flow. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "SYS-013.permissions",
+      "test_path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "saving sync settings persists role and transport only after permission and configuration checks",
+      "reason": "Source assertion: saving requires syncManage permission and checks the selected LAN/Direct configuration before identity/transport persistence. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "SYS-013.sync",
+      "test_path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "manual sync requires sync permission and routes to the active transport",
+      "reason": "Source assertion: manual sync routes only to the selected Direct or LAN engine and checks failure/no-mode branches. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "SYS-016.normal",
+      "test_path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "connection testing dispatches by device role and active transport",
+      "reason": "Source assertion: current-connection route chooses host, paired client, Direct, or LAN testConnection handler. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "SYS-026.permissions",
+      "test_path": "test/runtime_audit_device_admin_test.dart",
+      "selector": "permanent device deletion confirms and removes local peer state before optional remote record deletion",
+      "reason": "Source assertion: permanent delete requires syncManage permission and confirmation before local and optional Direct record deletion. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "AUX-025.normal",
+      "test_path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "automatic Direct sync runs only for the selected Direct transport and never falls back to LAN",
+      "reason": "Source assertion: selected Direct transport calls the Direct engine syncNow and logs failure without LAN fallback. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "AUX-025.invalid_boundary",
+      "test_path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "automatic Direct sync runs only for the selected Direct transport and never falls back to LAN",
+      "reason": "Source assertion: Direct controller exits when active transport is not direct and guards reentry with _running. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "AUX-069.failure_atomicity",
+      "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "failed first Direct snapshot restores the provisional pairing state",
+      "reason": "Source assertion: after provisional claim, failed first snapshot invokes rollbackProvisionalPairing and clears provisional state. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "AUX-076.normal",
+      "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+      "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+      "reason": "Source assertion: Host registry adopts only linked, non-revoked peer records, updates trusted name/last-seen fields, then persists changed settings. Static review candidate only; no execution was performed."
     }
   ]
 }
