@@ -828,6 +828,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-015.concurrency",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "cost center and branch creation persist independently and reject duplicate codes",
+      "line": 1059,
+      "reason": "Starts two same-code cost-center creates concurrently and two same-code branch creates concurrently. Each pair has exactly one successful operation and direct SQLite counts confirm one durable row for each code, covering duplicate concurrent insert cardinality.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-018.cross_module",
       "test_path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
       "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
