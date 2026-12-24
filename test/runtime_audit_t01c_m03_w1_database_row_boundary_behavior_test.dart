@@ -6,6 +6,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/database/database_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -119,5 +120,46 @@ void main() {
     );
     expect(edit.onPressed, isNull);
     expect(await LocalDatabaseService.getString(_fixtureKey), before);
+  });
+
+  testWidgets('typed row edit writes its database audit record',
+      (tester) async {
+    m03UseWideView(tester);
+    final fixture = (await tester.runAsync(_openRowFixture))!;
+    await tester.pumpWidget(_databaseApp(fixture));
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(DatabasePage)));
+    await _unlockDatabase(tester);
+    await _selectFixtureTable(tester);
+
+    expect(
+      await tester.runAsync(() => fixture.store.security.authorizeSensitiveAction(
+            action: SensitiveAction.databaseDestructive,
+            password: M03Fixture.ownerPassword,
+          )),
+      isTrue,
+    );
+    await tester.tap(find.descendant(
+      of: find.byType(DataTable),
+      matching: find.text('M03 typed row'),
+    ));
+    await tester.pumpAndSettle();
+    final dialog = find.byType(AlertDialog);
+    await tester.enterText(
+      find.descendant(of: dialog, matching: find.byType(TextField)),
+      'M03 edited row',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+    await tester.pumpAndSettle();
+
+    final saved = await LocalDatabaseService.getString(_fixtureKey);
+    expect(jsonDecode(saved!) as List<dynamic>, [
+      {'id': 'm03-typed-row-1', 'count': 7, 'label': 'M03 edited row'},
+    ]);
+    final audit = await fixture.database.customSelect(
+      "SELECT details FROM audit_logs WHERE action = 'raw_write' "
+      "AND entity_type = 'database'",
+    ).getSingle();
+    expect(audit.read<String>('details'), 'key=$_fixtureKey');
   });
 }

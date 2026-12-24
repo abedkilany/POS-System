@@ -119,6 +119,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_download_contract_test.dart",
       "selector": "Google Drive download passes selected bytes to the save path",
       "reason": "The lane-owned source-contract test follows the selected Drive backup through list/selection, downloadBackupFile, and downloadBinaryFile using the selected filename and returned bytes, then checks the completion notification. It witnesses the static normal UI path; provider download and file writing remain unexecuted and NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-011.cross_module",
+      "test_path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+      "selector": "typed row edit writes its database audit record",
+      "reason": "Exercises the Database admin typed-row editor on a valid fixture value, verifies the saved row through LocalDatabaseService, and independently reads the resulting raw_write record from the audit_logs table with the edited database key. The receiving audit-log module is asserted; execution remains NOT_RUN."
     }
   ]
 }
