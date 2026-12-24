@@ -1,4 +1,6 @@
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/catalog_item.dart';
 import 'package:ventio/models/purchase_item.dart';
@@ -393,6 +395,32 @@ void main() {
               unitCost: 3,
             ),
           ],
+        );
+
+        final durablePurchaseLines = await SqliteMigrationManager.database!
+            .customSelect(
+          '''
+          SELECT p.supplier_id AS supplierId,
+                 pi.unit_cost AS unitCost
+          FROM purchases p
+          JOIN purchase_items pi ON pi.purchase_id = p.id
+          WHERE p.deleted_at = '' AND pi.product_id = ?
+          ORDER BY p.supplier_id ASC
+          ''',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).get();
+        expect(durablePurchaseLines, hasLength(2));
+        expect(
+          durablePurchaseLines
+              .map((row) => row.read<String>('supplierId'))
+              .toSet(),
+          {'supplier-cost-a', 'supplier-cost-b'},
+        );
+        expect(
+          durablePurchaseLines
+              .map((row) => row.read<num>('unitCost').toDouble())
+              .toSet(),
+          {8.0, 3.0},
         );
 
         final history =

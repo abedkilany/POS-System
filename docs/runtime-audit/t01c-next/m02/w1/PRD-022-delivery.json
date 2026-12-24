@@ -1,0 +1,110 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-PRD-022",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+  "bundle_summary": {
+    "component": "Supplier purchase-price history and comparison",
+    "bundle_size": 4,
+    "current_status_counts": {
+      "PARTIAL": 4
+    },
+    "evidence_update": "existing test extended with independent SQLite purchase-line read",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "PRD-022.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+        "lines": [
+          362,
+          450
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_domains_commerce.dart:477-490,606-620",
+        "lib/data/app_store_purchase_insights.dart:62-132",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:3-52",
+        "test/runtime_audit_product_catalog_test.dart:362-450"
+      ],
+      "verification_logic": "Creates purchase receipts from two suppliers and asserts the CommerceDomainPort history contains both exact supplier IDs and unit costs. The same fixture checks the comparison returns both suppliers.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The index explicitly records no direct UI call for this capability. Keep the function-axis pair partial until an authorized route or owner disposition establishes whether it is a UI requirement; the existing CommerceDomainPort witness does not establish UI reachability.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PRD-022.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+        "lines": [
+          439,
+          449
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_domains_commerce.dart:477-490,606-620",
+        "lib/data/app_store_purchase_insights.dart:62-132",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:3-52",
+        "test/runtime_audit_product_catalog_test.dart:362-450"
+      ],
+      "verification_logic": "The fixture sets supplier unit costs to 8 and 3 and asserts supplierPriceComparisonForProduct returns them in ascending order [3, 8].",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The index explicitly records no direct UI call for this capability. Keep the function-axis pair partial until an authorized route or owner disposition establishes whether it is a UI requirement; the existing CommerceDomainPort witness does not establish UI reachability.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PRD-022.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+        "lines": [
+          400,
+          437
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_domains_commerce.dart:477-490,606-620",
+        "lib/data/app_store_purchase_insights.dart:62-132",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:3-52",
+        "test/runtime_audit_product_catalog_test.dart:362-450"
+      ],
+      "verification_logic": "After creating both purchase receipts, independently SELECTs supplier_id, product_id, and unit_cost from SQLite purchases JOIN purchase_items; checks exact supplier set and costs. It then reads the in-memory history projection. This traces durable purchase lines to the insight output but does not test a process restart.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The index explicitly records no direct UI call for this capability. Keep the function-axis pair partial until an authorized route or owner disposition establishes whether it is a UI requirement; the existing CommerceDomainPort witness does not establish UI reachability.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PRD-022.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+        "lines": [
+          371,
+          449
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_domains_commerce.dart:477-490,606-620",
+        "lib/data/app_store_purchase_insights.dart:62-132",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:3-52",
+        "test/runtime_audit_product_catalog_test.dart:362-450"
+      ],
+      "verification_logic": "Creates purchases through CommerceDomainPort, confirms persisted purchase/item rows directly in SQLite, then reads purchasePriceHistoryForProduct and supplierPriceComparisonForProduct from that domain port. It demonstrates source records feeding the insight consumer; no direct UI invocation exists.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The index explicitly records no direct UI call for this capability. Keep the function-axis pair partial until an authorized route or owner disposition establishes whether it is a UI requirement; the existing CommerceDomainPort witness does not establish UI reachability.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
