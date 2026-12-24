@@ -166,5 +166,12 @@
     "selector": "cheque remains persisted when its audit insert fails",
     "reason": "The witness injects a SQLite abort at the create_cheque audit-log insert, after AccountingService.createCheque has completed its cheque INSERT. The call throws, the cheque row remains persisted, and no matching audit row exists. This is explicit negative evidence that the current sequence is not failure-atomic; it does not satisfy the required atomicity and must remain PARTIAL/open until implementation or an authorized contract change resolves it. Execution is NOT_RUN.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "AUX-060.retry_idempotency",
+    "test_path": "test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart",
+    "selector": "replayed accounting mutation scan does not duplicate its sync event",
+    "reason": "The witness creates one cash location while the app-shell accounting mutation callback invokes recordPhase8AccountingMutationForSync. After the callback has persisted its accounting-delta event, the same sync scan is called twice more. Direct reads of persisted sync_events payloads count exactly one occurrence of the location ID/code in the cashLocations collection. This covers replay of the local scan only; it does not claim remote delivery or acknowledgement. Execution is NOT_RUN.",
+    "execution": "NOT_RUN"
   }
 ]
