@@ -11268,7 +11268,12 @@
         "AUX-041.reversal"
       ]
     },
-    "architect_disposition": "PRESERVED_OWNER_PARTIAL"
+    "architect_disposition": "PARTIAL_WITH_ADDITIONAL_STATIC_SUPPORT",
+    "architect_reason": "The existing owner-authorized partial disposition is preserved. The approved scoped restart and failure-atomicity witnesses show exact technical-log deletion survives file reopen, the separate audit row is preserved, and a failed single-statement delete leaves the durable log projection unchanged. These cases add support for the bounded deletion path only; they do not establish same-operation restore/reversal, runtime success, or full historical resolution.",
+    "related_accepted_keys": [
+      "AUX-041.restart",
+      "AUX-041.failure_atomicity"
+    ]
   },
   {
     "id": "AUX-046.R",

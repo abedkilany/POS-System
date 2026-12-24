@@ -6,6 +6,7 @@
 | --- | ---: | --- |
 | `ACC-015.sync` و`ACC-021.sync` و`ACC-022.sync` | 3 | قرار OD-021 يطلب مزامنة بيانات الحسابات داخل الشركة. يلزم مسار تسليم يدعم مراكز التكلفة والفروع. شاهد الاستبعاد من اللقطة يثبت حدود المسار الحالي. تعديل التطبيق خارج تفويض الجولة. |
 | `ACC-020.invalid_boundary` | 1 | تحديد سلوك النطاق المعكوس، مع فصل تحقق واجهة الفترة الشهرية عن سلوك خدمة الإدخال المباشر. |
+| `ACC-011.sync` | 1 | قرار OD-021 يطلب مزامنة الشيكات بين الأجهزة المصرح بها داخل الشركة. خريطة لقطة المزامنة الحالية لا تضم `cheques`، ولا يوجد شاهد ناجح للمستقبل. يتطلب الإغلاق تنفيذ دعم التطبيق أو قرار مالك صريح يغيّر النطاق؛ يبقى المفتاح `MISSING`. |
 | `SET-001/002/003/004/005/006/007/008/020/022.retry_idempotency` | 10 | تحديد هوية إعادة الطلب والسلوك المتوقع لنسخة الحالة ووقت التعديل وسجل المزامنة. |
 | `INV-006.retry_idempotency` | 1 | تحديد الفرق بين إعادة نفس طلب الهدر وتسجيل هدر مستقل. |
 | `MFG-001.retry_idempotency` و`MFG-005.retry_idempotency` | 2 | تحديد حد إعادة إرسال الوصفة أو أمر التصنيع أو اعتماد حارس لحظة الإرسال كما في الواجهة. |
@@ -40,6 +41,8 @@
 | `W14-PROFILE-REPLAY-CONTRACT` | `SET-001.retry_idempotency`, `SET-002.retry_idempotency`, `SET-003.retry_idempotency`, `SET-004.retry_idempotency`, `SET-005.retry_idempotency`, `SET-006.retry_idempotency`, `SET-007.retry_idempotency`, `SET-008.retry_idempotency`, `SET-020.retry_idempotency`, `SET-022.retry_idempotency` |
 
 تظل `ACC-011.failure_atomicity` جزئية: يكتب `createCheque` صف الشيك قبل استدعاء كاتب سجل التدقيق، من دون معاملة جامعة ظاهرة في المسار. اختبار الفشل الجديد يحقن رفض إدخال التدقيق ويحدد بقاء صف الشيك وغياب صف التدقيق كالسلوك المتوقع؛ الاختبار لم يُشغّل، لذلك يبقى هذا استنتاجاً ساكناً وفجوة مفتوحة. [مصدر الإنشاء](../../lib/core/services/accounting_service_cash_transfers.dart#L448-L490) · [اختبار العائق](../../test/runtime_audit_t01c_m01_w3_cheque_audit_failure_test.dart)
+
+تظل `ACC-011.sync` مفقودة: يدرج OD-021 الشيكات صراحةً ضمن بيانات المحاسبة المطلوبة للمزامنة، بينما تخلو `phase8AccountingSnapshotTables` من جدول `cheques`. الشاهد الساكن يبيّن غياب العائلة من لقطة `cash_accounting_delta`؛ لا يوجد مسار نجاح لاعتماده ما دام تعديل التطبيق خارج التفويض. [قرار OD-021](../DECISIONS.md#od-021--sync-scope-for-accounting-datasets-outside-the-snapshot-map) · [خريطة اللقطة](../../lib/core/services/local_database_service.dart#L106-L126) · [شاهد الفجوة غير المشغّل](../../test/runtime_audit_t01c_m01_w3_cheque_sync_gap_test.dart)
 
 يحفظ تحويل عرض السعر الفاتورة وحركة المخزون قبل كتابة رابط العرض وحدث التحويل. قد يترك إخفاق الكتابة الثانية فاتورة مرحّلة وعرضاً مسجلاً كمسودة. يتطلب إغلاق الفجوة قرينة على ذرّية الكتابتين أو مسار استرداد معتمداً يعيد ربط الفاتورة القائمة دون تكرار الترحيل. [مسار التحويل](https://github.com/abedkilany/POS-System/blob/f64672fe8bf7bcff7cdd76178a9664e7e3d025a4/lib/data/app_store_sales_returns.dart#L70-L115) · [معاملة ترحيل البيع](https://github.com/abedkilany/POS-System/blob/f64672fe8bf7bcff7cdd76178a9664e7e3d025a4/lib/core/services/sale_posting_service.dart#L45-L100)
 
