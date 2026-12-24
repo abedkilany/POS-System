@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "requirement_id": "INV-004.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "M02 a stock reader cannot approve a count or post a manual adjustment",
+      "reason": "Applies an inventory-view-only user, verifies inventoryCorrectionsManage is absent, attempts the exact adjustStock action, expects denial, then checks the durable stock quantity, journal state, and absence of the operation movement."
+    }
+  ]
+}
