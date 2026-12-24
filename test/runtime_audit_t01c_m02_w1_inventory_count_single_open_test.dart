@@ -1,0 +1,44 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  // Static T01c witness only; execution evidence remains NOT_RUN.
+  test(
+    'AUD-T01C-M02-W1-INV-012 second open count session is rejected',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w1-single-count-manager',
+          fullName: 'Count manager',
+          username: 'm02-w1-single-count-manager',
+          passwordHash: '',
+          roleId: 'm02-w1-single-count-manager',
+        ),
+        currentRole: 'm02-w1-single-count-manager',
+        permissions: const <String>{AppPermission.inventoryCountsManage},
+        rememberLogin: false,
+      );
+      final first = await store.inventory.createInventoryCountSession(
+        notes: 'M02 W1 only active count fixture',
+      );
+
+      await expectLater(
+        store.inventory.createInventoryCountSession(
+          notes: 'M02 W1 rejected duplicate open session',
+        ),
+        throwsStateError,
+      );
+
+      expect(store.inventory.inventoryCountSessions, hasLength(1));
+      expect(store.inventory.activeInventoryCountSession?.id, first.id);
+      expect(first.notes, 'M02 W1 only active count fixture');
+    },
+  );
+}
