@@ -21,6 +21,13 @@
       "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
       "reason": "Creates a real active batch through stock adjustment, sets its supported status to blocked, then reads the durable status/version and matching in-memory status envelope by batch identity.",
       "status": "NOT_RUN"
+    },
+    {
+      "requirement_id": "INV-008.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
+      "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
+      "reason": "Creates and blocks a real batch through the owner, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and independently reads the same batch status from SQLite.",
+      "status": "NOT_RUN"
     }
   ]
 }
