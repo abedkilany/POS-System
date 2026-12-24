@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "50fd4f3",
+  "scope": "RPT-014 manufacturing-order cost report boundary and permission evidence review",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-014.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_financial_statements.dart:311-340; lib/core/services/accounting_service_inventory_reports.dart:209-232; lib/features/accounting/accounting_page.dart:113-125; test/runtime_audit_t01c_m01_accounting_permissions_test.dart:74-137",
+      "verification_logic": "The indexed manufacturing-order cost report reads all manufacturing orders, filters deleted and in-progress records, and maps accepted rows to cost outputs. No reviewed lane-owned test drives empty, malformed, or boundary manufacturing orders through the report and asserts the defined exclusion/result.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact report-boundary witness; source filters alone do not establish output behavior.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-014.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page_financial_statements.dart:311-340; lib/core/services/accounting_service_inventory_reports.dart:209-232; lib/features/accounting/accounting_page.dart:113-125; test/runtime_audit_t01c_m01_accounting_permissions_test.dart:74-137",
+      "verification_logic": "The report bundle is loaded by the accounting manufacturing reports tab; the accounting page gates rendering on canViewAccounting. The available M01 permission test exercises chart-of-accounts controls, not a restricted actor opening this manufacturing cost report and observing its access/result.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No report-specific actor permission witness; adjacent accounting chart controls do not prove this report\u2019s access behavior.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
