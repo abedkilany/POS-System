@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "0c103b2",
+  "scope": "SAL-004 and SAL-015 shared sales-cart component source-only review (clear/add actions)",
+  "bundle_summary": {
+    "keys": 11,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-004.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "Clear cart returns immediately when empty; otherwise it asks for confirmation and clears _saleCart plus selection/delete indexes in widget state. No owner-lane witness was used to drive both cancel and confirm outcomes and assert the resulting cart.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact owner-lane UI/cart outcome witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-004.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "The source has an empty-cart early return and a confirmation branch. No owner-lane witness establishes the empty-cart boundary, cancellation, or state invariant for this exact clear action.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No owner-lane empty/cancel boundary assertion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-004.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "The clear-cart helper has no explicit permission check in its body; no owner-lane actor test establishes which actors can clear an active cart or the intended denial outcome.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact actor test for the cart action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-004.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "The clear path mutates in-memory cart and selection state with setState; it does not itself write a durable sale. No owner-lane witness checks durable state and the current cart state around a confirmed clear.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No independent physical and UI state observer for this action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-004.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "The reviewed clear helper resets transient in-memory cart state; no durable clear marker is written there. No owner-lane restart witness observes a cleared cart state after app/store reopen.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No owner-lane restart contract witness for transient cart state.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-015.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "_addProduct checks canSell, resolves/normalizes the selected sale unit price, and adds the product/unit to _saleCart. No owner-lane witness drives each indexed entry route (barcode/search/quick tile) and asserts the exact cart line.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact owner-lane UI/cart outcome witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-015.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "_addProduct returns notAllowed when canSell is false and restores scanner mode. No owner-lane actor witness invokes each relevant add route as permitted/restricted and asserts cart mutation/no-mutation.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact actor test for the cart action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-015.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "The operation computes a price for the selected unit and SaleCart.add materializes the cart item/conversion. No owner-lane test independently asserts fixture-derived unit price, base quantity, rounding, and line total for the indexed variants.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No independent fixture-derived cart calculation assertion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-015.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "Barcode lookup can read a product/unit from SQLite, then _addProduct changes the in-memory cart; adding is not itself a persisted sale write. No owner-lane witness independently observes the lookup row and resulting cart state on the indexed path.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No independent physical and UI state observer for this action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-015.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "The product/unit selection feeds _saleCart and later checkout code, but the add action itself does not create a sale or inventory mutation. No owner-lane test independently proves the selected product reaches the intended cart/checkout consumer.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No direct downstream cart/checkout assertion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-015.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:298-321; lib/features/sales/sales_page_sale_payment.dart:156-220; lib/features/sales/sales_page_customer_shift.dart:1-28; lib/features/sales/domain/sale_cart.dart:1-69; lib/features/sales/sales_page_held_carts_scanner.dart:190-219",
+      "verification_logic": "The cart is assembled in widget state before checkout; adding a product does not persist the active cart in the inspected path. No owner-lane restart witness asserts the intended pre/post restart cart behavior.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No owner-lane restart contract witness for transient cart state.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
