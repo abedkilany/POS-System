@@ -1,0 +1,60 @@
+{
+  "bundle_id": "M03-W1-assistant-pdf-export-open-axes-03",
+  "lane": "M03-W1",
+  "base_commit": "44a0263",
+  "central_queue_head": "2b0b41588f34dca8dcd1d662db34174780a364c9",
+  "scope": "AUX-051 assistant PDF report export, limited to the three current-open pairs assigned to M03-W1. Existing PDF export tests provide observable artifact evidence for other axes; this review preserves the open gaps below.",
+  "summary": {
+    "pairs": 3,
+    "partial": 1,
+    "missing": 2,
+    "candidate_witnesses_mapped": 2,
+    "axes_proved": 0,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-051.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/assistant/assistant_chat_page_split_02.dart#L498-L523",
+      "verification_logic": "The indexed UI handler delegates to AssistantReportExportService and reports success/failure, but no located declaration drives the export as a restricted actor and asserts denial and absence of an output artifact.",
+      "proposed_status": "MISSING",
+      "blocker": "No restricted-actor export attempt with asserted access outcome and side-effect state located.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-051.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
+        "selector": "assistant PDF export writes a PDF to the selected report file",
+        "line_range": [36, 86]
+      },
+      "source_reference": "lib/features/assistant/assistant_chat_page_split_02.dart#L498-L523; lib/features/assistant/assistant_report_export_service.dart",
+      "verification_logic": "The test builds a fixture report with gross=125 and count=3, invokes AssistantReportExportService.exportPdf, then asserts the chosen name/extension and PDF signature/EOF. It does not inspect the generated report content for the fixture amounts or independently recompute/compare any derived value. Keep MISSING.",
+      "proposed_status": "MISSING",
+      "blocker": "Fixture values are supplied but no PDF field/value or derived calculation assertion is made.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-051.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+        "selector": "PDF report export writes a PDF file to the chosen temp path",
+        "line_range": [122, 133]
+      },
+      "source_reference": "lib/features/assistant/assistant_chat_page_split_02.dart#L498-L523",
+      "verification_logic": "The test calls AssistantReportExportService.exportPdf with an assistant report turn and asserts one picker request, a file at the selected path, size above 1000 bytes and a `%PDF-` header. The indexed chat route's _exportPdf handler is not invoked and report-derived data is not asserted in the PDF. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Service-level output existence does not prove the indexed assistant chat route carries report content to the exported consumer artifact.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
