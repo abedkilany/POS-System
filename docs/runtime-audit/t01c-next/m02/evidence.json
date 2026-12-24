@@ -553,6 +553,12 @@
       "reason": "Replays the same session/product/count/note intent and checks direct SQLite state retains one line with the requested quantity and note while the session stays open."
     },
     {
+      "requirement_id": "MFG-013.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_order_detail_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-013 order details are gated by manufacturing access",
+      "reason": "After persisting a completed manufacturing order, an actor with inventory-count permission but no manufacturing-management permission sees the explicit access-denied message and cannot see the order details."
+    },
+    {
       "requirement_id": "INV-012.invalid_boundary",
       "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_single_open_test.dart",
       "selector": "AUD-T01C-M02-W1-INV-012 second open count session is rejected",
