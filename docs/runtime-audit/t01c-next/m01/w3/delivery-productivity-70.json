@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "ae1c646",
+  "scope": "Expense category/type maintenance: parent and used/unused delete variants, source-only review across 27 keys",
+  "bundle_summary": {
+    "keys": 27,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-012.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The form exposes category/type managers; category edits can rename or add entries and used entries archive rather than delete. The normal actions are explicit in source, but no M01-W3 witness drives the exact category/type action and asserts the resulting catalog and expense form values.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The editor requires a non-empty English name and _nameExists rejects case-insensitive duplicates among active entries. Used-entry deletion archives instead of removing. No M01-W3 witness exercises empty/duplicate names or used/unused delete boundaries and asserts resulting storage and selection invariants.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184; lib/features/expenses/expenses_page_split_01.dart:441-484,767",
+      "verification_logic": "Manager buttons are hosted in the expense editor; expense page/action guards are present elsewhere, but no M01-W3 actor test drives category/type maintenance as authorized and restricted users and asserts denial/no side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Changes persist through two LocalDatabaseService.setString writes to separate category and type keys. No M01-W3 witness independently reads both persisted keys after add/rename/archive/delete and reconciles them with the form/catalog state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Category rename moves the type-list map entry and updates the selected category; type/category removal consults existing expenses and archives used entries. No M01-W3 witness independently verifies the receiving expense records/forms continue to resolve the same category/type after the change.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "A successful manager change updates the in-memory list and later writes JSON keys. No same-intent replay test proves duplicate prevention, one logical mutation, or stable persisted catalog cardinality for add/edit/delete.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Manager changes mutate shared lists and trigger sequential asynchronous preference saves after dialog completion. No M01-W3 witness overlaps edits/saves or asserts that categories/types remain mutually consistent under concurrent actions.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "_saveCatalog awaits the categories preference write and then the types preference write without a transaction or rollback. A failure between writes can leave category and type catalogs at different revisions; no M01-W3 fault-injection witness compares both keys and UI state around that failure.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-433,435-531,540-595; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The form loads categories and types from two persisted preference keys during initialization. No M01-W3 witness reopens the app/store after each maintenance operation and confirms both catalog maps and selected category/type are restored consistently.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The form exposes category/type managers; category edits can rename or add entries and used entries archive rather than delete. The normal actions are explicit in source, but no M01-W3 witness drives the exact category/type action and asserts the resulting catalog and expense form values.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The editor requires a non-empty English name and _nameExists rejects case-insensitive duplicates among active entries. Used-entry deletion archives instead of removing. No M01-W3 witness exercises empty/duplicate names or used/unused delete boundaries and asserts resulting storage and selection invariants.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184; lib/features/expenses/expenses_page_split_01.dart:441-484,767",
+      "verification_logic": "Manager buttons are hosted in the expense editor; expense page/action guards are present elsewhere, but no M01-W3 actor test drives category/type maintenance as authorized and restricted users and asserts denial/no side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Changes persist through two LocalDatabaseService.setString writes to separate category and type keys. No M01-W3 witness independently reads both persisted keys after add/rename/archive/delete and reconciles them with the form/catalog state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Category rename moves the type-list map entry and updates the selected category; type/category removal consults existing expenses and archives used entries. No M01-W3 witness independently verifies the receiving expense records/forms continue to resolve the same category/type after the change.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "A successful manager change updates the in-memory list and later writes JSON keys. No same-intent replay test proves duplicate prevention, one logical mutation, or stable persisted catalog cardinality for add/edit/delete.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Manager changes mutate shared lists and trigger sequential asynchronous preference saves after dialog completion. No M01-W3 witness overlaps edits/saves or asserts that categories/types remain mutually consistent under concurrent actions.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "_saveCatalog awaits the categories preference write and then the types preference write without a transaction or rollback. A failure between writes can leave category and type catalogs at different revisions; no M01-W3 fault-injection witness compares both keys and UI state around that failure.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-410,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The form loads categories and types from two persisted preference keys during initialization. No M01-W3 witness reopens the app/store after each maintenance operation and confirms both catalog maps and selected category/type are restored consistently.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The form exposes category/type managers; category edits can rename or add entries and used entries archive rather than delete. The normal actions are explicit in source, but no M01-W3 witness drives the exact category/type action and asserts the resulting catalog and expense form values.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The editor requires a non-empty English name and _nameExists rejects case-insensitive duplicates among active entries. Used-entry deletion archives instead of removing. No M01-W3 witness exercises empty/duplicate names or used/unused delete boundaries and asserts resulting storage and selection invariants.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184; lib/features/expenses/expenses_page_split_01.dart:441-484,767",
+      "verification_logic": "Manager buttons are hosted in the expense editor; expense page/action guards are present elsewhere, but no M01-W3 actor test drives category/type maintenance as authorized and restricted users and asserts denial/no side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Changes persist through two LocalDatabaseService.setString writes to separate category and type keys. No M01-W3 witness independently reads both persisted keys after add/rename/archive/delete and reconciles them with the form/catalog state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Category rename moves the type-list map entry and updates the selected category; type/category removal consults existing expenses and archives used entries. No M01-W3 witness independently verifies the receiving expense records/forms continue to resolve the same category/type after the change.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "A successful manager change updates the in-memory list and later writes JSON keys. No same-intent replay test proves duplicate prevention, one logical mutation, or stable persisted catalog cardinality for add/edit/delete.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "Manager changes mutate shared lists and trigger sequential asynchronous preference saves after dialog completion. No M01-W3 witness overlaps edits/saves or asserts that categories/types remain mutually consistent under concurrent actions.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "_saveCatalog awaits the categories preference write and then the types preference write without a transaction or rollback. A failure between writes can leave category and type catalogs at different revisions; no M01-W3 fault-injection witness compares both keys and UI state around that failure.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-433,435-531,533-538; lib/features/expenses/expenses_page_split_03.dart:5-6,80,101-108,177-184",
+      "verification_logic": "The form loads categories and types from two persisted preference keys during initialization. No M01-W3 witness reopens the app/store after each maintenance operation and confirms both catalog maps and selected category/type are restored consistently.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No M01-W3 behavioral witness was used for this source-only catalog review; individual write/consumer/actor/replay/failure/restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
