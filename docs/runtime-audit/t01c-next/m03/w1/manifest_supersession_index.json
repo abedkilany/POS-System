@@ -5,7 +5,7 @@
   "selection_rule": "Canonical points to the most recently committed W1 manifest containing the ID. Central status/reason are the latest queue disposition; older references are retained for history and are superseded for navigation only.",
   "summary": {
     "duplicate_requirement_ids": 32,
-    "references_across_duplicates": 86,
+    "references_across_duplicates": 87,
     "execution": "NOT_RUN"
   },
   "duplicates": [
@@ -317,9 +317,10 @@
       "lane_assignment": "M03-W1",
       "central_status": "PARTIAL",
       "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "canonical_manifest": "partial_axis_review_manifest.json",
-      "canonical_manifest_commit": "8f9b2d29348f5660d1faef7c32e610889a0f046f",
+      "canonical_manifest": "sys013_sync_semantic_review_manifest.json",
+      "canonical_manifest_commit": "50b8d9e73229c7d694cad08eb234631efee4856d",
       "superseded_manifests": [
+        "partial_axis_review_manifest.json",
         "durable_state_lifecycle_manifest.json"
       ]
     },
