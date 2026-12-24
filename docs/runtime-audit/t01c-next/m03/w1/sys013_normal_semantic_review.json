@@ -1,0 +1,37 @@
+{
+  "bundle_id": "M03-W1-SYS-013-normal-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of the open SYS-013 normal path. Existing declarations are mapped to the actual connect operation and are insufficient to prove its success result.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-013.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/sync_and_permissions_test.dart",
+        "selector": "connect to store can turn a native standalone device into a client",
+        "line_range": [363, 379]
+      },
+      "additional_candidate": {
+        "test_path": "test/runtime_audit_sync_settings_test.dart",
+        "selector": "LAN and Direct connect flows validate the pairing target and preserve the other active transport",
+        "line_range": [14, 34]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_connect_dialog.dart#L5-L33",
+      "verification_logic": "The first test creates an AppIdentity with client/LAN/host fields and asserts those values; it does not invoke the connect dialog, pairing claim, transport, or identity update operation. The additional declaration extracts _openConnectToStoreDialog source and checks route tokens, but drives no successful connect input and observes no resulting runtime identity or remote pairing state.",
+      "proposed_status": "PARTIAL",
+      "blocker": "No current W1 behavior test drives the indexed connect/pair route to a successful observable connection result; retain PARTIAL for Architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
