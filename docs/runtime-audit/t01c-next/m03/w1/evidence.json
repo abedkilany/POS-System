@@ -221,6 +221,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
       "selector": "main shell refresh reloads externally changed store data",
       "reason": "The MainShell refresh trigger reloads the externally changed SQLite products row into the receiving AppStore catalog; the test asserts the exact product value at both the persistence layer and catalog consumer. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-052.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_boundary_test.dart",
+      "selector": "model refresh reports the missing API key boundary",
+      "reason": "The widget test activates Refresh available models with no saved or typed provider API key and verifies the owning action reports the missing-key outcome without loading a model list or issuing a provider request. Execution remains NOT_RUN."
     }
   ]
 }
