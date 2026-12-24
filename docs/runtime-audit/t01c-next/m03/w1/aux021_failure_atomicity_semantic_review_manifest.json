@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-AUX-021-failure-atomicity-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
+  "scope": "Independent static review of the subscriber-edit failure-atomicity candidate against the current API handler and test stub.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-021.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_control_plane_subscriber_atomicity_test.mjs",
+        "selector": "subscriber edit failure does not leave only the account row updated (R64)",
+        "line_range": [67, 105]
+      },
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357; server_api/admin/subscribers.js#L180-L211",
+      "verification_logic": "The API test stubs the database query, records each app_accounts update by appending 'app_accounts' to committedStatements, then injects an exception on the app_stores name update. It asserts HTTP 500 and that committedStatements is empty. The handler source issues the app_accounts update at lines 180-188 before the app_stores update at 189-194. The stub has no transaction rollback model and does not clear its recorded update, so the expected empty list is not independently supported by the stub behavior. The test does not establish durable rollback of account/store/subscription rows; do not treat it as a proven atomicity witness.",
+      "proposed_status": "PARTIAL",
+      "blocker": "The only exact candidate contains a test-double inconsistency: the recorded account update precedes the injected store failure, while the test expects no recorded update and models no rollback. No valid end-to-end or transaction-aware before/after oracle establishes atomic rollback. Retain PARTIAL pending a credible static/behavioral witness and Architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
