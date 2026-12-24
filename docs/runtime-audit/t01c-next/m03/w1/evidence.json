@@ -143,6 +143,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_restart_test.dart",
       "selector": "Drive disconnect state survives a fresh app and SQLite reopen",
       "reason": "The behavior test saves authorized Google Drive settings, disconnects, closes the first M03 fixture/database, opens a fresh AppStore against the same SQLite file with retained test secure storage, and independently reloads settings. It asserts disabled state, cleared credentials/expiry, and retained local configuration/schedule values after reopen. The test remains authored only and NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-031.concurrency",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_concurrency_test.dart",
+      "selector": "overlapping Drive disconnects converge on disabled unauthenticated state",
+      "reason": "Starts two GoogleDriveBackupService.disconnect operations concurrently against one isolated settings store and independently reloads the durable settings. The test asserts both operations complete and the final backup, credentials, expiry, client/folder, and schedule invariants converge. It is authored only and remains NOT_RUN."
     }
   ]
 }
