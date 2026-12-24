@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 3
     },
-    "evidence_update": "Normal and physical_reads_writes removed after central acceptance from W12 selected-warehouse witness; remaining retry/concurrency/failure axes remain PARTIAL/NOT_RUN.",
+    "evidence_update": "After central acceptance of normal and physical-read/write axes, exact remaining retry witness confirms duplicate-open rejection; retry/concurrency/failure remain PARTIAL/NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -24,6 +24,10 @@
         "lines": [
           30,
           59
+        ],
+        "assertion_lines": [
+          30,
+          59
         ]
       },
       "source_reference": [
@@ -31,9 +35,9 @@
         "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
         "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
       ],
-      "verification_logic": "Creates one open session, retries session creation while it remains open, expects StateError, and verifies both in-memory and SQLite open-session sets still contain only the original ID. This is duplicate-create rejection evidence, not an accepted idempotency contract.",
+      "verification_logic": "The test creates one open session, independently reads exactly that one open SQLite ID, then makes a second create request with different notes and expects StateError (30-47). It verifies in-memory session count/active ID and independently rereads SQLite to confirm only the original ID remains (49-59). This proves duplicate-open-session rejection, not idempotent replay of one stable request identity or a deterministic returned session.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The test is sequential. It does not exercise overlapping retries or establish a stable request identity.",
+      "blocker": "Keep PARTIAL: the API has no request identity in this witness; second create is rejected rather than replayed. Overlapping calls are not tested, and the source guard precedes awaited stock reads, so concurrency remains a separate unresolved axis.",
       "execution": "NOT_RUN"
     },
     {
