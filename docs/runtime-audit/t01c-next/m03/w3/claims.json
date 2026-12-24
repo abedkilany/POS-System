@@ -142,5 +142,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_failure_atomicity_test.dart",
     "selector": "M03 failed technical log clear leaves the durable log set unchanged",
     "reason": "Injects a SQLite ABORT trigger on one targeted app_logs delete, expects the owning AppLogger deletion call to fail with the injected message, and compares the exact ordered durable app_logs projection plus audit-row count before and after."
+  },
+  {
+    "requirement_id": "AUX-013.restart",
+    "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_restart_test.dart",
+    "selector": "M03 verified recovery checkpoint metadata survives database reopen",
+    "reason": "Creates and verifies a recovery checkpoint with a file-backed store, shuts down and reopens SQLite through a fresh fixture, then compares the durable checkpoint timestamp, verification timestamp, verified path, and artifact existence across the reopen."
   }
 ]
