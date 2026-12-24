@@ -53,13 +53,15 @@
         "selector": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
         "line_range": [
           837,
-          891
-        ]
+          910
+        ],
+        "witness_revision": "680c13c8a9713e897a560de961a3326bf0839504",
+        "present_at_current_w1_head": false
       },
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340",
-      "verification_logic": "Checks per-device access state/tokens through SyncDeviceAccessStore and LanSyncService across reopen. Does not invoke _permanentDeleteDevice; retain PARTIAL.",
+      "verification_logic": "Historical W20 declaration (revision 680c13c8a9713e897a560de961a3326bf0839504) checks per-device access flags and wipe tokens through SyncDeviceAccessStore and LanSyncService, then reopens and verifies service-visible state. It does not invoke _permanentDeleteDevice. The witness file is absent from current W1 HEAD; keep PARTIAL.",
       "proposed_status": "PARTIAL",
-      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "blocker": "Historical locator is absent from current W1 HEAD and does not drive the indexed permanent-delete route; keep PARTIAL.",
       "execution": "NOT_RUN"
     },
     {
@@ -78,13 +80,15 @@
         "selector": "LAN wipe acknowledgments require the addressed device token and retain pending records",
         "line_range": [
           1170,
-          1240
-        ]
+          1276
+        ],
+        "witness_revision": "680c13c8a9713e897a560de961a3326bf0839504",
+        "present_at_current_w1_head": false
       },
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340",
-      "verification_logic": "Exercises ACK target-token validation and pending records. No failure is injected into permanent-delete/revoke transition; retain PARTIAL.",
+      "verification_logic": "Historical W20 declaration (revision 680c13c8a9713e897a560de961a3326bf0839504) drives LAN ACK requests and checks target-token validation and pending/deleted records. It does not inject a failure within permanent-delete or revoke. The witness file is absent from current W1 HEAD; keep PARTIAL.",
       "proposed_status": "PARTIAL",
-      "blocker": "Isolated LAN response and pending-record assertions show acknowledgement handling. They do not drive a concurrent revoke or permanent-delete transition, inject a failure after these commands have changed state, or verify client wipe completion.",
+      "blocker": "Historical locator is absent from current W1 HEAD and does not inject failure into the indexed permanent-delete operation; keep PARTIAL.",
       "execution": "NOT_RUN"
     },
     {
@@ -104,12 +108,14 @@
         "line_range": [
           379,
           449
-        ]
+        ],
+        "witness_revision": "fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b",
+        "present_at_current_w1_head": false
       },
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L608",
-      "verification_logic": "Exercises unauthorized access and a provider 404; it produces no successful backup artifact and therefore does not prove physical reads/writes.",
+      "verification_logic": "Historical W17 declaration (revision fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b) exercises unauthorized access and provider 404/503 responses; it proves no successful artifact read/write. Its file is absent from current W1 HEAD. Current W1 source-contract candidate is tracked in partial_axis_review_manifest.json; it still lacks artifact readback.",
       "proposed_status": "PARTIAL",
-      "blocker": "Synthetic provider failures validate app-owned request/error handling. The asserted request and 404/503 responses establish no completed upload/download, durable restore, or provider data mutation.",
+      "blocker": "No independent persisted artifact readback. Historical failure-only witness is absent from current W1 HEAD; keep PARTIAL.",
       "execution": "NOT_RUN"
     },
     {
