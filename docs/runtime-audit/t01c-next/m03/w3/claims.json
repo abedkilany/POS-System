@@ -106,5 +106,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_atomicity_test.dart",
     "selector": "M03 assistant history rename failure preserves the saved title",
     "reason": "Injects an abort at the conversation title update, invokes the owning history dialog rename path, and checks both the displayed failure and the exact persisted original title."
+  },
+  {
+    "requirement_id": "AUX-041.invalid_boundary",
+    "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_empty_boundary_test.dart",
+    "selector": "M03 clearing an empty technical log set preserves audit history",
+    "reason": "Starts from an independently queried empty app_logs table, invokes the Diagnostics clear action, and verifies the empty boundary remains empty while the exact pre-existing audit row and total audit count are preserved."
   }
 ]
