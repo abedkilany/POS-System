@@ -170,6 +170,22 @@
       "line": 19,
       "reason": "Replays the same supplier intent twice with one stable ID; direct SQLite reads assert one supplier row and the exact create-then-update sync event sequence. This documents the observed outcome, including the update event on replay, and does not claim side-effect-free idempotency.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-003.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
+      "selector": "customer delete confirmation updates durable identity and active lookup",
+      "line": 28,
+      "reason": "Drives the actual CustomersPage delete action and confirmation for a created customer, then independently queries SQLite to assert the same customer row remains with a nonempty deleted_at value and exactly one delete sync event. This is scoped to the customer delete normal path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-003.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
+      "selector": "customer delete confirmation updates durable identity and active lookup",
+      "line": 51,
+      "reason": "After the CustomersPage confirmation, directly reads the durable customer row and delete sync event, then checks the commerce active-customer projection excludes the ID and resolveCustomerName falls back to the walk-in customer. This observes the named customer index and sync-state effects; no replay semantics are claimed.",
+      "execution": "NOT_RUN"
     }
   ]
 }
