@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/inventory/warehouse_transfer_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/product.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Widget _transferHarness(AppStore store) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: WarehouseTransferPage(store: store)),
+    );
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  // Static T01c witness only; execution evidence remains NOT_RUN.
+  testWidgets(
+    'AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total',
+    (tester) async {
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'm02-w1-transfer-draft-product',
+        code: 'M02-W1-TRANSFER-DRAFT',
+        name: 'M02 W1 transfer draft product',
+        stock: 0,
+      ).copyWith(
+        saleUnits: const <ProductSaleUnit>[
+          ProductSaleUnit(
+            id: 'case-of-six',
+            name: 'case',
+            conversionToBase: 6,
+            price: 60,
+          ),
+        ],
+      );
+      await store.catalog.addOrUpdateProduct(product);
+      final source = await store.inventory.createWarehouse(
+        name: 'M02 W1 draft source',
+        code: 'M02-W1-DS',
+      );
+      await store.inventory.createWarehouse(
+        name: 'M02 W1 draft destination',
+        code: 'M02-W1-DD',
+      );
+      await store.inventory.adjustStock(
+        productId: product.id,
+        warehouseId: source.id,
+        quantityDelta: 12,
+        reason: 'M02 W1 draft line fixture',
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w1-transfer-drafter',
+          fullName: 'Transfer drafter',
+          username: 'm02-w1-transfer-drafter',
+          passwordHash: '',
+          roleId: 'm02-w1-transfer-drafter',
+        ),
+        currentRole: 'm02-w1-transfer-drafter',
+        permissions: const <String>{AppPermission.inventoryWarehousesManage},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(_transferHarness(store));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(product.name).first);
+      await tester.pumpAndSettle();
+
+      final unitDropdown = find.byType(DropdownButtonFormField<String>).last;
+      await tester.tap(unitDropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('case').last);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<DropdownButtonFormField<String>>(unitDropdown).initialValue,
+        'case-of-six',
+      );
+
+      final quantityField = find.byType(TextField).at(1);
+      await tester.enterText(quantityField, '2');
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<TextField>(quantityField).controller?.text,
+        '2',
+      );
+      expect(find.textContaining('Total: 12'), findsOneWidget);
+    },
+  );
+}
