@@ -12,22 +12,22 @@
   },
   "after": {
     "PARTIAL": 926,
-    "ACCEPTED_NOT_RUN": 1700,
+    "ACCEPTED_NOT_RUN": 1702,
     "BLOCKED": 44,
-    "MISSING": 758
+    "MISSING": 756
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 49.5916,
-  "newly_accepted": 388,
+  "accepted_percent_after": 49.6499,
+  "newly_accepted": 390,
   "reopened_or_unanchored": 11,
-  "net_change": 377,
-  "open_mandatory": 1728,
+  "net_change": 379,
+  "open_mandatory": 1726,
   "open_historical_planning": 570,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 20,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 352,
+    "ACCEPTED_NOT_RUN": 354,
     "PARTIAL": 13,
     "DUPLICATE": 4,
     "PENDING": 2,
@@ -37,21 +37,21 @@
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
     "M02": 114,
-    "M01": 192,
-    "M03": 82
+    "M01": 193,
+    "M03": 83
   },
   "remaining_by_responsibility": {
     "M02": 467,
-    "M01": 707,
-    "M03": 554
+    "M01": 706,
+    "M03": 553
   },
-  "accepted_distinct_witnesses_now": 808,
+  "accepted_distinct_witnesses_now": 810,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 189,
+  "new_distinct_accepted_witnesses": 191,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 94,
-  "worker_authored_distinct_accepted": 84,
+  "worker_authored_distinct_declarations": 96,
+  "worker_authored_distinct_accepted": 86,
   "managers": {
     "m01": {
       "branch": "audit/t01c/next/m01/integration",
@@ -92,17 +92,17 @@
       "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
       "authored_declarations": 8,
       "accepted_authored_declarations": 8,
-      "independently_new_accepted": 192,
+      "independently_new_accepted": 193,
       "newly_opened_again": 1,
-      "remaining": 707,
+      "remaining": 706,
       "lanes": {
         "M01-W3": {
-          "still_open": 245,
+          "still_open": 244,
           "assigned": 300,
           "PARTIAL": 159,
-          "MISSING": 84,
-          "newly_accepted": 55,
-          "ACCEPTED_NOT_RUN": 55,
+          "MISSING": 83,
+          "newly_accepted": 56,
+          "ACCEPTED_NOT_RUN": 56,
           "BLOCKED": 2
         },
         "M01-W1": {
@@ -236,9 +236,9 @@
       "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
       "authored_declarations": 15,
       "accepted_authored_declarations": 14,
-      "independently_new_accepted": 82,
+      "independently_new_accepted": 83,
       "newly_opened_again": 0,
-      "remaining": 554,
+      "remaining": 553,
       "lanes": {
         "M03-W2": {
           "newly_accepted": 34,
@@ -259,12 +259,12 @@
           "PARTIAL": 26
         },
         "M03-W3": {
-          "newly_accepted": 34,
+          "newly_accepted": 35,
           "assigned": 212,
-          "ACCEPTED_NOT_RUN": 34,
-          "still_open": 178,
+          "ACCEPTED_NOT_RUN": 35,
+          "still_open": 177,
           "PARTIAL": 35,
-          "MISSING": 139,
+          "MISSING": 138,
           "BLOCKED": 4
         }
       }
@@ -337,27 +337,28 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w3",
-      "head": "80859339fb7412ab8fdad316bee6f547a33bd312",
+      "head": "6196bec7cf38ff8a24fc80a0bec47ab470a11d52",
       "assigned_keys": 300,
       "state": "PUBLISHED_NOT_RUN",
       "authored_paths": [
+        "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
         "test/runtime_audit_t01c_m01_w3_cheque_rounding_test.dart",
         "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "test/runtime_audit_t01c_m01_w3_supplier_payment_reversal_test.dart",
         "test/runtime_audit_t01c_m01_w3_supplier_payment_sync_test.dart"
       ],
       "shared_support_paths": [],
-      "claimed": 23,
+      "claimed": 24,
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
-        "ACCEPTED_NOT_RUN": 22,
+        "ACCEPTED_NOT_RUN": 23,
         "PARTIAL": 1
       },
-      "closed_in_ledger": 22,
-      "open_lane_keys": 245,
-      "authored_declarations": 8,
-      "accepted_authored_declarations": 8
+      "closed_in_ledger": 23,
+      "open_lane_keys": 244,
+      "authored_declarations": 9,
+      "accepted_authored_declarations": 9
     },
     "M02-W1": {
       "model": "gpt-6-luna",
@@ -520,7 +521,7 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m03/w3",
-      "head": "1c00dbb8331bb2c8d061023452fd0d0e28bb606d",
+      "head": "4714d47cd56b42ec0803bea35d68c3945567bd3b",
       "assigned_keys": 212,
       "state": "PUBLISHED_NOT_RUN",
       "authored_paths": [
@@ -530,6 +531,7 @@
         "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
         "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
         "test/runtime_audit_t01c_m03_w3_clear_logs_empty_boundary_test.dart",
+        "test/runtime_audit_t01c_m03_w3_clear_logs_permissions_test.dart",
         "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
         "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
         "test/runtime_audit_t01c_m03_w3_diagnostics_export_test.dart",
@@ -542,17 +544,17 @@
         "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart"
       ],
       "shared_support_paths": [],
-      "claimed": 21,
+      "claimed": 22,
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
-        "ACCEPTED_NOT_RUN": 20,
+        "ACCEPTED_NOT_RUN": 21,
         "PENDING": 1
       },
-      "closed_in_ledger": 20,
-      "open_lane_keys": 178,
-      "authored_declarations": 18,
-      "accepted_authored_declarations": 15
+      "closed_in_ledger": 21,
+      "open_lane_keys": 177,
+      "authored_declarations": 19,
+      "accepted_authored_declarations": 16
     }
   },
   "execution_environment_concurrency": {
