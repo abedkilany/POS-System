@@ -21,8 +21,8 @@
       },
       "source_reference": "lib/app_split_02.dart:578-589; test/runtime_audit_w07_assets_reports_test.dart:121-153",
       "verification_logic": "The test removes AppPermission.dashboardView from the active user's permission set, mounts MainShell with that restricted session, and asserts the DashboardPage key is absent and no exception occurred. MainShell includes DashboardPage only when canAccessPage('dashboard') is true. This proves denied dashboard admission for the exact restricted actor.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The case proves restricted admission is denied but does not include a paired authorized actor in the same selector; Architect should confirm this explicit denial alone closes the dashboard permission axis alongside existing normal-path evidence.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "This page-admission test is supporting context only; it does not exercise the exact indexed report/asset action and actor grant required by the operation gate. Preserve MISSING until that exact permission path is observed.",
       "execution": "NOT_RUN"
     }
   ]
