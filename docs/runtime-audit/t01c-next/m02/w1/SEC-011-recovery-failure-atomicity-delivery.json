@@ -6,10 +6,20 @@
   "bundle_summary": {
     "component": "Store owner identity recovery validation boundary",
     "bundle_size": 1,
-    "current_status_counts": {"PARTIAL": 1},
-    "evidence_update": "existing malformed-identity case linked to exact local no-mutation assertions",
+    "current_status_counts": {
+      "PARTIAL": 1
+    },
+    "evidence_update": "malformed-identity failure test and cited recovery source match recorded base/current W1; post-remote/local rollback boundary remains untested",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "source_current_check": {
+      "witness_and_implementation_blobs_match_recorded_base_and_current_w1": [
+        "test/runtime_audit_w16_security_accounts_test.dart",
+        "lib/data/app_store_access_auth.dart",
+        "lib/features/security/login_gate_page_methods_01.dart"
+      ],
+      "status_preserved": "PARTIAL"
+    }
   },
   "items": [
     {
