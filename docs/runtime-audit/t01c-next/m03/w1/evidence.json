@@ -35,6 +35,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_boundary_test.dart",
       "selector": "recovery readiness rejects a short Store Recovery Key",
       "reason": "Runs the recovery-readiness operation with a deliberately invalid short recovery key and asserts the host remains identified while recovery readiness is false for the key boundary."
+    },
+    {
+      "requirement_id": "AUX-049.restart",
+      "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "selector": "failed assistant retry survives a fresh app and history service after reopen",
+      "reason": "Fails one assistant exchange, shuts down and reopens the SQLite file, creates a fresh AppStore and AssistantChatHistoryStore, verifies the same failed exchange and original question, then completes the same exchange without adding another row."
     }
   ]
 }
