@@ -2,9 +2,9 @@
   "claims": [
     {
       "requirement_id": "AUX-051.cross_module",
-      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
-      "selector": "assistant PDF export writes a PDF to the selected report file",
-      "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified."
+      "test_path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "selector": "PDF report export writes a PDF file to the chosen temp path",
+      "reason": "Invokes AssistantReportExportService with a fixture assistant report and selected temp file; asserts save request, created PDF artifact, size and PDF header. Exact assistant-to-file boundary candidate. Architect review candidate; execution remains NOT_RUN."
     },
     {
       "requirement_id": "AUX-051.normal",
@@ -302,15 +302,15 @@
     },
     {
       "requirement_id": "SYS-013.sync",
-      "test_path": "test/runtime_audit_sync_settings_test.dart",
-      "selector": "manual sync requires sync permission and routes to the active transport",
-      "reason": "Source assertion: manual sync routes only to the selected Direct or LAN engine and checks failure/no-mode branches. Static review candidate only; no execution was performed."
+      "test_path": "test/runtime_audit_sync_peer_roundtrip_test.dart",
+      "selector": "LAN peer roundtrip accepts a client command and applies host authority",
+      "reason": "A configured LAN client sends a queued product command; the fake peer records one push and pull, acknowledges the command, and returns a host customer event. Assertions check client sync state, queue status and applied customer. Does not test pairing UI. Architect review candidate; execution remains NOT_RUN."
     },
     {
       "requirement_id": "SYS-016.normal",
-      "test_path": "test/runtime_audit_sync_settings_test.dart",
-      "selector": "connection testing dispatches by device role and active transport",
-      "reason": "Source assertion: current-connection route chooses host, paired client, Direct, or LAN testConnection handler. Static review candidate only; no execution was performed."
+      "test_path": "test/offline_online_test.dart",
+      "selector": "online connection can recover after an offline result",
+      "reason": "Calls DirectControlPlaneService.testConnection with an offline then successful mock response and asserts false then true results. Exact service-level normal connection candidate; no UI dispatch. Architect review candidate; execution remains NOT_RUN."
     },
     {
       "requirement_id": "SYS-026.permissions",
@@ -407,6 +407,12 @@
       "test_path": "test/runtime_audit_update_tools_test.dart",
       "selector": "startup update check runs only in supported release builds and restores or clears cached installer state",
       "reason": "Source test asserts early return for non-release/unsupported/reentrant checks and checks cache restoration or clearing on changed/no update. It does not reopen a process to prove restart durability. Review candidate only; do not change status or execution. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-007.retry_idempotency",
+      "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+      "selector": "business reset clears business and queue state locally while retaining store profile",
+      "reason": "Calls resetBusinessData twice with fresh authorization, checks the local business/queue/profile result, and reopens the store to verify the final persisted state. Direct operation and repeat-safety are asserted. Architect review candidate; execution remains NOT_RUN."
     }
   ]
 }

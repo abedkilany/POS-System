@@ -1,0 +1,449 @@
+{
+  "bundle_id": "M03-W1-partial-axis-review-05",
+  "lane": "M03-W1",
+  "base_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+  "central_queue_head": "1d86160690afb51efd159a208cd4d78cb911003d",
+  "summary": {
+    "pairs": 22,
+    "partial": 22,
+    "historical_planning_links": 17,
+    "candidate_for_architect_acceptance": 6,
+    "status_changes_by_worker": 0,
+    "accepted_by_worker": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-002.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R48-SNAPSHOT-COLLECTION-KEYS",
+        "LEG-337",
+        "LEG-338",
+        "LEG-339",
+        "LEG-342"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-097",
+        "LEG-153",
+        "LEG-456",
+        "LEG-580",
+        "LEG-581"
+      ],
+      "witness": {
+        "test_path": "test/app_store_workflow_test_split_01.dart",
+        "selector": "online recovery keeps server identity when importing a backup",
+        "line_range": [
+          156,
+          192
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "Imports a saved backup after online owner identity recovery; asserts imported product/profile and preservation of server store, branch and host identity. It does not directly invoke recoverExistingStoreFromDirect, so retain PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-580",
+        "LEG-581"
+      ],
+      "witness": {
+        "test_path": "test/unified_snapshot_transfer_test.dart",
+        "selector": "shared snapshot transfer rejects an empty manifest",
+        "line_range": [
+          53,
+          59
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "Passes an empty manifest to shared snapshot transfer and asserts StateError. Does not exercise the Direct UI route or all malformed boundaries; retain PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-153",
+        "LEG-456"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-097",
+        "LEG-153",
+        "LEG-456"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R43-CLIENT-SNAPSHOT-PENDING-WORK",
+        "LEG-580",
+        "LEG-581"
+      ],
+      "witness": {
+        "test_path": "test/runtime_audit_peer_snapshot_pending_work_test.dart",
+        "selector": "client host-snapshot replacement keeps a pending local command queued (R43)",
+        "line_range": [
+          36,
+          91
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "Seeds a Direct client pending command and host queue row, applies a host restore_snapshot event, then asserts the command remains unsynced and retryable. Candidate for the sync axis; does not cover live transport acknowledgement.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-007.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": false,
+      "historical_candidate_ids": [],
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "business reset clears business and queue state locally while retaining store profile",
+        "line_range": [
+          369,
+          398
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_data_actions.dart#L338-L355",
+      "verification_logic": "Calls resetBusinessData twice with fresh authorization, checks the local business/queue/profile result, and reopens the store to verify the final persisted state. Direct operation and repeat-safety are asserted.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-013.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-524",
+        "LEG-525",
+        "LEG-527",
+        "LEG-528",
+        "LEG-529",
+        "LEG-577",
+        "LEG-579",
+        "LEG-585",
+        "LEG-587"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-013.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R44-FOREIGN-STORE-PUSH"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-013.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-587"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-013.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R41-PEER-ROUNDTRIP",
+        "AUD-R44-FOREIGN-STORE-PUSH",
+        "LEG-527",
+        "LEG-528",
+        "LEG-579",
+        "LEG-585"
+      ],
+      "witness": {
+        "test_path": "test/runtime_audit_sync_peer_roundtrip_test.dart",
+        "selector": "LAN peer roundtrip accepts a client command and applies host authority",
+        "line_range": [
+          65,
+          168
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
+      "verification_logic": "A configured LAN client sends a queued product command; the fake peer records one push and pull, acknowledges the command, and returns a host customer event. Assertions check client sync state, queue status and applied customer. Does not test pairing UI.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-016.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-307",
+        "LEG-308"
+      ],
+      "witness": {
+        "test_path": "test/offline_online_test.dart",
+        "selector": "online connection can recover after an offline result",
+        "line_range": [
+          37,
+          53
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L300-L450",
+      "verification_logic": "Calls DirectControlPlaneService.testConnection with an offline then successful mock response and asserts false then true results. Exact service-level normal connection candidate; no UI dispatch.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-026.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": false,
+      "historical_candidate_ids": [],
+      "witness": {
+        "test_path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "selector": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+        "line_range": [
+          837,
+          891
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340",
+      "verification_logic": "Exercises per-device access flags and tokens through SyncDeviceAccessStore and LanSyncService, then reopens and verifies service-visible state. Does not invoke _permanentDeleteDevice, so keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-026.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": false,
+      "historical_candidate_ids": [],
+      "witness": {
+        "test_path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "selector": "LAN wipe acknowledgments require the addressed device token and retain pending records",
+        "line_range": [
+          1170,
+          1240
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340",
+      "verification_logic": "Runs LAN ACK requests and checks target-token validation/pending records. It does not inject failure into permanent-delete or revoke transition; keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Isolated LAN response and pending-record assertions show acknowledgement handling. They do not drive a concurrent revoke or permanent-delete transition, inject a failure after these commands have changed state, or verify client wipe completion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-033.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": false,
+      "historical_candidate_ids": [],
+      "witness": {
+        "test_path": "test/runtime_audit_w17_drive_configuration_test.dart",
+        "selector": "Drive download requires local authorization and maps a mock 404",
+        "line_range": [
+          379,
+          449
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L608",
+      "verification_logic": "Exercises unauthorized download and mock provider 404 handling. It proves no successful artifact read/write; retain PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Synthetic provider failures validate app-owned request/error handling. The asserted request and 404/503 responses establish no completed upload/download, durable restore, or provider data mutation.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R64-SUBSCRIBER-EDIT-ATOMICITY"
+      ],
+      "witness": {
+        "test_path": "test/runtime_audit_control_plane_subscriber_atomicity_test.mjs",
+        "selector": "subscriber edit failure does not leave only the account row updated (R64)",
+        "line_range": [
+          66,
+          108
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357",
+      "verification_logic": "The stub records app_accounts UPDATE before injecting a store UPDATE error, then expects the recorded list to be empty. Without a transaction-aware rollback model this is internally inconsistent and does not prove atomicity; retain PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-025.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-533"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-025.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R45-SYNC-ENTITY-FAMILIES"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-025.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R45-SYNC-ENTITY-FAMILIES"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-025.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R45-SYNC-ENTITY-FAMILIES"
+      ],
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425",
+      "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-051.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": false,
+      "historical_candidate_ids": [],
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+        "selector": "PDF report export writes a PDF file to the chosen temp path",
+        "line_range": [
+          122,
+          134
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520",
+      "verification_logic": "Invokes AssistantReportExportService with a fixture assistant report and selected temp file; asserts save request, created PDF artifact, size and PDF header. Exact assistant-to-file boundary candidate.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "blocker": "The corrected picker lets the production path write the actual PDF, and the filename, requested extension and file framing are observed. A decoded report-to-file content oracle is still needed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-052.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-144"
+      ],
+      "witness": {
+        "test_path": "test/assistant_provider_transport_test.dart",
+        "selector": "lists only supported Gemini text models in stable order",
+        "line_range": [
+          275,
+          298
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_provider_settings_page.dart#L204-L253",
+      "verification_logic": "Mock provider call asserts the models endpoint, API-key header and exact returned supported model list in stable order. Exact normal provider model-refresh result; no settings persistence claimed.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
