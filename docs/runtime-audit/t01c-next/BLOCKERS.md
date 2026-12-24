@@ -24,6 +24,7 @@
 | `ACCOUNTING_MASTER_SYNC_IMPLEMENTATION` | `ACC-015.sync`, `ACC-021.sync`, `ACC-022.sync` |
 | `ACCOUNTING_PERIOD_DATE_POLICY` | `ACC-020.invalid_boundary` |
 | `IMPLEMENTATION_AGING_CUTOFF_OMITS_REVERSED_ORIGINAL` | `RPT-008.reversal`, `RPT-009.reversal` |
+| `IMPLEMENTATION_BACKUP_SETTINGS_SPLIT_WRITES` | `SYS-027.failure_atomicity` |
 | `IMPLEMENTATION_CACHES_AND_OUTBOX_BEFORE_WRITE` | `MFG-006.failure_atomicity` |
 | `IMPLEMENTATION_LATE_AUDIT_OUTSIDE_TRANSACTION` | `ACC-001.failure_atomicity`, `ACC-002.failure_atomicity`, `ACC-003.failure_atomicity`, `ACC-004.failure_atomicity`, `ACC-015.failure_atomicity`, `ACC-020.failure_atomicity`, `ACC-021.failure_atomicity`, `ACC-022.failure_atomicity` |
 | `IMPLEMENTATION_QUOTE_LINK_AFTER_SALE_COMMIT` | `QUO-002.failure_atomicity` |
@@ -39,3 +40,5 @@
 | `W14-PROFILE-REPLAY-CONTRACT` | `SET-001.retry_idempotency`, `SET-002.retry_idempotency`, `SET-003.retry_idempotency`, `SET-004.retry_idempotency`, `SET-005.retry_idempotency`, `SET-006.retry_idempotency`, `SET-007.retry_idempotency`, `SET-008.retry_idempotency`, `SET-020.retry_idempotency`, `SET-022.retry_idempotency` |
 
 يحفظ تحويل عرض السعر الفاتورة وحركة المخزون قبل كتابة رابط العرض وحدث التحويل. قد يترك إخفاق الكتابة الثانية فاتورة مرحّلة وعرضاً مسجلاً كمسودة. يتطلب إغلاق الفجوة قرينة على ذرّية الكتابتين أو مسار استرداد معتمداً يعيد ربط الفاتورة القائمة دون تكرار الترحيل. [مسار التحويل](https://github.com/abedkilany/POS-System/blob/f64672fe8bf7bcff7cdd76178a9664e7e3d025a4/lib/data/app_store_sales_returns.dart#L70-L115) · [معاملة ترحيل البيع](https://github.com/abedkilany/POS-System/blob/f64672fe8bf7bcff7cdd76178a9664e7e3d025a4/lib/core/services/sale_posting_service.dart#L45-L100)
+
+يُحفظ تفعيل النسخ الاحتياطي المحلي ومساره ومدد الاحتفاظ عبر خمس كتابات منفصلة. قد يترك إخفاق إحدى الكتابات القيم السابقة في بعض المفاتيح والجديدة في بعضها الآخر. يلزم تعديل مسار الحفظ أو توثيق قرار معتمد بشأن هذا السلوك. [حفظ الإعدادات](https://github.com/abedkilany/POS-System/blob/718deba70fb89df1a913d8ba328654b92ade84c1/lib/core/services/local_auto_backup_service_io.dart#L92-L103) · [الحفظ الفعلي في SQLite](https://github.com/abedkilany/POS-System/blob/718deba70fb89df1a913d8ba328654b92ade84c1/lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart#L809-L836)

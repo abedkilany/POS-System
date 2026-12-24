@@ -5048,7 +5048,12 @@
       "base_resolution": "PARTIAL — The pinned bounded review inspected the same-ID product/catalog/pricing/delete and draft/import paths and found no exact prior-value restore or operation inverse. Neighboring create/delete or price-history records were not counted as reversals. No inverse was established within the bounded review. The scoped partial disposition is accepted under owner policy, and behavior beyond this source scope remains a T01c obligation. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
       "related_proposed_requirement_ids": []
     },
-    "architect_disposition": "PRESERVED_OWNER_PARTIAL"
+    "architect_disposition": "PARTIAL_WITH_ADDITIONAL_STATIC_SUPPORT",
+    "architect_reason": "The default product price is persisted and reloaded by its catalog consumer, with recorded old/new price history. That history is not an inverse operation. Keep the approved historical partial disposition.",
+    "related_accepted_keys": [
+      "PRD-013.normal",
+      "PRD-013.sync"
+    ]
   },
   {
     "id": "PRD-015.R",

@@ -12,14 +12,13 @@ import 'package:ventio/models/sale_item.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
-const _customerId = 't01c-allocated-receipt-payer';
 const _customerName = 'Allocated receipt payer';
 const _productId = 't01c-allocated-receipt-product';
 
-Future<(AppStore, Sale, Sale)> _createUnpaidInvoices() async {
+Future<(AppStore, Sale, Sale)> _createUnpaidInvoices(String customerId) async {
   final store = await support.readyPhase5SqliteStore();
   await store.commerce.addOrUpdateCustomer(Customer(
-    id: _customerId, name: _customerName, phone: '', address: '',
+    id: customerId, name: _customerName, phone: '', address: '',
   ));
   await store.catalog.addOrUpdateProduct(support.phase5Product(
     id: _productId, code: 'T01C-ALLOC-REC', name: 'Configured service item',
@@ -27,7 +26,7 @@ Future<(AppStore, Sale, Sale)> _createUnpaidInvoices() async {
   ).copyWith(trackStock: false));
 
   Future<Sale> invoice() => store.commerce.createSale(
-    customerId: _customerId,
+    customerId: customerId,
     customerName: _customerName,
     paymentMethod: 'Credit',
     paymentStatus: 'credit',
@@ -43,7 +42,7 @@ Future<(AppStore, Sale, Sale)> _createUnpaidInvoices() async {
   expect(first.balanceDue, 10);
   expect(second.balanceDue, 10);
   await store.accounting.refreshFromSqlite();
-  expect(store.accounting.accountBalance('customer', _customerId), 20);
+  expect(store.accounting.accountBalance('customer', customerId), 20);
   return (store, first, second);
 }
 
@@ -54,7 +53,7 @@ Future<void> _receive(
   int seconds = 0,
 }) => store.accounting.settleAccountPayment(
   accountType: 'customer',
-  accountId: _customerId,
+  accountId: targets.first.$1.customerId,
   accountName: _customerName,
   amount: targets.fold<double>(0, (total, target) => total + target.$2),
   paymentMethod: 'Card',
@@ -70,13 +69,14 @@ Future<void> _receive(
 );
 
 Future<String> _expectReceipt(
+  String customerId,
   String requestKey,
   double total,
   List<(String, double)> expectedAllocations,
 ) async {
   final db = SqliteMigrationManager.database!;
   final vouchers =
-      await PaymentVoucherService(db).listReceipts(customerId: _customerId);
+      await PaymentVoucherService(db).listReceipts(customerId: customerId);
   expect(vouchers, hasLength(1));
   final voucher = vouchers.single;
   expect(voucher.idempotencyKey, requestKey);
@@ -106,7 +106,7 @@ Future<String> _expectReceipt(
     SELECT reference_id, debit, credit FROM account_transactions
     WHERE account_id = ? AND transaction_type = 'paymentReceived' AND deleted_at = ''
     ''',
-    variables: const [Variable<String>(_customerId)],
+    variables: [Variable<String>(customerId)],
   ).get();
   expect(movements.map((movement) => (
     movement.read<String>('reference_id'),
@@ -123,14 +123,15 @@ void main() {
 
   test('allocated account receipt keeps one identity on replay and SQLite reopen',
       () async {
-    final (store, first, second) = await _createUnpaidInvoices();
+    const customerId = 't01c-allocated-receipt-replay-payer';
+    final (store, first, second) = await _createUnpaidInvoices(customerId);
     const key = 't01c-allocated-receipt-replay';
     await _receive(store, key, [(first, 10), (second, 2)]);
     final expected = [(first.id, 10.0), (second.id, 2.0)];
-    final postedId = await _expectReceipt(key, 12, expected);
+    final postedId = await _expectReceipt(customerId, key, 12, expected);
 
     await _receive(store, key, [(first, 10), (second, 2)]);
-    expect(await _expectReceipt(key, 12, expected), postedId);
+    expect(await _expectReceipt(customerId, key, 12, expected), postedId);
 
     await support.shutdownPhase5SqliteStoreForTesting();
     final persistence =
@@ -147,15 +148,16 @@ void main() {
     await restarted.runtime.initialize(hydrateHeavyData: false);
     await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
     await restarted.commerce.ensureSalesLoaded();
-    expect(await _expectReceipt(key, 12, expected), postedId);
+    expect(await _expectReceipt(customerId, key, 12, expected), postedId);
     final restored = restarted.commerce.sales
-        .where((sale) => sale.customerId == _customerId);
+        .where((sale) => sale.customerId == customerId);
     expect(restored.map((sale) => (sale.id, sale.paidAmount, sale.balanceDue)),
         unorderedEquals([(first.id, 10.0, 0.0), (second.id, 2.0, 8.0)]));
   });
 
   test('a late allocated receipt ledger failure rolls back both invoices', () async {
-    final (store, first, second) = await _createUnpaidInvoices();
+    const customerId = 't01c-allocated-receipt-fault-payer';
+    final (store, first, second) = await _createUnpaidInvoices(customerId);
     const key = 't01c-allocated-receipt-late-fault';
     final db = SqliteMigrationManager.database!;
     Future<Map<String, Object?>> effects() async {
@@ -172,9 +174,9 @@ void main() {
           (SELECT COUNT(*) FROM pending_sync_changes) AS pending,
           (SELECT COUNT(*) FROM sync_queue) AS queue
         ''', variables: [
-          const Variable<String>(_customerId),
+          Variable<String>(customerId),
           Variable<String>(first.id), Variable<String>(second.id),
-          const Variable<String>(_customerId),
+          Variable<String>(customerId),
         ]).getSingle();
       return row.data;
     }
@@ -183,7 +185,7 @@ void main() {
     await db.customStatement('''
       CREATE TEMP TRIGGER t01c_abort_second_allocated_movement
       BEFORE INSERT ON account_transactions
-      WHEN NEW.account_id = 't01c-allocated-receipt-payer'
+      WHEN NEW.account_id = 't01c-allocated-receipt-fault-payer'
         AND NEW.transaction_type = 'paymentReceived' AND NEW.credit = 2
       BEGIN SELECT RAISE(ABORT, 't01c second receipt movement rejected'); END
     ''');
@@ -201,17 +203,18 @@ void main() {
         row.read<double>('paid_amount'),
         row.read<String>('payment_status'),
       )), unorderedEquals([(first.id, 0.0, 'credit'), (second.id, 0.0, 'credit')]));
-      expect(store.accounting.accountBalance('customer', _customerId), 20);
+      expect(store.accounting.accountBalance('customer', customerId), 20);
     } finally {
       await db.customStatement('DROP TRIGGER t01c_abort_second_allocated_movement');
     }
     await _receive(store, key, [(first, 10), (second, 2)]);
-    await _expectReceipt(key, 12, [(first.id, 10), (second.id, 2)]);
+    await _expectReceipt(customerId, key, 12, [(first.id, 10), (second.id, 2)]);
   });
 
   test('two overlapping allocated receipts cannot consume one invoice balance twice',
       () async {
-    final (store, first, second) = await _createUnpaidInvoices();
+    const customerId = 't01c-allocated-receipt-contention-payer';
+    final (store, first, second) = await _createUnpaidInvoices(customerId);
     Future<(String, StateError?)> receive(String key, int seconds) async {
       try {
         await _receive(store, key, [(first, 6)], seconds: seconds);
@@ -229,7 +232,7 @@ void main() {
     final refusal = results.singleWhere((result) => result.$2 != null);
     expect(refusal.$2!.message,
         'Allocation exceeds remaining balance of ${first.invoiceNo}.');
-    await _expectReceipt(success.$1, 6, [(first.id, 6)]);
+    await _expectReceipt(customerId, success.$1, 6, [(first.id, 6)]);
     final invoiceState = await SqliteMigrationManager.database!.customSelect(
       'SELECT id, paid_amount, payment_status FROM sales WHERE id IN (?, ?)',
       variables: [Variable<String>(first.id), Variable<String>(second.id)],
@@ -241,10 +244,11 @@ void main() {
 
   test('allocated account receipt preserves exact links in its accounting snapshot',
       () async {
-    final (store, first, second) = await _createUnpaidInvoices();
+    const customerId = 't01c-allocated-receipt-snapshot-payer';
+    final (store, first, second) = await _createUnpaidInvoices(customerId);
     const key = 't01c-allocated-receipt-snapshot';
     await _receive(store, key, [(first, 10), (second, 2)]);
-    final id = await _expectReceipt(key, 12, [(first.id, 10), (second.id, 2)]);
+    final id = await _expectReceipt(customerId, key, 12, [(first.id, 10), (second.id, 2)]);
 
     final chunks = await store.sync.exportSnapshotChunks(sectionIds: {
       UnifiedSnapshotCatalog.accountingAndReports.id,
@@ -253,7 +257,7 @@ void main() {
     final payload = store.sync.snapshotPayloadFromChunks(chunks);
     final receipts = (payload['receiptVouchers'] as List<dynamic>)
         .cast<Map<String, dynamic>>()
-        .where((row) => row['customer_id'] == _customerId);
+        .where((row) => row['customer_id'] == customerId);
     expect(receipts, hasLength(1));
     expect(receipts.single, allOf(
       containsPair('id', id),
@@ -272,7 +276,7 @@ void main() {
     ]));
     final ledger = (payload['accountTransactions'] as List<dynamic>)
         .cast<Map<String, dynamic>>()
-        .where((row) => row['accountId'] == _customerId && row['type'] == 'paymentReceived');
+        .where((row) => row['accountId'] == customerId && row['type'] == 'paymentReceived');
     expect(ledger.map((row) => (row['referenceId'], row['credit'])),
         unorderedEquals([(first.id, 10.0), (second.id, 2.0)]));
   });
