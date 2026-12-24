@@ -682,6 +682,14 @@
       "line": 49,
       "reason": "After closing the shift and disposing the original store/SQLite connection, reopens the validated database, initializes a fresh AppStore and verifies the same session ID, closed status, expected87/count82/difference-5 survive the restart.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-006.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+      "selector": "supplier ledger grant enables statement print and view-only actor cannot use it",
+      "line": 50,
+      "reason": "Seeds one supplier and applies suppliers.view plus suppliers.ledger.view to the authorized actor; the supplier\u2019s exact account-statement print action is enabled. Removing suppliers.ledger.view leaves supplier browsing available but disables that same statement action.",
+      "execution": "NOT_RUN"
     }
   ]
 }
