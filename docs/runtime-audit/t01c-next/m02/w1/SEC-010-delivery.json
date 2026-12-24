@@ -1,0 +1,145 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SEC-010",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "d74035e03a2a15659ad6dbd18f6acf88891536f8",
+  "bundle_summary": {
+    "component": "Support password reset: remote confirmation followed by local owner credential update",
+    "bundle_size": 7,
+    "status_counts": {
+      "PARTIAL": 1,
+      "MISSING": 6
+    },
+    "evidence_added": "one static test witness",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "SEC-010.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_success_test.dart",
+        "selector": "M02-W1 support reset applies remote confirmation to local SQLite owner",
+        "lines": [
+          16,
+          65
+        ]
+      },
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_02.dart:121-138",
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/data/app_store_identity_users_authentication.dart:332-351"
+      ],
+      "verification_logic": "Mocks a successful remote password-reset response, verifies normalized request fields, applies the password to the local owner through AppStore, confirms the old login fails and the new login succeeds, and independently reads the persisted user row. It exercises the service and local mutation boundaries in sequence, not the full LoginGate UI route.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The test does not drive the LoginGate dialog or a real remote control plane; keep the pair partial pending exact UI/owner-policy evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-010.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_02.dart:121-138",
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/data/app_store_identity_users_authentication.dart:332-351"
+      ],
+      "verification_logic": "No exact scoped assertion is currently linked for this axis; execution evidence is unavailable and must remain NOT_RUN.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No exact scoped witness for this axis in the selected evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-010.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_success_test.dart",
+        "selector": "M02-W1 support reset applies remote confirmation to local SQLite owner",
+        "lines": [
+          16,
+          65
+        ]
+      },
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_02.dart:121-138",
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/data/app_store_identity_users_authentication.dart:332-351"
+      ],
+      "verification_logic": "Mocks a successful remote password-reset response, verifies normalized request fields, applies the password to the local owner through AppStore, confirms the old login fails and the new login succeeds, and independently reads the persisted user row. It exercises the service and local mutation boundaries in sequence, not the full LoginGate UI route.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The test does not drive the LoginGate dialog or a real remote control plane; keep the pair partial pending exact UI/owner-policy evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-010.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_02.dart:121-138",
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/data/app_store_identity_users_authentication.dart:332-351"
+      ],
+      "verification_logic": "No exact scoped assertion is currently linked for this axis; execution evidence is unavailable and must remain NOT_RUN.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No exact scoped witness for this axis in the selected evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-010.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_02.dart:121-138",
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/data/app_store_identity_users_authentication.dart:332-351"
+      ],
+      "verification_logic": "No exact scoped assertion is currently linked for this axis; execution evidence is unavailable and must remain NOT_RUN.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No exact scoped witness for this axis in the selected evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-010.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_password_reset_local_convergence_test.dart",
+        "selector": "remote reset success does not imply local password changed when user is missing (R62)",
+        "lines": [
+          13,
+          48
+        ]
+      },
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_02.dart:121-138",
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/data/app_store_identity_users_authentication.dart:332-351"
+      ],
+      "verification_logic": "A mocked remote confirmation succeeds but local user application returns false; the existing owner still authenticates. This demonstrates the no-local-match outcome and unchanged local account, but not rollback of the already completed remote reset.",
+      "proposed_status": "PARTIAL_CANDIDATE",
+      "blocker": "Cross-system failure atomicity is not achieved or disproved by this no-local-user case; no authorized compensation contract is established.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-010.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_02.dart:121-138",
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/data/app_store_identity_users_authentication.dart:332-351"
+      ],
+      "verification_logic": "No exact scoped assertion is currently linked for this axis; execution evidence is unavailable and must remain NOT_RUN.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No exact scoped witness for this axis in the selected evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
