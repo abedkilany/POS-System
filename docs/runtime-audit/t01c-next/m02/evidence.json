@@ -425,6 +425,36 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
       "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
       "reason": "The Warehouse tab joins the persisted warehouse inventory quantity with the catalog product identity and renders the matching product name and quantity."
+    },
+    {
+      "requirement_id": "INV-034.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 empty costing history renders the fixed method",
+      "reason": "Renders the Settings Currency & Pricing card with the fixed Unified Batch current method when there is no history row."
+    },
+    {
+      "requirement_id": "INV-034.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 empty costing history renders the fixed method",
+      "reason": "Exercises the empty-history boundary and confirms the observer renders the current method without creating or requiring a history row."
+    },
+    {
+      "requirement_id": "INV-034.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+      "reason": "A settingsView principal sees the read-only costing card and history; a principal without settings access cannot see the Currency & Pricing section or costing values."
+    },
+    {
+      "requirement_id": "INV-034.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+      "reason": "Reads the costing method history directly from SQLite and independently compares the stored method and reason with the Settings display."
+    },
+    {
+      "requirement_id": "INV-034.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+      "reason": "The Settings card displays inventory.inventoryCostingMethod and catalog.costingMethodHistory backed by the seeded costing policy data."
     }
   ],
   "historical": [
