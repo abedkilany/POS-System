@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 2
     },
-    "evidence_update": "test segments and cited implementation files match recorded W10 commit and current M02-W1 tree; semantic/route-specific limits remain open; BAR-003.cross_module removed after central acceptance",
+    "evidence_update": "Exact W10 widget assertion confirms ProductsPage Add is disabled for no-permission actor; individual base/unit/quick-purchase generator routes remain uncovered. PARTIAL/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -25,15 +25,19 @@
         "line_end": 249,
         "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
         "source_branch": "audit/t01c/m02/w10",
-        "line": 230
+        "line": 230,
+        "assertion_lines": [
+          230,
+          249
+        ]
       },
       "source_reference": [
         "lib/features/products/products_page_methods_03.dart:85-105",
         "test/runtime_audit_w10_barcode_test.dart:230-249"
       ],
-      "verification_logic": "With a session lacking product-management permission, pumps ProductsPage and checks the product-editor Add action has no handler. This blocks access to the parent editor route that contains the individual barcode generator.",
+      "verification_logic": "With a session carrying no permissions, the test renders ProductsPage and asserts the Add FilledButton has no handler. This is an observable parent editor-entry denial. It does not open an existing product editor or directly exercise the base barcode, sale-unit barcode, or purchase quick-form barcode action.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness test and cited product editor implementation blobs exactly match the recorded W10 commit and current M02-W1 tree. It disables the parent editor entry, but does not directly exercise permission denial at each individual base-unit, extra-unit, or purchase quick-form generator route; keep PARTIAL.",
+      "blocker": "Keep PARTIAL: the witness proves the parent Add entry is disabled for this actor, but not the permission behavior at each individual documented barcode generator route or alternate edit entry.",
       "execution": "NOT_RUN"
     },
     {
@@ -47,16 +51,20 @@
         "line_end": 249,
         "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
         "source_branch": "audit/t01c/m02/w10",
-        "line": 230
+        "line": 230,
+        "assertion_lines": [
+          230,
+          249
+        ]
       },
       "source_reference": [
         "lib/features/products/products_page_methods_03.dart:75-82",
         "lib/features/products/products_page_methods_01.dart:178-248",
         "test/runtime_audit_w10_barcode_test.dart:230-249"
       ],
-      "verification_logic": "With a session lacking product-management permission, checks the product-editor Add action is disabled. This demonstrates the parent editor route cannot be opened from this ProductsPage entry.",
+      "verification_logic": "With a session carrying no permissions, the test renders ProductsPage and asserts the Add FilledButton has no handler. This is an observable parent editor-entry denial. It does not open an existing product editor or directly exercise the base barcode, sale-unit barcode, or purchase quick-form barcode action.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness test and cited product editor implementation blobs exactly match the recorded W10 commit and current M02-W1 tree. It disables the parent editor entry, but does not directly invoke the editor copy action or prove denial at every documented route; keep PARTIAL.",
+      "blocker": "Keep PARTIAL: the witness proves the parent Add entry is disabled for this actor, but not the permission behavior at each individual documented barcode generator route or alternate edit entry.",
       "execution": "NOT_RUN"
     }
   ]
