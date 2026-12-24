@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "target count-line test segment and referenced implementation blobs match the recorded W12 source and current M02-W1 tree; failure-injection gap remains",
+    "evidence_update": "Exact witness proves validation/authorization refusals leave durable line uncounted and successful count survives restart; source shows live row/dirty snapshot precede save. No persistence failure injection; PARTIAL/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -28,13 +28,12 @@
         "line": 141
       },
       "source_reference": [
-        "lib/data/app_store_inventory.dart:67-100",
-        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
-        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
+        "lib/data/app_store_inventory.dart:67-110",
+        "test/runtime_audit_w12_counts_transfers_test.dart:141-222"
       ],
-      "verification_logic": "A negative counted quantity and an unknown product both throw before changing the persisted line; an actor lacking inventoryCountsManage also receives StateError and the independent SQLite read still shows the line uncounted. After an authorized count of 3, the test checks that warehouse stock remains 0 and that the count value rehydrates as 3 after an AppStore restart.",
+      "verification_logic": "The witness checks negative quantity, unknown product, and unauthorized actor refusals; independent SQLite reads show the count line remains uncounted. A successful count then survives AppStore shutdown/reconstruction with countedQty=3 (test 200-219). Source ordering makes validation before mutation at 73-92, then replaces the in-memory session and registers dirty state at 101-108 before awaiting `_saveDirty` at 109. No witness injects failure at this persistence await.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The exact target test function lines 141–222 match the recorded W12 source; its file-level hash differs only because separate transfer test lines were added later. Referenced implementation files match the recorded commit and current M02-W1 blobs. The failure cases cover validation/authorization refusals, not injected persistence failure after in-memory mutation; keep PARTIAL pending that failure boundary.",
+      "blocker": "Keep PARTIAL: the existing \u201catomic\u201d cases are pre-mutation validation/permission refusals, not a failure after live mutation. No rollback behavior is established for persistence failure across in-memory session, dirty snapshot, and durable SQLite row.",
       "execution": "NOT_RUN"
     }
   ]
