@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "requirement_id": "MFG-003.physical_reads_writes",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "deleting a recipe twice leaves one durable tombstone and one event",
+      "reason": "Reads bill_of_materials directly from SQLite after a rejected delete and after the successful delete, proving the persisted live row is preserved on failure and one deleted row is stored on success."
+    }
+  ]
+}
