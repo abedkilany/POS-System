@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "6c26309d327b8820147bddf2f1d8c559a737f7dc",
+  "scope": "Edit posted expense: source-only review of five W1-owned live axes; excluded W05 test witnesses",
+  "bundle_summary": {
+    "keys": 5,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-006.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:4-122,123-175,176-310; lib/core/services/accounting_service_expenses.dart:54-92",
+      "verification_logic": "editPostedExpense requires SQLite authority, loads an active posted expense, checks expected version, applies the update, reposts accounting and verifies the persisted expense/journal plus cash movement when applicable. No M01-owned witness drives this exact edit and observes all postconditions.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral locators were not opened or used. The transaction and integrity checks are visible in source, but exact actor, boundary, computed-value, cross-module or injected-failure outcomes remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-006.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:4-122,123-175,176-310; lib/core/services/accounting_service_expenses.dart:54-92",
+      "verification_logic": "The source rejects empty ID, unavailable authoritative SQLite, missing/deleted/not-posted rows, stale versions, settled credit or active refund dependencies, and invalid title/category/amount. No M01-owned witness supplies these boundaries and asserts unchanged durable and downstream state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral locators were not opened or used. The transaction and integrity checks are visible in source, but exact actor, boundary, computed-value, cross-module or injected-failure outcomes remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-006.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:4-122,123-175,176-310; lib/core/services/accounting_service_expenses.dart:54-92",
+      "verification_logic": "The update carries amount, original amount/currency, exchange rate and date into a versioned expense row and reposts cash or credit accounting using the previously active cash amount. No M01-owned witness independently asserts exact edited journal, cash and compatibility values.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral locators were not opened or used. The transaction and integrity checks are visible in source, but exact actor, boundary, computed-value, cross-module or injected-failure outcomes remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-006.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:4-122,123-175,176-310; lib/core/services/accounting_service_expenses.dart:54-92",
+      "verification_logic": "The edit reverses active cash/accounting effects, updates the expense row, reposts versioned journal/cash state, verifies integrity, then refreshes account transactions and sync state. No M01-owned witness checks that every receiving projection agrees.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral locators were not opened or used. The transaction and integrity checks are visible in source, but exact actor, boundary, computed-value, cross-module or injected-failure outcomes remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-006.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:4-122,123-175,176-310; lib/core/services/accounting_service_expenses.dart:54-92",
+      "verification_logic": "A SQLite transaction encloses the edit pipeline, including reversal, row update, repost and integrity checks; thrown validation/integrity errors abort that pipeline. No M01-owned witness injects each failure point and checks rollback of the full state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned behavioral locators were not opened or used. The transaction and integrity checks are visible in source, but exact actor, boundary, computed-value, cross-module or injected-failure outcomes remain unobserved.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
