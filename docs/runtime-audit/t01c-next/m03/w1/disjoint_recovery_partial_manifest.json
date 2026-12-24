@@ -8,10 +8,11 @@
     "pairs": 7,
     "partial": 7,
     "historical_planning_links": 7,
-    "narrow_acceptance_candidate": 1,
+    "narrow_acceptance_candidate": 0,
     "accepted_by_worker": 0,
     "central_status_changes": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "scope_limited_candidates": 1
   },
   "pairs": [
     {
@@ -84,8 +85,8 @@
         ]
       },
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
-      "verification_logic": "The direct recovery implementation calls _downloadDirectSnapshotEnvelopeViaRelay, which calls UnifiedSnapshotTransferService.downloadEnvelope. This test passes a zero-chunk manifest to that exact helper and asserts StateError. The source chain and assertion cover the invalid empty-manifest boundary; Architect can review for ACCEPTED_NOT_RUN.",
-      "proposed_status": "ACCEPTED_NOT_RUN",
+      "verification_logic": "Direct recovery dispatches through _downloadDirectSnapshotEnvelopeViaRelay to UnifiedSnapshotTransferService.downloadEnvelope; this test asserts that a zero-chunk manifest throws StateError at the shared helper. It does not execute the parent recovery route and does not assert returned recovery result, prior identity, persisted business rows, queue contents, or other invariants.",
+      "proposed_status": "PARTIAL",
       "execution": "NOT_RUN",
       "source_chain": [
         {
@@ -104,7 +105,7 @@
           "assertion": "downloadEnvelope rejects totalChunks <= 0 with StateError"
         }
       ],
-      "blocker": "Architect must confirm the shared helper assertion is sufficient for the indexed parent route. Worker leaves the central status unchanged."
+      "blocker": "No parent-route test or assertion checks the Direct recovery result/state after the malformed manifest. Keep PARTIAL until a witness drives the recovery operation or independently proves its parent boundary."
     },
     {
       "requirement_id": "SYS-005.physical_reads_writes",
