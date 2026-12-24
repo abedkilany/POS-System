@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "08287db9081cc7ed2e3aca6ebe44ccec5515bf6f",
+  "scope": "Current live PUR-020 remaining same-function axes",
+  "bundle_summary": {
+    "keys": 5,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-020.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart", "selector": "received purchase edit retains payment and blocks underfunded reduction", "line": 2538},
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-160; test/runtime_audit_w02_purchase_gap_cases_test.dart:2540-2574,2618-2637",
+      "verification_logic": "The case creates a received purchase with four units at 6 and payment 10, edits it to five units, and asserts the received state, retained payment, balance due 20, and persisted stock 5. It then performs a valid edit back to four and asserts the returned quantity, payment, balance due 14, and persisted stock 4. This is an observable successful edit path.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The test drives the commerce service directly rather than the Purchases edit UI; Architect should confirm the indexed action's baseline path is established by this service-level result.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-020.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart", "selector": "received purchase edit retains payment and blocks underfunded reduction", "line": 2538},
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:15-16; test/runtime_audit_w02_purchase_gap_cases_test.dart:2540-2637",
+      "verification_logic": "The selector exercises received purchase edits only with the ready store's normal authority and contains no restricted actor or denied edit invocation.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No access-denied or restricted-role result and associated unchanged-state assertion is present for the exact received-edit action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-020.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart", "selector": "received purchase edit retains payment and blocks underfunded reduction", "line": 2538},
+      "source_reference": "test/runtime_audit_w02_purchase_gap_cases_test.dart:2592-2595,2614-2617; lib/data/app_store_purchases_draft_edit.dart:4-160",
+      "verification_logic": "After a rejected underfunded edit, the test reloads the purchase from SQLite and separately reads stock through totalStockFromSqlite; it asserts persisted quantity 5, paidAmount 10, and stock 5. After an allowed edit, it again asserts persisted inventory quantity 4. These are exact persisted-state observations for the purchase and inventory data affected by the operation.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The direct database observer covers purchase and stock fields but not every relevant write target (journal/cost layers, queue, and metadata); Architect should confirm this bounded physical-path scope.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-020.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart", "selector": "received purchase edit retains payment and blocks underfunded reduction", "line": 2538},
+      "source_reference": "test/runtime_audit_w02_purchase_gap_cases_test.dart:2571-2574,2614-2637; lib/data/app_store_purchases_draft_edit.dart:192-241",
+      "verification_logic": "The test observes the purchase payment/balance and separately reads inventory quantity after the received purchase edit, demonstrating the purchase-to-inventory boundary for stock. The source also reverses/reposts purchase receipt movements and accounting entries.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The case does not independently assert cost-layer or journal/ledger values and links; source calls alone do not prove their resulting cross-module state.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-020.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart", "selector": "received purchase edit retains payment and blocks underfunded reduction", "line": 2538},
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-160; test/runtime_audit_w02_purchase_gap_cases_test.dart:2538-2637",
+      "verification_logic": "The selector asserts purchase and stock state, but does not inspect a serialized sync event, receiver state, pending queue item, or acknowledgment for the edit.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact sync payload or receiver/ACK observation is present for this received purchase edit.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
