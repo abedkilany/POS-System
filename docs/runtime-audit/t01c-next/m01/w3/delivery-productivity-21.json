@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "abf2da8718834b8eb6087039353c417d34013d9e",
+  "scope": "Current live W04 cash/accounting failure_atomicity evidence review",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-006.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash movement requires manage permission before persisting",
+        "line": 144
+      },
+      "source_reference": "lib/core/services/cash_operation_service.dart:158-175",
+      "verification_logic": "The witness checks denied deposit, withdrawal, and expense calls; then checks zero-value deposit and an unfunded expense. It independently asserts drawer balance remains 100 and the cash_operations table has zero rows. Source checks permission and positive amount before the posting transaction.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "All exercised failures are rejected before persistent writes. No failure is injected after the cash operation, journal, ledger, or balance update begins, so transaction rollback and queue/observer invariants are not demonstrated.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-009.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash location opening amount and payment account persist with linked accounts",
+        "line": 832
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:3-71,397-446; lib/core/services/accounting_service_cash_drawers.dart:6-73",
+      "verification_logic": "The test rejects a blank cash-location name, zero opening balance, duplicate opening balance, and payment account linked to a missing account. It verifies no opening journal exists after zero amount, the valid opening amount is not duplicated after the second call, the persisted balance is 25.35 with a balanced two-line journal, and the invalid payment account row is absent. Source validates preconditions and performs each write transactionally.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The witness proves precondition and duplicate rejection invariants plus successful persistence, but does not inject a failure inside the cash-location, opening-balance journal/balance, or payment-account transaction. It cannot establish partial-commit rollback across the full write set.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
