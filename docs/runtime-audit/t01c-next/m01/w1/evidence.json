@@ -860,6 +860,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-013.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cheque_bounce_permissions_test.dart",
+      "selector": "accounting manager sees cheque bounce while view-only actor is denied",
+      "line": 58,
+      "reason": "Seeds an exact pending cheque, applies accounting.view plus accounting.manage and observes the cheque Bounce action, then switches to an accounting.view-only actor and confirms the same action is absent while the durable cheque remains pending. This checks action availability/denial without claiming a bounce outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-018.cross_module",
       "test_path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
       "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
