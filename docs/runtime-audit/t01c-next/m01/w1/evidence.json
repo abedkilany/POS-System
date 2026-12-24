@@ -882,6 +882,14 @@
       "line": 19,
       "reason": "The same asset and through-date are included in parallel single-asset and all-assets runs; the operation returns work counts totaling only three monthly rows. A later replay for that exact asset/date returns zero, and SQLite retains one row per period with three linked journal entries total, preventing duplicate period posting.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-018.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_depreciation_permissions_test.dart",
+      "selector": "accounting manager sees per-asset depreciation while viewer is denied",
+      "line": 59,
+      "reason": "Seeds an active fixed asset, grants accounting.view plus accounting.manage and observes its exact per-asset Depreciate action. Replacing the actor with accounting.view only leaves the fixed-assets section available but removes Depreciate. The witness does not execute the action or claim a depreciation result.",
+      "execution": "NOT_RUN"
     }
   ]
 }
