@@ -1,21 +1,420 @@
 {
   "index_id": "M03-W1-manifest-duplicate-supersession-index-01",
   "lane": "M03-W1",
-  "central_queue_head": "437949058f1f8b9fa311c3eb820d5e94b4b5279e",
+  "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
   "selection_rule": "For repeated references, canonical points to the most recently committed W1 manifest. The current_central_dispositions section records current accepted states from the central queue even when a key occurs in only one worker manifest. Older duplicate references are retained for history and navigation only.",
   "summary": {
     "duplicate_requirement_ids": 37,
-    "references_across_duplicates": 100,
-    "centrally_accepted_manifest_ids": 1,
+    "references_across_duplicates": 101,
+    "centrally_accepted_manifest_ids": 58,
     "execution": "NOT_RUN"
   },
   "current_central_dispositions": [
+    {
+      "requirement_id": "AUX-012.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-016.calculation",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-016.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-016.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-016.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
     {
       "requirement_id": "AUX-025.normal",
       "lane_assignment": "M03-W1",
       "central_status": "ACCEPTED_NOT_RUN",
       "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
       "canonical_manifest": "durable_state_lifecycle_manifest.json"
+    },
+    {
+      "requirement_id": "AUX-036.calculation",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-036.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-036.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-036.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-036.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-037.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-037.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-037.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-037.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-044.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-044.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-044.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-044.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-044.restart",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-049.restart",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-052.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-052.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-054.concurrency",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-054.failure_atomicity",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-054.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-054.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-054.retry_idempotency",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-055.concurrency",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-055.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-055.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-055.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-055.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-055.retry_idempotency",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-059.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-059.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-059.restart",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "AUX-059.sync",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-002.failure_atomicity",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-002.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-002.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-010.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-011.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-011.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-011.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-016.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-030.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-030.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-031.concurrency",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-031.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-031.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-031.restart",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-033.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-033.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-044.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-044.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-044.restart",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
+    },
+    {
+      "requirement_id": "SYS-044.sync",
+      "lane_assignment": "M03-W1",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "central_reason_code": "INDEPENDENT_STATIC_WITNESS",
+      "canonical_manifest": null
     }
   ],
   "duplicates": [
@@ -184,11 +583,12 @@
       "requirement_id": "AUX-051.cross_module",
       "lane_assignment": "M03-W1",
       "central_status": "PARTIAL",
-      "central_reason_code": "CANDIDATE_AXIS_UNPROVEN",
-      "canonical_manifest": "partial_axis_review_manifest.json",
-      "canonical_manifest_commit": "8f9b2d29348f5660d1faef7c32e610889a0f046f",
+      "central_reason_code": "W21-PDF-BOUNDARY",
+      "canonical_manifest": "aux051_cross_module_semantic_review_manifest.json",
+      "canonical_manifest_commit": "a28396d177e7f2b88f9b7d71ced2a29a379a891e",
       "superseded_manifests": [
         "assistant_pdf_export_open_axes_manifest.json",
+        "partial_axis_review_manifest.json",
         "partial_backup_recovery_review_manifest.json"
       ]
     },
