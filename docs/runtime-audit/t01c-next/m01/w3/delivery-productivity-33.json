@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "50af20039dda4ad31560f5fca3cabe71b982aa38",
+  "scope": "Current live CSH-005 transfer normal, invalid, calculation, physical, cross-module, and retry axes",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 5,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-005.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart", "selector": "cash transfer atomically moves value once across two cash locations", "line": 278},
+      "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:160-260; test/runtime_audit_w04_cash_cheque_behavior_test.dart:278-325",
+      "verification_logic": "The test creates two cash locations, invokes createCashTransfer twice concurrently with a stable key, receives a nonempty transfer ID shared by both calls, and verifies the persisted source/destination balances and two ledger legs. This demonstrates a successful transfer result on the service path.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The case directly invokes AccountingService rather than the cash transfer UI; Architect should confirm the service-level operation establishes the indexed baseline path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-005.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart", "selector": "cash transfer rejects an unauthorised and unfunded request without partial writes", "line": 452},
+      "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:160-185; test/runtime_audit_w04_cash_cheque_behavior_test.dart:452-486",
+      "verification_logic": "The test drives a transfer with an actor having no cash permission and a second transfer for 11 against source balance 10. It expects the respective errors and independently checks source and destination balances remain 10 and 20 with zero cash_transfers rows.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "These are permission and available-balance boundaries; Architect should confirm both are the relevant invalid inputs for this indexed transfer operation.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-005.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart", "selector": "cash transfer atomically moves value once across two cash locations", "line": 278},
+      "source_reference": "test/runtime_audit_w04_cash_cheque_behavior_test.dart:284-325; lib/core/services/accounting_service_cash_transfers.dart:160-260",
+      "verification_logic": "With opening balances 100 and 20 and transfer amount 30, the test asserts resulting balances 70 and 50, exactly two ledger legs with directions in and out, and amount 30 on both legs. These values independently demonstrate equal debit/credit movement without changing the total 120.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The test does not assert related journal lines or transfer rounding behavior for fractional values.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart", "selector": "cash transfer atomically moves value once across two cash locations", "line": 278},
+      "source_reference": "test/runtime_audit_w04_cash_cheque_behavior_test.dart:315-324; lib/core/services/accounting_service_cash_transfers.dart:160-260",
+      "verification_logic": "After the service calls, the test directly queries current_balance from both cash_locations rows and queries cash_ledger_transactions by the returned transfer ID. It asserts exact stored balances and exactly two persisted in/out legs, each amount 30.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The direct SQL observer covers cash location balances and ledger legs but does not inspect the transfer row, journal rows, or external effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-005.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart", "selector": "cash transfer atomically moves value once across two cash locations", "line": 278},
+      "source_reference": "test/runtime_audit_w04_cash_cheque_behavior_test.dart:301-324; lib/core/services/accounting_service_cash_transfers.dart:160-260",
+      "verification_logic": "The initiating transfer call returns a transfer ID; the same ID is used to query persisted cash-ledger legs while both cash locations show the corresponding balances. This demonstrates the cash service to location/ledger boundary for one transfer.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The indexed UI-to-service boundary is not mounted and the test does not independently inspect the accounting journal entry linked to the transfer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-005.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {"test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart", "selector": "cash transfer atomically moves value once across two cash locations", "line": 278},
+      "source_reference": "test/runtime_audit_w04_cash_cheque_behavior_test.dart:301-324; lib/core/services/accounting_service_cash_transfers.dart:160-260",
+      "verification_logic": "Two overlapping createCashTransfer calls use the same idempotency key. The test asserts both calls return the same transfer ID, the balances reflect one 30-unit transfer, and only two corresponding ledger legs exist.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The test covers concurrent same-key replay for one request but does not separately retry after a simulated lost response or process restart.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
