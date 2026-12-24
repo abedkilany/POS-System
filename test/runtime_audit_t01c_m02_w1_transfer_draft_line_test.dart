@@ -98,4 +98,86 @@ void main() {
       expect(find.textContaining('Total: 12'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'AUD-T01C-M02-W1-INV-032 overstock draft is rejected without creating an order',
+    (tester) async {
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'm02-w1-transfer-boundary-product',
+        code: 'M02-W1-TRANSFER-BOUNDARY',
+        name: 'M02 W1 transfer boundary product',
+        stock: 0,
+      ).copyWith(
+        saleUnits: const <ProductSaleUnit>[
+          ProductSaleUnit(
+            id: 'boundary-case-of-six',
+            name: 'case',
+            conversionToBase: 6,
+            price: 60,
+          ),
+        ],
+      );
+      await store.catalog.addOrUpdateProduct(product);
+      final source = await store.inventory.createWarehouse(
+        name: 'M02 W1 boundary source',
+        code: 'M02-W1-BS',
+      );
+      await store.inventory.createWarehouse(
+        name: 'M02 W1 boundary destination',
+        code: 'M02-W1-BD',
+      );
+      await store.inventory.adjustStock(
+        productId: product.id,
+        warehouseId: source.id,
+        quantityDelta: 12,
+        reason: 'M02 W1 transfer overstock boundary fixture',
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w1-transfer-boundary-drafter',
+          fullName: 'Transfer boundary drafter',
+          username: 'm02-w1-transfer-boundary-drafter',
+          passwordHash: '',
+          roleId: 'm02-w1-transfer-boundary-drafter',
+        ),
+        currentRole: 'm02-w1-transfer-boundary-drafter',
+        permissions: const <String>{AppPermission.inventoryWarehousesManage},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(_transferHarness(store));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(product.name).first);
+      await tester.pumpAndSettle();
+      final unitDropdown = find.byType(DropdownButtonFormField<String>).last;
+      await tester.tap(unitDropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('case').last);
+      await tester.pumpAndSettle();
+
+      final quantityField = find.byType(TextField).at(1);
+      await tester.enterText(quantityField, '3');
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<TextField>(quantityField).decoration?.errorText,
+        'Max 2',
+      );
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(WarehouseTransferPage)),
+      );
+      await tester.tap(find.text(tr.text('complete_transfer_order')));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Insufficient stock for ${product.name}.'),
+        findsOneWidget,
+      );
+      expect(await store.inventory.recentTransferOrders(), isEmpty);
+      expect(
+        await store.inventory.stockForWarehouse(product.id, source.id),
+        12,
+      );
+    },
+  );
 }
