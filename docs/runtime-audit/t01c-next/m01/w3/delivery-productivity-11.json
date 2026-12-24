@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "e196127fd25f556405253b72b841f5b9db1f28fe",
+  "scope": "Current live CSH-005.failure_atomicity only",
+  "bundle_summary": {
+    "keys": 1,
+    "keep_partial_open": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-005.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash transfer rejects an unauthorised and unfunded request without partial writes",
+        "line": 452
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_04.dart:367-417; lib/core/services/accounting_service_cash_transfers.dart:160-200",
+      "verification_logic": "Seeds two cash locations with balances 10 and 20, attempts one transfer with no cash-management permission and another for 11 from a balance of 10, then directly reads both balances and cash_transfers row count. Both balances remain unchanged and no transfer row exists.",
+      "proposed_status": "KEEP_PARTIAL_OPEN",
+      "blocker": "Both failures are rejected by authorization or funding checks before transfer writes begin. The witness does not inject a failure after a transaction write or inspect journal/ledger/event rollback at a later commit stage.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
