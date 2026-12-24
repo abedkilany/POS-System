@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "ca18b0a2caadf37bb257e4a9392ab56418c37e5b",
+  "scope": "Bounce cheque: source-only review of three remaining live axes after central accepted-key filter; excluded W04 witness",
+  "bundle_summary": {
+    "keys": 3,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-013.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_advanced_operations.dart:214-241; lib/core/services/accounting_service_cash_transfers.dart:525-551; docs/runtime-audit/DECISIONS.md:60-73",
+      "verification_logic": "The UI requires accountingManage and confirmation; the service selects a pending cheque, updates it to bounced, notifies mutation listeners, then writes an audit log. The update and audit call are not enclosed in one transaction in this method, so an audit failure can occur after the status write. No M01-owned witness injects that failure and verifies the intended durable state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned cheque witness was not opened. The handler shows the mutation sequence but no M01-owned assertion for rollback, compensation or sync delivery.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-013.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page_advanced_operations.dart:214-241; lib/core/services/accounting_service_cash_transfers.dart:525-551; docs/runtime-audit/DECISIONS.md:60-73",
+      "verification_logic": "The operation changes a pending cheque to bounced and appends the supplied reason. Owner policy 05 requires safe compensation/reversal for financial operations; this inspected path does not show a reversal of the bounce. No M01-owned witness demonstrates the approved compensating behavior.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W04-owned cheque witness was not opened. The handler shows the mutation sequence but no M01-owned assertion for rollback, compensation or sync delivery.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-013.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page_advanced_operations.dart:214-241; lib/core/services/accounting_service_cash_transfers.dart:525-551; docs/runtime-audit/DECISIONS.md:60-73",
+      "verification_logic": "The method calls _notifyMutation after the cheque update, then writes an audit log. The inspected path does not itself show an outbox event or remote sync delivery. No M01-owned witness verifies cheque state enters sync and arrives at an authorized peer.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W04-owned cheque witness was not opened. The handler shows the mutation sequence but no M01-owned assertion for rollback, compensation or sync delivery.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
