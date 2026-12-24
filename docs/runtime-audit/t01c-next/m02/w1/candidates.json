@@ -515,6 +515,14 @@
       ]
     },
     {
+      "requirement_id": "INV-012.concurrency",
+      "reason": "Open concurrency implementation risk; keep the central requirement PARTIAL. createInventoryCountSession checks for an active session before awaiting SQLite stock snapshots and only appends the new session after the await loop. Concurrent creates can pass the same open-session check before either call publishes its session; an atomic reservation/transaction boundary and an exact witness are needed before closure.",
+      "source_refs": [
+        "lib/data/app_store_inventory.dart:20-62",
+        "lib/data/app_store_forwarding_api.dart:80-81"
+      ]
+    },
+    {
       "requirement_id": "MFG-001.retry_idempotency",
       "reason": "Retained owner-blocked; this fixture has no request identity or approved replay boundary."
     },
