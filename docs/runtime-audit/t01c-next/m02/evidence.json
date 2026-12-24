@@ -509,6 +509,24 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_inventory_batch_report_test.dart",
       "selector": "AUD-T01C-M02-W1-INV-029 batch report reads persisted batch identity and quantity",
       "reason": "Reads the exact inventory_batches and inventory_batch_balances row directly from SQLite and checks its product, lot, warehouse and quantity before the UI read."
+    },
+    {
+      "requirement_id": "MFG-001.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_create_bom_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-001 create BOM persists the exact costed recipe",
+      "reason": "Creates the indexed bill of materials with current catalog product identities and verifies its saved name, output and component line."
+    },
+    {
+      "requirement_id": "MFG-001.calculation",
+      "test_path": "test/runtime_audit_t01c_m02_w1_create_bom_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-001 create BOM persists the exact costed recipe",
+      "reason": "Uses fixture quantity 3 at catalog unit cost 7 for output quantity 2 and asserts the independent unit cost 10.5 and estimator result."
+    },
+    {
+      "requirement_id": "MFG-001.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w1_create_bom_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-001 create BOM persists the exact costed recipe",
+      "reason": "Reads the exact persisted bill_of_materials and bill_of_materials_lines columns directly from SQLite and checks the created recipe and costed component."
     }
   ],
   "historical": [
