@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "522d67d",
+  "scope": "SAL-008 latest sale-return edit source review, including versioned reversal pipeline",
+  "bundle_summary": {
+    "keys": 4,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-008.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_sale_return_save.dart:5-125; lib/data/app_store_sales_returns_edit_return.dart:4-54,108-145,350-483,484-620,900-958",
+      "verification_logic": "The Sales UI checks salesEdit and salesCancel, loads the latest active credit note for the sale, gathers returned quantities, and dispatches editSaleReturn with creditNoteId, expectedVersion, and edited quantities after sensitive-action authorization. No owner-lane witness in this review drives and asserts the complete UI edit outcome.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No owner-lane behavioral witness in this source-only review independently asserts the complete resulting state for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-008.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_sale_return_save.dart:5-125; lib/data/app_store_sales_returns_edit_return.dart:4-54,108-145,350-483,484-620,900-958",
+      "verification_logic": "editSaleReturn requires authoritative SQLite and runs a PostedDocumentEditPipeline inside a database transaction; it loads persisted credit-note JSON, sale/return journals and ledger data, reverses old stock/accounting effects, applies the edited note and persists new effects. The source path is explicit, but no owner-lane witness independently reads the full before/after durable write set.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No owner-lane behavioral witness in this source-only review independently asserts the complete resulting state for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-008.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_sale_return_save.dart:5-125; lib/data/app_store_sales_returns_edit_return.dart:4-54,108-145,350-483,484-620,900-958",
+      "verification_logic": "Within the edit transaction, the source coordinates the credit note and original sale, stock movement/batch state, journal entries, customer account transaction, product caches, and sync changes. The reviewed source establishes calls across those modules, but no owner-lane witness independently checks each receiving module result for the same edit identity.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No owner-lane behavioral witness in this source-only review independently asserts the complete resulting state for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-008.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/sales/sales_page_sale_return_save.dart:5-125; lib/data/app_store_sales_returns_edit_return.dart:4-54,108-145,350-483,484-620,900-958",
+      "verification_logic": "The edit pipeline captures the prior return operation identity and, in the same transaction, reverses active stock movements with reversalOfMovementId links and reverseUnifiedMovementEffectInTransaction; it calls reverseEntryForReference for the sale_return journal and posts a customer ledger reversal when applicable. It then applies the new return under a versioned operation reference, validating the updated stock movement quantity against the requested returned quantity. These source lines explicitly show compensating effects linked to the prior operation and a new versioned posting path.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Architect should semantically verify that the same-ID stock reversal links and journal/customer-ledger compensation satisfy the accepted reversal boundary; no execution claim is made.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
