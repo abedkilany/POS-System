@@ -559,6 +559,36 @@
       "reason": "Cancels a counted open session, repeats cancellation, verifies the durable status remains cancelled, the counted line remains attributable, no count-adjustment movement is created, and the cancelled status survives a fresh store restart."
     },
     {
+      "requirement_id": "AUX-081.normal",
+      "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "reason": "Completes the owning manufacturing order with an eligible zero-cost input batch and checks the repaired cost, resulting inventory balances, and completed-order sync event."
+    },
+    {
+      "requirement_id": "AUX-081.calculation",
+      "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "reason": "Seeds the batch at zero cost while the catalog component cost is two, then verifies repair sets the persisted batch cost to two and the eligible quantity balance is reduced by manufacturing use."
+    },
+    {
+      "requirement_id": "AUX-081.physical_reads_writes",
+      "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "reason": "Directly reads the persisted batch cost, manufacturing order status, batch revaluation journal count, and SQLite-backed warehouse balances across failed and successful completion."
+    },
+    {
+      "requirement_id": "AUX-081.cross_module",
+      "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "reason": "The manufacturing completion path updates the inventory batch cost and raw/finished warehouse stock, records one batch revaluation journal, and emits one manufacturing-order completion sync event."
+    },
+    {
+      "requirement_id": "AUX-081.concurrency",
+      "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "reason": "Overlaps two completions of the same order and checks the revaluation journal and order completion sync event are each singular while final inventory balances match one completion."
+    },
+    {
       "requirement_id": "MFG-013.permissions",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_order_detail_test.dart",
       "selector": "AUD-T01C-M02-W1-MFG-013 order details are gated by manufacturing access",
