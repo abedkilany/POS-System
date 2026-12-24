@@ -1,0 +1,89 @@
+{
+  "bundle_id": "M03-W1-provider-model-refresh-open-axes-05",
+  "lane": "M03-W1",
+  "base_commit": "78a96b4",
+  "central_queue_head": "2b0b41588f34dca8dcd1d662db34174780a364c9",
+  "scope": "Five current-open AUX-052 model refresh axes owned by M03-W1. Existing transport behavior and UI source declaration are mapped with their respective limits; all statuses stay MISSING.",
+  "summary": {
+    "pairs": 5,
+    "missing": 5,
+    "candidate_witnesses_mapped": 2,
+    "axes_proved": 0,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-052.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/assistant_provider_transport_test.dart",
+        "selector": "lists only supported Gemini text models in stable order",
+        "line_range": [275, 298]
+      },
+      "source_reference": "lib/features/assistant/assistant_provider_settings_page.dart#L204-L253",
+      "verification_logic": "The transport test sends a mocked list-model HTTP response and asserts request path, API key header and returned model names. It does not independently inspect persisted application state or an output artifact from the indexed settings refresh route.",
+      "proposed_status": "MISSING",
+      "blocker": "Remote response parsing is not an independent persisted-state/output readback for the indexed operation.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-052.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/assistant_provider_transport_test.dart",
+        "selector": "lists only supported Gemini text models in stable order",
+        "line_range": [275, 298]
+      },
+      "source_reference": "lib/features/assistant/assistant_provider_settings_page.dart#L204-L253",
+      "verification_logic": "The test performs one direct transport.listModels call. It does not replay the same UI refresh intent and compare cardinality or repeated side effects.",
+      "proposed_status": "MISSING",
+      "blocker": "No repeated refresh intent with asserted final state and side-effect cardinality located.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-052.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_assistant_settings_export_test.dart",
+        "selector": "assistant model refresh uses the selected provider key and closes its transport",
+        "line_range": [110, 133]
+      },
+      "source_reference": "lib/features/assistant/assistant_provider_settings_page.dart#L204-L253",
+      "verification_logic": "The declaration checks the _loadingModels/_busy early return and request-provider guard as source text. It does not overlap actual refresh operations or assert their outcomes and state invariants.",
+      "proposed_status": "MISSING",
+      "blocker": "Concurrency lock is textually declared but not exercised with overlapping operations.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-052.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_assistant_settings_export_test.dart",
+        "selector": "assistant model refresh uses the selected provider key and closes its transport",
+        "line_range": [110, 133]
+      },
+      "source_reference": "lib/features/assistant/assistant_provider_settings_page.dart#L204-L253",
+      "verification_logic": "The declaration checks source tokens for model assignment, loading reset and transport close, but does not inject a list-model request failure and compare prior UI state, error feedback and persistent effects.",
+      "proposed_status": "MISSING",
+      "blocker": "No failure injection with state/invariant assertions on the indexed refresh route located.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-052.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/assistant/assistant_provider_settings_page.dart#L204-L253",
+      "verification_logic": "Model discovery returns provider model names for the current UI session; no located declaration reopens the relevant state through a fresh app/service instance and checks required values or effects.",
+      "proposed_status": "MISSING",
+      "blocker": "No restart/persistence checkpoint applies in the located model-list test; no fresh-instance assertion found.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
