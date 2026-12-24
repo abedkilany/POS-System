@@ -35,6 +35,13 @@
       "selector": "M02-W3 negative manufacturing waste leaves the open order unchanged",
       "reason": "Finishes a real open order with negative waste, checks the precise validation error, and verifies the transaction leaves order status, both warehouse quantities, stock movements, journal entries, and order event history unchanged.",
       "status": "NOT_RUN"
+    },
+    {
+      "requirement_id": "INV-008.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_atomicity_test.dart",
+      "selector": "M02-W3 failed expiry status write leaves the real batch unchanged",
+      "reason": "Injects failure at the durable status update for a real batch and checks status, version, and matching in-memory status-envelope count remain unchanged.",
+      "status": "NOT_RUN"
     }
   ]
 }
