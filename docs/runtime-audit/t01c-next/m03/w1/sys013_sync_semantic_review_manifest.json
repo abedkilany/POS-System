@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-SYS-013-sync-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of the open SYS-013 sync axis. A concrete LAN peer roundtrip is mapped, then compared with the indexed connect/pair route that establishes the client transport.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-013.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_peer_roundtrip_test.dart",
+        "selector": "LAN peer roundtrip accepts a client command and applies host authority",
+        "line_range": [65, 193]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_connect_dialog.dart#L5-L33; lib/features/settings/settings_page_sync_connect_dialog.dart#L137-L160",
+      "verification_logic": "The behavioral test builds AppIdentity as an already paired LAN client, calls applyRemoteChanges to seed a queued draft, then invokes LanSyncTransportAdapter.syncNow directly. It asserts one push/pull, command acknowledgment, synced queue status and a received host customer. This validates a bounded peer sync roundtrip. The indexed SYS-013 operation is connect/pair LAN client; this test neither invokes _openConnectToStoreDialog nor claims a pairing code/changes transport through the connect route.",
+      "proposed_status": "PARTIAL",
+      "blocker": "The test proves post-pair LAN sync but not the connect/pair operation's event/ACK contract. Keep PARTIAL for Architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
