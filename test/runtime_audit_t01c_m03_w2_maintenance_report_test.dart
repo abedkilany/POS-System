@@ -47,6 +47,15 @@ void main() {
     expect(jsonDecode(output.readAsStringSync()), report);
     expect(fixture.store.security.canManageMaintenance, isTrue);
 
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(m03App(MaintenancePage(store: fixture.store)));
+    await tester.pumpAndSettle();
+    final reopenedReport = await tester.runAsync(
+      () => File(output.path).readAsString(),
+    );
+    expect(jsonDecode(reopenedReport!), report);
+
     const viewerGrants = {AppPermission.maintenanceView};
     await tester.runAsync(() => fixture.store.security.applySessionUser(
       activeUser: const AppUser(
