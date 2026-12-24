@@ -11,6 +11,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
       "selector": "assistant PDF export writes a PDF to the selected report file",
       "reason": "Drives the owning assistant PDF export service with a populated report fixture through the selected-file path and asserts a completed PDF artifact with a valid header and EOF marker."
+    },
+    {
+      "requirement_id": "AUX-012.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_behavior_test.dart",
+      "selector": "background local backup leaves client devices without a backup artifact",
+      "reason": "Invokes the exact LocalAutoBackupService.runDueBackup background operation with auto backup enabled for a client fixture, then verifies it leaves the target directory empty and records no successful backup."
     }
   ]
 }
