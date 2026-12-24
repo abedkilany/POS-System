@@ -434,6 +434,14 @@
       "line": 20,
       "reason": "Creates a sale with a valid returned-cash entitlement, submits a zero refund request, asserts ArgumentError, and independently verifies no sale-refund cash-ledger row was added, refundable entitlement remains 10, and drawer balance is unchanged.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print captures a PDF for an authorized report viewer",
+      "line": 92,
+      "reason": "Uses an empty business-data fixture and independently asserts zero sales, purchases, expenses, profit and cash totals from the operational summary before printing the named report PDF; the empty boundary still produces a valid report output.",
+      "execution": "NOT_RUN"
     }
   ]
 }

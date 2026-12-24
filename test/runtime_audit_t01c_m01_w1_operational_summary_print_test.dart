@@ -12,6 +12,7 @@ import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/reports/reports_page.dart';
+import 'package:ventio/features/reports/reports_snapshot_service.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -101,6 +102,18 @@ void main() {
         await _setReportActor(ready, allowed: true);
         return ready;
       }))!;
+      final emptySummary = (await tester.runAsync(() =>
+          const ReportsSnapshotService().summaryFor(
+            store,
+            now: DateTime.now().toLocal(),
+          )))!;
+      expect(emptySummary['todaySales'], 0);
+      expect(emptySummary['monthSales'], 0);
+      expect(emptySummary['monthPurchases'], 0);
+      expect(emptySummary['totalExpenses'], 0);
+      expect(emptySummary['netProfit'], 0);
+      expect(emptySummary['todayCashIn'], 0);
+      expect(emptySummary['todayCashOut'], 0);
       final observer = _CapturedPrint();
       final previousPlatform = PrintingPlatform.instance;
       PrintingPlatform.instance = _PrintOutputObserver(observer);
