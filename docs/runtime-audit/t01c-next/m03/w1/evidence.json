@@ -47,6 +47,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
       "selector": "maintenance viewer cannot run recovery readiness",
       "reason": "Applies a session with maintenance.view only, pumps the MaintenancePage, and verifies its exact Disaster Recovery Readiness action is disabled and no readiness result is presented. This covers UI authorization for the indexed readiness action only."
+    },
+    {
+      "requirement_id": "SYS-016.permissions",
+      "test_path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "saving sync settings persists role and transport only after permission and configuration checks",
+      "reason": "The static contract test extracts _saveSyncSettings and asserts that AppPermission.syncManage is required before the save flow, then checks the guarded host/client persistence branches. It witnesses the SYS-016 save-action permission contract; runtime execution remains NOT_RUN."
     }
   ]
 }
