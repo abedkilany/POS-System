@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-AUX-052-normal-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
+  "scope": "Independent semantic review of the existing provider model-list behavior witness against the Assistant settings model-refresh operation.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-052.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/assistant_provider_transport_test.dart",
+        "selector": "lists only supported Gemini text models in stable order",
+        "line_range": [275, 298]
+      },
+      "source_reference": "lib/features/assistant/assistant_provider_settings_page.dart#L204-L253; lib/features/assistant/assistant_provider_transport.dart#L94-L146",
+      "verification_logic": "The behavior test calls AssistantProviderTransport.listModels for Gemini with a fixture response containing two supported text models, one embedding model and a duplicate. It asserts the models endpoint path, API-key header, and exact filtered, deduplicated stable model list. The settings page _refreshModels separately reads the selected provider key, calls listModels, assigns the returned list, chooses an initial model when needed, reports success and closes the transport, but the test does not invoke that settings-page refresh flow or assert the visible model list/success result. It is an exact transport result witness and a partial consumer-route witness.",
+      "proposed_status": "PARTIAL",
+      "blocker": "The current witness proves provider transport request/response and filtering, but not the indexed settings-page refresh result for its selected-provider/key path or visible list. Retain PARTIAL pending a route-level refresh assertion or Architect determination that the transport-level observable is sufficient for this function-axis pair.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
