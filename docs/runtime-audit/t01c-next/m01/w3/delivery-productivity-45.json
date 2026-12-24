@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "a93544e",
+  "scope": "DLV-004 delivery-note print action source/witness gap review",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "DLV-004.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/sales/delivery_notes_page.dart:160-175,249-256; test/runtime_audit_t01c_m01_delivery_test.dart:14-89; lib/features/settings/settings_printer.dart:331-358",
+      "verification_logic": "The delivery-note row exposes a print button that calls _printNote; the helper builds a SimpleReportPdfService.printReport request with the note\u2019s customer, invoice, status and item lines. The lane-owned delivery test marks/replays delivery but does not press print or inspect an output artifact.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No behavioral witness invokes the indexed print action and verifies the generated delivery-note artifact.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/sales/delivery_notes_page.dart:160-175,249-256; test/runtime_audit_t01c_m01_delivery_test.dart:14-89; lib/features/settings/settings_printer.dart:331-358",
+      "verification_logic": "The print button is visible without the create/delete permission conditions used for neighboring actions, and _printNote directly calls the report service. No test exercises the exact print action as relevant restricted and allowed actors and asserts the defined access/result.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No actor-scoped permission witness for delivery-note printing; visibility/source context alone is insufficient.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/sales/delivery_notes_page.dart:160-175,249-256; test/runtime_audit_t01c_m01_delivery_test.dart:14-89; lib/features/settings/settings_printer.dart:331-358",
+      "verification_logic": "The handler supplies an in-memory DeliveryNote to the report builder and the test suite\u2019s lane-owned delivery witness observes the persisted delivery row and sync event, but no existing test observes print output or whether printing mutates persistent state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No independent observer checks the printed artifact and relevant persisted state around the exact action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/sales/delivery_notes_page.dart:160-175,249-256; test/runtime_audit_t01c_m01_delivery_test.dart:14-89; lib/features/settings/settings_printer.dart:331-358",
+      "verification_logic": "The delivery-note screen routes the note data to SimpleReportPdfService using the deliveryNote document key; the available lane-owned witness covers delivery lifecycle and sync event only. No test independently observes the receiving print service/artifact contents for the same note identity.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No witness connects the indexed UI operation to a validated print-service artifact/consumer result.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/sales/delivery_notes_page.dart:160-175,249-256; test/runtime_audit_t01c_m01_delivery_test.dart:14-89; lib/features/settings/settings_printer.dart:331-358",
+      "verification_logic": "The print handler calls the report service once per button press. No test replays the same note print intent and compares output identity/cardinality or durable business state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No same-intent print replay witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/sales/delivery_notes_page.dart:160-175,249-256; test/runtime_audit_t01c_m01_delivery_test.dart:14-89; lib/features/settings/settings_printer.dart:331-358",
+      "verification_logic": "The handler has no concurrency control and the available delivery lifecycle test does not print. No test overlaps print calls for distinct or same notes and inspects independent output artifacts and state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No concurrent delivery-note print witness.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
