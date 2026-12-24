@@ -58,5 +58,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
     "selector": "concurrent supplier on-account payments persist both intents",
     "reason": "Two overlapping supplier payment operations with distinct amounts and dates persist two posted unallocated vouchers, two corresponding supplier ledger debits and two posted payment journals."
+  },
+  {
+    "requirement_id": "ACC-006.restart",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "accounting records survive a real SQLite close and reopen",
+    "reason": "The test exercises manual journal create and edit through AccountingService, closes and reopens a file-backed SQLite database, then directly verifies that the replacement entry remains posted and the original entry remains reversed with its replacement link. This is scoped to ACC-006 manual-journal restart persistence.",
+    "execution": "NOT_RUN"
   }
 ]
