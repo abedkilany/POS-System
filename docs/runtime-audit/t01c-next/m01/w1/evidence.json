@@ -562,6 +562,14 @@
       "line": 160,
       "reason": "Removes all cash locations, sessions and linked ledger rows for the fixture, then confirms the cash summary route remains visible to a cash viewer and renders the explicit empty marker for all four metrics when no current drawer/open session exists.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-007.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+      "selector": "cash history exposes reversal to a manager and hides it from a viewer",
+      "line": 57,
+      "reason": "Seeds and independently reads one durable cash_deposit ledger row, then opens its Cash history detail as a cash_box.view plus accounting.manage actor and confirms the Reverse action exists. A cash_box.view-only actor can open the same movement details but has no Reverse action. No reversal outcome is claimed.",
+      "execution": "NOT_RUN"
     }
   ]
 }
