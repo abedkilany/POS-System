@@ -124,5 +124,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_audit_integrity_restart_test.dart",
     "selector": "M03 audit integrity action finds persisted corruption after database reopen",
     "reason": "Stores a deliberately invalid audit-chain row in a file-backed fixture, closes and reopens SQLite with a fresh fixture, then invokes the owning Diagnostics integrity action and checks the exact first-invalid row and checked-row count survive reopen."
+  },
+  {
+    "requirement_id": "AUX-041.permissions",
+    "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_permissions_test.dart",
+    "selector": "M03 session without maintenance permission cannot reach technical log clear",
+    "reason": "Applies an explicit session with no grants, verifies the owning Maintenance route disables its Diagnostics entry, confirms Diagnostics never mounts, and reads the seeded technical log row back unchanged."
   }
 ]
