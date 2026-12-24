@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "6b36489",
+  "scope": "RPT-021 and RPT-022 advanced accounting report permission gap review",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-021.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page.dart:113-125; lib/features/accounting/accounting_page_advanced.dart:25-55,73-80,130-137; lib/core/services/accounting_service_cash_operations.dart:212-265",
+      "verification_logic": "The advanced accounting loader calls listCashBalancesReport and renders the result in the cash-monitoring section; page entry is gated by canViewAccounting. No lane-owned test exercises this exact balance-monitoring output for a restricted and permitted actor or proves the defined visible/denied outcome.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No exact report-specific permission witness; the shared accounting page gate is source context and adjacent chart permission tests do not establish these report actions.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-022.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page.dart:113-125; lib/features/accounting/accounting_page_advanced.dart:25-55,73-80,130-137; lib/core/services/accounting_service_cash_operations.dart:212-265",
+      "verification_logic": "The advanced accounting loader calls listOpenCashDrawersReport and renders the result in the open-drawers section; page entry is gated by canViewAccounting. No lane-owned test exercises this exact open-drawers report for restricted and permitted actors or proves the defined visible/denied outcome.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No exact report-specific permission witness; the shared accounting page gate is source context and adjacent chart permission tests do not establish these report actions.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
