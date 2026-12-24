@@ -322,6 +322,38 @@
       "line": 151,
       "reason": "Applies only expenses.view to an actor and verifies ExpensesPage remains accessible while the expense card menu omits Delete. An independent SQLite read confirms the draft remains undeleted.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-003.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+      "selector": "deleting a draft purchase soft-deletes and records one sync event",
+      "line": 113,
+      "reason": "Creates a nonreceived purchase draft and drives the PurchasesPage delete-draft menu plus its confirmation. The purchase card then disappears from the active page; received, cancelled and permanent-delete paths are not claimed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-003.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+      "selector": "deleting a draft purchase soft-deletes and records one sync event",
+      "line": 147,
+      "reason": "Independently queries SQLite for exactly one retained purchase row with Draft status, nonempty deleted_at and the updated payload after the UI deletion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-003.sync",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+      "selector": "deleting a draft purchase soft-deletes and records one sync event",
+      "line": 159,
+      "reason": "Directly queries for exactly one purchase/delete sync_events row, asserts entity type, stable purchase ID and operation, and compares the decoded sync payload exactly with the independently read persisted purchase payload.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-003.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+      "selector": "purchase viewer cannot access draft deletion action",
+      "line": 179,
+      "reason": "Applies only purchases.view, verifies PurchasesPage access remains available while canManagePurchases is false, and asserts the draft-delete menu item is omitted and the persisted draft remains undeleted.",
+      "execution": "NOT_RUN"
     }
   ]
 }
