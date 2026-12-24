@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 947,
-    "ACCEPTED_NOT_RUN": 1671,
+    "PARTIAL": 946,
+    "ACCEPTED_NOT_RUN": 1673,
     "BLOCKED": 44,
-    "MISSING": 766
+    "MISSING": 765
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 48.7456,
-  "newly_accepted": 359,
+  "accepted_percent_after": 48.804,
+  "newly_accepted": 361,
   "reopened_or_unanchored": 11,
-  "net_change": 348,
-  "open_mandatory": 1757,
+  "net_change": 350,
+  "open_mandatory": 1755,
   "open_historical_planning": 579,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 20,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 320,
-    "PARTIAL": 11,
+    "ACCEPTED_NOT_RUN": 322,
+    "PARTIAL": 12,
     "DUPLICATE": 4,
     "PENDING": 1,
     "REJECTED": 6
@@ -36,22 +36,22 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M02": 103,
+    "M02": 104,
     "M01": 182,
-    "M03": 74
+    "M03": 75
   },
   "remaining_by_responsibility": {
-    "M02": 478,
+    "M02": 477,
     "M01": 717,
-    "M03": 562
+    "M03": 561
   },
-  "accepted_distinct_witnesses_now": 781,
+  "accepted_distinct_witnesses_now": 783,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 162,
+  "new_distinct_accepted_witnesses": 164,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 66,
-  "worker_authored_distinct_accepted": 61,
+  "worker_authored_distinct_declarations": 69,
+  "worker_authored_distinct_accepted": 63,
   "managers": {
     "m01": {
       "branch": "audit/t01c/next/m01/integration",
@@ -162,9 +162,9 @@
       "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
       "authored_declarations": 20,
       "accepted_authored_declarations": 18,
-      "independently_new_accepted": 103,
+      "independently_new_accepted": 104,
       "newly_opened_again": 10,
-      "remaining": 478,
+      "remaining": 477,
       "lanes": {
         "M02-W2": {
           "still_open": 169,
@@ -185,11 +185,11 @@
           "MISSING": 25
         },
         "M02-W1": {
-          "still_open": 141,
+          "still_open": 140,
           "assigned": 191,
-          "PARTIAL": 105,
-          "newly_accepted": 50,
-          "ACCEPTED_NOT_RUN": 50,
+          "PARTIAL": 104,
+          "newly_accepted": 51,
+          "ACCEPTED_NOT_RUN": 51,
           "BLOCKED": 5,
           "MISSING": 31
         }
@@ -236,17 +236,17 @@
       "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
       "authored_declarations": 15,
       "accepted_authored_declarations": 14,
-      "independently_new_accepted": 74,
+      "independently_new_accepted": 75,
       "newly_opened_again": 0,
-      "remaining": 562,
+      "remaining": 561,
       "lanes": {
         "M03-W2": {
-          "newly_accepted": 33,
+          "newly_accepted": 34,
           "assigned": 212,
-          "ACCEPTED_NOT_RUN": 33,
-          "still_open": 179,
+          "ACCEPTED_NOT_RUN": 34,
+          "still_open": 178,
           "BLOCKED": 4,
-          "MISSING": 143,
+          "MISSING": 142,
           "PARTIAL": 32
         },
         "M03-W1": {
@@ -275,7 +275,7 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w1",
-      "head": "9d7ad7747e299f6009c78603b08d5a010eb403bd",
+      "head": "e63d880bf09fb65acf6ed6ccc7f517415f50bee2",
       "assigned_keys": 299,
       "state": "PUBLISHED_NOT_RUN",
       "authored_paths": [
@@ -288,18 +288,21 @@
         "test/runtime_audit_t01c_m01_w1_quotation_sqlite_test.dart",
         "test/runtime_audit_t01c_m01_w1_supplier_create_test.dart",
         "test/runtime_audit_t01c_m01_w1_supplier_purchase_link_test.dart",
+        "test/runtime_audit_t01c_m01_w1_supplier_replay_test.dart",
         "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart"
       ],
-      "claimed": 20,
+      "shared_support_paths": [],
+      "claimed": 21,
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
         "ACCEPTED_NOT_RUN": 19,
-        "PENDING": 1
+        "PENDING": 1,
+        "PARTIAL": 1
       },
       "closed_in_ledger": 19,
       "open_lane_keys": 212,
-      "authored_declarations": 11,
+      "authored_declarations": 12,
       "accepted_authored_declarations": 10
     },
     "M01-W2": {
@@ -315,6 +318,7 @@
         "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
         "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart"
       ],
+      "shared_support_paths": [],
       "claimed": 12,
       "out_of_assignment": [],
       "repeated_keys": [],
@@ -338,6 +342,7 @@
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart"
       ],
+      "shared_support_paths": [],
       "claimed": 15,
       "out_of_assignment": [],
       "repeated_keys": [],
@@ -354,7 +359,7 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m02/w1",
-      "head": "121b02fe877f5a20e7a1fbfef8ddd42358ce1272",
+      "head": "0c294c92975513cc277123af5026b26238b4aae5",
       "assigned_keys": 191,
       "state": "PUBLISHED_NOT_RUN",
       "authored_paths": [
@@ -366,13 +371,15 @@
         "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
         "test/runtime_audit_t01c_m02_w1_catalog_restart_test.dart",
         "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
+        "test/runtime_audit_t01c_m02_w1_currency_override_boundary_test.dart",
         "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
         "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
         "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
         "test/runtime_audit_t01c_m02_w1_shortcut_reset_restart_test.dart",
         "test/runtime_audit_t01c_m02_w1_store_profile_test.dart"
       ],
-      "claimed": 33,
+      "shared_support_paths": [],
+      "claimed": 34,
       "out_of_assignment": [
         "PRD-011.restart",
         "SET-006.normal",
@@ -380,13 +387,13 @@
       ],
       "repeated_keys": [],
       "candidate_review": {
-        "ACCEPTED_NOT_RUN": 30,
+        "ACCEPTED_NOT_RUN": 31,
         "REJECTED": 3
       },
-      "closed_in_ledger": 30,
-      "open_lane_keys": 141,
-      "authored_declarations": 16,
-      "accepted_authored_declarations": 15
+      "closed_in_ledger": 31,
+      "open_lane_keys": 140,
+      "authored_declarations": 17,
+      "accepted_authored_declarations": 16
     },
     "M02-W2": {
       "model": "gpt-6-luna",
@@ -402,6 +409,7 @@
         "test/runtime_audit_t01c_m02_w2_manual_adjustment_storage_test.dart",
         "test/runtime_audit_t01c_m02_w2_manual_adjustment_sync_test.dart"
       ],
+      "shared_support_paths": [],
       "claimed": 11,
       "out_of_assignment": [],
       "repeated_keys": [],
@@ -428,6 +436,7 @@
         "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
         "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart"
       ],
+      "shared_support_paths": [],
       "claimed": 5,
       "out_of_assignment": [],
       "repeated_keys": [],
@@ -449,6 +458,7 @@
       "authored_paths": [
         "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart"
       ],
+      "shared_support_paths": [],
       "claimed": 1,
       "out_of_assignment": [],
       "repeated_keys": [],
@@ -464,7 +474,7 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m03/w2",
-      "head": "a4150ded12470f7246fe3c1ed97de3e9d3a49b54",
+      "head": "67b6da0bf6cf9197df6beec44322354f3aad0060",
       "assigned_keys": 212,
       "state": "PUBLISHED_NOT_RUN",
       "authored_paths": [
@@ -473,17 +483,20 @@
         "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
         "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart"
       ],
-      "claimed": 16,
+      "shared_support_paths": [
+        "test/runtime_audit_t01c_m03_fixture.dart"
+      ],
+      "claimed": 17,
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
-        "ACCEPTED_NOT_RUN": 15,
+        "ACCEPTED_NOT_RUN": 16,
         "PARTIAL": 1
       },
-      "closed_in_ledger": 15,
-      "open_lane_keys": 179,
-      "authored_declarations": 11,
-      "accepted_authored_declarations": 10
+      "closed_in_ledger": 16,
+      "open_lane_keys": 178,
+      "authored_declarations": 12,
+      "accepted_authored_declarations": 11
     },
     "M03-W3": {
       "model": "gpt-6-luna",
@@ -500,6 +513,7 @@
         "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "test/runtime_audit_t01c_m03_w3_integrity_test.dart"
       ],
+      "shared_support_paths": [],
       "claimed": 11,
       "out_of_assignment": [],
       "repeated_keys": [],
