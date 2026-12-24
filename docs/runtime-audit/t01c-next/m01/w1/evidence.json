@@ -498,6 +498,14 @@
       "line": 56,
       "reason": "Installs a dedicated actor with only accounting.view, opens the exact Aging reports tab and observes Customer aging and Supplier aging sections. Removing all grants causes the AccountingPage access-denied state and removes the aging tab/section from the actor.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_transfer_audit_permissions_test.dart",
+      "selector": "accounting view grant opens cash transfer audit and restricted actor is denied",
+      "line": 56,
+      "reason": "Installs a dedicated actor with only accounting.view, opens AccountingPage\u2019s Administration area, and observes the exact Cash transfer audit report section. Removing all grants renders the accounting access-denied state and removes the Administration tab/report from the actor.",
+      "execution": "NOT_RUN"
     }
   ]
 }
