@@ -71382,6 +71382,474 @@
         "line": 11,
         "execution": "NOT_RUN"
       }
+    },
+    "CSH-007.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds and independently reads one durable cash_deposit ledger row, then opens its Cash history detail as a cash_box.view plus accounting.manage actor and confirms the Reverse action exists. A cash_box.view-only actor can open the same movement details but has no Reverse action. No reversal outcome is claimed.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-007.permissions",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+        "selector": "cash history exposes reversal to a manager and hides it from a viewer",
+        "reason": "Seeds and independently reads one durable cash_deposit ledger row, then opens its Cash history detail as a cash_box.view plus accounting.manage actor and confirms the Reverse action exists. A cash_box.view-only actor can open the same movement details but has no Reverse action. No reversal outcome is claimed.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 61,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-007.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the Cash history row into the real reversal confirmation and confirms the posted cash deposit becomes reversed with its reversal reason and linked inverse movement.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-007.normal",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+        "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+        "reason": "Drives the Cash history row into the real reversal confirmation and confirms the posted cash deposit becomes reversed with its reversal reason and linked inverse movement.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 148,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-007.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The fixture deposit is exactly $12; SQLite verifies one original inbound 12 movement and one linked outbound 12 reversal, leaving the cash location at its original $50 balance.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-007.calculation",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+        "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+        "reason": "The fixture deposit is exactly $12; SQLite verifies one original inbound 12 movement and one linked outbound 12 reversal, leaving the cash location at its original $50 balance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 148,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-007.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the Cash history action, independently reads the cash_operations status/reason, both cash_ledger_transactions directions/amounts/reversal link, journal statuses and final cash_locations.current_balance from SQLite.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-007.physical_reads_writes",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+        "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+        "reason": "After the Cash history action, independently reads the cash_operations status/reason, both cash_ledger_transactions directions/amounts/reversal link, journal statuses and final cash_locations.current_balance from SQLite.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 148,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-007.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The cash-history reversal reaches the cash operation status, paired cash-ledger movements, journal reversal rows and cash-location balance; each receiving table is independently queried.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-007.cross_module",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+        "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+        "reason": "The cash-history reversal reaches the cash operation status, paired cash-ledger movements, journal reversal rows and cash-location balance; each receiving table is independently queried.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 148,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-007.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Asserts the original cash operation is retained and marked reversed, the original inbound $12 remains with exactly one linked opposite outbound $12 row, posted/reversed journals remain, and the cash location is restored to $50.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-007.reversal",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+        "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+        "reason": "Asserts the original cash operation is retained and marked reversed, the original inbound $12 remains with exactly one linked opposite outbound $12 row, posted/reversed journals remain, and the cash location is restored to $50.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 148,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-007.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Replays the exact cash_deposit reversal reference after UI success and observes a zero result with unchanged cardinality: one original and one inverse ledger movement, the same operation/journal states and restored balance.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-007.retry_idempotency",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+        "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+        "reason": "Replays the exact cash_deposit reversal reference after UI success and observes a zero result with unchanged cardinality: one original and one inverse ledger movement, the same operation/journal states and restored balance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 148,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-007.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Injects a SQLite abort at the final cash_operations status update after reversal work begins, then independently confirms transaction rollback preserves posted operation/journal, exactly the original inbound $12 movement, no reversal link, and the pre-reversal $62 drawer balance.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-007.failure_atomicity",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+        "selector": "cash reversal failure rolls back ledger journal and balance together",
+        "reason": "Injects a SQLite abort at the final cash_operations status update after reversal work begins, then independently confirms transaction rollback preserves posted operation/journal, exactly the original inbound $12 movement, no reversal link, and the pre-reversal $62 drawer balance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 266,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-002.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives CashPage’s actual Close shift action for the seeded open device session and observes the completed closed session after a counted amount is entered.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-002.normal",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+        "selector": "closing a shift reconciles the counted amount against its ledger",
+        "reason": "Drives CashPage’s actual Close shift action for the seeded open device session and observes the completed closed session after a counted amount is entered.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 50,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-002.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The session opens at 75 and its persisted +12 receipt yields expected cash 87; the entered count 82 results in the exact -5 shortage. Journal lines assert the shortage-account debit 5 and cash-account credit 5.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-002.calculation",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+        "selector": "closing a shift reconciles the counted amount against its ledger",
+        "reason": "The session opens at 75 and its persisted +12 receipt yields expected cash 87; the entered count 82 results in the exact -5 shortage. Journal lines assert the shortage-account debit 5 and cash-account credit 5.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 50,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-002.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independently queries SQLite for the closed session status/expected/count/difference, its original and reconciliation cash-ledger rows, reconciliation journal lines and final cash-location balance.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-002.physical_reads_writes",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+        "selector": "closing a shift reconciles the counted amount against its ledger",
+        "reason": "Independently queries SQLite for the closed session status/expected/count/difference, its original and reconciliation cash-ledger rows, reconciliation journal lines and final cash-location balance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 50,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-002.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The close action reconciles the session’s cash ledger to counted cash, posts the cash_reconciliation journal, writes a shortage ledger entry and adjusts the linked cash-location balance from 87 to 82.",
+      "case": {
+        "manager": "M01",
+        "head": "56cfa50002931409e226d6f42840d227f2b63759",
+        "requirement_id": "CSH-002.cross_module",
+        "witness_ref": "56cfa50002931409e226d6f42840d227f2b63759",
+        "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+        "selector": "closing a shift reconciles the counted amount against its ledger",
+        "reason": "The close action reconciles the session’s cash ledger to counted cash, posts the cash_reconciliation journal, writes a shortage ledger entry and adjusts the linked cash-location balance from 87 to 82.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 50,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-013.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Overlaps a counted-quantity edit with count approval and asserts the persisted counted value/variance, resulting warehouse stock, one adjustment, one journal and one approval audit under either accepted scheduling outcome.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "INV-013.concurrency",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_inventory_count_concurrency_test.dart",
+        "selector": "an accepted edit racing with approval is present in the approved quantity",
+        "reason": "Overlaps a counted-quantity edit with count approval and asserts the persisted counted value/variance, resulting warehouse stock, one adjustment, one journal and one approval audit under either accepted scheduling outcome.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 160,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-013.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Replays the same session/product/count/note intent and checks direct SQLite state retains one line with the requested quantity and note while the session stays open.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "INV-013.retry_idempotency",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_t01c_m02_w1_counted_quantity_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-013 replaying the same count intent keeps one line",
+        "reason": "Replays the same session/product/count/note intent and checks direct SQLite state retains one line with the requested quantity and note while the session stays open.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 73,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-013.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After persisting a completed manufacturing order, an actor with inventory-count permission but no manufacturing-management permission sees the explicit access-denied message and cannot see the order details.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "MFG-013.permissions",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_order_detail_test.dart",
+        "selector": "AUD-T01C-M02-W1-MFG-013 order details are gated by manufacturing access",
+        "reason": "After persisting a completed manufacturing order, an actor with inventory-count permission but no manufacturing-management permission sees the explicit access-denied message and cannot see the order details.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 138,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-012.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Cancels a counted open session, repeats cancellation, verifies the durable status remains cancelled, the counted line remains attributable, no count-adjustment movement is created, and the cancelled status survives a fresh store restart.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "INV-012.reversal",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+        "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+        "reason": "Cancels a counted open session, repeats cancellation, verifies the durable status remains cancelled, the counted line remains attributable, no count-adjustment movement is created, and the cancelled status survives a fresh store restart.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1012,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-081.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Completes the owning manufacturing order with an eligible zero-cost input batch and checks the repaired cost, resulting inventory balances, and completed-order sync event.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "AUX-081.normal",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+        "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+        "reason": "Completes the owning manufacturing order with an eligible zero-cost input batch and checks the repaired cost, resulting inventory balances, and completed-order sync event.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 150,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-081.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds the batch at zero cost while the catalog component cost is two, then verifies repair sets the persisted batch cost to two and the eligible quantity balance is reduced by manufacturing use.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "AUX-081.calculation",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+        "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+        "reason": "Seeds the batch at zero cost while the catalog component cost is two, then verifies repair sets the persisted batch cost to two and the eligible quantity balance is reduced by manufacturing use.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 150,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-081.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Directly reads the persisted batch cost, manufacturing order status, batch revaluation journal count, and SQLite-backed warehouse balances across failed and successful completion.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "AUX-081.physical_reads_writes",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+        "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+        "reason": "Directly reads the persisted batch cost, manufacturing order status, batch revaluation journal count, and SQLite-backed warehouse balances across failed and successful completion.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 150,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-081.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The manufacturing completion path updates the inventory batch cost and raw/finished warehouse stock, records one batch revaluation journal, and emits one manufacturing-order completion sync event.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "AUX-081.cross_module",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+        "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+        "reason": "The manufacturing completion path updates the inventory batch cost and raw/finished warehouse stock, records one batch revaluation journal, and emits one manufacturing-order completion sync event.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 150,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-081.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Overlaps two completions of the same order and checks the revaluation journal and order completion sync event are each singular while final inventory balances match one completion.",
+      "case": {
+        "manager": "M02",
+        "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "requirement_id": "AUX-081.concurrency",
+        "witness_ref": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+        "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+        "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+        "reason": "Overlaps two completions of the same order and checks the revaluation journal and order completion sync event are each singular while final inventory balances match one completion.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 150,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-031.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Starts two GoogleDriveBackupService.disconnect operations concurrently against one isolated settings store and independently reloads the durable settings. The test asserts both operations complete and the final backup, credentials, expiry, client/folder, and schedule invariants converge. It is authored only and remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "requirement_id": "SYS-031.concurrency",
+        "witness_ref": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_concurrency_test.dart",
+        "selector": "overlapping Drive disconnects converge on disabled unauthenticated state",
+        "reason": "Starts two GoogleDriveBackupService.disconnect operations concurrently against one isolated settings store and independently reloads the durable settings. The test asserts both operations complete and the final backup, credentials, expiry, client/folder, and schedule invariants converge. It is authored only and remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-016.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Uses an isolated host fixture and independently prepares a valid recovery key, enabled local backup, recent backup timestamp, and recent verification timestamp. It derives the expected aggregate from an independent Phase10HealthService result and verifies the readiness flag equals the conjunction of all six named checks. The test remains unrun/NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "requirement_id": "AUX-016.calculation",
+        "witness_ref": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_calculation_test.dart",
+        "selector": "recovery readiness aggregates independently prepared checks",
+        "reason": "Uses an isolated host fixture and independently prepares a valid recovery key, enabled local backup, recent backup timestamp, and recent verification timestamp. It derives the expected aggregate from an independent Phase10HealthService result and verifies the readiness flag equals the conjunction of all six named checks. The test remains unrun/NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-016.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness invokes DisasterRecoveryService.assessReadiness and independently runs Phase10HealthService, then asserts the receiving health report’s criticalCount determines the readiness healthGate before the aggregate is evaluated. This verifies the health-module integration used by recovery readiness; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "requirement_id": "AUX-016.cross_module",
+        "witness_ref": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_calculation_test.dart",
+        "selector": "recovery readiness aggregates independently prepared checks",
+        "reason": "The witness invokes DisasterRecoveryService.assessReadiness and independently runs Phase10HealthService, then asserts the receiving health report’s criticalCount determines the readiness healthGate before the aggregate is evaluated. This verifies the health-module integration used by recovery readiness; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-016.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness seeds the readiness timestamps in the fixture SQLite settings table, invokes the exact readiness operation, then independently queries SQLite for both stored key/value pairs and checks their corresponding recentBackup and recentRestoreDrill results. It records the physical read path and observed state without claiming any file backup or restore execution; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "requirement_id": "AUX-016.physical_reads_writes",
+        "witness_ref": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_persistence_test.dart",
+        "selector": "recovery readiness reads the persisted backup and drill markers",
+        "reason": "The witness seeds the readiness timestamps in the fixture SQLite settings table, invokes the exact readiness operation, then independently queries SQLite for both stored key/value pairs and checks their corresponding recentBackup and recentRestoreDrill results. It records the physical read path and observed state without claiming any file backup or restore execution; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-036.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test records one fixture technical log and one audit log, establishes baseline row counts, copies the owning Diagnostics report, then independently queries both SQLite tables. It checks each count increased by exactly one and the captured report's logCounts match those independent row counts. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "requirement_id": "AUX-036.calculation",
+        "witness_ref": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+        "test_path": "test/runtime_audit_t01c_m03_w1_diagnostics_report_calculation_test.dart",
+        "selector": "diagnostics report combines independently counted log rows",
+        "reason": "The test records one fixture technical log and one audit log, establishes baseline row counts, copies the owning Diagnostics report, then independently queries both SQLite tables. It checks each count increased by exactly one and the captured report's logCounts match those independent row counts. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 09; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -73566,6 +74034,110 @@
       "head": "20d27484dcc60e5ef6bd2f986506ae1c0c7c8a34",
       "line": 11,
       "sha256": "e7623975e587305fb648ee9adc568a7cb3c112917a334a36fa3fb388472a6726",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+      "selector": "cash history exposes reversal to a manager and hides it from a viewer",
+      "head": "56cfa50002931409e226d6f42840d227f2b63759",
+      "line": 61,
+      "sha256": "302196229ca3845fa2e08a1331cb6579c865bb804edbcf9d84991b2fea00f697",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+      "selector": "cash history reversal appends an exact opposite ledger and journal entry",
+      "head": "56cfa50002931409e226d6f42840d227f2b63759",
+      "line": 148,
+      "sha256": "302196229ca3845fa2e08a1331cb6579c865bb804edbcf9d84991b2fea00f697",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_cash_reversal_permissions_test.dart",
+      "selector": "cash reversal failure rolls back ledger journal and balance together",
+      "head": "56cfa50002931409e226d6f42840d227f2b63759",
+      "line": 266,
+      "sha256": "302196229ca3845fa2e08a1331cb6579c865bb804edbcf9d84991b2fea00f697",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "closing a shift reconciles the counted amount against its ledger",
+      "head": "56cfa50002931409e226d6f42840d227f2b63759",
+      "line": 50,
+      "sha256": "c12575eb752a8999a8da2349fbb98c1abb9b82e3529bb9f7aac55359b452d8a6",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_inventory_count_concurrency_test.dart",
+      "selector": "an accepted edit racing with approval is present in the approved quantity",
+      "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+      "line": 160,
+      "sha256": "ea6feec85a2d33cefbf71d32e03059b8631d6d869ae9fdc59c6a84a490983e43",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_counted_quantity_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-013 replaying the same count intent keeps one line",
+      "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+      "line": 73,
+      "sha256": "3197ce896cea77889d347a2daa10917037c335d54977bb1133e443761354f4f5",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_manufacturing_order_detail_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-013 order details are gated by manufacturing access",
+      "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+      "line": 138,
+      "sha256": "b72dacacf86699ff26b35f7eb104be779e04a279f311942d78bce939e2745162",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+      "line": 1012,
+      "sha256": "ea955d3637e74bf18b39827b2a84430f11374ad746ab93a1de7c17a279f7be52",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "head": "442248f57b78887f28db2c88cf872c24d2cb0e3e",
+      "line": 150,
+      "sha256": "709c1ffa521198bf6ced7b3bb4983bfd126be0cb0361103f1603fcf5e34cfa35",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_concurrency_test.dart",
+      "selector": "overlapping Drive disconnects converge on disabled unauthenticated state",
+      "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+      "line": 9,
+      "sha256": "0812063f1b780907d21a940932c60708dc3d9a19185116faf3fcd844955d36d6",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_calculation_test.dart",
+      "selector": "recovery readiness aggregates independently prepared checks",
+      "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+      "line": 12,
+      "sha256": "3db54e5ccf5f95e8ed149aa51a360eadc3bfbf903aac317ee3239f298c0b7349",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_persistence_test.dart",
+      "selector": "recovery readiness reads the persisted backup and drill markers",
+      "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+      "line": 11,
+      "sha256": "0b8d5883e955ff5c6a57999228f9f4f72dade6098dd0ab551efa35cdcfe66ead",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_diagnostics_report_calculation_test.dart",
+      "selector": "diagnostics report combines independently counted log rows",
+      "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
+      "line": 13,
+      "sha256": "c1e7b52366a1343f992aa6c7359db590978050d257a1c161112ae1669fd8f990",
       "is_accepted_support": true
     }
   ],

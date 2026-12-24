@@ -56,3 +56,7 @@
 - `AUX-012.normal` remains open: the owning background route calls `runDueBackup`, whose automatic path is guarded by a hard-coded local 2 AM threshold. A direct `createBackupNow` call does not establish the parent route, and no injectable clock seam exists in the current authorized scope. `AUX-012.permissions` has a separate static witness for the client guard. No application seam was changed.
 - The stale `CUS-003.sync` locator was a customer-create witness for a customer-delete requirement. A delete-path witness now independently reads the soft-deleted row and exact delete event payload; this repairs the witness conflict without changing execution status.
 - No new owner decision was inferred. Existing owner and implementation blockers remain as listed above.
+
+## عوائق متابعة المعماري 08
+
+`SAL-017.permissions` بقيت `MISSING`: مراجعة مسار `sales_page_cart_panel.dart` وجدت أن زر حذف سطر المسودة يستدعي `_removeCartItem(index)` دون إرفاق شرط إذن بالزر. لم يثبت وجود حد رفض عند الإجراء نفسه، وتغيير التطبيق خارج نطاق الجولة؛ يلزم إصلاح/قرار مالك قبل اعتماد شاهد صلاحيات. تبقى `SAL-017.invalid_boundary` جزئية: لم يظهر مدخل فهرس غير صالح يمكن للمستخدم الوصول إليه في المسار الحالي، ولا يكفي استدعاء الحالة الخاصة لإثبات حد سلوكي قابل للوصول. لا تتغير حالة أي من المفتاحين بهذه الملاحظة، وتستمر المراجعة على بقية المتطلبات.

@@ -10,22 +10,22 @@ The current central reconciliation is ready for publication on the handover bran
 
 | Mandatory requirement status | Count | Share |
 | --- | ---: | ---: |
-| `ACCEPTED_NOT_RUN` | 1,819 | 53.0630% |
-| `PARTIAL` | 850 | 24.80% |
-| `MISSING` | 714 | 20.83% |
+| `ACCEPTED_NOT_RUN` | 1,845 | 53.8215% |
+| `PARTIAL` | 830 | 24.21% |
+| `MISSING` | 708 | 20.65% |
 | `BLOCKED` | 45 | 1.31% |
 | **Total** | **3,428** | **100%** |
 
-There are **1,609 open mandatory pairs**. Static acceptance is not runtime success: every evidence item remains `NOT_RUN`. The 298 historical cells remain in scope, 0 are fully closed, and 515 historical planning links remain open.
+There are **1,583 open mandatory pairs**. Static acceptance is not runtime success: every evidence item remains `NOT_RUN`. The 298 historical cells remain in scope, 0 are fully closed, and 497 historical planning links remain open.
 
 ## Remaining work by manager group
 
 | Group | Accepted | Partial | Missing | Blocked | Open total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| M01 | 629 | 437 | 203 | 15 | 655 |
-| M02 | 682 | 321 | 86 | 18 | 425 |
-| M03 | 338 | 92 | 425 | 12 | 529 |
-| **Total** | **1819** | **850** | **714** | **45** | **1609** |
+| M01 | 641 | 426 | 202 | 15 | 643 |
+| M02 | 691 | 312 | 86 | 18 | 416 |
+| M03 | 343 | 92 | 420 | 12 | 524 |
+| **Total** | **1845** | **830** | **708** | **45** | **1583** |
 
 ## Active worker lanes
 
@@ -33,13 +33,13 @@ Three workers are active (`gpt-6-luna`, reasoning `high`) under direct Architect
 
 | Lane | Branch | Latest published commit | Open lane keys |
 | --- | --- | --- | ---: |
-| M01-W1 | `audit/t01c/next/m01/w1` | `686b69f364c2eacb10820b1c3a057d03d0a4347a` | 164 |
+| M01-W1 | `audit/t01c/next/m01/w1` | `56cfa50002931409e226d6f42840d227f2b63759` | 152 |
 | M01-W2 | `audit/t01c/next/m01/w2` | `5035bec549a6e298826db51e2c3aeb329a0d956c` | 249 |
 | M01-W3 | `audit/t01c/next/m01/w3` | `7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e` | 241 |
-| M02-W1 | `audit/t01c/next/m02/w1` | `193e54274289bb19837d59262581e8b9f1b57ee1` | 91 |
+| M02-W1 | `audit/t01c/next/m02/w1` | `442248f57b78887f28db2c88cf872c24d2cb0e3e` | 82 |
 | M02-W2 | `audit/t01c/next/m02/w2` | `161369537e134cf0dd5ac242b40b04ef81fd8658` | 169 |
 | M02-W3 | `audit/t01c/next/m02/w3` | `06509aeca1e1725ef71f36c1f4d1228ec439d30f` | 155 |
-| M03-W1 | `audit/t01c/next/m03/w1` | `20d27484dcc60e5ef6bd2f986506ae1c0c7c8a34` | 178 |
+| M03-W1 | `audit/t01c/next/m03/w1` | `c565c7c6d577dd63744f6145661b9c43f318f7eb` | 173 |
 | M03-W2 | `audit/t01c/next/m03/w2` | `804aa232fe46e14043c2e6f044dd986147fe75e7` | 178 |
 | M03-W3 | `audit/t01c/next/m03/w3` | `c78a70aab40f483d12ca35efeb64a04827e100c2` | 173 |
 
