@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "c7ad512d4eb1fff77e1fab2599f4dcf867a0dbe3",
+  "scope": "Current live ACC-017 reversal and sync source-gap review",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-017.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "source_reference": "lib/core/services/accounting_service_fixed_assets.dart:3-247; test/runtime_audit_w07_assets_reports_test.dart:164-212",
+      "verification_logic": "The existing indexed ACC-017 witness is an acquisition test: it creates a fixed asset and checks its active row and posted acquisition journal. Source review found the createFixedAsset path and depreciation processing, but no fixed-asset acquisition reversal operation or compensating-history assertion in the reviewed route/tests. This is a source-gap record, not evidence that reversal works.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No valid reversal witness or supported compensation route is present in the reviewed source/test path; this needs an owner decision or a scoped implementation plus direct evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-017.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "source_reference": "lib/core/services/accounting_service_fixed_assets.dart:3-247; lib/core/snapshot/unified_snapshot.dart:140-160; test/runtime_audit_w07_assets_reports_test.dart:164-212",
+      "verification_logic": "The existing acquisition test independently reads the fixed_assets row and posted journal but never exports a sync payload. The reviewed cash/accounting unified snapshot catalog lists accounting and cash collections but has no fixedAssets collection; the available create test therefore does not demonstrate a serialized fixed-asset event or receiving state. This is a source-gap record, not a sync claim.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No exact fixed-asset event payload, serialized collection, receiver state, or ACK witness was found in the indexed operation path; owner/source-scope confirmation is needed before defining the expected sync contract.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
