@@ -130,5 +130,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_permissions_test.dart",
     "selector": "M03 session without maintenance permission cannot reach technical log clear",
     "reason": "Applies an explicit session with no grants, verifies the owning Maintenance route disables its Diagnostics entry, confirms Diagnostics never mounts, and reads the seeded technical log row back unchanged."
+  },
+  {
+    "requirement_id": "AUX-041.restart",
+    "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_restart_test.dart",
+    "selector": "M03 cleared technical log stays absent after reopening the database",
+    "reason": "Clears a specifically seeded technical log through the Diagnostics UI, closes and reopens a file-backed SQLite store with a fresh fixture, then verifies the deleted technical row remains absent while the separate audit row remains persisted."
   }
 ]
