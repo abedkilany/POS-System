@@ -1,0 +1,37 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-BAR-004-concurrency-blocker-map",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "92ce530af0a5e6d276facaff34a7c4cfc15e2b69",
+  "bundle_summary": {
+    "component": "Concurrent individual barcode generation in product, unit, and purchase drafts",
+    "bundle_size": 1,
+    "current_status_counts": {"MISSING": 1},
+    "evidence_update": "mapped existing uniqueness source-contract checks and missing overlapping-draft observation",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "BAR-004.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_security_barcode_test.dart",
+        "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
+        "line": 434,
+        "line_start": 434,
+        "line_end": 455
+      },
+      "source_reference": [
+        "lib/features/products/products_page_methods_03.dart:85-105",
+        "lib/features/products/products_page_components_04.dart:15-32",
+        "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217"
+      ],
+      "verification_logic": "The existing source-contract test asserts the three generator routes consult current product or unit barcode values and avoid values found in those sets. It does not create overlapping drafts, coordinate concurrent generation, or assert distinct reservations at the receiving product/unit/purchase boundaries.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "The current witness checks only the source loop against values already visible when each generator runs. It does not establish synchronization or reservation between overlapping drafts, so keep MISSING pending a direct concurrent behavior witness.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
