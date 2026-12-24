@@ -4,9 +4,9 @@
   "base_commit": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
   "scope": "AUX-025, SYS-013, SYS-016, SYS-022, SYS-026, SYS-044, AUX-069, AUX-076, AUX-012",
   "summary": {
-    "pairs": 52,
+    "pairs": 44,
     "partial": 11,
-    "missing": 41,
+    "missing": 33,
     "blocked": 0,
     "new_claim_declarations": 10,
     "accepted_by_worker": 0,
@@ -531,94 +531,6 @@
       "proposed_status": "MISSING",
       "blocker": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
       "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-069.normal",
-      "axis": "normal",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-069.invalid_boundary",
-      "axis": "invalid_boundary",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-069.physical_reads_writes",
-      "axis": "physical_reads_writes",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-069.cross_module",
-      "axis": "cross_module",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-069.retry_idempotency",
-      "axis": "retry_idempotency",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-069.concurrency",
-      "axis": "concurrency",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-069.reversal",
-      "axis": "reversal",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Assert compensating values, links to the original operation and preservation of attributable history.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-069.restart",
-      "axis": "restart",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
-      "execution": "NOT_RUN"
     }
   ],
   "worker_delivery_history": {
@@ -790,9 +702,97 @@
         "proposed_status": "MISSING",
         "blocker": "Architect must inspect source and exact assertion scope. Candidate is not accepted; execution remains NOT_RUN.",
         "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-069.normal",
+        "axis": "normal",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-069.invalid_boundary",
+        "axis": "invalid_boundary",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-069.physical_reads_writes",
+        "axis": "physical_reads_writes",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-069.cross_module",
+        "axis": "cross_module",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-069.retry_idempotency",
+        "axis": "retry_idempotency",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-069.concurrency",
+        "axis": "concurrency",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-069.reversal",
+        "axis": "reversal",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Assert compensating values, links to the original operation and preservation of attributable history.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-069.restart",
+        "axis": "restart",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+        "execution": "NOT_RUN"
       }
     ],
-    "archive_note": "AUX-025.normal records the central accepted disposition; the AUX-076 rows are superseded by the current focused batch and remain preserved here as original worker delivery history. The AUX-012.invalid_boundary row is preserved here and superseded by the exact client-boundary behavior review. The AUX-069.failure_atomicity source-only mapping is superseded by its focused semantic review; its original delivery row is preserved."
+    "archive_note": "AUX-025.normal records the central accepted disposition; the AUX-076 rows are superseded by the current focused batch and remain preserved here as original worker delivery history. The AUX-012.invalid_boundary row is preserved here and superseded by the exact client-boundary behavior review. The AUX-069.failure_atomicity source-only mapping is superseded by its focused semantic review; its original delivery row is preserved. The remaining AUX-069 direct-pairing axes are superseded by the focused open-axis batch; original delivery rows remain archived."
   },
   "central_disposition_sync": [
     {
