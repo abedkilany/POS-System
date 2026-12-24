@@ -423,6 +423,18 @@
         "lib/core/services/local_database_service.dart:206-207"
       ],
       "status": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-003.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_logout_normal_test.dart",
+      "selector": "M02-W1 logout clears active local user and protected actions",
+      "reason": "Seeds a local session with sales permission and invokes logout; the returned operation leaves no active user and removes the session permission gate. The control-plane auth cache is cleared before setup, so no remote logout outcome is inferred.",
+      "source_refs": [
+        "lib/features/security/login_gate_page_methods_01.dart:95-544",
+        "lib/features/security/login_gate_page.dart:120-150",
+        "lib/data/app_store_identity_users_authentication.dart:219-237"
+      ],
+      "status": "NOT_RUN"
     }
   ],
   "blocked": [
