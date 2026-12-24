@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-SYS-005-restart-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of SYS-005 restart behavior. The local backup/import candidate is compared with the indexed Direct business-data recovery route and a fresh-instance persistence checkpoint.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-005.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/app_store_workflow_test_split_01.dart",
+        "selector": "online recovery keeps server identity when importing a backup",
+        "line_range": [156, 192]
+      },
+      "source_reference": "lib/features/settings/settings_page_backup.dart#L197-L215; lib/features/settings/settings_page_backup.dart#L394-L435",
+      "verification_logic": "The test initializes a fresh AppStore for online owner identity recovery, imports a backup JSON into that same in-memory store, and checks product/profile/identity getters. It does not close and reopen the store/database after the imported Direct business recovery, and it does not call recoverExistingStoreFromDirect/recoverStoreData.",
+      "proposed_status": "PARTIAL",
+      "blocker": "No fresh-instance persistence assertion follows the indexed Direct business-data recovery operation; the candidate is a local backup import path. Keep PARTIAL for Architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
