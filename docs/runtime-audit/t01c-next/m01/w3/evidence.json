@@ -72,5 +72,12 @@
     "selector": "concurrent cheque create retries do not duplicate the cheque number",
     "reason": "The test concurrently invokes AccountingService.createCheque twice with the same cheque number and matching cheque fields, then queries SQLite and asserts exactly one persisted cheque identity. This is scoped to the ACC-011 create-cheque retry idempotency pair.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "ACC-010.cross_module",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash location opening amount and payment account persist with linked accounts",
+    "reason": "The test invokes AccountingService.createPaymentAccount with the existing accounting account `acc_cash`, then independently reads the payment_accounts row and asserts that its account_id remains `acc_cash` and the requested default flag is stored. This is scoped to the payment-account to accounting-account link.",
+    "execution": "NOT_RUN"
   }
 ]
