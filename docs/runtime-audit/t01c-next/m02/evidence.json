@@ -623,6 +623,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
       "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
       "reason": "The count-session snapshot combines the tracked Catalog product identity with its selected Inventory warehouse balance and stores the expected five-unit opening quantity."
+    },
+    {
+      "requirement_id": "INV-013.reversal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_counted_quantity_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-013 reset counted line restores its snapshot",
+      "reason": "Resetting a temporary count restores the line to its original six-unit snapshot, clears counted actor/time/note values, and leaves the inventory balance unchanged."
     }
   ],
   "historical": [
