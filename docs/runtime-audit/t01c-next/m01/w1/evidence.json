@@ -378,6 +378,14 @@
       "line": 53,
       "reason": "Applies only accounting.view, exercises the Financial reports and exact Trial balance tab, and verifies a viewer without accounting.manage can access it; then removes the grant and asserts the AccountingPage denial state and absence of the report tab.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-001.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_physical_read_test.dart",
+      "selector": "trial balance reversed date interval has no period movement and keeps opening balances",
+      "line": 76,
+      "reason": "Seeds a balanced posted journal between the reversed endpoints and checks the exact report boundary behavior: neither period debit nor credit is included, while each account retains the seeded opening and closing balance computed before the supplied from-date.",
+      "execution": "NOT_RUN"
     }
   ]
 }
