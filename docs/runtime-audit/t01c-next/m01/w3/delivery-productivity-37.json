@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "79fa797de0cc9807b5e3373b20a06e255879a5f6",
+  "scope": "Current live CSH-001.failure_atomicity only",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-001.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/cash_phase6_test_registration_02.dart",
+        "selector": "failed funded shift opening rolls back the new session",
+        "line": 489
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_drawers.dart:103-163; test/cash_phase6_test_registration_02.dart:489-540",
+      "verification_logic": "The test seeds a drawer with 0 and funding vault with 10, then calls openCashDrawer for an opening amount 50. The implementation inserts the cash_drawer_sessions row inside a transaction before calling createCashTransfer, whose funding attempt fails for insufficient source funds. The test expects the operation to throw and independently queries the session table to assert no session remains.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The test demonstrates rollback of the newly inserted session, but does not independently compare source/destination balances, cash transfer rows, ledger/journal rows, or sync/observer effects after the failed nested funding transaction.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
