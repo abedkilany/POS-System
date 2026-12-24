@@ -60,6 +60,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "SAL-001.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_create_replay_test.dart",
+      "selector": "replaying sale creation persists two sales and applies both stock effects",
+      "line": 24,
+      "reason": "Invokes createSale twice with the same credit-sale customer and item intent. Direct SQLite reads assert two distinct sale records with the same $20 amount, two sale stock movements of negative two units and final stock of one from the seeded five units, documenting duplicate posting side effects on replay.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "SAL-002.normal",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
       "selector": "holding a sale cart persists its item and empties the active cart",
