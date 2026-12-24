@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/cash_operation_service.dart';
+import 'package:ventio/core/services/cash_reversal_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_page.dart';
@@ -140,6 +141,102 @@ void main() {
       expect(find.text('Reverse cash movement'), findsOneWidget);
       expect(find.widgetWithText(TextButton, 'Reverse'), findsNothing);
       expect(find.widgetWithText(TextButton, 'Close'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'cash history reversal appends an exact opposite ledger and journal entry',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final setup = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        final db = SqliteMigrationManager.database!;
+        final deviceId = ready.runtime.identity.deviceId;
+        final branchId = ready.runtime.identity.branchId;
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id, code, name, type, account_id, current_balance, created_at,
+             updated_at, store_id, branch_id, device_id)
+          VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 50, ?, ?, ?, ?, ?)
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-cash-reversal-run-location'),
+          const Variable<String>('M01-W1-CASH-REVERSAL-RUN'),
+          const Variable<String>('M01 W1 reversal run drawer'),
+          const Variable<String>('2042-03-06T10:00:00.000Z'),
+          const Variable<String>('2042-03-06T11:00:00.000Z'),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+        ]);
+        final deposit = await CashOperationService(
+          db,
+          authorization: TestBusinessSessionContext(),
+        ).deposit(
+          cashLocationId: 'm01-w1-cash-reversal-run-location',
+          amount: 12,
+          counterpartAccountId: 'acc_owner_capital',
+          createdBy: 'M01 W1 fixture actor',
+          deviceId: deviceId,
+          branchId: branchId,
+          storeId: ready.runtime.identity.storeId,
+          idempotencyKey: 'm01-w1-cash-history-reversal-run',
+        );
+        await _setCashHistoryActor(ready, canReverse: true);
+        return (store: ready, operationId: deposit.id);
+      }))!;
+
+      await _mountCashPage(tester, setup.store);
+      final oldMovements = find.text('All old cash movements');
+      await tester.ensureVisible(oldMovements);
+      await tester.tap(oldMovements);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final depositRow = find.text('Cash deposit');
+      expect(depositRow, findsOneWidget);
+      await tester.tap(depositRow);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(TextButton, 'Reverse'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('Reverse cash movement'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Reverse'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final db = SqliteMigrationManager.database!;
+      final operation = await db.customSelect(
+        'SELECT status, reversal_reason FROM cash_operations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(setup.operationId)],
+      ).getSingle();
+      expect(operation.read<String>('status'), 'reversed');
+      expect(operation.read<String>('reversal_reason'),
+          'Cash history reversal');
+      final movements = await db.customSelect(
+        "SELECT direction, amount, reversal_of_id FROM cash_ledger_transactions WHERE reference_id = ? AND deleted_at = '' ORDER BY reversal_of_id",
+        variables: <Variable<Object>>[Variable<String>(setup.operationId)],
+      ).get();
+      expect(movements, hasLength(2));
+      expect(movements.map((row) => row.read<String>('direction')).toSet(),
+          <String>{'in', 'out'});
+      expect(movements.every((row) => row.read<double>('amount') == 12),
+          isTrue);
+      expect(movements.where((row) => row.read<String>('reversal_of_id').isEmpty),
+          hasLength(1));
+      expect(movements.where((row) => row.read<String>('reversal_of_id').isNotEmpty),
+          hasLength(1));
+      final journal = await db.customSelect(
+        "SELECT status FROM journal_entries WHERE reference_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(setup.operationId)],
+      ).get();
+      expect(journal.map((row) => row.read<String>('status')).toSet(),
+          containsAll(<String>{'posted', 'reversed'}));
+      final location = await db.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-cash-reversal-run-location'),
+        ],
+      ).getSingle();
+      expect(location.read<double>('current_balance'), 50);
     },
   );
 }
