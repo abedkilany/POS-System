@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,9 +11,11 @@ import 'package:printing/src/interface.dart';
 import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/suppliers/suppliers_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/supplier.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -19,6 +23,9 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 
 class _StatementPrintObserver extends PrintingPlatform {
   bool called = false;
+  String? name;
+  PdfPageFormat? format;
+  final output = Completer<Uint8List>();
 
   @override
   Future<bool> layoutPdf(
@@ -33,6 +40,9 @@ class _StatementPrintObserver extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     called = true;
+    this.name = name;
+    this.format = format;
+    output.complete(await onLayout(format));
     return true;
   }
 
@@ -158,6 +168,99 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.byType(DateRangePickerDialog), findsNothing);
       expect(observer.called, isFalse);
+    },
+  );
+
+  testWidgets(
+    'supplier statement action prints the selected supplier ledger as a PDF',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final setup = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.catalog.addOrUpdateProduct(support.phase5Product(
+          id: 'm01-w1-statement-product',
+          code: 'M01-W1-STATEMENT',
+          name: 'M01 W1 statement product',
+          stock: 0,
+          price: 12,
+          cost: 5,
+        ));
+        const supplierId = 'm01-w1-statement-ledger-supplier';
+        await ready.commerce.addOrUpdateSupplier(
+          const Supplier(
+            id: supplierId,
+            name: 'M01 W1 statement ledger supplier',
+            phone: '555-0112',
+            address: 'Audit address',
+            notes: '',
+          ),
+        );
+        final purchase = await ready.commerce.createPurchase(
+          supplierId: supplierId,
+          supplierName: 'M01 W1 statement ledger supplier',
+          receiveNow: true,
+          paymentStatus: 'credit',
+          paymentMethod: 'Credit',
+          items: const <PurchaseItem>[
+            PurchaseItem(
+              productId: 'm01-w1-statement-product',
+              productName: 'M01 W1 statement product',
+              quantity: 2,
+              unitCost: 5,
+            ),
+          ],
+        );
+        await ready.accounting.refreshFromSqlite();
+        return (store: ready, supplierId: supplierId, purchaseId: purchase.id);
+      }))!;
+      final ledgerRows = setup.store.accounting.transactionsForAccount(
+        'supplier',
+        'm01-w1-statement-ledger-supplier',
+      );
+      expect(ledgerRows, hasLength(1));
+      expect(ledgerRows.single.credit, 10);
+      expect(ledgerRows.single.referenceId, setup.purchaseId);
+      final persistedLedger = await SqliteMigrationManager.database!.customSelect(
+        'SELECT account_type, account_id, reference_id, credit '
+        'FROM account_transactions WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(ledgerRows.single.id),
+        ],
+      ).getSingle();
+      expect(persistedLedger.read<String>('account_type'), 'supplier');
+      expect(persistedLedger.read<String>('account_id'), setup.supplierId);
+      expect(persistedLedger.read<String>('reference_id'), setup.purchaseId);
+      expect(persistedLedger.read<double>('credit'), 10);
+
+      await _setSupplierStatementActor(setup.store, canViewLedger: true);
+      final observer = _StatementPrintObserver();
+      final previousPlatform = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previousPlatform);
+      await tester.pumpWidget(
+        _wrapSupplierPage(SuppliersPage(store: setup.store)),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr =
+          AppLocalizations.of(tester.element(find.byType(SuppliersPage)));
+      final statement = find.byTooltip(tr.text('print_account_statement'));
+      expect(statement, findsOneWidget);
+      await tester.tap(statement);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.byType(DateRangePickerDialog), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Save'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final bytes = await tester.runAsync(
+        () => observer.output.future.timeout(const Duration(seconds: 10)),
+      );
+      expect(observer.called, isTrue);
+      expect(observer.name, 'account-statement-M01 W1 statement ledger supplier');
+      expect(observer.format?.width, PdfPageFormat.a4.width);
+      expect(observer.format?.height, PdfPageFormat.a4.height);
+      expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
     },
   );
 }
