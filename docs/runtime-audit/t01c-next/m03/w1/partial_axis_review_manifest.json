@@ -53,9 +53,9 @@
         ]
       },
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
-      "verification_logic": "Imports a saved backup after online owner identity recovery; asserts imported product/profile and preservation of server store, branch and host identity. It does not directly invoke recoverExistingStoreFromDirect, so retain PARTIAL.",
+      "verification_logic": "The test first calls store.security.recoverOnlineStoreOwnerIdentity, then calls recovered.recovery.importBackupJson. It asserts imported product/profile and retained server identity. It does not drive the indexed recoverExistingStore business-data-via-Direct branch (which dispatches to recoverStoreData for an existing host identity), so it is identity recovery plus local file import, not the indexed Direct business-data operation.",
       "proposed_status": "PARTIAL",
-      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "blocker": "No test in this witness drives recoverExistingStore with existing host identity through recoverStoreData/recoverExistingStoreFromDirect and asserts the Direct business-data result. Keep PARTIAL.",
       "execution": "NOT_RUN"
     },
     {
