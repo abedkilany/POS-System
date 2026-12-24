@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-AUX-021-normal-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "3203fa27ed25819860466ad6a2f73903ab274c2b",
+  "scope": "Independent review of the subscriber-edit success witness, connecting the owning page save path to its API service behavior.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "candidate_for_architect_acceptance": 1,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-021.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_control_plane_subscriber_service_test.dart",
+        "selector": "subscriber admin service sends the normalized update and returns success",
+        "line_range": [87, 155]
+      },
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L320-L369; lib/core/services/account_auth_service.dart#L587-L625",
+      "verification_logic": "The owning page save callback normalizes username/store fields, obtains the platform token, and calls _service.updateAdminSubscriber with the subscriber and edited fields. The behavior test exercises that same service method with a mock 200 response, asserts result.ok, PATCH /api/admin/subscribers, normalized Bearer authorization, and the exact normalized payload including plan, account status, device limit, Direct sync flag, and trial end. The test does not mount the page or verify its visible success message/row refresh, but the service result and route request are independently asserted against the source-linked consumer call.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "blocker": "Architect should confirm whether the exact service request/response witness plus the source-linked page callback proves the indexed normal operation without a mounted UI assertion. Current central status remains MISSING pending Architect disposition.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
