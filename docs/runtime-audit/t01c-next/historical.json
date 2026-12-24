@@ -10873,7 +10873,11 @@
         "AUX-013.retry_idempotency"
       ]
     },
-    "architect_disposition": "PRESERVED_OWNER_PARTIAL"
+    "architect_disposition": "PARTIAL_WITH_ADDITIONAL_STATIC_SUPPORT",
+    "architect_reason": "The existing owner-authorized partial disposition is preserved. The verified checkpoint witness confirms the artifact and its verification metadata survive a file-backed database reopen. It supports only checkpoint creation and durable persistence; it does not establish artifact deletion, same-operation restoration, runtime execution, or full historical resolution.",
+    "related_accepted_keys": [
+      "AUX-013.restart"
+    ]
   },
   {
     "id": "AUX-019.R",
