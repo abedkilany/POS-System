@@ -70374,6 +70374,150 @@
         "line": 210,
         "execution": "NOT_RUN"
       }
+    },
+    "CUS-004.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Performs the indexed customer-account receipt through the AppStore payment path, then independently reads the durable voucher row and its exact `paymentReceived` account_transactions receiving-state row by voucher reference, including customer, amount, unallocated amount and pending sync statuses.",
+      "case": {
+        "manager": "M01",
+        "head": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+        "requirement_id": "CUS-004.sync",
+        "witness_ref": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_sync_test.dart",
+        "selector": "unallocated customer receipt persists its amount and pending sync state",
+        "reason": "Performs the indexed customer-account receipt through the AppStore payment path, then independently reads the durable voucher row and its exact `paymentReceived` account_transactions receiving-state row by voucher reference, including customer, amount, unallocated amount and pending sync statuses.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 35,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-001.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates one posted period journal entry, independently reads its durable journal_entries/journal_lines rows and exact debit/credit, then verifies the trial balance report returns matching account totals and equal period sums.",
+      "case": {
+        "manager": "M01",
+        "head": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+        "requirement_id": "RPT-001.physical_reads_writes",
+        "witness_ref": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_physical_read_test.dart",
+        "selector": "trial balance reads the persisted period journal entry and its lines",
+        "reason": "Creates one posted period journal entry, independently reads its durable journal_entries/journal_lines rows and exact debit/credit, then verifies the trial balance report returns matching account totals and equal period sums.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-001.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies only accounting.view, exercises the Financial reports and exact Trial balance tab, and verifies a viewer without accounting.manage can access it; then removes the grant and asserts the AccountingPage denial state and absence of the report tab.",
+      "case": {
+        "manager": "M01",
+        "head": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+        "requirement_id": "RPT-001.permissions",
+        "witness_ref": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_permissions_test.dart",
+        "selector": "accounting view grant opens trial balance and a denied actor cannot access it",
+        "reason": "Applies only accounting.view, exercises the Financial reports and exact Trial balance tab, and verifies a viewer without accounting.manage can access it; then removes the grant and asserts the AccountingPage denial state and absence of the report tab.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 53,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-013.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Records a four-unit count against the known six-unit snapshot and verifies the open line stores the counted quantity, operator, note and timestamp.",
+      "case": {
+        "manager": "M02",
+        "head": "53c23e4ecdb9869a41cc6644ac3429dfa8cf8a18",
+        "requirement_id": "INV-013.normal",
+        "witness_ref": "53c23e4ecdb9869a41cc6644ac3429dfa8cf8a18",
+        "test_path": "test/runtime_audit_t01c_m02_w1_counted_quantity_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-013 counted quantity updates its open count line",
+        "reason": "Records a four-unit count against the known six-unit snapshot and verifies the open line stores the counted quantity, operator, note and timestamp.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-012.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After one count is open, a second create request throws StateError; the test verifies both the in-memory session and direct SQLite open-row identity remain unchanged.",
+      "case": {
+        "manager": "M02",
+        "head": "53c23e4ecdb9869a41cc6644ac3429dfa8cf8a18",
+        "requirement_id": "INV-012.invalid_boundary",
+        "witness_ref": "53c23e4ecdb9869a41cc6644ac3429dfa8cf8a18",
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_single_open_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-012 second open count session is rejected",
+        "reason": "After one count is open, a second create request throws StateError; the test verifies both the in-memory session and direct SQLite open-row identity remain unchanged.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-030.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The source-contract witness checks that the Settings page exposes its backup section only when the session has backupExport, backupRestore, or backupManage, and that the Google Drive backup card is inside the guarded backup section. This covers section-level authorization only; runtime execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "dc0f687b035a31cc688f77b16c88ca7dabcf2a1e",
+        "requirement_id": "SYS-030.permissions",
+        "witness_ref": "dc0f687b035a31cc688f77b16c88ca7dabcf2a1e",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
+        "selector": "Google Drive backup settings require an authorized backup section",
+        "reason": "The source-contract witness checks that the Settings page exposes its backup section only when the session has backupExport, backupRestore, or backupManage, and that the Google Drive backup card is inside the guarded backup section. This covers section-level authorization only; runtime execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 6,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-036.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies a session with maintenance.view only and pumps MaintenancePage; the exact Diagnostics route action is disabled, so the actor cannot open the technical/audit diagnostics view. This covers the parent route authorization boundary only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "dc0f687b035a31cc688f77b16c88ca7dabcf2a1e",
+        "requirement_id": "AUX-036.permissions",
+        "witness_ref": "dc0f687b035a31cc688f77b16c88ca7dabcf2a1e",
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+        "selector": "maintenance viewer cannot open technical diagnostics",
+        "reason": "Applies a session with maintenance.view only and pumps MaintenancePage; the exact Diagnostics route action is disabled, so the actor cannot open the technical/audit diagnostics view. This covers the parent route authorization boundary only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 46,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-001.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds a balanced posted journal between the reversed endpoints and checks the exact report boundary behavior: neither period debit nor credit is included, while each account retains the seeded opening and closing balance computed before the supplied from-date.",
+      "case": {
+        "manager": "M01",
+        "head": "2181db7ce81fc2f9516855604d20541063e93ef5",
+        "requirement_id": "RPT-001.invalid_boundary",
+        "witness_ref": "2181db7ce81fc2f9516855604d20541063e93ef5",
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_physical_read_test.dart",
+        "selector": "trial balance reversed date interval has no period movement and keeps opening balances",
+        "reason": "Seeds a balanced posted journal between the reversed endpoints and checks the exact report boundary behavior: neither period debit nor credit is included, while each account retains the seeded opening and closing balance computed before the supplied from-date.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 04; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 76,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -72142,6 +72286,70 @@
       "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
       "line": 17,
       "sha256": "6f87b93bfb41670c5c8d1d2b84d7430e441dfb40c3b01194dbc97f48e726f1e3",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_sync_test.dart",
+      "selector": "unallocated customer receipt persists its amount and pending sync state",
+      "head": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+      "line": 35,
+      "sha256": "53f25a2d786af6d3fb56530a780e2d870e257a2748cf6fd05cf00447edac60c0",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_trial_balance_physical_read_test.dart",
+      "selector": "trial balance reads the persisted period journal entry and its lines",
+      "head": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+      "line": 19,
+      "sha256": "e21274c69f1bf4ca1995ac229b4ab04173ae75ec94f1f6d5cbaf6f6ec360f41b",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_trial_balance_permissions_test.dart",
+      "selector": "accounting view grant opens trial balance and a denied actor cannot access it",
+      "head": "d337435a18a238cdf1dc1ca425a360e299dc1c89",
+      "line": 53,
+      "sha256": "91b1c7d70a339497a62a9dd3a5210932aab6adb311b591e73c71819b42b70df3",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_counted_quantity_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-013 counted quantity updates its open count line",
+      "head": "53c23e4ecdb9869a41cc6644ac3429dfa8cf8a18",
+      "line": 13,
+      "sha256": "0c1c16b7d71d0e013cb132384fb6f69beeb9511d2280c4cf22a06e672aae4518",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_inventory_count_single_open_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-012 second open count session is rejected",
+      "head": "53c23e4ecdb9869a41cc6644ac3429dfa8cf8a18",
+      "line": 15,
+      "sha256": "b01ab588ffdad21dad698ccf3fd0afb8c9a528b570edf7c0e3fe560daec5a01c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
+      "selector": "Google Drive backup settings require an authorized backup section",
+      "head": "dc0f687b035a31cc688f77b16c88ca7dabcf2a1e",
+      "line": 6,
+      "sha256": "ea029ec2f4260e6dcfd603c5c752a0d306410ab28b01f6f23d230793316a55f5",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+      "selector": "maintenance viewer cannot open technical diagnostics",
+      "head": "dc0f687b035a31cc688f77b16c88ca7dabcf2a1e",
+      "line": 46,
+      "sha256": "c439db8d0a744b508330976d669bda76720abfcd7224710c17f2f7e8f758d18e",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_trial_balance_physical_read_test.dart",
+      "selector": "trial balance reversed date interval has no period movement and keeps opening balances",
+      "head": "2181db7ce81fc2f9516855604d20541063e93ef5",
+      "line": 76,
+      "sha256": "e21274c69f1bf4ca1995ac229b4ab04173ae75ec94f1f6d5cbaf6f6ec360f41b",
       "is_accepted_support": true
     }
   ],
