@@ -1,0 +1,121 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-INV-012",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+  "bundle_summary": {
+    "component": "Create inventory count session",
+    "bundle_size": 5,
+    "current_status_counts": {
+      "PARTIAL": 5
+    },
+    "evidence_update": "existing exact session witnesses inventoried with axis-specific limits",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "INV-012.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
+        "lines": [
+          49,
+          59
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_inventory.dart:16-64",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
+        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
+      ],
+      "verification_logic": "Uses the selected warehouse and a fixture stock quantity 5, then checks the session names, line identity, and persisted opening quantity visible in the returned session.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "test confirms the owning AppStore operation; no route reachability beyond that indexed operation is claimed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "INV-012.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
+        "lines": [
+          61,
+          88
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_inventory.dart:16-64",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
+        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
+      ],
+      "verification_logic": "Independently queries SQLite inventory_counts and inventory_count_lines by session/product ID; verifies warehouse, status, notes, product identity, opening snapshot 5, and null counted_qty.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Direct read checks exact rows after the write, but it does not inject a persistence failure or reopen the database.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "INV-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_single_open_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-012 second open count session is rejected",
+        "lines": [
+          30,
+          59
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_inventory.dart:16-64",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
+        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
+      ],
+      "verification_logic": "Creates one open session, retries session creation while it remains open, expects StateError, and verifies both in-memory and SQLite open-session sets still contain only the original ID. This is duplicate-create rejection evidence, not an accepted idempotency contract.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The test is sequential. It does not exercise overlapping retries or establish a stable request identity.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "INV-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "source_reference": [
+        "lib/data/app_store_inventory.dart:16-64",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
+        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
+      ],
+      "verification_logic": "No scoped witness tests two overlapping createInventoryCountSession calls. The existing count concurrency test concerns concurrent approval/edit operations on an already-created session, so it is not mapped to this creation-axis key.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Source checks _activeInventoryCountSession before awaiting per-product SQLite stock reads and appends the session only after those awaits, so concurrent creates may pass the same guard. Keep concurrency unresolved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "INV-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+        "selector": "AUD-T01C-W12-001 count session snapshots only persisted warehouse stock",
+        "lines": [
+          79,
+          123
+        ]
+      },
+      "source_reference": [
+        "lib/data/app_store_inventory.dart:16-64",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
+        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
+      ],
+      "verification_logic": "The permission-denied path throws before any count row is written; the allowed path then creates and reads back its session and stock snapshot. This covers authorization refusal and successful persistence, not an injected failure during the durable write.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "No exact injected persistence-failure witness is present; keep the pair partial pending durable/in-memory rollback evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
