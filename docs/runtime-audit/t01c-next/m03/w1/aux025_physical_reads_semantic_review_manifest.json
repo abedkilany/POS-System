@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-AUX-025-physical-reads-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of AUX-025 physical reads/writes, distinct from its cross-module review. The existing witness has independent SQLite observations, but its initiating operation is a lower-level applier call rather than the automatic Direct controller.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-025.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_entity_families_test.dart",
+        "selector": "authoritative replay stores batch, transfer, and accounting delta rows",
+        "line_range": [137, 286]
+      },
+      "source_reference": "lib/core/sync_unified/unified_auto_sync_controller.dart#L470-L494; lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L533; lib/core/services/sqlite_sync_state_service_methods_02.dart#L599-L599",
+      "verification_logic": "The test directly applies remote SyncChange fixtures through SqliteSyncStateService.applyAuthoritativeSyncChangesToSqliteTransaction, then uses separate SQL SELECT statements to read inventory_batches, warehouse_transfer_orders, accounting_settings, and sync_changes. This is a strong independent persisted-state observation for that applier. AUX-025 is automatic Direct synchronization: the controller _tick invokes DirectEngine.syncNow, which runs unified orchestration. The test does not drive that controller/engine path, so the exact indexed initiation remains unproven.",
+      "proposed_status": "PARTIAL",
+      "blocker": "No current W1 witness drives the automatic Direct controller through syncNow and reads the resulting persisted values. Keep PARTIAL for Architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
