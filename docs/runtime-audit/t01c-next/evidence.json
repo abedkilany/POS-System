@@ -71850,6 +71850,384 @@
         "line": 13,
         "execution": "NOT_RUN"
       }
+    },
+    "CSH-002.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Replays closeCashDrawer with the same closed session after the UI close and confirms it rejects the replay with StateError; subsequent exact session, ledger, reconciliation journal and location queries still show one close/reconciliation outcome.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "CSH-002.retry_idempotency",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+        "selector": "closing a shift reconciles the counted amount against its ledger",
+        "reason": "Replays closeCashDrawer with the same closed session after the UI close and confirms it rejects the replay with StateError; subsequent exact session, ledger, reconciliation journal and location queries still show one close/reconciliation outcome.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 52,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-002.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Injects a SQLite abort on the final open-to-closed session update after the shortage reconciliation is prepared, then verifies rollback preserves the open session’s prior values, the single original +12 receipt, zero reconciliation journal rows and the unchanged $87 location balance.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "CSH-002.failure_atomicity",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+        "selector": "shift close failure rolls back reconciliation and location writes",
+        "reason": "Injects a SQLite abort on the final open-to-closed session update after the shortage reconciliation is prepared, then verifies rollback preserves the open session’s prior values, the single original +12 receipt, zero reconciliation journal rows and the unchanged $87 location balance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 234,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-002.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After closing the shift and disposing the original store/SQLite connection, reopens the validated database, initializes a fresh AppStore and verifies the same session ID, closed status, expected87/count82/difference-5 survive the restart.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "CSH-002.restart",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+        "selector": "closing a shift reconciles the counted amount against its ledger",
+        "reason": "After closing the shift and disposing the original store/SQLite connection, reopens the validated database, initializes a fresh AppStore and verifies the same session ID, closed status, expected87/count82/difference-5 survive the restart.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 52,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-006.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds one supplier and applies suppliers.view plus suppliers.ledger.view to the authorized actor; the supplier’s exact account-statement print action is enabled. Removing suppliers.ledger.view leaves supplier browsing available but disables that same statement action.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "SUP-006.permissions",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+        "selector": "supplier ledger grant enables statement print and view-only actor cannot use it",
+        "reason": "Seeds one supplier and applies suppliers.view plus suppliers.ledger.view to the authorized actor; the supplier’s exact account-statement print action is enabled. Removing suppliers.ledger.view leaves supplier browsing available but disables that same statement action.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 97,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-006.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Invokes the exact supplier statement action, observes the date-range picker, cancels it and verifies the picker closes before the intercepted print platform receives any layout/output call.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "SUP-006.invalid_boundary",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+        "selector": "cancelling the supplier statement date range produces no print output",
+        "reason": "Invokes the exact supplier statement action, observes the date-range picker, cancels it and verifies the picker closes before the intercepted print platform receives any layout/output call.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 137,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-006.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the supplier’s exact account-statement action through the selected date-range save into the print platform, then observes the supplier-specific output name, A4 format and PDF header.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "SUP-006.normal",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+        "selector": "supplier statement action prints the selected supplier ledger as a PDF",
+        "reason": "Drives the supplier’s exact account-statement action through the selected date-range save into the print platform, then observes the supplier-specific output name, A4 format and PDF header.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 180,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-006.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independently queries SQLite for the exact supplier account transaction persisted from a received credit purchase, asserting supplier identity, purchase reference and $10 credit before the statement action.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "SUP-006.physical_reads_writes",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+        "selector": "supplier statement action prints the selected supplier ledger as a PDF",
+        "reason": "Independently queries SQLite for the exact supplier account transaction persisted from a received credit purchase, asserting supplier identity, purchase reference and $10 credit before the statement action.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 180,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-006.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates a received supplier purchase, verifies its exact supplier account ledger row in SQLite and the application ledger projection, then drives that supplier identity through the statement PDF action.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "SUP-006.cross_module",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+        "selector": "supplier statement action prints the selected supplier ledger as a PDF",
+        "reason": "Creates a received supplier purchase, verifies its exact supplier account ledger row in SQLite and the application ledger projection, then drives that supplier identity through the statement PDF action.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 180,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-006.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Replays the same supplier statement action and date range after the first captured PDF; the output observer receives a second supplier-named PDF layout with a valid PDF header, making the repeated external-print side effect observable.",
+      "case": {
+        "manager": "M01",
+        "head": "1a71d14a03ed4677316f156503085fafc7840484",
+        "requirement_id": "SUP-006.retry_idempotency",
+        "witness_ref": "1a71d14a03ed4677316f156503085fafc7840484",
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+        "selector": "supplier statement action prints the selected supplier ledger as a PDF",
+        "reason": "Replays the same supplier statement action and date range after the first captured PDF; the output observer receives a second supplier-named PDF layout with a valid PDF header, making the repeated external-print side effect observable.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 180,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-032.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the warehouse transfer draft UI, selects the six-unit case, and verifies quantity two and one produce the displayed 12-unit and six-unit totals while the draft remains local.",
+      "case": {
+        "manager": "M02",
+        "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "requirement_id": "INV-032.normal",
+        "witness_ref": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+        "reason": "Drives the warehouse transfer draft UI, selects the six-unit case, and verifies quantity two and one produce the displayed 12-unit and six-unit totals while the draft remains local.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-026.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Overlaps two real history-row Print actions behind a held PrintingPlatform boundary, verifies both selected-order callbacks produce PDFs, and directly checks the transfer row and stock-movement count remain unchanged.",
+      "case": {
+        "manager": "M02",
+        "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "requirement_id": "INV-026.concurrency",
+        "witness_ref": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-026 concurrent transfer prints preserve one order",
+        "reason": "Overlaps two real history-row Print actions behind a held PrintingPlatform boundary, verifies both selected-order callbacks produce PDFs, and directly checks the transfer row and stock-movement count remain unchanged.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 257,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-004.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Replays the same category item under its stable ID, reads SQLite-backed catalog state to verify exactly one row retains the requested ID/name/code and checks the complete create-then-update sync event sequence.",
+      "case": {
+        "manager": "M02",
+        "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "requirement_id": "PRD-004.retry_idempotency",
+        "witness_ref": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
+        "selector": "M02-W1 stable category and unit replay keeps one persisted row",
+        "reason": "Replays the same category item under its stable ID, reads SQLite-backed catalog state to verify exactly one row retains the requested ID/name/code and checks the complete create-then-update sync event sequence.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-010.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Replays the same unit item under its stable ID, reads SQLite-backed catalog state to verify exactly one row retains the requested ID/name/code and checks the complete create-then-update sync event sequence.",
+      "case": {
+        "manager": "M02",
+        "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "requirement_id": "PRD-010.retry_idempotency",
+        "witness_ref": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "test_path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
+        "selector": "M02-W1 stable category and unit replay keeps one persisted row",
+        "reason": "Replays the same unit item under its stable ID, reads SQLite-backed catalog state to verify exactly one row retains the requested ID/name/code and checks the complete create-then-update sync event sequence.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-003.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the actual Add Branch dialog with a blank name, verifies the dialog remains open, and compares both cached branches and the persisted store profile with their pre-attempt snapshots.",
+      "case": {
+        "manager": "M02",
+        "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "requirement_id": "SET-003.invalid_boundary",
+        "witness_ref": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "test_path": "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart",
+        "selector": "M02-W1 blank branch name leaves Settings profile unchanged",
+        "reason": "Drives the actual Add Branch dialog with a blank name, verifies the dialog remains open, and compares both cached branches and the persisted store profile with their pre-attempt snapshots.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 45,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-003.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates a branch through the Settings UI and verifies the same name/code in cached StoreProfile, persisted profile JSON, and the store-profile sync payload.",
+      "case": {
+        "manager": "M02",
+        "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "requirement_id": "SET-003.cross_module",
+        "witness_ref": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "test_path": "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart",
+        "selector": "M02-W1 Settings branch create reaches profile and sync payload",
+        "reason": "Creates a branch through the Settings UI and verifies the same name/code in cached StoreProfile, persisted profile JSON, and the store-profile sync payload.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 91,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-003.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Overlaps two store-profile writes where one carries an organization branch and asserts the durable winner is one complete prebuilt profile snapshot, without hybrid fields from the competing branchless edit.",
+      "case": {
+        "manager": "M02",
+        "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "requirement_id": "SET-003.concurrency",
+        "witness_ref": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+        "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+        "selector": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+        "reason": "Overlaps two store-profile writes where one carries an organization branch and asserts the durable winner is one complete prebuilt profile snapshot, without hybrid fields from the competing branchless edit.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 492,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-044.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test invokes the indexed DiagnosticsPage Save startup report action into an isolated support directory, closes the first fixture and its durable SQLite file, opens a fresh app fixture on the same database file, then independently verifies the report file still exists with byte-for-byte identical content and the store identity survived reopen. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "requirement_id": "AUX-044.restart",
+        "witness_ref": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "test_path": "test/runtime_audit_t01c_m03_w1_startup_report_file_behavior_test.dart",
+        "selector": "saved startup report remains readable after app and database reopen",
+        "reason": "The test invokes the indexed DiagnosticsPage Save startup report action into an isolated support directory, closes the first fixture and its durable SQLite file, opens a fresh app fixture on the same database file, then independently verifies the report file still exists with byte-for-byte identical content and the store identity survived reopen. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 40,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-037.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget test seeds technical and audit records, applies a search that matches neither, invokes the indexed Copy diagnostics report action, and captures the clipboard JSON. It asserts the operation completes with empty technicalLogs and auditLogs arrays for the no-match boundary. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "requirement_id": "AUX-037.invalid_boundary",
+        "witness_ref": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "test_path": "test/runtime_audit_t01c_m03_w1_diagnostics_report_calculation_test.dart",
+        "selector": "copy diagnostics report handles a no-match filter",
+        "reason": "The widget test seeds technical and audit records, applies a search that matches neither, invokes the indexed Copy diagnostics report action, and captures the clipboard JSON. It asserts the operation completes with empty technicalLogs and auditLogs arrays for the no-match boundary. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 82,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-055.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget test changes a fixture product row directly in SQLite, activates the MainShell refresh action, and verifies the still-mounted AppStore catalog receives the changed product name. The operation reaches an observable in-place refresh result; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "requirement_id": "AUX-055.normal",
+        "witness_ref": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+        "selector": "main shell refresh reloads externally changed store data",
+        "reason": "The widget test changes a fixture product row directly in SQLite, activates the MainShell refresh action, and verifies the still-mounted AppStore catalog receives the changed product name. The operation reaches an observable in-place refresh result; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-055.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test writes a known product value to the fixture SQLite table, invokes the owning refresh action, and independently queries the exact persisted product row alongside the refreshed AppStore catalog value. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "requirement_id": "AUX-055.physical_reads_writes",
+        "witness_ref": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+        "selector": "main shell refresh reloads externally changed store data",
+        "reason": "The test writes a known product value to the fixture SQLite table, invokes the owning refresh action, and independently queries the exact persisted product row alongside the refreshed AppStore catalog value. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-055.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test applies a session with products.view only, then invokes the MainShell refresh action and verifies the refreshed product is visible in the mounted catalog. It witnesses the restricted read-only actor's authorized refresh path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "requirement_id": "AUX-055.permissions",
+        "witness_ref": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+        "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+        "selector": "products viewer can refresh changed store data",
+        "reason": "The test applies a session with products.view only, then invokes the MainShell refresh action and verifies the refreshed product is visible in the mounted catalog. It witnesses the restricted read-only actor's authorized refresh path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 10; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 54,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -74138,6 +74516,126 @@
       "head": "c565c7c6d577dd63744f6145661b9c43f318f7eb",
       "line": 13,
       "sha256": "c1e7b52366a1343f992aa6c7359db590978050d257a1c161112ae1669fd8f990",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "closing a shift reconciles the counted amount against its ledger",
+      "head": "1a71d14a03ed4677316f156503085fafc7840484",
+      "line": 52,
+      "sha256": "59d012f6fbe42f62e9c5f7e14af6500df72a7562a35cbc6d11a5d8fe4c963259",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "shift close failure rolls back reconciliation and location writes",
+      "head": "1a71d14a03ed4677316f156503085fafc7840484",
+      "line": 234,
+      "sha256": "59d012f6fbe42f62e9c5f7e14af6500df72a7562a35cbc6d11a5d8fe4c963259",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+      "selector": "supplier ledger grant enables statement print and view-only actor cannot use it",
+      "head": "1a71d14a03ed4677316f156503085fafc7840484",
+      "line": 97,
+      "sha256": "4a5f5246fd720a9a78d3400fd1b11213f80abe8c54ee808686efcf2335fc5a3c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+      "selector": "cancelling the supplier statement date range produces no print output",
+      "head": "1a71d14a03ed4677316f156503085fafc7840484",
+      "line": 137,
+      "sha256": "4a5f5246fd720a9a78d3400fd1b11213f80abe8c54ee808686efcf2335fc5a3c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+      "selector": "supplier statement action prints the selected supplier ledger as a PDF",
+      "head": "1a71d14a03ed4677316f156503085fafc7840484",
+      "line": 180,
+      "sha256": "4a5f5246fd720a9a78d3400fd1b11213f80abe8c54ee808686efcf2335fc5a3c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+      "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+      "line": 32,
+      "sha256": "22820cf81d037e4a81046aa9538345e2597bc5ee2b33e9f08838c6a3357daa83",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_order_print_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-026 concurrent transfer prints preserve one order",
+      "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+      "line": 257,
+      "sha256": "503eab631e9f3edf4aafdb0f0700bb7d53bf6684879afcb18f2a512849332989",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
+      "selector": "M02-W1 stable category and unit replay keeps one persisted row",
+      "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+      "line": 15,
+      "sha256": "ab42d7400544c2146998ffc85fd7514e848d5feedbf7fe1adcc1b55ae236b439",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart",
+      "selector": "M02-W1 blank branch name leaves Settings profile unchanged",
+      "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+      "line": 45,
+      "sha256": "ed6ea09764b5366be5fae6ef4faccd8c4c943144b64e57e55b6eacd2ee313c6d",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart",
+      "selector": "M02-W1 Settings branch create reaches profile and sync payload",
+      "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+      "line": 91,
+      "sha256": "ed6ea09764b5366be5fae6ef4faccd8c4c943144b64e57e55b6eacd2ee313c6d",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "head": "46cbafdd33c9b49d7e5959467f04c96afdcc7611",
+      "line": 492,
+      "sha256": "608715e4badae6f405aac4238ddff834d1f02e1c785ff622d7d23d9d8482539f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_startup_report_file_behavior_test.dart",
+      "selector": "saved startup report remains readable after app and database reopen",
+      "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+      "line": 40,
+      "sha256": "b58f18d73226e7894b68ea28f6994f110d51f77f9eaf02950603b1a4a45b2aad",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_diagnostics_report_calculation_test.dart",
+      "selector": "copy diagnostics report handles a no-match filter",
+      "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+      "line": 82,
+      "sha256": "f72e4f87e039b8c88fb2963cdbc9579f477755785ad206ea2ab103a3553becbc",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+      "selector": "main shell refresh reloads externally changed store data",
+      "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+      "line": 12,
+      "sha256": "c3962ff702c0472eb006231917d1f6d9c63dec5d0cdf6e4c37418422971c25bc",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+      "selector": "products viewer can refresh changed store data",
+      "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
+      "line": 54,
+      "sha256": "c3962ff702c0472eb006231917d1f6d9c63dec5d0cdf6e4c37418422971c25bc",
       "is_accepted_support": true
     }
   ],
