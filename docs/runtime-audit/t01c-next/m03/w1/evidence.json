@@ -257,6 +257,18 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_data_consent_failure_test.dart",
       "selector": "failed consent persistence rolls back the visible switch",
       "reason": "The test injects a failure at the SharedPreferences write boundary while activating the consent switch. It verifies the UI rolls back to false, reports the failure, and leaves no consent key persisted. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-044.normal",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "LAN Host revocation triggers an isolated client reset and ACK",
+      "reason": "An isolated loopback Host returns the indexed wipe_required response to the client pull action. The test observes the failure result, exact device-wipe ACK identity payload, cleared local-store data, regenerated device identity, and standalone/local-only role after the remote trigger."
+    },
+    {
+      "requirement_id": "SYS-044.sync",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "LAN Host revocation triggers an isolated client reset and ACK",
+      "reason": "The exact LAN pull operation consumes the Host revocation response and sends the device-wipe ACK with the fixture store, branch, device, and token before asserting the resulting isolated client reset. No remote production peer is used."
     }
   ]
 }
