@@ -1,0 +1,15 @@
+{
+  "blocker_id": "W14-PROFILE-REPLAY-CONTRACT",
+  "owner": "M02",
+  "affected_requirement_ids": [
+    "SET-003.retry_idempotency",
+    "SET-006.retry_idempotency",
+    "SET-020.retry_idempotency"
+  ],
+  "central_status": "BLOCKED",
+  "execution": "NOT_RUN",
+  "reason": "A repeated profile value is equivalent at the local scalar level. The trace exposes no request identity from which to infer the desired behavior of timestamps, versions and duplicated sync events. The approved contract must establish the replay boundary for profile updates and separately for initial identity.",
+  "existing_witness_note": "W14 store-profile replay test invokes the same payload twice and observes one logical profile value and one sync change. This does not resolve the owner-level request identity and replay contract; no worker status change is proposed.",
+  "owner_decision_required": "Define the replay boundary and expected treatment of timestamps, versions, and duplicate sync events for store-profile updates; define initial identity separately.",
+  "worker_acceptance_claims": 0
+}
