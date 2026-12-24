@@ -65,6 +65,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
       "selector": "Google Drive backup settings require an authorized backup section",
       "reason": "The source-contract witness checks that the Settings page exposes its backup section only when the session has backupExport, backupRestore, or backupManage, and that the Google Drive backup card is inside the guarded backup section. This covers section-level authorization only; runtime execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-036.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+      "selector": "maintenance viewer cannot open technical diagnostics",
+      "reason": "Applies a session with maintenance.view only and pumps MaintenancePage; the exact Diagnostics route action is disabled, so the actor cannot open the technical/audit diagnostics view. This covers the parent route authorization boundary only; execution remains NOT_RUN."
     }
   ]
 }
