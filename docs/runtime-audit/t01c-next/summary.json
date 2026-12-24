@@ -109,7 +109,7 @@
           "newly_accepted": 97,
           "assigned": 299,
           "ACCEPTED_NOT_RUN": 97,
-          "still_open": 202,
+          "still_open": 120,
           "PARTIAL": 125,
           "MISSING": 71,
           "BLOCKED": 6
@@ -253,7 +253,7 @@
           "newly_accepted": 17,
           "assigned": 212,
           "ACCEPTED_NOT_RUN": 17,
-          "still_open": 195,
+          "still_open": 155,
           "MISSING": 165,
           "BLOCKED": 4,
           "PARTIAL": 26
