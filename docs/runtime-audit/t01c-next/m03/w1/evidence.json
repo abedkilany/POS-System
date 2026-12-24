@@ -341,6 +341,30 @@
       "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
       "selector": "Direct device registry adopts linked peers and refreshes trusted names",
       "reason": "Source assertion: Host registry adopts only linked, non-revoked peer records, updates trusted name/last-seen fields, then persists changed settings. Static review candidate only; no execution was performed."
+    },
+    {
+      "requirement_id": "SYS-005.normal",
+      "test_path": "test/app_store_workflow_test_split_01.dart",
+      "selector": "online recovery keeps server identity when importing a backup",
+      "reason": "Legacy behavioral declaration recovers an online store owner, imports the saved backup, then asserts the imported product/profile and server store/branch/host identity. Supports the success path only; not an independent signoff. Review candidate only; proposed status remains PARTIAL and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-005.invalid_boundary",
+      "test_path": "test/unified_snapshot_transfer_test.dart",
+      "selector": "shared snapshot transfer rejects an empty manifest",
+      "reason": "Legacy behavioral declaration calls downloadEnvelope with an empty manifest and expects StateError. It covers one malformed transfer boundary only; no live Direct recovery or full validation set is asserted. Review candidate only; proposed status remains PARTIAL and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-005.sync",
+      "test_path": "test/runtime_audit_peer_snapshot_pending_work_test.dart",
+      "selector": "client host-snapshot replacement keeps a pending local command queued (R43)",
+      "reason": "Behavioral declaration seeds a client pending command/host queue row, applies a host restore_snapshot event, and independently checks the change remains unsynced and retryable. Does not exercise live transport or acknowledgement. Review candidate only; proposed status remains PARTIAL and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-052.normal",
+      "test_path": "test/assistant_provider_transport_test.dart",
+      "selector": "lists only supported Gemini text models in stable order",
+      "reason": "Behavioral declaration checks the models endpoint, API key header, and exact stable supported model list. Supports a provider model-list result; does not establish settings UI refresh/persistence. Review candidate only; proposed status remains PARTIAL and execution remains NOT_RUN."
     }
   ]
 }
