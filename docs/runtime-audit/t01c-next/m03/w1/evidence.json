@@ -167,6 +167,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_persistence_test.dart",
       "selector": "recovery readiness reads the persisted backup and drill markers",
       "reason": "The witness seeds the readiness timestamps in the fixture SQLite settings table, invokes the exact readiness operation, then independently queries SQLite for both stored key/value pairs and checks their corresponding recentBackup and recentRestoreDrill results. It records the physical read path and observed state without claiming any file backup or restore execution; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-036.calculation",
+      "test_path": "test/runtime_audit_t01c_m03_w1_diagnostics_report_calculation_test.dart",
+      "selector": "diagnostics report combines independently counted log rows",
+      "reason": "The test records one fixture technical log and one audit log, establishes baseline row counts, copies the owning Diagnostics report, then independently queries both SQLite tables. It checks each count increased by exactly one and the captured report's logCounts match those independent row counts. Execution remains NOT_RUN."
     }
   ]
 }
