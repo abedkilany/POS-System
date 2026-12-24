@@ -4,8 +4,8 @@
   "base_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
   "scope": "Assistant file inputs and report exports; local/Drive backup triggers; update download/startup checks; database/Drive export and recovery operation gaps. Each claim is independently keyed; no witness is shared across requirements.",
   "summary": {
-    "pairs": 47,
-    "missing": 47,
+    "pairs": 41,
+    "missing": 41,
     "partial": 0,
     "blocked": 0,
     "distinct_exact_witness_declarations": 7,
@@ -432,79 +432,6 @@
       "execution": "NOT_RUN"
     },
     {
-      "requirement_id": "AUX-026.normal",
-      "axis": "normal",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_startup_background_test.dart",
-        "selector": "local automatic backup waits for an active login and keeps its failure independent",
-        "line_range": [
-          47,
-          62
-        ]
-      },
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
-      "verification_logic": "Source test asserts delayed post-login trigger, active-user recheck, LocalAutoBackupService.runDueBackup call, and isolated error handling. It does not assert a backup artifact.",
-      "proposed_status": "MISSING",
-      "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-026.physical_reads_writes",
-      "axis": "physical_reads_writes",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
-      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
-      "proposed_status": "MISSING",
-      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-026.cross_module",
-      "axis": "cross_module",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
-      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
-      "proposed_status": "MISSING",
-      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-026.concurrency",
-      "axis": "concurrency",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
-      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
-      "proposed_status": "MISSING",
-      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-026.failure_atomicity",
-      "axis": "failure_atomicity",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
-      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
-      "proposed_status": "MISSING",
-      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-026.restart",
-      "axis": "restart",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
-      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
-      "proposed_status": "MISSING",
-      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
-      "execution": "NOT_RUN"
-    },
-    {
       "requirement_id": "AUX-032.normal",
       "axis": "normal",
       "current_status": "MISSING",
@@ -769,9 +696,82 @@
         "proposed_status": "MISSING",
         "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
         "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-026.normal",
+        "axis": "normal",
+        "current_status": "MISSING",
+        "witness": {
+          "test_path": "test/runtime_audit_startup_background_test.dart",
+          "selector": "local automatic backup waits for an active login and keeps its failure independent",
+          "line_range": [
+            47,
+            62
+          ]
+        },
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+        "verification_logic": "Source test asserts delayed post-login trigger, active-user recheck, LocalAutoBackupService.runDueBackup call, and isolated error handling. It does not assert a backup artifact.",
+        "proposed_status": "MISSING",
+        "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-026.physical_reads_writes",
+        "axis": "physical_reads_writes",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+        "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+        "proposed_status": "MISSING",
+        "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-026.cross_module",
+        "axis": "cross_module",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+        "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+        "proposed_status": "MISSING",
+        "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-026.concurrency",
+        "axis": "concurrency",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+        "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+        "proposed_status": "MISSING",
+        "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-026.failure_atomicity",
+        "axis": "failure_atomicity",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+        "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+        "proposed_status": "MISSING",
+        "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+        "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-026.restart",
+        "axis": "restart",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+        "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+        "proposed_status": "MISSING",
+        "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+        "execution": "NOT_RUN"
       }
     ],
-    "archive_note": "AUX-012.invalid_boundary and AUX-056 shell-startup update axes were removed from active pairs after central disposition/focused mapping; their original delivery rows remain archived. The eight AUX-027 Drive due-check axes are superseded by the focused open-axis batch; original rows remain archived."
+    "archive_note": "AUX-012.invalid_boundary and AUX-056 shell-startup update axes were removed from active pairs after central disposition/focused mapping; their original delivery rows remain archived. The eight AUX-027 Drive due-check axes are superseded by the focused open-axis batch; original rows remain archived. The six AUX-026 after-login local-backup axes are superseded by the focused open-axis map; original delivery rows remain archived."
   },
   "central_disposition_sync": [
     {

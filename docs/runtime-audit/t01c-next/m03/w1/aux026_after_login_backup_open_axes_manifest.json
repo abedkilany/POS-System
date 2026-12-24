@@ -1,0 +1,88 @@
+{
+  "bundle_id": "M03-W1-AUX-026-after-login-backup-open-axes-01",
+  "lane": "M03-W1",
+  "central_queue_head": "f4c602c8f67f0e226f2494931702bde446fa90dd",
+  "scope": "Same-operation map of six open axes for the post-login automatic local-backup due check. The existing client-boundary service test does not witness the Host startup success path.",
+  "summary": {
+    "pairs": 6,
+    "missing": 6,
+    "review_proposal": "RETAIN_MISSING",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-026.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L143-L155; lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The available local-auto-backup behavior test runs the service as a Client and asserts no backup artifact; it does not execute the indexed after-login Host startup call or observe a successful Host backup. No exact behavior declaration for this axis on the indexed route was identified.",
+      "proposed_status": "MISSING",
+      "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L143-L155; lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The available local-auto-backup behavior test runs the service as a Client and asserts no backup artifact; it does not execute the indexed after-login Host startup call or observe a successful Host backup. No exact behavior declaration for this axis on the indexed route was identified.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L143-L155; lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The available local-auto-backup behavior test runs the service as a Client and asserts no backup artifact; it does not execute the indexed after-login Host startup call or observe a successful Host backup. No exact behavior declaration for this axis on the indexed route was identified.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L143-L155; lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The available local-auto-backup behavior test runs the service as a Client and asserts no backup artifact; it does not execute the indexed after-login Host startup call or observe a successful Host backup. No exact behavior declaration for this axis on the indexed route was identified.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L143-L155; lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The available local-auto-backup behavior test runs the service as a Client and asserts no backup artifact; it does not execute the indexed after-login Host startup call or observe a successful Host backup. No exact behavior declaration for this axis on the indexed route was identified.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L143-L155; lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The available local-auto-backup behavior test runs the service as a Client and asserts no backup artifact; it does not execute the indexed after-login Host startup call or observe a successful Host backup. No exact behavior declaration for this axis on the indexed route was identified.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
