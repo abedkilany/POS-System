@@ -6,10 +6,19 @@
   "bundle_summary": {
     "component": "Bulk price adjustment repeated-request behavior",
     "bundle_size": 1,
-    "current_status_counts": {"PARTIAL": 1},
-    "evidence_update": "added a direct static replay case with durable price and history assertions",
+    "current_status_counts": {
+      "PARTIAL": 1
+    },
+    "evidence_update": "authored static replay witness matches its introducing commit; pricing implementation is byte-identical to recorded base/current W1; retry identity decision remains open",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "source_current_check": {
+      "test_introduced_at": "137bdfc2fe6701e45ec2d3ebb546d10492677d5f",
+      "test_matches_introducing_commit_and_current_w1": true,
+      "implementation": "lib/data/app_store_pricing_costing.dart",
+      "implementation_matches_recorded_base_and_current_w1": true,
+      "status_preserved": "PARTIAL"
+    }
   },
   "items": [
     {
@@ -23,7 +32,9 @@
         "line_start": 15,
         "line_end": 82
       },
-      "source_reference": ["lib/data/app_store_pricing_costing.dart:308-395"],
+      "source_reference": [
+        "lib/data/app_store_pricing_costing.dart:308-395"
+      ],
       "verification_logic": "The witness begins from a durable USD retail price of 10, calls the identical 20% increase request twice, and independently asserts two updated results with distinct batch IDs, final in-memory and durable price 14.4, and two history entries with transitions 10→12 and 12→14.4. Source creates a fresh timestamp batch ID per call and calculates each update from the current price.",
       "proposed_status": "PARTIAL_RETAIN",
       "blocker": "The static case documents repeated-call semantics but the owner has not specified whether a transport/UI retry must reuse an idempotency token or whether a second deliberate invocation is an intended second adjustment. Keep PARTIAL until retry identity and expected replay behavior are decided and this unexecuted witness is reviewed.",
