@@ -1,0 +1,147 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:drift/drift.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/src/callback.dart';
+import 'package:printing/src/interface.dart';
+import 'package:printing/src/output_type.dart';
+import 'package:printing/src/printer.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/cash/cash_page.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+class _CapturedPrint {
+  String? name;
+  PdfPageFormat? format;
+  final bytes = Completer<Uint8List>();
+}
+
+class _PrintOutputObserver extends PrintingPlatform {
+  _PrintOutputObserver(this.capture);
+
+  final _CapturedPrint capture;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    capture.name = name;
+    capture.format = format;
+    capture.bytes.complete(await onLayout(format));
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Only PDF layout is observed by this fixture.');
+}
+
+Widget _wrapCashPage(Widget child) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: child,
+    );
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets(
+    'closed shift report prints the selected persisted shift as a PDF',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      await db.customInsert('''
+        INSERT INTO cash_locations
+          (id, code, name, type, account_id, current_balance, created_at,
+           updated_at, store_id, branch_id)
+        VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 75, ?, ?, 'store-1', 'main')
+        ''', variables: <Variable<Object>>[
+        const Variable<String>('m01-w1-shift-report-location'),
+        const Variable<String>('M01-W1-SHIFT-REPORT'),
+        const Variable<String>('M01 W1 report drawer'),
+        const Variable<String>('2042-03-06T10:00:00.000Z'),
+        const Variable<String>('2042-03-06T11:00:00.000Z'),
+      ]);
+      await db.customInsert('''
+        INSERT INTO cash_drawer_sessions
+          (id, drawer_no, cash_location_id, opened_at, closed_at, status,
+           opening_balance, expected_cash, counted_cash, difference, opened_by,
+           closed_by, store_id, branch_id, updated_at)
+        VALUES (?, ?, ?, ?, ?, 'closed', 75, 75, 75, 0, 'M01 W1 cashier',
+                'M01 W1 manager', 'store-1', 'main', ?)
+        ''', variables: <Variable<Object>>[
+        const Variable<String>('m01-w1-shift-report-session'),
+        const Variable<String>('M01-W1-SHIFT'),
+        const Variable<String>('m01-w1-shift-report-location'),
+        const Variable<String>('2042-03-06T10:00:00.000Z'),
+        const Variable<String>('2042-03-06T11:00:00.000Z'),
+        const Variable<String>('2042-03-06T11:00:00.000Z'),
+      ]);
+
+      final persistedSession = await db.customSelect(
+        'SELECT status, cash_location_id, opening_balance, expected_cash, '
+        'counted_cash, difference FROM cash_drawer_sessions WHERE id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-shift-report-session'),
+        ],
+      ).getSingle();
+      expect(persistedSession.read<String>('status'), 'closed');
+      expect(persistedSession.read<String>('cash_location_id'),
+          'm01-w1-shift-report-location');
+      expect(persistedSession.read<double>('opening_balance'), 75);
+      expect(persistedSession.read<double>('expected_cash'), 75);
+      expect(persistedSession.read<double>('counted_cash'), 75);
+      expect(persistedSession.read<double>('difference'), 0);
+
+      final observer = _CapturedPrint();
+      final previousPlatform = PrintingPlatform.instance;
+      PrintingPlatform.instance = _PrintOutputObserver(observer);
+      addTearDown(() => PrintingPlatform.instance = previousPlatform);
+
+      await tester.pumpWidget(_wrapCashPage(CashPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reportAction = find.widgetWithText(OutlinedButton, 'Reports');
+      expect(reportAction, findsOneWidget);
+      await tester.tap(reportAction);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('M01-W1-SHIFT • M01 W1 report drawer'), findsOneWidget);
+      final print = find.widgetWithText(FilledButton, 'Print');
+      expect(print, findsOneWidget);
+      final bytes = await tester.runAsync(() async {
+        await tester.tap(print);
+        return observer.bytes.future.timeout(const Duration(seconds: 10));
+      });
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.name, 'shift-M01-W1-SHIFT');
+      expect(observer.format?.width, PdfPageFormat.a4.width);
+      expect(observer.format?.height, PdfPageFormat.a4.height);
+      expect(bytes, isNotNull);
+      expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
+    },
+  );
+}
