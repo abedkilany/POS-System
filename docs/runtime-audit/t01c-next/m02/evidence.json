@@ -611,6 +611,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
       "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
       "reason": "The draft quantity is edited from two cases (12 base units) back to one case (6 base units), restoring the prior line value without creating a durable order."
+    },
+    {
+      "requirement_id": "INV-032.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+      "reason": "The draft editor combines the catalog case-of-six unit with the source warehouse's 12-unit balance, displaying two available cases and a 12-unit base total."
     }
   ],
   "historical": [

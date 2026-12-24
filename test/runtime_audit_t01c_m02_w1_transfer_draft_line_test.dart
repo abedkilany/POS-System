@@ -111,6 +111,7 @@ void main() {
         tester.widget<DropdownButtonFormField<String>>(unitDropdown).initialValue,
         'case-of-six',
       );
+      expect(find.textContaining('Available: 2 case'), findsOneWidget);
 
       final quantityField = find.byType(TextField).at(1);
       await tester.enterText(quantityField, '2');
