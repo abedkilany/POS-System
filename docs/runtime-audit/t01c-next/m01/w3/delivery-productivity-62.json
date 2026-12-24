@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "6aefd1a",
+  "scope": "CSH-001 cash drawer opening reversal source-gap review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-001.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "source_reference": "lib/core/services/accounting_service_cash_drawers.dart:75-174,176-215,285-306; docs/runtime-audit/OWNER_DECISIONS.md:185-198",
+      "verification_logic": "openCashDrawer transactionally inserts an open session and either creates a funding transfer keyed to the new session or sets the cash-location balance to the opening count. closeCashDrawer is a separate terminal session-count/deposit operation; source does not restore a pre-open session state or reverse the linked opening funding transfer. No exact same-ID inverse/restore route was found in the reviewed owner-lane source.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No open-session reversal witness or source-backed compensating operation preserving the original session/funding history; closing the drawer is a lifecycle transition, not proof of reversing the opening action. Keep open under owner policy 05; do not classify N/A.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
