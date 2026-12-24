@@ -43868,6 +43868,21 @@
       "line": 135,
       "end_line": 190,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "c113cc29e0fe4618cbe4d641effff8f24845945d",
+      "requirement_id": "PUR-008.cross_module",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "editing a posted purchase return reposts its changed quantity",
+      "reason": "The posted-return edit is driven through the AppStore commerce owner. The test observes the changed return after a SQLite reload and independently checks the SQLite-backed inventory quantity changed from 3 to 2, covering the named receiving inventory module.",
+      "structural_issues": [],
+      "notes": "Architect reviewed direct commerce-owner call, return reload and independent SQLite inventory observation; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 2321,
+      "end_line": 2454,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -73328,6 +73343,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 135,
         "end_line": 190,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-008.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The posted-return edit is driven through the AppStore commerce owner. The test observes the changed return after a SQLite reload and independently checks the SQLite-backed inventory quantity changed from 3 to 2, covering the named receiving inventory module.",
+      "case": {
+        "manager": "M01",
+        "head": "c113cc29e0fe4618cbe4d641effff8f24845945d",
+        "requirement_id": "PUR-008.cross_module",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "editing a posted purchase return reposts its changed quantity",
+        "reason": "The posted-return edit is driven through the AppStore commerce owner. The test observes the changed return after a SQLite reload and independently checks the SQLite-backed inventory quantity changed from 3 to 2, covering the named receiving inventory module.",
+        "structural_issues": [],
+        "notes": "Architect reviewed direct commerce-owner call, return reload and independent SQLite inventory observation; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 2321,
+        "end_line": 2454,
         "execution": "NOT_RUN"
       }
     }
