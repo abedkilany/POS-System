@@ -5,5 +5,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
     "selector": "account role rejects a blank account ID without changing its binding",
     "reason": "The W2-scoped test calls the accounting account-role owner API with whitespace as the account ID, expects ArgumentError, and independently rereads the prior accounts_receivable binding to verify it remains unchanged. This is a distinct invalid-input candidate; it is authored but not run."
+  },
+  {
+    "requirement_id": "ACC-005.retry_idempotency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
+    "selector": "replaying the same account role update retains one setting row",
+    "reason": "The W2-scoped test applies the same account-role intent twice, then reads the role setting directly from SQLite and asserts one row with the selected account ID. Candidate is authored but not run."
   }
 ]
