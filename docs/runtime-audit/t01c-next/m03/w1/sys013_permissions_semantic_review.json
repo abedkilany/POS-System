@@ -1,0 +1,19 @@
+{
+  "review_id": "M03-W1-SYS-013-permissions-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "requirement_id": "SYS-013.permissions",
+  "axis": "permissions",
+  "current_status": "PARTIAL",
+  "review_proposal": "REVIEW_CANDIDATE",
+  "proposed_status": "PARTIAL",
+  "witness": {
+    "test_path": "test/runtime_audit_sync_settings_test.dart",
+    "selector": "LAN and Direct connect flows validate the pairing target and preserve the other active transport",
+    "line_range": [14, 34]
+  },
+  "source_reference": "lib/features/settings/settings_page_sync_connect_dialog.dart#L5-L33",
+  "verification_logic": "The declaration extracts _openConnectToStoreDialog source and checks that requirePermission(syncManage) and the LAN/Direct pairing route tokens appear. The method itself calls requirePermission at line 6 before the dialog. However, the declaration never mounts the route, supplies a restricted principal, observes a denial, checks the authorized path, or asserts side effects. This is source presence evidence only for the permission axis.",
+  "blocker": "No current W1 witness drives the exact connect action as a restricted actor and asserts denial/access plus side effects; keep PARTIAL pending architect review.",
+  "execution": "NOT_RUN"
+}
