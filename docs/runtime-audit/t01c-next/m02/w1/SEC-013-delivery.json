@@ -10,9 +10,21 @@
       "PARTIAL": 1,
       "MISSING": 6
     },
-    "evidence_added": "one scoped service-to-local witness; keys already accepted centrally removed from worker delivery",
+    "evidence_added": "one scoped service-to-local witness; test and implementation sources match current W1; accepted keys centrally removed",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "source_current_check": {
+      "test_introduced_at": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+      "test_matches_current_w1": true,
+      "implementation_files_match_recorded_base_and_current_w1": [
+        "lib/features/security/login_gate_page_methods_02.dart",
+        "lib/core/services/account_auth_service.dart",
+        "lib/data/app_store_access_auth.dart",
+        "lib/core/storage/sqlite/business_sqlite_store.dart",
+        "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart"
+      ],
+      "statuses_preserved": true
+    }
   },
   "items": [
     {
@@ -40,7 +52,7 @@
       ],
       "verification_logic": "The mocked registration service returns a successful account/store/branch result; the local owner provisioning operation consumes that exact response and creates an owner whose credentials can be used to sign in, while activation is explicitly disabled before login. This covers component transitions, not the LoginGate registration UI.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness composes service and AppStore operations directly; the actual LoginGate registration handler, cache transition, and remote service policy remain unexecuted/uncovered.",
+      "blocker": "The witness test introduced at cff9002 and all cited implementation files match their recorded W1 revisions and the current W1 tree. It composes the registration service and AppStore recovery directly; the actual LoginGate registration handler, cache transition, and remote service policy remain unexecuted/uncovered. Keep PARTIAL.",
       "execution": "NOT_RUN"
     },
     {
