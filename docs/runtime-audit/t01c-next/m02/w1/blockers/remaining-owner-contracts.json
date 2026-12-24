@@ -17,6 +17,14 @@
       "owner_decision": "Settle manufacturing request identity or approved dispatch boundary; separate valid creates can have identical fields, so field equality cannot establish replay identity.",
       "worker_action": "Preserve blocked status; do not assert one result from matching create fields.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PRD-016.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "APP_FAILURE_ATOMICITY_DIVERGENCE",
+      "owner_decision": "Reconcile the injected SQLite insert-failure outcome with the observed live-cache/durable-row split; decide the required rollback or recovery behavior and authorize any application change.",
+      "worker_action": "Keep PARTIAL/open; do not change application code or claim acceptance. Existing static witness shows active cached LBP 180000 while SQLite has no matching durable override after the insert abort.",
+      "execution": "NOT_RUN"
     }
   ],
   "acceptance_claims": 0
