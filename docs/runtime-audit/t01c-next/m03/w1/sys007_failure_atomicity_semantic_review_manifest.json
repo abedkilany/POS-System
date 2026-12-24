@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-SYS-007-failure-atomicity-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of SYS-007 failure atomicity. The actual factory-reset service test is mapped and compared with the UI reset route and the required failed-commit invariants.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-007.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "factory reset clears the local device and changes its identity on the isolated file",
+        "line_range": [400, 427]
+      },
+      "source_reference": "lib/features/settings/settings_page_data_actions.dart#L136-L357; lib/data/app_store_recovery_import.dart",
+      "verification_logic": "The test checks that factoryResetLocalDevice rejects an unauthorized call, then authorizes one successful reset and reads reset identity/product/queue state after reopening. It does not inject failure during backup/protection or reset commits, nor compare pre/post durable state after a partial failure. The Settings UI route has multiple token/password/confirmation steps before calling the service.",
+      "proposed_status": "MISSING",
+      "blocker": "No failure injected within the indexed reset operation with durable, application-visible and queue invariants compared; unauthorized-call rejection is not a commit-stage atomicity test. Keep MISSING.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
