@@ -124,51 +124,11 @@
       "execution": "NOT_RUN"
     },
     {
-      "requirement_id": "CUS-005.normal",
-      "test_path": "test/runtime_audit_t01c_customer_invoice_receipt_durability_test.dart",
-      "selector": "allocated account receipt keeps one identity on replay and SQLite reopen",
-      "line": 124,
-      "reason": "Posts an account receipt allocated across two customer invoices, then observes the posted voucher, exact active invoice allocations, balanced journal total, and customer-ledger movements.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "CUS-005.calculation",
-      "test_path": "test/runtime_audit_t01c_customer_invoice_receipt_durability_test.dart",
-      "selector": "allocated account receipt keeps one identity on replay and SQLite reopen",
-      "line": 124,
-      "reason": "Fixture invoices each have 10 due; the 12 receipt allocates 10 to the first and 2 to the second. Independent assertions require journal debit/credit 12 and restored invoice paid/balance pairs 10/0 and 2/8.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "CUS-005.physical_reads_writes",
-      "test_path": "test/runtime_audit_t01c_customer_invoice_receipt_durability_test.dart",
-      "selector": "allocated account receipt keeps one identity on replay and SQLite reopen",
-      "line": 124,
-      "reason": "Reads voucher, journal and account_transactions rows through PaymentVoucherService and direct SQLite queries, asserting exact durable receipt identity, allocation IDs, debit/credit and customer account references.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "CUS-005.cross_module",
-      "test_path": "test/runtime_audit_t01c_customer_invoice_receipt_durability_test.dart",
-      "selector": "allocated account receipt preserves exact links in its accounting snapshot",
-      "line": 245,
-      "reason": "Exports the accounting/cash snapshot and independently checks the posted customer receipt, two sale invoice allocations and corresponding customer-ledger movements retain the same exact IDs and amounts.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "CUS-005.retry_idempotency",
-      "test_path": "test/runtime_audit_t01c_customer_invoice_receipt_durability_test.dart",
-      "selector": "allocated account receipt keeps one identity on replay and SQLite reopen",
-      "line": 124,
-      "reason": "Replays the same allocated receipt with a stable idempotency key, then checks one voucher, unchanged voucher ID, exact two allocations and one corresponding set of customer ledger movements.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "CUS-005.restart",
-      "test_path": "test/runtime_audit_t01c_customer_invoice_receipt_durability_test.dart",
-      "selector": "allocated account receipt keeps one identity on replay and SQLite reopen",
-      "line": 124,
-      "reason": "Closes the fixture store/SQLite connection, reopens the validated database, initializes a fresh AppStore and confirms the same voucher identity, allocations and invoice paid/balance values persist.",
+      "requirement_id": "QUO-001.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_sqlite_test.dart",
+      "selector": "quotation create writes one durable header and exact item row",
+      "line": 39,
+      "reason": "Creates the quotation through the commerce path, then independently queries SQLite for exactly one header and one item row with stable quotation/customer/product IDs, draft status, currency, discount, note, quantity, unit price and unit relationship; physical stock remains at its pre-quotation quantity.",
       "execution": "NOT_RUN"
     }
   ]
