@@ -94,5 +94,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
     "selector": "M03 Settings manual backup reports a file used as its destination folder",
     "reason": "Drives the manual backup action with an existing file as the configured directory, checks the route reports failure, and confirms the fixture file remains unchanged with no backup artifacts."
+  },
+  {
+    "requirement_id": "SYS-028.cross_module",
+    "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_consumer_test.dart",
+    "selector": "M03 manual local backup passes the recovery verifier",
+    "reason": "Creates a manual .vtb through the owning Settings route, then drives DisasterRecoveryService.verifyLatestBackup and checks the recovery consumer accepts the same persisted artifact and backup version."
   }
 ]
