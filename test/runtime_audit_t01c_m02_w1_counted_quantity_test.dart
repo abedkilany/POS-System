@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
@@ -64,6 +66,72 @@ void main() {
       expect(line.countedBy, 'M02 W1 count operator');
       expect(line.note, 'M02 W1 physical count is four');
       expect(line.countedAt, isNotNull);
+    },
+  );
+
+  test(
+    'AUD-T01C-M02-W1-INV-013 replaying the same count intent keeps one line',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final product = support.phase5Product(
+        id: 'm02-w1-count-replay-product',
+        code: 'M02-W1-COUNT-REPLAY',
+        name: 'M02 W1 count replay product',
+        stock: 0,
+      );
+      await store.catalog.addOrUpdateProduct(product);
+      final warehouse = await store.inventory.createWarehouse(
+        name: 'M02 W1 count replay warehouse',
+        code: 'M02-W1-CRW',
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w1-count-replay-operator',
+          fullName: 'M02 W1 count replay operator',
+          username: 'm02-w1-count-replay-operator',
+          passwordHash: '',
+          roleId: 'm02-w1-count-replay-operator',
+        ),
+        currentRole: 'm02-w1-count-replay-operator',
+        permissions: const <String>{AppPermission.inventoryCountsManage},
+        rememberLogin: false,
+      );
+      final session = await store.inventory.createInventoryCountSession(
+        warehouseId: warehouse.id,
+      );
+
+      await store.inventory.countInventoryLine(
+        sessionId: session.id,
+        productId: product.id,
+        countedQty: 4,
+        note: 'same replayed intent',
+      );
+      await store.inventory.countInventoryLine(
+        sessionId: session.id,
+        productId: product.id,
+        countedQty: 4,
+        note: 'same replayed intent',
+      );
+
+      final lineRows = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT COUNT(*) AS line_count, MIN(counted_qty) AS counted_qty,
+               MIN(note) AS note
+        FROM inventory_count_lines
+        WHERE inventory_count_id = ? AND product_id = ?
+        ''',
+        variables: [
+          Variable<String>(session.id),
+          Variable<String>(product.id),
+        ],
+      ).getSingle();
+      expect(lineRows.read<int>('line_count'), 1);
+      expect(lineRows.read<double>('counted_qty'), 4);
+      expect(lineRows.read<String>('note'), 'same replayed intent');
+      final sessionAfterReplay = store.inventory.inventoryCountSessions
+          .singleWhere((item) => item.id == session.id);
+      expect(sessionAfterReplay.isOpen, isTrue);
+      expect(sessionAfterReplay.lines, hasLength(1));
     },
   );
 
