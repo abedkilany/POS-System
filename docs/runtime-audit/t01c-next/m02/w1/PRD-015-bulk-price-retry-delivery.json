@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "authored static replay witness matches its introducing commit; pricing implementation is byte-identical to recorded base/current W1; retry identity decision remains open",
+    "evidence_update": "Exact static witness confirms two sequential identical 20% calls are applied as two distinct batches (10\u219212\u219214.4); no idempotency token or same-intent retry identity is exercised. PARTIAL/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -30,14 +30,21 @@
         "selector": "M02-W1 repeated bulk price request records each adjustment",
         "line": 15,
         "line_start": 15,
-        "line_end": 82
+        "line_end": 82,
+        "assertion_lines": [
+          46,
+          62,
+          72,
+          81
+        ]
       },
       "source_reference": [
-        "lib/data/app_store_pricing_costing.dart:308-395"
+        "lib/data/app_store_pricing_costing.dart:308-395",
+        "test/runtime_audit_t01c_m02_w1_bulk_price_retry_test.dart:46-81"
       ],
-      "verification_logic": "The witness begins from a durable USD retail price of 10, calls the identical 20% increase request twice, and independently asserts two updated results with distinct batch IDs, final in-memory and durable price 14.4, and two history entries with transitions 10→12 and 12→14.4. Source creates a fresh timestamp batch ID per call and calculates each update from the current price.",
+      "verification_logic": "Starting from durable USD retail price 10, the test makes two sequential calls with the same product/list/20%-increase fields. It asserts both report one update, batch IDs differ, final in-memory and SQLite price is 14.4, and history contains 10\u219212 and 12\u219214.4 transitions. Source generates a fresh timestamp batch ID per invocation at line 345 and bases each result on current price at 365-386. This proves two separate applied invocations, not whether a transport retry of one intent should replay or apply again.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The static case documents repeated-call semantics but the owner has not specified whether a transport/UI retry must reuse an idempotency token or whether a second deliberate invocation is an intended second adjustment. Keep PARTIAL until retry identity and expected replay behavior are decided and this unexecuted witness is reviewed.",
+      "blocker": "No stable request/idempotency identity is supplied or asserted; same fields cannot distinguish duplicate delivery from a deliberate second adjustment. Keep PARTIAL until the owner defines retry identity and expected replay result.",
       "execution": "NOT_RUN"
     }
   ]
