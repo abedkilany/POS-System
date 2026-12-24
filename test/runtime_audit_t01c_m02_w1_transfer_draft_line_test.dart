@@ -120,6 +120,13 @@ void main() {
         '2',
       );
       expect(find.textContaining('Total: 12'), findsOneWidget);
+      await tester.enterText(quantityField, '1');
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<TextField>(quantityField).controller?.text,
+        '1',
+      );
+      expect(find.textContaining('Total: 6'), findsOneWidget);
       final orderRowsAfter = await database.customSelect(
         '''
         SELECT id FROM warehouse_transfer_orders
