@@ -459,6 +459,18 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:320-326"
       ],
       "status": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-003.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w1_logout_concurrency_test.dart",
+      "selector": "M02-W1 concurrent local logout requests clear one session",
+      "reason": "Starts two overlapping local logout calls for one remembered session with no account-control-plane cache, then checks the active user and independently read persisted session preferences converge to logged out. This asserts local concurrency outcome only and makes no remote logout claim.",
+      "source_refs": [
+        "lib/data/app_store_identity_users_authentication.dart:219-237",
+        "lib/data/app_store.dart:334-335",
+        "lib/core/services/local_database_service.dart:206-207"
+      ],
+      "status": "NOT_RUN"
     }
   ],
   "blocked": [
