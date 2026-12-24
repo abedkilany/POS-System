@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,7 @@ import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 import 'package:printing/src/interface.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/inventory/warehouse_transfer_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -121,6 +123,17 @@ void main() {
           ),
         ],
       );
+      final database = SqliteMigrationManager.database!;
+      final persistedBefore = await database.customSelect(
+        '''
+        SELECT id, order_no, total_units, items_json, updated_at
+        FROM warehouse_transfer_orders WHERE id = ?
+        ''',
+        variables: [Variable<String>(order.id)],
+      ).getSingle();
+      final movementCountBefore = await database.customSelect(
+        'SELECT COUNT(*) AS n FROM stock_movements',
+      ).getSingle();
       await store.security.applySessionUser(
         activeUser: const AppUser(
           id: 'm02-w1-transfer-printer',
@@ -154,6 +167,31 @@ void main() {
       final pdfBytes = await capturedPlatform.capturedLayout!(PdfPageFormat.a4);
       expect(String.fromCharCodes(pdfBytes.take(4)), '%PDF');
       expect(pdfBytes.length, greaterThan(500));
+      final persistedAfter = await database.customSelect(
+        '''
+        SELECT id, order_no, total_units, items_json, updated_at
+        FROM warehouse_transfer_orders WHERE id = ?
+        ''',
+        variables: [Variable<String>(order.id)],
+      ).getSingle();
+      final movementCountAfter = await database.customSelect(
+        'SELECT COUNT(*) AS n FROM stock_movements',
+      ).getSingle();
+      expect(persistedAfter.read<String>('id'), order.id);
+      expect(persistedAfter.read<String>('order_no'), order.orderNo);
+      expect(
+        persistedAfter.read<double>('total_units'),
+        persistedBefore.read<double>('total_units'),
+      );
+      expect(
+        persistedAfter.read<String>('items_json'),
+        persistedBefore.read<String>('items_json'),
+      );
+      expect(
+        persistedAfter.read<String>('updated_at'),
+        persistedBefore.read<String>('updated_at'),
+      );
+      expect(movementCountAfter.data['n'], movementCountBefore.data['n']);
     },
   );
 }
