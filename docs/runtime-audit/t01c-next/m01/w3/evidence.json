@@ -115,5 +115,13 @@
     "line": 1019,
     "reason": "The test creates a real draft purchase as the owner, then logs in as a user with an empty purchase-view role and opens PurchasesPage. It asserts the no-access state is shown and the persisted purchase number is not displayed, directly covering the restricted history route.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "PUR-018.permissions",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "workstation cart clear requires purchase management grant",
+    "line": 956,
+    "reason": "The test logs in as a purchases-view-only actor and opens the purchase workstation. It checks that the exact Clear cart button is disabled and that no purchase row or inventory change exists, directly covering the restricted workstation action.",
+    "execution": "NOT_RUN"
   }
 ]
