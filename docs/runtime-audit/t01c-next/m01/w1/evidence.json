@@ -812,6 +812,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "RPT-013.invalid_boundary",
+      "test_path": "test/runtime_audit_inventory_deficit_reconciliation_test.dart",
+      "selector": "negative-stock valuation reconciles through partial and final receipt",
+      "line": 145,
+      "reason": "Drives the inventory valuation report through a meaningful negative-stock boundary (−2 then −1 units) and exact partial/final receipt recovery. The report assertions preserve the negative provisional valuation while deficit is open and the resolved 3-unit/$18 value after receipts, with zero inventory-GL mismatch throughout.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-001.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m01_w1_account_create_replay_test.dart",
       "selector": "replaying account creation with the same code leaves one durable account",
