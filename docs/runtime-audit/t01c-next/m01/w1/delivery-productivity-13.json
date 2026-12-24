@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "9863c52090f3029d80a77d512d3b8b8ced1aff61",
+  "scope": "Collect cash refund on purchase return: source-only review of five remaining live axes after central accepted-key filter",
+  "bundle_summary": {
+    "keys": 5,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-012.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_warehouse_cash_transfers_refunds.dart:656-703; lib/core/services/payment_voucher_service_methods_03.dart:485-673",
+      "verification_logic": "The AppStore requires suppliersPaymentManage and SQLite authority, validates that the target exists as an active purchase return, and returns zero if nothing is refundable. The service rejects blank IDs/nonpositive amounts and requires an open cash session linked to an active location. No M01-owned witness drives these boundaries and asserts no financial writes.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the linked behavioral/race test registry path was not opened. The service structure is visible, but the exact replay, overlap, failure rollback and compensating reversal outcomes are not behaviorally established in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_warehouse_cash_transfers_refunds.dart:656-703; lib/core/services/payment_voucher_service_methods_03.dart:485-673",
+      "verification_logic": "The service forms a stable purchase_return_refund key from return ID and caller key, then returns the existing ledger amount for an already-used key. That lookup occurs before the transaction; no M01-owned witness replays a request and asserts one journal/ledger/account movement.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the linked behavioral/race test registry path was not opened. The service structure is visible, but the exact replay, overlap, failure rollback and compensating reversal outcomes are not behaviorally established in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_warehouse_cash_transfers_refunds.dart:656-703; lib/core/services/payment_voucher_service_methods_03.dart:485-673",
+      "verification_logic": "The existing-key lookup precedes the SQLite transaction and the inspected method shows no in-flight lock. The registered race witness path is only a registry locator and was not opened; no M01-owned witness overlaps refund requests and checks the amount cap and durable cardinality.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the linked behavioral/race test registry path was not opened. The service structure is visible, but the exact replay, overlap, failure rollback and compensating reversal outcomes are not behaviorally established in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_warehouse_cash_transfers_refunds.dart:656-703; lib/core/services/payment_voucher_service_methods_03.dart:485-673",
+      "verification_logic": "A SQLite transaction encloses open-session/location validation, journal creation, Cash Ledger append, compatibility account transaction insert and cash-location balance movement. Failure to create journal/account movement throws. No M01-owned witness injects faults at each stage and independently verifies rollback.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the linked behavioral/race test registry path was not opened. The service structure is visible, but the exact replay, overlap, failure rollback and compensating reversal outcomes are not behaviorally established in this lane.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_warehouse_cash_transfers_refunds.dart:656-703; lib/core/services/payment_voucher_service_methods_03.dart:485-673",
+      "verification_logic": "The method posts a supplier refund journal, inbound cash-ledger movement, compatibility paymentReversal row and cash balance increment. Source does not establish a compensating action for reversing this refund operation. No M01-owned witness asserts the indexed reversal contract.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the linked behavioral/race test registry path was not opened. The service structure is visible, but the exact replay, overlap, failure rollback and compensating reversal outcomes are not behaviorally established in this lane.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
