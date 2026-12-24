@@ -1,0 +1,42 @@
+{
+  "bundle_id": "M03-W1-AUX-025-retry-idempotency-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of AUX-025 automatic Direct sync retry/idempotency. Current behavior tests cover single application of changes, not replay of the indexed background sync intent.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-025.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": null,
+      "reviewed_candidates": [
+        {
+          "test_path": "test/runtime_audit_sync_entity_families_test.dart",
+          "selector": "authoritative replay stores batch, transfer, and accounting delta rows",
+          "line_range": [137, 286],
+          "scope_note": "Applies one remote change list once and verifies persisted rows; no replay occurs."
+        },
+        {
+          "test_path": "test/runtime_audit_startup_background_test.dart",
+          "selector": "automatic Direct sync runs only for the selected Direct transport and never falls back to LAN",
+          "line_range": [102, 115],
+          "scope_note": "Source-text assertions for controller dispatch; no automatic sync is executed or replayed."
+        }
+      ],
+      "source_reference": "lib/core/sync_unified/unified_auto_sync_controller.dart#L470-L494; lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L533",
+      "verification_logic": "The automatic controller _tick calls DirectEngine.syncNow and serializes overlapping execution with _running. The behavior test applies a single remote batch through SqliteSyncStateService and checks receiver rows, but neither test repeats the same automatic sync intent or compares durable/event cardinality and other side effects after replay.",
+      "proposed_status": "PARTIAL",
+      "blocker": "No current W1 behavior witness replays the same automatic Direct sync intent with stable identity and asserts final state plus side-effect cardinality; retain PARTIAL.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
