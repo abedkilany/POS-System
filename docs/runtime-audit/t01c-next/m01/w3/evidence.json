@@ -180,5 +180,12 @@
     "selector": "created cheque is absent from accounting sync snapshot families",
     "reason": "The witness creates and directly reads a persisted cheque while the app-shell accounting mutation listener runs the local phase-8 accounting sync consumer. It then proves the exact snapshot family registry does not include the cheques table and any persisted cash_accounting_delta collections omit that family. This is evidence of a concrete sync implementation gap, not evidence of successful delivery; ACC-011.sync must remain MISSING/BLOCKED until the implementation or authorized contract addresses cheque synchronization. Execution is NOT_RUN.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "CUS-001.physical_reads_writes",
+    "test_path": "test/runtime_audit_t01c_m01_w3_quick_customer_storage_test.dart",
+    "selector": "quick customer creation persists the selected customer fields",
+    "reason": "The test invokes AppStore.commerce.addOrUpdateCustomer, which the Sales quick-customer dialog calls after a valid customer form is submitted. It then compares the in-memory selected customer with exactly one active SQLite customers row by the same ID and checks name, phone, and address fields match. This covers physical persistence of the created customer only; the witness is NOT_RUN.",
+    "execution": "NOT_RUN"
   }
 ]
