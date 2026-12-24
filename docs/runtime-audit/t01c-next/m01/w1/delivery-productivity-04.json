@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "4f1189489e782efdd4dd018feda71c2d34acde4d",
+  "scope": "Bulk create/post expenses: source-only review of six live axes; excluded W05 reversal witness",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-005.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:532-614; lib/core/services/accounting_service_expense_posting.dart:3-20",
+      "verification_logic": "createAndPostExpensesBulk rejects an empty list as a no-op, validates each expense, prepares Posted previews, calls recordExpensesBulk once, then updates AppStore and sync state. No M01-owned witness drives a valid mixed create/update batch and independently observes each indexed result.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned reversal evidence was not opened or used. Batch output, independent persistence, full rollback or linked reversal behavior remains unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-005.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:532-614; lib/core/services/accounting_service_expense_posting.dart:3-20",
+      "verification_logic": "The bulk method rejects empty fields, non-finite/nonpositive amounts, and edits to already posted/cancelled rows before accounting writes. No M01-owned witness drives each invalid boundary and asserts whole-batch invariants.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned reversal evidence was not opened or used. Batch output, independent persistence, full rollback or linked reversal behavior remains unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:532-614; lib/core/services/accounting_service_expense_posting.dart:3-20",
+      "verification_logic": "recordExpensesBulk filters candidates and performs expense upserts, journal writes and compatibility ledger writes in one SQLite transaction. No M01-owned witness independently queries every affected row after the batch.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned reversal evidence was not opened or used. Batch output, independent persistence, full rollback or linked reversal behavior remains unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-005.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:532-614; lib/core/services/accounting_service_expense_posting.dart:3-20",
+      "verification_logic": "After the atomic AccountingService call, AppStore writes create/update and post sync events for each candidate, then notifies listeners. No M01-owned witness reconciles expense rows, financial rows, sync payloads and listener-facing state for a batch.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned reversal evidence was not opened or used. Batch output, independent persistence, full rollback or linked reversal behavior remains unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-005.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:532-614; lib/core/services/accounting_service_expense_posting.dart:3-20",
+      "verification_logic": "The caller builds side-effect-free previews before AccountingService.recordExpensesBulk; the service wraps all candidate expense/journal/ledger writes in one transaction and caller state updates happen after success. No M01-owned failure-injection witness establishes rollback across each side effect.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned reversal evidence was not opened or used. Batch output, independent persistence, full rollback or linked reversal behavior remains unobserved for this axis.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-005.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:532-614; lib/core/services/accounting_service_expense_posting.dart:3-20",
+      "verification_logic": "The bulk operation posts a batch but has no reversal action. Cancellation is a separate AppStore path, and the registered reversal locator is W05-owned; it was not opened or used. No M01-owned witness links each bulk-posted item to its compensating reversal.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only inspection; W05-owned reversal evidence was not opened or used. Batch output, independent persistence, full rollback or linked reversal behavior remains unobserved for this axis.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
