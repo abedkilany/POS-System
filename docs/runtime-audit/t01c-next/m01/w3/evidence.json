@@ -187,5 +187,12 @@
     "selector": "quick customer creation persists the selected customer fields",
     "reason": "The test invokes AppStore.commerce.addOrUpdateCustomer, which the Sales quick-customer dialog calls after a valid customer form is submitted. It then compares the in-memory selected customer with exactly one active SQLite customers row by the same ID and checks name, phone, and address fields match. This covers physical persistence of the created customer only; the witness is NOT_RUN.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "AUX-060.restart",
+    "test_path": "test/runtime_audit_t01c_m01_w3_accounting_sync_restart_test.dart",
+    "selector": "accounting sync event survives reopening the SQLite store",
+    "reason": "After the AccountingService mutation callback commits a cash_accounting_delta for a new cash location, the witness closes the active store and SQLite database, reopens the validated SQLite file, and reads the same location plus its persisted sync event from the reopened database. It parses the event and confirms the exact location ID/code remain in the cashLocations collection. This proves local durable sync-artifact restart behavior only, not remote delivery or acknowledgement. Execution is NOT_RUN.",
+    "execution": "NOT_RUN"
   }
 ]
