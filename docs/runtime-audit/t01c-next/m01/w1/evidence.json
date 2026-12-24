@@ -788,6 +788,22 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-003.cross_module",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "deactivating a ledger account prevents a cross-module journal post without side effects",
+      "line": 245,
+      "reason": "Overlaps account deactivation with a posted-journal request for the same account. If deactivation wins, the journal post is denied and no posted row exists; if posting wins, the post succeeds and the account remains active. The assertions tie the account-status operation to the downstream journal consumer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-003.concurrency",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "deactivating a ledger account prevents a cross-module journal post without side effects",
+      "line": 245,
+      "reason": "Runs setAccountActive(false) and createPostedEntry concurrently against one account, then verifies the allowed outcome pair and exact account active state / posted journal cardinality. This checks relevant shared-state invariants after the overlap.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-001.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m01_w1_account_create_replay_test.dart",
       "selector": "replaying account creation with the same code leaves one durable account",
