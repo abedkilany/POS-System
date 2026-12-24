@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "6700a00",
+  "scope": "CSH-006 direct cash expense path source and witness gap review",
+  "bundle_summary": {
+    "keys": 5,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-006.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-314; lib/features/cash/cash_page_methods_03.dart:251-263; test/runtime_audit_w04_cash_cheque_behavior_test.dart:144-175",
+      "verification_logic": "The available cash-page expense settlement helper first requires cash-box and expense permissions and selects only existing posted credit expenses with positive amount and an outstanding balance. It does not establish a distinct direct cash-expense action for this indexed function.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The live path shown is approved-credit expense disbursement; exact direct cash-expense UI action and owning route remain unlocated.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-006.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-314; lib/features/cash/cash_page_methods_03.dart:251-263; test/runtime_audit_w04_cash_cheque_behavior_test.dart:144-175",
+      "verification_logic": "The source filters out deleted/unposted/non-positive expenses and only offers outstanding approved-credit entries. These are source guards, not a behavioral assertion of the indexed direct-expense action with invalid or threshold values.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact direct cash-expense action witness drives boundary inputs and checks defined result/invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-006.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-314; lib/features/cash/cash_page_methods_03.dart:251-263; test/runtime_audit_w04_cash_cheque_behavior_test.dart:144-175",
+      "verification_logic": "The helper sources outstanding credit-expense balances and chooses posted expenses; the service.expense call consumes a supplied amount in a separate branch. No existing reviewed witness derives expected direct-expense amount, cash and counterpart account totals for the indexed action.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No fixture-derived calculation witness for direct cash expense; the observed source routes a distinct credit settlement.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-006.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-314; lib/features/cash/cash_page_methods_03.dart:251-263; test/runtime_audit_w04_cash_cheque_behavior_test.dart:144-175",
+      "verification_logic": "The settlement helper reads outstanding credit balances, filters persisted posted expenses and eventually calls CashOperationService.expense for an existing credit settlement. This does not independently observe durable rows/output from the indexed direct-expense action.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The exact direct cash-expense action and its persisted write set lack a behavioral observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-006.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-314; lib/features/cash/cash_page_methods_03.dart:251-263; test/runtime_audit_w04_cash_cheque_behavior_test.dart:144-175",
+      "verification_logic": "The source connects outstanding credit expense selection to a cash operation service call, but its comment explicitly limits this flow to expenses already approved as credit. No witness proves the indexed direct cash-expense operation reaches the expected cash/accounting receiver.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact direct-expense path witness; existing credit-settlement flow is a different operation and cannot establish the indexed cross-module effect.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
