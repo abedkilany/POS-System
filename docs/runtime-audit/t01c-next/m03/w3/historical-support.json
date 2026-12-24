@@ -1,0 +1,28 @@
+{
+  "historical_id": "AUX-041.R",
+  "function_id": "AUX-041",
+  "worker_lane": "M03-W3",
+  "execution": "NOT_RUN",
+  "review_status": "SUPPORT_FOR_OWNER_AUTHORIZED_PARTIAL_ONLY",
+  "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
+  "owner_authorized_resolution": "PARTIAL — Individually reviewed AUX-041.R: this route is an application update install or diagnostic-log deletion; source does not establish an accepted same-operation reversal/restore result. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
+  "owner_authorization_sources": [
+    "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/maintenance/diagnostics_page.dart#L171-L183",
+    "docs/runtime-audit/DECISIONS.md#owner-authorization-2026-01-08"
+  ],
+  "supplemental_scoped_witnesses": [
+    {
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_restart_test.dart",
+      "selector": "M03 cleared technical log stays absent after reopening the database",
+      "supports": "The Diagnostics clear action removes the seeded technical log durably across file-backed database reopen and preserves the separate audit row.",
+      "source_commit": "608d1e169cda779a490485642bb44f1cdb55e8f8"
+    },
+    {
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_failure_atomicity_test.dart",
+      "selector": "M03 failed technical log clear leaves the durable log set unchanged",
+      "supports": "A failed delete leaves the exact ordered technical log projection and audit row count unchanged.",
+      "source_commit": "cda75f91767c02ccbea4800d98b0bf357a8b1d0f"
+    }
+  ],
+  "scope_limit": "These witnesses support only the bounded technical-log deletion behavior and the exact owner-authorized partial disposition. They do not establish a same-operation restore or reversal and do not upgrade the historical cell to full resolution."
+}
