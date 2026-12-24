@@ -514,6 +514,46 @@
       "line": 56,
       "reason": "Installs a dedicated actor with only accounting.view, opens Financial reports and its Inventory tab, and observes the Inventory valuation section. Removing all grants yields the accounting access-denied state and removes both the reports route and inventory valuation section.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-009.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+      "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+      "line": 60,
+      "reason": "The only-grant cash_box.view actor reaches the exact CashPage summary through MainShell and observes all four current/opening/expected/shift-net fields for the selected device drawer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-009.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+      "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+      "line": 60,
+      "reason": "Applies only cash_box.view to the permitted actor and verifies CashPage is present; after removing every grant, canViewCashBox is false and MainShell removes CashPage and its current-balance summary.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-009.calculation",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+      "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+      "line": 60,
+      "reason": "Seeds opening balance 75 and one linked +12 receipt, then checks current balance 87, opening balance 75, expected balance 87 and shift net 12 using the production currency formatter.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-009.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+      "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+      "line": 60,
+      "reason": "Independently queries SQLite cash_locations.device_id/current_balance, cash_drawer_sessions.opening_balance and the exact cash_ledger_transactions direction/amount/session reference after seeding the fixture.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-009.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+      "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+      "line": 60,
+      "reason": "The same persisted +12 cash-ledger receipt is linked to the open drawer session; the CashPage summary projects its opening 75 to expected/current 87 and shift net 12.",
+      "execution": "NOT_RUN"
     }
   ]
 }
