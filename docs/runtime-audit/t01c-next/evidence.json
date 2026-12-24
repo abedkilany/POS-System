@@ -44273,6 +44273,51 @@
       "line": 12,
       "end_line": 31,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "188cbfd651823d12f3db19040314cf4b115fe49b",
+      "requirement_id": "INV-012.normal",
+      "witness_ref": "f1611bb1d04c5980ea6e98ae9d9077f096c71e17",
+      "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
+      "reason": "The witness calls the same createInventoryCountSession operation used by the inventory page after selecting a warehouse, and checks the returned session warehouse identity, name, product line and captured stock value. This proves the operation’s normal selected-warehouse snapshot behavior only.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 49,
+      "end_line": 88,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "188cbfd651823d12f3db19040314cf4b115fe49b",
+      "requirement_id": "INV-012.physical_reads_writes",
+      "witness_ref": "f1611bb1d04c5980ea6e98ae9d9077f096c71e17",
+      "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
+      "reason": "Independent SQLite queries verify the inventory_counts row’s warehouse/status/notes and the inventory_count_lines row’s product snapshot stock and unset counted quantity after the exact session-creation operation.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 49,
+      "end_line": 88,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "73d7971eaeb90b7bc2808d26771f4d4db4a747fc",
+      "requirement_id": "AUX-063.retry_idempotency",
+      "witness_ref": "f1611bb1d04c5980ea6e98ae9d9077f096c71e17",
+      "test_path": "test/unified_batch_phase4_test.dart",
+      "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
+      "reason": "The same store/branch/device replay identity is closed twice. The first call creates one cutover and the replay creates none; independent SQL checks confirm unchanged quantity, one active costing history row, the batch method, and preservation of the first closure timestamp. This proves the service-level retry axis only; startup integration and other axes remain open.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 64,
+      "end_line": 115,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -74246,6 +74291,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 12,
         "end_line": 31,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-012.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness calls the same createInventoryCountSession operation used by the inventory page after selecting a warehouse, and checks the returned session warehouse identity, name, product line and captured stock value. This proves the operation’s normal selected-warehouse snapshot behavior only.",
+      "case": {
+        "manager": "M02",
+        "head": "188cbfd651823d12f3db19040314cf4b115fe49b",
+        "requirement_id": "INV-012.normal",
+        "witness_ref": "f1611bb1d04c5980ea6e98ae9d9077f096c71e17",
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
+        "reason": "The witness calls the same createInventoryCountSession operation used by the inventory page after selecting a warehouse, and checks the returned session warehouse identity, name, product line and captured stock value. This proves the operation’s normal selected-warehouse snapshot behavior only.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 49,
+        "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-012.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent SQLite queries verify the inventory_counts row’s warehouse/status/notes and the inventory_count_lines row’s product snapshot stock and unset counted quantity after the exact session-creation operation.",
+      "case": {
+        "manager": "M02",
+        "head": "188cbfd651823d12f3db19040314cf4b115fe49b",
+        "requirement_id": "INV-012.physical_reads_writes",
+        "witness_ref": "f1611bb1d04c5980ea6e98ae9d9077f096c71e17",
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
+        "reason": "Independent SQLite queries verify the inventory_counts row’s warehouse/status/notes and the inventory_count_lines row’s product snapshot stock and unset counted quantity after the exact session-creation operation.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 49,
+        "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-063.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The same store/branch/device replay identity is closed twice. The first call creates one cutover and the replay creates none; independent SQL checks confirm unchanged quantity, one active costing history row, the batch method, and preservation of the first closure timestamp. This proves the service-level retry axis only; startup integration and other axes remain open.",
+      "case": {
+        "manager": "M02",
+        "head": "73d7971eaeb90b7bc2808d26771f4d4db4a747fc",
+        "requirement_id": "AUX-063.retry_idempotency",
+        "witness_ref": "f1611bb1d04c5980ea6e98ae9d9077f096c71e17",
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
+        "reason": "The same store/branch/device replay identity is closed twice. The first call creates one cutover and the replay creates none; independent SQL checks confirm unchanged quantity, one active costing history row, the batch method, and preservation of the first closure timestamp. This proves the service-level retry axis only; startup integration and other axes remain open.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 64,
+        "end_line": 115,
         "execution": "NOT_RUN"
       }
     }
