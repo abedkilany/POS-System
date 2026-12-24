@@ -1,4 +1,6 @@
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
@@ -28,6 +30,14 @@ void main() {
       final first = await store.inventory.createInventoryCountSession(
         notes: 'M02 W1 only active count fixture',
       );
+      final database = SqliteMigrationManager.database!;
+      final before = await database.customSelect(
+        "SELECT id FROM inventory_counts WHERE status = 'open'",
+      ).get();
+      expect(
+        before.map((row) => row.read<String>('id')).toList(),
+        <String>[first.id],
+      );
 
       await expectLater(
         store.inventory.createInventoryCountSession(
@@ -39,6 +49,14 @@ void main() {
       expect(store.inventory.inventoryCountSessions, hasLength(1));
       expect(store.inventory.activeInventoryCountSession?.id, first.id);
       expect(first.notes, 'M02 W1 only active count fixture');
+      final after = await database.customSelect(
+        "SELECT id FROM inventory_counts WHERE status = 'open'",
+      ).get();
+      expect(after, hasLength(before.length));
+      expect(
+        after.map((row) => row.read<String>('id')).toList(),
+        <String>[first.id],
+      );
     },
   );
 }
