@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "fc444b2",
+  "scope": "AUX-060 accounting mutation sync boundary/concurrency/failure semantic review of local evidence",
+  "bundle_summary": {
+    "keys": 3,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-060.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_persistence_sync_core_outbox.dart:196-240; test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart:14-72; test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart:14-71; test/runtime_audit_t01c_m01_w3_accounting_sync_restart_test.dart:15-81",
+      "verification_logic": "recordPhase8AccountingMutationForSync has no input parameters; it returns early when no SQLite database is installed, scans rows since the cursor, and on an empty result advances the cursor. The reviewed mutation, replay, and restart tests all create a normal cash location and do not assert no-database/empty-scan behavior or its relevant invariants.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No valid/threshold input exists in the API; no test establishes the empty/no-database boundary outcome for this indexed operation.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-060.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_persistence_sync_core_outbox.dart:196-240; test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart:14-72; test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart:14-71; test/runtime_audit_t01c_m01_w3_accounting_sync_restart_test.dart:15-81",
+      "verification_logic": "The source uses an in-flight flag and a pending boolean, then launches one deferred capture in finally. The local tests exercise one mutation callback followed by sequential replay or restart; none overlap calls or prove that multiple mutations during an in-flight capture are retained without loss.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No overlapping capture test observes all source mutations and resulting event/cursor invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-060.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_persistence_sync_core_outbox.dart:196-240; test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart:14-72; test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart:14-71; test/runtime_audit_t01c_m01_w3_accounting_sync_restart_test.dart:15-81",
+      "verification_logic": "The source persists a sync event before moving the durable cursor and advances the cursor only after read/event persistence complete; no reviewed test injects a failure in event save or cursor persistence and checks queue/cursor/data before and after.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No commit-stage failure injection or durable before/after comparison for event and cursor writes.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
