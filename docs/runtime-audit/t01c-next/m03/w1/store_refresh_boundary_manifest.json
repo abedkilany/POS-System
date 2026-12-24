@@ -1,0 +1,38 @@
+{
+  "bundle_id": "M03-W1-store-refresh-boundary-01",
+  "lane": "M03-W1",
+  "base_commit": "da8494a",
+  "central_queue_head": "2b0b41588f34dca8dcd1d662db34174780a364c9",
+  "scope": "Single current-open W1 pair for MainShell refresh invalid-boundary behavior. Existing tests drive the actual toolbar route on successful refresh and replay paths, but do not inject the relevant failure boundary; status stays MISSING.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "candidate_behavioral_witnesses_mapped": 2,
+    "axes_proved": 0,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-055.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+        "selector": "main shell refresh reloads externally changed store data",
+        "line_range": [14, 54]
+      },
+      "additional_witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+        "selector": "repeating MainShell refresh preserves product cardinality",
+        "line_range": [153, 198]
+      },
+      "source_reference": "lib/app_split_02.dart#L172-L189",
+      "verification_logic": "The first widget test taps the actual shell refresh control after an external database mutation and checks runtime and persisted values. The second repeats the same route twice and asserts one product row remains. Neither injects a reload error or invalid boundary input and asserts the intended failure feedback plus unchanged/recovered state.",
+      "proposed_status": "MISSING",
+      "blocker": "Existing exact parent-route witnesses cover success and replay only; no driven failure/invalid boundary with asserted UI and data invariants located.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
