@@ -292,6 +292,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "QUO-004.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "line": 80,
+      "reason": "After capturing the initial PDF, repeats the same print action for the same persisted quotation and observes a second platform layout call with the same quotation-specific output name and a complete PDF header/footer. The witness records the repeated external output side effect; no document mutation is claimed.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "SAL-012.normal",
       "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
       "selector": "sales viewer can search and inspect persisted invoice history",

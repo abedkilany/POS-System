@@ -23,7 +23,9 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 class _CapturedPrint {
   String? name;
   PdfPageFormat? format;
+  int calls = 0;
   final bytes = Completer<Uint8List>();
+  final secondBytes = Completer<Uint8List>();
 }
 
 class _PrintOutputObserver extends PrintingPlatform {
@@ -43,9 +45,14 @@ class _PrintOutputObserver extends PrintingPlatform {
     bool forceCustomPrintPaper,
     bool windowsModernDialog,
   ) async {
+    capture.calls += 1;
     capture.name = name;
     capture.format = format;
-    capture.bytes.complete(await onLayout(format));
+    final bytes = await onLayout(format);
+    if (!capture.bytes.isCompleted) capture.bytes.complete(bytes);
+    if (capture.calls == 2 && !capture.secondBytes.isCompleted) {
+      capture.secondBytes.complete(bytes);
+    }
     return true;
   }
 
@@ -178,6 +185,17 @@ void main() {
       final pdf = String.fromCharCodes(bytes!);
       expect(pdf, startsWith('%PDF-'));
       expect(pdf.trimRight(), endsWith('%%EOF'));
+
+      await tester.tap(print);
+      final replayedBytes = await tester.runAsync(
+        () => observer.secondBytes.future.timeout(const Duration(seconds: 10)),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 2);
+      expect(observer.name,
+          '${tr.text('quotations')} ${setup.quotation.quotationNo}');
+      expect(String.fromCharCodes(replayedBytes), startsWith('%PDF-'));
+      expect(String.fromCharCodes(replayedBytes).trimRight(), endsWith('%%EOF'));
 
       await tester.runAsync(() => _setQuotationActor(setup.store, allowed: false));
       await tester.pumpWidget(
