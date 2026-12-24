@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "0384d40",
+  "scope": "RPT-016 inventory count variance permission path and locator review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-016.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page.dart:113-125; lib/features/accounting/accounting_page_financial_statements.dart:311-340,540-555; lib/core/services/accounting_service_inventory_reports.dart:255-280; lib/features/accounting/accounting_page_general_ledger.dart:113-122",
+      "verification_logic": "The visible count-variance rows are loaded as part of the inventory/manufacturing report bundle and rendered from data.countVariances; accounting page entry is gated by canViewAccounting. The central required_evidence locator points instead to the general-ledger report load at accounting_page_general_ledger.dart:116-122. No lane-owned actor test opens the count-variance report as permitted and restricted users or verifies this specific report path.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No report-specific actor permission witness, and the central source locator reviewed points to a separate general-ledger report rather than the visible count-variance report bundle. Preserve the mapping discrepancy for architect/owner resolution; do not change scope or infer permission behavior.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
