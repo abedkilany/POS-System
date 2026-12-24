@@ -11,23 +11,23 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 1734,
-    "BLOCKED": 45,
-    "MISSING": 745,
-    "PARTIAL": 904
+    "ACCEPTED_NOT_RUN": 1763,
+    "PARTIAL": 884,
+    "MISSING": 736,
+    "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 50.5834,
-  "newly_accepted": 422,
+  "accepted_percent_after": 51.4294,
+  "newly_accepted": 451,
   "reopened_or_unanchored": 11,
-  "net_change": 411,
-  "open_mandatory": 1694,
-  "open_historical_planning": 557,
+  "net_change": 440,
+  "open_mandatory": 1665,
+  "open_historical_planning": 542,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 386,
+    "ACCEPTED_NOT_RUN": 415,
     "PARTIAL": 14,
     "DUPLICATE": 4,
     "PENDING": 1,
@@ -36,22 +36,22 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 205,
-    "M02": 127,
-    "M03": 90
+    "M01": 218,
+    "M02": 140,
+    "M03": 93
   },
   "remaining_by_responsibility": {
-    "M01": 694,
-    "M02": 454,
-    "M03": 546
+    "M01": 681,
+    "M02": 441,
+    "M03": 543
   },
-  "accepted_distinct_witnesses_now": 830,
+  "accepted_distinct_witnesses_now": 846,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 211,
+  "new_distinct_accepted_witnesses": 221,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 118,
-  "worker_authored_distinct_accepted": 106,
+  "worker_authored_distinct_declarations": 130,
+  "worker_authored_distinct_accepted": 118,
   "managers": {
     "m01": {
       "branch": "audit/t01c/next/m01/integration",
@@ -604,5 +604,8 @@
     "M03-SYNC-ATOMICITY": 3,
     "W12-RECLASSIFICATION-SYNC": 1,
     "W12-BACKFILL-COMPENSATION": 1
-  }
+  },
+  "continuation_02_newly_accepted": 20,
+  "active_workers_now": 3,
+  "continuation_03_newly_accepted": 29
 }

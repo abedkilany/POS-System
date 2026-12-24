@@ -62722,36 +62722,20 @@
     },
     "SET-010.normal": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "The exact source-bound locale fixture persists the supported Arabic value through LocalDatabaseService and reads it after the original store shuts down and the authoritative SQLite database and AppStore are reinitialized.",
+      "reason": "An authorized settings viewer selects Arabic in the Settings language control and the route calls its locale-change callback with Locale('ar').",
       "case": {
         "manager": "M02",
-        "head": "43b31fe57e70eddd69d6c24a3bbac48c59036603",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
         "requirement_id": "SET-010.normal",
-        "witness_ref": "7ef04aa6acdab23579390c0eae22338952315690",
-        "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
-        "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
-        "reason": "Exercises the locale operation through AppStore.runtime.saveLocale and observes the resulting supported locale through loadLocale.",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_language_change_test.dart",
+        "selector": "AUD-T01C-M02-W1-SET-010 selecting Arabic requests the Arabic locale",
+        "reason": "An authorized settings viewer selects Arabic in the Settings language control and the route calls its locale-change callback with Locale('ar').",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 12,
-        "end_line": 30,
-        "assertions": [
-          {
-            "line": 15,
-            "expression": "expect(await store.runtime.loadLocale(), const Locale('ar'))"
-          },
-          {
-            "line": 19,
-            "expression": "expect(status.sqliteFoundationReady, isTrue)"
-          },
-          {
-            "line": 29,
-            "expression": "expect(await restarted.runtime.loadLocale(), const Locale('ar'))"
-          }
-        ],
-        "declaration_sha256": "e929f661979911a42611df6f5c311cd4e8a4fccecf08e6d75265950b134907cc",
-        "worker": "M02-W1"
+        "notes": "Corrected a documented mismatch between accepted ledger status and prior architect disposition; acceptance remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "execution": "NOT_RUN"
       }
     },
     "SET-010.restart": {
@@ -69868,6 +69852,528 @@
         "line": 90,
         "execution": "NOT_RUN"
       }
+    },
+    "QUO-004.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Loads a persisted quotation in QuotationsPage, invokes its exact Print action as an authorized quotation actor, and observes the platform PDF layout callback return a complete PDF artifact. This is scoped to the normal quotation print path.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "QUO-004.normal",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+        "selector": "quotation print sends the persisted quotation to a captured PDF output",
+        "reason": "Loads a persisted quotation in QuotationsPage, invokes its exact Print action as an authorized quotation actor, and observes the platform PDF layout callback return a complete PDF artifact. This is scoped to the normal quotation print path.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 90,
+        "execution": "NOT_RUN"
+      }
+    },
+    "QUO-004.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The authorized actor has the quotationsManage access grant and sees/uses the print control. After the session is replaced with an actor holding no quotation grant, QuotationsPage shows its no-access state and no print control.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "QUO-004.permissions",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+        "selector": "quotation print sends the persisted quotation to a captured PDF output",
+        "reason": "The authorized actor has the quotationsManage access grant and sees/uses the print control. After the session is replaced with an actor holding no quotation grant, QuotationsPage shows its no-access state and no print control.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 165,
+        "execution": "NOT_RUN"
+      }
+    },
+    "QUO-004.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independently reads the persisted sale_quotations header and sale_quotation_items row before output, then captures the exact platform layout bytes and A4 format produced by the print action; no native printer or platform channel is invoked.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "QUO-004.physical_reads_writes",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+        "selector": "quotation print sends the persisted quotation to a captured PDF output",
+        "reason": "Independently reads the persisted sale_quotations header and sale_quotation_items row before output, then captures the exact platform layout bytes and A4 format produced by the print action; no native printer or platform channel is invoked.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 126,
+        "execution": "NOT_RUN"
+      }
+    },
+    "QUO-004.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the quotation page Print action through SimpleReportPdfService to the PrintingPlatform layout boundary and asserts the output title contains the persisted quotation number and the callback returns a complete PDF document.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "QUO-004.cross_module",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+        "selector": "quotation print sends the persisted quotation to a captured PDF output",
+        "reason": "Drives the quotation page Print action through SimpleReportPdfService to the PrintingPlatform layout boundary and asserts the output title contains the persisted quotation number and the callback returns a complete PDF document.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 168,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-012.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates a posted fixture sale, then opens Recent invoices through SalesPage as a sales-view actor, expands the exact invoice, and observes its customer and item detail. This covers the indexed invoice history/detail path.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "SAL-012.normal",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+        "selector": "sales viewer can search and inspect persisted invoice history",
+        "reason": "Creates a posted fixture sale, then opens Recent invoices through SalesPage as a sales-view actor, expands the exact invoice, and observes its customer and item detail. This covers the indexed invoice history/detail path.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 66,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-012.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Searches the invoice history for a unique unmatched identifier after a valid invoice has loaded and asserts the panel transitions to its no-sales state without a UI exception. This is scoped to the unmatched-query boundary.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "SAL-012.invalid_boundary",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+        "selector": "sales viewer can search and inspect persisted invoice history",
+        "reason": "Searches the invoice history for a unique unmatched identifier after a valid invoice has loaded and asserts the panel transitions to its no-sales state without a UI exception. This is scoped to the unmatched-query boundary.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 162,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-012.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies only sales.view to the actor, asserts canViewSales true and canSell false, and verifies the Recent invoices action remains enabled and opens the read-only invoice history path.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "SAL-012.permissions",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+        "selector": "sales viewer can search and inspect persisted invoice history",
+        "reason": "Applies only sales.view to the actor, asserts canViewSales true and canSell false, and verifies the Recent invoices action remains enabled and opens the read-only invoice history path.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 144,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-012.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independently reads the exact persisted sales header and sale_items fields, then confirms the invoice detail path displays that item and compares SQLite counts for sales, sale_items, stock_movements and sync_events before and after the history read; no durable write is expected.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "SAL-012.physical_reads_writes",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+        "selector": "sales viewer can search and inspect persisted invoice history",
+        "reason": "Independently reads the exact persisted sales header and sale_items fields, then confirms the invoice detail path displays that item and compares SQLite counts for sales, sale_items, stock_movements and sync_events before and after the history read; no durable write is expected.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 116,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-003.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the ExpensesPage action menu and confirmation for an exact Draft expense, then observes the expense disappear from the active list. The operation is limited to draft deletion; posted and cancelled expense paths are not claimed.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "EXP-003.normal",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "deleting a draft expense soft-deletes and records one sync event",
+        "reason": "Drives the ExpensesPage action menu and confirmation for an exact Draft expense, then observes the expense disappear from the active list. The operation is limited to draft deletion; posted and cancelled expense paths are not claimed.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 83,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-003.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies only expenses.view to an actor and verifies ExpensesPage remains accessible while the expense card menu omits Delete. An independent SQLite read confirms the draft remains undeleted.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "EXP-003.permissions",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expenses viewer cannot access draft deletion action",
+        "reason": "Applies only expenses.view to an actor and verifies ExpensesPage remains accessible while the expense card menu omits Delete. An independent SQLite read confirms the draft remains undeleted.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 151,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-003.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates a nonreceived purchase draft and drives the PurchasesPage delete-draft menu plus its confirmation. The purchase card then disappears from the active page; received, cancelled and permanent-delete paths are not claimed.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "PUR-003.normal",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+        "selector": "deleting a draft purchase soft-deletes and records one sync event",
+        "reason": "Creates a nonreceived purchase draft and drives the PurchasesPage delete-draft menu plus its confirmation. The purchase card then disappears from the active page; received, cancelled and permanent-delete paths are not claimed.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 113,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-003.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independently queries SQLite for exactly one retained purchase row with Draft status, nonempty deleted_at and the updated payload after the UI deletion.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "PUR-003.physical_reads_writes",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+        "selector": "deleting a draft purchase soft-deletes and records one sync event",
+        "reason": "Independently queries SQLite for exactly one retained purchase row with Draft status, nonempty deleted_at and the updated payload after the UI deletion.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 147,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-003.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Directly queries for exactly one purchase/delete sync_events row, asserts entity type, stable purchase ID and operation, and compares the decoded sync payload exactly with the independently read persisted purchase payload.",
+      "case": {
+        "manager": "M01",
+        "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "requirement_id": "PUR-003.sync",
+        "witness_ref": "7eaded0054fc362dc30b26288ba2a12920f13086",
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+        "selector": "deleting a draft purchase soft-deletes and records one sync event",
+        "reason": "Directly queries for exactly one purchase/delete sync_events row, asserts entity type, stable purchase ID and operation, and compares the decoded sync payload exactly with the independently read persisted purchase payload.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 159,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-034.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Renders the Settings Currency & Pricing card with the fixed Unified Batch current method when there is no history row.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-034.normal",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-034 empty costing history renders the fixed method",
+        "reason": "Renders the Settings Currency & Pricing card with the fixed Unified Batch current method when there is no history row.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 53,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-034.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Exercises the empty-history boundary and confirms the observer renders the current method without creating or requiring a history row.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-034.invalid_boundary",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-034 empty costing history renders the fixed method",
+        "reason": "Exercises the empty-history boundary and confirms the observer renders the current method without creating or requiring a history row.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 53,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-034.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A settingsView principal sees the read-only costing card and history; a principal without settings access cannot see the Currency & Pricing section or costing values.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-034.permissions",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+        "reason": "A settingsView principal sees the read-only costing card and history; a principal without settings access cannot see the Currency & Pricing section or costing values.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 86,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-034.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Reads the costing method history directly from SQLite and independently compares the stored method and reason with the Settings display.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-034.physical_reads_writes",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+        "reason": "Reads the costing method history directly from SQLite and independently compares the stored method and reason with the Settings display.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 86,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-034.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Settings card displays inventory.inventoryCostingMethod and catalog.costingMethodHistory backed by the seeded costing policy data.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-034.cross_module",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+        "reason": "The Settings card displays inventory.inventoryCostingMethod and catalog.costingMethodHistory backed by the seeded costing policy data.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 86,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-033.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Navigates to the indexed Waste & Loss view and renders the created waste record with its exact product identity and quantity.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-033.normal",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-033 report reads exact persisted waste records",
+        "reason": "Navigates to the indexed Waste & Loss view and renders the created waste record with its exact product identity and quantity.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 97,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-033.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "With an empty SQLite query result, the view renders its explicit empty state and does not expose a record action.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-033.invalid_boundary",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-033 empty history and view permission are bounded",
+        "reason": "With an empty SQLite query result, the view renders its explicit empty state and does not expose a record action.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 59,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-033.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A principal with inventoryView and inventoryWasteView can read the section without a manage button; an inventory-only principal receives the section denial.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-033.permissions",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-033 empty history and view permission are bounded",
+        "reason": "A principal with inventoryView and inventoryWasteView can read the section without a manage button; an inventory-only principal receives the section denial.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 59,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-033.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Reads the exact waste movement directly from SQLite and checks product ID/name, signed quantity, warehouse and notes before verifying rendered history.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-033.physical_reads_writes",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-033 report reads exact persisted waste records",
+        "reason": "Reads the exact waste movement directly from SQLite and checks product ID/name, signed quantity, warehouse and notes before verifying rendered history.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 97,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-011.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A user with inventory view but without inventoryManufacturingManage receives the manufacturing access denial, has no print action, and sees no BOM rows.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "MFG-011.permissions",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_bom_print_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-MFG-011 print action is unavailable without manufacturing access",
+        "reason": "A user with inventory view but without inventoryManufacturingManage receives the manufacturing access denial, has no print action, and sees no BOM rows.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 29,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-013.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Opens the completed manufacturing order detail and asserts its recipe, output, component, warehouse identities and fixture-derived component quantity.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "MFG-013.normal",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_order_detail_test.dart",
+        "selector": "AUD-T01C-M02-W1-MFG-013 details show the persisted completed order",
+        "reason": "Opens the completed manufacturing order detail and asserts its recipe, output, component, warehouse identities and fixture-derived component quantity.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 30,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-029.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Opens Unified Batch and asserts the persisted product, supplier lot, warehouse, quantity and remaining expiry interval are rendered.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-029.normal",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_batch_report_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-029 batch report reads persisted batch identity and quantity",
+        "reason": "Opens Unified Batch and asserts the persisted product, supplier lot, warehouse, quantity and remaining expiry interval are rendered.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 33,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-029.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Reads the exact inventory_batches and inventory_batch_balances row directly from SQLite and checks its product, lot, warehouse and quantity before the UI read.",
+      "case": {
+        "manager": "M02",
+        "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "requirement_id": "INV-029.physical_reads_writes",
+        "witness_ref": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_batch_report_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-029 batch report reads persisted batch identity and quantity",
+        "reason": "Reads the exact inventory_batches and inventory_batch_balances row directly from SQLite and checks its product, lot, warehouse and quantity before the UI read.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 33,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-049.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Fails one assistant exchange, shuts down and reopens the SQLite file, creates a fresh AppStore and AssistantChatHistoryStore, verifies the same failed exchange and original question, then completes the same exchange without adding another row.",
+      "case": {
+        "manager": "M03",
+        "head": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+        "requirement_id": "AUX-049.restart",
+        "witness_ref": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+        "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+        "selector": "failed assistant retry survives a fresh app and history service after reopen",
+        "reason": "Fails one assistant exchange, shuts down and reopens the SQLite file, creates a fresh AppStore and AssistantChatHistoryStore, verifies the same failed exchange and original question, then completes the same exchange without adding another row.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 304,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-016.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies a session with maintenance.view only, pumps the MaintenancePage, and verifies its exact Disaster Recovery Readiness action is disabled and no readiness result is presented. This covers UI authorization for the indexed readiness action only.",
+      "case": {
+        "manager": "M03",
+        "head": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+        "requirement_id": "AUX-016.permissions",
+        "witness_ref": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+        "selector": "maintenance viewer cannot run recovery readiness",
+        "reason": "Applies a session with maintenance.view only, pumps the MaintenancePage, and verifies its exact Disaster Recovery Readiness action is disabled and no readiness result is presented. This covers UI authorization for the indexed readiness action only.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-016.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The static contract test extracts _saveSyncSettings and asserts that AppPermission.syncManage is required before the save flow, then checks the guarded host/client persistence branches. It witnesses the SYS-016 save-action permission contract; runtime execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+        "requirement_id": "SYS-016.permissions",
+        "witness_ref": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+        "test_path": "test/runtime_audit_sync_settings_test.dart",
+        "selector": "saving sync settings persists role and transport only after permission and configuration checks",
+        "reason": "The static contract test extracts _saveSyncSettings and asserts that AppPermission.syncManage is required before the save flow, then checks the guarded host/client persistence branches. It witnesses the SYS-016 save-action permission contract; runtime execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 210,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -71396,6 +71902,246 @@
       "head": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
       "line": 90,
       "sha256": "2dbe8797ddabad59622595c52794418f12c5d26ab7a36d0383fea68ecc2e1923",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 90,
+      "sha256": "d3cf4e2fbf68f60dda870b1f657cc9119184680e80985334ef6e8f70e4063e2f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 165,
+      "sha256": "d3cf4e2fbf68f60dda870b1f657cc9119184680e80985334ef6e8f70e4063e2f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 126,
+      "sha256": "d3cf4e2fbf68f60dda870b1f657cc9119184680e80985334ef6e8f70e4063e2f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 168,
+      "sha256": "d3cf4e2fbf68f60dda870b1f657cc9119184680e80985334ef6e8f70e4063e2f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+      "selector": "sales viewer can search and inspect persisted invoice history",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 66,
+      "sha256": "99b6f8023ec4edc910c7f15cca937d028c238b7583a7487a5c199cc3a6ca8da0",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+      "selector": "sales viewer can search and inspect persisted invoice history",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 162,
+      "sha256": "99b6f8023ec4edc910c7f15cca937d028c238b7583a7487a5c199cc3a6ca8da0",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+      "selector": "sales viewer can search and inspect persisted invoice history",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 144,
+      "sha256": "99b6f8023ec4edc910c7f15cca937d028c238b7583a7487a5c199cc3a6ca8da0",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+      "selector": "sales viewer can search and inspect persisted invoice history",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 116,
+      "sha256": "99b6f8023ec4edc910c7f15cca937d028c238b7583a7487a5c199cc3a6ca8da0",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "deleting a draft expense soft-deletes and records one sync event",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 83,
+      "sha256": "003ee1e7cf472ef1289d2ae428f42d95e84b2b2880b7c74c2ae91499f745612f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expenses viewer cannot access draft deletion action",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 151,
+      "sha256": "003ee1e7cf472ef1289d2ae428f42d95e84b2b2880b7c74c2ae91499f745612f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+      "selector": "deleting a draft purchase soft-deletes and records one sync event",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 113,
+      "sha256": "47a08fb2dce80d09f2f0e625b9cf414492e25a3146c9ea3374ef72f17c140299",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+      "selector": "deleting a draft purchase soft-deletes and records one sync event",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 147,
+      "sha256": "47a08fb2dce80d09f2f0e625b9cf414492e25a3146c9ea3374ef72f17c140299",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_purchase_draft_delete_test.dart",
+      "selector": "deleting a draft purchase soft-deletes and records one sync event",
+      "head": "7eaded0054fc362dc30b26288ba2a12920f13086",
+      "line": 159,
+      "sha256": "47a08fb2dce80d09f2f0e625b9cf414492e25a3146c9ea3374ef72f17c140299",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 empty costing history renders the fixed method",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 53,
+      "sha256": "20f561c256b3744bd477e45e89d3c308352afa5070fd6e767fcfcf2e5d0608ac",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 empty costing history renders the fixed method",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 53,
+      "sha256": "20f561c256b3744bd477e45e89d3c308352afa5070fd6e767fcfcf2e5d0608ac",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 86,
+      "sha256": "20f561c256b3744bd477e45e89d3c308352afa5070fd6e767fcfcf2e5d0608ac",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 86,
+      "sha256": "20f561c256b3744bd477e45e89d3c308352afa5070fd6e767fcfcf2e5d0608ac",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 86,
+      "sha256": "20f561c256b3744bd477e45e89d3c308352afa5070fd6e767fcfcf2e5d0608ac",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-033 report reads exact persisted waste records",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 97,
+      "sha256": "e3437e8ec24964f18510dc8b8695d39f5bf9281e74d6386fa3f3df9699b9522d",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-033 empty history and view permission are bounded",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 59,
+      "sha256": "e3437e8ec24964f18510dc8b8695d39f5bf9281e74d6386fa3f3df9699b9522d",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-033 empty history and view permission are bounded",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 59,
+      "sha256": "e3437e8ec24964f18510dc8b8695d39f5bf9281e74d6386fa3f3df9699b9522d",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-033 report reads exact persisted waste records",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 97,
+      "sha256": "e3437e8ec24964f18510dc8b8695d39f5bf9281e74d6386fa3f3df9699b9522d",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_bom_print_permission_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-011 print action is unavailable without manufacturing access",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 29,
+      "sha256": "fb0a5d16eb76680ca50b8814b5ed27ddf781ff56df7a2e184823e78bc90ca660",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_manufacturing_order_detail_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-013 details show the persisted completed order",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 30,
+      "sha256": "7a43b3b8b07cf1f607e046945ed9642905a91de3dbead057be84296408c18b79",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_inventory_batch_report_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-029 batch report reads persisted batch identity and quantity",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 33,
+      "sha256": "11dfdf14637eac03cd15e3bdd6c179ca04e59d49a50369a77a0c6b229b07ed11",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_inventory_batch_report_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-029 batch report reads persisted batch identity and quantity",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 33,
+      "sha256": "11dfdf14637eac03cd15e3bdd6c179ca04e59d49a50369a77a0c6b229b07ed11",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "selector": "failed assistant retry survives a fresh app and history service after reopen",
+      "head": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+      "line": 304,
+      "sha256": "56b7c47821693904806a4d0d377649b9432594f48f22f94724d03430d5965559",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+      "selector": "maintenance viewer cannot run recovery readiness",
+      "head": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+      "line": 12,
+      "sha256": "c2d0689760391832983e5eb6acfb448a33b208c64fd687f9c444250237eb6d49",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_sync_settings_test.dart",
+      "selector": "saving sync settings persists role and transport only after permission and configuration checks",
+      "head": "deeb2da77cebba1fc38619444e74fd1b5c70004d",
+      "line": 210,
+      "sha256": "3f0d37672dcc1970360a15cc4e3081ae909b9bc502478b17559b665e6efaa184",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_language_change_test.dart",
+      "selector": "AUD-T01C-M02-W1-SET-010 selecting Arabic requests the Arabic locale",
+      "head": "8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd",
+      "line": 17,
+      "sha256": "6f87b93bfb41670c5c8d1d2b84d7430e441dfb40c3b01194dbc97f48e726f1e3",
       "is_accepted_support": true
     }
   ],

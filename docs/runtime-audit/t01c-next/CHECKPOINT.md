@@ -34,13 +34,13 @@
 
 | العامل | آخر Commit مُراجع | مرشحات | قبول ساكن | المتبقي في الحصة |
 | --- | --- | ---: | ---: | ---: |
-| M01-W1 | [496516d](https://github.com/abedkilany/POS-System/commit/496516d4c77a76cf4cc0a58868ca6098a1492a53) | 30 | 28 | 203 |
+| M01-W1 | [7eaded0](https://github.com/abedkilany/POS-System/commit/7eaded0054fc362dc30b26288ba2a12920f13086) | 44 | 43 | 189 |
 | M01-W2 | [5035bec](https://github.com/abedkilany/POS-System/commit/5035bec549a6e298826db51e2c3aeb329a0d956c) | 15 | 9 | 249 |
 | M01-W3 | [7e00f1d](https://github.com/abedkilany/POS-System/commit/7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e) | 29 | 26 | 241 |
-| M02-W1 | [076adc0](https://github.com/abedkilany/POS-System/commit/076adc0a5b007533327941a83b57095a34e917c3) | 55 | 51 | 120 |
+| M02-W1 | [8e0772f](https://github.com/abedkilany/POS-System/commit/8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd) | 89 | 86 | 106 |
 | M02-W2 | [1613695](https://github.com/abedkilany/POS-System/commit/161369537e134cf0dd5ac242b40b04ef81fd8658) | 11 | 8 | 169 |
 | M02-W3 | [06509ae](https://github.com/abedkilany/POS-System/commit/06509aeca1e1725ef71f36c1f4d1228ec439d30f) | 8 | 8 | 155 |
-| M03-W1 | [e076f06](https://github.com/abedkilany/POS-System/commit/e076f06c413d9852ef6a9551f23b4b7a31d68e0e) | 5 | 3 | 195 |
+| M03-W1 | [deeb2da](https://github.com/abedkilany/POS-System/commit/deeb2da77cebba1fc38619444e74fd1b5c70004d) | 10 | 7 | 189 |
 | M03-W2 | [804aa23](https://github.com/abedkilany/POS-System/commit/804aa232fe46e14043c2e6f044dd986147fe75e7) | 17 | 16 | 178 |
 | M03-W3 | [c78a70a](https://github.com/abedkilany/POS-System/commit/c78a70aab40f483d12ca35efeb64a04827e100c2) | 25 | 25 | 173 |
 
@@ -65,3 +65,10 @@
 أُضيفت 20 زوجاً إلى القبول الساكن بعد مراجعة مستقلة لشواهد M01-W1 وM02-W1 وM03-W1. أصبحت الحصيلة 1,734 مقبولاً، 904 جزئية، 745 مفقودة، و45 محجوبة من أصل 3,428. المتبقي حسب المجموعة: M01=694، M02=454، M03=546. بقيت 557 روابط مخطط تاريخي مفتوحة، ولم تُغلق أي خانة تاريخية من الـ298. كل الشواهد `NOT_RUN`.
 
 التسليمات المنشورة: M01-W1 `496516d4c77a76cf4cc0a58868ca6098a1492a53`، M02-W1 `076adc0a5b007533327941a83b57095a34e917c3`، M03-W1 `e076f06c413d9852ef6a9551f23b4b7a31d68e0e`. يوجد ثلاثة عمال نشطين فعلياً بإعداد `gpt-6-luna` / `high`، عامل واحد لكل مجموعة، ولا توجد مقاعد منفصلة لمدراء وكلاء. لم تُشغّل الاختبارات أو Analyzer أو Build أو التطبيق أو Actions.
+
+
+## متابعة المعماري 03
+
+بعد مراجعة مستقلة لـ29 قبولاً ساكناً جديداً، أصبحت الحصيلة 1763 مقبولاً، 884 جزئية، 736 مفقودة، و45 محجوبة من أصل 3,428 (51.4294%). بقي 1665 زوجاً مفتوحاً، منها 542 من روابط المخطط التاريخي. لم تُغلق أي من الخانات التاريخية الـ298. القبول التراكمي منذ نقطة الإطلاق 451 وصافي الزيادة 440، مع بقاء جميع الشواهد `NOT_RUN`.
+
+المتبقي حسب المجموعة: M01=681، M02=441، M03=543. آخر نقاط الفروع المنشورة: M01-W1 `7eaded0054fc362dc30b26288ba2a12920f13086`، M02-W1 `8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd`، M03-W1 `deeb2da77cebba1fc38619444e74fd1b5c70004d`. توجد ثلاثة مقاعد عمال نشطة فعلياً بإعداد `gpt-6-luna` / `high`؛ لا توجد مقاعد منفصلة لمدراء وكلاء. لم تُشغّل الاختبارات أو Analyzer أو Build أو التطبيق أو Actions.

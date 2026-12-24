@@ -65,13 +65,13 @@ The nine current worker lanes have published checkpoints. `Accepted` is the numb
 
 | Lane | Branch | Latest commit | Claims | Accepted | Open lane keys |
 | --- | --- | --- | ---: | ---: | ---: |
-| M01-W1 | `audit/t01c/next/m01/w1` | `496516d4c77a76cf4cc0a58868ca6098a1492a53` | 30 | 28 | 203 |
+| M01-W1 | `audit/t01c/next/m01/w1` | `7eaded0054fc362dc30b26288ba2a12920f13086` | 44 | 43 | 189 |
 | M01-W2 | `audit/t01c/next/m01/w2` | `5035bec549a6e298826db51e2c3aeb329a0d956c` | 15 | 9 | 249 |
 | M01-W3 | `audit/t01c/next/m01/w3` | `7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e` | 29 | 26 | 241 |
-| M02-W1 | `audit/t01c/next/m02/w1` | `076adc0a5b007533327941a83b57095a34e917c3` | 55 | 51 | 120 |
+| M02-W1 | `audit/t01c/next/m02/w1` | `8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd` | 89 | 86 | 106 |
 | M02-W2 | `audit/t01c/next/m02/w2` | `161369537e134cf0dd5ac242b40b04ef81fd8658` | 11 | 8 | 169 |
 | M02-W3 | `audit/t01c/next/m02/w3` | `06509aeca1e1725ef71f36c1f4d1228ec439d30f` | 8 | 8 | 155 |
-| M03-W1 | `audit/t01c/next/m03/w1` | `e076f06c413d9852ef6a9551f23b4b7a31d68e0e` | 5 | 3 | 195 |
+| M03-W1 | `audit/t01c/next/m03/w1` | `deeb2da77cebba1fc38619444e74fd1b5c70004d` | 10 | 7 | 189 |
 | M03-W2 | `audit/t01c/next/m03/w2` | `804aa232fe46e14043c2e6f044dd986147fe75e7` | 17 | 16 | 178 |
 | M03-W3 | `audit/t01c/next/m03/w3` | `c78a70aab40f483d12ca35efeb64a04827e100c2` | 25 | 25 | 173 |
 
@@ -88,6 +88,12 @@ At the prior handover, no manager or worker session was active and no further ba
 This continuation adds 20 independently reviewed static acceptances. The current counts are 1,734 `ACCEPTED_NOT_RUN`, 904 `PARTIAL`, 745 `MISSING`, and 45 `BLOCKED`; 1,694 mandatory pairs remain open. Historical planning gaps linked from open requirements are 557. The 298 historical cells remain in scope and 0 are fully closed.
 
 The published continuation lane commits are M01-W1 `496516d4c77a76cf4cc0a58868ca6098a1492a53`, M02-W1 `076adc0a5b007533327941a83b57095a34e917c3`, and M03-W1 `e076f06c413d9852ef6a9551f23b4b7a31d68e0e`. Three workers are active (`gpt-6-luna`, reasoning `high`), with direct Architect management and no separate manager-agent seats. All evidence remains `NOT_RUN`; no application code or test execution, Analyzer, Build, app, or Actions were used. `AUX-012.normal` remains open because the 2 AM background schedule has no existing deterministic clock seam.
+
+## Continuation 03
+
+تمت مراجعة 29 قبولاً ساكناً جديداً وتحديث مرجع شاهد `SET-010.normal` المقبول سابقاً بعد توثيق تعارض السجل، من دون إعادة فتحه. الحالة الحالية: 1763 مقبولاً، 884 جزئية، 736 مفقودة، 45 محجوبة، و1665 مفتوحة. روابط المخطط التاريخي المفتوحة 542؛ الخانات التاريخية 298، المغلق منها 0. المتبقي حسب المجموعة: M01=681، M02=441، M03=543. جميع الشواهد `NOT_RUN`.
+
+آخر فروع W1 المنشورة والمتحقق منها: M01 `7eaded0054fc362dc30b26288ba2a12920f13086`، M02 `8e0772ffbb8d1656d8c9bd689cbe58c978dee6fd`، M03 `deeb2da77cebba1fc38619444e74fd1b5c70004d`. العمال الثلاثة يواصلون العمل مباشرة على المسارات المسندة، ولا توجد مقاعد مدراء منفصلة. العوائق غير المحسومة تظل قائمة؛ `AUX-012.normal` لا يملك seam ساعة اختباري قائم، ولم يتغير كود التطبيق.
 
 ## Direct resumption instructions
 
