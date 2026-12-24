@@ -8,6 +8,7 @@
 | `ACC-020.invalid_boundary` | 1 | تحديد سلوك النطاق المعكوس، مع فصل تحقق واجهة الفترة الشهرية عن سلوك خدمة الإدخال المباشر. |
 | `ACC-011.sync` | 1 | قرار OD-021 يطلب مزامنة الشيكات بين الأجهزة المصرح بها داخل الشركة. خريطة لقطة المزامنة الحالية لا تضم `cheques`، ولا يوجد شاهد ناجح للمستقبل. يتطلب الإغلاق تنفيذ دعم التطبيق أو قرار مالك صريح يغيّر النطاق؛ يبقى المفتاح `MISSING`. |
 | `SET-001/002/003/004/005/006/007/008/020/022.retry_idempotency` | 10 | تحديد هوية إعادة الطلب والسلوك المتوقع لنسخة الحالة ووقت التعديل وسجل المزامنة. |
+| `SEC-004.retry_idempotency` | 1 | لا توجد هوية طلب مستقرة لإعادة إنشاء المستخدم؛ تكرار المعرّف وكلمة المرور يدخل مسار تحديث ويغيّر التجزئة المملّحة وينشئ آثار مزامنة وتدقيق جديدة. يلزم حد إعادة معتمد أو هوية طلب ثابتة. |
 | `INV-006.retry_idempotency` | 1 | تحديد الفرق بين إعادة نفس طلب الهدر وتسجيل هدر مستقل. |
 | `MFG-001.retry_idempotency` و`MFG-005.retry_idempotency` | 2 | تحديد حد إعادة إرسال الوصفة أو أمر التصنيع أو اعتماد حارس لحظة الإرسال كما في الواجهة. |
 | `INV-031.invalid_boundary` | 1 | تحديد مدخل قديم قابل للوصول عند إزالة صف مسودة التحويل أو توثيق قرار انطباق مصرح به. |
@@ -29,6 +30,7 @@
 | `IMPLEMENTATION_CACHES_AND_OUTBOX_BEFORE_WRITE` | `MFG-006.failure_atomicity` |
 | `IMPLEMENTATION_LATE_AUDIT_OUTSIDE_TRANSACTION` | `ACC-001.failure_atomicity`, `ACC-002.failure_atomicity`, `ACC-003.failure_atomicity`, `ACC-004.failure_atomicity`, `ACC-011.failure_atomicity`, `ACC-015.failure_atomicity`, `ACC-020.failure_atomicity`, `ACC-021.failure_atomicity`, `ACC-022.failure_atomicity` |
 | `IMPLEMENTATION_QUOTE_LINK_AFTER_SALE_COMMIT` | `QUO-002.failure_atomicity` |
+| `SECURITY_USER_REPLAY_CONTRACT_UNRESOLVED` | `SEC-004.retry_idempotency` |
 | `M03-MERGE-ENTRY` | `SYS-003.normal`, `SYS-003.permissions` |
 | `M03-RESTORE-SELECTION` | `SYS-002.cross_module`, `SYS-002.retry_idempotency`, `SYS-002.reversal` |
 | `M03-SYNC-ATOMICITY` | `AUX-059.failure_atomicity`, `AUX-065.failure_atomicity`, `AUX-066.failure_atomicity` |

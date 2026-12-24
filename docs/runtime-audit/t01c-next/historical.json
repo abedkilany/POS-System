@@ -11388,7 +11388,13 @@
         "AUX-047.retry_idempotency"
       ]
     },
-    "architect_disposition": "PRESERVED_OWNER_PARTIAL"
+    "architect_disposition": "PARTIAL_WITH_ADDITIONAL_STATIC_SUPPORT",
+    "architect_reason": "The owner-authorized partial disposition is preserved. The accepted history tests cover the exact rename/delete behavior and a failed title update that leaves the original title in SQLite. They do not establish an original mask contract or accepted same-operation restore semantics; keep the historical cell partial.",
+    "related_accepted_keys": [
+      "AUX-047.normal",
+      "AUX-047.physical_reads_writes",
+      "AUX-047.failure_atomicity"
+    ]
   },
   {
     "id": "AUX-047.T",
