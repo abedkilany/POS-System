@@ -209,6 +209,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
       "selector": "overlapping MainShell refresh taps are serialized",
       "reason": "The test holds the fixture database transaction while starting refresh, verifies the refresh control is disabled during the pending operation, attempts a second tap, then releases the transaction and checks the catalog converges to the independently changed row. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-055.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+      "selector": "repeating MainShell refresh preserves product cardinality",
+      "reason": "The test repeats the exact MainShell refresh intent twice against one externally changed product row, then checks the refreshed catalog remains a single row with the same value and independently confirms SQLite cardinality remains one. Execution remains NOT_RUN."
     }
   ]
 }

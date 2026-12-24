@@ -149,4 +149,51 @@ void main() {
     await tester.pumpAndSettle();
     expect(fixture.store.catalog.products.single.name, 'after concurrent refresh');
   });
+
+  testWidgets('repeating MainShell refresh preserves product cardinality',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: 'm03-w1-refresh-replay-product',
+        name: 'before replay refresh',
+        code: 'M03-REFRESH-REPLAY',
+        price: 10,
+        cost: 5,
+        stock: 2,
+        category: 'M03 refresh fixture',
+      ),
+    );
+    await fixture.database.customStatement(
+      'UPDATE products SET name = ? WHERE id = ?',
+      <Object?>['after replay refresh', 'm03-w1-refresh-replay-product'],
+    );
+
+    m03UseWideView(tester);
+    await tester.pumpWidget(m03App(
+      MainShell(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      ),
+    ));
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(MainShell)));
+    final refresh = find.byTooltip(tr.text('refresh'));
+    for (var attempt = 0; attempt < 2; attempt += 1) {
+      await tester.tap(refresh);
+      await tester.pumpAndSettle();
+      expect(fixture.store.catalog.products, hasLength(1));
+      expect(
+        fixture.store.catalog.products.single.name,
+        'after replay refresh',
+      );
+    }
+    final persistedCount = await fixture.database.customSelect(
+      "SELECT COUNT(*) AS row_count FROM products "
+      "WHERE id = 'm03-w1-refresh-replay-product'",
+    ).getSingle();
+    expect(persistedCount.read<int>('row_count'), 1);
+  });
 }
