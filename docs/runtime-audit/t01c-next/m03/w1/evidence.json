@@ -5,6 +5,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
       "selector": "assistant PDF export writes a PDF to the selected report file",
       "reason": "The exporter receives a fixture report, prompts for the exact PDF filename and extension, and writes a PDF artifact to the selected file. Decoded text values and report-to-output field fidelity remain unverified."
+    },
+    {
+      "requirement_id": "AUX-051.normal",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
+      "selector": "assistant PDF export writes a PDF to the selected report file",
+      "reason": "Drives the owning assistant PDF export service with a populated report fixture through the selected-file path and asserts a completed PDF artifact with a valid header and EOF marker."
     }
   ]
 }
