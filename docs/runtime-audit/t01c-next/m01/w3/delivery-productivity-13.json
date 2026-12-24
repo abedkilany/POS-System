@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "c113cc29e0fe4618cbe4d641effff8f24845945d",
+  "scope": "Current live PUR-001 Create draft purchase keys only",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 1,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-001.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "workstation suppresses a second in-flight draft submission",
+        "line": 193
+      },
+      "source_reference": "lib/features/purchases/purchase_workstation_page.dart:248-285; lib/data/app_store_purchases_create.dart:4-100",
+      "verification_logic": "Calls the same draft-submit callback twice while the first request is in flight. The workstation's `_saving` guard prevents a second create call; direct SQLite checks observe one purchase row and one purchase_items row, and stock remains unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This proves the UI's in-flight duplicate-submit guard, but does not exercise a replay after an ambiguous completed request or a service-level stable request identity.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-001.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase draft rejects invalid line sets without writing a document",
+        "line": 1474
+      },
+      "source_reference": "lib/data/app_store_purchases_create.dart:4-26,89-100",
+      "verification_logic": "Submits an empty line set and an item with a missing product. Both calls are expected to throw ArgumentError; direct SQLite row count remains unchanged, with no journal entries or inventory movement.",
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Both failures occur during input validation before a transaction write; no injected persistence-stage failure is used to assess rollback atomicity.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
