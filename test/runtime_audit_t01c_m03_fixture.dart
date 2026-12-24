@@ -21,6 +21,8 @@ import 'package:ventio/models/app_identity.dart';
 class M03Fixture {
   M03Fixture._(this.store, this.database);
 
+  bool _closed = false;
+
   static const ownerPassword = 'M03FixturePass123';
   static const _storage = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
 
@@ -31,9 +33,10 @@ class M03Fixture {
     File? file,
     DeviceRole role = DeviceRole.host,
     SyncMode syncMode = SyncMode.localOnly,
+    Map<String, String>? secureStorageValues,
   }) async {
     SharedPreferences.setMockInitialValues(const <String, Object>{});
-    final secureValues = <String, String>{};
+    final secureValues = secureStorageValues ?? <String, String>{};
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(_storage, (call) async {
       switch (call.method) {
@@ -62,15 +65,8 @@ class M03Fixture {
       file == null ? NativeDatabase.memory() : NativeDatabase(file),
     );
     final store = AppStore();
-    addTearDown(() async {
-      try {
-        await store.runtime.prepareForShutdown();
-      } finally {
-        store.dispose();
-        await LocalDatabaseService.resetForTesting();
-        messenger.setMockMethodCallHandler(_storage, null);
-      }
-    });
+    final fixture = M03Fixture._(store, database);
+    addTearDown(fixture.close);
     await database.initializeFoundation();
     await BusinessSqliteStore.markFreshInstallValidated(database);
     await SyncSqliteStore.markSyncMigrationCompleted(database);
@@ -88,7 +84,21 @@ class M03Fixture {
     );
     expect(await store.security.login('owner', ownerPassword), isTrue);
     await store.runtime.ensureHeavyDataLoaded(failOnError: true);
-    return M03Fixture._(store, database);
+    return fixture;
+  }
+
+  Future<void> close() async {
+    if (_closed) return;
+    _closed = true;
+    try {
+      await store.runtime.prepareForShutdown();
+    } finally {
+      store.dispose();
+      await LocalDatabaseService.resetForTesting();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(_storage, null);
+      await database.close();
+    }
   }
 }
 
