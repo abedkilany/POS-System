@@ -309,6 +309,17 @@
         "lib/data/app_store_domains_sync.dart:197-213",
         "lib/data/app_store_backup_recovery.dart:555-642"
       ]
+    },
+    {
+      "requirement_id": "PRD-015.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w1_bulk_price_boundary_test.dart",
+      "selector": "M02-W1 invalid bulk decrease preserves cached and SQLite price",
+      "reason": "Rejects a 101 percent retail decrease, then independently verifies that the cached and SQLite price remain 8 USD and that no price history entry was added or changed.",
+      "source_refs": [
+        "lib/data/app_store_pricing_costing.dart:308-330",
+        "lib/data/app_store_pricing_costing.dart:365-375",
+        "lib/core/storage/sqlite/business_sqlite_store.dart:331-338"
+      ]
     }
   ],
   "blocked": [
