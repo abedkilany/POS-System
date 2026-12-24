@@ -17,6 +17,18 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_behavior_test.dart",
       "selector": "background local backup leaves client devices without a backup artifact",
       "reason": "Invokes the exact LocalAutoBackupService.runDueBackup background operation with auto backup enabled for a client fixture, then verifies it leaves the target directory empty and records no successful backup."
+    },
+    {
+      "requirement_id": "SYS-011.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+      "selector": "typed row cell rejects an invalid integer without changing the row",
+      "reason": "Uses the Database admin page row-cell editor with an integer fixture, submits a non-integer, and verifies the persisted row payload is unchanged after the editor returns."
+    },
+    {
+      "requirement_id": "SYS-011.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+      "selector": "database viewer cannot open the typed row editor action",
+      "reason": "Pumps the Database admin page as a database-view-only actor and verifies the exact typed row edit action is disabled and the fixture row remains unchanged."
     }
   ]
 }
