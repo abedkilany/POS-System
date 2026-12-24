@@ -539,6 +539,15 @@
   ],
   "support_candidates": [
     {
+      "requirement_id": "INV-032.restart",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "A fresh AppStore after restart shows the unsubmitted draft is empty, with no transfer order and unchanged source stock.",
+      "source_commit": "20e45e592570392eafc2bde126d8487efed18704",
+      "status": "SUPPORT_CANDIDATE_NOT_RUN",
+      "semantics": "The observed local-only draft disappearance is exact evidence of current behavior, but the central requirement needs an owner decision on whether unsubmitted drafts must survive restart. Keep the central row PARTIAL until that policy is set."
+    },
+    {
       "requirement_id": "SET-010.normal",
       "test_path": "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart",
       "selector": "M02-W3 saved local locale survives a fresh SQLite-backed AppStore",
