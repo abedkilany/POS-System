@@ -58,5 +58,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
     "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
     "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added."
+  },
+  {
+    "requirement_id": "AUX-039.invalid_boundary",
+    "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
+    "selector": "M03 all diagnostics export remains valid when the search has no matches",
+    "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary."
   }
 ]
