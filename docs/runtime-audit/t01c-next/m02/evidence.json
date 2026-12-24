@@ -389,6 +389,42 @@
       "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
       "selector": "AUD-T01C-M02-W1-INV-015-SYNC: approval publishes the approved count payload",
       "reason": "Queries inventory_count sync_events directly by the approved count ID and checks the emitted payload contains the approved state, warehouse, counted product, counted quantity and exact quantity/value variance."
+    },
+    {
+      "requirement_id": "INV-021.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+      "reason": "Creates an indexed warehouse and stock-tracked product, posts eight units, opens the Warehouses tab, expands that warehouse, and observes the product with its displayed 8.0 balance."
+    },
+    {
+      "requirement_id": "INV-021.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+      "reason": "Checks absent product and warehouse identifiers return zero and the matching warehouse view renders only the exact durable stock result."
+    },
+    {
+      "requirement_id": "INV-021.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+      "reason": "The inventory viewer without inventoryWarehousesManage is denied the Warehouses tab and cannot see the warehouse product or balance; the management principal can see them earlier in the same witness."
+    },
+    {
+      "requirement_id": "INV-021.calculation",
+      "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+      "reason": "The fixture-derived eight-unit stock adjustment is independently asserted as eight in SQLite, the warehouse balance projection, and the rendered product row."
+    },
+    {
+      "requirement_id": "INV-021.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+      "reason": "Reads the exact store/warehouse/product warehouse_inventory row directly from SQLite and compares it with the AppStore balance projection."
+    },
+    {
+      "requirement_id": "INV-021.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+      "reason": "The Warehouse tab joins the persisted warehouse inventory quantity with the catalog product identity and renders the matching product name and quantity."
     }
   ],
   "historical": [
