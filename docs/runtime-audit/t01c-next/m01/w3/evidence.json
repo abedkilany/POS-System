@@ -173,5 +173,12 @@
     "selector": "replayed accounting mutation scan does not duplicate its sync event",
     "reason": "The witness creates one cash location while the app-shell accounting mutation callback invokes recordPhase8AccountingMutationForSync. After the callback has persisted its accounting-delta event, the same sync scan is called twice more. Direct reads of persisted sync_events payloads count exactly one occurrence of the location ID/code in the cashLocations collection. This covers replay of the local scan only; it does not claim remote delivery or acknowledgement. Execution is NOT_RUN.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "ACC-011.sync",
+    "test_path": "test/runtime_audit_t01c_m01_w3_cheque_sync_gap_test.dart",
+    "selector": "created cheque is absent from accounting sync snapshot families",
+    "reason": "The witness creates and directly reads a persisted cheque while the app-shell accounting mutation listener runs the local phase-8 accounting sync consumer. It then proves the exact snapshot family registry does not include the cheques table and any persisted cash_accounting_delta collections omit that family. This is evidence of a concrete sync implementation gap, not evidence of successful delivery; ACC-011.sync must remain MISSING/BLOCKED until the implementation or authorized contract addresses cheque synchronization. Execution is NOT_RUN.",
+    "execution": "NOT_RUN"
   }
 ]
