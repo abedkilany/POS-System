@@ -9,9 +9,18 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "current W1 failure injection retained; supporting W10 invalid-input test and cited implementation source match the recorded historical commit and current M02-W1 tree",
+    "evidence_update": "primary W1 failure witness and pricing/storage implementation match recorded base/current W1; supporting W10 invalid-input test matches historical W10/current W1; failure split remains",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "source_current_check": {
+      "primary_w1_test_and_implementations_match_recorded_base_and_current_w1": [
+        "test/runtime_audit_t01c_m02_w1_currency_override_failure_test.dart",
+        "lib/data/app_store_pricing_costing.dart",
+        "lib/core/storage/sqlite/business_sqlite_store_impl.dart"
+      ],
+      "supporting_w10_test_matches_recorded_w10_and_current_w1": "test/runtime_audit_w10_pricing_test.dart",
+      "status_preserved": "PARTIAL"
+    }
   },
   "items": [
     {
