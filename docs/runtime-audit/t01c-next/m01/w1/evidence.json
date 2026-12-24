@@ -127,7 +127,7 @@
       "requirement_id": "QUO-001.physical_reads_writes",
       "test_path": "test/runtime_audit_t01c_m01_w1_quotation_sqlite_test.dart",
       "selector": "quotation create writes one durable header and exact item row",
-      "line": 39,
+      "line": 42,
       "reason": "Creates the quotation through the commerce path, then independently queries SQLite for exactly one header and one item row with stable quotation/customer/product IDs, draft status, currency, discount, note, quantity, unit price and unit relationship; physical stock remains at its pre-quotation quantity.",
       "execution": "NOT_RUN"
     }
