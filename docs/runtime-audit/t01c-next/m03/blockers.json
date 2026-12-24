@@ -26,5 +26,26 @@
     "status": "BLOCKED",
     "reason": "The clear action filters the process-local ValueNotifier. No durable history or durable write participates in the indexed action. The owner must decide the applicability of durable restart and failure axes or authorize a persisted trace contract.",
     "sources": ["lib/core/services/sync_diagnostics_log.dart#L7-L30", "lib/features/shared/sync_monitoring_section_split_01.dart"]
+  },
+  {
+    "id": "M03-REFRESH-INVALID-BOUNDARY",
+    "requirement_ids": ["AUX-055.invalid_boundary"],
+    "status": "BLOCKED",
+    "reason": "The indexed MainShell refresh has no user input or threshold. A corrupted/missing SQLite table is the only proposed invalid condition, but reloadAllAfterDatabaseChange clears collections before loading each table, so the failure can leave partial in-memory state. There is no owner-defined invalid-input contract or safe witness that closes this without production changes.",
+    "sources": ["lib/app_split_02.dart#L172-L188", "lib/data/app_store_startup_migrations_deferred_loading.dart#L495-L523"]
+  },
+  {
+    "id": "M03-UPDATE-RELEASE-PLATFORM-GATE",
+    "requirement_ids": ["AUX-056.normal", "AUX-056.invalid_boundary", "AUX-056.physical_reads_writes", "AUX-056.retry_idempotency", "AUX-056.concurrency", "AUX-056.cross_module", "AUX-056.restart"],
+    "status": "BLOCKED",
+    "reason": "MainShell._checkForUpdates returns before invoking AppUpdateService unless the app is a release build on a supported Windows platform. This Cloud test environment is Linux and tests compile in debug mode, so the indexed update-check route cannot be behaviorally exercised here. A supported Windows release test environment or an authorized production seam is required.",
+    "sources": ["lib/app_split_02.dart#L93-L168", "lib/core/services/app_update_service_io.dart#L191-L205"]
+  },
+  {
+    "id": "M03-ASSISTANT-MODEL-REFRESH-TRANSPORT",
+    "requirement_ids": ["AUX-052.normal"],
+    "status": "BLOCKED",
+    "reason": "The widget action constructs AssistantProviderTransport internally and exposes no transport injection seam, so a deterministic successful provider response cannot be driven through the owning UI without production changes. The current path also uses models.first without an empty-list guard; the existing source-contract suite expects a guard that is absent. Provider network access is not a valid substitute for deterministic evidence.",
+    "sources": ["lib/features/assistant/assistant_provider_settings_page.dart#L204-L245", "lib/features/assistant/assistant_provider_transport.dart#L11-L15", "test/runtime_audit_assistant_settings_export_test.dart#L116-L135"]
   }
 ]
