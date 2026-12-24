@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "5035bec549a6e298826db51e2c3aeb329a0d956c",
+  "scope": "Current live CSH-008 keys only",
+  "bundle_summary": {
+    "keys": 4,
+    "review_candidates": 2,
+    "open_no_exact_witness": 2
+  },
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "CSH-008.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash history clamps zero page size and returns one matching movement",
+        "line": 488
+      },
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-147; lib/core/services/cash_ledger_service.dart:360-399",
+      "verification_logic": "Seeds one matching receipt, requests a cash-location-filtered ledger page and verifies the exact movement ID and count. This directly exercises the CashLedgerService list/count boundary used by the panel, but does not mount CashHistoryPanel or verify its rendered history view.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Architect should decide whether the direct ledger-service call is sufficient for the indexed Cash History UI path; the test does not drive the panel parent route.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-008.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash history clamps zero page size and returns one matching movement",
+        "line": 488
+      },
+      "source_reference": "lib/core/services/cash_ledger_service.dart:360-399; lib/features/cash/cash_history_panel.dart:109-125",
+      "verification_logic": "The helper test passes limit 0 and observes a clamped page containing one row. The indexed panel path supplies the fixed _loadBatchSize (500) instead of forwarding a user page-size value, so this test does not prove an invalid input can reach the panel boundary.",
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The invalid limit is exercised only on CashLedgerService directly; the indexed CashHistoryPanel path hardcodes the page size.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-008.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash history reports independently summed in, out and net totals",
+        "line": 506
+      },
+      "source_reference": "lib/features/cash/cash_history_panel.dart:127-147; lib/core/services/cash_ledger_service.dart:436-480,735-743",
+      "verification_logic": "Seeds incoming 30 and outgoing 12 movements for one drawer session and asserts count 2, cashIn 30, cashOut 12, net 18, plus the incoming list identity. Values are independently derived from fixture amounts. This exercises the summary service used by the panel but does not render its summary widget.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Architect should decide whether direct summary-service assertions satisfy the indexed panel calculation axis without mounting the panel route.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-008.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash history reports independently summed in, out and net totals",
+        "line": 506
+      },
+      "source_reference": "lib/core/services/cash_ledger_service.dart:360-398, 436-480",
+      "verification_logic": "The test observes returned service models and summary fields. It does not query cash_ledger_transactions independently after seeding or after the report read, so it cannot certify the physical SQLite reads or persisted row mapping.",
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "No independent database observer verifies the exact persisted movement rows and their mapping into the report result.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
