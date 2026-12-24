@@ -9,6 +9,10 @@ void main() {
       source,
       'Widget build(BuildContext context)',
     );
+    final backupSection = extractDartBlockAfter(
+      build,
+      'if (canAccessBackupSettings)',
+    );
     final backupCards = extractDartMethodSource(
       source,
       'List<Widget> _backupCards(BuildContext context)',
@@ -21,7 +25,7 @@ void main() {
     expect(build, contains('AppPermission.backupExport'));
     expect(build, contains('AppPermission.backupRestore'));
     expect(build, contains('AppPermission.backupManage'));
-    expect(build, contains('if (canAccessBackupSettings)'));
+    expect(backupSection, contains('_settingsList(context, _backupCards(context))'));
     expect(backupCards, contains('_GoogleDriveBackupSettingsCard(store: store)'));
   });
 }
