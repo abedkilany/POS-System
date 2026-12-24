@@ -4,8 +4,8 @@
   "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
   "selection_rule": "Canonical points to the most recently committed W1 manifest containing the ID. Central status/reason are the latest queue disposition; older references are retained for history and are superseded for navigation only.",
   "summary": {
-    "duplicate_requirement_ids": 33,
-    "references_across_duplicates": 92,
+    "duplicate_requirement_ids": 34,
+    "references_across_duplicates": 94,
     "execution": "NOT_RUN"
   },
   "duplicates": [
@@ -203,6 +203,17 @@
       "superseded_manifests": [
         "disjoint_recovery_partial_manifest.json",
         "partial_backup_recovery_review_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "SYS-005.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "sys005_cross_module_semantic_review_manifest.json",
+      "canonical_manifest_commit": "f222585cf86587cc1c087f3b87a34dbe6790d8a0",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
