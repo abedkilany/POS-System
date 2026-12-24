@@ -29,6 +29,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
       "selector": "database viewer cannot open the typed row editor action",
       "reason": "Pumps the Database admin page as a database-view-only actor and verifies the exact typed row edit action is disabled and the fixture row remains unchanged."
+    },
+    {
+      "requirement_id": "AUX-016.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_boundary_test.dart",
+      "selector": "recovery readiness rejects a short Store Recovery Key",
+      "reason": "Runs the recovery-readiness operation with a deliberately invalid short recovery key and asserts the host remains identified while recovery readiness is false for the key boundary."
     }
   ]
 }
