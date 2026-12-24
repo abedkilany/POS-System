@@ -804,6 +804,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-003.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_account_status_replay_test.dart",
+      "selector": "replaying the same account deactivation keeps one inactive row",
+      "line": 20,
+      "reason": "Invokes setAccountActive(false) twice with the same stable account ID and directly queries SQLite. Exactly one account row remains inactive, and its version increases by two, exposing the repeated mutation side effect while the target state stays stable.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-001.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m01_w1_account_create_replay_test.dart",
       "selector": "replaying account creation with the same code leaves one durable account",
