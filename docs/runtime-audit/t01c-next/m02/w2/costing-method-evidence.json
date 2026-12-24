@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "requirement_id": "INV-003.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
+      "selector": "M02 costing method transition is independently visible in SQLite",
+      "reason": "Sets FIFO through the inventory costing service and independently queries costing_method_history to verify exactly one active row with the requested method and reason."
+    }
+  ]
+}
