@@ -44228,6 +44228,51 @@
       "line": 78,
       "end_line": 122,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "71304bc1de7acf72c6e9878334d3830f9829f13a",
+      "requirement_id": "INV-011.normal",
+      "witness_ref": "637081c527aded0938d048648c3e806bc5574b68",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent",
+      "reason": "The witness invokes the exact reviewAutoCorrection operation through the indexed inventory store, verifies reviewer/time/note and version change in the durable stock movement, then confirms the reviewed state after SQLite restart. This is a successful observable result for the normal review operation; other axes are not inferred.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1419,
+      "end_line": 1528,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "8fa45cf250ef43af612e15781234bec4d6b42956",
+      "requirement_id": "INV-032.restart",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "The indexed WarehouseTransferPage draft is started and its quantity is edited before a fresh AppStore is initialized. The witness then explicitly observes the ephemeral draft reset to zero, no persisted transfer-order row, and unchanged source stock after restart. This proves the restart outcome for the draft edit without claiming durable draft persistence.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 433,
+      "end_line": 597,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "efb7991505fb530c05321cefb918c5250c9520cc",
+      "requirement_id": "AUX-012.invalid_boundary",
+      "witness_ref": "c21827ba46449e0c94e2fb84795bd38f6d57c605",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_behavior_test.dart",
+      "selector": "background local backup leaves client devices without a backup artifact",
+      "reason": "The witness configures the session as DeviceRole.client, invokes LocalAutoBackupService.runDueBackup, then independently asserts no artifact exists and no success timestamp was recorded. The implementation has an explicit client-identity early return, proving this indexed invalid boundary; no normal, Drive, or other backup axis is inferred.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 31,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -74144,6 +74189,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 78,
         "end_line": 122,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-011.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness invokes the exact reviewAutoCorrection operation through the indexed inventory store, verifies reviewer/time/note and version change in the durable stock movement, then confirms the reviewed state after SQLite restart. This is a successful observable result for the normal review operation; other axes are not inferred.",
+      "case": {
+        "manager": "M02",
+        "head": "71304bc1de7acf72c6e9878334d3830f9829f13a",
+        "requirement_id": "INV-011.normal",
+        "witness_ref": "637081c527aded0938d048648c3e806bc5574b68",
+        "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+        "selector": "AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent",
+        "reason": "The witness invokes the exact reviewAutoCorrection operation through the indexed inventory store, verifies reviewer/time/note and version change in the durable stock movement, then confirms the reviewed state after SQLite restart. This is a successful observable result for the normal review operation; other axes are not inferred.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1419,
+        "end_line": 1528,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-032.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The indexed WarehouseTransferPage draft is started and its quantity is edited before a fresh AppStore is initialized. The witness then explicitly observes the ephemeral draft reset to zero, no persisted transfer-order row, and unchanged source stock after restart. This proves the restart outcome for the draft edit without claiming durable draft persistence.",
+      "case": {
+        "manager": "M02",
+        "head": "8fa45cf250ef43af612e15781234bec4d6b42956",
+        "requirement_id": "INV-032.restart",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w12_traceability_test.dart",
+        "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+        "reason": "The indexed WarehouseTransferPage draft is started and its quantity is edited before a fresh AppStore is initialized. The witness then explicitly observes the ephemeral draft reset to zero, no persisted transfer-order row, and unchanged source stock after restart. This proves the restart outcome for the draft edit without claiming durable draft persistence.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 433,
+        "end_line": 597,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-012.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness configures the session as DeviceRole.client, invokes LocalAutoBackupService.runDueBackup, then independently asserts no artifact exists and no success timestamp was recorded. The implementation has an explicit client-identity early return, proving this indexed invalid boundary; no normal, Drive, or other backup axis is inferred.",
+      "case": {
+        "manager": "M03",
+        "head": "efb7991505fb530c05321cefb918c5250c9520cc",
+        "requirement_id": "AUX-012.invalid_boundary",
+        "witness_ref": "c21827ba46449e0c94e2fb84795bd38f6d57c605",
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_behavior_test.dart",
+        "selector": "background local backup leaves client devices without a backup artifact",
+        "reason": "The witness configures the session as DeviceRole.client, invokes LocalAutoBackupService.runDueBackup, then independently asserts no artifact exists and no success timestamp was recorded. The implementation has an explicit client-identity early return, proving this indexed invalid boundary; no normal, Drive, or other backup axis is inferred.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 31,
         "execution": "NOT_RUN"
       }
     }
