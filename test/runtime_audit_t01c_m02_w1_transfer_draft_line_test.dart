@@ -1,7 +1,9 @@
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/inventory/warehouse_transfer_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -50,7 +52,7 @@ void main() {
         name: 'M02 W1 draft source',
         code: 'M02-W1-DS',
       );
-      await store.inventory.createWarehouse(
+      final destination = await store.inventory.createWarehouse(
         name: 'M02 W1 draft destination',
         code: 'M02-W1-DD',
       );
@@ -60,6 +62,28 @@ void main() {
         quantityDelta: 12,
         reason: 'M02 W1 draft line fixture',
       );
+      final database = SqliteMigrationManager.database!;
+      final orderRowsBefore = await database.customSelect(
+        '''
+        SELECT id FROM warehouse_transfer_orders
+        WHERE from_warehouse_id = ? AND to_warehouse_id = ? AND deleted_at = ''
+        ''',
+        variables: [
+          Variable<String>(source.id),
+          Variable<String>(destination.id),
+        ],
+      ).get();
+      final stockBefore = await database.customSelect(
+        '''
+        SELECT COALESCE(SUM(quantity), 0) AS quantity
+        FROM inventory_batch_balances
+        WHERE product_id = ? AND warehouse_id = ?
+        ''',
+        variables: [
+          Variable<String>(product.id),
+          Variable<String>(source.id),
+        ],
+      ).getSingle();
       await store.security.applySessionUser(
         activeUser: const AppUser(
           id: 'm02-w1-transfer-drafter',
@@ -96,6 +120,37 @@ void main() {
         '2',
       );
       expect(find.textContaining('Total: 12'), findsOneWidget);
+      final orderRowsAfter = await database.customSelect(
+        '''
+        SELECT id FROM warehouse_transfer_orders
+        WHERE from_warehouse_id = ? AND to_warehouse_id = ? AND deleted_at = ''
+        ''',
+        variables: [
+          Variable<String>(source.id),
+          Variable<String>(destination.id),
+        ],
+      ).get();
+      final stockAfter = await database.customSelect(
+        '''
+        SELECT COALESCE(SUM(quantity), 0) AS quantity
+        FROM inventory_batch_balances
+        WHERE product_id = ? AND warehouse_id = ?
+        ''',
+        variables: [
+          Variable<String>(product.id),
+          Variable<String>(source.id),
+        ],
+      ).getSingle();
+      expect(orderRowsBefore, isEmpty);
+      expect(orderRowsAfter, hasLength(orderRowsBefore.length));
+      expect(
+        stockBefore.read<double>('quantity'),
+        12,
+      );
+      expect(
+        stockAfter.read<double>('quantity'),
+        stockBefore.read<double>('quantity'),
+      );
     },
   );
 
