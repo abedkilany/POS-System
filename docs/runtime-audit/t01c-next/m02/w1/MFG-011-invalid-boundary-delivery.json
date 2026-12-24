@@ -1,0 +1,36 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-MFG-011-invalid-boundary",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "3938c09f7e4a9ef9c50ee1b0209d190897037366",
+  "bundle_summary": {
+    "component": "Manufacturing recipe print zero-output boundary",
+    "bundle_size": 1,
+    "current_status_counts": {"PARTIAL": 1},
+    "evidence_update": "current lane test directly asserts zero-output estimate and PDF behavior",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "MFG-011.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w13_manufacturing_print_test.dart",
+        "selector": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
+        "line": 65,
+        "line_start": 65,
+        "line_end": 76
+      },
+      "source_reference": [
+        "lib/models/manufacturing.dart:79-82",
+        "lib/features/inventory/manufacturing_page_methods_01.dart:332-349"
+      ],
+      "verification_logic": "The test derives a valid recipe estimate, changes only the copied output quantity to zero, asserts the unit-cost calculation returns zero, builds a PDF from that zero-output value and checks its PDF signature, then independently queries the persisted BOM line count and asserts it is unchanged. The model guard and print route show the applicable zero-output boundary and the calculation path.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "This covers the zero-output calculation/PDF boundary and no-write invariant. It does not establish other invalid input boundaries or the UI's visible error/denial behavior; retain PARTIAL pending axis-specific coverage of those outcomes.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
