@@ -10,7 +10,7 @@
       "PARTIAL": 1,
       "MISSING": 5
     },
-    "evidence_added": "one static witness; success/failure witnesses and cited implementations verified source-current; accepted keys centrally removed",
+    "evidence_added": "Reviewed exact live evidence for successful remote/local application and remote-success/local-missing-user split; normal remains PARTIAL, failure atomicity remains MISSING pending compensation contract. NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -36,16 +36,20 @@
         "lines": [
           16,
           65
+        ],
+        "assertion_lines": [
+          36,
+          65
         ]
       },
       "source_reference": [
-        "lib/features/security/login_gate_page_methods_02.dart:121-138",
-        "lib/core/services/account_auth_service.dart:456-470",
+        "test/runtime_audit_t01c_m02_w1_support_password_reset_success_test.dart:16-65",
+        "lib/features/security/login_gate_page_methods_02.dart:121-143",
         "lib/data/app_store_identity_users_authentication.dart:332-351"
       ],
-      "verification_logic": "Mocks a successful remote password-reset response, verifies normalized request fields, applies the password to the local owner through AppStore, confirms the old login fails and the new login succeeds, and independently reads the persisted user row. It exercises the service and local mutation boundaries in sequence, not the full LoginGate UI route.",
+      "verification_logic": "Mock remote reset returns success and the request normalization is asserted (test 36-46); direct AppStore local apply succeeds, old login fails/new login succeeds, and an independent SQLite user read matches the in-memory hashed credential (48-64). This proves composed service/local operation, not the LoginGate dialog or live remote control plane.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The success witness test introduced at f10547e and all cited implementation files match current W1. It composes service and local mutation operations directly, without the LoginGate dialog or real remote control plane. Keep PARTIAL pending exact UI/policy evidence.",
+      "blocker": "Keep PARTIAL: the exact success path bypasses the LoginGate user interaction and real remote policy/cache transitions.",
       "execution": "NOT_RUN"
     },
     {
@@ -103,16 +107,20 @@
         "lines": [
           13,
           48
+        ],
+        "assertion_lines": [
+          27,
+          47
         ]
       },
       "source_reference": [
-        "lib/features/security/login_gate_page_methods_02.dart:121-138",
-        "lib/core/services/account_auth_service.dart:456-470",
+        "test/runtime_audit_password_reset_local_convergence_test.dart:13-48",
+        "lib/features/security/login_gate_page_methods_02.dart:121-143",
         "lib/data/app_store_identity_users_authentication.dart:332-351"
       ],
-      "verification_logic": "A mocked remote confirmation succeeds but local user application returns false; the existing owner still authenticates. This demonstrates the no-local-match outcome and unchanged local account, but not rollback of the already completed remote reset.",
+      "verification_logic": "A mocked remote confirmation succeeds (test 27-32), but applying the new password to a nonexistent local username returns false; the local user set remains absent and existing owner login still works (34-46). The UI handler awaits local apply but does not inspect its boolean return before showing the success message (source 132-143). This establishes a source-backed remote/local divergence candidate, but not a rollback/compensation behavior or durable remote state.",
       "proposed_status": "PARTIAL_CANDIDATE",
-      "blocker": "The existing convergence test and cited implementation files match the recorded base and current W1. It demonstrates remote success with no matching local user leaves the prior local account usable; it does not establish rollback/compensation after remote state has already changed. Keep the MISSING axis open pending an authorized compensation contract and direct partial-failure witness.",
+      "blocker": "Keep MISSING pending an owner-approved remote/local compensation contract and direct witness of the required post-divergence behavior. Do not infer rollback or accept atomicity from local unchanged state alone.",
       "execution": "NOT_RUN"
     },
     {
