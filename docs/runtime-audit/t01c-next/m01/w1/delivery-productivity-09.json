@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "75b0ca5d2d878a10c4ee44e7a90a495555bb7270",
+  "scope": "Cash history legacy ledger materialization and compatibility repair: source-only review of nine live axes; excluded W04 witnesses",
+  "bundle_summary": {
+    "keys": 9,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-071.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "Cash history returns empty for blank cash-location ID. With SQLite present it calls backfillLegacyCashLedger before session filtering and history query. The service transaction repairs compatibility rows, inserts missing voucher and legacy-account movements, and explicitly does not update the cash balance. No M01-owned witness drives the full history route and verifies its rows/summary.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "Source handles blank location, missing database and blank session with empty snapshots; migration SQL filters active posted positive cash vouchers and requires an active matching cash location, while legacy account rows require cash method, positive value and a resolvable drawer. No M01-owned witness asserts each boundary and no unintended ledger write.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "The inspected _load path performs backfill before history filtering and contains no visible actor permission check. No M01-owned witness establishes actor admission/denial and no-write behavior for the indexed history operation.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "Voucher-backed rows copy voucher amount and normalize currency; legacy account rows select debit or credit by movement direction and resolve drawer from device/branch/default. Comments state the backfill must not change the live balance. No M01-owned witness reconciles every derived amount/direction/summary against source records and balances.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "One SQLite transaction repairs duplicate-derived compatibility rows and INSERT OR IGNOREs Cash Ledger rows from active vouchers and eligible legacy account transactions. No M01-owned witness independently queries source and target rows before/after the repair.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "The backfill reads receipt_vouchers, payment_vouchers and account_transactions, joins cash drawer sessions/locations, then materializes cash_ledger_transactions. No M01-owned witness verifies the receiving cash history view maps each source record exactly once.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "Generated IDs plus INSERT OR IGNORE and NOT EXISTS checks skip existing voucher/account references; duplicate rows from a prior buggy backfill are soft-deleted by a scoped predicate. No M01-owned witness repeats the operation and asserts stable ledger cardinality and balance.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "Backfill runs inside a SQLite transaction and uses insert-ignore/reference-existence guards, but this source alone does not establish serialization outcomes when history loads overlap. The registered concurrency witness is W04-owned and was not opened.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-105; lib/core/services/payment_voucher_service_methods_06.dart:5-293",
+      "verification_logic": "Materialized rows are persisted in SQLite and backfill can run again on subsequent history loads. The registered restart witness is W04-owned and was not opened; no M01-owned witness restarts and verifies durable row preservation and balance invariants.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W04-owned concurrency/restart witnesses were not opened or used. The SQL and call path are visible, but exact resulting rows, balances, actor behavior, overlap and durable restart invariants remain unobserved.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
