@@ -1,0 +1,60 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-INV-011",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "8d273306db1f681a3324db7ddbcd24155b317402",
+  "bundle_summary": {
+    "component": "Review auto-correction movement",
+    "bundle_size": 2,
+    "current_status_counts": {
+      "PARTIAL": 2
+    },
+    "evidence_update": "exact witness revision and per-axis assertions mapped from frozen historical M02 branch",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "INV-011.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+        "selector": "AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent",
+        "line_start": 1413,
+        "line_end": 1530,
+        "source_commit": "637081c527aded0938d048648c3e806bc5574b68",
+        "source_branch": "audit/t01c/m02/w11"
+      },
+      "source_reference": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:248-285",
+        "test/runtime_audit_w11_stock_expiry_test.dart:1413-1530"
+      ],
+      "verification_logic": "Creates an auto-correction movement, verifies denied and wrong-type attempts do not alter review metadata/version, grants inventoryCorrectionsManage, runs two overlapping reviews and a later replay, then reads reviewer, note, version, pending sync status, one sync event, and the review after SQLite restart. This is the normal successful operation plus replay/restart evidence.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The witness is from published historical branch audit/t01c/m02/w11, not the current W1 lane; keep PARTIAL until the architect confirms its source revision and scope against the current central requirement.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "INV-011.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+        "selector": "AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent",
+        "line_start": 1435,
+        "line_end": 1489,
+        "source_commit": "637081c527aded0938d048648c3e806bc5574b68",
+        "source_branch": "audit/t01c/m02/w11"
+      },
+      "source_reference": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:248-285",
+        "test/runtime_audit_w11_stock_expiry_test.dart:1413-1530"
+      ],
+      "verification_logic": "A non-authorized actor and a movement of the wrong type both throw before durable review metadata/version changes. The success/replay portion verifies a single final version and sync event. No injected failure is raised during persistence.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The current implementation mutates the in-memory movement and records sync before awaiting persistence. A failure-injection witness is still needed to establish rollback across cache, durable row, and sync queue; retain PARTIAL.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
