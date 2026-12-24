@@ -93,5 +93,12 @@
     "selector": "cheque amount is rounded and party linkage persists with pending state",
     "reason": "The test invokes AccountingService.createCheque and independently reads the persisted cheque's party_type and party_id as `customer` and `cust-1`. This directly observes the indexed cheque-to-party domain link and is scoped to ACC-011 cross-module linkage.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "CSH-012.invalid_boundary",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash receipt PDF is produced for the selected ledger transaction",
+    "reason": "The test sends a deliberately sparse cash transaction (blank type, direction, and location; zero amount) through CashReceiptPdfService.buildReceiptPdf and independently verifies a non-empty PDF artifact signature. This is scoped to the cash receipt report-output boundary for missing transaction metadata.",
+    "execution": "NOT_RUN"
   }
 ]
