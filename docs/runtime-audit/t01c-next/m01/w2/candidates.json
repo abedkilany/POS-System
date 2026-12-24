@@ -19,5 +19,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
     "selector": "replaying the same account role update retains one setting row",
     "reason": "The W2-scoped test reads accounting_settings directly through SQLite after the role update and asserts the exact persisted account_id and row cardinality. This is a distinct physical persistence candidate for the account-role configuration operation; it is authored but not run."
+  },
+  {
+    "requirement_id": "ACC-005.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
+    "selector": "replaying the same account role update retains one setting row",
+    "reason": "The W2-scoped test performs a successful accounts_receivable role update to a valid postable account, then independently observes that the role resolves to the selected account and that the persisted setting names it. This is a normal-path candidate; it is authored but not run."
   }
 ]
