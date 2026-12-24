@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "ed41e0fe3556b33d646b6476f12576ba045393c8",
+  "scope": "Current live PUR-020 failure_atomicity and reversal evidence review",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-020.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "received purchase edit retains payment and blocks underfunded reduction",
+        "line": 2538
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:42-53,129-160",
+      "verification_logic": "The test attempts a received purchase reduction below its allocated payment, expects StateError, reloads the purchase from SQLite, and asserts quantity remains 5, paidAmount remains 10, and persisted stock remains 5. This directly establishes no mutation for this precondition rejection.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No failure is injected after writes begin or at a commit stage. The existing case proves rejection-before-write invariants only, not atomic rollback of durable purchase, inventory, accounting, and queue effects after a partial failure.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-020.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "received purchase edit retains payment and blocks underfunded reduction",
+        "line": 2538
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:192-241,278-342; test/runtime_audit_w02_purchase_gap_cases_test.dart:2618-2637",
+      "verification_logic": "The test verifies a valid received edit from quantity 5 to 4 and confirms the resulting persisted stock and payment/balance values. The source path performs purchase receipt movement reversals and reversePurchaseEntriesForPurchase before reposting, but this selector does not query reversal rows, original-to-compensation links, or journal history.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No independent assertion proves compensating movement and accounting rows, their links to the original receipt, or preservation of attributable history. Stock quantity alone does not establish reversal semantics.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
