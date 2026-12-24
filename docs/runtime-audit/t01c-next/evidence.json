@@ -40301,9 +40301,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-042.calculation",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action reports a known invalid stored record",
       "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -40325,9 +40325,9 @@
         "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-042.calculation",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action reports a known invalid stored record",
           "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -40349,9 +40349,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-042.normal",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
       "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -40381,9 +40381,9 @@
         "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-042.normal",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action accepts a flushed audit record",
           "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -40413,9 +40413,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-042.physical_reads_writes",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
       "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -40445,9 +40445,9 @@
         "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-042.physical_reads_writes",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action accepts a flushed audit record",
           "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -40477,9 +40477,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-003.normal",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40525,9 +40525,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-003.normal",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40573,9 +40573,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-003.cross_module",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40621,9 +40621,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-003.cross_module",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40669,9 +40669,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-003.physical_reads_writes",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40717,9 +40717,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-003.physical_reads_writes",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40765,9 +40765,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-003.invalid_boundary",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "maintenance business integrity identifies both absent price references",
       "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -40805,9 +40805,9 @@
         "reason": "The actual business integrity scan reports exactly two missing-reference warnings for the fixed nonexisting product and supplier, preserving the original stored price row.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-003.invalid_boundary",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "maintenance business integrity identifies both absent price references",
           "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -40845,9 +40845,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-057.normal",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
       "selector": "M03 connection indicator refresh displays the local-only client role",
       "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -40873,9 +40873,9 @@
         "reason": "The real HostConnectionIndicator is mounted with an isolated local-only client. Opening its actual status menu renders the client role and disabled sync state from the supplied application session.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-057.normal",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
           "selector": "M03 connection indicator refresh displays the local-only client role",
           "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -40901,9 +40901,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-013.permissions",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
       "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
       "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -40937,9 +40937,9 @@
         "reason": "The real disaster-recovery checkpoint owner is invoked under a session with neither maintenanceManage nor backupExport. The service denies before checkpoint work and the direct audit_logs row count remains unchanged.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-013.permissions",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
           "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
           "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -40973,9 +40973,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-013.invalid_boundary",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
       "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
       "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -41009,9 +41009,9 @@
         "reason": "With the real Host and both required grants present, checkpoint creation receives a five-character recovery key below the source minimum of eight. The service rejects it and audit row count remains unchanged.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-013.invalid_boundary",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
           "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
           "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -41045,9 +41045,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-039.invalid_boundary",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
       "selector": "M03 all diagnostics export remains valid when the search has no matches",
       "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -41085,9 +41085,9 @@
         "reason": "The real Diagnostics export action is invoked after applying a search that matches none of two known seeded log records. The saved JSON contains empty technical/audit log arrays and a maintenance summary, matching the owner’s active search filter behavior.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-039.invalid_boundary",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
           "selector": "M03 all diagnostics export remains valid when the search has no matches",
           "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -41125,9 +41125,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "SYS-028.normal",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
       "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
       "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -41157,9 +41157,9 @@
         "reason": "The actual Settings backup-now button writes one nonempty .vtb checkpoint into the configured temporary directory and shows the localized success feedback.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "SYS-028.normal",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
           "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
           "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -41189,9 +41189,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-001.normal",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
       "selector": "M03 Phase 10 health check returns the initialized database checks",
       "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
@@ -41221,9 +41221,9 @@
         "reason": "The actual Phase10HealthService runs against the initialized isolated store and returns its expected SQLite, foreign-key, audit, business, inventory, and accounting check identities without the unavailable-database fallback.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-001.normal",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
           "selector": "M03 Phase 10 health check returns the initialized database checks",
           "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
@@ -41253,9 +41253,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-053.normal",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
       "selector": "M03 assistant settings remove the selected provider key",
       "reason": "Seeds a fixture provider credential through the local secure-storage service, invokes the owning AssistantProviderSettingsPage remove action, then checks secure storage and rendered controls after completion.",
@@ -41289,9 +41289,9 @@
         "reason": "The real AssistantProviderSettingsPage remove action deletes the seeded Gemini credential through AssistantProviderSettingsService. A service-level secure-storage read confirms absence, and the UI shows the removal acknowledgement with no remaining remove control.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-053.normal",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
           "selector": "M03 assistant settings remove the selected provider key",
           "reason": "Seeds a fixture provider credential through the local secure-storage service, invokes the owning AssistantProviderSettingsPage remove action, then checks secure storage and rendered controls after completion.",
@@ -41325,9 +41325,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "AUX-039.normal",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_test.dart",
       "selector": "M03 all diagnostics export writes known technical and audit rows",
       "reason": "Drives the Diagnostics all-data export with no search filter, reads the saved JSON artifact, and checks the known technical and audit fixture identities plus the maintenance summary.",
@@ -41361,9 +41361,9 @@
         "reason": "The real Diagnostics all-data export, with no search filter, writes a JSON artifact containing the seeded technical log and audit event identities plus a maintenance summary.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "AUX-039.normal",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_test.dart",
           "selector": "M03 all diagnostics export writes known technical and audit rows",
           "reason": "Drives the Diagnostics all-data export with no search filter, reads the saved JSON artifact, and checks the known technical and audit fixture identities plus the maintenance summary.",
@@ -41397,9 +41397,9 @@
     },
     {
       "manager": "M03",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "requirement_id": "SYS-028.invalid_boundary",
-      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
       "selector": "M03 Settings manual backup reports a file used as its destination folder",
       "reason": "Drives the manual backup action with an existing file as the configured directory, checks the route reports failure, and confirms the fixture file remains unchanged with no backup artifacts.",
@@ -41429,9 +41429,9 @@
         "reason": "The actual Settings manual backup action is given a file path where a directory is required. It reports failure, preserves the existing file contents, and produces no additional artifact in the isolated directory.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "requirement_id": "SYS-028.invalid_boundary",
-          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
           "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
           "selector": "M03 Settings manual backup reports a file used as its destination folder",
           "reason": "Drives the manual backup action with an existing file as the configured directory, checks the route reports failure, and confirms the fixture file remains unchanged with no backup artifacts.",
@@ -41455,6 +41455,78 @@
             }
           ],
           "declaration_sha256": "433ba74ed3ceb357e04c66dc03240c5702051209b37ec07bdff60277dd150409",
+          "worker": "M03-W3"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
+      "requirement_id": "SYS-028.cross_module",
+      "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
+      "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_consumer_test.dart",
+      "selector": "M03 manual local backup passes the recovery verifier",
+      "reason": "Creates a manual .vtb through the owning Settings route, then drives DisasterRecoveryService.verifyLatestBackup and checks the recovery consumer accepts the same persisted artifact and backup version.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 13,
+      "end_line": 66,
+      "assertions": [
+        {
+          "line": 61,
+          "expression": "expect(verification.ok, isTrue)"
+        },
+        {
+          "line": 62,
+          "expression": "expect(verification.path, file!.path)"
+        },
+        {
+          "line": 63,
+          "expression": "expect(File(verification.path).existsSync(), isTrue)"
+        },
+        {
+          "line": 64,
+          "expression": "expect(verification.backupVersion, greaterThan(0))"
+        }
+      ],
+      "declaration_sha256": "e45f5f6b684c77902654728ffe55eb1ae96ff71eededf965fea2f2a721254bba",
+      "worker": "M03-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The Settings backup-now route creates a temporary nonempty .vtb artifact. The independent DisasterRecoveryService consumer verifies the same file and returns its exact path plus a positive backup version.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
+          "requirement_id": "SYS-028.cross_module",
+          "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
+          "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_consumer_test.dart",
+          "selector": "M03 manual local backup passes the recovery verifier",
+          "reason": "Creates a manual .vtb through the owning Settings route, then drives DisasterRecoveryService.verifyLatestBackup and checks the recovery consumer accepts the same persisted artifact and backup version.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 13,
+          "end_line": 66,
+          "assertions": [
+            {
+              "line": 61,
+              "expression": "expect(verification.ok, isTrue)"
+            },
+            {
+              "line": 62,
+              "expression": "expect(verification.path, file!.path)"
+            },
+            {
+              "line": 63,
+              "expression": "expect(File(verification.path).existsSync(), isTrue)"
+            },
+            {
+              "line": 64,
+              "expression": "expect(verification.backupVersion, greaterThan(0))"
+            }
+          ],
+          "declaration_sha256": "e45f5f6b684c77902654728ffe55eb1ae96ff71eededf965fea2f2a721254bba",
           "worker": "M03-W3"
         }
       }
@@ -61592,9 +61664,9 @@
       "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-042.calculation",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action reports a known invalid stored record",
         "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -61618,9 +61690,9 @@
       "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-042.normal",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action accepts a flushed audit record",
         "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -61652,9 +61724,9 @@
       "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-042.physical_reads_writes",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action accepts a flushed audit record",
         "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -61686,9 +61758,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-003.normal",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -61736,9 +61808,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-003.cross_module",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -61786,9 +61858,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-003.physical_reads_writes",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -61836,9 +61908,9 @@
       "reason": "The actual business integrity scan reports exactly two missing-reference warnings for the fixed nonexisting product and supplier, preserving the original stored price row.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-003.invalid_boundary",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "maintenance business integrity identifies both absent price references",
         "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -61878,9 +61950,9 @@
       "reason": "The real HostConnectionIndicator is mounted with an isolated local-only client. Opening its actual status menu renders the client role and disabled sync state from the supplied application session.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-057.normal",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
         "selector": "M03 connection indicator refresh displays the local-only client role",
         "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -61908,9 +61980,9 @@
       "reason": "The real disaster-recovery checkpoint owner is invoked under a session with neither maintenanceManage nor backupExport. The service denies before checkpoint work and the direct audit_logs row count remains unchanged.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-013.permissions",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
         "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
         "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -61946,9 +62018,9 @@
       "reason": "With the real Host and both required grants present, checkpoint creation receives a five-character recovery key below the source minimum of eight. The service rejects it and audit row count remains unchanged.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-013.invalid_boundary",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
         "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
         "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -61984,9 +62056,9 @@
       "reason": "The real Diagnostics export action is invoked after applying a search that matches none of two known seeded log records. The saved JSON contains empty technical/audit log arrays and a maintenance summary, matching the owner’s active search filter behavior.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-039.invalid_boundary",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
         "selector": "M03 all diagnostics export remains valid when the search has no matches",
         "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -62026,9 +62098,9 @@
       "reason": "The actual Settings backup-now button writes one nonempty .vtb checkpoint into the configured temporary directory and shows the localized success feedback.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "SYS-028.normal",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
         "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
         "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -62060,9 +62132,9 @@
       "reason": "The actual Phase10HealthService runs against the initialized isolated store and returns its expected SQLite, foreign-key, audit, business, inventory, and accounting check identities without the unavailable-database fallback.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "AUX-001.normal",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
         "selector": "M03 Phase 10 health check returns the initialized database checks",
         "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
@@ -62094,9 +62166,9 @@
       "reason": "The actual Settings manual backup action is given a file path where a directory is required. It reports failure, preserves the existing file contents, and produces no additional artifact in the isolated directory.",
       "case": {
         "manager": "M03",
-        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "requirement_id": "SYS-028.invalid_boundary",
-        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
         "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
         "selector": "M03 Settings manual backup reports a file used as its destination folder",
         "reason": "Drives the manual backup action with an existing file as the configured directory, checks the route reports failure, and confirms the fixture file remains unchanged with no backup artifacts.",
@@ -62120,6 +62192,44 @@
           }
         ],
         "declaration_sha256": "433ba74ed3ceb357e04c66dc03240c5702051209b37ec07bdff60277dd150409",
+        "worker": "M03-W3"
+      }
+    },
+    "SYS-028.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Settings backup-now route creates a temporary nonempty .vtb artifact. The independent DisasterRecoveryService consumer verifies the same file and returns its exact path plus a positive backup version.",
+      "case": {
+        "manager": "M03",
+        "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
+        "requirement_id": "SYS-028.cross_module",
+        "witness_ref": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
+        "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_consumer_test.dart",
+        "selector": "M03 manual local backup passes the recovery verifier",
+        "reason": "Creates a manual .vtb through the owning Settings route, then drives DisasterRecoveryService.verifyLatestBackup and checks the recovery consumer accepts the same persisted artifact and backup version.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 13,
+        "end_line": 66,
+        "assertions": [
+          {
+            "line": 61,
+            "expression": "expect(verification.ok, isTrue)"
+          },
+          {
+            "line": 62,
+            "expression": "expect(verification.path, file!.path)"
+          },
+          {
+            "line": 63,
+            "expression": "expect(File(verification.path).existsSync(), isTrue)"
+          },
+          {
+            "line": 64,
+            "expression": "expect(verification.backupVersion, greaterThan(0))"
+          }
+        ],
+        "declaration_sha256": "e45f5f6b684c77902654728ffe55eb1ae96ff71eededf965fea2f2a721254bba",
         "worker": "M03-W3"
       }
     },
@@ -67373,7 +67483,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
       "selector": "M03 assistant settings remove the selected provider key",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 10,
       "sha256": "29f3c37d838549761f6a39a3d47b0d3b1ff0bcc5bff4fcb2be7ba0e1527a3fe1",
       "is_accepted_support": false
@@ -67381,7 +67491,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
       "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 8,
       "sha256": "799333a6c401f28ff9a22273292b37a7269cbe941c59874b892b62620a171d5e",
       "is_accepted_support": true
@@ -67389,7 +67499,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
       "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 9,
       "sha256": "8d59476a59f15b05a96dc81bac71fc0180f731caaa03478d915857e48cc58d4a",
       "is_accepted_support": true
@@ -67397,7 +67507,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
       "selector": "M03 connection indicator refresh displays the local-only client role",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 10,
       "sha256": "6093718ffe9af51e2423d19e43ad707faef36be61fe67bb4c0780c3a589bf2ba",
       "is_accepted_support": true
@@ -67405,7 +67515,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
       "selector": "M03 all diagnostics export remains valid when the search has no matches",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 35,
       "sha256": "9f4d9261d26f976cf409a602aa0de14c868955255b6f46d66151d8f10172f72e",
       "is_accepted_support": true
@@ -67413,7 +67523,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_test.dart",
       "selector": "M03 all diagnostics export writes known technical and audit rows",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 13,
       "sha256": "d2b52da81b001f0c44b0acc609ad04c1521bbcbabbc1a5dff50b4f41af7f3470",
       "is_accepted_support": false
@@ -67421,7 +67531,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 27,
       "sha256": "3eb34caf934af4e2977333738509426892a3a4cf97be938504300d405fc9a239",
       "is_accepted_support": true
@@ -67429,7 +67539,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "maintenance business integrity identifies both absent price references",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 107,
       "sha256": "2525f5db9527dbc0951a19d82ed16c705dd929701e23488fd4cd5633779f9b5b",
       "is_accepted_support": true
@@ -67437,7 +67547,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 10,
       "sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
       "is_accepted_support": true
@@ -67445,7 +67555,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action reports a known invalid stored record",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 54,
       "sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
       "is_accepted_support": true
@@ -67453,15 +67563,23 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
       "selector": "M03 Settings manual backup reports a file used as its destination folder",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 12,
       "sha256": "433ba74ed3ceb357e04c66dc03240c5702051209b37ec07bdff60277dd150409",
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m03_w3_local_backup_consumer_test.dart",
+      "selector": "M03 manual local backup passes the recovery verifier",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
+      "line": 13,
+      "sha256": "e45f5f6b684c77902654728ffe55eb1ae96ff71eededf965fea2f2a721254bba",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
       "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 12,
       "sha256": "dece55e37ea252d3cd5489552536daa1f380452d108c9f13492755d143f38179",
       "is_accepted_support": true
@@ -67469,7 +67587,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
       "selector": "M03 Phase 10 health check returns the initialized database checks",
-      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "head": "83a612dde8245e2467d4cfa31f76d4f6ad1cff5a",
       "line": 7,
       "sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
       "is_accepted_support": true
