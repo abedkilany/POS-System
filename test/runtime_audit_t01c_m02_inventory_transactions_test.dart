@@ -438,6 +438,81 @@ void main() {
     expect(await _operations(db, 'inventory_count'), isEmpty);
   });
 
+  // Static T01c witnesses only; all execution evidence remains NOT_RUN.
+  test(
+    'AUD-T01C-M02-W1-INV-015-INVALID_BOUNDARY: empty count cannot be approved',
+    () async {
+      final (:store, :warehouse) = await _stockFixture();
+      final db = SqliteMigrationManager.database!;
+      final count = await store.inventory.createInventoryCountSession(
+        warehouseId: warehouse,
+      );
+
+      await expectLater(
+        store.inventory.approveInventoryCount(count.id),
+        throwsA(isA<StateError>().having(
+          (error) => error.message,
+          'empty-count rejection',
+          'No counted products to approve.',
+        )),
+      );
+
+      final persisted = await _durableCount(db, count.id);
+      expect(persisted.isOpen, isTrue);
+      expect(persisted.lines.where((line) => line.isCounted), isEmpty);
+      expect(await _quantity(store, warehouse), 8);
+      expect(await _batchQuantity(db, warehouse), 8);
+      expect(await _journals(db, 'inventory_count'), isEmpty);
+      expect(await _operations(db, 'inventory_count'), isEmpty);
+      expect(
+        await db.customSelect(
+          '''
+          SELECT id FROM sync_events
+          WHERE entity_type = 'inventory_count' AND entity_id = ?
+          ''',
+          variables: [Variable<String>(count.id)],
+        ).get(),
+        isEmpty,
+      );
+    },
+  );
+
+  test(
+    'AUD-T01C-M02-W1-INV-015-SYNC: approval publishes the approved count payload',
+    () async {
+      final (:store, :warehouse) = await _stockFixture();
+      final db = SqliteMigrationManager.database!;
+      final count = await _shortage(store, warehouse);
+
+      await store.inventory.approveInventoryCount(count.id);
+
+      final rows = await db.customSelect(
+        '''
+        SELECT payload_json FROM sync_events
+        WHERE entity_type = 'inventory_count' AND entity_id = ?
+        ORDER BY sequence DESC, created_at DESC
+        ''',
+        variables: [Variable<String>(count.id)],
+      ).get();
+      final approvedPayloads = rows
+          .map((row) => jsonDecode(row.read<String>('payload_json')))
+          .whereType<Map<String, dynamic>>()
+          .where((payload) => payload['status'] == 'approved')
+          .toList();
+
+      expect(approvedPayloads, hasLength(1));
+      final payload = approvedPayloads.single;
+      expect(payload['id'], count.id);
+      expect(payload['warehouseId'], warehouse);
+      final lines = payload['lines'] as List<dynamic>;
+      expect(lines, hasLength(1));
+      expect(lines.single, containsPair('productId', _productId));
+      expect(lines.single, containsPair('countedQty', 5));
+      expect(lines.single, containsPair('differenceQty', -3));
+      expect(lines.single, containsPair('differenceValue', 12));
+    },
+  );
+
   test('M02 transfer order converts two packs and persists both stock legs', () async {
     final (:store, :warehouse) = await _stockFixture();
     final db = SqliteMigrationManager.database!;
