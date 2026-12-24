@@ -501,6 +501,16 @@
     {
       "requirement_id": "MFG-001.retry_idempotency",
       "reason": "Retained owner-blocked; this fixture has no request identity or approved replay boundary."
+    },
+    {
+      "requirement_id": "SEC-004.retry_idempotency",
+      "reason": "No scoped safe-replay witness can be asserted from the current operation contract. With the same explicit user ID and a nonblank password, a repeated addOrUpdateUser call enters the update path, recomputes passwordHash using a newly generated random salt, records a new create/update sync envelope with a fresh changeId/clientMutationId, saves state, and emits another audit record. This is concrete evidence of distinct replay side effects, not a claim that a stable retry contract exists. Keep the axis open until an owner-approved replay boundary is available or the implementation exposes a stable request identity; neither is assumed here.",
+      "source_refs": [
+        "lib/data/app_store_identity_users_credentials_persistence.dart:88-90",
+        "lib/data/app_store_identity_users_credentials_persistence.dart:115-120",
+        "lib/data/app_store_identity_users_credentials_persistence.dart:145-179",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:99-122"
+      ]
     }
   ],
   "support_candidates": [
