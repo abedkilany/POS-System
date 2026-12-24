@@ -649,6 +649,12 @@
       "reason": "Drives the owning Settings currency dialog: a two-letter code leaves the dialog open, then a three-letter code with blank labels and 99 decimal places is saved with fallback labels and clamped precision, verified in cache and persisted profile JSON."
     },
     {
+      "requirement_id": "SEC-010.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_boundary_test.dart",
+      "selector": "M02-W1 support password reset rejects a local-only login name",
+      "reason": "Drives the LoginGate support-reset dialog with a login name lacking the required @store form, verifies the explicit validation message and dialog retention, and confirms the local owner credential and active-session state are unchanged."
+    },
+    {
       "requirement_id": "INV-001.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_create_retry_test.dart",
       "selector": "M02-W1 replayed warehouse create keeps one durable identity and event",
