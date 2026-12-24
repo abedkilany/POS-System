@@ -540,6 +540,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "RPT-008.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+      "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+      "line": 34,
+      "reason": "Posts customer receivable invoice and receipt journal entries through AccountingService, then the AccountingAgingService customer-aging operation consumes those persisted journal lines into one customer row and the remaining invoice document with exact open amount. An independent SQLite query confirms the same three source journal records are durable and posted.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "RPT-012.permissions",
       "test_path": "test/runtime_audit_t01c_m01_w1_cash_transfer_audit_permissions_test.dart",
       "selector": "accounting view grant opens cash transfer audit and restricted actor is denied",
