@@ -2,52 +2,48 @@
 
 **Repository:** `abedkilany/POS-System`  
 **Branch:** `audit/t01c/next/architect-delivery`  
-**Purpose:** Organized pause and direct resumption by a new Architect  
-**Phase status:** T01c is **not closed**. This handover records an incomplete, statically reviewed checkpoint.
+**Phase status:** T01c remains open. This is a statically reviewed continuation checkpoint.
 
 ## Latest reconciled checkpoint
 
-The ledger was reconciled from the launch baseline `b621e7efb353d42f00a1fa99c1ae7e238adb425b` and the latest worker lane heads listed below. The current handover branch HEAD contains this document; its exact SHA is supplied in the final delivery message and can be verified with `git rev-parse HEAD`.
+The current central reconciliation is ready for publication on the handover branch. It reconciles 3,428 mandatory pairs:
 
-| Mandatory requirement status | Count | Share of 3,428 |
+| Mandatory requirement status | Count | Share |
 | --- | ---: | ---: |
-| `ACCEPTED_NOT_RUN` | 1,734 | 50.58% |
-| `PARTIAL` | 904 | 26.43% |
-| `MISSING` | 745 | 21.74% |
+| `ACCEPTED_NOT_RUN` | 1,819 | 53.0630% |
+| `PARTIAL` | 850 | 24.80% |
+| `MISSING` | 714 | 20.83% |
 | `BLOCKED` | 45 | 1.31% |
 | **Total** | **3,428** | **100%** |
 
-There are **1,694 open mandatory pairs** (`PARTIAL` + `MISSING` + `BLOCKED`). The launch baseline had 1,323 accepted pairs (38.5939%). The initial review added 402 accepted pairs and reopened or unanchored 11. Continuation 02 added 20 independently accepted pairs, bringing the current total to 422 added and a net increase of 411 over the launch baseline. The ledger records 830 distinct accepted witness selectors now and 211 new distinct accepted selectors relative to the baseline.
-
-All accepted evidence remains `NOT_RUN`. Static acceptance means the witness, scope, registration, independent oracle, and assertions passed review; it does not mean execution succeeded.
-
-| Historical measure | Count |
-| --- | ---: |
-| Historical cells in scope | 298 |
-| Cells with additional reviewed static support | 23 |
-| Cells counted fully closed | 0 |
-| Historical planning gaps still linked from open requirements | 557 |
-
-The supported cells include `AUX-041.R`, `AUX-013.R`, and `AUX-047.R`. Each retains its owner-authorized partial disposition and explicit scope limit. Do not upgrade a historical cell to full resolution from these supports.
+There are **1,609 open mandatory pairs**. Static acceptance is not runtime success: every evidence item remains `NOT_RUN`. The 298 historical cells remain in scope, 0 are fully closed, and 515 historical planning links remain open.
 
 ## Remaining work by manager group
 
-These counts are current requirements tracked to each manager, including reopened or unanchored pairs. The per-worker `open_lane_keys` values in the next table are the lane assignment counts and do not include every later reopened pair.
-
 | Group | Accepted | Partial | Missing | Blocked | Open total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| M01 | 205 | 464 | 215 | 15 | 694 |
-| M02 | 190 | 347 | 89 | 18 | 454 |
-| M03 | 90 | 93 | 441 | 12 | 546 |
-| **Total** | **485** | **904** | **745** | **45** | **1,694** |
+| M01 | 629 | 437 | 203 | 15 | 655 |
+| M02 | 682 | 321 | 86 | 18 | 425 |
+| M03 | 338 | 92 | 425 | 12 | 529 |
+| **Total** | **1819** | **850** | **714** | **45** | **1609** |
 
-M01 still has 215 missing and 15 blocked pairs. `ACC-011.sync` remains missing: OD-021 explicitly requires cheque synchronization inside the company, while `phase8AccountingSnapshotTables` omits `cheques`. `ACC-011.failure_atomicity` remains partial because the source writes the cheque before the separate audit insert; the unrun fault-injection witness is a static test oracle only.
+## Active worker lanes
 
-M02 still has 89 missing and 18 blocked pairs. `SEC-004.retry_idempotency` is blocked because the code exposes no stable replay identity: repeating the same explicit user ID and password follows the update path, changes a newly salted password hash, and emits new sync/audit mutations. Do not assume whether that behavior is an acceptable retry contract; it needs a stable request identity or an owner-authorized boundary.
+Three workers are active (`gpt-6-luna`, reasoning `high`) under direct Architect management; there are no separate manager-agent seats. The nine existing ownership lanes remain in place.
 
-M03 still has 444 missing and 12 blocked pairs. Continue through the maintenance, diagnostics, backup/recovery, and historical obligations in `gaps.csv`, preserving the reviewed scope limits and the owner dispositions.
+| Lane | Branch | Latest published commit | Open lane keys |
+| --- | --- | --- | ---: |
+| M01-W1 | `audit/t01c/next/m01/w1` | `686b69f364c2eacb10820b1c3a057d03d0a4347a` | 164 |
+| M01-W2 | `audit/t01c/next/m01/w2` | `5035bec549a6e298826db51e2c3aeb329a0d956c` | 249 |
+| M01-W3 | `audit/t01c/next/m01/w3` | `7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e` | 241 |
+| M02-W1 | `audit/t01c/next/m02/w1` | `193e54274289bb19837d59262581e8b9f1b57ee1` | 91 |
+| M02-W2 | `audit/t01c/next/m02/w2` | `161369537e134cf0dd5ac242b40b04ef81fd8658` | 169 |
+| M02-W3 | `audit/t01c/next/m02/w3` | `06509aeca1e1725ef71f36c1f4d1228ec439d30f` | 155 |
+| M03-W1 | `audit/t01c/next/m03/w1` | `20d27484dcc60e5ef6bd2f986506ae1c0c7c8a34` | 178 |
+| M03-W2 | `audit/t01c/next/m03/w2` | `804aa232fe46e14043c2e6f044dd986147fe75e7` | 178 |
+| M03-W3 | `audit/t01c/next/m03/w3` | `c78a70aab40f483d12ca35efeb64a04827e100c2` | 173 |
 
-All other blocked reasons and affected pairs are enumerated in [BLOCKERS.md](BLOCKERS.md). Do not resolve them by changing application code or inferring owner policy.
+All worker changes remain confined to test and audit documentation. No application code, test execution, Analyzer, Build, app, or GitHub Actions were used. The current review accepts evidence only; no historical cell is fully closed.
 
 ## Manager integration branches
 

@@ -71076,6 +71076,312 @@
         "line": 32,
         "execution": "NOT_RUN"
       }
+    },
+    "RPT-008.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Installs a dedicated actor with only accounting.view, opens the exact Aging reports tab and observes Customer aging and Supplier aging sections. Removing all grants causes the AccountingPage access-denied state and removes the aging tab/section from the actor.",
+      "case": {
+        "manager": "M01",
+        "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "requirement_id": "RPT-008.permissions",
+        "witness_ref": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_permissions_test.dart",
+        "selector": "accounting view grant opens customer aging and a restricted actor is denied",
+        "reason": "Installs a dedicated actor with only accounting.view, opens the exact Aging reports tab and observes Customer aging and Supplier aging sections. Removing all grants causes the AccountingPage access-denied state and removes the aging tab/section from the actor.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 57,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-012.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Installs a dedicated actor with only accounting.view, opens AccountingPage’s Administration area, and observes the exact Cash transfer audit report section. Removing all grants renders the accounting access-denied state and removes the Administration tab/report from the actor.",
+      "case": {
+        "manager": "M01",
+        "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "requirement_id": "RPT-012.permissions",
+        "witness_ref": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_transfer_audit_permissions_test.dart",
+        "selector": "accounting view grant opens cash transfer audit and restricted actor is denied",
+        "reason": "Installs a dedicated actor with only accounting.view, opens AccountingPage’s Administration area, and observes the exact Cash transfer audit report section. Removing all grants renders the accounting access-denied state and removes the Administration tab/report from the actor.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 57,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-013.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Installs a dedicated actor with only accounting.view, opens Financial reports and its Inventory tab, and observes the Inventory valuation section. Removing all grants yields the accounting access-denied state and removes both the reports route and inventory valuation section.",
+      "case": {
+        "manager": "M01",
+        "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "requirement_id": "RPT-013.permissions",
+        "witness_ref": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "test_path": "test/runtime_audit_t01c_m01_w1_inventory_valuation_permissions_test.dart",
+        "selector": "accounting view grant opens inventory valuation and restricted actor is denied",
+        "reason": "Installs a dedicated actor with only accounting.view, opens Financial reports and its Inventory tab, and observes the Inventory valuation section. Removing all grants yields the accounting access-denied state and removes both the reports route and inventory valuation section.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 57,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-009.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The only-grant cash_box.view actor reaches the exact CashPage summary through MainShell and observes all four current/opening/expected/shift-net fields for the selected device drawer.",
+      "case": {
+        "manager": "M01",
+        "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "requirement_id": "CSH-009.normal",
+        "witness_ref": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+        "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+        "reason": "The only-grant cash_box.view actor reaches the exact CashPage summary through MainShell and observes all four current/opening/expected/shift-net fields for the selected device drawer.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 61,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-009.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies only cash_box.view to the permitted actor and verifies CashPage is present; after removing every grant, canViewCashBox is false and MainShell removes CashPage and its current-balance summary.",
+      "case": {
+        "manager": "M01",
+        "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "requirement_id": "CSH-009.permissions",
+        "witness_ref": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+        "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+        "reason": "Applies only cash_box.view to the permitted actor and verifies CashPage is present; after removing every grant, canViewCashBox is false and MainShell removes CashPage and its current-balance summary.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 61,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-009.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds opening balance 75 and one linked +12 receipt, then checks current balance 87, opening balance 75, expected balance 87 and shift net 12 using the production currency formatter.",
+      "case": {
+        "manager": "M01",
+        "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "requirement_id": "CSH-009.calculation",
+        "witness_ref": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+        "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+        "reason": "Seeds opening balance 75 and one linked +12 receipt, then checks current balance 87, opening balance 75, expected balance 87 and shift net 12 using the production currency formatter.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 61,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-009.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independently queries SQLite cash_locations.device_id/current_balance, cash_drawer_sessions.opening_balance and the exact cash_ledger_transactions direction/amount/session reference after seeding the fixture.",
+      "case": {
+        "manager": "M01",
+        "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "requirement_id": "CSH-009.physical_reads_writes",
+        "witness_ref": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+        "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+        "reason": "Independently queries SQLite cash_locations.device_id/current_balance, cash_drawer_sessions.opening_balance and the exact cash_ledger_transactions direction/amount/session reference after seeding the fixture.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 61,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-009.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The same persisted +12 cash-ledger receipt is linked to the open drawer session; the CashPage summary projects its opening 75 to expected/current 87 and shift net 12.",
+      "case": {
+        "manager": "M01",
+        "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "requirement_id": "CSH-009.cross_module",
+        "witness_ref": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+        "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+        "reason": "The same persisted +12 cash-ledger receipt is linked to the open drawer session; the CashPage summary projects its opening 75 to expected/current 87 and shift net 12.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 61,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-032.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The draft editor combines the catalog case-of-six unit with the source warehouse's 12-unit balance, displaying two available cases and a 12-unit base total.",
+      "case": {
+        "manager": "M02",
+        "head": "193e54274289bb19837d59262581e8b9f1b57ee1",
+        "requirement_id": "INV-032.cross_module",
+        "witness_ref": "193e54274289bb19837d59262581e8b9f1b57ee1",
+        "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+        "reason": "The draft editor combines the catalog case-of-six unit with the source warehouse's 12-unit balance, displaying two available cases and a 12-unit base total.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-012.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The count-session snapshot combines the tracked Catalog product identity with its selected Inventory warehouse balance and stores the expected five-unit opening quantity.",
+      "case": {
+        "manager": "M02",
+        "head": "193e54274289bb19837d59262581e8b9f1b57ee1",
+        "requirement_id": "INV-012.cross_module",
+        "witness_ref": "193e54274289bb19837d59262581e8b9f1b57ee1",
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
+        "reason": "The count-session snapshot combines the tracked Catalog product identity with its selected Inventory warehouse balance and stores the expected five-unit opening quantity.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-013.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Resetting a temporary count restores the line to its original six-unit snapshot, clears counted actor/time/note values, and leaves the inventory balance unchanged.",
+      "case": {
+        "manager": "M02",
+        "head": "193e54274289bb19837d59262581e8b9f1b57ee1",
+        "requirement_id": "INV-013.reversal",
+        "witness_ref": "193e54274289bb19837d59262581e8b9f1b57ee1",
+        "test_path": "test/runtime_audit_t01c_m02_w1_counted_quantity_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-013 reset counted line restores its snapshot",
+        "reason": "Resetting a temporary count restores the line to its original six-unit snapshot, clears counted actor/time/note values, and leaves the inventory balance unchanged.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 71,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-013.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A four-unit counted quantity against a six-unit snapshot is consumed by count approval and reconciles the receiving warehouse inventory to four units with a -2 variance.",
+      "case": {
+        "manager": "M02",
+        "head": "193e54274289bb19837d59262581e8b9f1b57ee1",
+        "requirement_id": "INV-013.cross_module",
+        "witness_ref": "193e54274289bb19837d59262581e8b9f1b57ee1",
+        "test_path": "test/runtime_audit_t01c_m02_w1_counted_quantity_stock_handoff_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-013 count line approval reconciles warehouse stock",
+        "reason": "A four-unit counted quantity against a six-unit snapshot is consumed by count approval and reconciles the receiving warehouse inventory to four units with a -2 variance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-011.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Exercises the Database admin typed-row editor on a valid fixture value, verifies the saved row through LocalDatabaseService, and independently reads the resulting raw_write record from the audit_logs table with the edited database key. The receiving audit-log module is asserted; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "330af047f87e016a8faa19daeb38aa6489838b84",
+        "requirement_id": "SYS-011.cross_module",
+        "witness_ref": "330af047f87e016a8faa19daeb38aa6489838b84",
+        "test_path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+        "selector": "typed row edit writes its database audit record",
+        "reason": "Exercises the Database admin typed-row editor on a valid fixture value, verifies the saved row through LocalDatabaseService, and independently reads the resulting raw_write record from the audit_logs table with the edited database key. The receiving audit-log module is asserted; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 125,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-044.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Uses a test-only path-provider seam to direct StartupTimingService.saveTextReport into an isolated temporary support directory, then independently opens the returned file and checks its path and report contents. The test is authored only; no report file was written during this audit and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "330af047f87e016a8faa19daeb38aa6489838b84",
+        "requirement_id": "AUX-044.physical_reads_writes",
+        "witness_ref": "330af047f87e016a8faa19daeb38aa6489838b84",
+        "test_path": "test/runtime_audit_t01c_m03_w1_startup_report_file_behavior_test.dart",
+        "selector": "startup report save writes readable content to its returned file",
+        "reason": "Uses a test-only path-provider seam to direct StartupTimingService.saveTextReport into an isolated temporary support directory, then independently opens the returned file and checks its path and report contents. The test is authored only; no report file was written during this audit and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-031.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Uses an isolated M03 fixture with malformed/nonpositive persisted schedule counts and existing Drive credentials, invokes GoogleDriveBackupService.disconnect, then independently reloads settings. It asserts disconnect completes, disables backup, clears tokens/expiry, preserves client/folder configuration, and resolves invalid counts to defined defaults. The test remains unrun/NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "330af047f87e016a8faa19daeb38aa6489838b84",
+        "requirement_id": "SYS-031.invalid_boundary",
+        "witness_ref": "330af047f87e016a8faa19daeb38aa6489838b84",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_boundary_test.dart",
+        "selector": "Drive disconnect tolerates invalid schedule counts and clears auth",
+        "reason": "Uses an isolated M03 fixture with malformed/nonpositive persisted schedule counts and existing Drive credentials, invokes GoogleDriveBackupService.disconnect, then independently reloads settings. It asserts disconnect completes, disables backup, clears tokens/expiry, preserves client/folder configuration, and resolves invalid counts to defined defaults. The test remains unrun/NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-009.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Removes all cash locations, sessions and linked ledger rows for the fixture, then confirms the cash summary route remains visible to a cash viewer and renders the explicit empty marker for all four metrics when no current drawer/open session exists.",
+      "case": {
+        "manager": "M01",
+        "head": "686b69f364c2eacb10820b1c3a057d03d0a4347a",
+        "requirement_id": "CSH-009.invalid_boundary",
+        "witness_ref": "686b69f364c2eacb10820b1c3a057d03d0a4347a",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+        "selector": "cash summary uses empty markers without a current drawer or open session",
+        "reason": "Removes all cash locations, sessions and linked ledger rows for the fixture, then confirms the cash summary route remains visible to a cash viewer and renders the explicit empty marker for all four metrics when no current drawer/open session exists.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 161,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-031.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The behavior test saves authorized Google Drive settings, disconnects, closes the first M03 fixture/database, opens a fresh AppStore against the same SQLite file with retained test secure storage, and independently reloads settings. It asserts disabled state, cleared credentials/expiry, and retained local configuration/schedule values after reopen. The test remains authored only and NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "20d27484dcc60e5ef6bd2f986506ae1c0c7c8a34",
+        "requirement_id": "SYS-031.restart",
+        "witness_ref": "20d27484dcc60e5ef6bd2f986506ae1c0c7c8a34",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_restart_test.dart",
+        "selector": "Drive disconnect state survives a fresh app and SQLite reopen",
+        "reason": "The behavior test saves authorized Google Drive settings, disconnects, closes the first M03 fixture/database, opens a fresh AppStore against the same SQLite file with retained test secure storage, and independently reloads settings. It asserts disabled state, cleared credentials/expiry, and retained local configuration/schedule values after reopen. The test remains authored only and NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 08; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -73156,6 +73462,110 @@
       "head": "0722c8d08f7bdfb93240e06c08cf1106cf6f2a4f",
       "line": 32,
       "sha256": "165bbd1335ca49f6b2a328fb432102247cc15efce07df62219658e584b24fad0",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_customer_aging_permissions_test.dart",
+      "selector": "accounting view grant opens customer aging and a restricted actor is denied",
+      "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+      "line": 57,
+      "sha256": "e757bda94579dbc5c8d56c792e032503ec9b3338777651bb2a1f77bf725c4d90",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_cash_transfer_audit_permissions_test.dart",
+      "selector": "accounting view grant opens cash transfer audit and restricted actor is denied",
+      "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+      "line": 57,
+      "sha256": "91fdfcd23873757ae71f93cf7045f2e5ca491f9bcd1625af5a7a7950cdd6a3bf",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_inventory_valuation_permissions_test.dart",
+      "selector": "accounting view grant opens inventory valuation and restricted actor is denied",
+      "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+      "line": 57,
+      "sha256": "f2381429cbf9835348b59c7995d2c45336af0b2f98f3e9046d0a0ea29b8162f3",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+      "selector": "cash view actor sees persisted shift summary and restricted actor cannot reach it",
+      "head": "716ed4b03d5e9074e498d1121cf07e22259d6791",
+      "line": 61,
+      "sha256": "40e5867eee39dfc9ec77b55658388617157ec52bcc23948a6ca00d927c643948",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_transfer_draft_line_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-032 draft line quantity and unit update the base total",
+      "head": "193e54274289bb19837d59262581e8b9f1b57ee1",
+      "line": 32,
+      "sha256": "22820cf81d037e4a81046aa9538345e2597bc5ee2b33e9f08838c6a3357daa83",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_inventory_count_session_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-012 count session snapshots the selected warehouse",
+      "head": "193e54274289bb19837d59262581e8b9f1b57ee1",
+      "line": 15,
+      "sha256": "fb1307fd78ac55514dcec108032857eb34c607530f033655a0ca5a0f64f26f23",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_counted_quantity_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-013 reset counted line restores its snapshot",
+      "head": "193e54274289bb19837d59262581e8b9f1b57ee1",
+      "line": 71,
+      "sha256": "108721836bd50a4a85ac52fa81026ebf8270941b52d2a95212b94a6ec26583a6",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_counted_quantity_stock_handoff_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-013 count line approval reconciles warehouse stock",
+      "head": "193e54274289bb19837d59262581e8b9f1b57ee1",
+      "line": 13,
+      "sha256": "8e006f72a03a3346d34707c7d1a064acf139c30208843eeb4aa12d742045992b",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+      "selector": "typed row edit writes its database audit record",
+      "head": "330af047f87e016a8faa19daeb38aa6489838b84",
+      "line": 125,
+      "sha256": "9ff930433a983b03348cccb836b4ba2e34862b82ade6b94da9de55323b4a633e",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_startup_report_file_behavior_test.dart",
+      "selector": "startup report save writes readable content to its returned file",
+      "head": "330af047f87e016a8faa19daeb38aa6489838b84",
+      "line": 10,
+      "sha256": "40e2444aee4f2b65b7ff6dc5d2d438394f142942611030100b12653ea64803c5",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_boundary_test.dart",
+      "selector": "Drive disconnect tolerates invalid schedule counts and clears auth",
+      "head": "330af047f87e016a8faa19daeb38aa6489838b84",
+      "line": 10,
+      "sha256": "0323693f8fcbd748469b64d20ba873756de1b9bf0ab80616de4da16f6ed0ca74",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+      "selector": "cash summary uses empty markers without a current drawer or open session",
+      "head": "686b69f364c2eacb10820b1c3a057d03d0a4347a",
+      "line": 161,
+      "sha256": "ae54f70dc39a7e9db4cdd878bfa85b3ed013ed22c2c8499486403cb2f8d825cc",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_restart_test.dart",
+      "selector": "Drive disconnect state survives a fresh app and SQLite reopen",
+      "head": "20d27484dcc60e5ef6bd2f986506ae1c0c7c8a34",
+      "line": 11,
+      "sha256": "e7623975e587305fb648ee9adc568a7cb3c112917a334a36fa3fb388472a6726",
       "is_accepted_support": true
     }
   ],
