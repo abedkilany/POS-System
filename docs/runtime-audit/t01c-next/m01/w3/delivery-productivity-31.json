@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "f74e6e6e7c540dbe332417d928023c75aace27ed",
+  "scope": "Current live CSH-012 receipt normal, physical, and cross-module axes",
+  "bundle_summary": {
+    "keys": 3,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-012.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash receipt PDF is produced for the selected ledger transaction",
+        "line": 359
+      },
+      "source_reference": "lib/core/services/cash_receipt_pdf_service.dart:21-83; test/runtime_audit_w04_cash_cheque_behavior_test.dart:359-369",
+      "verification_logic": "The case constructs a cash ledger transaction with receipt type, direction in, amount 27.50, customer identity and receipt reference, then passes that exact object to CashReceiptPdfService.buildReceiptPdf. It asserts the returned bytes have the PDF signature and exceed 500 bytes, establishing a generated receipt artifact for a selected ledger transaction.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness invokes the PDF builder directly and does not mount the CashHistoryPanel action or exercise the platform print dialog.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash receipt PDF is produced for the selected ledger transaction",
+        "line": 359
+      },
+      "source_reference": "lib/core/services/cash_receipt_pdf_service.dart:21-83; test/runtime_audit_w04_cash_cheque_behavior_test.dart:366-375",
+      "verification_logic": "The test observes the exact Uint8List returned by CashReceiptPdfService.buildReceiptPdf for the selected ledger transaction, independently checks the %PDF header and nontrivial byte length, then builds a sparse transaction receipt and checks that output is still a PDF. This is an independent artifact-byte observation for the receipt operation.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The case observes generated in-memory PDF bytes but does not verify rendered transaction text or an external printer/file write.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_cash_inventory_test.dart",
+        "selector": "cash transaction receipt sends the selected ledger row and store presentation to PDF",
+        "line": 32
+      },
+      "source_reference": "lib/features/cash/cash_history_panel.dart:530-543; lib/core/services/cash_receipt_pdf_service.dart:84-123; test/runtime_audit_cash_inventory_test.dart:32-44",
+      "verification_logic": "The source-contract test checks that CashHistoryPanel calls CashReceiptPdfService.printReceipt with the selected transaction item, store profile, and locale. A separate W04 test directly proves that the PDF builder returns bytes for a constructed cash ledger transaction.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The source-contract check is not an executed route, and the PDF-generation case does not obtain its transaction from the CashHistoryPanel. No single witness drives a persisted ledger row through the UI to the resulting artifact.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
