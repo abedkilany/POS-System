@@ -1,0 +1,760 @@
+{
+  "bundle_id": "M03-W1-file-artifact-lifecycle-03",
+  "lane": "M03-W1",
+  "base_commit": "4428e6a92cb1b909b4f190310a8f03ffec849751",
+  "scope": "Assistant file inputs and report exports; local/Drive backup triggers; update download/startup checks; database/Drive export and recovery operation gaps. Each claim is independently keyed; no witness is shared across requirements.",
+  "summary": {
+    "pairs": 63,
+    "missing": 63,
+    "partial": 0,
+    "blocked": 0,
+    "distinct_exact_witness_declarations": 7,
+    "accepted_by_worker": 0,
+    "status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-002.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fixture-derived expected amounts or quantities and assert the relevant accounts, sign, rounding or units.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-002.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-005.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-007.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_data_actions.dart#L338-L355",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-007.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_data_actions.dart#L338-L355",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-007.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_data_actions.dart#L338-L355",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-007.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_data_actions.dart#L338-L355",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-009.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page.dart#L70-L71",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-010.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/database/database_page_methods_02.dart#L230-L305",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-030.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L483",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-030.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L483",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-030.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L483",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-030.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L483",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-031.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L510",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-033.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L608",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-007.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L550",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-007.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+        "selector": "Excel report export writes inspectable workbook content to the chosen temp path",
+        "line_range": [
+          88,
+          119
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L550",
+      "verification_logic": "Writes the selected XLSX, reads its sheet XML and checks exact report labels and fixture values (125 and 3). Candidate covers workbook field/content calculation only; it does not establish export permissions or restart durability.",
+      "proposed_status": "MISSING",
+      "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-007.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L471-L550",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-020.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-020.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_attachment_behavior_test.dart",
+        "selector": "accepts supported UTF-8 text and strips BOM and surrounding whitespace",
+        "line_range": [
+          64,
+          82
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266",
+      "verification_logic": "Uses a file-picker result with explicit bytes, then checks returned filename and normalized text. This proves the selected file read path and parsed artifact content; it does not prove persistence or retry behavior.",
+      "proposed_status": "MISSING",
+      "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-020.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-020.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_assistant_settings_export_test.dart",
+        "selector": "assistant text attachment guards busy state and reports picker failures",
+        "line_range": [
+          50,
+          60
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266",
+      "verification_logic": "Source test explicitly asserts `_attaching || _sending` prevents concurrent picks and that the busy state is cleared on completion/error. Static source candidate only.",
+      "proposed_status": "MISSING",
+      "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-020.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_page_split_02.dart#L266",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_startup_background_test.dart",
+        "selector": "local automatic backup waits for an active login and keeps its failure independent",
+        "line_range": [
+          47,
+          62
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+      "verification_logic": "Source test asserts delayed post-login trigger, active-user recheck, LocalAutoBackupService.runDueBackup call, and isolated error handling. It does not assert a backup artifact.",
+      "proposed_status": "MISSING",
+      "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-026.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L143-L155",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_startup_background_test.dart",
+        "selector": "Drive automatic backup rechecks login after local backup and handles its own failure",
+        "line_range": [
+          64,
+          81
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166",
+      "verification_logic": "Source test asserts the Drive due-backup call follows local backup, rechecks active login, and handles its error independently. It does not assert an uploaded artifact.",
+      "proposed_status": "MISSING",
+      "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_01.dart#L156-L166",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-032.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_update_tools_test.dart",
+        "selector": "manual update download guards state, reports progress, and clears failed downloads",
+        "line_range": [
+          31,
+          51
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L361-L365",
+      "verification_logic": "Source test asserts an eligible update downloads, reports progress, records installer path, and clears failed download state. It does not independently inspect a downloaded file.",
+      "proposed_status": "MISSING",
+      "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-032.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L361-L365",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-032.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L361-L365",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-032.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L361-L365",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-032.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_update_widgets.dart#L361-L365",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L93-L158",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_update_tools_test.dart",
+        "selector": "startup update check runs only in supported release builds and restores or clears cached installer state",
+        "line_range": [
+          110,
+          129
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L93-L158",
+      "verification_logic": "Source test asserts early return for non-release/unsupported/reentrant checks and checks cache restoration or clearing on changed/no update. It does not reopen a process to prove restart durability.",
+      "proposed_status": "MISSING",
+      "blocker": "Architect review required; retain current MISSING status until exact scope is confirmed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L93-L158",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L93-L158",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L93-L158",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L93-L158",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/app_split_02.dart#L93-L158",
+      "verification_logic": "No exact existing assertion was identified for this requirement-axis pair in the reviewed lane test inventory.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

@@ -365,6 +365,48 @@
       "test_path": "test/assistant_provider_transport_test.dart",
       "selector": "lists only supported Gemini text models in stable order",
       "reason": "Behavioral declaration checks the models endpoint, API key header, and exact stable supported model list. Supports a provider model-list result; does not establish settings UI refresh/persistence. Review candidate only; proposed status remains PARTIAL and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-007.calculation",
+      "test_path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+      "selector": "Excel report export writes inspectable workbook content to the chosen temp path",
+      "reason": "Writes the selected XLSX, reads its sheet XML and checks exact report labels and fixture values (125 and 3). Candidate covers workbook field/content calculation only; it does not establish export permissions or restart durability. Review candidate only; do not change status or execution. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-020.physical_reads_writes",
+      "test_path": "test/runtime_audit_w21_assistant_attachment_behavior_test.dart",
+      "selector": "accepts supported UTF-8 text and strips BOM and surrounding whitespace",
+      "reason": "Uses a file-picker result with explicit bytes, then checks returned filename and normalized text. This proves the selected file read path and parsed artifact content; it does not prove persistence or retry behavior. Review candidate only; do not change status or execution. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-020.concurrency",
+      "test_path": "test/runtime_audit_assistant_settings_export_test.dart",
+      "selector": "assistant text attachment guards busy state and reports picker failures",
+      "reason": "Source test explicitly asserts `_attaching || _sending` prevents concurrent picks and that the busy state is cleared on completion/error. Static source candidate only. Review candidate only; do not change status or execution. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-026.normal",
+      "test_path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "local automatic backup waits for an active login and keeps its failure independent",
+      "reason": "Source test asserts delayed post-login trigger, active-user recheck, LocalAutoBackupService.runDueBackup call, and isolated error handling. It does not assert a backup artifact. Review candidate only; do not change status or execution. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-027.normal",
+      "test_path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "Drive automatic backup rechecks login after local backup and handles its own failure",
+      "reason": "Source test asserts the Drive due-backup call follows local backup, rechecks active login, and handles its error independently. It does not assert an uploaded artifact. Review candidate only; do not change status or execution. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-032.normal",
+      "test_path": "test/runtime_audit_update_tools_test.dart",
+      "selector": "manual update download guards state, reports progress, and clears failed downloads",
+      "reason": "Source test asserts an eligible update downloads, reports progress, records installer path, and clears failed download state. It does not independently inspect a downloaded file. Review candidate only; do not change status or execution. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-056.invalid_boundary",
+      "test_path": "test/runtime_audit_update_tools_test.dart",
+      "selector": "startup update check runs only in supported release builds and restores or clears cached installer state",
+      "reason": "Source test asserts early return for non-release/unsupported/reentrant checks and checks cache restoration or clearing on changed/no update. It does not reopen a process to prove restart durability. Review candidate only; do not change status or execution. Execution remains NOT_RUN."
     }
   ]
 }
