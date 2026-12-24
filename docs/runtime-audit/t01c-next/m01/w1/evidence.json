@@ -418,6 +418,14 @@
       "line": 69,
       "reason": "Drives CashPage’s Closed shift reports action for a persisted closed session, selects its Print button, and captures the resulting named A4 PDF at PrintingPlatform.layoutPdf with valid PDF framing.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-010.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+      "selector": "closed shift report shows the empty state without a print action",
+      "line": 180,
+      "reason": "Exercises CashPage’s closed-shift report route with no closed session, asserts the explicit empty-report message, and verifies that no shift Print action is available.",
+      "execution": "NOT_RUN"
     }
   ]
 }

@@ -176,4 +176,25 @@ void main() {
       expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
     },
   );
+
+  testWidgets(
+    'closed shift report shows the empty state without a print action',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await support.readyPhase5SqliteStore();
+
+      await tester.pumpWidget(_wrapCashPage(CashPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reportAction = find.widgetWithText(OutlinedButton, 'Reports');
+      expect(reportAction, findsOneWidget);
+      await tester.tap(reportAction);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('No closed shifts found.'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Print'), findsNothing);
+    },
+  );
+
 }
