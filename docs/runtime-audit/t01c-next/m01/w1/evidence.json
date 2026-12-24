@@ -450,6 +450,14 @@
       "line": 154,
       "reason": "Builds a five-unit purchase at 4 and a two-unit sale at 10, independently checks operational summary month purchases 20, month/today sales 20 and ledger-derived net profit 12, then drives ReportsPage print and observes its PDF output.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-006.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_cancel_invalid_boundary_test.dart",
+      "selector": "sale cancel rejects missing identity and replay leaves its reversal unchanged",
+      "line": 19,
+      "reason": "Checks missing sale rejection, verifies a repeated cancellation leaves restored stock and journal reversal cardinality unchanged, and confirms cancellation after a posted return is rejected without changing the returned stock quantity.",
+      "execution": "NOT_RUN"
     }
   ]
 }
