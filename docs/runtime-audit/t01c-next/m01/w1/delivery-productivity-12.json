@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "9e72f580e1441ad718c591b99507c781ee95946a",
+  "scope": "Cash Phase 7 maintenance migration: source-only review of seven live axes; excluded W04 witnesses",
+  "bundle_summary": {
+    "keys": 7,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-018.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart:428-480; lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; lib/core/services/cash_phase7_migration_service_methods_02.dart:290-321",
+      "verification_logic": "The maintenance UI checks canManageMaintenance, requires confirmation, then calls runCashPhase7Migration and displays a report. The service creates a run row and processes legacy payment rows, journal normalization, cash-ledger backfill, cache rebuild and integrity checks. No M01-owned witness drives this run and independently reconciles final report and persisted state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the registered calculation/concurrency witnesses are W04-owned and were not opened. No M01-owned behavior witness establishes exact run outcomes, actor gate, durable effects, linked data or overlapping-run invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart:428-480; lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; lib/core/services/cash_phase7_migration_service_methods_02.dart:290-321",
+      "verification_logic": "The service throws if SQLite is not initialized; the runner filters or skips deleted, cancelled, nonpositive, draft and already-migrated items in its row loops. No M01-owned witness drives missing-database and data boundary cases and asserts no unintended writes.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the registered calculation/concurrency witnesses are W04-owned and were not opened. No M01-owned behavior witness establishes exact run outcomes, actor gate, durable effects, linked data or overlapping-run invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart:428-480; lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; lib/core/services/cash_phase7_migration_service_methods_02.dart:290-321",
+      "verification_logic": "UI action is blocked unless canManageMaintenance and requires explicit confirmation, but MaintenanceService.runCashPhase7Migration itself only checks database presence. No M01-owned witness verifies the UI permission boundary and absence of migration writes for restricted actors.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Source-only review; the registered calculation/concurrency witnesses are W04-owned and were not opened. No M01-owned behavior witness establishes exact run outcomes, actor gate, durable effects, linked data or overlapping-run invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart:428-480; lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; lib/core/services/cash_phase7_migration_service_methods_02.dart:290-321",
+      "verification_logic": "The runner reads sales/purchase totals and counts journal/ledger rows before and after repair, then records created counts, cache rebuild count and issue count. No M01-owned witness asserts exact report counts and financial reconciliation values for a defined fixture.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the registered calculation/concurrency witnesses are W04-owned and were not opened. No M01-owned behavior witness establishes exact run outcomes, actor gate, durable effects, linked data or overlapping-run invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart:428-480; lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; lib/core/services/cash_phase7_migration_service_methods_02.dart:290-321",
+      "verification_logic": "The run writes cash_phase7_runs, migrates legacy rows and journals, calls Cash Ledger materialization, rebuilds caches, persists issues and updates the run summary. No M01-owned witness independently reads each affected table before and after the migration.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the registered calculation/concurrency witnesses are W04-owned and were not opened. No M01-owned behavior witness establishes exact run outcomes, actor gate, durable effects, linked data or overlapping-run invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart:428-480; lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; lib/core/services/cash_phase7_migration_service_methods_02.dart:290-321",
+      "verification_logic": "The migration links account transactions, sales, purchases, receipt/payment vouchers, accounting journals, cash ledger and payment caches. No M01-owned witness verifies each linked source/target movement and report result together.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the registered calculation/concurrency witnesses are W04-owned and were not opened. No M01-owned behavior witness establishes exact run outcomes, actor gate, durable effects, linked data or overlapping-run invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart:428-480; lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; lib/core/services/cash_phase7_migration_service_methods_02.dart:290-321",
+      "verification_logic": "The UI keeps a local _phase7Running flag, but the service creates a fresh run ID per call and the inspected service path has no persistent cross-caller lock. The registered concurrency witness is W04-owned and was not opened; no M01-owned witness overlaps runs and checks durable consistency.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; the registered calculation/concurrency witnesses are W04-owned and were not opened. No M01-owned behavior witness establishes exact run outcomes, actor gate, durable effects, linked data or overlapping-run invariants.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
