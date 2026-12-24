@@ -196,6 +196,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "CUS-003.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_delete_replay_test.dart",
+      "selector": "replaying customer deletion keeps one soft-deleted row and records both delete events",
+      "line": 20,
+      "reason": "Invokes deleteCustomer twice for the same stable ID, then directly queries SQLite to assert exactly one soft-deleted customer row and two delete sync events with matching entity IDs and nonempty deletedAt payloads. This records the replay side-effect cardinality without claiming the replay is event-free.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "SAL-018.normal",
       "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
       "selector": "deleting a held cart persists an empty list across SQLite reopen",
