@@ -1,0 +1,115 @@
+{
+  "bundle_id": "M03-W1-subscriber-edit-open-axes-08",
+  "lane": "M03-W1",
+  "base_commit": "d26204d7a710179d08e82f6a9f240ee10e9aadb7",
+  "central_queue_head": "2b0b41588f34dca8dcd1d662db34174780a364c9",
+  "scope": "Disjoint AUX-021 subscriber edit axes still marked MISSING in the central queue. The existing edit source-contract test is mapped exactly but does not establish runtime behavior; all statuses remain open.",
+  "summary": {
+    "pairs": 8,
+    "missing": 8,
+    "partial_included": 0,
+    "candidate_witnesses_mapped": 2,
+    "axes_proved": 0,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-021.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_subscriber_admin_test.dart",
+        "selector": "subscriber edits normalize identifiers and reject invalid limits or trial dates before update",
+        "line_range": [41, 67]
+      },
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357",
+      "verification_logic": "The declaration reads the edit method source and checks that normalization expressions, update call, result branch and reload text occur. It does not drive a successful edit or assert the resulting subscriber state, so it does not prove the normal operation result.",
+      "proposed_status": "MISSING",
+      "blocker": "Source-text presence assertions only; no executed or independently observable successful edit outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_subscriber_admin_test.dart",
+        "selector": "subscriber edits normalize identifiers and reject invalid limits or trial dates before update",
+        "line_range": [41, 67]
+      },
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357",
+      "verification_logic": "The declaration checks source text for a negative-limit branch, invalid-trial-date condition, and whitespace checks. It supplies no invalid values to the route and asserts no response, unchanged persisted state, or other invariant.",
+      "proposed_status": "MISSING",
+      "blocker": "Boundary conditions are named by source fragments only; no invalid edit input is driven and no defined outcome is asserted.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357; lib/app_split_02.dart#L563-L577",
+      "verification_logic": "No located declaration drives subscriber edit as a restricted actor and checks denial or side effects. The edit UI source-contract declaration does not establish an authorization result.",
+      "proposed_status": "MISSING",
+      "blocker": "No exact restricted-actor edit witness or asserted access outcome located in this bundle review.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357; lib/app_split_02.dart#L563-L577",
+      "verification_logic": "No declaration reads the affected persisted account, store, or subscription state through an independent observer after the edit.",
+      "proposed_status": "MISSING",
+      "blocker": "No post-edit independent persisted-state readback witness located.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357; lib/app_split_02.dart#L563-L577",
+      "verification_logic": "The source-contract test mentions the update service call but does not drive it or assert a receiving service/module consumer outcome.",
+      "proposed_status": "MISSING",
+      "blocker": "No initiated edit plus asserted named receiving module or consumer outcome located.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357; lib/app_split_02.dart#L563-L577",
+      "verification_logic": "No declaration replays the same edit intent with stable identity and checks final cardinality or repeated side effects.",
+      "proposed_status": "MISSING",
+      "blocker": "No replay/idempotency scenario with asserted durable outcomes located.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357; lib/app_split_02.dart#L563-L577",
+      "verification_logic": "No declaration overlaps competing subscriber edits and asserts all outcomes and durable invariants.",
+      "proposed_status": "MISSING",
+      "blocker": "No overlapping edit operations with asserted outcomes located.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357; lib/app_split_02.dart#L563-L577",
+      "verification_logic": "No declaration reopens the relevant durable state through a fresh service/application instance and checks the edited identity and values.",
+      "proposed_status": "MISSING",
+      "blocker": "No fresh-instance persistence witness located.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
