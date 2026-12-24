@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+  "scope": "Current live PUR-019 Duplicate existing purchase into new editable template keys only",
+  "bundle_summary": {
+    "keys": 5,
+    "proposed_static_witness": 4,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-019.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "duplicate purchase creates a separate editable draft",
+        "line": 419
+      },
+      "source_reference": "lib/features/purchases/purchases_page.dart:449-453; lib/features/purchases/purchases_page_methods_02.dart:483-490; lib/features/purchases/purchases_page_dialog_actions_02.dart:431-490",
+      "verification_logic": "Creates a source draft, drives its duplicate action and saves the template. It asserts a second distinct purchase identity, draft state, retained supplier and warehouse, copied item identity and quantity, preserved subtotal, two purchase rows, and one item row attached to the duplicate.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-019.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase print and duplicate actions require grants",
+        "line": 479
+      },
+      "source_reference": "lib/features/purchases/purchases_page.dart:449-453; lib/features/purchases/purchases_page_methods_02.dart:483-490",
+      "verification_logic": "Uses an actor with purchasesView only, verifies purchase creation is disabled, invokes the visible duplicate affordance, then asserts no save affordance appears and both the in-memory purchase count and SQLite purchase count remain one. The page callback is null without canManagePurchases.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": "The duplicate label remains visible in the details sheet; the test proves no save or row side effect for the restricted actor, while the UI does not hide the affordance itself.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-019.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "duplicate purchase creates a separate editable draft",
+        "line": 419
+      },
+      "source_reference": "lib/features/purchases/purchases_page_methods_02.dart:483-490; lib/features/purchases/purchases_page_dialog_actions_02.dart:431-490",
+      "verification_logic": "The source draft fixture is one item with quantity 2 and unit cost 6. The duplicate asserts the same item quantity and subtotal as the source; the independently fixture-derived expected subtotal is 12.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-019.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "duplicate purchase creates a separate editable draft",
+        "line": 419
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:431-490; lib/data/app_store_purchases_create.dart:4-100",
+      "verification_logic": "The test reads SQLite purchase and purchase_items row counts after saving and confirms one item row belongs to the duplicate. It does not independently query the persisted duplicate item's product ID, quantity, or unit cost.",
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Physical row presence is checked, but copied item field values are read only from the in-memory Purchase object. The exact persisted fields remain unverified.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-019.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "duplicate purchase creates a separate editable draft",
+        "line": 419
+      },
+      "source_reference": "lib/features/purchases/purchases_page.dart:449-453; lib/features/purchases/purchases_page_dialog_actions_02.dart:431-490; lib/data/app_store_purchases_create.dart:89-100",
+      "verification_logic": "After saving the duplicate as a draft, the test queries the inventory owner through totalStockFromSqlite and asserts the product remains at zero stock. This checks the receiving inventory state for the draft duplicate operation.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
