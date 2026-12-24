@@ -138,5 +138,12 @@
     "selector": "supplier on-account payment is included in the accounting sync event",
     "reason": "A supplier payment is created through the AppStore account subledger. The witness installs the same committed-accounting mutation callback used by the app shell and awaits the accounting sync consumer. It parses the persisted cash_accounting_delta payload and independently asserts the same voucher ID and supplier are present in paymentVouchers and its posted journal is present in journalEntries. This proves the supplier-payment effects reach the accounting sync artifact; it does not claim remote host acceptance or execution.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "ACC-011.calculation",
+    "test_path": "test/runtime_audit_t01c_m01_w3_cheque_rounding_test.dart",
+    "selector": "cheque amount rounding follows the cent boundary on both sides",
+    "reason": "The witness drives three positive cheque amounts immediately below, at, and above the half-cent boundary (12.344, 12.345, 12.346) through AccountingService.createCheque. It reads each persisted SQLite row directly and compares against independently specified cent-rounded values (12.34, 12.35, 12.35), while confirming the created cheque remains pending. The assertion covers only amount rounding and does not claim posting, reversal, or sync.",
+    "execution": "NOT_RUN"
   }
 ]
