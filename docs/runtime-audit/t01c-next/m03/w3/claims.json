@@ -112,5 +112,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_empty_boundary_test.dart",
     "selector": "M03 clearing an empty technical log set preserves audit history",
     "reason": "Starts from an independently queried empty app_logs table, invokes the Diagnostics clear action, and verifies the empty boundary remains empty while the exact pre-existing audit row and total audit count are preserved."
+  },
+  {
+    "requirement_id": "SYS-028.restart",
+    "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_restart_test.dart",
+    "selector": "M03 manual backup remains verifiable after reopening the local database",
+    "reason": "Creates the Settings backup artifact, shuts down the original fixture, closes and reopens the file-backed SQLite store with a fresh fixture, and verifies the persisted backup settings still resolve the same .vtb through a fresh recovery service."
   }
 ]
