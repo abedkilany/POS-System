@@ -5,6 +5,7 @@ import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/sync_unified/lan_sync_transport_adapter.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/product.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -194,5 +195,33 @@ void main() {
       'name': 'Replay host coffee',
       'price': 21.0,
     });
+  });
+
+  test('LAN Host rebuild is rejected before contacting a snapshot endpoint',
+      () async {
+    final fixture = await M03Fixture.open(role: DeviceRole.host);
+    final service = LanSyncService(fixture.store);
+    final adapter = LanSyncTransportAdapter(
+      service: service,
+      settings: const LanSyncSettings(
+        host: 'm03-unreachable-fixture-host',
+        port: 8787,
+        autoSyncEnabled: true,
+        hostModeEnabled: true,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.host,
+        secret: 'm03-fixture-token',
+      ),
+    );
+    final progress = <String>[];
+
+    final result = await adapter.rebuildFromHostSnapshot(
+      onProgress: (_, label) => progress.add(label),
+    );
+
+    expect(result.ok, isFalse);
+    expect(result.message,
+        'Host devices cannot rebuild from LAN Host snapshots. Use Transfer Host instead.');
+    expect(progress, isEmpty);
   });
 }
