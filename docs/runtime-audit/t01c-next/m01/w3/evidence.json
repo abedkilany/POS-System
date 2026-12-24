@@ -86,5 +86,12 @@
     "selector": "cheque amount is rounded and party linkage persists with pending state",
     "reason": "The test invokes AccountingService.createCheque with a positive received cheque amount and independently reads the SQLite cheque row, asserting direction, customer party type and identity, rounded amount 12.35, and pending status. This is scoped to the ACC-011 create-cheque successful path.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "ACC-011.cross_module",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cheque amount is rounded and party linkage persists with pending state",
+    "reason": "The test invokes AccountingService.createCheque and independently reads the persisted cheque's party_type and party_id as `customer` and `cust-1`. This directly observes the indexed cheque-to-party domain link and is scoped to ACC-011 cross-module linkage.",
+    "execution": "NOT_RUN"
   }
 ]
