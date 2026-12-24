@@ -1,0 +1,35 @@
+{
+  "index_type": "central ledger dispositions referenced by M02-W1",
+  "source": "docs/runtime-audit/t01c-next/requirements.csv",
+  "worker_acceptance_claims": 0,
+  "items": [
+    {
+      "requirement_id": "PRD-022.normal",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from active M02-W1 worker manifests after central acceptance."
+    },
+    {
+      "requirement_id": "PRD-022.calculation",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from active M02-W1 worker manifests after central acceptance."
+    },
+    {
+      "requirement_id": "PRD-022.physical_reads_writes",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from active M02-W1 worker manifests after central acceptance."
+    },
+    {
+      "requirement_id": "PRD-022.cross_module",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Removed from active M02-W1 worker manifests after central acceptance."
+    }
+  ]
+}
