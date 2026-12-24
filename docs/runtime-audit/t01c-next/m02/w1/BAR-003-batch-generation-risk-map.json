@@ -1,0 +1,50 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-BAR-003-batch-generation-risk-map",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "7e1c9d2af2cd2e9ead75e82255f1b4b06b97eb3d",
+  "bundle_summary": {
+    "component": "Generate missing product barcodes batch operation",
+    "bundle_size": 2,
+    "current_status_counts": {"MISSING": 2},
+    "evidence_update": "mapped existing generation gate source check and exact unverified batch risks",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "BAR-003.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_security_barcode_test.dart",
+        "selector": "missing barcode generation requires permission and confirmation before saving",
+        "line": 422,
+        "line_start": 422,
+        "line_end": 431
+      },
+      "source_reference": ["lib/features/barcode/barcode_labels_page.dart:138-159"],
+      "verification_logic": "The existing static source test checks permission and `_generating` guards, confirmation, missing-barcode selection, and the product update call. Source shows `_generateMissing` sets `_generating` before looping and awaits one product update at a time. The witness does not run overlapping triggers or observe the resulting product set.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No existing test establishes concurrent trigger behavior or barcode uniqueness when product rows change during the batch. Keep MISSING pending a direct overlapping-generation/mutation witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "BAR-003.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_security_barcode_test.dart",
+        "selector": "missing barcode generation requires permission and confirmation before saving",
+        "line": 422,
+        "line_start": 422,
+        "line_end": 431
+      },
+      "source_reference": ["lib/features/barcode/barcode_labels_page.dart:138-159"],
+      "verification_logic": "The existing static source test checks that eligible missing-barcode products are updated after confirmation. Source shows each product is saved separately in a sequential loop, but the test injects no save failure and independently reads no post-failure state.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No existing witness establishes rollback or a documented partial-result boundary when a later product save fails after earlier rows were updated. Keep MISSING pending injected mid-batch failure and independent state assertions.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
