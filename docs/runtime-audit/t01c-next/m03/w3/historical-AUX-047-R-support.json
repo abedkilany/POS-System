@@ -1,0 +1,33 @@
+{
+  "historical_id": "AUX-047.R",
+  "function_id": "AUX-047",
+  "worker_lane": "M03-W3",
+  "execution": "NOT_RUN",
+  "review_status": "SUPPORT_FOR_OWNER_AUTHORIZED_PARTIAL_ONLY",
+  "owner_disposition": "RESOLVED_PARTIAL_UNDER_APPROVED_OWNER_POLICY",
+  "owner_authorized_resolution": "PARTIAL — Individually reviewed AUX-047.R: the source route is a conversation create/reopen/rename/delete/retry; the historical field is retained OPEN where the source does not define its original mask contract or accepted same-operation recovery semantics. Current behavior is limited to the cited path; required behavior: For posted financial/inventory/business state, require appropriate compensation/recovery and preserved audit history; for draft/configuration/output routes, no independent Undo is required under the owner policy. Gap: add/repair the specifically applicable boundary scenario in T01c. The owner-approved evidence rule permits a scoped partial disposition and does not infer runtime correctness or absence outside this search.",
+  "owner_authorization_sources": [
+    "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/assistant/assistant_chat_history_dialog.dart#L100-L144",
+    "docs/runtime-audit/DECISIONS.md#owner-authorization-2026-01-08"
+  ],
+  "reviewed_scoped_witnesses": [
+    {
+      "requirement_ids": [
+        "AUX-047.normal",
+        "AUX-047.physical_reads_writes"
+      ],
+      "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "selector": "rename validates title boundaries and deletion removes scoped history",
+      "source_commit": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "supports": "Accepted static evidence that the owning history dialog renames a saved conversation, validates title boundaries, and removes the exact scoped history on delete."
+    },
+    {
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_atomicity_test.dart",
+      "selector": "M03 assistant history rename failure preserves the saved title",
+      "source_commit": "dc6ecc5c5ef33dc60a77cb5e868fa7b54dfb5379",
+      "review_status": "NOT_RUN_PENDING_INDEPENDENT_REVIEW",
+      "supports": "Adds a targeted failed-update case showing the exact stored title is preserved when SQLite rejects the rename write."
+    }
+  ],
+  "scope_limit": "The accepted witness covers rename/delete behavior; the additional failure case remains unexecuted and pending independent review. Neither establishes a defined same-operation undo or the original mask contract. Preserve the owner-authorized partial disposition and do not upgrade this historical cell."
+}
