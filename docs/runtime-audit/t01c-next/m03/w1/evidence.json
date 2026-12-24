@@ -290,9 +290,9 @@
     },
     {
       "requirement_id": "SYS-013.invalid_boundary",
-      "test_path": "test/runtime_audit_sync_settings_test.dart",
-      "selector": "LAN and Direct connect flows validate the pairing target and preserve the other active transport",
-      "reason": "Source assertion: _validateExpectedPairingTarget and _validateAgainstExistingClientIdentity are present on the connect flow. Static review candidate only; no execution was performed."
+      "test_path": "test/runtime_audit_direct_host_push_acceptance_test.dart",
+      "selector": "Direct Host rejects a client push claiming a foreign store (R44)",
+      "reason": "Submits a foreign store identity through Direct client push; asserts empty ACK, rejected change ID and no product mutation. Strong invalid-store boundary but is a Direct push endpoint rather than the LAN pairing UI. Architect review candidate; status remains PARTIAL and execution remains NOT_RUN."
     },
     {
       "requirement_id": "SYS-013.permissions",
@@ -326,9 +326,9 @@
     },
     {
       "requirement_id": "AUX-025.invalid_boundary",
-      "test_path": "test/runtime_audit_startup_background_test.dart",
-      "selector": "automatic Direct sync runs only for the selected Direct transport and never falls back to LAN",
-      "reason": "Source assertion: Direct controller exits when active transport is not direct and guards reentry with _running. Static review candidate only; no execution was performed."
+      "test_path": "test/sync_domain_isolation_test.dart",
+      "selector": "filters echoes and rejects stale or invalid drafts through a domain port",
+      "reason": "Behavior test sends echo/stale/invalid/accepted drafts and asserts only accepted is applied and verified. It covers service input filtering, but not automatic Direct controller triggering. Architect review candidate; status remains PARTIAL and execution remains NOT_RUN."
     },
     {
       "requirement_id": "AUX-069.failure_atomicity",
@@ -413,6 +413,18 @@
       "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
       "selector": "business reset clears business and queue state locally while retaining store profile",
       "reason": "Calls resetBusinessData twice with fresh authorization, checks the local business/queue/profile result, and reopens the store to verify the final persisted state. Direct operation and repeat-safety are asserted. Architect review candidate; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-025.physical_reads_writes",
+      "test_path": "test/runtime_audit_sync_entity_families_test.dart",
+      "selector": "AppStore remote transfer replay persists the received transfer row",
+      "reason": "Applies remote changes and reads transfer, batch and accounting rows directly from SQLite. Strong persistence candidate, but direct applyRemoteChanges is used rather than the automatic Direct controller. Architect review candidate; status remains PARTIAL and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-025.cross_module",
+      "test_path": "test/runtime_audit_sync_entity_families_test.dart",
+      "selector": "authoritative replay stores batch, transfer, and accounting delta rows",
+      "reason": "Applies one remote batch/transfer/accounting delta and checks independently persisted rows/references. Cross-module results are explicit; controller trigger remains outside this test. Architect review candidate; status remains PARTIAL and execution remains NOT_RUN."
     }
   ]
 }

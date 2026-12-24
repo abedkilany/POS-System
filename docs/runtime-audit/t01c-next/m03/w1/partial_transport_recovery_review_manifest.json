@@ -1,0 +1,225 @@
+{
+  "bundle_id": "M03-W1-distinct-partial-transport-recovery-06",
+  "lane": "M03-W1",
+  "base_commit": "0da2a6c7196881711bf589917e5467451e30e969",
+  "central_queue_head": "1d86160690afb51efd159a208cd4d78cb911003d",
+  "summary": {
+    "pairs": 9,
+    "partial": 9,
+    "historical_planning_links": 6,
+    "narrow_runtime_candidates": 3,
+    "accepted_by_worker": 0,
+    "status_changes_by_worker": 0,
+    "execution": "NOT_RUN",
+    "scope_limited_or_unsupported_candidates": 6
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-013.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R44-FOREIGN-STORE-PUSH"
+      ],
+      "existing_central_locator": null,
+      "witness": {
+        "test_path": "test/runtime_audit_direct_host_push_acceptance_test.dart",
+        "selector": "Direct Host rejects a client push claiming a foreign store (R44)",
+        "line_range": [
+          64,
+          121
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
+      "verification_logic": "Submits a foreign store identity through Direct client push; asserts empty ACK, rejected change ID and no product mutation. Strong invalid-store boundary but is a Direct push endpoint rather than the LAN pairing UI.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-026.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": false,
+      "historical_candidate_ids": [],
+      "existing_central_locator": {
+        "test_path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "line": "837",
+        "selector": "device lifecycle flags and wipe tokens remain isolated across owners and reopen"
+      },
+      "witness": {
+        "test_path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "selector": "device lifecycle flags and wipe tokens remain isolated across owners and reopen",
+        "line_range": [
+          837,
+          891
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340",
+      "verification_logic": "Checks per-device access state/tokens through SyncDeviceAccessStore and LanSyncService across reopen. Does not invoke _permanentDeleteDevice; retain PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-026.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": false,
+      "historical_candidate_ids": [],
+      "existing_central_locator": {
+        "test_path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "line": "1170",
+        "selector": "LAN wipe acknowledgments require the addressed device token and retain pending records"
+      },
+      "witness": {
+        "test_path": "test/runtime_audit_w20_host_device_behavior_test.dart",
+        "selector": "LAN wipe acknowledgments require the addressed device token and retain pending records",
+        "line_range": [
+          1170,
+          1240
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_monitoring.dart#L275-L340",
+      "verification_logic": "Exercises ACK target-token validation and pending records. No failure is injected into permanent-delete/revoke transition; retain PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Isolated LAN response and pending-record assertions show acknowledgement handling. They do not drive a concurrent revoke or permanent-delete transition, inject a failure after these commands have changed state, or verify client wipe completion.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SYS-033.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": false,
+      "historical_candidate_ids": [],
+      "existing_central_locator": {
+        "test_path": "test/runtime_audit_w17_drive_configuration_test.dart",
+        "line": "379",
+        "selector": "Drive download requires local authorization and maps a mock 404"
+      },
+      "witness": {
+        "test_path": "test/runtime_audit_w17_drive_configuration_test.dart",
+        "selector": "Drive download requires local authorization and maps a mock 404",
+        "line_range": [
+          379,
+          449
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup_widgets.dart#L608",
+      "verification_logic": "Exercises unauthorized access and a provider 404; it produces no successful backup artifact and therefore does not prove physical reads/writes.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Synthetic provider failures validate app-owned request/error handling. The asserted request and 404/503 responses establish no completed upload/download, durable restore, or provider data mutation.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-021.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R64-SUBSCRIBER-EDIT-ATOMICITY"
+      ],
+      "existing_central_locator": null,
+      "witness": {
+        "test_path": "test/runtime_audit_control_plane_subscriber_atomicity_test.mjs",
+        "selector": "subscriber edit failure does not leave only the account row updated (R64)",
+        "line_range": [
+          66,
+          108
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/admin/admin_subscribers_page_split_01.dart#L122-L357",
+      "verification_logic": "Stub records the app_accounts UPDATE before throwing on the later store UPDATE, then expects the recorder to be empty. No transaction rollback model exists in the stub; this candidate is internally inconsistent and cannot prove atomicity.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-025.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-533"
+      ],
+      "existing_central_locator": null,
+      "witness": {
+        "test_path": "test/sync_domain_isolation_test.dart",
+        "selector": "filters echoes and rejects stale or invalid drafts through a domain port",
+        "line_range": [
+          84,
+          99
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425",
+      "verification_logic": "Behavior test sends echo/stale/invalid/accepted drafts and asserts only accepted is applied and verified. It covers service input filtering, but not automatic Direct controller triggering.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-025.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R45-SYNC-ENTITY-FAMILIES"
+      ],
+      "existing_central_locator": null,
+      "witness": {
+        "test_path": "test/runtime_audit_sync_entity_families_test.dart",
+        "selector": "AppStore remote transfer replay persists the received transfer row",
+        "line_range": [
+          10,
+          135
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425",
+      "verification_logic": "Applies remote changes and reads transfer, batch and accounting rows directly from SQLite. Strong persistence candidate, but direct applyRemoteChanges is used rather than the automatic Direct controller.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-025.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R45-SYNC-ENTITY-FAMILIES"
+      ],
+      "existing_central_locator": null,
+      "witness": {
+        "test_path": "test/runtime_audit_sync_entity_families_test.dart",
+        "selector": "authoritative replay stores batch, transfer, and accounting delta rows",
+        "line_range": [
+          137,
+          263
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425",
+      "verification_logic": "Applies one remote batch/transfer/accounting delta and checks independently persisted rows/references. Cross-module results are explicit; controller trigger remains outside this test.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-025.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R45-SYNC-ENTITY-FAMILIES"
+      ],
+      "existing_central_locator": null,
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/sync_unified/unified_auto_sync_controller.dart#L408-L425",
+      "verification_logic": "No exact independent witness found in the reviewed candidate set; retain PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "scope": "Nine distinct residual partial axes in LAN/Direct sync and remote-state paths. This bundle excludes the six previously surfaced acceptance candidates and excludes the previously reviewed backup/recovery partials."
+}
