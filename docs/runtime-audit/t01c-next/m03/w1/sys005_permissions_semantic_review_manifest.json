@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-SYS-005-permissions-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "437949058f1f8b9fa311c3eb820d5e94b4b5279e",
+  "scope": "Independent semantic review of SYS-005 Direct business-recovery permissions. The current test checks route source for role-gate and operation dispatch; it is evaluated against the required restricted-actor behavior.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-005.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_recovery_maintenance_test.dart",
+        "selector": "Direct data recovery is permission-gated and distinct from identity recovery",
+        "line_range": [67, 90]
+      },
+      "source_reference": "lib/features/settings/settings_page_backup.dart#L197-L215; lib/features/settings/settings_page_backup.dart#L330-L435",
+      "verification_logic": "The declaration extracts recoverExistingStore, recoverStoreData and recoverStoreIdentity source and checks host identity branching, syncManage presence, and the Direct recovery call. It does not mount the route, act as a restricted principal, assert access denial, or compare local/remote side effects after denial.",
+      "proposed_status": "MISSING",
+      "blocker": "Source-text presence of a permission call is not a restricted-actor behavior assertion; no exact Direct recovery denial/access test is present. Keep MISSING for Architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
