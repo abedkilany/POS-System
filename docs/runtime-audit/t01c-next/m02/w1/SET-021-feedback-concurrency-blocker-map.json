@@ -1,0 +1,36 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SET-021-feedback-concurrency-blocker-map",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "7dc40c10ad89be64a167cf0df60149822ed938e3",
+  "bundle_summary": {
+    "component": "Settings barcode feedback forced playback concurrency",
+    "bundle_size": 1,
+    "current_status_counts": {"MISSING": 1},
+    "evidence_update": "linked existing single-invocation route witness and identified absent overlapping-call assertions",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "SET-021.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_barcode_feedback_route_test.dart",
+        "selector": "M02-W1 Settings device feedback control reaches barcode feedback service",
+        "line": 35,
+        "line_start": 35,
+        "line_end": 87
+      },
+      "source_reference": [
+        "lib/features/settings/settings_page_backup_widgets.dart:65-70",
+        "lib/core/services/barcode_feedback_service.dart:91-116"
+      ],
+      "verification_logic": "The existing widget witness taps the settings feedback button once and observes the service cooldown transition. The source route calls play(force: true); the service awaits the shared `_activePlayback` before stopping/configuring/starting a new playback. No existing assertion overlaps calls or observes ordering, dropped calls, or final playback output.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "Single-call route reachability plus a shared playback future do not establish the behavior of concurrent forced calls. Keep MISSING pending overlapping invocations with independent order/count/result assertions.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
