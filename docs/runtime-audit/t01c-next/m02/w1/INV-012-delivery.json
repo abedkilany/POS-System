@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 5
     },
-    "evidence_update": "both lane-local witnesses and all cited inventory/persistence implementations match the recorded M02-W1 base commit and current lane tree; axis-specific gaps remain",
+    "evidence_update": "Reviewed exact source ordering for creation concurrency and failure atomicity. Existing success/row witnesses remain partial; source-only race and split-state risks are unverified, NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -86,13 +86,11 @@
       "current_status": "PARTIAL",
       "witness": null,
       "source_reference": [
-        "lib/data/app_store_inventory.dart:16-64",
-        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
-        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
+        "lib/data/app_store_inventory.dart:16-64"
       ],
-      "verification_logic": "No scoped witness tests two overlapping createInventoryCountSession calls. The existing count concurrency test concerns concurrent approval/edit operations on an already-created session, so it is not mapped to this creation-axis key.",
+      "verification_logic": "No exact witness invokes two overlapping createInventoryCountSession calls. Static order: the active-session guard is at lines 21-24; the operation then awaits per-product SQLite snapshots at 33-39 and adds the new session only at 59, before persistence at 62. This leaves an interval in which two concurrent invocations can both pass the guard; this is a source-level race candidate only, not a verified duplicate outcome because execution remains NOT_RUN.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Source checks _activeInventoryCountSession before awaiting per-product SQLite stock reads and appends the session only after those awaits, so concurrent creates may pass the same guard. Keep concurrency unresolved.",
+      "blocker": "No overlapping-create witness. The source has no reservation/lock before awaiting stock reads, so concurrency behavior is unresolved; keep PARTIAL and do not claim duplicate creation as observed.",
       "execution": "NOT_RUN"
     },
     {
@@ -108,13 +106,12 @@
         ]
       },
       "source_reference": [
-        "lib/data/app_store_inventory.dart:16-64",
-        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-435",
-        "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-445"
+        "lib/data/app_store_inventory.dart:49-64",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:43-71"
       ],
-      "verification_logic": "The permission-denied path throws before any count row is written; the allowed path then creates and reads back its session and stock snapshot. This covers authorization refusal and successful persistence, not an injected failure during the durable write.",
+      "verification_logic": "Existing permission-refusal and successful-persistence witnesses cover only those outcomes. Static ordering shows `_inventoryCounts.add(session)` and dirty-row registration at lines 59-61 before awaited `_saveDirty` at 62; no witness injects persistence failure and compares in-memory session state, durable rows, and sync/dirty queues.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "No exact injected persistence-failure witness is present; keep the pair partial pending durable/in-memory rollback evidence.",
+      "blocker": "No persistence-failure injection. The source mutates the in-memory list before awaiting durable save; whether failure leaves a split state is unverified. Keep PARTIAL; no application change or test execution.",
       "execution": "NOT_RUN"
     }
   ]
