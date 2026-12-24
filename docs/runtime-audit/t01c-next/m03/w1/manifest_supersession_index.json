@@ -5,7 +5,7 @@
   "selection_rule": "For repeated references, canonical points to the most recently committed W1 manifest. The current_central_dispositions section records current accepted states from the central queue even when a key occurs in only one worker manifest. Older duplicate references are retained for history and navigation only.",
   "summary": {
     "duplicate_requirement_ids": 79,
-    "references_across_duplicates": 188,
+    "references_across_duplicates": 196,
     "centrally_accepted_manifest_ids": 59,
     "execution": "NOT_RUN"
   },
@@ -430,10 +430,11 @@
       "lane_assignment": "M03-W1",
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
-      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
-      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_manifest": "aux012_host_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "6affc9248310771b1c91e923fa5b47399b481abb",
       "superseded_manifests": [
-        "durable_state_lifecycle_manifest.json"
+        "durable_state_lifecycle_manifest.json",
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
@@ -441,10 +442,11 @@
       "lane_assignment": "M03-W1",
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
-      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
-      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_manifest": "aux012_host_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "6affc9248310771b1c91e923fa5b47399b481abb",
       "superseded_manifests": [
-        "durable_state_lifecycle_manifest.json"
+        "durable_state_lifecycle_manifest.json",
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
@@ -452,10 +454,11 @@
       "lane_assignment": "M03-W1",
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
-      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
-      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_manifest": "aux012_host_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "6affc9248310771b1c91e923fa5b47399b481abb",
       "superseded_manifests": [
-        "durable_state_lifecycle_manifest.json"
+        "durable_state_lifecycle_manifest.json",
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
@@ -475,10 +478,11 @@
       "lane_assignment": "M03-W1",
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
-      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
-      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_manifest": "aux012_host_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "6affc9248310771b1c91e923fa5b47399b481abb",
       "superseded_manifests": [
-        "durable_state_lifecycle_manifest.json"
+        "durable_state_lifecycle_manifest.json",
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
@@ -486,10 +490,11 @@
       "lane_assignment": "M03-W1",
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
-      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
-      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_manifest": "aux012_host_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "6affc9248310771b1c91e923fa5b47399b481abb",
       "superseded_manifests": [
-        "durable_state_lifecycle_manifest.json"
+        "durable_state_lifecycle_manifest.json",
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
@@ -497,10 +502,11 @@
       "lane_assignment": "M03-W1",
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
-      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
-      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_manifest": "aux012_host_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "6affc9248310771b1c91e923fa5b47399b481abb",
       "superseded_manifests": [
-        "durable_state_lifecycle_manifest.json"
+        "durable_state_lifecycle_manifest.json",
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
@@ -508,10 +514,11 @@
       "lane_assignment": "M03-W1",
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
-      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
-      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_manifest": "aux012_host_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "6affc9248310771b1c91e923fa5b47399b481abb",
       "superseded_manifests": [
-        "durable_state_lifecycle_manifest.json"
+        "durable_state_lifecycle_manifest.json",
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
@@ -519,10 +526,11 @@
       "lane_assignment": "M03-W1",
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
-      "canonical_manifest": "file_artifact_lifecycle_manifest.json",
-      "canonical_manifest_commit": "e58c82c20600027822c46778937dbf1395f7c634",
+      "canonical_manifest": "aux012_host_backup_open_axes_manifest.json",
+      "canonical_manifest_commit": "6affc9248310771b1c91e923fa5b47399b481abb",
       "superseded_manifests": [
-        "durable_state_lifecycle_manifest.json"
+        "durable_state_lifecycle_manifest.json",
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
