@@ -442,6 +442,14 @@
       "line": 92,
       "reason": "Uses an empty business-data fixture and independently asserts zero sales, purchases, expenses, profit and cash totals from the operational summary before printing the named report PDF; the empty boundary still produces a valid report output.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.calculation",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+      "selector": "operational summary print carries fixture-derived sale and profit totals",
+      "line": 154,
+      "reason": "Builds a five-unit purchase at 4 and a two-unit sale at 10, independently checks operational summary month purchases 20, month/today sales 20 and ledger-derived net profit 12, then drives ReportsPage print and observes its PDF output.",
+      "execution": "NOT_RUN"
     }
   ]
 }

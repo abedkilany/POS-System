@@ -15,6 +15,8 @@ import 'package:ventio/features/reports/reports_page.dart';
 import 'package:ventio/features/reports/reports_snapshot_service.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
+import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/sale_item.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
 // printing 5.15.0 does not export PrintingPlatform. This local subclass stays
@@ -148,4 +150,95 @@ void main() {
       expect(find.text(tr.text('no_access_reports')), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'operational summary print carries fixture-derived sale and profit totals',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        const productId = 'm01-w1-operational-report-product';
+        await ready.catalog.addOrUpdateProduct(
+          support.phase5Product(
+            id: productId,
+            code: 'M01-W1-OP-REPORT',
+            name: 'M01 W1 report product',
+            stock: 0,
+            price: 10,
+            cost: 4,
+          ),
+        );
+        await ready.commerce.createPurchase(
+          supplierId: 'm01-w1-operational-report-supplier',
+          supplierName: 'M01 W1 report supplier',
+          receiveNow: true,
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <PurchaseItem>[
+            PurchaseItem(
+              productId: productId,
+              productName: 'M01 W1 report product',
+              quantity: 5,
+              unitCost: 4,
+            ),
+          ],
+        );
+        final sale = await ready.commerce.createSale(
+          customerId: 'm01-w1-operational-report-customer',
+          customerName: 'M01 W1 report customer',
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <SaleItem>[
+            SaleItem(
+              productId: productId,
+              productName: 'M01 W1 report product',
+              quantity: 2,
+              unitPrice: 10,
+            ),
+          ],
+        );
+        await _setReportActor(ready, allowed: true);
+        return (store: ready, saleDate: sale.date);
+      });
+      final setup = store!;
+      final summary = await tester.runAsync(() =>
+          const ReportsSnapshotService().summaryFor(
+            setup.store,
+            now: setup.saleDate.toLocal(),
+          ));
+      expect(summary?['todaySales'], 20);
+      expect(summary?['monthSales'], 20);
+      expect(summary?['monthPurchases'], 20);
+      expect(summary?['netProfit'], 12);
+      final topProducts = summary?['topProductLines'] as List<Object?>;
+      expect(topProducts.single, <String, Object?>{
+        'key': 'M01 W1 report product',
+        'value': 2.0,
+      });
+
+      final observer = _CapturedPrint();
+      final previousPlatform = PrintingPlatform.instance;
+      PrintingPlatform.instance = _PrintOutputObserver(observer);
+      addTearDown(() => PrintingPlatform.instance = previousPlatform);
+      await _mountReportPage(tester, setup.store);
+      final tr = AppLocalizations.of(tester.element(find.byType(ReportsPage)));
+      final print = find.ancestor(
+        of: find.text(tr.text('print')),
+        matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+      );
+      expect(print, findsOneWidget);
+      final bytes = await tester.runAsync(() async {
+        await tester.tap(print);
+        return observer.bytes.future.timeout(const Duration(seconds: 10));
+      });
+      await tester.pumpAndSettle();
+      expect(observer.name, tr.text('reports'));
+      expect(bytes, isNotNull);
+      expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
+    },
+  );
+
 }
