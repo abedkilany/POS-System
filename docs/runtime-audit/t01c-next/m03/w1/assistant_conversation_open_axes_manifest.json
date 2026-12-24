@@ -1,0 +1,48 @@
+{
+  "bundle_id": "M03-W1-assistant-conversation-open-axes-02",
+  "lane": "M03-W1",
+  "base_commit": "c759783",
+  "central_queue_head": "2b0b41588f34dca8dcd1d662db34174780a364c9",
+  "scope": "AUX-006 retry and failure-atomicity rows currently assigned to M03-W1. Existing history-service behavioral tests are mapped exactly; the indexed assistant chat parent route is not driven, so both rows remain MISSING.",
+  "summary": {
+    "pairs": 2,
+    "missing": 2,
+    "candidate_behavioral_witnesses_mapped": 2,
+    "axes_proved": 0,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-006.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+        "selector": "failed exchange retry reuses its row and preserves the original question",
+        "line_range": [243, 292]
+      },
+      "source_reference": "lib/features/assistant/assistant_chat_page_split_02.dart#L101-L245; lib/features/assistant/assistant_chat_history_store.dart",
+      "verification_logic": "The behavioral test creates and fails an exchange, reloads it, reopens the SQLite file, checks an unknown exchange retry returns null, then retries the original exchange and asserts the returned exchangeId matches the original before completing it. This proves history-service retry identity for an existing failed exchange. It does not invoke the indexed parent chat start/reopen route or assert replay side effects from that route.",
+      "proposed_status": "MISSING",
+      "blocker": "Direct history-store calls do not establish idempotency of the indexed assistant chat route; no route-level replay/cardinality assertion located.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-006.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+        "selector": "retry restores failed exchange state when conversation touch fails",
+        "line_range": [392, 424]
+      },
+      "source_reference": "lib/features/assistant/assistant_chat_page_split_02.dart#L101-L245; lib/features/assistant/assistant_chat_history_store.dart",
+      "verification_logic": "The behavioral test injects a SQLite trigger that aborts the conversation-touch update, expects retryExchange to throw, then independently reads the exchange row and verifies its original assistant content and failed status remain. This is scoped service-level failure evidence. It does not drive the indexed UI route or compare its visible/history/queue effects.",
+      "proposed_status": "MISSING",
+      "blocker": "The injected failure and invariant assertions apply to history-store retry, not the indexed parent chat route's end-to-end effects.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
