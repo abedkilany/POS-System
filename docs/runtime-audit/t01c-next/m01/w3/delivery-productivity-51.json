@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "20e30e7",
+  "scope": "PUR-005 purchase receiving remaining axes source and owner-lane witness review",
+  "bundle_summary": {
+    "keys": 7,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-005.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_methods_01.dart:640-690; lib/data/app_store_purchases_receipt.dart:4-80,95-201,276-367",
+      "verification_logic": "The receipt API checks the purchase ID, throws for missing rows, and returns early for received/cancelled purchases; the UI may prompt for expiry batches before invoking it. No lane-owned test drives these invalid/repeated terminal inputs and asserts relevant state invariants.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact owner-lane behavioral witness for invalid purchase receipt states.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-005.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_methods_01.dart:640-690; lib/data/app_store_purchases_receipt.dart:4-80,95-201,276-367",
+      "verification_logic": "Receipt preparation computes received quantity/unit cost and planned initial payment, then the service applies purchase, inventory and optional accounting writes. No lane-owned test independently derives expected receipt amounts, tax, stock quantity/cost and payment ledger values for this operation.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No fixture-derived calculation witness for the indexed receipt path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-005.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_methods_01.dart:640-690; lib/data/app_store_purchases_receipt.dart:4-80,95-201,276-367",
+      "verification_logic": "The service derives a posting identity from purchase ID/version and returns early if purchase is already received; no lane-owned test replays receivePurchase on the same purchase and asserts final row, stock movements, journal, payment and sync-event cardinalities.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No same-intent replay witness for purchase receiving.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-005.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_methods_01.dart:640-690; lib/data/app_store_purchases_receipt.dart:4-80,95-201,276-367",
+      "verification_logic": "The service prepares a receipt plan and performs database transaction work for the receipt; no lane-owned witness overlaps receipt operations for the same or distinct purchases and checks durable inventory/accounting invariants.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No overlapping purchase-receipt witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-005.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_methods_01.dart:640-690; lib/data/app_store_purchases_receipt.dart:4-80,95-201,276-367",
+      "verification_logic": "The indexed operation receives a draft purchase and writes receipt/inventory/accounting effects. The source references a separate purchase reversal implementation, but no lane-owned test proves the receipt\u2019s reverse path restores all effects and preserves history.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No matching receive-then-reverse witness; do not infer from separate reversal source.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-005.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_methods_01.dart:640-690; lib/data/app_store_purchases_receipt.dart:4-80,95-201,276-367",
+      "verification_logic": "The service saves purchase, products, stock movements, account transactions and sync state. No lane-owned test closes/reopens SQLite after receipt and independently re-observes the same purchase, stock, ledger and sync state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No SQLite restart witness for the receipt operation.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-005.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_methods_01.dart:640-690; lib/data/app_store_purchases_receipt.dart:4-80,95-201,276-367",
+      "verification_logic": "The service records a purchase receive change and calls _saveDirty with sync enabled. No lane-owned test observes a sync event containing the received purchase identity/status after the exact receive action.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact receive-specific sync artifact witness.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
