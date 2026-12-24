@@ -44153,6 +44153,81 @@
       "line": 653,
       "end_line": 746,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "0311b792d312be3f4d3bb9a3a722d5aef055320c",
+      "requirement_id": "PRD-022.normal",
+      "witness_ref": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+      "reason": "The CommerceDomainPort test creates receipts from two suppliers and observes both in purchasePriceHistoryForProduct and supplierPriceComparisonForProduct with their exact IDs and unit costs. The index identifies this as a domain capability rather than a UI function, so the direct domain path is the owning operation.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 362,
+      "end_line": 450,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "0311b792d312be3f4d3bb9a3a722d5aef055320c",
+      "requirement_id": "PRD-022.calculation",
+      "witness_ref": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+      "reason": "The fixture assigns unit costs 8 and 3 to two supplier receipts; supplierPriceComparisonForProduct returns the exact independent expected order [3, 8] and preserves each supplier identity.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 362,
+      "end_line": 450,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "0311b792d312be3f4d3bb9a3a722d5aef055320c",
+      "requirement_id": "PRD-022.physical_reads_writes",
+      "witness_ref": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+      "reason": "After both receipts, the test independently SELECTs supplier_id and unit_cost from SQLite purchases joined to purchase_items, asserts exactly the two expected durable lines and costs, then reads the domain history projection. This directly verifies persisted source records and the matching read path.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 362,
+      "end_line": 450,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "0311b792d312be3f4d3bb9a3a722d5aef055320c",
+      "requirement_id": "PRD-022.cross_module",
+      "witness_ref": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+      "reason": "The test drives supplier purchase creation, independently confirms the persisted purchase/item lines, then reads those supplier costs through the purchase history and comparison capability. The source-to-insight consumer values and identities match.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 362,
+      "end_line": 450,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "72d5c2233f6cb3e11edbc0ea9abd7c11ece3617a",
+      "requirement_id": "BAR-003.cross_module",
+      "witness_ref": "620119fe8537f593e0114be9d721182b243aec1d",
+      "test_path": "test/runtime_audit_w10_barcode_test.dart",
+      "selector": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+      "reason": "The indexed BarcodeLabelsPage flow generates and persists a missing barcode, then the sale barcode lookup resolves that exact generated value to the same product; replay preserves it and AppStore reinitialization retains it. This directly proves the named receiving sales lookup axis.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 78,
+      "end_line": 122,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -73974,6 +74049,101 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 653,
         "end_line": 746,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-022.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The CommerceDomainPort test creates receipts from two suppliers and observes both in purchasePriceHistoryForProduct and supplierPriceComparisonForProduct with their exact IDs and unit costs. The index identifies this as a domain capability rather than a UI function, so the direct domain path is the owning operation.",
+      "case": {
+        "manager": "M02",
+        "head": "0311b792d312be3f4d3bb9a3a722d5aef055320c",
+        "requirement_id": "PRD-022.normal",
+        "witness_ref": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+        "reason": "The CommerceDomainPort test creates receipts from two suppliers and observes both in purchasePriceHistoryForProduct and supplierPriceComparisonForProduct with their exact IDs and unit costs. The index identifies this as a domain capability rather than a UI function, so the direct domain path is the owning operation.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 362,
+        "end_line": 450,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-022.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The fixture assigns unit costs 8 and 3 to two supplier receipts; supplierPriceComparisonForProduct returns the exact independent expected order [3, 8] and preserves each supplier identity.",
+      "case": {
+        "manager": "M02",
+        "head": "0311b792d312be3f4d3bb9a3a722d5aef055320c",
+        "requirement_id": "PRD-022.calculation",
+        "witness_ref": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+        "reason": "The fixture assigns unit costs 8 and 3 to two supplier receipts; supplierPriceComparisonForProduct returns the exact independent expected order [3, 8] and preserves each supplier identity.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 362,
+        "end_line": 450,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-022.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After both receipts, the test independently SELECTs supplier_id and unit_cost from SQLite purchases joined to purchase_items, asserts exactly the two expected durable lines and costs, then reads the domain history projection. This directly verifies persisted source records and the matching read path.",
+      "case": {
+        "manager": "M02",
+        "head": "0311b792d312be3f4d3bb9a3a722d5aef055320c",
+        "requirement_id": "PRD-022.physical_reads_writes",
+        "witness_ref": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+        "reason": "After both receipts, the test independently SELECTs supplier_id and unit_cost from SQLite purchases joined to purchase_items, asserts exactly the two expected durable lines and costs, then reads the domain history projection. This directly verifies persisted source records and the matching read path.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 362,
+        "end_line": 450,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-022.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test drives supplier purchase creation, independently confirms the persisted purchase/item lines, then reads those supplier costs through the purchase history and comparison capability. The source-to-insight consumer values and identities match.",
+      "case": {
+        "manager": "M02",
+        "head": "0311b792d312be3f4d3bb9a3a722d5aef055320c",
+        "requirement_id": "PRD-022.cross_module",
+        "witness_ref": "70c7b439ba9f05112b4518e02b6361c67fc65f43",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "purchase price history lists supplier receipts and comparison sorts supplier costs",
+        "reason": "The test drives supplier purchase creation, independently confirms the persisted purchase/item lines, then reads those supplier costs through the purchase history and comparison capability. The source-to-insight consumer values and identities match.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 362,
+        "end_line": 450,
+        "execution": "NOT_RUN"
+      }
+    },
+    "BAR-003.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The indexed BarcodeLabelsPage flow generates and persists a missing barcode, then the sale barcode lookup resolves that exact generated value to the same product; replay preserves it and AppStore reinitialization retains it. This directly proves the named receiving sales lookup axis.",
+      "case": {
+        "manager": "M02",
+        "head": "72d5c2233f6cb3e11edbc0ea9abd7c11ece3617a",
+        "requirement_id": "BAR-003.cross_module",
+        "witness_ref": "620119fe8537f593e0114be9d721182b243aec1d",
+        "test_path": "test/runtime_audit_w10_barcode_test.dart",
+        "selector": "confirmed missing-barcode generation changes only eligible products and stores a valid check digit",
+        "reason": "The indexed BarcodeLabelsPage flow generates and persists a missing barcode, then the sale barcode lookup resolves that exact generated value to the same product; replay preserves it and AppStore reinitialization retains it. This directly proves the named receiving sales lookup axis.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 78,
+        "end_line": 122,
         "execution": "NOT_RUN"
       }
     }
