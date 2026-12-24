@@ -274,6 +274,38 @@
       "line": 168,
       "reason": "Drives the quotation page Print action through SimpleReportPdfService to the PrintingPlatform layout boundary and asserts the output title contains the persisted quotation number and the callback returns a complete PDF document.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-012.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+      "selector": "sales viewer can search and inspect persisted invoice history",
+      "line": 66,
+      "reason": "Creates a posted fixture sale, then opens Recent invoices through SalesPage as a sales-view actor, expands the exact invoice, and observes its customer and item detail. This covers the indexed invoice history/detail path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-012.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+      "selector": "sales viewer can search and inspect persisted invoice history",
+      "line": 162,
+      "reason": "Searches the invoice history for a unique unmatched identifier after a valid invoice has loaded and asserts the panel transitions to its no-sales state without a UI exception. This is scoped to the unmatched-query boundary.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-012.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+      "selector": "sales viewer can search and inspect persisted invoice history",
+      "line": 144,
+      "reason": "Applies only sales.view to the actor, asserts canViewSales true and canSell false, and verifies the Recent invoices action remains enabled and opens the read-only invoice history path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-012.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_invoice_history_test.dart",
+      "selector": "sales viewer can search and inspect persisted invoice history",
+      "line": 116,
+      "reason": "Independently reads the exact persisted sales header and sale_items fields, then confirms the invoice detail path displays that item and compares SQLite counts for sales, sale_items, stock_movements and sync_events before and after the history read; no durable write is expected.",
+      "execution": "NOT_RUN"
     }
   ]
 }
