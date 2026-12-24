@@ -197,6 +197,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
       "selector": "main shell refresh reloads externally changed store data",
       "reason": "The test writes a known product value to the fixture SQLite table, invokes the owning refresh action, and independently queries the exact persisted product row alongside the refreshed AppStore catalog value. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-055.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+      "selector": "products viewer can refresh changed store data",
+      "reason": "The test applies a session with products.view only, then invokes the MainShell refresh action and verifies the refreshed product is visible in the mounted catalog. It witnesses the restricted read-only actor's authorized refresh path; execution remains NOT_RUN."
     }
   ]
 }
