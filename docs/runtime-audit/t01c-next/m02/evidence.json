@@ -613,6 +613,18 @@
       "reason": "Replays the same unit item under its stable ID, reads SQLite-backed catalog state to verify exactly one row retains the requested ID/name/code and checks the complete create-then-update sync event sequence."
     },
     {
+      "requirement_id": "SET-003.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart",
+      "selector": "M02-W1 blank branch name leaves Settings profile unchanged",
+      "reason": "Drives the actual Add Branch dialog with a blank name, verifies the dialog remains open, and compares both cached branches and the persisted store profile with their pre-attempt snapshots."
+    },
+    {
+      "requirement_id": "SET-003.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart",
+      "selector": "M02-W1 Settings branch create reaches profile and sync payload",
+      "reason": "Creates a branch through the Settings UI and verifies the same name/code in cached StoreProfile, persisted profile JSON, and the store-profile sync payload."
+    },
+    {
       "requirement_id": "MFG-013.permissions",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_order_detail_test.dart",
       "selector": "AUD-T01C-M02-W1-MFG-013 order details are gated by manufacturing access",
