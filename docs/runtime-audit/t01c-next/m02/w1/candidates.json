@@ -341,6 +341,17 @@
         "lib/data/app_store_pricing_costing.dart:520-539",
         "lib/core/storage/sqlite/business_sqlite_store.dart:331-343"
       ]
+    },
+    {
+      "requirement_id": "PRD-016.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_failure_test.dart",
+      "selector": "M02-W1 failed override write exposes cache before durable row",
+      "reason": "Injects SQLite failure at product_price_overrides insertion and documents the scoped failure state: setter rejects with storage error, but cache has the attempted LBP override while SQLite has no matching durable row. This is a partial failure witness, not an atomic-success claim.",
+      "source_refs": [
+        "lib/data/app_store_pricing_costing.dart:520-553",
+        "lib/core/storage/sqlite/business_sqlite_store_impl.dart:150-190"
+      ],
+      "status": "NOT_RUN_PARTIAL_CANDIDATE"
     }
   ],
   "blocked": [
