@@ -1,0 +1,35 @@
+{
+    "bundle_id": "M03-W1-AUX-051-cross-module-semantic-review-01",
+    "lane": "M03-W1",
+    "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
+    "scope": "Independent semantic review of the current Assistant PDF report export witness against the cross-module requirement.",
+    "summary": {
+        "pairs": 1,
+        "partial": 1,
+        "review_proposal": "REVIEW_CANDIDATE",
+        "accepted_by_worker": 0,
+        "central_status_changes": 0,
+        "execution": "NOT_RUN"
+    },
+    "pairs": [
+        {
+            "requirement_id": "AUX-051.cross_module",
+            "axis": "cross_module",
+            "current_status": "PARTIAL",
+            "review_proposal": "REVIEW_CANDIDATE",
+            "witness": {
+                "test_path": "test/runtime_audit_w21_assistant_exports_behavior_test.dart",
+                "selector": "PDF report export writes a PDF file to the chosen temp path",
+                "line_range": [
+                    122,
+                    132
+                ]
+            },
+            "source_reference": "lib/features/assistant/assistant_chat_page_split_02.dart#L498-L520",
+            "verification_logic": "The test creates an AssistantChatTurn fixture containing a sales_summary report, calls AssistantReportExportService.exportPdf directly through _exportPdf, then asserts one picker save request, file existence, size greater than 1000 bytes, and the %PDF- header. The owning assistant page handler separately calls the service with localized labels and report names and displays a saved message, but this test does not mount or invoke that route and does not inspect decoded PDF content for the fixture values or parity with the assistant report. The Excel test in the same file does inspect report fields, but it invokes exportExcel and therefore does not establish PDF content.",
+            "proposed_status": "PARTIAL",
+            "blocker": "Current PDF assertion proves service-level file production and framing only. It does not prove the assistant route-to-export integration or report-derived PDF content; retain PARTIAL pending a PDF content oracle or route-level assertion.",
+            "execution": "NOT_RUN"
+        }
+    ]
+}
