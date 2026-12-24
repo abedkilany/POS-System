@@ -159,5 +159,12 @@
     "selector": "committed cash location mutation enters the accounting sync payload",
     "reason": "The witness creates a cash location through AccountingService while the app-shell accounting mutation callback is connected to AppStore.sync.recordPhase8AccountingMutationForSync. After awaiting the callback, it reads the persisted cash_accounting_delta event and verifies that the exact new cash-location ID and code are present in its cashLocations collection. This proves the mutation reaches its local sync artifact; it makes no claim of remote acceptance or execution.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "ACC-011.failure_atomicity",
+    "test_path": "test/runtime_audit_t01c_m01_w3_cheque_audit_failure_test.dart",
+    "selector": "cheque remains persisted when its audit insert fails",
+    "reason": "The witness injects a SQLite abort at the create_cheque audit-log insert, after AccountingService.createCheque has completed its cheque INSERT. The call throws, the cheque row remains persisted, and no matching audit row exists. This is explicit negative evidence that the current sequence is not failure-atomic; it does not satisfy the required atomicity and must remain PARTIAL/open until implementation or an authorized contract change resolves it. Execution is NOT_RUN.",
+    "execution": "NOT_RUN"
   }
 ]
