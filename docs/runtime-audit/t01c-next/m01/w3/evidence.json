@@ -107,5 +107,13 @@
     "selector": "cash location opening amount and payment account persist with linked accounts",
     "reason": "The test posts an opening balance for one cash location, retries the same location and amount, and expects the duplicate to be rejected. Independent SQLite reads confirm the location balance remains 25.35 and only one two-line opening-balance journal remains for the location-specific reference.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "PUR-013.permissions",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase history denies a user without view permission",
+    "line": 1019,
+    "reason": "The test creates a real draft purchase as the owner, then logs in as a user with an empty purchase-view role and opens PurchasesPage. It asserts the no-access state is shown and the persisted purchase number is not displayed, directly covering the restricted history route.",
+    "execution": "NOT_RUN"
   }
 ]
