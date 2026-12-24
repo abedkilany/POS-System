@@ -95,6 +95,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
       "selector": "maintenance viewer cannot open technical diagnostics",
       "reason": "The restricted maintenance.view session cannot activate the parent Diagnostics route, which contains the Save startup timing report action. This witnesses that a viewer lacking maintenance management permission cannot reach the indexed report-save UI; no report save was attempted and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-031.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
+      "selector": "Google Drive backup settings require an authorized backup section",
+      "reason": "The source-contract witness proves the Google Drive settings card, including its disconnect control, is rendered only inside the backup section guarded by backupExport, backupRestore, or backupManage. A session without those grants cannot reach the indexed disconnect action; runtime execution remains NOT_RUN."
     }
   ]
 }
