@@ -1,0 +1,37 @@
+{
+  "bundle_id": "M03-W1-SYS-013-invalid-boundary-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of the open SYS-013 invalid-boundary path. Pairing and Direct host boundary candidates are mapped to the actual LAN/Direct connect route and kept distinct.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-013.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/unified_pairing_lifecycle_test.dart",
+        "selector": "validates same-store pairing claims consistently",
+        "line_range": [8, 43]
+      },
+      "additional_candidate": {
+        "test_path": "test/runtime_audit_direct_host_push_acceptance_test.dart",
+        "selector": "Direct Host rejects a client push claiming a foreign store (R44)",
+        "line_range": [64, 114]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_connect_dialog.dart#L164-L181; lib/features/settings/settings_page_sync_pairing_actions.dart#L420-L448",
+      "verification_logic": "The first behavioral test passes same-store and foreign-store payloads directly to UnifiedPairingLifecycle.validateSameStoreClaim and asserts null/error results. The second drives a foreign-store Direct client push to DirectHostSyncEndpoint and checks rejection/no product mutation. The indexed SYS-013 operation is the LAN/Direct connect dialog: its route calls claimPairingCode and then _validateExpectedPairingTarget/_validateAgainstExistingClientIdentity. Neither candidate invokes that connect route or checks its target-mismatch outcome and preserved identity/transport state.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Boundary candidates exercise the pairing helper and Direct Host push endpoint, not the indexed connect/pair route; no route-level invalid claim result/invariant assertion found. Keep PARTIAL.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
