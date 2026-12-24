@@ -10,7 +10,7 @@
       "PARTIAL": 1,
       "MISSING": 6
     },
-    "evidence_added": "one scoped service-to-local witness; test and implementation sources match current W1; accepted keys centrally removed",
+    "evidence_added": "Exact mock registration\u2192direct local owner provisioning witness reviewed; normal remains PARTIAL, six other axes have no scoped witness. NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -40,7 +40,9 @@
         ],
         "assertion_lines": [
           48,
-          76
+          76,
+          78,
+          87
         ]
       },
       "source_reference": [
@@ -50,9 +52,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "The mocked registration service returns a successful account/store/branch result; the local owner provisioning operation consumes that exact response and creates an owner whose credentials can be used to sign in, while activation is explicitly disabled before login. This covers component transitions, not the LoginGate registration UI.",
+      "verification_logic": "Mocked AccountAuthService registration asserts the normalized request (48-61); its response is passed to recoverOnlineStoreOwnerIdentity with activateUser=false (63-70). The test reads the resulting identity/localOnly/no-active-session state, then logs in and independently reads the SQLite owner row/hash (71-87). This is direct service-to-AppStore composition, not the LoginGate form/handler or real remote policy.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness test introduced at cff9002 and all cited implementation files match their recorded W1 revisions and the current W1 tree. It composes the registration service and AppStore recovery directly; the actual LoginGate registration handler, cache transition, and remote service policy remain unexecuted/uncovered. Keep PARTIAL.",
+      "blocker": "Keep PARTIAL: exact successful service/local provisioning transition is covered, while user-facing LoginGate interaction, cache transition, and live remote service policy are not.",
       "execution": "NOT_RUN"
     },
     {
@@ -67,9 +69,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No exact axis-specific witness is linked for this requirement. Existing source references establish applicability only; execution remains NOT_RUN.",
+      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact behavioral witness for this axis in the current selected evidence bundle.",
+      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
       "execution": "NOT_RUN"
     },
     {
@@ -84,9 +86,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No exact axis-specific witness is linked for this requirement. Existing source references establish applicability only; execution remains NOT_RUN.",
+      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact behavioral witness for this axis in the current selected evidence bundle.",
+      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
       "execution": "NOT_RUN"
     },
     {
@@ -101,9 +103,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No exact axis-specific witness is linked for this requirement. Existing source references establish applicability only; execution remains NOT_RUN.",
+      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact behavioral witness for this axis in the current selected evidence bundle.",
+      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
       "execution": "NOT_RUN"
     },
     {
@@ -118,9 +120,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No exact axis-specific witness is linked for this requirement. Existing source references establish applicability only; execution remains NOT_RUN.",
+      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact behavioral witness for this axis in the current selected evidence bundle.",
+      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
       "execution": "NOT_RUN"
     },
     {
@@ -135,9 +137,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No exact axis-specific witness is linked for this requirement. Existing source references establish applicability only; execution remains NOT_RUN.",
+      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact behavioral witness for this axis in the current selected evidence bundle.",
+      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
       "execution": "NOT_RUN"
     },
     {
@@ -152,9 +154,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No exact axis-specific witness is linked for this requirement. Existing source references establish applicability only; execution remains NOT_RUN.",
+      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact behavioral witness for this axis in the current selected evidence bundle.",
+      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
       "execution": "NOT_RUN"
     }
   ]
