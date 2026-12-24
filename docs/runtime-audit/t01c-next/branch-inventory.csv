@@ -30,15 +30,15 @@ audit/t01c/m03/w23,e9e31f637269eea4b04c181827812cebc61d0a51,original-T01c,origin
 audit/t01c/m03/w24,278c1817e2d00c033791f2012d8916238db357e2,original-T01c,original worker,frozen legacy checkpoint; session ended
 audit/t01c/next/architect-delivery,CURRENT HANDOVER HEAD (see final report),current-next,architect,this inventory is committed at this branch HEAD
 audit/t01c/next/m01/integration,beb5efd7140c6a46b83bfaec94a0fac63dced8f7,current-next,manager integration,published checkpoint; manager session ended
-audit/t01c/next/m01/w1,1a71d14a03ed4677316f156503085fafc7840484,current-next,worker lane,published [skip ci] witness checkpoint; continuation active
+audit/t01c/next/m01/w1,e1d0794faff75003872880f07c83432075b985d,current-next,worker lane,published [skip ci] witness checkpoint; continuation active
 audit/t01c/next/m01/w2,5035bec549a6e298826db51e2c3aeb329a0d956c,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/next/m01/w3,7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/next/m02/integration,34284ad55ac0aa5ae508ea1730bae77930c98a6e,current-next,manager integration,published checkpoint; manager session ended
-audit/t01c/next/m02/w1,46cbafdd33c9b49d7e5959467f04c96afdcc7611,current-next,worker lane,published [skip ci] witness checkpoint; continuation active
+audit/t01c/next/m02/w1,5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9,current-next,worker lane,published [skip ci] witness checkpoint; continuation active
 audit/t01c/next/m02/w2,161369537e134cf0dd5ac242b40b04ef81fd8658,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/next/m02/w3,06509aeca1e1725ef71f36c1f4d1228ec439d30f,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/next/m03/integration,0b06fe65a98cacf3655322107dd71ae35c5c075b,current-next,manager integration,published checkpoint; manager session ended
-audit/t01c/next/m03/w1,1207dd1ade25bbac03e1d4875fb5a0155f0077d0,current-next,worker lane,published [skip ci] witness checkpoint; continuation active
+audit/t01c/next/m03/w1,356250832d58ba7af5da5c5ba68ca8bcb5f84b98,current-next,worker lane,published [skip ci] witness checkpoint; continuation active
 audit/t01c/next/m03/w2,804aa232fe46e14043c2e6f044dd986147fe75e7,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/next/m03/w3,c78a70aab40f483d12ca35efeb64a04827e100c2,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/preparation,d0d097c474d1e33cbb9852edf1facc1bd6d52eb3,reference,preparation source,reference branch; not active

@@ -10,22 +10,22 @@ The central ledger reconciles 3,428 mandatory pairs:
 
 | Mandatory requirement status | Count | Share |
 | --- | ---: | ---: |
-| `ACCEPTED_NOT_RUN` | 1,866 | 54.4341% |
-| `PARTIAL` | 818 | 23.86% |
-| `MISSING` | 699 | 20.39% |
+| `ACCEPTED_NOT_RUN` | 1,883 | 54.9300% |
+| `PARTIAL` | 808 | 23.57% |
+| `MISSING` | 692 | 20.19% |
 | `BLOCKED` | 45 | 1.31% |
 | **Total** | **3,428** | **100%** |
 
-There are **1,562 open mandatory pairs**. Static acceptance is not runtime success: every evidence item remains `NOT_RUN`. The 298 historical cells remain in scope, 0 are fully closed, and 491 historical planning links remain open.
+There are **1,545 open mandatory pairs**. Static acceptance is not runtime success: every evidence item remains `NOT_RUN`. The 298 historical cells remain in scope, 0 are fully closed, and 483 historical planning links remain open.
 
 ## Remaining work by manager group
 
-| Group | Accepted | Partial | Missing | Blocked | Open total |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| M01 | 650 | 423 | 196 | 15 | 634 |
-| M02 | 698 | 305 | 86 | 18 | 409 |
-| M03 | 348 | 90 | 417 | 12 | 519 |
-| **Total** | **1866** | **818** | **699** | **45** | **1562** |
+| Group | Open mandatory pairs |
+| --- | ---: |
+| M01 | 625 |
+| M02 | 406 |
+| M03 | 514 |
+| **Total** | **1,545** |
 
 ## Active worker lanes
 
@@ -33,13 +33,13 @@ Three workers are active (`gpt-6-luna`, reasoning `high`) under direct Architect
 
 | Lane | Branch | Latest published commit | Open lane keys |
 | --- | --- | --- | ---: |
-| M01-W1 | `audit/t01c/next/m01/w1` | `1a71d14a03ed4677316f156503085fafc7840484` | 143 |
+| M01-W1 | `audit/t01c/next/m01/w1` | `e1d0794faff75003872880f07c83432075b985d` | 134 |
 | M01-W2 | `audit/t01c/next/m01/w2` | `5035bec549a6e298826db51e2c3aeb329a0d956c` | 249 |
 | M01-W3 | `audit/t01c/next/m01/w3` | `7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e` | 241 |
-| M02-W1 | `audit/t01c/next/m02/w1` | `46cbafdd33c9b49d7e5959467f04c96afdcc7611` | 75 |
+| M02-W1 | `audit/t01c/next/m02/w1` | `5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9` | 72 |
 | M02-W2 | `audit/t01c/next/m02/w2` | `161369537e134cf0dd5ac242b40b04ef81fd8658` | 169 |
 | M02-W3 | `audit/t01c/next/m02/w3` | `06509aeca1e1725ef71f36c1f4d1228ec439d30f` | 155 |
-| M03-W1 | `audit/t01c/next/m03/w1` | `1207dd1ade25bbac03e1d4875fb5a0155f0077d0` | 168 |
+| M03-W1 | `audit/t01c/next/m03/w1` | `356250832d58ba7af5da5c5ba68ca8bcb5f84b98` | 163 |
 | M03-W2 | `audit/t01c/next/m03/w2` | `804aa232fe46e14043c2e6f044dd986147fe75e7` | 178 |
 | M03-W3 | `audit/t01c/next/m03/w3` | `c78a70aab40f483d12ca35efeb64a04827e100c2` | 173 |
 
@@ -61,13 +61,13 @@ The nine current worker lanes have published checkpoints. `Accepted` is the numb
 
 | Lane | Branch | Latest commit | Claims | Accepted | Open lane keys |
 | --- | --- | --- | ---: | ---: | ---: |
-| M01-W1 | `audit/t01c/next/m01/w1` | `0d14b935ef322a7de22e6ff88256a4900125f7d6` | 58 | 57 | 186 |
+| M01-W1 | `audit/t01c/next/m01/w1` | `e1d0794faff75003872880f07c83432075b985d` | 134 | 57 | 186 |
 | M01-W2 | `audit/t01c/next/m01/w2` | `5035bec549a6e298826db51e2c3aeb329a0d956c` | 15 | 9 | 249 |
 | M01-W3 | `audit/t01c/next/m01/w3` | `7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e` | 29 | 26 | 241 |
-| M02-W1 | `audit/t01c/next/m02/w1` | `206400051a939a839d3203f3e6b75e086133e499` | 98 | 94 | 104 |
+| M02-W1 | `audit/t01c/next/m02/w1` | `5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9` | 72 | 94 | 104 |
 | M02-W2 | `audit/t01c/next/m02/w2` | `161369537e134cf0dd5ac242b40b04ef81fd8658` | 11 | 8 | 169 |
 | M02-W3 | `audit/t01c/next/m02/w3` | `06509aeca1e1725ef71f36c1f4d1228ec439d30f` | 8 | 8 | 155 |
-| M03-W1 | `audit/t01c/next/m03/w1` | `d8ce5cfa033eb13fec931a87bf9e125e20fc2186` | 19 | 16 | 187 |
+| M03-W1 | `audit/t01c/next/m03/w1` | `356250832d58ba7af5da5c5ba68ca8bcb5f84b98` | 163 | 16 | 187 |
 | M03-W2 | `audit/t01c/next/m03/w2` | `804aa232fe46e14043c2e6f044dd986147fe75e7` | 17 | 16 | 178 |
 | M03-W3 | `audit/t01c/next/m03/w3` | `c78a70aab40f483d12ca35efeb64a04827e100c2` | 25 | 25 | 173 |
 
@@ -123,3 +123,10 @@ The central ledger now records 1,802 statically accepted pairs (52.57%), 860 par
 Continuation 07 independently reviewed eight new acceptances accumulated since checkpoint 06: M01-W1 `PUR-006.physical_reads_writes`, `PUR-006.cross_module`, and `CSH-010.permissions`; M02-W1 `INV-032.invalid_boundary`, `INV-032.physical_reads_writes`, `INV-032.permissions`, and `INV-032.reversal`; M03-W1 `SYS-033.normal`. The current lane heads are M01-W1 `53ff398c235ec35c6eec6164de3c2dacab699a71`, M02-W1 `0722c8d08f7bdfb93240e06c08cf1106cf6f2a4f`, and M03-W1 `56c8eeb15ed53ecb8093e09d2642ff5ca44eec96`.
 
 Three workers are active with `gpt-6-luna` / `high`, managed directly. No separate manager-agent seats are used. No application code changed and no tests, Analyzer, Build, app, or GitHub Actions were run. Checkpoint 07 is a continuation only; T01c remains open.
+
+
+## متابعة المعماري 11 — نقطة السجل الحالية
+
+أُضيفت 17 نتيجة قبول ساكن بعد المراجعة المستقلة. الحصيلة 1,883 `ACCEPTED_NOT_RUN` (54.9300%)، و808 جزئية، و692 مفقودة، و45 محجوبة. بقي 1,545 زوجاً مفتوحاً: M01=625، M02=406، M03=514. الخانات التاريخية 298، المغلق منها صفر، وروابط المخطط المفتوحة 483. التنفيذ ما زال `NOT_RUN`.
+
+رؤوس W1 المنشورة: M01 `e1d0794faff75003872880f07c83432075b985d4`، M02 `5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9`، M03 `356250832d58ba7af5da5c5ba68ca8bcb5f84b98`. العمال الثلاثة نشطون بإعداد `gpt-6-luna` / `high` وتحت الإدارة المباشرة. بقي اختبار إعداد العملة غير صالح للإغلاق حتى ربط حد الإدخال بإجراء الإعدادات وحالة التخزين، وسُجلت عوائق M03 في ملف lane مع مصادرها. لم تُشغّل الاختبارات أو Analyzer أو Build أو التطبيق أو Actions؛ لم يتغير كود التطبيق، والمرحلة مفتوحة.

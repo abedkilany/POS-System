@@ -72228,6 +72228,312 @@
         "line": 54,
         "execution": "NOT_RUN"
       }
+    },
+    "SAL-001.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Invokes createSale twice with the same credit-sale customer and item intent. Direct SQLite reads assert two distinct sale records with the same $20 amount, two sale stock movements of negative two units and final stock of one from the seeded five units, documenting duplicate posting side effects on replay.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "SAL-001.retry_idempotency",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_create_replay_test.dart",
+        "selector": "replaying sale creation persists two sales and applies both stock effects",
+        "reason": "Invokes createSale twice with the same credit-sale customer and item intent. Direct SQLite reads assert two distinct sale records with the same $20 amount, two sale stock movements of negative two units and final stock of one from the seeded five units, documenting duplicate posting side effects on replay.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 24,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CUS-002.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Invokes addOrUpdateCustomer twice with the same edited object and stable customer ID. Direct SQLite reads show exactly one customer row with the requested values and exactly two customer update sync events for that same ID, making the replay outcome and side-effect cardinality explicit.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "CUS-002.retry_idempotency",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_replay_test.dart",
+        "selector": "replaying the same customer edit keeps one identity row and records both updates",
+        "reason": "Invokes addOrUpdateCustomer twice with the same edited object and stable customer ID. Direct SQLite reads show exactly one customer row with the requested values and exactly two customer update sync events for that same ID, making the replay outcome and side-effect cardinality explicit.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "execution": "NOT_RUN"
+      }
+    },
+    "QUO-001.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Invokes createSaleQuotation twice with the same customer, item, price, quantity, discount, currency and note. Direct SQLite reads assert two distinct quotation IDs/numbers, two matching headers and item rows, while inventory stock stays unchanged, documenting duplicate-document replay behavior.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "QUO-001.retry_idempotency",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_t01c_m01_w1_quotation_create_replay_test.dart",
+        "selector": "replaying quotation creation persists two documents for the same intent",
+        "reason": "Invokes createSaleQuotation twice with the same customer, item, price, quantity, discount, currency and note. Direct SQLite reads assert two distinct quotation IDs/numbers, two matching headers and item rows, while inventory stock stays unchanged, documenting duplicate-document replay behavior.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 26,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CUS-003.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Invokes deleteCustomer twice for the same stable ID, then directly queries SQLite to assert exactly one soft-deleted customer row and two delete sync events with matching entity IDs and nonempty deletedAt payloads. This records the replay side-effect cardinality without claiming the replay is event-free.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "CUS-003.retry_idempotency",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_delete_replay_test.dart",
+        "selector": "replaying customer deletion keeps one soft-deleted row and records both delete events",
+        "reason": "Invokes deleteCustomer twice for the same stable ID, then directly queries SQLite to assert exactly one soft-deleted customer row and two delete sync events with matching entity IDs and nonempty deletedAt payloads. This records the replay side-effect cardinality without claiming the replay is event-free.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "execution": "NOT_RUN"
+      }
+    },
+    "QUO-004.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After capturing the initial PDF, repeats the same print action for the same persisted quotation and observes a second platform layout call with the same quotation-specific output name and a complete PDF header/footer. The witness records the repeated external output side effect; no document mutation is claimed.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "QUO-004.retry_idempotency",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+        "selector": "quotation print sends the persisted quotation to a captured PDF output",
+        "reason": "After capturing the initial PDF, repeats the same print action for the same persisted quotation and observes a second platform layout call with the same quotation-specific output name and a complete PDF header/footer. The witness records the repeated external output side effect; no document mutation is claimed.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 80,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-008.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Posts customer receivable invoice and receipt journal entries through AccountingService, then the AccountingAgingService customer-aging operation consumes those persisted journal lines into one customer row and the remaining invoice document with exact open amount. An independent SQLite query confirms the same three source journal records are durable and posted.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "RPT-008.cross_module",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+        "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+        "reason": "Posts customer receivable invoice and receipt journal entries through AccountingService, then the AccountingAgingService customer-aging operation consumes those persisted journal lines into one customer row and the remaining invoice document with exact open amount. An independent SQLite query confirms the same three source journal records are durable and posted.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 34,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-003.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independently reads the durable core cash account as a system/active account, invokes the exact setAccountActive deactivation route, observes StateError, then verifies system status, active state and version remain unchanged in SQLite.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "ACC-003.invalid_boundary",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_t01c_m01_w1_system_account_deactivation_boundary_test.dart",
+        "selector": "deactivating a system account is rejected without changing its durable state",
+        "reason": "Independently reads the durable core cash account as a system/active account, invokes the exact setAccountActive deactivation route, observes StateError, then verifies system status, active state and version remain unchanged in SQLite.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-018.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Runs the indexed fixed-asset depreciation operation and independently reads its fixed_asset_depreciation rows and linked posted journal entries. The asset depreciation state and configured expense/accumulated-depreciation ledger receive three monthly postings totaling the $100 asset value.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "ACC-018.cross_module",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
+        "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
+        "reason": "Runs the indexed fixed-asset depreciation operation and independently reads its fixed_asset_depreciation rows and linked posted journal entries. The asset depreciation state and configured expense/accumulated-depreciation ledger receive three monthly postings totaling the $100 asset value.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-018.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The same asset and through-date are included in parallel single-asset and all-assets runs; the operation returns work counts totaling only three monthly rows. A later replay for that exact asset/date returns zero, and SQLite retains one row per period with three linked journal entries total, preventing duplicate period posting.",
+      "case": {
+        "manager": "M01",
+        "head": "e1d0794faff75003872880f07c83432075b985d4",
+        "requirement_id": "ACC-018.retry_idempotency",
+        "witness_ref": "e1d0794faff75003872880f07c83432075b985d4",
+        "test_path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
+        "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
+        "reason": "The same asset and through-date are included in parallel single-asset and all-assets runs; the operation returns work counts totaling only three monthly rows. A later replay for that exact asset/date returns zero, and SQLite retains one row per period with three linked journal entries total, preventing duplicate period posting.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-006.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Overlaps a currency-changing StoreProfile snapshot with a competing non-currency profile edit, reloads persisted state, and verifies one complete snapshot wins without hybrid currency/profile fields.",
+      "case": {
+        "manager": "M02",
+        "head": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+        "requirement_id": "SET-006.concurrency",
+        "witness_ref": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+        "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+        "selector": "AUD-T01C-W14-SET-002-C-01 AUD-T01C-W14-SET-006-C-01 concurrent profile writes do not persist a hybrid profile",
+        "reason": "Overlaps a currency-changing StoreProfile snapshot with a competing non-currency profile edit, reloads persisted state, and verifies one complete snapshot wins without hybrid currency/profile fields.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 423,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-020.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Overlaps a StoreProfile snapshot containing a newly created branch with a competing branchless profile write, reloads durable state, and checks the branch appears only when the complete branch-bearing snapshot wins.",
+      "case": {
+        "manager": "M02",
+        "head": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+        "requirement_id": "SET-020.concurrency",
+        "witness_ref": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+        "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+        "selector": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+        "reason": "Overlaps a StoreProfile snapshot containing a newly created branch with a competing branchless profile write, reloads durable state, and checks the branch appears only when the complete branch-bearing snapshot wins.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 492,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-001.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Replays warehouse creation with the same stable name/code business key, observes the duplicate retry rejection, and verifies SQLite still has one exact warehouse row and one original create sync event.",
+      "case": {
+        "manager": "M02",
+        "head": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+        "requirement_id": "INV-001.retry_idempotency",
+        "witness_ref": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+        "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_create_retry_test.dart",
+        "selector": "M02-W1 replayed warehouse create keeps one durable identity and event",
+        "reason": "Replays warehouse creation with the same stable name/code business key, observes the duplicate retry rejection, and verifies SQLite still has one exact warehouse row and one original create sync event.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-055.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test holds the fixture database transaction while starting refresh, verifies the refresh control is disabled during the pending operation, attempts a second tap, then releases the transaction and checks the catalog converges to the independently changed row. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "requirement_id": "AUX-055.concurrency",
+        "witness_ref": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+        "selector": "overlapping MainShell refresh taps are serialized",
+        "reason": "The test holds the fixture database transaction while starting refresh, verifies the refresh control is disabled during the pending operation, attempts a second tap, then releases the transaction and checks the catalog converges to the independently changed row. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 103,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-055.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test repeats the exact MainShell refresh intent twice against one externally changed product row, then checks the refreshed catalog remains a single row with the same value and independently confirms SQLite cardinality remains one. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "requirement_id": "AUX-055.retry_idempotency",
+        "witness_ref": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+        "selector": "repeating MainShell refresh preserves product cardinality",
+        "reason": "The test repeats the exact MainShell refresh intent twice against one externally changed product row, then checks the refreshed catalog remains a single row with the same value and independently confirms SQLite cardinality remains one. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 153,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-055.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The MainShell refresh trigger reloads the externally changed SQLite products row into the receiving AppStore catalog; the test asserts the exact product value at both the persistence layer and catalog consumer. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "requirement_id": "AUX-055.cross_module",
+        "witness_ref": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+        "selector": "main shell refresh reloads externally changed store data",
+        "reason": "The MainShell refresh trigger reloads the externally changed SQLite products row into the receiving AppStore catalog; the test asserts the exact product value at both the persistence layer and catalog consumer. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-052.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget test activates Refresh available models with no saved or typed provider API key and verifies the owning action reports the missing-key outcome without loading a model list or issuing a provider request. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "requirement_id": "AUX-052.invalid_boundary",
+        "witness_ref": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_boundary_test.dart",
+        "selector": "model refresh reports the missing API key boundary",
+        "reason": "The widget test activates Refresh available models with no saved or typed provider API key and verifies the owning action reports the missing-key outcome without loading a model list or issuing a provider request. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-052.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test applies a session granted only backupExport and pumps the owning SettingsPage. The assistant provider settings section, which contains Refresh available models, is absent to the actor. This witnesses the parent route authorization boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "requirement_id": "AUX-052.permissions",
+        "witness_ref": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_boundary_test.dart",
+        "selector": "backup-only actor cannot reach assistant model refresh",
+        "reason": "The test applies a session granted only backupExport and pumps the owning SettingsPage. The assistant provider settings section, which contains Refresh available models, is absent to the actor. This witnesses the parent route authorization boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 11; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -74636,6 +74942,102 @@
       "head": "1207dd1ade25bbac03e1d4875fb5a0155f0077d0",
       "line": 54,
       "sha256": "c3962ff702c0472eb006231917d1f6d9c63dec5d0cdf6e4c37418422971c25bc",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_sale_create_replay_test.dart",
+      "selector": "replaying sale creation persists two sales and applies both stock effects",
+      "head": "e1d0794faff75003872880f07c83432075b985d4",
+      "line": 24,
+      "sha256": "76472435bbd72c890c5a77871abdf1863d8c7b6e8c7e3f6fa3d3855844a93fef",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_customer_edit_replay_test.dart",
+      "selector": "replaying the same customer edit keeps one identity row and records both updates",
+      "head": "e1d0794faff75003872880f07c83432075b985d4",
+      "line": 18,
+      "sha256": "ff1ee036eae4c3a3914847bcc4466178faead9254b5ec92a63fc82ee01aa6e08",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_quotation_create_replay_test.dart",
+      "selector": "replaying quotation creation persists two documents for the same intent",
+      "head": "e1d0794faff75003872880f07c83432075b985d4",
+      "line": 26,
+      "sha256": "0f8bddab8dd62416c9b7a8a21da8226c997830cf5b0e577d9fcd91234e4a9b02",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_customer_delete_replay_test.dart",
+      "selector": "replaying customer deletion keeps one soft-deleted row and records both delete events",
+      "head": "e1d0794faff75003872880f07c83432075b985d4",
+      "line": 20,
+      "sha256": "30876022490aabe29780c518f732c18079bedc897d80831756202e9a389a991f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_system_account_deactivation_boundary_test.dart",
+      "selector": "deactivating a system account is rejected without changing its durable state",
+      "head": "e1d0794faff75003872880f07c83432075b985d4",
+      "line": 20,
+      "sha256": "abd7df32796bf60fb817fdca25422a84ceafd2b28191859bf91713a3f7988beb",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
+      "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
+      "head": "e1d0794faff75003872880f07c83432075b985d4",
+      "line": 19,
+      "sha256": "99fb9756715a1dba3daadd5e048e0b9b3910061f66400077c0e75a32f2b499c6",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-C-01 AUD-T01C-W14-SET-006-C-01 concurrent profile writes do not persist a hybrid profile",
+      "head": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+      "line": 423,
+      "sha256": "608715e4badae6f405aac4238ddff834d1f02e1c785ff622d7d23d9d8482539f",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_warehouse_create_retry_test.dart",
+      "selector": "M02-W1 replayed warehouse create keeps one durable identity and event",
+      "head": "5b460f5a50a39b14bdf8f4c67d0a81922e6a00e9",
+      "line": 15,
+      "sha256": "9334fca058a536c229a288f59d61fff60cfe59329667e8e148a595817ad91977",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+      "selector": "overlapping MainShell refresh taps are serialized",
+      "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+      "line": 103,
+      "sha256": "19317259d3b483d7d98ae46274ba6a263ea51ca65a854624fe7c199eb78c0a8c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+      "selector": "repeating MainShell refresh preserves product cardinality",
+      "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+      "line": 153,
+      "sha256": "19317259d3b483d7d98ae46274ba6a263ea51ca65a854624fe7c199eb78c0a8c",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_boundary_test.dart",
+      "selector": "model refresh reports the missing API key boundary",
+      "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+      "line": 12,
+      "sha256": "a100c2563f89d057b38c25d342b8e1d7329032f7376e2f62f1ee3362cafaeeb6",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_boundary_test.dart",
+      "selector": "backup-only actor cannot reach assistant model refresh",
+      "head": "9459d5e991af7348aeda73723b05a0be26ebecb6",
+      "line": 32,
+      "sha256": "a100c2563f89d057b38c25d342b8e1d7329032f7376e2f62f1ee3362cafaeeb6",
       "is_accepted_support": true
     }
   ],

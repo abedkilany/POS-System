@@ -72,3 +72,12 @@
 `INV-012.concurrency` تبقى جزئية: مسار إنشاء جلسة الجرد يفحص الجلسة النشطة قبل انتظار قراءة مخزون كل منتج، ولا يضيف الجلسة حتى نهاية الحلقة. قد يتجاوز طلبان متزامنان الفحص قبل تثبيت أي جلسة. لم يُعتمد ادعاء إغلاق أو استثناء؛ يلزم قفل/هوية طلب داخل التطبيق أو شاهد سلوكي صحيح بعد معالجة السباق.
 
 `SET-003.failure_atomicity` تبقى جزئية: تحديث الفرع يحدّث كاش StoreProfile وحالة المزامنة قبل اكتمال حفظ SQLite؛ يمكن لفشل الحفظ أن يترك الإسقاط في الذاكرة/المزامنة متقدماً على الصف الدائم. يلزم ذرّية كتابة معتمدة في التطبيق، وتبقى حالة السجل الجزئية كما هي.
+
+
+## Continuation 11 review notes
+
+`SET-006.failure_atomicity` remains `PARTIAL`: `updateStoreProfile` changes the in-memory profile and accounting money policy and records the sync change before awaiting `_saveDirty`. A persistence failure can leave those projections ahead of the durable profile. An application ordering fix and a post-fix witness are outside this audit scope. The W14 invalid-input test only normalizes a `FinancialCurrency.fromJson` value; it does not exercise the indexed Settings action. A separate W1 Settings dialog witness is still being reviewed.
+
+`RPT-012.calculation` remains `PARTIAL`: source review found the transfer output directly projects persisted amounts without report-layer formula, aggregation, or period calculation. An owner-backed applicability decision is needed before closing that calculation axis.
+
+`AUX-055.invalid_boundary` has no user input or threshold; a corrupted/missing database table can leave partially cleared in-memory collections during reload. `AUX-056` requires the release/Windows update route unavailable in this Linux debug test environment. `AUX-052.normal` lacks a deterministic provider transport seam and the current empty-model path has no guard. These M03 implementation/environment blockers are listed with source references in `m03/blockers.json`; open pairs remain unaccepted.
