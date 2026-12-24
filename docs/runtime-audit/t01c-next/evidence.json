@@ -29953,9 +29953,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.normal",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
       "reason": "The test invokes the supplier account-payment domain operation reached by the supplier subledger action with no invoice allocations. It observes one posted supplier voucher with the expected supplier, amount and payment method, plus one independently persisted supplier ledger payment.",
@@ -30045,9 +30045,9 @@
         "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.normal",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
           "reason": "The test invokes the supplier account-payment domain operation reached by the supplier subledger action with no invoice allocations. It observes one posted supplier voucher with the expected supplier, amount and payment method, plus one independently persisted supplier ledger payment.",
@@ -30137,9 +30137,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.calculation",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
       "reason": "For a 17.25 payment and 2.75 settlement discount, the voucher records the 17.25 unallocated payment; the supplier ledger debit is 20.00. The journal independently contains 20.00 debit to the suppliers control account, 17.25 credit to bank, and 2.75 credit to supplier settlement discount.",
@@ -30229,9 +30229,9 @@
         "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.calculation",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
           "reason": "For a 17.25 payment and 2.75 settlement discount, the voucher records the 17.25 unallocated payment; the supplier ledger debit is 20.00. The journal independently contains 20.00 debit to the suppliers control account, 17.25 credit to bank, and 2.75 credit to supplier settlement discount.",
@@ -30321,9 +30321,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.cross_module",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
       "reason": "The supplier subledger payment operation reaches the payment-voucher service; the same voucher identity is observed in the supplier ledger and the posted accounting journal. The test also verifies that no purchase allocation is created.",
@@ -30413,9 +30413,9 @@
         "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.cross_module",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
           "reason": "The supplier subledger payment operation reaches the payment-voucher service; the same voucher identity is observed in the supplier ledger and the posted accounting journal. The test also verifies that no purchase allocation is created.",
@@ -30505,9 +30505,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.invalid_boundary",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
       "reason": "Zero amount, an unsupported account type, a non-finite payment amount and a non-finite discount are each rejected with ArgumentError before persistence. A direct SQLite count confirms these invalid supplier payment inputs create no voucher.",
@@ -30597,9 +30597,9 @@
         "reason": "The zero amount branch is witnessed. The indexed contract also specifies account type, finite amounts, method/cash context, voucher constraints and UI inputs.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.invalid_boundary",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
           "reason": "Zero amount, an unsupported account type, a non-finite payment amount and a non-finite discount are each rejected with ArgumentError before persistence. A direct SQLite count confirms these invalid supplier payment inputs create no voucher.",
@@ -30689,9 +30689,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.permissions",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment requires supplier payment permission",
       "reason": "A supplier viewer without supplier payment permission invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written.",
@@ -30725,9 +30725,9 @@
         "reason": "Effective supplier view is present with supplier payment permission denied before the exact accounting subledger call. A failed attempt leaves the identifiable supplier without a voucher.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.permissions",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier subledger payment requires supplier payment permission",
           "reason": "A supplier viewer without supplier payment permission invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written.",
@@ -30761,9 +30761,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.physical_reads_writes",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
       "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the exact journal account/value rows through SQLite after the owning operation returns.",
@@ -30853,9 +30853,9 @@
         "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.physical_reads_writes",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
           "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the exact journal account/value rows through SQLite after the owning operation returns.",
@@ -30945,9 +30945,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.retry_idempotency",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
       "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one posted three-line journal.",
@@ -31037,9 +31037,9 @@
         "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.retry_idempotency",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
           "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one posted three-line journal.",
@@ -31129,9 +31129,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.failure_atomicity",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier on-account payment rolls back when journal posting fails",
       "reason": "A SQLite trigger aborts the actual payment-voucher journal insert inside createPayment's transaction. Direct reads and the AppStore supplier ledger projection confirm rollback of the voucher, allocations, supplier ledger and journal; sync event, pending-change and queue counts remain at their pre-operation values because the AppStore sync flush was not reached.",
@@ -31185,9 +31185,9 @@
         "reason": "The exact journal-entry failure is reached inside the payment transaction. Voucher, allocation, ledger and journal rows are absent, as is the refreshed supplier projection. The unchanged queue shows no failed payment publication.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.failure_atomicity",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier on-account payment rolls back when journal posting fails",
           "reason": "A SQLite trigger aborts the actual payment-voucher journal insert inside createPayment's transaction. Direct reads and the AppStore supplier ledger projection confirm rollback of the voucher, allocations, supplier ledger and journal; sync event, pending-change and queue counts remain at their pre-operation values because the AppStore sync flush was not reached.",
@@ -31241,9 +31241,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.restart",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier on-account payments survive SQLite restart",
       "reason": "After an unallocated supplier payment, the test shuts down the AppStore and SQLite database, reopens the validated SQLite file and creates a fresh AppStore. The persisted posted voucher, supplier ledger debit and linked journal remain, and the new AppStore ledger projection exposes the same payment.",
@@ -31293,9 +31293,9 @@
         "reason": "The original AppStore and database close. A fresh store reopens the same validated SQLite and shows the exact 31.40 unallocated supplier movement, one durable voucher and one posted journal.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.restart",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "supplier on-account payments survive SQLite restart",
           "reason": "After an unallocated supplier payment, the test shuts down the AppStore and SQLite database, reopens the validated SQLite file and creates a fresh AppStore. The persisted posted voucher, supplier ledger debit and linked journal remain, and the new AppStore ledger projection exposes the same payment.",
@@ -31345,9 +31345,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "SUP-004.concurrency",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "concurrent supplier on-account payments persist both intents",
       "reason": "Two overlapping supplier payment operations with distinct amounts and dates persist two posted unallocated vouchers, two corresponding supplier ledger debits and two posted payment journals.",
@@ -31393,9 +31393,9 @@
         "reason": "Two distinct timestamp-derived payment identities overlap. The owning route leaves two distinct posted voucher IDs at independently fixed amounts 11.25 and 13.75 with matching supplier movements and journals.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "SUP-004.concurrency",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
           "selector": "concurrent supplier on-account payments persist both intents",
           "reason": "Two overlapping supplier payment operations with distinct amounts and dates persist two posted unallocated vouchers, two corresponding supplier ledger debits and two posted payment journals.",
@@ -31441,9 +31441,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "ACC-006.restart",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
       "selector": "accounting records survive a real SQLite close and reopen",
       "reason": "The test exercises manual journal create and edit through AccountingService, closes and reopens a file-backed SQLite database, then directly verifies that the replacement entry remains posted and the original entry remains reversed with its replacement link. This is scoped to ACC-006 manual-journal restart persistence.",
@@ -31517,9 +31517,9 @@
         "reason": "The existing direct AccountingService witness creates and edits a manual journal in file-backed SQLite, closes and reopens the database into fresh service state, then verifies the replacement remains posted and the original remains reversed with the exact replacement link.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "ACC-006.restart",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
           "selector": "accounting records survive a real SQLite close and reopen",
           "reason": "The test exercises manual journal create and edit through AccountingService, closes and reopens a file-backed SQLite database, then directly verifies that the replacement entry remains posted and the original entry remains reversed with its replacement link. This is scoped to ACC-006 manual-journal restart persistence.",
@@ -31593,9 +31593,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "ACC-011.retry_idempotency",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
       "selector": "concurrent cheque create retries do not duplicate the cheque number",
       "reason": "The test concurrently invokes AccountingService.createCheque twice with the same cheque number and matching cheque fields, then queries SQLite and asserts exactly one persisted cheque identity. This is scoped to the ACC-011 create-cheque retry idempotency pair.",
@@ -31617,9 +31617,9 @@
         "reason": "Two overlapping calls to the real cheque creation owner with identical cheque number and fields complete and a direct SQLite query finds exactly one matching cheque. This is the natural cheque-number retry behavior.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "ACC-011.retry_idempotency",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
           "selector": "concurrent cheque create retries do not duplicate the cheque number",
           "reason": "The test concurrently invokes AccountingService.createCheque twice with the same cheque number and matching cheque fields, then queries SQLite and asserts exactly one persisted cheque identity. This is scoped to the ACC-011 create-cheque retry idempotency pair.",
@@ -31641,9 +31641,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "ACC-010.cross_module",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
       "selector": "cash location opening amount and payment account persist with linked accounts",
       "reason": "The test invokes AccountingService.createPaymentAccount with the existing accounting account `acc_cash`, then independently reads the payment_accounts row and asserts that its account_id remains `acc_cash` and the requested default flag is stored. This is scoped to the payment-account to accounting-account link.",
@@ -31721,9 +31721,9 @@
         "reason": "The actual AccountingService creates a payment account linked to the existing chart account acc_cash; an independent SQLite read verifies the linked account id and default flag. The same case separately verifies the cash location and opening-balance journal linkage.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "ACC-010.cross_module",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
           "selector": "cash location opening amount and payment account persist with linked accounts",
           "reason": "The test invokes AccountingService.createPaymentAccount with the existing accounting account `acc_cash`, then independently reads the payment_accounts row and asserts that its account_id remains `acc_cash` and the requested default flag is stored. This is scoped to the payment-account to accounting-account link.",
@@ -31801,9 +31801,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "ACC-011.normal",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
       "selector": "cheque amount is rounded and party linkage persists with pending state",
       "reason": "The test invokes AccountingService.createCheque with a positive received cheque amount and independently reads the SQLite cheque row, asserting direction, customer party type and identity, rounded amount 12.35, and pending status. This is scoped to the ACC-011 create-cheque successful path.",
@@ -31849,9 +31849,9 @@
         "reason": "The real cheque owner rejects a zero amount without a row, then persists a received customer cheque. Independent SQLite reads verify exact party direction/link, cent-rounded 12.35 amount, and pending status.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "ACC-011.normal",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
           "selector": "cheque amount is rounded and party linkage persists with pending state",
           "reason": "The test invokes AccountingService.createCheque with a positive received cheque amount and independently reads the SQLite cheque row, asserting direction, customer party type and identity, rounded amount 12.35, and pending status. This is scoped to the ACC-011 create-cheque successful path.",
@@ -31897,9 +31897,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "ACC-011.cross_module",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
       "selector": "cheque amount is rounded and party linkage persists with pending state",
       "reason": "The test invokes AccountingService.createCheque and independently reads the persisted cheque's party_type and party_id as `customer` and `cust-1`. This directly observes the indexed cheque-to-party domain link and is scoped to ACC-011 cross-module linkage.",
@@ -31945,9 +31945,9 @@
         "reason": "The actual cheque owner stores the customer party type and id on the cheque; an independent SQLite read verifies the exact customer/cust-1 relationship beside the cheque state.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "ACC-011.cross_module",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
           "selector": "cheque amount is rounded and party linkage persists with pending state",
           "reason": "The test invokes AccountingService.createCheque and independently reads the persisted cheque's party_type and party_id as `customer` and `cust-1`. This directly observes the indexed cheque-to-party domain link and is scoped to ACC-011 cross-module linkage.",
@@ -31993,9 +31993,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "CSH-012.invalid_boundary",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
       "selector": "cash receipt PDF is produced for the selected ledger transaction",
       "reason": "The test sends a deliberately sparse cash transaction (blank type, direction, and location; zero amount) through CashReceiptPdfService.buildReceiptPdf and independently verifies a non-empty PDF artifact signature. This is scoped to the cash receipt report-output boundary for missing transaction metadata.",
@@ -32025,9 +32025,9 @@
         "reason": "The sparse cash transaction with blank transaction type, direction, and location plus zero amount is passed through the actual receipt PDF builder. The builder returns bytes with a valid %PDF- signature instead of throwing; the scope is limited to this missing-metadata boundary.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "CSH-012.invalid_boundary",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
           "selector": "cash receipt PDF is produced for the selected ledger transaction",
           "reason": "The test sends a deliberately sparse cash transaction (blank type, direction, and location; zero amount) through CashReceiptPdfService.buildReceiptPdf and independently verifies a non-empty PDF artifact signature. This is scoped to the cash receipt report-output boundary for missing transaction metadata.",
@@ -32057,9 +32057,9 @@
     },
     {
       "manager": "M01",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "requirement_id": "ACC-009.retry_idempotency",
-      "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
       "selector": "cash location opening amount and payment account persist with linked accounts",
       "reason": "The test posts an opening balance for one cash location, retries the same location and amount, and expects the duplicate to be rejected. Independent SQLite reads confirm the location balance remains 25.35 and only one two-line opening-balance journal remains for the location-specific reference.",
@@ -32137,9 +32137,9 @@
         "reason": "The actual opening-balance owner accepts 25.35 once, rejects a same-location/same-amount retry, and direct SQLite reads show the same balance and exactly one balanced two-line journal under the location-specific reference.",
         "reviewed_case": {
           "manager": "M01",
-          "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "requirement_id": "ACC-009.retry_idempotency",
-          "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
           "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
           "selector": "cash location opening amount and payment account persist with linked accounts",
           "reason": "The test posts an opening balance for one cash location, retries the same location and amount, and expects the duplicate to be rejected. Independent SQLite reads confirm the location balance remains 25.35 and only one two-line opening-balance journal remains for the location-specific reference.",
@@ -32211,6 +32211,86 @@
             }
           ],
           "declaration_sha256": "743eb5c66da7ce9ef798164c0b84baa7584fc1e516544e37115f3cf39626d307",
+          "worker": "M01-W3"
+        }
+      }
+    },
+    {
+      "manager": "M01",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
+      "requirement_id": "PUR-013.permissions",
+      "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase history denies a user without view permission",
+      "reason": "The test creates a real draft purchase as the owner, then logs in as a user with an empty purchase-view role and opens PurchasesPage. It asserts the no-access state is shown and the persisted purchase number is not displayed, directly covering the restricted history route.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 1019,
+      "end_line": 1083,
+      "assertions": [
+        {
+          "line": 1032,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.rolesManage, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 1046,
+          "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.usersManage, password: 'OwnerPass123', ), isTrue, )"
+        },
+        {
+          "line": 1063,
+          "expression": "expect( await store.security.login( 'audit_w02_no_purchase_view', 'AuditW02NoView123'), isTrue, )"
+        },
+        {
+          "line": 1081,
+          "expression": "expect(find.text(tr.text('no_access_purchase_records')), findsOneWidget)"
+        },
+        {
+          "line": 1082,
+          "expression": "expect(find.textContaining(purchase.purchaseNo), findsNothing)"
+        }
+      ],
+      "declaration_sha256": "9fbea4ca720114f176f1064ab41eef0527295a7c1ce68172fcd5ed4176a0322a",
+      "worker": "M01-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "After creating a purchase as owner, a user with an empty role cannot view purchase records. The actual PurchasesPage shows the localized no-access state and does not display the persisted purchase number.",
+        "reviewed_case": {
+          "manager": "M01",
+          "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
+          "requirement_id": "PUR-013.permissions",
+          "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
+          "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+          "selector": "purchase history denies a user without view permission",
+          "reason": "The test creates a real draft purchase as the owner, then logs in as a user with an empty purchase-view role and opens PurchasesPage. It asserts the no-access state is shown and the persisted purchase number is not displayed, directly covering the restricted history route.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 1019,
+          "end_line": 1083,
+          "assertions": [
+            {
+              "line": 1032,
+              "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.rolesManage, password: 'OwnerPass123', ), isTrue, )"
+            },
+            {
+              "line": 1046,
+              "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.usersManage, password: 'OwnerPass123', ), isTrue, )"
+            },
+            {
+              "line": 1063,
+              "expression": "expect( await store.security.login( 'audit_w02_no_purchase_view', 'AuditW02NoView123'), isTrue, )"
+            },
+            {
+              "line": 1081,
+              "expression": "expect(find.text(tr.text('no_access_purchase_records')), findsOneWidget)"
+            },
+            {
+              "line": 1082,
+              "expression": "expect(find.textContaining(purchase.purchaseNo), findsNothing)"
+            }
+          ],
+          "declaration_sha256": "9fbea4ca720114f176f1064ab41eef0527295a7c1ce68172fcd5ed4176a0322a",
           "worker": "M01-W3"
         }
       }
@@ -40053,9 +40133,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-042.calculation",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action reports a known invalid stored record",
       "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -40077,9 +40157,9 @@
         "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-042.calculation",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action reports a known invalid stored record",
           "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -40101,9 +40181,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-042.normal",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
       "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -40133,9 +40213,9 @@
         "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-042.normal",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action accepts a flushed audit record",
           "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -40165,9 +40245,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-042.physical_reads_writes",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
       "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -40197,9 +40277,9 @@
         "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-042.physical_reads_writes",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
           "selector": "M03 diagnostics integrity action accepts a flushed audit record",
           "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -40229,9 +40309,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-003.normal",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40277,9 +40357,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-003.normal",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40325,9 +40405,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-003.cross_module",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40373,9 +40453,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-003.cross_module",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40421,9 +40501,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-003.physical_reads_writes",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
       "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40469,9 +40549,9 @@
         "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-003.physical_reads_writes",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
           "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -40517,9 +40597,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-003.invalid_boundary",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "maintenance business integrity identifies both absent price references",
       "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -40557,9 +40637,9 @@
         "reason": "The actual business integrity scan reports exactly two missing-reference warnings for the fixed nonexisting product and supplier, preserving the original stored price row.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-003.invalid_boundary",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
           "selector": "maintenance business integrity identifies both absent price references",
           "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -40597,9 +40677,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-057.normal",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
       "selector": "M03 connection indicator refresh displays the local-only client role",
       "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -40625,9 +40705,9 @@
         "reason": "The real HostConnectionIndicator is mounted with an isolated local-only client. Opening its actual status menu renders the client role and disabled sync state from the supplied application session.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-057.normal",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
           "selector": "M03 connection indicator refresh displays the local-only client role",
           "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -40653,9 +40733,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-013.permissions",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
       "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
       "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -40689,9 +40769,9 @@
         "reason": "The real disaster-recovery checkpoint owner is invoked under a session with neither maintenanceManage nor backupExport. The service denies before checkpoint work and the direct audit_logs row count remains unchanged.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-013.permissions",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
           "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
           "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -40725,9 +40805,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-013.invalid_boundary",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
       "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
       "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -40761,9 +40841,9 @@
         "reason": "With the real Host and both required grants present, checkpoint creation receives a five-character recovery key below the source minimum of eight. The service rejects it and audit row count remains unchanged.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-013.invalid_boundary",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
           "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
           "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -40797,9 +40877,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-039.invalid_boundary",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
       "selector": "M03 all diagnostics export remains valid when the search has no matches",
       "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -40837,9 +40917,9 @@
         "reason": "The real Diagnostics export action is invoked after applying a search that matches none of two known seeded log records. The saved JSON contains empty technical/audit log arrays and a maintenance summary, matching the owner’s active search filter behavior.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-039.invalid_boundary",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
           "selector": "M03 all diagnostics export remains valid when the search has no matches",
           "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -40877,9 +40957,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "SYS-028.normal",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
       "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
       "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -40909,9 +40989,9 @@
         "reason": "The actual Settings backup-now button writes one nonempty .vtb checkpoint into the configured temporary directory and shows the localized success feedback.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "SYS-028.normal",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
           "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
           "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -40941,9 +41021,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-001.normal",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
       "selector": "M03 Phase 10 health check returns the initialized database checks",
       "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
@@ -40973,9 +41053,9 @@
         "reason": "The actual Phase10HealthService runs against the initialized isolated store and returns its expected SQLite, foreign-key, audit, business, inventory, and accounting check identities without the unavailable-database fallback.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-001.normal",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
           "selector": "M03 Phase 10 health check returns the initialized database checks",
           "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
@@ -41005,9 +41085,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-053.normal",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
       "selector": "M03 assistant settings remove the selected provider key",
       "reason": "Seeds a fixture provider credential through the local secure-storage service, invokes the owning AssistantProviderSettingsPage remove action, then checks secure storage and rendered controls after completion.",
@@ -41041,9 +41121,9 @@
         "reason": "The real AssistantProviderSettingsPage remove action deletes the seeded Gemini credential through AssistantProviderSettingsService. A service-level secure-storage read confirms absence, and the UI shows the removal acknowledgement with no remaining remove control.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-053.normal",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
           "selector": "M03 assistant settings remove the selected provider key",
           "reason": "Seeds a fixture provider credential through the local secure-storage service, invokes the owning AssistantProviderSettingsPage remove action, then checks secure storage and rendered controls after completion.",
@@ -41077,9 +41157,9 @@
     },
     {
       "manager": "M03",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "requirement_id": "AUX-039.normal",
-      "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_test.dart",
       "selector": "M03 all diagnostics export writes known technical and audit rows",
       "reason": "Drives the Diagnostics all-data export with no search filter, reads the saved JSON artifact, and checks the known technical and audit fixture identities plus the maintenance summary.",
@@ -41113,9 +41193,9 @@
         "reason": "The real Diagnostics all-data export, with no search filter, writes a JSON artifact containing the seeded technical log and audit event identities plus a maintenance summary.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "requirement_id": "AUX-039.normal",
-          "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
           "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_test.dart",
           "selector": "M03 all diagnostics export writes known technical and audit rows",
           "reason": "Drives the Diagnostics all-data export with no search filter, reads the saved JSON artifact, and checks the known technical and audit fixture identities plus the maintenance summary.",
@@ -41143,6 +41223,70 @@
             }
           ],
           "declaration_sha256": "d2b52da81b001f0c44b0acc609ad04c1521bbcbabbc1a5dff50b4f41af7f3470",
+          "worker": "M03-W3"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "requirement_id": "SYS-028.invalid_boundary",
+      "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
+      "selector": "M03 Settings manual backup reports a file used as its destination folder",
+      "reason": "Drives the manual backup action with an existing file as the configured directory, checks the route reports failure, and confirms the fixture file remains unchanged with no backup artifacts.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 12,
+      "end_line": 51,
+      "assertions": [
+        {
+          "line": 47,
+          "expression": "expect(find.textContaining('Local backup failed'), findsOneWidget)"
+        },
+        {
+          "line": 48,
+          "expression": "expect(blockedPath.readAsStringSync(), 'preserve this fixture file')"
+        },
+        {
+          "line": 49,
+          "expression": "expect(directory.listSync(), hasLength(1))"
+        }
+      ],
+      "declaration_sha256": "433ba74ed3ceb357e04c66dc03240c5702051209b37ec07bdff60277dd150409",
+      "worker": "M03-W3",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The actual Settings manual backup action is given a file path where a directory is required. It reports failure, preserves the existing file contents, and produces no additional artifact in the isolated directory.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "requirement_id": "SYS-028.invalid_boundary",
+          "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+          "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
+          "selector": "M03 Settings manual backup reports a file used as its destination folder",
+          "reason": "Drives the manual backup action with an existing file as the configured directory, checks the route reports failure, and confirms the fixture file remains unchanged with no backup artifacts.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 12,
+          "end_line": 51,
+          "assertions": [
+            {
+              "line": 47,
+              "expression": "expect(find.textContaining('Local backup failed'), findsOneWidget)"
+            },
+            {
+              "line": 48,
+              "expression": "expect(blockedPath.readAsStringSync(), 'preserve this fixture file')"
+            },
+            {
+              "line": 49,
+              "expression": "expect(directory.listSync(), hasLength(1))"
+            }
+          ],
+          "declaration_sha256": "433ba74ed3ceb357e04c66dc03240c5702051209b37ec07bdff60277dd150409",
           "worker": "M03-W3"
         }
       }
@@ -56340,9 +56484,9 @@
       "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.normal",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
         "reason": "The test invokes the supplier account-payment domain operation reached by the supplier subledger action with no invoice allocations. It observes one posted supplier voucher with the expected supplier, amount and payment method, plus one independently persisted supplier ledger payment.",
@@ -56434,9 +56578,9 @@
       "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.calculation",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
         "reason": "For a 17.25 payment and 2.75 settlement discount, the voucher records the 17.25 unallocated payment; the supplier ledger debit is 20.00. The journal independently contains 20.00 debit to the suppliers control account, 17.25 credit to bank, and 2.75 credit to supplier settlement discount.",
@@ -56528,9 +56672,9 @@
       "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.cross_module",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
         "reason": "The supplier subledger payment operation reaches the payment-voucher service; the same voucher identity is observed in the supplier ledger and the posted accounting journal. The test also verifies that no purchase allocation is created.",
@@ -56622,9 +56766,9 @@
       "reason": "The zero amount branch is witnessed. The indexed contract also specifies account type, finite amounts, method/cash context, voucher constraints and UI inputs.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.invalid_boundary",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
         "reason": "Zero amount, an unsupported account type, a non-finite payment amount and a non-finite discount are each rejected with ArgumentError before persistence. A direct SQLite count confirms these invalid supplier payment inputs create no voucher.",
@@ -56716,9 +56860,9 @@
       "reason": "Effective supplier view is present with supplier payment permission denied before the exact accounting subledger call. A failed attempt leaves the identifiable supplier without a voucher.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.permissions",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier subledger payment requires supplier payment permission",
         "reason": "A supplier viewer without supplier payment permission invokes the supplier payment operation; it is denied with StateError, and a direct SQLite query confirms no supplier payment voucher was written.",
@@ -56754,9 +56898,9 @@
       "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.physical_reads_writes",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
         "reason": "The test reads the persisted voucher, confirms zero payment-allocation rows, reads the supplier account_transactions debit and the exact journal account/value rows through SQLite after the owning operation returns.",
@@ -56848,9 +56992,9 @@
       "reason": "Actual supplier-on-account settlement has no invoice allocations. Repeating the identical owner-generated request identity preserves one unallocated voucher. A 17.25 transfer plus 2.75 discount yields 20 payable debit, a 17.25 bank credit and a 2.75 supplier discount credit, with an exact linked subledger row.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.retry_idempotency",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
         "reason": "The test repeats the supplier account-payment operation with the same supplier, amount, payment method and date. The owning operation derives the same supported idempotency key from that input; direct SQLite reads show one voucher, one unallocated supplier ledger movement, no allocations and one posted three-line journal.",
@@ -56942,9 +57086,9 @@
       "reason": "The exact journal-entry failure is reached inside the payment transaction. Voucher, allocation, ledger and journal rows are absent, as is the refreshed supplier projection. The unchanged queue shows no failed payment publication.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.failure_atomicity",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier on-account payment rolls back when journal posting fails",
         "reason": "A SQLite trigger aborts the actual payment-voucher journal insert inside createPayment's transaction. Direct reads and the AppStore supplier ledger projection confirm rollback of the voucher, allocations, supplier ledger and journal; sync event, pending-change and queue counts remain at their pre-operation values because the AppStore sync flush was not reached.",
@@ -57000,9 +57144,9 @@
       "reason": "The original AppStore and database close. A fresh store reopens the same validated SQLite and shows the exact 31.40 unallocated supplier movement, one durable voucher and one posted journal.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.restart",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier on-account payments survive SQLite restart",
         "reason": "After an unallocated supplier payment, the test shuts down the AppStore and SQLite database, reopens the validated SQLite file and creates a fresh AppStore. The persisted posted voucher, supplier ledger debit and linked journal remain, and the new AppStore ledger projection exposes the same payment.",
@@ -57054,9 +57198,9 @@
       "reason": "Two distinct timestamp-derived payment identities overlap. The owning route leaves two distinct posted voucher IDs at independently fixed amounts 11.25 and 13.75 with matching supplier movements and journals.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "SUP-004.concurrency",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "concurrent supplier on-account payments persist both intents",
         "reason": "Two overlapping supplier payment operations with distinct amounts and dates persist two posted unallocated vouchers, two corresponding supplier ledger debits and two posted payment journals.",
@@ -57104,9 +57248,9 @@
       "reason": "The existing direct AccountingService witness creates and edits a manual journal in file-backed SQLite, closes and reopens the database into fresh service state, then verifies the replacement remains posted and the original remains reversed with the exact replacement link.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "ACC-006.restart",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
         "selector": "accounting records survive a real SQLite close and reopen",
         "reason": "The test exercises manual journal create and edit through AccountingService, closes and reopens a file-backed SQLite database, then directly verifies that the replacement entry remains posted and the original entry remains reversed with its replacement link. This is scoped to ACC-006 manual-journal restart persistence.",
@@ -57182,9 +57326,9 @@
       "reason": "Two overlapping calls to the real cheque creation owner with identical cheque number and fields complete and a direct SQLite query finds exactly one matching cheque. This is the natural cheque-number retry behavior.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "ACC-011.retry_idempotency",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
         "selector": "concurrent cheque create retries do not duplicate the cheque number",
         "reason": "The test concurrently invokes AccountingService.createCheque twice with the same cheque number and matching cheque fields, then queries SQLite and asserts exactly one persisted cheque identity. This is scoped to the ACC-011 create-cheque retry idempotency pair.",
@@ -57208,9 +57352,9 @@
       "reason": "The actual AccountingService creates a payment account linked to the existing chart account acc_cash; an independent SQLite read verifies the linked account id and default flag. The same case separately verifies the cash location and opening-balance journal linkage.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "ACC-010.cross_module",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
         "selector": "cash location opening amount and payment account persist with linked accounts",
         "reason": "The test invokes AccountingService.createPaymentAccount with the existing accounting account `acc_cash`, then independently reads the payment_accounts row and asserts that its account_id remains `acc_cash` and the requested default flag is stored. This is scoped to the payment-account to accounting-account link.",
@@ -57290,9 +57434,9 @@
       "reason": "The actual cheque owner stores the customer party type and id on the cheque; an independent SQLite read verifies the exact customer/cust-1 relationship beside the cheque state.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "ACC-011.cross_module",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
         "selector": "cheque amount is rounded and party linkage persists with pending state",
         "reason": "The test invokes AccountingService.createCheque and independently reads the persisted cheque's party_type and party_id as `customer` and `cust-1`. This directly observes the indexed cheque-to-party domain link and is scoped to ACC-011 cross-module linkage.",
@@ -57340,9 +57484,9 @@
       "reason": "The sparse cash transaction with blank transaction type, direction, and location plus zero amount is passed through the actual receipt PDF builder. The builder returns bytes with a valid %PDF- signature instead of throwing; the scope is limited to this missing-metadata boundary.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "CSH-012.invalid_boundary",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
         "selector": "cash receipt PDF is produced for the selected ledger transaction",
         "reason": "The test sends a deliberately sparse cash transaction (blank type, direction, and location; zero amount) through CashReceiptPdfService.buildReceiptPdf and independently verifies a non-empty PDF artifact signature. This is scoped to the cash receipt report-output boundary for missing transaction metadata.",
@@ -57374,9 +57518,9 @@
       "reason": "The actual opening-balance owner accepts 25.35 once, rejects a same-location/same-amount retry, and direct SQLite reads show the same balance and exactly one balanced two-line journal under the location-specific reference.",
       "case": {
         "manager": "M01",
-        "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "requirement_id": "ACC-009.retry_idempotency",
-        "witness_ref": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
         "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
         "selector": "cash location opening amount and payment account persist with linked accounts",
         "reason": "The test posts an opening balance for one cash location, retries the same location and amount, and expects the duplicate to be rejected. Independent SQLite reads confirm the location balance remains 25.35 and only one two-line opening-balance journal remains for the location-specific reference.",
@@ -57448,6 +57592,48 @@
           }
         ],
         "declaration_sha256": "743eb5c66da7ce9ef798164c0b84baa7584fc1e516544e37115f3cf39626d307",
+        "worker": "M01-W3"
+      }
+    },
+    "PUR-013.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After creating a purchase as owner, a user with an empty role cannot view purchase records. The actual PurchasesPage shows the localized no-access state and does not display the persisted purchase number.",
+      "case": {
+        "manager": "M01",
+        "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
+        "requirement_id": "PUR-013.permissions",
+        "witness_ref": "730f87fa18fa815af29a606f45130cc3eea1afd3",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase history denies a user without view permission",
+        "reason": "The test creates a real draft purchase as the owner, then logs in as a user with an empty purchase-view role and opens PurchasesPage. It asserts the no-access state is shown and the persisted purchase number is not displayed, directly covering the restricted history route.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 1019,
+        "end_line": 1083,
+        "assertions": [
+          {
+            "line": 1032,
+            "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.rolesManage, password: 'OwnerPass123', ), isTrue, )"
+          },
+          {
+            "line": 1046,
+            "expression": "expect( await store.security.authorizeSensitiveAction( action: SensitiveAction.usersManage, password: 'OwnerPass123', ), isTrue, )"
+          },
+          {
+            "line": 1063,
+            "expression": "expect( await store.security.login( 'audit_w02_no_purchase_view', 'AuditW02NoView123'), isTrue, )"
+          },
+          {
+            "line": 1081,
+            "expression": "expect(find.text(tr.text('no_access_purchase_records')), findsOneWidget)"
+          },
+          {
+            "line": 1082,
+            "expression": "expect(find.textContaining(purchase.purchaseNo), findsNothing)"
+          }
+        ],
+        "declaration_sha256": "9fbea4ca720114f176f1064ab41eef0527295a7c1ce68172fcd5ed4176a0322a",
         "worker": "M01-W3"
       }
     },
@@ -61150,9 +61336,9 @@
       "reason": "Actual Diagnostics integrity verification runs on a valid isolated SQLite prefix and deliberately invalid final fixture row. The exact checked row count and first invalid ID distinguish correct scanning behavior from a generic failure display.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-042.calculation",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action reports a known invalid stored record",
         "reason": "Invokes the indexed Diagnostics action against an independently inserted row with a fixed invalid digest and checks the displayed first-invalid record and scanned-row count.",
@@ -61176,9 +61362,9 @@
       "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-042.normal",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action accepts a flushed audit record",
         "reason": "Flushes a fixture audit event, invokes the indexed Diagnostics action, and checks its successful verification result against the stored row count.",
@@ -61210,9 +61396,9 @@
       "reason": "Actual Diagnostics verifier accepts the normal flushed audit record. The record’s ID and populated digest are separately observed in SQLite, and the reported checked-row count equals the independently observed populated table.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-042.physical_reads_writes",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
         "selector": "M03 diagnostics integrity action accepts a flushed audit record",
         "reason": "Reads the flushed fixture row directly from SQLite and confirms its persisted identity and nonempty record hash before invoking the diagnostics verifier.",
@@ -61244,9 +61430,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-003.normal",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -61294,9 +61480,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-003.cross_module",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -61344,9 +61530,9 @@
       "reason": "Actual supplier, catalog and price ownership routes create a valid relation. The maintenance runner reports healthy business integrity and zero problems, matches independently read storage counts and leaves the linked SQLite state untouched.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-003.physical_reads_writes",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
         "reason": "Runs real maintenance over independently seeded supplier, product and linked price. Checks healthy business integrity with problem count zero, exact joined identities observed in SQLite and unchanged persisted rows.",
@@ -61394,9 +61580,9 @@
       "reason": "The actual business integrity scan reports exactly two missing-reference warnings for the fixed nonexisting product and supplier, preserving the original stored price row.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-003.invalid_boundary",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
         "selector": "maintenance business integrity identifies both absent price references",
         "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair.",
@@ -61436,9 +61622,9 @@
       "reason": "The real HostConnectionIndicator is mounted with an isolated local-only client. Opening its actual status menu renders the client role and disabled sync state from the supplied application session.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-057.normal",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
         "selector": "M03 connection indicator refresh displays the local-only client role",
         "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state.",
@@ -61466,9 +61652,9 @@
       "reason": "The real disaster-recovery checkpoint owner is invoked under a session with neither maintenanceManage nor backupExport. The service denies before checkpoint work and the direct audit_logs row count remains unchanged.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-013.permissions",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
         "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
         "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
@@ -61504,9 +61690,9 @@
       "reason": "With the real Host and both required grants present, checkpoint creation receives a five-character recovery key below the source minimum of eight. The service rejects it and audit row count remains unchanged.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-013.invalid_boundary",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
         "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
         "reason": "Keeps the authorized Host fixture path, supplies a five-character recovery key below the source minimum of eight, expects rejection, and confirms no audit row was added.",
@@ -61542,9 +61728,9 @@
       "reason": "The real Diagnostics export action is invoked after applying a search that matches none of two known seeded log records. The saved JSON contains empty technical/audit log arrays and a maintenance summary, matching the owner’s active search filter behavior.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-039.invalid_boundary",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
         "selector": "M03 all diagnostics export remains valid when the search has no matches",
         "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
@@ -61584,9 +61770,9 @@
       "reason": "The actual Settings backup-now button writes one nonempty .vtb checkpoint into the configured temporary directory and shows the localized success feedback.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "SYS-028.normal",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
         "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
         "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback.",
@@ -61618,9 +61804,9 @@
       "reason": "The actual Phase10HealthService runs against the initialized isolated store and returns its expected SQLite, foreign-key, audit, business, inventory, and accounting check identities without the unavailable-database fallback.",
       "case": {
         "manager": "M03",
-        "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "requirement_id": "AUX-001.normal",
-        "witness_ref": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
         "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
         "selector": "M03 Phase 10 health check returns the initialized database checks",
         "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
@@ -61644,6 +61830,40 @@
           }
         ],
         "declaration_sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
+        "worker": "M03-W3"
+      }
+    },
+    "SYS-028.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Settings manual backup action is given a file path where a directory is required. It reports failure, preserves the existing file contents, and produces no additional artifact in the isolated directory.",
+      "case": {
+        "manager": "M03",
+        "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "requirement_id": "SYS-028.invalid_boundary",
+        "witness_ref": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+        "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
+        "selector": "M03 Settings manual backup reports a file used as its destination folder",
+        "reason": "Drives the manual backup action with an existing file as the configured directory, checks the route reports failure, and confirms the fixture file remains unchanged with no backup artifacts.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 12,
+        "end_line": 51,
+        "assertions": [
+          {
+            "line": 47,
+            "expression": "expect(find.textContaining('Local backup failed'), findsOneWidget)"
+          },
+          {
+            "line": 48,
+            "expression": "expect(blockedPath.readAsStringSync(), 'preserve this fixture file')"
+          },
+          {
+            "line": 49,
+            "expression": "expect(directory.listSync(), hasLength(1))"
+          }
+        ],
+        "declaration_sha256": "433ba74ed3ceb357e04c66dc03240c5702051209b37ec07bdff60277dd150409",
         "worker": "M03-W3"
       }
     },
@@ -66481,7 +66701,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "line": 51,
       "sha256": "7960ac9e9471100bf5eaacfc41b2ca88e506ceb0977a54d4b76cea7584cdf18b",
       "is_accepted_support": true
@@ -66489,7 +66709,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier subledger payment requires supplier payment permission",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "line": 213,
       "sha256": "b4aa748fc81d1bdfbd88f1a0003a757ad1d8d4f7e6355dd9fe2f343d933e5eb0",
       "is_accepted_support": true
@@ -66497,7 +66717,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier on-account payment rolls back when journal posting fails",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "line": 262,
       "sha256": "db5e789559c3592a593db4c5b87c67327111115e4da310f6ac47d3b99a32496b",
       "is_accepted_support": true
@@ -66505,7 +66725,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "supplier on-account payments survive SQLite restart",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "line": 344,
       "sha256": "e70b36e57f0e7acb4022fb2536d519046d024269840d1fbb57f339ca934d5f4a",
       "is_accepted_support": true
@@ -66513,7 +66733,7 @@
     {
       "path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
       "selector": "concurrent supplier on-account payments persist both intents",
-      "head": "8bde1d1e32a2f3c86cfa9a36a76bf75dfbf888e7",
+      "head": "730f87fa18fa815af29a606f45130cc3eea1afd3",
       "line": 411,
       "sha256": "cffff410314dac2673f701bdd48e185f5c4746aa49e4a0ce8d8525718577f51d",
       "is_accepted_support": true
@@ -66889,7 +67109,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
       "selector": "M03 assistant settings remove the selected provider key",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 10,
       "sha256": "29f3c37d838549761f6a39a3d47b0d3b1ff0bcc5bff4fcb2be7ba0e1527a3fe1",
       "is_accepted_support": false
@@ -66897,7 +67117,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
       "selector": "M03 checkpoint creation rejects a recovery key below the minimum length",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 8,
       "sha256": "799333a6c401f28ff9a22273292b37a7269cbe941c59874b892b62620a171d5e",
       "is_accepted_support": true
@@ -66905,7 +67125,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
       "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 9,
       "sha256": "8d59476a59f15b05a96dc81bac71fc0180f731caaa03478d915857e48cc58d4a",
       "is_accepted_support": true
@@ -66913,7 +67133,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
       "selector": "M03 connection indicator refresh displays the local-only client role",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 10,
       "sha256": "6093718ffe9af51e2423d19e43ad707faef36be61fe67bb4c0780c3a589bf2ba",
       "is_accepted_support": true
@@ -66921,7 +67141,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
       "selector": "M03 all diagnostics export remains valid when the search has no matches",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 35,
       "sha256": "9f4d9261d26f976cf409a602aa0de14c868955255b6f46d66151d8f10172f72e",
       "is_accepted_support": true
@@ -66929,7 +67149,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_test.dart",
       "selector": "M03 all diagnostics export writes known technical and audit rows",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 13,
       "sha256": "d2b52da81b001f0c44b0acc609ad04c1521bbcbabbc1a5dff50b4f41af7f3470",
       "is_accepted_support": false
@@ -66937,7 +67157,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "M03 maintenance health check reports cross-module checks without changing stored rows",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 27,
       "sha256": "3eb34caf934af4e2977333738509426892a3a4cf97be938504300d405fc9a239",
       "is_accepted_support": true
@@ -66945,7 +67165,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
       "selector": "maintenance business integrity identifies both absent price references",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 107,
       "sha256": "2525f5db9527dbc0951a19d82ed16c705dd929701e23488fd4cd5633779f9b5b",
       "is_accepted_support": true
@@ -66953,7 +67173,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action accepts a flushed audit record",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 10,
       "sha256": "1fb793834a5d04a838e2c9f542f17eb4566f0f9a65caf5c6e28ca34157b62032",
       "is_accepted_support": true
@@ -66961,15 +67181,23 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
       "selector": "M03 diagnostics integrity action reports a known invalid stored record",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 54,
       "sha256": "20d8ca5ddea1e0c9c2406c22935db172ee5abd596a867732574280306e888a8b",
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
+      "selector": "M03 Settings manual backup reports a file used as its destination folder",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
+      "line": 12,
+      "sha256": "433ba74ed3ceb357e04c66dc03240c5702051209b37ec07bdff60277dd150409",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
       "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 12,
       "sha256": "dece55e37ea252d3cd5489552536daa1f380452d108c9f13492755d143f38179",
       "is_accepted_support": true
@@ -66977,7 +67205,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
       "selector": "M03 Phase 10 health check returns the initialized database checks",
-      "head": "3d1e7ccb3b1db19aa3183a085d5864230e2f2c63",
+      "head": "9556924994a24aea7cb9ffc2fa776574e64a0237",
       "line": 7,
       "sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
       "is_accepted_support": true
