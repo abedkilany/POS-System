@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-SYS-005-physical-reads-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of SYS-005 physical reads/writes. The existing test imports a local backup after online owner identity recovery; it is compared against the Direct business-data recovery contract and independent-observer requirement.",
+  "summary": {
+    "pairs": 1,
+    "partial": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/app_store_workflow_test_split_01.dart",
+        "selector": "online recovery keeps server identity when importing a backup",
+        "line_range": [156, 192]
+      },
+      "source_reference": "lib/features/settings/settings_page_backup.dart#L197-L215; lib/features/settings/settings_page_backup.dart#L394-L435",
+      "verification_logic": "The test exports a local backup JSON, calls recoverOnlineStoreOwnerIdentity, then imports the JSON with importBackupJson. It asserts product/profile/identity through the recovered AppStore object. It neither invokes recoverExistingStoreFromDirect/recoverStoreData nor reads durable state via an independent database or provider observer after the Direct recovery operation.",
+      "proposed_status": "PARTIAL",
+      "blocker": "The candidate is local-file backup import after identity recovery, not Direct business-data recovery; its AppStore getters are not an independent persisted-state readback. Keep PARTIAL for Architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
