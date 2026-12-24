@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "existing exact sync-event witness linked to current W1 test file",
+    "evidence_update": "test and manufacturing completion implementation blobs match recorded M02-W1 base and current lane; sync-event payload/consumer gap remains",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -31,7 +31,7 @@
       ],
       "verification_logic": "After the injected journal failure, the test verifies the batch cost and manufacturing order status are unchanged. Two overlapping successful completion calls then repair the batch once, produce stock changes once, and persist exactly one sync_events row for the manufacturing_order complete event. A later replay keeps the one revaluation journal.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The sync assertion verifies one manufacturing-order completion event but does not independently inspect the event payload for zero-cost repair/revaluation details or the downstream sync consumer. Retain PARTIAL until that scoped sync effect is explicit.",
+      "blocker": "The witness test and cited manufacturing completion implementation have exact blob matches with the recorded W1 base and current W1 tree. It verifies one manufacturing-order complete sync row, but not the event payload’s zero-cost repair/revaluation details or a downstream sync consumer. Retain PARTIAL pending those scoped sync assertions.",
       "execution": "NOT_RUN"
     }
   ]
