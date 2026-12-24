@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "0304136f19a9ea9a37b5a14b14570db52980160b",
+  "scope": "Current live CSH-005.reversal only",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-005.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/cash_phase6_test_registration_02.dart",
+        "selector": "cash transfer reversal restores both locations and uses valid void status",
+        "line": 427
+      },
+      "source_reference": "lib/core/services/cash_reversal_service.dart:29-76; test/cash_phase6_test_registration_02.dart:448-487",
+      "verification_logic": "The case creates a 25-unit transfer from a drawer to a vault, reverses that transfer ID, and asserts the reversal service reports two reversed legs. It reads both cash locations and confirms the source balance returns from 75 to 100 while the destination stays 200; it also reads the original transfer row and asserts void status, nonempty reversed_at, the exact reason, actor, and actor ID.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The test does not independently query the compensating ledger rows or journal links and their reversal_of references; Architect should confirm balance restoration and original transfer audit metadata are sufficient for this reversal axis.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
