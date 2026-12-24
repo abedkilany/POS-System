@@ -86,4 +86,40 @@ void main() {
       expect(find.widgetWithText(Tab, 'Financial reports'), findsNothing);
     },
   );
+
+  testWidgets(
+    'accounting view grant opens general ledger and a denied actor cannot access it',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await _setAccountingViewer(ready, allowed: true);
+        return ready;
+      }))!;
+
+      await _mountAccountingPage(tester, store);
+      final tr = AppLocalizations.of(tester.element(find.byType(AccountingPage)));
+      final generalLedgerTab =
+          find.widgetWithText(Tab, tr.text('general_ledger'));
+      expect(generalLedgerTab, findsOneWidget);
+      await tester.tap(generalLedgerTab);
+      await tester.pumpAndSettle();
+      expect(find.text(tr.text('general_ledger')), findsWidgets);
+      expect(store.security.canViewAccounting, isTrue);
+      expect(store.security.canManageAccounting, isFalse);
+
+      await tester.runAsync(() => _setAccountingViewer(store, allowed: false));
+      await _mountAccountingPage(tester, store);
+      final deniedTr =
+          AppLocalizations.of(tester.element(find.byType(AccountingPage)));
+      expect(store.security.canViewAccounting, isFalse);
+      expect(find.text(deniedTr.text('no_access_accounting_data')), findsOneWidget);
+      expect(find.widgetWithText(Tab, deniedTr.text('general_ledger')),
+          findsNothing);
+    },
+  );
+
 }
