@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 4
     },
-    "evidence_update": "existing test extended with independent SQLite purchase-line read",
+    "evidence_update": "W1 witness adds independent durable purchase-line SELECT; test diff vs base is confined to that read/assertion and all cited production implementations match base/current W1 blobs",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -34,7 +34,7 @@
       ],
       "verification_logic": "Creates purchase receipts from two suppliers and asserts the CommerceDomainPort history contains both exact supplier IDs and unit costs. The same fixture checks the comparison returns both suppliers.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The index explicitly records no direct UI call for this capability. Keep the function-axis pair partial until an authorized route or owner disposition establishes whether it is a UI requirement; the existing CommerceDomainPort witness does not establish UI reachability.",
+      "blocker": "The W1 test’s post-base change adds an independent SQLite purchase-line read/assertion; all cited production implementation blobs match the recorded W1 base and current tree. The index still records no direct UI call for this capability. Keep PARTIAL pending an authorized UI route or owner disposition on whether this indexed capability requires UI reachability.",
       "execution": "NOT_RUN"
     },
     {
@@ -57,7 +57,7 @@
       ],
       "verification_logic": "The fixture sets supplier unit costs to 8 and 3 and asserts supplierPriceComparisonForProduct returns them in ascending order [3, 8].",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The index explicitly records no direct UI call for this capability. Keep the function-axis pair partial until an authorized route or owner disposition establishes whether it is a UI requirement; the existing CommerceDomainPort witness does not establish UI reachability.",
+      "blocker": "The W1 test’s post-base change adds an independent SQLite purchase-line read/assertion; all cited production implementation blobs match the recorded W1 base and current tree. The index still records no direct UI call for this capability. Keep PARTIAL pending an authorized UI route or owner disposition on whether this indexed capability requires UI reachability.",
       "execution": "NOT_RUN"
     },
     {
@@ -80,7 +80,7 @@
       ],
       "verification_logic": "After creating both purchase receipts, independently SELECTs supplier_id, product_id, and unit_cost from SQLite purchases JOIN purchase_items; checks exact supplier set and costs. It then reads the in-memory history projection. This traces durable purchase lines to the insight output but does not test a process restart.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The index explicitly records no direct UI call for this capability. Keep the function-axis pair partial until an authorized route or owner disposition establishes whether it is a UI requirement; the existing CommerceDomainPort witness does not establish UI reachability.",
+      "blocker": "The W1 test’s post-base change adds an independent SQLite purchase-line read/assertion; all cited production implementation blobs match the recorded W1 base and current tree. The index still records no direct UI call for this capability. Keep PARTIAL pending an authorized UI route or owner disposition on whether this indexed capability requires UI reachability.",
       "execution": "NOT_RUN"
     },
     {
@@ -103,7 +103,7 @@
       ],
       "verification_logic": "Creates purchases through CommerceDomainPort, confirms persisted purchase/item rows directly in SQLite, then reads purchasePriceHistoryForProduct and supplierPriceComparisonForProduct from that domain port. It demonstrates source records feeding the insight consumer; no direct UI invocation exists.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The index explicitly records no direct UI call for this capability. Keep the function-axis pair partial until an authorized route or owner disposition establishes whether it is a UI requirement; the existing CommerceDomainPort witness does not establish UI reachability.",
+      "blocker": "The W1 test’s post-base change adds an independent SQLite purchase-line read/assertion; all cited production implementation blobs match the recorded W1 base and current tree. The index still records no direct UI call for this capability. Keep PARTIAL pending an authorized UI route or owner disposition on whether this indexed capability requires UI reachability.",
       "execution": "NOT_RUN"
     }
   ]
