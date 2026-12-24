@@ -40,5 +40,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
     "selector": "maintenance business integrity identifies both absent price references",
     "reason": "An isolated supplier price fixture references two independently absent entities. The real maintenance check identifies both exact IDs and warns with count two while leaving the source row available for repair."
+  },
+  {
+    "requirement_id": "AUX-057.normal",
+    "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
+    "selector": "M03 connection indicator refresh displays the local-only client role",
+    "reason": "Mounts the owning connection indicator with an isolated local-only client session, opens its status menu, and checks the rendered client role and disabled sync state."
   }
 ]
