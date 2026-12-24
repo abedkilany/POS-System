@@ -506,6 +506,14 @@
       "line": 56,
       "reason": "Installs a dedicated actor with only accounting.view, opens AccountingPage\u2019s Administration area, and observes the exact Cash transfer audit report section. Removing all grants renders the accounting access-denied state and removes the Administration tab/report from the actor.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-013.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_inventory_valuation_permissions_test.dart",
+      "selector": "accounting view grant opens inventory valuation and restricted actor is denied",
+      "line": 56,
+      "reason": "Installs a dedicated actor with only accounting.view, opens Financial reports and its Inventory tab, and observes the Inventory valuation section. Removing all grants yields the accounting access-denied state and removes both the reports route and inventory valuation section.",
+      "execution": "NOT_RUN"
     }
   ]
 }
