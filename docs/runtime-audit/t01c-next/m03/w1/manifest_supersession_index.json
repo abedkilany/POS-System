@@ -5,7 +5,7 @@
   "selection_rule": "For repeated references, canonical points to the most recently committed W1 manifest. The current_central_dispositions section records current accepted states from the central queue even when a key occurs in only one worker manifest. Older duplicate references are retained for history and navigation only.",
   "summary": {
     "duplicate_requirement_ids": 37,
-    "references_across_duplicates": 101,
+    "references_across_duplicates": 102,
     "centrally_accepted_manifest_ids": 58,
     "execution": "NOT_RUN"
   },
@@ -597,9 +597,10 @@
       "lane_assignment": "M03-W1",
       "central_status": "PARTIAL",
       "central_reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
-      "canonical_manifest": "partial_axis_review_manifest.json",
-      "canonical_manifest_commit": "8f9b2d29348f5660d1faef7c32e610889a0f046f",
+      "canonical_manifest": "aux052_normal_semantic_review_manifest.json",
+      "canonical_manifest_commit": "b0dcfb7e303924dd380265511c36108aefd0df59",
       "superseded_manifests": [
+        "partial_axis_review_manifest.json",
         "partial_backup_recovery_review_manifest.json"
       ]
     },
