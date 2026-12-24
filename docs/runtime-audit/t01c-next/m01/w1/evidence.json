@@ -218,6 +218,30 @@
       "line": 163,
       "reason": "Applies only sales.view while one held cart exists and asserts canSell is false, the parent Restore action is disabled, and the nested delete tooltip is unavailable. This covers denial through the seller-gated route into the delete dialog.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-017.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+      "selector": "removing a sale cart line updates draft totals without durable posting",
+      "line": 55,
+      "reason": "Scans one catalog item into the actual SalesPage draft and invokes the exact cart-line delete control; the UI then shows zero items and the selected line key is absent. This is scoped to normal draft-line removal.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-017.calculation",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+      "selector": "removing a sale cart line updates draft totals without durable posting",
+      "line": 93,
+      "reason": "Uses one fixture item priced at 12 in the active invoice currency; independently asserts the exact subtotal and nonzero total before removal, then asserts the subtotal and total equal the currency-formatted zero after removing the only line.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-017.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+      "selector": "removing a sale cart line updates draft totals without durable posting",
+      "line": 110,
+      "reason": "Independently compares SQLite counts for sales, sale_items, stock_movements and sync_events immediately before and after the in-memory cart-line removal; all durable business/posting counts must remain unchanged.",
+      "execution": "NOT_RUN"
     }
   ]
 }
