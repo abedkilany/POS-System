@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "55f8620",
+  "scope": "AUX-062 startup compaction of historical posted-document logo assets source/test gap review",
+  "bundle_summary": {
+    "keys": 8,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-062.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/data/app_store_startup_migrations.dart:29-34,292-360,363-403,405-430; test/posted_document_snapshot_test.dart:211-270",
+      "verification_logic": "Startup awaits _compactPostedSnapshotLogosIfNeeded before remaining initialization; source iterates sales/purchases posted snapshots and credit notes and wraps row updates/store-profile changes in a transaction. The existing posted_document_snapshot_test exercises model-level asset references but does not invoke this migration, so the indexed startup result is not behaviorally observed.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Model-only snapshot tests do not cover startup compaction against legacy stored rows; keep the successful path partial.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-062.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_startup_migrations.dart:29-34,292-360,363-403,405-430; test/posted_document_snapshot_test.dart:211-270",
+      "verification_logic": "The migration source ignores malformed JSON and maps with missing nested profile data back to the original value, but no test invokes startup compaction with malformed/truncated legacy payloads and asserts preservation/invariants.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No direct malformed/threshold startup-migration witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-062.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_startup_migrations.dart:29-34,292-360,363-403,405-430; test/posted_document_snapshot_test.dart:211-270",
+      "verification_logic": "The migration queries sales and purchases rows containing legacy logo data, rewrites posted_snapshot_json, gathers historical assets, and updates store profile under a database transaction. No reviewed test independently reads those table rows/profile after invoking startup migration.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No behavioral persistence observer for the exact migration write set.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-062.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_startup_migrations.dart:29-34,292-360,363-403,405-430; test/posted_document_snapshot_test.dart:211-270",
+      "verification_logic": "The migration is called during AppStore initialization and touches sales/purchases snapshot JSON plus store profile historical logo assets. No test drives startup and independently asserts those receiving stores/consumers preserve and resolve the same historical assets.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No cross-store integration witness for the startup migration.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-062.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_startup_migrations.dart:29-34,292-360,363-403,405-430; test/posted_document_snapshot_test.dart:211-270",
+      "verification_logic": "The compactor changes only snapshots containing legacy logoDataBase64 and returns unchanged values when nothing changes; no test replays initialization on the same legacy database and asserts one stable compacted result and no further mutations.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No replay witness establishes idempotent migration output/cardinality.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-062.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_startup_migrations.dart:29-34,292-360,363-403,405-430; test/posted_document_snapshot_test.dart:211-270",
+      "verification_logic": "The migration performs a transactional scan/update during initialization; no overlapping startup/migration calls are exercised or checked for lost rows/conflicting profile asset changes.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No concurrent migration witness.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-062.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_startup_migrations.dart:29-34,292-360,363-403,405-430; test/posted_document_snapshot_test.dart:211-270",
+      "verification_logic": "Source groups sales, purchases, credit-note and profile writes in a database transaction with catch handling; no injected mid-transaction failure verifies rollback across all tables and store profile state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No failure injection or before/after durable-state comparison for migration rollback.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-062.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "source_reference": "lib/data/app_store_startup_migrations.dart:29-34,292-360,363-403,405-430; test/posted_document_snapshot_test.dart:211-270",
+      "verification_logic": "The source runs compaction during AppStore initialization; no test closes/reopens the authoritative SQLite database after compaction and re-observes compacted snapshots plus referenced historical asset resolution.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No restart witness for persisted compaction result and logo asset availability.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
