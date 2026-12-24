@@ -410,6 +410,19 @@
         "lib/core/storage/sqlite/business_sqlite_store_sales_reads.dart:18-31"
       ],
       "status": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-003.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w1_logout_persistence_test.dart",
+      "selector": "M02-W1 logout clears persisted active session and remember flag",
+      "reason": "Seeds a remembered local session, invokes the indexed logout operation, then independently reads the persisted active-user and remember-login preferences through LocalDatabaseService and checks the in-memory session is cleared. Account control-plane cache is empty so no network outcome is claimed.",
+      "source_refs": [
+        "lib/features/security/login_gate_page_methods_01.dart:95-544",
+        "lib/data/app_store_identity_users_authentication.dart:219-237",
+        "lib/data/app_store.dart:334-335",
+        "lib/core/services/local_database_service.dart:206-207"
+      ],
+      "status": "NOT_RUN"
     }
   ],
   "blocked": [
