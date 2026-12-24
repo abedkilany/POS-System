@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "32bddf7",
+  "scope": "PUR-013 purchase history normal and physical-read source review",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-013.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchase_workstation_page.dart:287-324,327-355; lib/features/purchases/purchase_workstation_page.dart:280-285",
+      "verification_logic": "The workstation purchase-history action opens a bottom sheet that iterates store.commerce.purchases and renders purchase number, supplier, status, item count, and subtotal. No M01-W3 test drives this exact history action and asserts the rendered history for a known purchase identity/status.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No lane-owned behavioral witness invokes the indexed purchase-history action and verifies its displayed result.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-013.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchase_workstation_page.dart:287-324,327-355; lib/features/purchases/purchase_workstation_page.dart:280-285",
+      "verification_logic": "The history sheet reads the in-memory purchases list, while the surrounding page loads its data before render. No lane-owned test opens the indexed history action and independently reads the backing SQLite purchase row or reconciles the rendered row against persisted identity/status/subtotal.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No physical observer connects the history view to exact persisted purchase rows.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
