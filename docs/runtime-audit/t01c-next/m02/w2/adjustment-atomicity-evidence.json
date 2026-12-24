@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "requirement_id": "INV-004.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_manual_adjustment_atomicity_test.dart",
+      "selector": "M02 manual adjustment journal failure leaves no partial stock effects",
+      "reason": "Injects a journal insert failure after adjustment work enters the SQLite transaction, then checks no movement, journal, batch, application stock, or sync change survives."
+    }
+  ]
+}
