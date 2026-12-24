@@ -100,5 +100,12 @@
     "selector": "cash receipt PDF is produced for the selected ledger transaction",
     "reason": "The test sends a deliberately sparse cash transaction (blank type, direction, and location; zero amount) through CashReceiptPdfService.buildReceiptPdf and independently verifies a non-empty PDF artifact signature. This is scoped to the cash receipt report-output boundary for missing transaction metadata.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "ACC-009.retry_idempotency",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash location opening amount and payment account persist with linked accounts",
+    "reason": "The test posts an opening balance for one cash location, retries the same location and amount, and expects the duplicate to be rejected. Independent SQLite reads confirm the location balance remains 25.35 and only one two-line opening-balance journal remains for the location-specific reference.",
+    "execution": "NOT_RUN"
   }
 ]
