@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/app.dart';
@@ -96,5 +98,55 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(fixture.store.catalog.products.single.name, 'after viewer refresh');
+  });
+
+  testWidgets('overlapping MainShell refresh taps are serialized',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: 'm03-w1-refresh-concurrent-product',
+        name: 'before concurrent refresh',
+        code: 'M03-REFRESH-CONCURRENT',
+        price: 11,
+        cost: 6,
+        stock: 3,
+        category: 'M03 refresh fixture',
+      ),
+    );
+    await fixture.database.customStatement(
+      'UPDATE products SET name = ? WHERE id = ?',
+      <Object?>['after concurrent refresh', 'm03-w1-refresh-concurrent-product'],
+    );
+    final transactionEntered = Completer<void>();
+    final releaseTransaction = Completer<void>();
+    final heldTransaction = fixture.database.transaction(() async {
+      transactionEntered.complete();
+      await releaseTransaction.future;
+    });
+    await tester.runAsync(() => transactionEntered.future);
+
+    m03UseWideView(tester);
+    await tester.pumpWidget(m03App(
+      MainShell(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      ),
+    ));
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(MainShell)));
+    final refresh = find.byTooltip(tr.text('refresh'));
+    await tester.tap(refresh);
+    await tester.pump();
+    expect(tester.widget<IconButton>(refresh).onPressed, isNull);
+    await tester.tap(refresh);
+    await tester.pump();
+
+    releaseTransaction.complete();
+    await tester.runAsync(() => heldTransaction);
+    await tester.pumpAndSettle();
+    expect(fixture.store.catalog.products.single.name, 'after concurrent refresh');
   });
 }

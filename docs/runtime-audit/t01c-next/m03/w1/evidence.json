@@ -203,6 +203,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
       "selector": "products viewer can refresh changed store data",
       "reason": "The test applies a session with products.view only, then invokes the MainShell refresh action and verifies the refreshed product is visible in the mounted catalog. It witnesses the restricted read-only actor's authorized refresh path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-055.concurrency",
+      "test_path": "test/runtime_audit_t01c_m03_w1_refresh_store_data_test.dart",
+      "selector": "overlapping MainShell refresh taps are serialized",
+      "reason": "The test holds the fixture database transaction while starting refresh, verifies the refresh control is disabled during the pending operation, attempts a second tap, then releases the transaction and checks the catalog converges to the independently changed row. Execution remains NOT_RUN."
     }
   ]
 }
