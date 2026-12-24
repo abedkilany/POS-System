@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Manufacturing recipe print zero-output boundary",
     "bundle_size": 1,
-    "current_status_counts": {"PARTIAL": 1},
-    "evidence_update": "current lane test directly asserts zero-output estimate and PDF behavior",
+    "current_status_counts": {
+      "PARTIAL": 1
+    },
+    "evidence_update": "W13 test and cited manufacturing/PDF implementation blobs match recorded W1 base and current lane; untested invalid outcomes remain open",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -29,7 +31,7 @@
       ],
       "verification_logic": "The test derives a valid recipe estimate, changes only the copied output quantity to zero, asserts the unit-cost calculation returns zero, builds a PDF from that zero-output value and checks its PDF signature, then independently queries the persisted BOM line count and asserts it is unchanged. The model guard and print route show the applicable zero-output boundary and the calculation path.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "This covers the zero-output calculation/PDF boundary and no-write invariant. It does not establish other invalid input boundaries or the UI's visible error/denial behavior; retain PARTIAL pending axis-specific coverage of those outcomes.",
+      "blocker": "The W13 test and all cited model/route/PDF implementation files have exact blob matches with the recorded W1 base and current W1 tree. The test covers the zero-output boundary and valid PDF/no-write result; it does not establish other invalid input boundaries or UI-visible denial/error behavior. Keep PARTIAL pending those scoped outcomes and independent semantic review.",
       "execution": "NOT_RUN"
     }
   ]
