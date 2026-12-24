@@ -490,6 +490,14 @@
       "line": 214,
       "reason": "Applies only cash_box.view for the authorized actor, opens CashPage and its exact Reports action, then asserts the empty shift-report state. Removing all grants makes canViewCashBox false; MainShell omits CashPage and the Reports action entirely.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-008.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_permissions_test.dart",
+      "selector": "accounting view grant opens customer aging and a restricted actor is denied",
+      "line": 56,
+      "reason": "Installs a dedicated actor with only accounting.view, opens the exact Aging reports tab and observes Customer aging and Supplier aging sections. Removing all grants causes the AccountingPage access-denied state and removes the aging tab/section from the actor.",
+      "execution": "NOT_RUN"
     }
   ]
 }
