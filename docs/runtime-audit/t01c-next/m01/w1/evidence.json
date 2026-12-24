@@ -418,14 +418,6 @@
       "line": 69,
       "reason": "Drives CashPage’s Closed shift reports action for a persisted closed session, selects its Print button, and captures the resulting named A4 PDF at PrintingPlatform.layoutPdf with valid PDF framing.",
       "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "CSH-010.cross_module",
-      "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
-      "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
-      "line": 69,
-      "reason": "Seeds the closed cash drawer session and a cash_ledger_transactions receipt movement referencing that session, independently verifies both durable records, selects Detailed report on CashPage, and exercises its session-scoped ledger load before captured PDF output.",
-      "execution": "NOT_RUN"
     }
   ]
 }
