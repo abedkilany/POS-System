@@ -1,0 +1,19 @@
+{
+  "review_id": "M03-W1-AUX-025-cross-module-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "requirement_id": "AUX-025.cross_module",
+  "axis": "cross_module",
+  "current_status": "PARTIAL",
+  "review_proposal": "REVIEW_CANDIDATE",
+  "proposed_status": "PARTIAL",
+  "witness": {
+    "test_path": "test/runtime_audit_sync_entity_families_test.dart",
+    "selector": "authoritative replay stores batch, transfer, and accounting delta rows",
+    "line_range": [137, 286]
+  },
+  "source_reference": "lib/core/sync_unified/unified_auto_sync_controller.dart#L470-L494; lib/core/sync_unified/direct_sync_transport_adapter.dart#L511-L533",
+  "verification_logic": "The test constructs remote SyncChange values for inventory_batch, warehouse_transfer_order, and cash_accounting_delta, calls SqliteSyncStateService.applyAuthoritativeSyncChangesToSqliteTransaction directly, and independently queries the three receiving tables plus sync_changes rows and IDs. This provides concrete receiving-module persistence evidence. The indexed AUX-025 operation is automatic Direct synchronization; its controller _tick calls UnifiedSyncFactory.directEngine(store).syncNow(), and the adapter runs unified orchestration. The test does not drive the automatic controller or Direct engine/orchestration, so the initiating operation is not the indexed background route.",
+  "blocker": "No witness drives the automatic Direct controller through syncNow and observes these receiving modules. Direct applier invocation alone leaves parent-operation scope unresolved; keep PARTIAL pending architect review.",
+  "execution": "NOT_RUN"
+}
