@@ -1,0 +1,37 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-BAR-004-cross-module-blocker-map",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "49c4dead866bd76a14df5fa03f191ab0b2eec0a2",
+  "bundle_summary": {
+    "component": "Individual barcode generation route into editor and purchase drafts",
+    "bundle_size": 1,
+    "current_status_counts": {"MISSING": 1},
+    "evidence_update": "mapped existing source-contract test and exact missing behavioral assertion",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "BAR-004.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_security_barcode_test.dart",
+        "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
+        "line": 434,
+        "line_start": 434,
+        "line_end": 455
+      },
+      "source_reference": [
+        "lib/features/products/products_page_methods_03.dart:85-105",
+        "lib/features/products/products_page_components_04.dart:15-32",
+        "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217"
+      ],
+      "verification_logic": "The existing static source-contract test reads the product editor, sale-unit editor, and purchase quick-form source separately; it checks each generator entry point and check-digit/used-value logic, and checks that quick-purchase generation assigns the value to barcodeQuickController and later passes that controller value into the draft product. These are explicit route/source anchors, not a runtime assertion of the receiving controller or saved product.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "The current witness inspects source text only. It does not drive each entry point and assert the generated barcode reaches the correct product base/unit editor or quick-purchase draft value. Keep MISSING pending behavioral receiver assertions for the distinct routes.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
