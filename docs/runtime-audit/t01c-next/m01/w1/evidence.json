@@ -186,6 +186,38 @@
       "line": 51,
       "reason": "After the CustomersPage confirmation, directly reads the durable customer row and delete sync event, then checks the commerce active-customer projection excludes the ID and resolveCustomerName falls back to the walk-in customer. This observes the named customer index and sync-state effects; no replay semantics are claimed.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-018.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+      "selector": "deleting a held cart persists an empty list across SQLite reopen",
+      "line": 86,
+      "reason": "Creates a held cart through the SalesPage, opens the seller-gated held-cart dialog, and invokes its delete control. The list becomes empty and the restore affordance disappears; this declaration is scoped to the normal delete path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-018.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+      "selector": "deleting a held cart persists an empty list across SQLite reopen",
+      "line": 116,
+      "reason": "After the UI delete, independently queries SQLite settings for sale_held_carts_v1 and decodes the persisted value as an empty list. The check reads durable storage rather than the page-held cart projection.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-018.restart",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+      "selector": "deleting a held cart persists an empty list across SQLite reopen",
+      "line": 132,
+      "reason": "Closes the original fixture database, initializes a distinct validated SQLite database instance, creates a fresh AppStore and SalesPage, and independently confirms sale_held_carts_v1 remains an empty list with no restore affordance.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-018.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+      "selector": "view-only actor cannot open the held-cart delete controls",
+      "line": 163,
+      "reason": "Applies only sales.view while one held cart exists and asserts canSell is false, the parent Restore action is disabled, and the nested delete tooltip is unavailable. This covers denial through the seller-gated route into the delete dialog.",
+      "execution": "NOT_RUN"
     }
   ]
 }
