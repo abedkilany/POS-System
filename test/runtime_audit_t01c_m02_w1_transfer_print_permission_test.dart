@@ -94,6 +94,8 @@ void main() {
       expect(find.text(tr.text('no_access_current_role')), findsOneWidget);
       expect(find.text(order.orderNo), findsNothing);
       expect(find.byTooltip('Print'), findsNothing);
+      expect(find.byType(TextField), findsNothing);
+      expect(find.text(tr.text('complete_transfer_order')), findsNothing);
     },
   );
 }
