@@ -36,11 +36,15 @@ void main() {
     );
     await store.catalog.addOrUpdateProduct(product);
     final price = store.catalog.defaultProductPriceFor(product.id)!;
-    final originalProductPriceCount = (await BusinessSqliteStore.readProductPrices(db))
-        .where((row) => row.productId == product.id).length;
-    final originalOverrides = await BusinessSqliteStore.readProductPriceOverrides(db);
-    final originalOverrideCount = originalOverrides
-        .where((row) => row.productPriceId == price.id).length;
+    final originalCachedPrice = price.toJson();
+    final originalPrices = (await BusinessSqliteStore.readProductPrices(db))
+        .where((row) => row.productId == product.id)
+        .map((row) => row.toJson())
+        .toList();
+    final originalOverrides = (await BusinessSqliteStore.readProductPriceOverrides(db))
+        .where((row) => row.productPriceId == price.id)
+        .map((row) => row.toJson())
+        .toList();
 
     await expectLater(
       store.catalog.setProductPriceOverride(
@@ -52,12 +56,16 @@ void main() {
     );
 
     expect(store.catalog.productPriceOverrides.where((row) => row.productPriceId == price.id), isEmpty);
-    expect(
-      (await BusinessSqliteStore.readProductPrices(db))
-          .where((row) => row.productId == product.id).length,
-      originalProductPriceCount,
-    );
-    final finalOverrides = await BusinessSqliteStore.readProductPriceOverrides(db);
-    expect(finalOverrides.where((row) => row.productPriceId == price.id).length, originalOverrideCount);
+    expect(store.catalog.defaultProductPriceFor(product.id)?.toJson(), originalCachedPrice);
+    final finalPrices = (await BusinessSqliteStore.readProductPrices(db))
+        .where((row) => row.productId == product.id)
+        .map((row) => row.toJson())
+        .toList();
+    final finalOverrides = (await BusinessSqliteStore.readProductPriceOverrides(db))
+        .where((row) => row.productPriceId == price.id)
+        .map((row) => row.toJson())
+        .toList();
+    expect(finalPrices, equals(originalPrices));
+    expect(finalOverrides, equals(originalOverrides));
   });
 }

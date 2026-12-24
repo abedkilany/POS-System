@@ -336,7 +336,7 @@
       "requirement_id": "PRD-016.invalid_boundary",
       "test_path": "test/runtime_audit_t01c_m02_w1_currency_override_boundary_test.dart",
       "selector": "M02-W1 blank override currency leaves pricing state unchanged",
-      "reason": "Exercises the empty-currency boundary that the owner method rejects before creating an override, then compares the in-memory override set and independent SQLite price/override cardinalities with their before state.",
+      "reason": "Exercises the empty-currency boundary that the owner method rejects before creating an override, then compares full serialized cached and SQLite price and override rows with their before state.",
       "source_refs": [
         "lib/data/app_store_pricing_costing.dart:520-539",
         "lib/core/storage/sqlite/business_sqlite_store.dart:331-343"
