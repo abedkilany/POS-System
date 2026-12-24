@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -61,5 +64,21 @@ void main() {
     expect(syncChange.payload['id'], userId);
     expect(syncChange.payload['roleId'], roleId);
     expect(syncChange.payload['username'], 'm02_w1_cashier');
+    final pendingSync = await SqliteMigrationManager.database!.customSelect(
+      'SELECT operation, payload_json FROM pending_sync_changes '
+      'WHERE entity_type = ? AND entity_id = ?',
+      variables: <Variable<Object>>[
+        const Variable<String>('user'),
+        const Variable<String>(userId),
+      ],
+    ).get();
+    final createEvent = pendingSync.singleWhere(
+      (row) => row.read<String>('operation') == 'create',
+    );
+    final createPayload =
+        jsonDecode(createEvent.read<String>('payload_json')) as Map<String, dynamic>;
+    expect(createPayload['id'], userId);
+    expect(createPayload['roleId'], roleId);
+    expect(createPayload['username'], 'm02_w1_cashier');
   });
 }
