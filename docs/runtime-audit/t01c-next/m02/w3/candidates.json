@@ -12,7 +12,7 @@
       "requirement_id": "INV-008.invalid_boundary",
       "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
       "selector": "M02-W3 unsupported expiry batch status is rejected before dispatch",
-      "reason": "Sends an unsupported expiry-batch status to the owner method and verifies its domain rejection occurs without adding an inventory-batch status envelope.",
+      "reason": "Creates a real active batch through the stock-adjustment owner, submits the unsupported status `recalled` for that batch, then checks the exact unsupported-status error, unchanged durable status/version, and unchanged status-envelope count.",
       "status": "NOT_RUN"
     }
   ]
