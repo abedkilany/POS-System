@@ -67,7 +67,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'closed shift report prints the selected persisted shift as a PDF',
+    'closed shift report loads ledger movement and prints the selected persisted shift',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -79,7 +79,7 @@ void main() {
         INSERT INTO cash_locations
           (id, code, name, type, account_id, current_balance, created_at,
            updated_at, store_id, branch_id)
-        VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 75, ?, ?, 'store-1', 'main')
+        VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 87, ?, ?, 'store-1', 'main')
         ''', variables: <Variable<Object>>[
         const Variable<String>('m01-w1-shift-report-location'),
         const Variable<String>('M01-W1-SHIFT-REPORT'),
@@ -92,7 +92,7 @@ void main() {
           (id, drawer_no, cash_location_id, opened_at, closed_at, status,
            opening_balance, expected_cash, counted_cash, difference, opened_by,
            closed_by, store_id, branch_id, updated_at)
-        VALUES (?, ?, ?, ?, ?, 'closed', 75, 75, 75, 0, 'M01 W1 cashier',
+        VALUES (?, ?, ?, ?, ?, 'closed', 75, 87, 87, 0, 'M01 W1 cashier',
                 'M01 W1 manager', 'store-1', 'main', ?)
         ''', variables: <Variable<Object>>[
         const Variable<String>('m01-w1-shift-report-session'),
@@ -102,6 +102,33 @@ void main() {
         const Variable<String>('2042-03-06T11:00:00.000Z'),
         const Variable<String>('2042-03-06T11:00:00.000Z'),
       ]);
+
+      await db.customInsert('''
+        INSERT INTO cash_ledger_transactions
+          (id, type, direction, amount, cash_location_id,
+           cash_drawer_session_id, occurred_at, created_at, updated_at)
+        VALUES (?, 'receipt', 'in', 12, ?, ?, ?, ?, ?)
+        ''', variables: <Variable<Object>>[
+        const Variable<String>('m01-w1-shift-report-ledger-row'),
+        const Variable<String>('m01-w1-shift-report-location'),
+        const Variable<String>('m01-w1-shift-report-session'),
+        const Variable<String>('2042-03-06T10:30:00.000Z'),
+        const Variable<String>('2042-03-06T10:30:00.000Z'),
+        const Variable<String>('2042-03-06T10:30:00.000Z'),
+      ]);
+      final persistedMovement = await db.customSelect(
+        'SELECT direction, amount, cash_location_id, cash_drawer_session_id '
+        'FROM cash_ledger_transactions WHERE id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-shift-report-ledger-row'),
+        ],
+      ).getSingle();
+      expect(persistedMovement.read<String>('direction'), 'in');
+      expect(persistedMovement.read<double>('amount'), 12);
+      expect(persistedMovement.read<String>('cash_location_id'),
+          'm01-w1-shift-report-location');
+      expect(persistedMovement.read<String>('cash_drawer_session_id'),
+          'm01-w1-shift-report-session');
 
       final persistedSession = await db.customSelect(
         'SELECT status, cash_location_id, opening_balance, expected_cash, '
@@ -114,8 +141,8 @@ void main() {
       expect(persistedSession.read<String>('cash_location_id'),
           'm01-w1-shift-report-location');
       expect(persistedSession.read<double>('opening_balance'), 75);
-      expect(persistedSession.read<double>('expected_cash'), 75);
-      expect(persistedSession.read<double>('counted_cash'), 75);
+      expect(persistedSession.read<double>('expected_cash'), 87);
+      expect(persistedSession.read<double>('counted_cash'), 87);
       expect(persistedSession.read<double>('difference'), 0);
 
       final observer = _CapturedPrint();
@@ -130,6 +157,11 @@ void main() {
       await tester.tap(reportAction);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('M01-W1-SHIFT • M01 W1 report drawer'), findsOneWidget);
+      final detailSwitch = find.byType(SwitchListTile);
+      expect(detailSwitch, findsOneWidget);
+      await tester.tap(detailSwitch);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('Detailed report'), findsOneWidget);
       final print = find.widgetWithText(FilledButton, 'Print');
       expect(print, findsOneWidget);
       final bytes = await tester.runAsync(() async {
