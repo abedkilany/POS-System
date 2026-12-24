@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-AUX-052-physical-reads-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "3203fa27ed25819860466ad6a2f73903ab274c2b",
+  "scope": "Independent review of the live provider model-list network witness against the indexed physical-read axis.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "candidate_for_architect_partial": 1,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-052.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/assistant_provider_transport_test.dart",
+        "selector": "lists only supported Gemini text models in stable order",
+        "line_range": [275, 298]
+      },
+      "source_reference": "lib/features/assistant/assistant_provider_transport.dart#L94-L146; lib/features/assistant/assistant_provider_settings_page.dart#L204-L253",
+      "verification_logic": "The test sends AssistantProviderTransport.listModels through a mock HTTP client and independently observes the /v1beta/models request path, x-goog-api-key header, and filtered/deduplicated model result from a fixture response. The settings-page refresh handler calls the same transport method and assigns its return to _availableModels, but the test does not mount the settings page or assert that state update. This is a direct network-read boundary plus a source-linked UI consumer, not a persisted-state assertion.",
+      "proposed_status": "PARTIAL",
+      "blocker": "The provider transport request and returned model list are behaviorally asserted, but the indexed page’s refresh-to-visible-state path is not exercised. Architect review is needed to determine whether this proves the physical-read axis independently; current central status remains MISSING.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
