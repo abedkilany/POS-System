@@ -17,7 +17,10 @@
       "witness": {
         "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
         "selector": "AUD-T01C-W07-AUX079-CROSS dashboard margin agrees with posted accounting result",
-        "line": "1167-1183"
+        "line": [
+          1167,
+          1183
+        ]
       },
       "source_reference": "lib/features/dashboard/dashboard_snapshot_service.dart:105-120,245-248; lib/core/services/accounting_service_ledger_reports.dart:368-464",
       "verification_logic": "The same persisted fixture sale is read through DashboardSnapshotService.buildState and AccountingService.incomeStatementReport. The test independently asserts dashboard todaySalesTotal=20 and todayProfitTotal=12, then accounting income.netProfit=12; the comment identifies line cost 8 against sales 20. The dashboard aggregation and ledger report are separate consumers, and matching the posted accounting result establishes the named cross-module outcome for the dashboard summary.",

@@ -4,44 +4,62 @@
   "base_commit": "fb685f8fcbb9240b030464a4b9b60356a931f3a9",
   "scope": "Current live AUX-060 physical_reads_writes, cross_module, and sync axes",
   "bundle_summary": {
-    "keys": 3,
-    "review_candidates": 3,
-    "acceptance_claimed": false
+    "keys": 0,
+    "review_candidates": 0,
+    "acceptance_claimed": false,
+    "reconciled_accepted_count": 3
   },
   "execution": "NOT_RUN",
-  "requirements": [
+  "requirements": [],
+  "reconciled_accepted": [
     {
       "requirement_id": "AUX-060.physical_reads_writes",
       "axis": "physical_reads_writes",
-      "current_status": "PARTIAL",
-      "witness": {"test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart", "selector": "committed cash location mutation enters the accounting sync payload", "line": 14},
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+        "selector": "committed cash location mutation enters the accounting sync payload",
+        "line": 14
+      },
       "source_reference": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart:39-66; lib/data/app_store_persistence_sync_core_outbox.dart:196-240",
       "verification_logic": "After the accounting mutation listener fires, the test independently queries the persisted cash_locations row and the sync_events table, decodes each payload_json, and finds the matching location ID and code in the serialized cashLocations collection. This reads both the committed source row and generated durable outbox payload.",
-      "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness directly checks the location and event payload but does not inspect every outbox metadata column, retry state, or receiver acknowledgment.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "PARTIAL",
+      "proposal_at_delivery": "REVIEW_CANDIDATE",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     },
     {
       "requirement_id": "AUX-060.cross_module",
       "axis": "cross_module",
-      "current_status": "PARTIAL",
-      "witness": {"test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart", "selector": "committed cash location mutation enters the accounting sync payload", "line": 14},
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+        "selector": "committed cash location mutation enters the accounting sync payload",
+        "line": 14
+      },
       "source_reference": "lib/app_split_01.dart:52-55; test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart:19-66",
       "verification_logic": "The test installs the same accounting mutation listener used by the application, invokes AccountingService.createCashLocation, waits for listener-triggered recordPhase8AccountingMutationForSync, and asserts that the resulting sync event payload contains the exact created cash location. This directly observes the accounting-to-sync boundary.",
-      "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The test installs the listener directly rather than mounting the application root that registers it; Architect should confirm the listener callback is the indexed cross-module boundary under review.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "PARTIAL",
+      "proposal_at_delivery": "REVIEW_CANDIDATE",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     },
     {
       "requirement_id": "AUX-060.sync",
       "axis": "sync",
-      "current_status": "MISSING",
-      "witness": {"test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart", "selector": "committed cash location mutation enters the accounting sync payload", "line": 14},
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
+        "selector": "committed cash location mutation enters the accounting sync payload",
+        "line": 14
+      },
       "source_reference": "lib/app_split_01.dart:52-55; lib/data/app_store_persistence_sync_core_outbox.dart:196-240; test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart:45-66",
       "verification_logic": "The test waits for the mutation-triggered sync recording and queries sync_events for entity_type='cash_accounting_delta'. It decodes payload_json and independently verifies the created location ID and code occur in collections.cashLocations, proving the exact serialized sync section for this mutation.",
-      "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness verifies local event payload creation but not remote delivery or acknowledgment; Architect should confirm local serialized section is sufficient for the indexed sync contract.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "MISSING",
+      "proposal_at_delivery": "REVIEW_CANDIDATE",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     }
-  ]
+  ],
+  "central_reconciliation": "Accepted rows are preserved under reconciled_accepted as delivery history; they are removed from the active open-key manifest after central acceptance."
 }

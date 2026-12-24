@@ -17,7 +17,10 @@
       "witness": {
         "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
         "selector": "received purchase edit retains payment and blocks underfunded reduction",
-        "line": "2538-2637"
+        "line": [
+          2538,
+          2637
+        ]
       },
       "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-; test/runtime_audit_w02_purchase_gap_cases_test.dart:2571-2574,2614-2637",
       "verification_logic": "The fixture starts with four units at 6 each and payment 10, then a received edit changes quantity to five. The test independently asserts paidAmount=10, balanceDue=20 and persisted stock=5. After a rejected underfunded reduction it confirms persisted quantity=5, paidAmount=10 and stock=5; a valid reduction to four asserts balanceDue=14 and stock=4. These are explicit amount and quantity results for the received edit path.",

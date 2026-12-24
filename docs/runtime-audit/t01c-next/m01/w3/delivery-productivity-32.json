@@ -4,44 +4,62 @@
   "base_commit": "188afdb63214beace0b6f95123321deff272964b",
   "scope": "Current live RPT-022 normal, calculation, and physical-read axes",
   "bundle_summary": {
-    "keys": 3,
-    "review_candidates": 3,
-    "acceptance_claimed": false
+    "keys": 0,
+    "review_candidates": 0,
+    "acceptance_claimed": false,
+    "reconciled_accepted_count": 3
   },
   "execution": "NOT_RUN",
-  "requirements": [
+  "requirements": [],
+  "reconciled_accepted": [
     {
       "requirement_id": "RPT-022.normal",
       "axis": "normal",
-      "current_status": "PARTIAL",
-      "witness": {"test_path": "test/runtime_audit_open_drawer_report_test.dart", "selector": "open drawer report separates session movements and excludes deleted or closed rows", "line": 48},
+      "witness": {
+        "test_path": "test/runtime_audit_open_drawer_report_test.dart",
+        "selector": "open drawer report separates session movements and excludes deleted or closed rows",
+        "line": 48
+      },
       "source_reference": "lib/core/services/accounting_service_cash_operations.dart:234-266; test/runtime_audit_open_drawer_report_test.dart:48-200",
       "verification_logic": "The test creates three drawer sessions and related movements, then calls listOpenCashDrawersReport. It asserts the two open session rows are returned with their exact IDs, names, statuses, and locations, while the closed session is absent. This is a successful report result for multiple sessions.",
-      "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The test directly invokes the report service rather than mounting the accounting page report action; Architect should confirm service-level report observation covers the indexed operation.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "PARTIAL",
+      "proposal_at_delivery": "REVIEW_CANDIDATE",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     },
     {
       "requirement_id": "RPT-022.calculation",
       "axis": "calculation",
-      "current_status": "PARTIAL",
-      "witness": {"test_path": "test/runtime_audit_open_drawer_report_test.dart", "selector": "open drawer report separates session movements and excludes deleted or closed rows", "line": 48},
+      "witness": {
+        "test_path": "test/runtime_audit_open_drawer_report_test.dart",
+        "selector": "open drawer report separates session movements and excludes deleted or closed rows",
+        "line": 48
+      },
       "source_reference": "lib/core/services/accounting_service_cash_operations.dart:236-254; test/runtime_audit_open_drawer_report_test.dart:155-199",
       "verification_logic": "The test seeds opening values 100 and 40, then ledger movements +25, -10, and -3.25 while excluding a deleted +500 row. It asserts report debit/credit/balance values of 100/115/115 and 40/36.75/36.75 for the corresponding sessions, confirming the report's session movement aggregation against independently computed totals.",
-      "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The test directly seeds final cash-location/session balances and only exercises two drawer examples; Architect should confirm the independently calculated values meet the report calculation contract.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "PARTIAL",
+      "proposal_at_delivery": "REVIEW_CANDIDATE",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     },
     {
       "requirement_id": "RPT-022.physical_reads_writes",
       "axis": "physical_reads_writes",
-      "current_status": "PARTIAL",
-      "witness": {"test_path": "test/runtime_audit_open_drawer_report_test.dart", "selector": "open drawer report separates session movements and excludes deleted or closed rows", "line": 48},
+      "witness": {
+        "test_path": "test/runtime_audit_open_drawer_report_test.dart",
+        "selector": "open drawer report separates session movements and excludes deleted or closed rows",
+        "line": 48
+      },
       "source_reference": "lib/core/services/accounting_service_cash_operations.dart:236-264; test/runtime_audit_open_drawer_report_test.dart:101-179",
       "verification_logic": "The test persists session, location, and cash-ledger rows in SQLite, marks one ledger movement deleted and one session closed, then observes the report rows returned from the SQL-backed service. It checks exact session IDs, status, location reference, movement-derived values, and exclusion of the closed/deleted inputs.",
-      "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The returned report is the observer for the SQL query; the case does not separately inspect all source columns after report generation or mount the UI output artifact.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "PARTIAL",
+      "proposal_at_delivery": "REVIEW_CANDIDATE",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     }
-  ]
+  ],
+  "central_reconciliation": "Accepted rows are preserved under reconciled_accepted as delivery history; they are removed from the active open-key manifest after central acceptance."
 }

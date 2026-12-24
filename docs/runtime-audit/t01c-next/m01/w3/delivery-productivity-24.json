@@ -4,16 +4,17 @@
   "base_commit": "34b83ab88565ef0973f81a7d86226624648a1ba1",
   "scope": "Current live CSH-001.normal only",
   "bundle_summary": {
-    "keys": 1,
-    "review_candidates": 1,
-    "acceptance_claimed": false
+    "keys": 0,
+    "review_candidates": 0,
+    "acceptance_claimed": false,
+    "reconciled_accepted_count": 1
   },
   "execution": "NOT_RUN",
-  "requirements": [
+  "requirements": [],
+  "reconciled_accepted": [
     {
       "requirement_id": "CSH-001.normal",
       "axis": "normal",
-      "current_status": "PARTIAL",
       "witness": {
         "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
         "selector": "cash/accounting mutations appear in the exported sync snapshot",
@@ -21,9 +22,12 @@
       },
       "source_reference": "lib/core/services/accounting_service_cash_drawers.dart:75-123; test/runtime_audit_w04_cash_cheque_behavior_test.dart:707-713",
       "verification_logic": "The test creates a cash location, invokes AccountingService.openCashDrawer with that exact location and a unique drawer number, then selects the session by cash_location_id with status='open' and captures the resulting session ID. The single-row query can succeed only when the indexed operation has created a persisted open session. This is an independent successful-path assertion for opening the cash drawer; later close/snapshot assertions are outside this normal-axis evidence.",
-      "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The selector is a service-level scenario and does not mount the Cash / Sales shift quick-action UI. Architect should confirm the direct operation plus persisted open-session observation covers the indexed normal path.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "PARTIAL",
+      "proposal_at_delivery": "REVIEW_CANDIDATE",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     }
-  ]
+  ],
+  "central_reconciliation": "Accepted rows are preserved under reconciled_accepted as delivery history; they are removed from the active open-key manifest after central acceptance."
 }

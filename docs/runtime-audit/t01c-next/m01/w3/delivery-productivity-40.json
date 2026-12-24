@@ -4,9 +4,10 @@
   "base_commit": "644916f103c42dd267f529c8037c4dccb4c51681",
   "scope": "Current live RPT-014 physical_reads_writes and cross_module axes",
   "bundle_summary": {
-    "keys": 2,
-    "review_candidates": 2,
-    "acceptance_claimed": false
+    "keys": 1,
+    "review_candidates": 0,
+    "acceptance_claimed": false,
+    "reconciled_accepted_count": 1
   },
   "execution": "NOT_RUN",
   "requirements": [
@@ -24,11 +25,12 @@
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The report result is the observer for the persisted SQL-backed source, but the test does not independently query the underlying order row after report generation or exercise a rendered report artifact.",
       "execution": "NOT_RUN"
-    },
+    }
+  ],
+  "reconciled_accepted": [
     {
       "requirement_id": "RPT-014.cross_module",
       "axis": "cross_module",
-      "current_status": "PARTIAL",
       "witness": {
         "test_path": "test/runtime_audit_tax_cash_flow_reports_test.dart",
         "selector": "manufacturing reports preserve output, status, journal and waste detail fields",
@@ -36,9 +38,12 @@
       },
       "source_reference": "lib/core/services/accounting_service_inventory_reports.dart:209-230; test/runtime_audit_tax_cash_flow_reports_test.dart:700-746",
       "verification_logic": "The test starts and finishes an inventory manufacturing order with explicit consumed and waste quantities. It then reads the accounting cost report and waste report for that same order, asserting output quantity, material/waste/eligible/unit costs, completed status, a nonempty journal entry ID, and matching waste product/quantity/reason. This drives the inventory-to-accounting-report boundary for the completed order.",
-      "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness confirms a nonempty journalEntryId but does not load the referenced journal row and match its account/amount values to the report result.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "PARTIAL",
+      "proposal_at_delivery": "REVIEW_CANDIDATE",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     }
-  ]
+  ],
+  "central_reconciliation": "Accepted rows are preserved under reconciled_accepted as delivery history; they are removed from the active open-key manifest after central acceptance."
 }
