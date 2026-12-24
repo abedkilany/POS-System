@@ -124,6 +124,14 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "CUS-002.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_edit_replay_test.dart",
+      "selector": "replaying the same customer edit keeps one identity row and records both updates",
+      "line": 18,
+      "reason": "Invokes addOrUpdateCustomer twice with the same edited object and stable customer ID. Direct SQLite reads show exactly one customer row with the requested values and exactly two customer update sync events for that same ID, making the replay outcome and side-effect cardinality explicit.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "QUO-001.physical_reads_writes",
       "test_path": "test/runtime_audit_t01c_m01_w1_quotation_sqlite_test.dart",
       "selector": "quotation create writes one durable header and exact item row",
