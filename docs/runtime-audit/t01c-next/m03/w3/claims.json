@@ -136,5 +136,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_restart_test.dart",
     "selector": "M03 cleared technical log stays absent after reopening the database",
     "reason": "Clears a specifically seeded technical log through the Diagnostics UI, closes and reopens a file-backed SQLite store with a fresh fixture, then verifies the deleted technical row remains absent while the separate audit row remains persisted."
+  },
+  {
+    "requirement_id": "AUX-041.failure_atomicity",
+    "test_path": "test/runtime_audit_t01c_m03_w3_clear_logs_failure_atomicity_test.dart",
+    "selector": "M03 failed technical log clear leaves the durable log set unchanged",
+    "reason": "Injects a SQLite ABORT trigger on one targeted app_logs delete, expects the owning AppLogger deletion call to fail with the injected message, and compares the exact ordered durable app_logs projection plus audit-row count before and after."
   }
 ]
