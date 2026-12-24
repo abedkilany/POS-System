@@ -64,5 +64,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
     "selector": "M03 all diagnostics export remains valid when the search has no matches",
     "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary."
+  },
+  {
+    "requirement_id": "SYS-028.normal",
+    "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
+    "selector": "M03 Settings manual local backup writes a nonempty checkpoint file",
+    "reason": "Drives the Settings backup-now action against a temporary configured destination and checks the exact .vtb artifact exists with nonzero bytes plus the success feedback."
   }
 ]
