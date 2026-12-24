@@ -1,9 +1,9 @@
 [
   {
-    "requirement_id": "PUR-011.calculation",
+    "requirement_id": "ACC-005.invalid_boundary",
     "status": "NOT_RUN",
-    "test_path": "test/runtime_audit_t01c_m01_w2_purchase_refund_calculation_test.dart",
-    "selector": "purchase return owner path derives refundable cash from returned quantity",
-    "reason": "The W2-scoped worker test creates a two-unit credit purchase at unit cost 6, authorizes the owner action, returns one unit through the commerce path, and observes refundable cash of 6 through the commerce owner API. Candidate remains NOT_RUN."
+    "test_path": "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
+    "selector": "account role rejects a blank account ID without changing its binding",
+    "reason": "The W2-scoped test calls the accounting account-role owner API with whitespace as the account ID, expects ArgumentError, and independently rereads the prior accounts_receivable binding to verify it remains unchanged. This is a distinct invalid-input candidate; it is authored but not run."
   }
 ]
