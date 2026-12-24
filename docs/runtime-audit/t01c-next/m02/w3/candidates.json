@@ -1,0 +1,12 @@
+{
+  "execution": "NOT_RUN",
+  "candidates": [
+    {
+      "requirement_id": "SET-013.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
+      "selector": "M02-W3 repeating the same shortcut update preserves one setting value",
+      "reason": "Applies the same searchProduct to F6 setting twice through the shortcut owner, then compares the persisted preference value and reads the resulting action binding through the owner loader.",
+      "status": "NOT_RUN"
+    }
+  ]
+}
