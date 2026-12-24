@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/snapshot/unified_snapshot.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
@@ -70,5 +71,58 @@ void main() {
     expect(persisted.currencyCode, 'LBP');
     expect(persisted.amount, 180000);
     expect(persisted.isActive, isTrue);
+  });
+
+  test('M02-W1 currency override appears in product pricing snapshot', () async {
+    final store = await support.readyPhase5SqliteStore();
+    const permissions = {
+      AppPermission.settingsManage,
+      AppPermission.productsCreate,
+      AppPermission.productsEdit,
+    };
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'm02-w1-override-snapshot-editor',
+        fullName: 'Override snapshot editor',
+        username: 'm02-w1-override-snapshot-editor',
+        passwordHash: '',
+        roleId: 'm02-w1-override-snapshot-editor',
+        extraPermissions: permissions,
+      ),
+      currentRole: 'Override snapshot editor',
+      permissions: permissions,
+      rememberLogin: false,
+    );
+    final product = support.phase5Product(
+      id: 'm02-w1-override-snapshot-product',
+      code: 'M02-W1-OVERRIDE-SNAPSHOT',
+      name: 'Override snapshot item',
+      stock: 0,
+      price: 3,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.catalog.setDefaultProductBasePrice(
+      productId: product.id,
+      unitId: 'base',
+      amount: 3,
+      currencyCode: 'USD',
+    );
+    final price = store.catalog.defaultProductPriceFor(product.id)!;
+    await store.catalog.setProductPriceOverride(
+      productPriceId: price.id,
+      currencyCode: 'LBP',
+      amount: 180000,
+    );
+
+    final chunks = await store.sync.exportSnapshotChunks(
+      sectionIds: {UnifiedSnapshotCatalog.productsCustomersSuppliers.id},
+    );
+    final payload = store.sync.snapshotPayloadFromChunks(chunks);
+    final overrides = payload['productPriceOverrides'] as List<dynamic>;
+    final override = overrides
+        .cast<Map<String, dynamic>>()
+        .singleWhere((row) => row['productPriceId'] == price.id && row['currencyCode'] == 'LBP');
+    expect(override['amount'], 180000);
+    expect(override['isActive'], isTrue);
   });
 }
