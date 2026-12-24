@@ -360,7 +360,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_sync_test.dart",
       "selector": "unallocated customer receipt persists its amount and pending sync state",
       "line": 35,
-      "reason": "Performs the indexed customer-account receipt through the AppStore payment path, then independently reads receipt_vouchers by stable idempotency key and asserts the exact customer, amount, unallocated amount and persisted pending sync_status.",
+      "reason": "Performs the indexed customer-account receipt through the AppStore payment path, then independently reads the durable voucher row and its exact `paymentReceived` account_transactions receiving-state row by voucher reference, including customer, amount, unallocated amount and pending sync statuses.",
       "execution": "NOT_RUN"
     }
   ]

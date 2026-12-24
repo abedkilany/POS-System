@@ -64,6 +64,31 @@ void main() {
       expect(rows.single.read<double>('amount'), 37.50);
       expect(rows.single.read<double>('unallocated_amount'), 37.50);
       expect(rows.single.read<String>('sync_status'), 'pending');
+
+      final receivedState = await SqliteMigrationManager.database!.customSelect(
+        'SELECT r.id AS receipt_id, a.id AS account_transaction_id, '
+        'a.account_type, a.account_id, a.transaction_type, a.reference_id, '
+        'a.debit, a.credit, a.sync_status '
+        'FROM receipt_vouchers r JOIN account_transactions a '
+        'ON a.reference_id = r.id '
+        "AND a.account_type = 'customer' "
+        "AND a.transaction_type = 'paymentReceived' "
+        'WHERE r.idempotency_key = ?',
+        variables: <Variable<Object>>[Variable<String>(idempotencyKey)],
+      ).get();
+      expect(receivedState, hasLength(1));
+      expect(receivedState.single.read<String>('receipt_id'), isNotEmpty);
+      expect(receivedState.single.read<String>('account_transaction_id'),
+          contains('customer-account-payment'));
+      expect(receivedState.single.read<String>('account_type'), 'customer');
+      expect(receivedState.single.read<String>('account_id'), customerId);
+      expect(receivedState.single.read<String>('transaction_type'),
+          'paymentReceived');
+      expect(receivedState.single.read<String>('reference_id'),
+          receivedState.single.read<String>('receipt_id'));
+      expect(receivedState.single.read<double>('debit'), 0);
+      expect(receivedState.single.read<double>('credit'), 37.50);
+      expect(receivedState.single.read<String>('sync_status'), 'pending');
     },
   );
 }
