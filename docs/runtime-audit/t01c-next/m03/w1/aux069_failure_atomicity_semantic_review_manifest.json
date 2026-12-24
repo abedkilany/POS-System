@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-AUX-069-failure-atomicity-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "3203fa27ed25819860466ad6a2f73903ab274c2b",
+  "scope": "Independent semantic review of the source-level failed-first-snapshot rollback candidate for Direct pairing.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "review_proposal": "RETAIN_MISSING",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-069.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "failed first Direct snapshot restores the provisional pairing state",
+        "line_range": [95, 123]
+      },
+      "source_reference": "lib/features/settings/sync_setup_page_pairing.dart#L160-L233",
+      "verification_logic": "The declaration reads the _connectDirect source as text and checks for saved prior identity/settings, provisional pairing markers, a rebuildFromHostSnapshot call, an if (!snapshot.ok) branch, and a call to rollbackProvisionalPairing. It does not execute the route, inject a failed snapshot, or independently compare identity/settings and durable pairing values before and after rollback.",
+      "proposed_status": "MISSING",
+      "blocker": "The candidate proves source structure only; no failure-path behavior assertion establishes rollback of provisional identity and settings. Keep MISSING.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
