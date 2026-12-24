@@ -1,0 +1,112 @@
+{
+  "bundle_id": "M03-W1-AUX-027-drive-backup-open-axes-01",
+  "lane": "M03-W1",
+  "central_queue_head": "3203fa27ed25819860466ad6a2f73903ab274c2b",
+  "scope": "Same-operation map of eight open axes for automatic Google Drive backup due-check after login. Existing startup test is source-only and not an executed backup behavior witness.",
+  "summary": {
+    "pairs": 8,
+    "missing": 8,
+    "review_proposal": "RETAIN_MISSING",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-027.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L156-L166; lib/core/services/google_drive_backup_service.dart#L1-L220",
+      "verification_logic": "No current behavior declaration invokes the indexed post-login automatic Google Drive due-check and independently observes its operation result. runtime_audit_startup_background_test.dart only inspects source-order and error-handling text for the launcher path.",
+      "proposed_status": "MISSING",
+      "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L156-L166; lib/core/services/google_drive_backup_service.dart#L1-L220",
+      "verification_logic": "No current behavior declaration invokes the indexed post-login automatic Google Drive due-check and independently observes its operation result. runtime_audit_startup_background_test.dart only inspects source-order and error-handling text for the launcher path.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L156-L166; lib/core/services/google_drive_backup_service.dart#L1-L220",
+      "verification_logic": "No current behavior declaration invokes the indexed post-login automatic Google Drive due-check and independently observes its operation result. runtime_audit_startup_background_test.dart only inspects source-order and error-handling text for the launcher path.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L156-L166; lib/core/services/google_drive_backup_service.dart#L1-L220",
+      "verification_logic": "No current behavior declaration invokes the indexed post-login automatic Google Drive due-check and independently observes its operation result. runtime_audit_startup_background_test.dart only inspects source-order and error-handling text for the launcher path.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L156-L166; lib/core/services/google_drive_backup_service.dart#L1-L220",
+      "verification_logic": "No current behavior declaration invokes the indexed post-login automatic Google Drive due-check and independently observes its operation result. runtime_audit_startup_background_test.dart only inspects source-order and error-handling text for the launcher path.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L156-L166; lib/core/services/google_drive_backup_service.dart#L1-L220",
+      "verification_logic": "No current behavior declaration invokes the indexed post-login automatic Google Drive due-check and independently observes its operation result. runtime_audit_startup_background_test.dart only inspects source-order and error-handling text for the launcher path.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L156-L166; lib/core/services/google_drive_backup_service.dart#L1-L220",
+      "verification_logic": "No current behavior declaration invokes the indexed post-login automatic Google Drive due-check and independently observes its operation result. runtime_audit_startup_background_test.dart only inspects source-order and error-handling text for the launcher path.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-027.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_01.dart#L156-L166; lib/core/services/google_drive_backup_service.dart#L1-L220",
+      "verification_logic": "No current behavior declaration invokes the indexed post-login automatic Google Drive due-check and independently observes its operation result. runtime_audit_startup_background_test.dart only inspects source-order and error-handling text for the launcher path.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
