@@ -1,0 +1,100 @@
+{
+  "bundle_id": "M03-W1-AUX-056-startup-update-open-axes-01",
+  "lane": "M03-W1",
+  "central_queue_head": "3203fa27ed25819860466ad6a2f73903ab274c2b",
+  "scope": "Same-operation mapping of the seven open axes for automatic shell-startup update checks in release builds. Existing manual settings-page source tests do not witness the indexed startup operation.",
+  "summary": {
+    "pairs": 7,
+    "missing": 7,
+    "review_proposal": "RETAIN_MISSING",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-056.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_02.dart#L93-L158; lib/features/settings/settings_page_update_widgets.dart#L85-L143; lib/core/services/app_update_service_io.dart#L209-L245",
+      "verification_logic": "No exact current behavioral declaration was identified for the indexed shell-startup release update check. The available runtime_audit_update_tools_test.dart declaration parses the manual settings-page _checkForUpdates source and does not invoke the shell-startup operation or observe an updater result.",
+      "proposed_status": "MISSING",
+      "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_02.dart#L93-L158; lib/features/settings/settings_page_update_widgets.dart#L85-L143; lib/core/services/app_update_service_io.dart#L209-L245",
+      "verification_logic": "No exact current behavioral declaration was identified for the indexed shell-startup release update check. The available runtime_audit_update_tools_test.dart declaration parses the manual settings-page _checkForUpdates source and does not invoke the shell-startup operation or observe an updater result.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_02.dart#L93-L158; lib/features/settings/settings_page_update_widgets.dart#L85-L143; lib/core/services/app_update_service_io.dart#L209-L245",
+      "verification_logic": "No exact current behavioral declaration was identified for the indexed shell-startup release update check. The available runtime_audit_update_tools_test.dart declaration parses the manual settings-page _checkForUpdates source and does not invoke the shell-startup operation or observe an updater result.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_02.dart#L93-L158; lib/features/settings/settings_page_update_widgets.dart#L85-L143; lib/core/services/app_update_service_io.dart#L209-L245",
+      "verification_logic": "No exact current behavioral declaration was identified for the indexed shell-startup release update check. The available runtime_audit_update_tools_test.dart declaration parses the manual settings-page _checkForUpdates source and does not invoke the shell-startup operation or observe an updater result.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_02.dart#L93-L158; lib/features/settings/settings_page_update_widgets.dart#L85-L143; lib/core/services/app_update_service_io.dart#L209-L245",
+      "verification_logic": "No exact current behavioral declaration was identified for the indexed shell-startup release update check. The available runtime_audit_update_tools_test.dart declaration parses the manual settings-page _checkForUpdates source and does not invoke the shell-startup operation or observe an updater result.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_02.dart#L93-L158; lib/features/settings/settings_page_update_widgets.dart#L85-L143; lib/core/services/app_update_service_io.dart#L209-L245",
+      "verification_logic": "No exact current behavioral declaration was identified for the indexed shell-startup release update check. The available runtime_audit_update_tools_test.dart declaration parses the manual settings-page _checkForUpdates source and does not invoke the shell-startup operation or observe an updater result.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-056.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/app_split_02.dart#L93-L158; lib/features/settings/settings_page_update_widgets.dart#L85-L143; lib/core/services/app_update_service_io.dart#L209-L245",
+      "verification_logic": "No exact current behavioral declaration was identified for the indexed shell-startup release update check. The available runtime_audit_update_tools_test.dart declaration parses the manual settings-page _checkForUpdates source and does not invoke the shell-startup operation or observe an updater result.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
