@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
@@ -223,5 +224,55 @@ void main() {
     expect(result.message,
         'Host devices cannot rebuild from LAN Host snapshots. Use Transfer Host instead.');
     expect(progress, isEmpty);
+  });
+
+  test('client host snapshot rebuild survives reopening the same SQLite file',
+      () async {
+    final directory = await Directory.systemTemp.createTemp('m03-rebuild-restart-');
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/client.sqlite');
+    final fixture = await M03Fixture.open(file: file, role: DeviceRole.client);
+    final clientId = fixture.store.runtime.identity.deviceId;
+    final hostSnapshot = jsonEncode({
+      'products': [_product('Restarted host coffee', price: 23).toJson()],
+      'customers': [],
+    });
+    final service = _LocalSnapshotLanService(fixture.store, hostSnapshot);
+    final adapter = LanSyncTransportAdapter(
+      service: service,
+      settings: const LanSyncSettings(
+        host: 'm03-local-host',
+        port: 8787,
+        autoSyncEnabled: true,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'm03-fixture-token',
+      ),
+    );
+
+    final result = await adapter.rebuildFromHostSnapshot();
+    final beforeRestart = await fixture.database.customSelect('''
+          SELECT id, code, name, price FROM products
+           WHERE id = 'm03-host-snapshot-product'
+        ''').getSingle();
+    expect(result.ok, isTrue);
+    expect(beforeRestart.read<String>('name'), 'Restarted host coffee');
+    await fixture.close();
+
+    final reopened = await M03Fixture.open(file: file, role: DeviceRole.client);
+    final reopenedRow = await reopened.database.customSelect('''
+          SELECT id, code, name, price FROM products
+           WHERE id = 'm03-host-snapshot-product'
+        ''').getSingle();
+    expect(reopened.store.runtime.identity.deviceId, clientId);
+    expect(reopened.store.runtime.identity.deviceRole, DeviceRole.client);
+    expect(reopenedRow.data, beforeRestart.data);
+    expect(
+      reopened.store.catalog.products
+          .singleWhere((product) => product.id == 'm03-host-snapshot-product')
+          .name,
+      'Restarted host coffee',
+    );
   });
 }
