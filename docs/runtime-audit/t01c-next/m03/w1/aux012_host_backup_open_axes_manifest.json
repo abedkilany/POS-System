@@ -1,0 +1,112 @@
+{
+  "bundle_id": "M03-W1-AUX-012-host-backup-open-axes-01",
+  "lane": "M03-W1",
+  "central_queue_head": "f4c602c8f67f0e226f2494931702bde446fa90dd",
+  "scope": "Same-operation map of the eight remaining Host automatic local-backup axes after central acceptance of the client-role boundary.",
+  "summary": {
+    "pairs": 8,
+    "missing": 8,
+    "review_proposal": "RETAIN_MISSING",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-012.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The current client-only LocalAutoBackupService.runDueBackup test proves the accepted client exclusion boundary only. It does not execute a Host due backup, independently read the created backup artifact, or exercise this axis for the indexed automatic local-backup operation. No other exact behavior declaration was found for this axis.",
+      "proposed_status": "MISSING",
+      "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The current client-only LocalAutoBackupService.runDueBackup test proves the accepted client exclusion boundary only. It does not execute a Host due backup, independently read the created backup artifact, or exercise this axis for the indexed automatic local-backup operation. No other exact behavior declaration was found for this axis.",
+      "proposed_status": "MISSING",
+      "blocker": "Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The current client-only LocalAutoBackupService.runDueBackup test proves the accepted client exclusion boundary only. It does not execute a Host due backup, independently read the created backup artifact, or exercise this axis for the indexed automatic local-backup operation. No other exact behavior declaration was found for this axis.",
+      "proposed_status": "MISSING",
+      "blocker": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The current client-only LocalAutoBackupService.runDueBackup test proves the accepted client exclusion boundary only. It does not execute a Host due backup, independently read the created backup artifact, or exercise this axis for the indexed automatic local-backup operation. No other exact behavior declaration was found for this axis.",
+      "proposed_status": "MISSING",
+      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The current client-only LocalAutoBackupService.runDueBackup test proves the accepted client exclusion boundary only. It does not execute a Host due backup, independently read the created backup artifact, or exercise this axis for the indexed automatic local-backup operation. No other exact behavior declaration was found for this axis.",
+      "proposed_status": "MISSING",
+      "blocker": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The current client-only LocalAutoBackupService.runDueBackup test proves the accepted client exclusion boundary only. It does not execute a Host due backup, independently read the created backup artifact, or exercise this axis for the indexed automatic local-backup operation. No other exact behavior declaration was found for this axis.",
+      "proposed_status": "MISSING",
+      "blocker": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The current client-only LocalAutoBackupService.runDueBackup test proves the accepted client exclusion boundary only. It does not execute a Host due backup, independently read the created backup artifact, or exercise this axis for the indexed automatic local-backup operation. No other exact behavior declaration was found for this axis.",
+      "proposed_status": "MISSING",
+      "blocker": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-012.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "review_proposal": "RETAIN_MISSING",
+      "witness": null,
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+      "verification_logic": "The current client-only LocalAutoBackupService.runDueBackup test proves the accepted client exclusion boundary only. It does not execute a Host due backup, independently read the created backup artifact, or exercise this axis for the indexed automatic local-backup operation. No other exact behavior declaration was found for this axis.",
+      "proposed_status": "MISSING",
+      "blocker": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
