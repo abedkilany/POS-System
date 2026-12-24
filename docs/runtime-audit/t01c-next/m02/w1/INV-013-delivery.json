@@ -24,7 +24,8 @@
         "line_start": 141,
         "line_end": 222,
         "source_commit": "8de78e446ff09645f46a15f537b5fea427a3b802",
-        "source_branch": "audit/t01c/m02/w12"
+        "source_branch": "audit/t01c/m02/w12",
+        "line": 141
       },
       "source_reference": [
         "lib/data/app_store_inventory.dart:67-100",

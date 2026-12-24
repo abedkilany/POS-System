@@ -24,7 +24,8 @@
         "line_start": 1413,
         "line_end": 1530,
         "source_commit": "637081c527aded0938d048648c3e806bc5574b68",
-        "source_branch": "audit/t01c/m02/w11"
+        "source_branch": "audit/t01c/m02/w11",
+        "line": 1413
       },
       "source_reference": [
         "lib/data/app_store_inventory_count_reversal_batches.dart:248-285",
@@ -45,7 +46,8 @@
         "line_start": 1435,
         "line_end": 1489,
         "source_commit": "637081c527aded0938d048648c3e806bc5574b68",
-        "source_branch": "audit/t01c/m02/w11"
+        "source_branch": "audit/t01c/m02/w11",
+        "line": 1435
       },
       "source_reference": [
         "lib/data/app_store_inventory_count_reversal_batches.dart:248-285",

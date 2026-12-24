@@ -1,0 +1,23 @@
+{
+  "worker": "M02-W1",
+  "updated_against_central_queue": "current central requirements.csv snapshot",
+  "blocks": [
+    {
+      "requirement_id": "SEC-004.retry_idempotency",
+      "status": "BLOCKED",
+      "reason_code": "SECURITY_USER_REPLAY_CONTRACT_UNRESOLVED",
+      "owner_decision": "Define a stable user-creation replay identity or approve the retry contract. Current same-ID/password replay recomputes salted password hash and emits fresh sync/audit mutations.",
+      "worker_action": "Preserve blocked status; do not infer idempotency from equal user fields.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "MFG-001.retry_idempotency",
+      "status": "BLOCKED",
+      "reason_code": "MANUFACTURING_REQUEST_IDENTITY",
+      "owner_decision": "Settle manufacturing request identity or approved dispatch boundary; separate valid creates can have identical fields, so field equality cannot establish replay identity.",
+      "worker_action": "Preserve blocked status; do not assert one result from matching create fields.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "acceptance_claims": 0
+}

@@ -24,7 +24,8 @@
         "line_start": 79,
         "line_end": 140,
         "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
-        "source_branch": "audit/t01c/m02/w10"
+        "source_branch": "audit/t01c/m02/w10",
+        "line": 79
       },
       "source_reference": [
         "lib/features/barcode/barcode_labels_page.dart:138-159",
@@ -46,7 +47,8 @@
         "line_start": 230,
         "line_end": 249,
         "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
-        "source_branch": "audit/t01c/m02/w10"
+        "source_branch": "audit/t01c/m02/w10",
+        "line": 230
       },
       "source_reference": [
         "lib/features/products/products_page_methods_03.dart:85-105",
@@ -67,7 +69,8 @@
         "line_start": 230,
         "line_end": 249,
         "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
-        "source_branch": "audit/t01c/m02/w10"
+        "source_branch": "audit/t01c/m02/w10",
+        "line": 230
       },
       "source_reference": [
         "lib/features/products/products_page_methods_03.dart:75-82",

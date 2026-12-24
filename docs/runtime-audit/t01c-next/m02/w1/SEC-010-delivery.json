@@ -5,12 +5,12 @@
   "base_lane_head": "d74035e03a2a15659ad6dbd18f6acf88891536f8",
   "bundle_summary": {
     "component": "Support password reset: remote confirmation followed by local owner credential update",
-    "bundle_size": 7,
+    "bundle_size": 6,
     "status_counts": {
       "PARTIAL": 1,
-      "MISSING": 6
+      "MISSING": 5
     },
-    "evidence_added": "one static test witness",
+    "evidence_added": "one static test witness; keys already accepted centrally removed from worker delivery",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -50,28 +50,6 @@
       "verification_logic": "No exact scoped assertion is currently linked for this axis; execution evidence is unavailable and must remain NOT_RUN.",
       "proposed_status": "MISSING_RETAIN",
       "blocker": "No exact scoped witness for this axis in the selected evidence.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "SEC-010.cross_module",
-      "axis": "cross_module",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_success_test.dart",
-        "selector": "M02-W1 support reset applies remote confirmation to local SQLite owner",
-        "lines": [
-          16,
-          65
-        ]
-      },
-      "source_reference": [
-        "lib/features/security/login_gate_page_methods_02.dart:121-138",
-        "lib/core/services/account_auth_service.dart:456-470",
-        "lib/data/app_store_identity_users_authentication.dart:332-351"
-      ],
-      "verification_logic": "Mocks a successful remote password-reset response, verifies normalized request fields, applies the password to the local owner through AppStore, confirms the old login fails and the new login succeeds, and independently reads the persisted user row. It exercises the service and local mutation boundaries in sequence, not the full LoginGate UI route.",
-      "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The test does not drive the LoginGate dialog or a real remote control plane; keep the pair partial pending exact UI/owner-policy evidence.",
       "execution": "NOT_RUN"
     },
     {
