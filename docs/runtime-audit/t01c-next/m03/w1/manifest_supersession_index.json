@@ -4,8 +4,8 @@
   "central_queue_head": "437949058f1f8b9fa311c3eb820d5e94b4b5279e",
   "selection_rule": "For repeated references, canonical points to the most recently committed W1 manifest. The current_central_dispositions section records current accepted states from the central queue even when a key occurs in only one worker manifest. Older duplicate references are retained for history and navigation only.",
   "summary": {
-    "duplicate_requirement_ids": 36,
-    "references_across_duplicates": 98,
+    "duplicate_requirement_ids": 37,
+    "references_across_duplicates": 100,
     "centrally_accepted_manifest_ids": 1,
     "execution": "NOT_RUN"
   },
@@ -248,6 +248,17 @@
       "superseded_manifests": [
         "disjoint_recovery_partial_manifest.json",
         "partial_backup_recovery_review_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "SYS-005.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "sys005_permissions_semantic_review_manifest.json",
+      "canonical_manifest_commit": "472af69",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
