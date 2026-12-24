@@ -17,7 +17,7 @@
       "witness": {
         "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
         "selector": "settled or bounced cheques cannot transition twice",
-        "line": "1068-1100"
+        "line": 1068
       },
       "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:497-550",
       "verification_logic": "The witness starts two settle calls concurrently and then attempts bounce, finally asserting the cheque remains cleared with empty notes. It similarly starts two bounce calls and then attempts settle, asserting bounced status and exactly one visible reason suffix. The source queries only pending cheques and returns when no pending row is found. This establishes a terminal-state guard and some visible state invariants, but the parallel calls are not serialized in an explicit transaction and the test does not inspect audit-log row count or other effects.",
