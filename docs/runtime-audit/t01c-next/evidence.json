@@ -34411,9 +34411,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "SYS-006.normal",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
       "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
@@ -34459,9 +34459,9 @@
         "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "SYS-006.normal",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
           "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
           "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
@@ -34507,9 +34507,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "SYS-006.sync",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
       "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
@@ -34555,9 +34555,9 @@
         "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "SYS-006.sync",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
           "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
           "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
@@ -34603,9 +34603,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "SYS-006.invalid_boundary",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rejects malformed host snapshot without changing SQLite",
       "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
@@ -34647,9 +34647,9 @@
         "reason": "The real rebuild adapter passes a fixed malformed snapshot through the actual import parser. The exact parser exception is propagated as a rebuild failure while the persisted and loaded product preimage remains price 8 and its original name.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "SYS-006.invalid_boundary",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
           "selector": "LAN client rejects malformed host snapshot without changing SQLite",
           "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
@@ -34691,9 +34691,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "AUX-017.normal",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
       "selector": "M03 maintenance exports the diagnostic report to the selected file",
       "reason": "Uses the Maintenance page's real export control with a local file-picker fixture and confirms the exported JSON contains the maintenance and startup timing report sections.",
@@ -34771,9 +34771,9 @@
         "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "AUX-017.normal",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
           "selector": "M03 maintenance exports the diagnostic report to the selected file",
           "reason": "Uses the Maintenance page's real export control with a local file-picker fixture and confirms the exported JSON contains the maintenance and startup timing report sections.",
@@ -34851,9 +34851,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "AUX-017.physical_reads_writes",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
       "selector": "M03 maintenance exports the diagnostic report to the selected file",
       "reason": "Reads the selected filesystem output independently after export and compares it with the parsed diagnostic report and the requested timestamped JSON filename.",
@@ -34931,9 +34931,9 @@
         "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "AUX-017.physical_reads_writes",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
           "selector": "M03 maintenance exports the diagnostic report to the selected file",
           "reason": "Reads the selected filesystem output independently after export and compares it with the parsed diagnostic report and the requested timestamped JSON filename.",
@@ -35011,9 +35011,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "AUX-017.invalid_boundary",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
       "selector": "M03 cancelled technical report save reports cancellation and writes no file",
       "reason": "Uses the Maintenance page's actual report export button with a cancelled local file picker, asserts the exact localized cancellation message, and verifies the isolated output directory remains empty.",
@@ -35055,9 +35055,9 @@
         "reason": "The actual enabled Maintenance action reaches the local picker, whose cancel response produces the exact cancellation message and leaves the isolated target directory empty.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "AUX-017.invalid_boundary",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
           "selector": "M03 cancelled technical report save reports cancellation and writes no file",
           "reason": "Uses the Maintenance page's actual report export button with a cancelled local file picker, asserts the exact localized cancellation message, and verifies the isolated output directory remains empty.",
@@ -35099,9 +35099,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "AUX-017.permissions",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
       "selector": "M03 maintenance exports the diagnostic report to the selected file",
       "reason": "The real manager creates the report; a maintenance-view-only actor sees the same export control disabled, and attempting the same control causes no second picker request or file change.",
@@ -35179,9 +35179,9 @@
         "reason": "The owner successfully exports through the visible control. A distinct maintenance-view-only effective actor still enters the page but the same control has no enabled action, and tapping it causes no additional picker request or output change.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "AUX-017.permissions",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
           "selector": "M03 maintenance exports the diagnostic report to the selected file",
           "reason": "The real manager creates the report; a maintenance-view-only actor sees the same export control disabled, and attempting the same control causes no second picker request or file change.",
@@ -35259,9 +35259,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "SYS-027.restart",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
       "selector": "SYS-027 local backup settings survive reopening the SQLite store",
       "reason": "Calls the real local backup settings service, verifies five preference rows in the local SQLite file, resets and reopens that same file through the supported test database fixture, and asserts the settings service reloads every saved value.",
@@ -35307,9 +35307,9 @@
         "reason": "The real desktop automatic-backup configurator persists five settings in an isolated file. Reset closes SQLite and clears the mirror. Reopening that file hydrates a fresh mirror and the actual loader returns the exact path, enabled state and retention values.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "SYS-027.restart",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
           "selector": "SYS-027 local backup settings survive reopening the SQLite store",
           "reason": "Calls the real local backup settings service, verifies five preference rows in the local SQLite file, resets and reopens that same file through the supported test database fixture, and asserts the settings service reloads every saved value.",
@@ -35355,9 +35355,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "SYS-027.cross_module",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
       "selector": "Settings backup control saves retention into local SQLite",
       "reason": "Drives the real Settings Backups control, changes the local backup retention setting, saves it through the settings card, and independently reads the resulting value from the SQLite settings table.",
@@ -35403,9 +35403,9 @@
         "reason": "The actual authorized Settings Backups card loads the isolated default daily retention 7. Changing the localized field to 13 and invoking its unique enabled Save routes through the owning backup settings service. An independently queried SQLite scalar reaches exactly 13 and the UI observes the localized acknowledgement.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "SYS-027.cross_module",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
           "selector": "Settings backup control saves retention into local SQLite",
           "reason": "Drives the real Settings Backups control, changes the local backup retention setting, saves it through the settings card, and independently reads the resulting value from the SQLite settings table.",
@@ -35451,9 +35451,9 @@
     },
     {
       "manager": "M03",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "requirement_id": "SYS-027.permissions",
-      "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
       "selector": "role without backup scope cannot open the Settings Backups section",
       "reason": "Applies a restricted settingsView-only session with no backup/manage or sync/manage grants, then verifies the actual SettingsPage exposes its translated General section but omits Backups and the automatic backup control.",
@@ -35507,9 +35507,9 @@
         "reason": "The actual SettingsPage admits an effective settingsView-only actor to General while all effective backup grants are absent. The Backups section and automatic-local backup configuration control are hidden; the separately accepted positive host save establishes the authorized path.",
         "reviewed_case": {
           "manager": "M03",
-          "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "requirement_id": "SYS-027.permissions",
-          "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
           "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
           "selector": "role without backup scope cannot open the Settings Backups section",
           "reason": "Applies a restricted settingsView-only session with no backup/manage or sync/manage grants, then verifies the actual SettingsPage exposes its translated General section but omits Backups and the automatic backup control.",
@@ -35557,6 +35557,110 @@
             }
           ],
           "declaration_sha256": "40f6dd8fba462abe271a6eab84110725395e478aa4cc9d84ce91c0b870b50981",
+          "worker": "M03-W2"
+        }
+      }
+    },
+    {
+      "manager": "M03",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
+      "requirement_id": "SYS-027.retry_idempotency",
+      "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
+      "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
+      "selector": "SYS-027 replaying local backup settings keeps one identical SQLite postimage",
+      "reason": "Replays the same local backup settings through the real service against an isolated SQLite file, then compares the exact five-key postimage and confirms the key cardinality remains five.",
+      "structural_issues": [],
+      "notes": null,
+      "disposition": "PENDING_INDEPENDENT_REVIEW",
+      "line": 81,
+      "end_line": 138,
+      "assertions": [
+        {
+          "line": 128,
+          "expression": "expect(beforeReplay, hasLength(5))"
+        },
+        {
+          "line": 129,
+          "expression": "expect(afterReplay, hasLength(5))"
+        },
+        {
+          "line": 130,
+          "expression": "expect(afterReplay.map((row) => row.data), beforeReplay.map((row) => row.data))"
+        },
+        {
+          "line": 133,
+          "expression": "expect(loaded.enabled, settings.enabled)"
+        },
+        {
+          "line": 134,
+          "expression": "expect(loaded.locationPath, settings.locationPath)"
+        },
+        {
+          "line": 135,
+          "expression": "expect(loaded.dailyCount, settings.dailyCount)"
+        },
+        {
+          "line": 136,
+          "expression": "expect(loaded.weeklyCount, settings.weeklyCount)"
+        },
+        {
+          "line": 137,
+          "expression": "expect(loaded.monthlyCount, settings.monthlyCount)"
+        }
+      ],
+      "declaration_sha256": "2593983adfbd6f70e267516107b7eb6e4b747ac830dfd137087c6fe8e43549c8",
+      "worker": "M03-W2",
+      "architect_review": {
+        "status": "ACCEPTED_NOT_RUN",
+        "reason": "The actual local-backup settings owner replays the identical validated configuration into isolated SQLite. The same five literal keys and values persist with unchanged row count, and the production settings reader returns all five values.",
+        "reviewed_case": {
+          "manager": "M03",
+          "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
+          "requirement_id": "SYS-027.retry_idempotency",
+          "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
+          "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
+          "selector": "SYS-027 replaying local backup settings keeps one identical SQLite postimage",
+          "reason": "Replays the same local backup settings through the real service against an isolated SQLite file, then compares the exact five-key postimage and confirms the key cardinality remains five.",
+          "structural_issues": [],
+          "notes": null,
+          "disposition": "PENDING_INDEPENDENT_REVIEW",
+          "line": 81,
+          "end_line": 138,
+          "assertions": [
+            {
+              "line": 128,
+              "expression": "expect(beforeReplay, hasLength(5))"
+            },
+            {
+              "line": 129,
+              "expression": "expect(afterReplay, hasLength(5))"
+            },
+            {
+              "line": 130,
+              "expression": "expect(afterReplay.map((row) => row.data), beforeReplay.map((row) => row.data))"
+            },
+            {
+              "line": 133,
+              "expression": "expect(loaded.enabled, settings.enabled)"
+            },
+            {
+              "line": 134,
+              "expression": "expect(loaded.locationPath, settings.locationPath)"
+            },
+            {
+              "line": 135,
+              "expression": "expect(loaded.dailyCount, settings.dailyCount)"
+            },
+            {
+              "line": 136,
+              "expression": "expect(loaded.weeklyCount, settings.weeklyCount)"
+            },
+            {
+              "line": 137,
+              "expression": "expect(loaded.monthlyCount, settings.monthlyCount)"
+            }
+          ],
+          "declaration_sha256": "2593983adfbd6f70e267516107b7eb6e4b747ac830dfd137087c6fe8e43549c8",
           "worker": "M03-W2"
         }
       }
@@ -53469,9 +53573,9 @@
       "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "SYS-006.normal",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
         "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
         "reason": "Calls the LAN adapter's rebuildFromHostSnapshot path with a local fake Host response, applies the supplied snapshot through the real sync import API, and checks the resulting SQLite product row and loaded client product.",
@@ -53519,9 +53623,9 @@
       "reason": "The actual LAN adapter executes snapshot rebuild through a controlled local Host service. Actual import changes the preexisting client SQLite price and product name to the literal host values and preserves the client identity. Peer transport is stubbed.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "SYS-006.sync",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
         "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
         "reason": "Drives the client's snapshot rebuild entry point with a controlled local Host snapshot and independently queries SQLite to verify the restored business row and literal host-provided values.",
@@ -53569,9 +53673,9 @@
       "reason": "The real rebuild adapter passes a fixed malformed snapshot through the actual import parser. The exact parser exception is propagated as a rebuild failure while the persisted and loaded product preimage remains price 8 and its original name.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "SYS-006.invalid_boundary",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
         "selector": "LAN client rejects malformed host snapshot without changing SQLite",
         "reason": "Drives the client rebuild entry point with malformed local Host snapshot JSON and checks the failed result plus unchanged product values through an independent SQLite query and the loaded catalog.",
@@ -53615,9 +53719,9 @@
       "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "AUX-017.normal",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
         "selector": "M03 maintenance exports the diagnostic report to the selected file",
         "reason": "Uses the Maintenance page's real export control with a local file-picker fixture and confirms the exported JSON contains the maintenance and startup timing report sections.",
@@ -53697,9 +53801,9 @@
       "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "AUX-017.physical_reads_writes",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
         "selector": "M03 maintenance exports the diagnostic report to the selected file",
         "reason": "Reads the selected filesystem output independently after export and compares it with the parsed diagnostic report and the requested timestamped JSON filename.",
@@ -53779,9 +53883,9 @@
       "reason": "The actual enabled Maintenance action reaches the local picker, whose cancel response produces the exact cancellation message and leaves the isolated target directory empty.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "AUX-017.invalid_boundary",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
         "selector": "M03 cancelled technical report save reports cancellation and writes no file",
         "reason": "Uses the Maintenance page's actual report export button with a cancelled local file picker, asserts the exact localized cancellation message, and verifies the isolated output directory remains empty.",
@@ -53825,9 +53929,9 @@
       "reason": "The owner successfully exports through the visible control. A distinct maintenance-view-only effective actor still enters the page but the same control has no enabled action, and tapping it causes no additional picker request or output change.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "AUX-017.permissions",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
         "selector": "M03 maintenance exports the diagnostic report to the selected file",
         "reason": "The real manager creates the report; a maintenance-view-only actor sees the same export control disabled, and attempting the same control causes no second picker request or file change.",
@@ -53907,9 +54011,9 @@
       "reason": "The real desktop automatic-backup configurator persists five settings in an isolated file. Reset closes SQLite and clears the mirror. Reopening that file hydrates a fresh mirror and the actual loader returns the exact path, enabled state and retention values.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "SYS-027.restart",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
         "selector": "SYS-027 local backup settings survive reopening the SQLite store",
         "reason": "Calls the real local backup settings service, verifies five preference rows in the local SQLite file, resets and reopens that same file through the supported test database fixture, and asserts the settings service reloads every saved value.",
@@ -53957,9 +54061,9 @@
       "reason": "The actual authorized Settings Backups card loads the isolated default daily retention 7. Changing the localized field to 13 and invoking its unique enabled Save routes through the owning backup settings service. An independently queried SQLite scalar reaches exactly 13 and the UI observes the localized acknowledgement.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "SYS-027.cross_module",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
         "selector": "Settings backup control saves retention into local SQLite",
         "reason": "Drives the real Settings Backups control, changes the local backup retention setting, saves it through the settings card, and independently reads the resulting value from the SQLite settings table.",
@@ -54007,9 +54111,9 @@
       "reason": "The actual SettingsPage admits an effective settingsView-only actor to General while all effective backup grants are absent. The Backups section and automatic-local backup configuration control are hidden; the separately accepted positive host save establishes the authorized path.",
       "case": {
         "manager": "M03",
-        "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "requirement_id": "SYS-027.permissions",
-        "witness_ref": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
         "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
         "selector": "role without backup scope cannot open the Settings Backups section",
         "reason": "Applies a restricted settingsView-only session with no backup/manage or sync/manage grants, then verifies the actual SettingsPage exposes its translated General section but omits Backups and the automatic backup control.",
@@ -54057,6 +54161,60 @@
           }
         ],
         "declaration_sha256": "40f6dd8fba462abe271a6eab84110725395e478aa4cc9d84ce91c0b870b50981",
+        "worker": "M03-W2"
+      }
+    },
+    "SYS-027.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual local-backup settings owner replays the identical validated configuration into isolated SQLite. The same five literal keys and values persist with unchanged row count, and the production settings reader returns all five values.",
+      "case": {
+        "manager": "M03",
+        "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
+        "requirement_id": "SYS-027.retry_idempotency",
+        "witness_ref": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
+        "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
+        "selector": "SYS-027 replaying local backup settings keeps one identical SQLite postimage",
+        "reason": "Replays the same local backup settings through the real service against an isolated SQLite file, then compares the exact five-key postimage and confirms the key cardinality remains five.",
+        "structural_issues": [],
+        "notes": null,
+        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "line": 81,
+        "end_line": 138,
+        "assertions": [
+          {
+            "line": 128,
+            "expression": "expect(beforeReplay, hasLength(5))"
+          },
+          {
+            "line": 129,
+            "expression": "expect(afterReplay, hasLength(5))"
+          },
+          {
+            "line": 130,
+            "expression": "expect(afterReplay.map((row) => row.data), beforeReplay.map((row) => row.data))"
+          },
+          {
+            "line": 133,
+            "expression": "expect(loaded.enabled, settings.enabled)"
+          },
+          {
+            "line": 134,
+            "expression": "expect(loaded.locationPath, settings.locationPath)"
+          },
+          {
+            "line": 135,
+            "expression": "expect(loaded.dailyCount, settings.dailyCount)"
+          },
+          {
+            "line": 136,
+            "expression": "expect(loaded.weeklyCount, settings.weeklyCount)"
+          },
+          {
+            "line": 137,
+            "expression": "expect(loaded.monthlyCount, settings.monthlyCount)"
+          }
+        ],
+        "declaration_sha256": "2593983adfbd6f70e267516107b7eb6e4b747ac830dfd137087c6fe8e43549c8",
         "worker": "M03-W2"
       }
     },
@@ -59276,7 +59434,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rebuild applies the controlled host snapshot to SQLite",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "line": 56,
       "sha256": "8e9ac5c73e16c90b3a1e2d56c8325610e2d41b94d05408c5e3ec0d577cd98cf2",
       "is_accepted_support": true
@@ -59284,7 +59442,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rejects malformed host snapshot without changing SQLite",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "line": 109,
       "sha256": "b298e5d9c15703cfa917baa4296d02c1f0503cb6607c476104626f93c2279046",
       "is_accepted_support": true
@@ -59292,15 +59450,23 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
       "selector": "SYS-027 local backup settings survive reopening the SQLite store",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "line": 23,
       "sha256": "c83d2728a04774787ab018b12a657b4a6f3c479251f6030f0a5216a274cb0216",
       "is_accepted_support": true
     },
     {
+      "path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
+      "selector": "SYS-027 replaying local backup settings keeps one identical SQLite postimage",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
+      "line": 81,
+      "sha256": "2593983adfbd6f70e267516107b7eb6e4b747ac830dfd137087c6fe8e43549c8",
+      "is_accepted_support": true
+    },
+    {
       "path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
       "selector": "Settings backup control saves retention into local SQLite",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "line": 17,
       "sha256": "ee2b52a78e0a89afd0e91cc246edba663aa4e7975c72c8aeb9ea366cab797700",
       "is_accepted_support": true
@@ -59308,7 +59474,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
       "selector": "client cannot access automatic local backup or create its files",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "line": 76,
       "sha256": "d02823b4097d29ed7786daaa2889c01d9cd007e07234412ba1c9e8ff21ae7362",
       "is_accepted_support": false
@@ -59316,7 +59482,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
       "selector": "role without backup scope cannot open the Settings Backups section",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "line": 126,
       "sha256": "40f6dd8fba462abe271a6eab84110725395e478aa4cc9d84ce91c0b870b50981",
       "is_accepted_support": true
@@ -59324,7 +59490,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
       "selector": "M03 maintenance exports the diagnostic report to the selected file",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "line": 15,
       "sha256": "971a31fb142241ea9c28459983e6a47c56222198978ec921ac3c30f0693f5e65",
       "is_accepted_support": true
@@ -59332,7 +59498,7 @@
     {
       "path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
       "selector": "M03 cancelled technical report save reports cancellation and writes no file",
-      "head": "ba36e4cc8c9cbd6cb715d6871ff520a6832b8f78",
+      "head": "2a9211bdad07b2f04aeb8d5d308542489152da8a",
       "line": 76,
       "sha256": "38a4ba75cf6e028a39bf47220cacfab430c69db2307460a34b1635f35c7fe8a5",
       "is_accepted_support": true
