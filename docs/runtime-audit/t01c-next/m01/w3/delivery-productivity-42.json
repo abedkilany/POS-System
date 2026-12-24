@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "42fc741f2a98557ed68e3b7faf86358e14e3c76a",
+  "scope": "SUP-005 supplier balance and ledger axis review against exact indexed UI/read path and adjacent reconciliation evidence",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-005.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_subledgers.dart:342-352; lib/features/accounts/account_ledger_widgets.dart:18-61; lib/data/app_store_core_loading_projections.dart:283-315; test/runtime_audit_cash_reversal_reconciliation_test.dart:100-115,201-215,294-312",
+      "verification_logic": "The supplier row exposes accountBalance and wires the ledger button to showAccountLedgerSheet; the reviewed test only queries supplier balances after purchase-refund reversal and never opens the indexed supplier balance/ledger action or asserts its rendered/read result.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Existing direct behavioral witness for the indexed account row and ledger sheet is absent; reconciliation SQL is supporting context only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-005.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_subledgers.dart:342-352; lib/features/accounts/account_ledger_widgets.dart:18-61; lib/data/app_store_core_loading_projections.dart:283-315; test/runtime_audit_cash_reversal_reconciliation_test.dart:100-115,201-215,294-312",
+      "verification_logic": "The row and ledger route pass the supplier account identity to the sheet. The reviewed reconciliation case uses a valid supplier and successful refund reversal; it does not drive a malformed or threshold account identity through the indexed view nor assert its defined result.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No invalid or boundary input is driven through the exact supplier balance/ledger action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-005.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page_subledgers.dart:342-352; lib/features/accounts/account_ledger_widgets.dart:18-61; lib/data/app_store_core_loading_projections.dart:283-315; test/runtime_audit_cash_reversal_reconciliation_test.dart:100-115,201-215,294-312",
+      "verification_logic": "The indexed UI wires the ledger action directly to showAccountLedgerSheet. No reviewed witness runs that view action as an authorized and restricted actor and observes denial/availability or side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "The exact view action has no actor-scoped authorization witness; adjacent payment permission evidence is a different action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-005.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/accounting/accounting_page_subledgers.dart:342-352; lib/features/accounts/account_ledger_widgets.dart:18-61; lib/data/app_store_core_loading_projections.dart:283-315; test/runtime_audit_cash_reversal_reconciliation_test.dart:100-115,201-215,294-312",
+      "verification_logic": "accountBalanceText derives a formatted balance from store.accounting.accountBalance and branches to advance/payable labels; the reconciliation test asserts -20 supplier balances after refund reversal but not the indexed screen result, formatting, or independent expected supplier-ledger calculation for this operation.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No fixture-derived assertion independently verifies calculated value, polarity and formatted output of the indexed supplier balance/ledger action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_subledgers.dart:342-352; lib/features/accounts/account_ledger_widgets.dart:18-61; lib/data/app_store_core_loading_projections.dart:283-315; test/runtime_audit_cash_reversal_reconciliation_test.dart:100-115,201-215,294-312",
+      "verification_logic": "The store read projection loads account transactions and builds the balance/transaction indexes; the reconciliation test independently queries compatibility and GL balances from SQLite, but it exercises purchase-refund reversal and never observes the indexed account-ledger read path or exact supplier rows returned by it.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Independent SQL observations do not establish the indexed read route\u2019s exact supplier state/output; no direct ledger-view observer is present.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-005.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_subledgers.dart:342-352; lib/features/accounts/account_ledger_widgets.dart:18-61; lib/data/app_store_core_loading_projections.dart:283-315; test/runtime_audit_cash_reversal_reconciliation_test.dart:100-115,201-215,294-312",
+      "verification_logic": "The row routes supplier identity into the shared account ledger sheet and the balance projection reads the accounting ledger cache. The reconciliation witness observes the supplier refund and both accounting balances but does not drive this indexed view and assert its receiving module output.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No exact view-action witness connects the supplier-facing route to the corresponding ledger projection/output.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
