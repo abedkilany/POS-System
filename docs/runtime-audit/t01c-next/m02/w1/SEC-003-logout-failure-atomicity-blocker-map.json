@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Logout remote and local state transition",
     "bundle_size": 1,
-    "current_status_counts": {"MISSING": 1},
-    "evidence_update": "mapped existing successful and repeated logout case to the failure boundary still open",
+    "current_status_counts": {
+      "MISSING": 1
+    },
+    "evidence_update": "Exact test covers two successful local logout calls and login afterward; source confirms swallowed remote failure and sequential cache/local clearing, but no later-stage failure is injected. MISSING/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -25,12 +27,11 @@
       },
       "source_reference": [
         "lib/data/app_store_identity_users_authentication.dart:219-237",
-        "lib/features/account/store_account_dashboard_page.dart:531-570",
-        "lib/features/security/login_gate_page_methods_01.dart:95-544"
+        "test/runtime_audit_w16_security_accounts_test.dart:134-142"
       ],
-      "verification_logic": "The existing test invokes logout twice, asserts the active user is cleared, then verifies login can establish a new session. Source shows remote logout is attempted and errors are swallowed, cache clearing follows, then in-memory and local database session flags are cleared. The test does not inject failures at remote/cache/local write boundaries or inspect recovery state after a later step fails.",
+      "verification_logic": "The test starts with an active local user, invokes logout twice, then checks activeUser is null and a later owner login succeeds. It does not establish a remote-auth cache state or inject failure. Source clears sensitive authorization first; attempts remote logout and swallows its errors; then awaits AccountAuthCache.clear before setting activeUser/remember flags and durable local keys (219-237). No witness tests cache-clear or local-key write failure.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No existing witness establishes the local session/cache outcome when cache clearing or a local persistence write fails after remote logout. Keep MISSING pending injected failure boundaries with independent remote/cache/memory/durable assertions.",
+      "blocker": "Keep MISSING: remote failure is intentionally swallowed, but failure at AccountAuthCache.clear or either local key write could interrupt later steps; no failure injection or independent cache/memory/durable post-state assertions establish the required outcome.",
       "execution": "NOT_RUN"
     }
   ]
