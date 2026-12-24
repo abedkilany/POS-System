@@ -65,5 +65,12 @@
     "selector": "accounting records survive a real SQLite close and reopen",
     "reason": "The test exercises manual journal create and edit through AccountingService, closes and reopens a file-backed SQLite database, then directly verifies that the replacement entry remains posted and the original entry remains reversed with its replacement link. This is scoped to ACC-006 manual-journal restart persistence.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "ACC-011.retry_idempotency",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "concurrent cheque create retries do not duplicate the cheque number",
+    "reason": "The test concurrently invokes AccountingService.createCheque twice with the same cheque number and matching cheque fields, then queries SQLite and asserts exactly one persisted cheque identity. This is scoped to the ACC-011 create-cheque retry idempotency pair.",
+    "execution": "NOT_RUN"
   }
 ]
