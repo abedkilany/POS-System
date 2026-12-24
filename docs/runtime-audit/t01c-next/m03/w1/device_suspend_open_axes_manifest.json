@@ -102,7 +102,7 @@
         "selector": "suspended client resume action syncs and confirms the host suspension has cleared",
         "line_range": [378, 391]
       },
-      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L177-L199; lib/features/security/login_gate_page_methods_01.dart#L1-L1",
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L177-L199; lib/features/security/login_gate_page_methods_01.dart#L67-L90",
       "verification_logic": "The test checks source text for client-side sync and host-suspension status branches. It neither invokes the admin suspend/resume operation nor crosses a fresh application/service instance and re-reads persisted state. Keep PARTIAL.",
       "proposed_status": "PARTIAL",
       "blocker": "The candidate concerns client resume source, not admin toggle execution or fresh-instance persistence.",
