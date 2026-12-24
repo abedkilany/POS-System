@@ -101,6 +101,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
       "selector": "Google Drive backup settings require an authorized backup section",
       "reason": "The source-contract witness proves the Google Drive settings card, including its disconnect control, is rendered only inside the backup section guarded by backupExport, backupRestore, or backupManage. A session without those grants cannot reach the indexed disconnect action; runtime execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-037.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+      "selector": "maintenance viewer cannot open technical diagnostics",
+      "reason": "The maintenance.view-only session cannot activate the Diagnostics route, which contains the indexed Copy diagnostics report action. The restricted actor therefore cannot reach the report-copy control; this is route-level authorization evidence only and remains NOT_RUN."
     }
   ]
 }
