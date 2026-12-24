@@ -28,6 +28,13 @@
       "selector": "M02-W3 blocked expiry batch status survives a fresh store reopen",
       "reason": "Creates and blocks a real batch through the owner, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and independently reads the same batch status from SQLite.",
       "status": "NOT_RUN"
+    },
+    {
+      "requirement_id": "MFG-008.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_waste_boundary_test.dart",
+      "selector": "M02-W3 negative manufacturing waste leaves the open order unchanged",
+      "reason": "Finishes a real open order with negative waste, checks the precise validation error, and verifies the transaction leaves order status, both warehouse quantities, stock movements, journal entries, and order event history unchanged.",
+      "status": "NOT_RUN"
     }
   ]
 }
