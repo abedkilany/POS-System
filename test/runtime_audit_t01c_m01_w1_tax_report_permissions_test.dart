@@ -1,11 +1,14 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/journal_entry.dart';
 import 'package:ventio/models/user_role.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -48,6 +51,73 @@ Future<void> _mountW1TaxPage(WidgetTester tester, AppStore store) async {
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test(
+    'tax report reconciles persisted sales and purchase tax movements',
+    () async {
+      await support.readyPhase5SqliteStore();
+      const referenceId = 'm01-w1-tax-report-physical-read';
+      final from = DateTime.utc(2041, 8, 3);
+      final to = DateTime.utc(2041, 8, 3, 23, 59, 59);
+      final cashId = await AccountingService.resolveAccountRole('cash');
+      final salesTaxId =
+          await AccountingService.resolveAccountRole('sales_tax');
+      final purchaseTaxId =
+          await AccountingService.resolveAccountRole('purchase_tax');
+      final payableId =
+          await AccountingService.resolveAccountRole('tax_payable');
+
+      await AccountingService.createPostedEntry(
+        JournalEntryDraft(
+          entryDate: from.add(const Duration(hours: 9)),
+          referenceType: 'm01_w1_tax_report_fixture',
+          referenceId: referenceId,
+          referenceNo: referenceId,
+          description: 'M01 W1 tax report fixture',
+          lines: <JournalLineDraft>[
+            JournalLineDraft(accountId: cashId, debit: 22, credit: 0),
+            JournalLineDraft(accountId: purchaseTaxId, debit: 4, credit: 0),
+            JournalLineDraft(accountId: salesTaxId, debit: 0, credit: 15),
+            JournalLineDraft(accountId: payableId, debit: 0, credit: 11),
+          ],
+        ),
+      );
+
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        'SELECT jl.account_id, jl.debit, jl.credit '
+        'FROM journal_entries je JOIN journal_lines jl ON jl.entry_id = je.id '
+        "WHERE je.reference_type = 'm01_w1_tax_report_fixture' "
+        'AND je.reference_id = ? AND je.deleted_at = \'\' '
+        'ORDER BY jl.account_id',
+        variables: <Variable<Object>>[Variable<String>(referenceId)],
+      ).get();
+      expect(persisted, hasLength(4));
+      expect(
+        persisted.map((row) => row.read<String>('account_id')).toSet(),
+        <String>{cashId, salesTaxId, purchaseTaxId, payableId},
+      );
+      expect(
+        persisted.fold<double>(
+          0,
+          (sum, row) => sum + row.read<double>('debit'),
+        ),
+        26,
+      );
+      expect(
+        persisted.fold<double>(
+          0,
+          (sum, row) => sum + row.read<double>('credit'),
+        ),
+        26,
+      );
+
+      final report = await AccountingService.taxReport(from: from, to: to);
+      expect(report.outputTax, 15);
+      expect(report.inputTax, 4);
+      expect(report.netTaxPayable, 11);
+      expect(report.payableAccountMovement, 11);
+    },
+  );
 
   testWidgets(
     'accounting viewer can open the tax report without posting controls',

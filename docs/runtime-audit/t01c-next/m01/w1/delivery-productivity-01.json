@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+  "scope": "Assigned RPT open keys only",
+  "bundle_summary": {
+    "keys": 31,
+    "proposed_static_witness": 23,
+    "review_candidate": 1,
+    "open_no_exact_witness": 7,
+    "newly_authored_test_cases": 1
+  },
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "RPT-008.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+        "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+        "line": 34
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-008.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_permissions_test.dart",
+        "selector": "accounting view grant opens customer aging and a restricted actor is denied",
+        "line": 56
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Installs a dedicated actor with only accounting.view, opens the exact Aging reports tab and observes Customer aging and Supplier aging sections. Removing all grants causes the AccountingPage access-denied state and removes the aging tab/section from the actor.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-008.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert compensating values, links to the original operation and preservation of attributable history.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-008.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+        "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+        "line": 34
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Posts customer receivable invoice and receipt journal entries through AccountingService, then the AccountingAgingService customer-aging operation consumes those persisted journal lines into one customer row and the remaining invoice document with exact open amount. An independent SQLite query confirms the same three source journal records are durable and posted.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-008.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+        "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+        "line": 34
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-008.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
+        "selector": "customer aging allocates a later receipt FIFO across dated invoices",
+        "line": 34
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-006.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_permissions_test.dart",
+        "selector": "accounting view grant opens general ledger and a denied actor cannot access it",
+        "line": 90
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Applies only accounting.view, exercises the exact General ledger tab while canManageAccounting is false, then removes the grant and verifies AccountingPage displays its denial state with the general-ledger tab absent.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-006.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_general_ledger_reversal_test.dart",
+        "selector": "general ledger retains the original and compensating reversal amounts",
+        "line": 20
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Posts a $37.25 journal, reverses it through the indexed reference route and independently verifies the reversed original plus its linked posted compensating entry in SQLite. The General Ledger report retains both matching cash lines (debit and credit $37.25) with net zero, preserving attributable history.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-006.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-006.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_general_ledger_physical_read_test.dart",
+        "selector": "general ledger reversed date interval has no period lines and keeps opening balance",
+        "line": 71
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Seeds a balanced posted journal between the reversed endpoints and asserts the account-scoped general ledger excludes it from period lines and debit/credit totals while retaining its value in opening and closing balances before the supplied from-date.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-006.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_general_ledger_physical_read_test.dart",
+        "selector": "general ledger reads the persisted account journal line for its period",
+        "line": 17
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Creates one posted period entry, independently reads the exact persisted account journal line, then queries the general ledger for that account and period and verifies the returned reference, line count and debit/credit totals match SQLite.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Use fixture-derived expected amounts or quantities and assert the relevant accounts, sign, rounding or units.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_transfer_audit_permissions_test.dart",
+        "selector": "accounting view grant opens cash transfer audit and restricted actor is denied",
+        "line": 56
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": "Installs a dedicated actor with only accounting.view, opens AccountingPage’s Administration area, and observes the exact Cash transfer audit report section. Removing all grants renders the accounting access-denied state and removes the Administration tab/report from the actor.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print carries fixture-derived sale and profit totals",
+        "line": 154
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Builds a five-unit purchase at 4 and a two-unit sale at 10, independently checks operational summary month purchases 20, month/today sales 20 and ledger-derived net profit 12, then drives ReportsPage print and observes its PDF output.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print captures a PDF for an authorized report viewer",
+        "line": 92
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "The exact report page print button is available to a reports.view actor and absent for an actor with no reports grant; the denied actor sees the access-denied state.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print captures a PDF for an authorized report viewer",
+        "line": 92
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Uses an empty business-data fixture and independently asserts zero sales, purchases, expenses, profit and cash totals from the operational summary before printing the named report PDF; the empty boundary still produces a valid report output.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print captures a PDF for an authorized report viewer",
+        "line": 92
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Uses the indexed ReportsPage print button for a reports.view actor and observes the platform layout callback return successfully with the localized Reports title and configured A4 format.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-018.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
+        "selector": "operational summary print captures a PDF for an authorized report viewer",
+        "line": 92
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Captures the actual PDF bytes at PrintingPlatform.layoutPdf from the ReportsPage action and asserts the output artifact has a PDF header; no printer or OS output is invoked.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-001.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_permissions_test.dart",
+        "selector": "accounting view grant opens trial balance and a denied actor cannot access it",
+        "line": 53
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": "Applies only accounting.view, exercises the Financial reports and exact Trial balance tab, and verifies a viewer without accounting.manage can access it; then removes the grant and asserts the AccountingPage denial state and absence of the report tab.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-001.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_physical_read_test.dart",
+        "selector": "trial balance reads the persisted period journal entry and its lines",
+        "line": 17
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_tax_reports.dart:258-313 (report pattern is analogous; this requirement needs architect review against the actual trial-balance path)",
+      "verification_logic": "Creates a posted journal through AccountingService, independently reads the durable journal entry and lines, then queries trialBalanceReport for matching account IDs and asserts period debit/credit plus balanced totals.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Architect must determine whether this posting-to-report path proves a distinct cross-module boundary.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-001.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_physical_read_test.dart",
+        "selector": "trial balance reversed date interval has no period movement and keeps opening balances",
+        "line": 76
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": "Seeds a balanced posted journal between the reversed endpoints and checks the exact report boundary behavior: neither period debit nor credit is included, while each account retains the seeded opening and closing balance computed before the supplied from-date.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-001.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_trial_balance_physical_read_test.dart",
+        "selector": "trial balance reads the persisted period journal entry and its lines",
+        "line": 19
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": "Creates one posted period journal entry, independently reads its durable journal_entries/journal_lines rows and exact debit/credit, then verifies the trial balance report returns matching account totals and equal period sums.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-005.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
+        "selector": "accounting viewer can open the tax report without posting controls",
+        "line": 52
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/models/user_role.dart#L399-L404",
+      "verification_logic": "Applies only the accountingView grant, opens the Financial reports area and exact Tax report tab, then asserts all four tax report rows render and the actor lacks accountingManage; no write control is available on the report view.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-005.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
+        "selector": "tax report reconciles persisted sales and purchase tax movements",
+        "line": 56
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_tax_reports.dart:258-313",
+      "verification_logic": "A posted dated tax journal is queried through AccountingService.taxReport within matching from/to bounds and returns the expected report fields.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
+        "selector": "tax report reconciles persisted sales and purchase tax movements",
+        "line": 56
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_tax_reports.dart:276-307",
+      "verification_logic": "Before reading the report, a direct SQLite query filters the exact fixture reference and independently asserts four account IDs and equal debit/credit totals of 26; the report then reads those persisted account movements.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-013.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_inventory_valuation_permissions_test.dart",
+        "selector": "accounting view grant opens inventory valuation and restricted actor is denied",
+        "line": 56
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Installs a dedicated actor with only accounting.view, opens Financial reports and its Inventory tab, and observes the Inventory valuation section. Removing all grants yields the accounting access-denied state and removes both the reports route and inventory valuation section.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-013.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_inventory_deficit_reconciliation_test.dart",
+        "selector": "negative-stock valuation reconciles through partial and final receipt",
+        "line": 145
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_general_ledger.dart#L116",
+      "verification_logic": "Drives the inventory valuation report through a meaningful negative-stock boundary (−2 then −1 units) and exact partial/final receipt recovery. The report assertions preserve the negative provisional valuation while deficit is open and the resolved 3-unit/$18 value after receipts, with zero inventory-GL mismatch throughout.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-023.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/accounting/accounting_page_chart_of_accounts.dart#L68-L460",
+      "verification_logic": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The duplicate or overly broad page-access declaration was withdrawn. Page admission coverage remains available as supporting evidence. Exercise the exact indexed report/asset action and actor grant before acceptance.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
