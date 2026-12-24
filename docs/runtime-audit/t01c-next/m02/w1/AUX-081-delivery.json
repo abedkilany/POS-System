@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "test and manufacturing completion implementation blobs match recorded M02-W1 base and current lane; sync-event payload/consumer gap remains",
+    "evidence_update": "Confirmed exact sync outcome: concurrent successful completion creates one manufacturing-order complete sync row; event payload and downstream receiver remain uncovered. PARTIAL/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -23,15 +23,22 @@
         "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
         "line": 150,
         "line_start": 150,
-        "line_end": 361
+        "line_end": 361,
+        "assertion_lines": [
+          288,
+          318,
+          319,
+          331
+        ]
       },
       "source_reference": [
         "lib/data/app_store_manufacturing_completion.dart:138-163",
-        "lib/data/app_store_manufacturing_completion.dart:592-605"
+        "lib/data/app_store_manufacturing_completion.dart:592-605",
+        "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart:288-331"
       ],
-      "verification_logic": "After the injected journal failure, the test verifies the batch cost and manufacturing order status are unchanged. Two overlapping successful completion calls then repair the batch once, produce stock changes once, and persist exactly one sync_events row for the manufacturing_order complete event. A later replay keeps the one revaluation journal.",
+      "verification_logic": "After the injected failure path, two overlapping successful finish calls run; independent SQLite reads verify repaired input unit_cost=2, one batch-revaluation journal, expected raw/finished stock, and exactly one sync_events row with entity_type=manufacturing_order, matching entity_id, operation=complete (test lines 288-318). A replay keeps the order completed and revaluation count at one (319-331). Source records stock_movement and manufacturing_order complete sync changes at 592-605. It does not assert serialized zero-cost-repair details in the payload or any downstream receiver/ACK.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness test and cited manufacturing completion implementation have exact blob matches with the recorded W1 base and current W1 tree. It verifies one manufacturing-order complete sync row, but not the event payload’s zero-cost repair/revaluation details or a downstream sync consumer. Retain PARTIAL pending those scoped sync assertions.",
+      "blocker": "Keep PARTIAL: row count and operation identity prove an event was recorded, but not its repair/revaluation payload or downstream synchronization behavior.",
       "execution": "NOT_RUN"
     }
   ]
