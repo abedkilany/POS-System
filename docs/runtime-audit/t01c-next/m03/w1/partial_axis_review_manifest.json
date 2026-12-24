@@ -7,7 +7,7 @@
     "pairs": 22,
     "partial": 22,
     "historical_planning_links": 17,
-    "candidate_for_architect_acceptance": 6,
+    "candidate_for_architect_acceptance": 5,
     "status_changes_by_worker": 0,
     "accepted_by_worker": 0,
     "execution": "NOT_RUN"
@@ -29,7 +29,7 @@
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
       "verification_logic": "Existing legacy/test candidates are not independently linked to a successful exact-axis assertion in this review.",
       "proposed_status": "PARTIAL",
-      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation\u2019s indexed contract.",
       "execution": "NOT_RUN"
     },
     {
@@ -135,7 +135,7 @@
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
       "verification_logic": "Seeds a Direct client pending command and host queue row, applies a host restore_snapshot event, then asserts the command remains unsynced and retryable. Candidate for the sync axis; does not cover live transport acknowledgement.",
       "proposed_status": "ACCEPTED_NOT_RUN",
-      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation\u2019s indexed contract.",
       "execution": "NOT_RUN"
     },
     {
@@ -146,16 +146,16 @@
       "historical_candidate_ids": [],
       "witness": {
         "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
-        "selector": "business reset clears business and queue state locally while retaining store profile",
+        "selector": "factory reset clears the local device and changes its identity on the isolated file",
         "line_range": [
-          369,
-          398
+          400,
+          427
         ]
       },
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_data_actions.dart#L338-L355",
-      "verification_logic": "Calls resetBusinessData twice with fresh authorization, checks the local business/queue/profile result, and reopens the store to verify the final persisted state. Direct operation and repeat-safety are asserted.",
-      "proposed_status": "ACCEPTED_NOT_RUN",
-      "blocker": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_data_actions.dart#L136-L357",
+      "verification_logic": "The exact test first verifies an unauthorized call is rejected, then authorizes one factoryResetLocalDevice call and checks the reset state after reopening the isolated store. This is one successful invocation after a rejected attempt; the test does not replay the successful intent with stable identity or count repeated effects. The previously mapped business-reset service test is not the indexed factory-reset route.",
+      "proposed_status": "PARTIAL",
+      "blocker": "No same-intent replay of the authorized factory reset and no repeated side-effect/cardinality oracle; retain PARTIAL.",
       "execution": "NOT_RUN"
     },
     {
@@ -235,7 +235,7 @@
       "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
       "verification_logic": "A configured LAN client sends a queued product command; the fake peer records one push and pull, acknowledges the command, and returns a host customer event. Assertions check client sync state, queue status and applied customer. Does not test pairing UI.",
       "proposed_status": "ACCEPTED_NOT_RUN",
-      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "blocker": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation\u2019s indexed contract.",
       "execution": "NOT_RUN"
     },
     {
