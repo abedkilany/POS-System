@@ -156,4 +156,34 @@ void main() {
       expect(find.text('Current balance'), findsNothing);
     },
   );
+
+  testWidgets(
+    'cash summary uses empty markers without a current drawer or open session',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        final db = SqliteMigrationManager.database!;
+        await db.customStatement('DELETE FROM cash_ledger_transactions');
+        await db.customStatement('DELETE FROM cash_drawer_sessions');
+        await db.customStatement(
+            "DELETE FROM cash_locations WHERE type = 'cash_drawer'");
+        await _setCashSummaryActor(ready, allowed: true);
+        return ready;
+      });
+      expect(store, isNotNull);
+
+      await _mountMainShell(tester, store!);
+      expect(store.security.canViewCashBox, isTrue);
+      expect(find.byType(CashPage), findsOneWidget);
+      expect(find.text('Current balance'), findsOneWidget);
+      expect(find.text('Opening balance'), findsOneWidget);
+      expect(find.text('Expected balance'), findsOneWidget);
+      expect(find.text('Shift net'), findsOneWidget);
+      expect(find.text('—'), findsNWidgets(4));
+    },
+  );
 }

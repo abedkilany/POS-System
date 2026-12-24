@@ -554,6 +554,14 @@
       "line": 60,
       "reason": "The same persisted +12 cash-ledger receipt is linked to the open drawer session; the CashPage summary projects its opening 75 to expected/current 87 and shift net 12.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-009.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_summary_permissions_test.dart",
+      "selector": "cash summary uses empty markers without a current drawer or open session",
+      "line": 160,
+      "reason": "Removes all cash locations, sessions and linked ledger rows for the fixture, then confirms the cash summary route remains visible to a cash viewer and renders the explicit empty marker for all four metrics when no current drawer/open session exists.",
+      "execution": "NOT_RUN"
     }
   ]
 }
