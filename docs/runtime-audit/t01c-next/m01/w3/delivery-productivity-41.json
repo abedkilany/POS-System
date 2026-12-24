@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "91aa6ff522920c2e1cff8af8344ebfab9231d29e",
+  "scope": "Current live CSH-012 permission/calculation/retry/concurrency/failure/restart source-gap bundle",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-012.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:530-543; test/runtime_audit_cash_inventory_test.dart:32-44",
+      "verification_logic": "The nearby source-contract test checks that a selected row is passed to CashReceiptPdfService.printReceipt, but it does not create a restricted actor, invoke the exact action under denial, or inspect side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No actor permission test exercises the exact receipt action; the source-contract assertion is supporting route context only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "source_reference": "lib/core/services/cash_receipt_pdf_service.dart:21-83; test/runtime_audit_w04_cash_cheque_behavior_test.dart:359-375",
+      "verification_logic": "The existing PDF builder case passes a transaction with amount 27.50 and checks the PDF header and byte length, but never extracts or asserts amount, currency, reference, or party content from the artifact.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No independently observed rendered content proves the persisted voucher amount/currency and ledger fields appear in the receipt.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:530-543; lib/core/services/cash_receipt_pdf_service.dart:84-123",
+      "verification_logic": "The receipt path builds/prints an artifact from a selected transaction. The available PDF builder case invokes one build and does not replay the same intent or compare resulting artifact cardinality and business state.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No same-intent retry witness or resulting side-effect/cardinality assertion exists for the receipt action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:530-543; lib/core/services/cash_receipt_pdf_service.dart:84-123",
+      "verification_logic": "The available receipt PDF test builds one transaction receipt and has no overlapping calls or concurrent print-output assertions.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No concurrent receipt operation and output/durable invariant is exercised.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:530-543; lib/core/services/cash_receipt_pdf_service.dart:84-123",
+      "verification_logic": "The receipt build test observes an in-memory artifact for a provided ledger value and does not exercise a persistent mutation in the selected receipt action.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No print/build failure is injected and the witness does not compare durable ledger, queue, or audit state around failure.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "source_reference": "lib/features/cash/cash_history_panel.dart:530-543; lib/core/services/cash_receipt_pdf_service.dart:84-123",
+      "verification_logic": "Available receipt tests build an in-memory PDF from a supplied transaction; they do not close/reopen a database or re-observe the same receipt identity and output after restart.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No restart witness establishes the relevant receipt state or output persistence contract.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
