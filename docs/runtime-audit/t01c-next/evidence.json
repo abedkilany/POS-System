@@ -43883,6 +43883,51 @@
       "line": 2321,
       "end_line": 2454,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "32fccc1dd1814e87348a23d62974c82dc08a9d43",
+      "requirement_id": "CSH-001.sync",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "selector": "cash/accounting mutations appear in the exported sync snapshot",
+      "reason": "The test invokes openCashDrawer for a specific drawer, captures that exact persisted session ID, and later independently finds the same ID in the exported full_store cashDrawerSessions payload. This proves the operation’s resulting session is present in the serialized sync section; related cash/accounting collections are also asserted.",
+      "structural_issues": [],
+      "notes": "Architect reviewed exact openCashDrawer call, session ID from SQLite, and same-ID serialized cashDrawerSessions entry; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 685,
+      "end_line": 764,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "34c0beaae282654008cea110d32188aaf4fe0a40",
+      "requirement_id": "PUR-013.invalid_boundary",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "empty purchase history handles a missing result set",
+      "reason": "The PurchasesPage is mounted with no purchase rows and the test observes the defined empty-history message, absence of the row-dependent duplicate action, and zero SQLite purchase rows. This directly covers the empty-result boundary for browsing purchase history; a detail row cannot be opened without a source.",
+      "structural_issues": [],
+      "notes": "Architect reviewed mounted PurchasesPage empty-state, no source-dependent duplicate action, and independent zero-row check; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1086,
+      "end_line": 1115,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "34b83ab88565ef0973f81a7d86226624648a1ba1",
+      "requirement_id": "ACC-012.invalid_boundary",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "selector": "settled or bounced cheques cannot transition twice",
+      "reason": "The test drives a cleared cheque through an invalid bounce and a bounced cheque through an invalid settle, then independently rereads terminal status and notes to confirm both remain unchanged. The source selects only pending rows and returns on terminal state before mutation or audit logging, so this directly proves the non-pending invalid-transition boundary.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1068,
+      "end_line": 1099,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -73362,6 +73407,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 2321,
         "end_line": 2454,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-001.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test invokes openCashDrawer for a specific drawer, captures that exact persisted session ID, and later independently finds the same ID in the exported full_store cashDrawerSessions payload. This proves the operation’s resulting session is present in the serialized sync section; related cash/accounting collections are also asserted.",
+      "case": {
+        "manager": "M01",
+        "head": "32fccc1dd1814e87348a23d62974c82dc08a9d43",
+        "requirement_id": "CSH-001.sync",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash/accounting mutations appear in the exported sync snapshot",
+        "reason": "The test invokes openCashDrawer for a specific drawer, captures that exact persisted session ID, and later independently finds the same ID in the exported full_store cashDrawerSessions payload. This proves the operation’s resulting session is present in the serialized sync section; related cash/accounting collections are also asserted.",
+        "structural_issues": [],
+        "notes": "Architect reviewed exact openCashDrawer call, session ID from SQLite, and same-ID serialized cashDrawerSessions entry; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 685,
+        "end_line": 764,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-013.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The PurchasesPage is mounted with no purchase rows and the test observes the defined empty-history message, absence of the row-dependent duplicate action, and zero SQLite purchase rows. This directly covers the empty-result boundary for browsing purchase history; a detail row cannot be opened without a source.",
+      "case": {
+        "manager": "M01",
+        "head": "34c0beaae282654008cea110d32188aaf4fe0a40",
+        "requirement_id": "PUR-013.invalid_boundary",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "empty purchase history handles a missing result set",
+        "reason": "The PurchasesPage is mounted with no purchase rows and the test observes the defined empty-history message, absence of the row-dependent duplicate action, and zero SQLite purchase rows. This directly covers the empty-result boundary for browsing purchase history; a detail row cannot be opened without a source.",
+        "structural_issues": [],
+        "notes": "Architect reviewed mounted PurchasesPage empty-state, no source-dependent duplicate action, and independent zero-row check; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1086,
+        "end_line": 1115,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-012.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test drives a cleared cheque through an invalid bounce and a bounced cheque through an invalid settle, then independently rereads terminal status and notes to confirm both remain unchanged. The source selects only pending rows and returns on terminal state before mutation or audit logging, so this directly proves the non-pending invalid-transition boundary.",
+      "case": {
+        "manager": "M01",
+        "head": "34b83ab88565ef0973f81a7d86226624648a1ba1",
+        "requirement_id": "ACC-012.invalid_boundary",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "settled or bounced cheques cannot transition twice",
+        "reason": "The test drives a cleared cheque through an invalid bounce and a bounced cheque through an invalid settle, then independently rereads terminal status and notes to confirm both remain unchanged. The source selects only pending rows and returns on terminal state before mutation or audit logging, so this directly proves the non-pending invalid-transition boundary.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1068,
+        "end_line": 1099,
         "execution": "NOT_RUN"
       }
     }
