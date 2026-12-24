@@ -269,6 +269,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
       "selector": "LAN Host revocation triggers an isolated client reset and ACK",
       "reason": "The exact LAN pull operation consumes the Host revocation response and sends the device-wipe ACK with the fixture store, branch, device, and token before asserting the resulting isolated client reset. No remote production peer is used."
+    },
+    {
+      "requirement_id": "SYS-044.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "malformed LAN access response does not reset the client",
+      "reason": "The isolated LAN pull receives a malformed Host denial payload and verifies it does not trigger the wipe acknowledgement or reset the client identity, role, sync mode, or local store data."
     }
   ]
 }

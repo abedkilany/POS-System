@@ -59,4 +59,40 @@ void main() {
     expect(fixture.store.runtime.identity.deviceRole, DeviceRole.standalone);
     expect(fixture.store.runtime.identity.syncMode, SyncMode.localOnly);
   });
+
+  test('malformed LAN access response does not reset the client', () async {
+    final fixture = await M03Fixture.open(
+      role: DeviceRole.client,
+      syncMode: SyncMode.lanOnly,
+    );
+    final before = fixture.store.runtime.identity;
+    var acknowledgementSeen = false;
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    server.listen((request) async {
+      if (request.uri.path == '/changes/pull') {
+        request.response.statusCode = HttpStatus.forbidden;
+        request.response.write('not-json');
+      } else if (request.uri.path == '/device-wipe-ack') {
+        acknowledgementSeen = true;
+        request.response.statusCode = HttpStatus.ok;
+      } else {
+        request.response.statusCode = HttpStatus.notFound;
+      }
+      await request.response.close();
+    });
+
+    final result = await LanSyncService(fixture.store).pullChangesOnly(
+      '127.0.0.1',
+      port: server.port,
+      token: 'm03-lan-token',
+    );
+
+    expect(result.ok, isFalse);
+    expect(acknowledgementSeen, isFalse);
+    expect(fixture.store.runtime.identity.deviceId, before.deviceId);
+    expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
+    expect(fixture.store.runtime.identity.syncMode, SyncMode.lanOnly);
+    expect(fixture.store.recovery.hasLocalStoreData, isTrue);
+  });
 }
