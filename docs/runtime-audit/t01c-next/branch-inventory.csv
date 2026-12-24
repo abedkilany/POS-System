@@ -32,13 +32,13 @@ audit/t01c/next/architect-delivery,CURRENT HANDOVER HEAD (see final report),curr
 audit/t01c/next/m01/integration,beb5efd7140c6a46b83bfaec94a0fac63dced8f7,current-next,manager integration,published checkpoint; manager session ended
 audit/t01c/next/m01/w1,3ee1c6a55d39f4e70fde61ba3e1455538b0b7918,current-next,worker lane,published [skip ci] witness checkpoint; worker stopped after final handover
 audit/t01c/next/m01/w2,805b864d4057062f53cc6018be88fdda0388561f,current-next,worker lane,published witness checkpoint; worker session ended
-audit/t01c/next/m01/w3,56eff222f4b79c9f424cf627eb7a9b8f7c6cf0f9,current-next,worker lane,published checkpoint [skip ci]; continuation active
+audit/t01c/next/m01/w3,e196127fd25f556405253b72b841f5b9db1f28fe,current-next,worker lane,published [skip ci] checkpoint; active
 audit/t01c/next/m02/integration,34284ad55ac0aa5ae508ea1730bae77930c98a6e,current-next,manager integration,published checkpoint; manager session ended
-audit/t01c/next/m02/w1,70c7b439ba9f05112b4518e02b6361c67fc65f43,current-next,worker lane,published checkpoint [skip ci]; continuation active
+audit/t01c/next/m02/w1,012d51a56860c3b970e2124249c2ceada023df2f,current-next,worker lane,published [skip ci] checkpoint; active
 audit/t01c/next/m02/w2,161369537e134cf0dd5ac242b40b04ef81fd8658,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/next/m02/w3,06509aeca1e1725ef71f36c1f4d1228ec439d30f,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/next/m03/integration,0b06fe65a98cacf3655322107dd71ae35c5c075b,current-next,manager integration,published checkpoint; manager session ended
-audit/t01c/next/m03/w1,4428e6a92cb1b909b4f190310a8f03ffec849751,current-next,worker lane,published checkpoint [skip ci]; continuation active
+audit/t01c/next/m03/w1,0da2a6c7196881711bf589917e5467451e30e969,current-next,worker lane,published [skip ci] checkpoint; active
 audit/t01c/next/m03/w2,804aa232fe46e14043c2e6f044dd986147fe75e7,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/next/m03/w3,c78a70aab40f483d12ca35efeb64a04827e100c2,current-next,worker lane,published witness checkpoint; worker session ended
 audit/t01c/preparation,d0d097c474d1e33cbb9852edf1facc1bd6d52eb3,reference,preparation source,reference branch; not active

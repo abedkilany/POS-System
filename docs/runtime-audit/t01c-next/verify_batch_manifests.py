@@ -37,6 +37,7 @@ def main():
     ledger = read_ledger()
     errors = []
     checked = 0
+    globally_seen = {}
 
     for manifest_path in args.manifests:
         try:
@@ -70,7 +71,10 @@ def main():
                 errors.append(f"{label}: unknown or missing requirement_id {key!r}")
                 continue
             if key in seen:
-                errors.append(f"{label}: duplicate requirement_id {key}")
+                errors.append(f"{label}: duplicate requirement_id {key} within manifest")
+            if key in globally_seen:
+                errors.append(f"{label}: {key} overlaps {globally_seen[key]}")
+            globally_seen[key] = str(manifest_path)
             seen.add(key)
             row = ledger[key]
 
@@ -100,6 +104,15 @@ def main():
                 if not (isinstance(line, int) and line > 0
                         or isinstance(line, list) and line and all(isinstance(n, int) and n > 0 for n in line)):
                     errors.append(f"{label}: witness line(s) missing for {key}")
+                else:
+                    repo = next((parent for parent in manifest_path.resolve().parents
+                                 if (parent / "test").is_dir()), None)
+                    if repo is not None and isinstance(path, str):
+                        source_file = repo / path
+                        if not source_file.is_file():
+                            errors.append(f"{label}: witness file does not exist: {path}")
+                        elif isinstance(selector, str) and selector not in source_file.read_text(encoding="utf-8", errors="replace"):
+                            errors.append(f"{label}: selector not found in {path}: {selector}")
 
     if errors:
         print("Batch manifest structural check failed:")

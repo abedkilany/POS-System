@@ -43688,6 +43688,186 @@
       "line": 16,
       "end_line": 65,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "77c7f4c58fdd1e8330db774fdd9f37083d02a609",
+      "requirement_id": "SUP-004.invalid_boundary",
+      "witness_ref": "77c7f4c58fdd1e8330db774fdd9f37083d02a609",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
+      "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
+      "reason": "The owning supplier-account payment method rejects zero amount, unsupported account type, non-finite amount, and non-finite discount with ArgumentError. The witness independently checks SQLite payment_vouchers remains at zero after all four invalid calls, then exercises a separate valid payment. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect independently verified the invalid-input calls, source guard, and zero-row SQLite assertion; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 52,
+      "end_line": 105,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e58c82c20600027822c46778937dbf1395f7c634",
+      "requirement_id": "AUX-025.normal",
+      "witness_ref": "e58c82c20600027822c46778937dbf1395f7c634",
+      "test_path": "test/runtime_audit_startup_background_test.dart",
+      "selector": "automatic Direct sync runs only for the selected Direct transport and never falls back to LAN",
+      "reason": "The static witness isolates UnifiedAutoDirectSyncController._tick and checks that the selected Direct transport reaches UnifiedSyncFactory.directEngine(store).syncNow(), the loop rejects non-Direct mode and concurrent reentry, and completion resets the running guard. Architect source review confirms start() awaits _tick() and the exact method logs the result and clears state in finally. This accepts the Direct selected-transport normal path only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect independently reviewed the Direct controller source branch, selected transport guard, engine call and finally reset; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 102,
+      "end_line": 120,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "requirement_id": "PUR-015.normal",
+      "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The actual PurchasesPage dialog selects a supplier and product, adds and edits a purchase line, and saves the draft. The witness checks the saved product, quantity, unit cost and subtotal. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 260,
+      "end_line": 420,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "requirement_id": "PUR-015.invalid_boundary",
+      "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The exact draft-line action rejects quantity zero: the add action exposes no line edit control, and editing an existing line with quantity zero leaves the edit dialog open until valid input is supplied. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 260,
+      "end_line": 420,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "requirement_id": "PUR-015.calculation",
+      "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The test derives the expected totals from fixture values (3 × 7 = 21, then 2 × 6 = 12) and asserts displayed line totals and the saved draft subtotal. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 260,
+      "end_line": 420,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "requirement_id": "PUR-015.physical_reads_writes",
+      "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "After the UI saves the draft, an independent SQLite query reads purchase_items and asserts one persisted line with quantity 2 and unit_cost 6; it also confirms removal of transient lines wrote no purchase row. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 260,
+      "end_line": 420,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "requirement_id": "PUR-015.cross_module",
+      "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The UI creates and saves a purchase draft line while independently checking inventory total remains zero, proving the draft line did not post stock movement. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 260,
+      "end_line": 420,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+      "requirement_id": "SEC-013.cross_module",
+      "witness_ref": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+      "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
+      "selector": "M02-W1 online registration result provisions a local owner without session",
+      "reason": "The mocked online registration returns account, store, branch, and username data; the test passes those returned values to AppStore local-owner provisioning and confirms the created owner can sign in. This directly establishes the online-auth-to-local-identity boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect reviewed the exact mock request/result, receiving local AppStore method and independent SQLite owner read; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 89,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+      "requirement_id": "SEC-013.physical_reads_writes",
+      "witness_ref": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+      "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
+      "selector": "M02-W1 online registration result provisions a local owner without session",
+      "reason": "After AppStore local-owner provisioning, the test independently reads the persisted users table through BusinessSqliteStore.readUsers and verifies the exact owner role and stored password hash. This proves the local SQLite write independent of AppStore return state; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect reviewed the exact mock request/result, receiving local AppStore method and independent SQLite owner read; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 89,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "8f0efb5e37b85757f9f67a6e0ca19047f66ee7d0",
+      "requirement_id": "PUR-018.normal",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase workstation clear cart removes only transient lines",
+      "reason": "The widget test adds a workstation line, invokes the clear confirmation, and observes the product-only cart afterward. It also confirms no purchase row or stock change.",
+      "structural_issues": [],
+      "notes": "Worker submission delivery-productivity-09; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 135,
+      "end_line": 190,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "8f0efb5e37b85757f9f67a6e0ca19047f66ee7d0",
+      "requirement_id": "PUR-018.invalid_boundary",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase workstation clear cart removes only transient lines",
+      "reason": "After the cart is empty, the test invokes Clear again and asserts no AlertDialog appears; the source returns immediately for an empty cart.",
+      "structural_issues": [],
+      "notes": "Worker submission delivery-productivity-09; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 135,
+      "end_line": 190,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "8f0efb5e37b85757f9f67a6e0ca19047f66ee7d0",
+      "requirement_id": "PUR-018.physical_reads_writes",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase workstation clear cart removes only transient lines",
+      "reason": "After the clear action, the test reads SQLite purchase row count and SQLite-backed stock independently; both remain unchanged, verifying the transient clear caused no purchase or inventory write.",
+      "structural_issues": [],
+      "notes": "Worker submission delivery-productivity-09; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 135,
+      "end_line": 190,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -59093,97 +59273,22 @@
       }
     },
     "SUP-004.invalid_boundary": {
-      "status": "PARTIAL",
-      "reason": "The zero amount branch is witnessed. The indexed contract also specifies account type, finite amounts, method/cash context, voucher constraints and UI inputs.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owning supplier-account payment method rejects zero amount, unsupported account type, non-finite amount, and non-finite discount with ArgumentError. The witness independently checks SQLite payment_vouchers remains at zero after all four invalid calls, then exercises a separate valid payment. Static acceptance only; execution remains NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e",
+        "head": "77c7f4c58fdd1e8330db774fdd9f37083d02a609",
         "requirement_id": "SUP-004.invalid_boundary",
-        "witness_ref": "7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e",
+        "witness_ref": "77c7f4c58fdd1e8330db774fdd9f37083d02a609",
         "test_path": "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "selector": "supplier subledger payment replay with the same operation date keeps one unallocated payment",
-        "reason": "Zero amount, an unsupported account type, a non-finite payment amount and a non-finite discount are each rejected with ArgumentError before persistence. A direct SQLite count confirms these invalid supplier payment inputs create no voucher.",
+        "reason": "The owning supplier-account payment method rejects zero amount, unsupported account type, non-finite amount, and non-finite discount with ArgumentError. The witness independently checks SQLite payment_vouchers remains at zero after all four invalid calls, then exercises a separate valid payment. Static acceptance only; execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 51,
-        "end_line": 211,
-        "assertions": [
-          {
-            "line": 71,
-            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: 0, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid zero payment', ), throwsArgumentError, )"
-          },
-          {
-            "line": 82,
-            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'vendor', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: amount, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid supplier type', ), throwsArgumentError, )"
-          },
-          {
-            "line": 93,
-            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: double.nan, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid non-finite amount', ), throwsArgumentError, )"
-          },
-          {
-            "line": 104,
-            "expression": "expectLater( store.accounting.settleAccountPayment( accountType: 'supplier', accountId: supplierId, accountName: 'M01 W3 Account Supplier', amount: amount, discount: double.infinity, paymentMethod: 'Bank transfer', notes: 'M01 W3 invalid non-finite discount', ), throwsArgumentError, )"
-          },
-          {
-            "line": 120,
-            "expression": "expect(invalidRows.read<int>('n'), 0)"
-          },
-          {
-            "line": 156,
-            "expression": "expect(vouchers, hasLength(1))"
-          },
-          {
-            "line": 159,
-            "expression": "expect(voucher.read<double>('amount'), 17.25)"
-          },
-          {
-            "line": 160,
-            "expression": "expect(voucher.read<double>('discount'), 2.75)"
-          },
-          {
-            "line": 161,
-            "expression": "expect(voucher.read<double>('unallocated_amount'), amount)"
-          },
-          {
-            "line": 162,
-            "expression": "expect(voucher.read<String>('payment_method'), 'Bank transfer')"
-          },
-          {
-            "line": 163,
-            "expression": "expect(voucher.read<String>('idempotency_key'), isNotEmpty)"
-          },
-          {
-            "line": 172,
-            "expression": "expect(allocations.read<int>('n'), 0)"
-          },
-          {
-            "line": 184,
-            "expression": "expect(ledgerRows, hasLength(1))"
-          },
-          {
-            "line": 186,
-            "expression": "expect(ledger.read<String>('reference_id'), voucherId)"
-          },
-          {
-            "line": 187,
-            "expression": "expect(ledger.read<double>('debit'), 20)"
-          },
-          {
-            "line": 188,
-            "expression": "expect(ledger.read<double>('credit'), 0)"
-          },
-          {
-            "line": 189,
-            "expression": "expect(ledger.read<String>('payment_method'), 'Bank transfer')"
-          },
-          {
-            "line": 202,
-            "expression": "expect(journalLines.map((row) => ( row.read<String>('account_id'), row.read<double>('debit'), row.read<double>('credit'), )), [ ('acc_suppliers', 20, 0), ('acc_bank', 0, 17.25), ('acc_supplier_settlement_discount', 0, 2.75), ])"
-          }
-        ],
-        "declaration_sha256": "7960ac9e9471100bf5eaacfc41b2ca88e506ceb0977a54d4b76cea7584cdf18b",
-        "worker": "M01-W3"
+        "notes": "Architect independently verified the invalid-input calls, source guard, and zero-row SQLite assertion; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 52,
+        "end_line": 105,
+        "execution": "NOT_RUN"
       }
     },
     "SUP-004.permissions": {
@@ -73014,6 +73119,215 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 16,
         "end_line": 65,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-025.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The static witness isolates UnifiedAutoDirectSyncController._tick and checks that the selected Direct transport reaches UnifiedSyncFactory.directEngine(store).syncNow(), the loop rejects non-Direct mode and concurrent reentry, and completion resets the running guard. Architect source review confirms start() awaits _tick() and the exact method logs the result and clears state in finally. This accepts the Direct selected-transport normal path only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e58c82c20600027822c46778937dbf1395f7c634",
+        "requirement_id": "AUX-025.normal",
+        "witness_ref": "e58c82c20600027822c46778937dbf1395f7c634",
+        "test_path": "test/runtime_audit_startup_background_test.dart",
+        "selector": "automatic Direct sync runs only for the selected Direct transport and never falls back to LAN",
+        "reason": "The static witness isolates UnifiedAutoDirectSyncController._tick and checks that the selected Direct transport reaches UnifiedSyncFactory.directEngine(store).syncNow(), the loop rejects non-Direct mode and concurrent reentry, and completion resets the running guard. Architect source review confirms start() awaits _tick() and the exact method logs the result and clears state in finally. This accepts the Direct selected-transport normal path only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect independently reviewed the Direct controller source branch, selected transport guard, engine call and finally reset; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 102,
+        "end_line": 120,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-015.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual PurchasesPage dialog selects a supplier and product, adds and edits a purchase line, and saves the draft. The witness checks the saved product, quantity, unit cost and subtotal. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "requirement_id": "PUR-015.normal",
+        "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "reason": "The actual PurchasesPage dialog selects a supplier and product, adds and edits a purchase line, and saves the draft. The witness checks the saved product, quantity, unit cost and subtotal. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 260,
+        "end_line": 420,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-015.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The exact draft-line action rejects quantity zero: the add action exposes no line edit control, and editing an existing line with quantity zero leaves the edit dialog open until valid input is supplied. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "requirement_id": "PUR-015.invalid_boundary",
+        "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "reason": "The exact draft-line action rejects quantity zero: the add action exposes no line edit control, and editing an existing line with quantity zero leaves the edit dialog open until valid input is supplied. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 260,
+        "end_line": 420,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-015.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test derives the expected totals from fixture values (3 × 7 = 21, then 2 × 6 = 12) and asserts displayed line totals and the saved draft subtotal. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "requirement_id": "PUR-015.calculation",
+        "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "reason": "The test derives the expected totals from fixture values (3 × 7 = 21, then 2 × 6 = 12) and asserts displayed line totals and the saved draft subtotal. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 260,
+        "end_line": 420,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-015.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the UI saves the draft, an independent SQLite query reads purchase_items and asserts one persisted line with quantity 2 and unit_cost 6; it also confirms removal of transient lines wrote no purchase row. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "requirement_id": "PUR-015.physical_reads_writes",
+        "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "reason": "After the UI saves the draft, an independent SQLite query reads purchase_items and asserts one persisted line with quantity 2 and unit_cost 6; it also confirms removal of transient lines wrote no purchase row. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 260,
+        "end_line": 420,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-015.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The UI creates and saves a purchase draft line while independently checking inventory total remains zero, proving the draft line did not post stock movement. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "requirement_id": "PUR-015.cross_module",
+        "witness_ref": "0a4ccaabe9dd19a2db7de297e5a651b93bcfee0d",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "reason": "The UI creates and saves a purchase draft line while independently checking inventory total remains zero, proving the draft line did not post stock movement. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect reviewed this requirement-specific assertion separately; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 260,
+        "end_line": 420,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-013.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The mocked online registration returns account, store, branch, and username data; the test passes those returned values to AppStore local-owner provisioning and confirms the created owner can sign in. This directly establishes the online-auth-to-local-identity boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+        "requirement_id": "SEC-013.cross_module",
+        "witness_ref": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
+        "selector": "M02-W1 online registration result provisions a local owner without session",
+        "reason": "The mocked online registration returns account, store, branch, and username data; the test passes those returned values to AppStore local-owner provisioning and confirms the created owner can sign in. This directly establishes the online-auth-to-local-identity boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect reviewed the exact mock request/result, receiving local AppStore method and independent SQLite owner read; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 89,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-013.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After AppStore local-owner provisioning, the test independently reads the persisted users table through BusinessSqliteStore.readUsers and verifies the exact owner role and stored password hash. This proves the local SQLite write independent of AppStore return state; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+        "requirement_id": "SEC-013.physical_reads_writes",
+        "witness_ref": "cff9002c819d0dcdea65a04662b56a31c5a7661a",
+        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
+        "selector": "M02-W1 online registration result provisions a local owner without session",
+        "reason": "After AppStore local-owner provisioning, the test independently reads the persisted users table through BusinessSqliteStore.readUsers and verifies the exact owner role and stored password hash. This proves the local SQLite write independent of AppStore return state; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect reviewed the exact mock request/result, receiving local AppStore method and independent SQLite owner read; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 89,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-018.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget test adds a workstation line, invokes the clear confirmation, and observes the product-only cart afterward. It also confirms no purchase row or stock change.",
+      "case": {
+        "manager": "M01",
+        "head": "8f0efb5e37b85757f9f67a6e0ca19047f66ee7d0",
+        "requirement_id": "PUR-018.normal",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase workstation clear cart removes only transient lines",
+        "reason": "The widget test adds a workstation line, invokes the clear confirmation, and observes the product-only cart afterward. It also confirms no purchase row or stock change.",
+        "structural_issues": [],
+        "notes": "Architect reviewed the existing widget path, clear behavior and independent SQLite invariants; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 135,
+        "end_line": 190,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-018.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the cart is empty, the test invokes Clear again and asserts no AlertDialog appears; the source returns immediately for an empty cart.",
+      "case": {
+        "manager": "M01",
+        "head": "8f0efb5e37b85757f9f67a6e0ca19047f66ee7d0",
+        "requirement_id": "PUR-018.invalid_boundary",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase workstation clear cart removes only transient lines",
+        "reason": "After the cart is empty, the test invokes Clear again and asserts no AlertDialog appears; the source returns immediately for an empty cart.",
+        "structural_issues": [],
+        "notes": "Architect reviewed the existing widget path, clear behavior and independent SQLite invariants; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 135,
+        "end_line": 190,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-018.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the clear action, the test reads SQLite purchase row count and SQLite-backed stock independently; both remain unchanged, verifying the transient clear caused no purchase or inventory write.",
+      "case": {
+        "manager": "M01",
+        "head": "8f0efb5e37b85757f9f67a6e0ca19047f66ee7d0",
+        "requirement_id": "PUR-018.physical_reads_writes",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase workstation clear cart removes only transient lines",
+        "reason": "After the clear action, the test reads SQLite purchase row count and SQLite-backed stock independently; both remain unchanged, verifying the transient clear caused no purchase or inventory write.",
+        "structural_issues": [],
+        "notes": "Architect reviewed the existing widget path, clear behavior and independent SQLite invariants; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 135,
+        "end_line": 190,
         "execution": "NOT_RUN"
       }
     }
