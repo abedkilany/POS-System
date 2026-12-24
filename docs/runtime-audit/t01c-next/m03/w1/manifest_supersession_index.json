@@ -4,8 +4,8 @@
   "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
   "selection_rule": "Canonical points to the most recently committed W1 manifest containing the ID. Central status/reason are the latest queue disposition; older references are retained for history and are superseded for navigation only.",
   "summary": {
-    "duplicate_requirement_ids": 35,
-    "references_across_duplicates": 96,
+    "duplicate_requirement_ids": 36,
+    "references_across_duplicates": 98,
     "execution": "NOT_RUN"
   },
   "duplicates": [
@@ -275,6 +275,17 @@
       "canonical_manifest_commit": "8f9b2d29348f5660d1faef7c32e610889a0f046f",
       "superseded_manifests": [
         "partial_backup_recovery_review_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "SYS-007.failure_atomicity",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "sys007_failure_atomicity_semantic_review_manifest.json",
+      "canonical_manifest_commit": "bf48ccfa226982fb1ec5330415ef56a32cb59b1c",
+      "superseded_manifests": [
+        "file_artifact_lifecycle_manifest.json"
       ]
     },
     {
