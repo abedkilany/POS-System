@@ -149,4 +149,50 @@ void main() {
       'Client preimage',
     );
   });
+
+  test('replaying the same LAN host snapshot keeps one identical product row',
+      () async {
+    final fixture = await M03Fixture.open(role: DeviceRole.client);
+    final hostSnapshot = jsonEncode({
+      'products': [_product('Replay host coffee', price: 21).toJson()],
+      'customers': [],
+    });
+    final service = _LocalSnapshotLanService(fixture.store, hostSnapshot);
+    final adapter = LanSyncTransportAdapter(
+      service: service,
+      settings: const LanSyncSettings(
+        host: 'm03-local-host',
+        port: 8787,
+        autoSyncEnabled: true,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'm03-fixture-token',
+      ),
+    );
+
+    final firstResult = await adapter.rebuildFromHostSnapshot();
+    final firstRows = await fixture.database.customSelect('''
+      SELECT id, code, name, price FROM products
+       WHERE id = 'm03-host-snapshot-product'
+    ''').get();
+    final retryResult = await adapter.rebuildFromHostSnapshot();
+    final retryRows = await fixture.database.customSelect('''
+      SELECT id, code, name, price FROM products
+       WHERE id = 'm03-host-snapshot-product'
+    ''').get();
+
+    expect(firstResult.ok, isTrue);
+    expect(retryResult.ok, isTrue);
+    expect(service.rebuildCalls, 2);
+    expect(firstRows, hasLength(1));
+    expect(retryRows, hasLength(1));
+    expect(retryRows.single.data, firstRows.single.data);
+    expect(retryRows.single.data, {
+      'id': 'm03-host-snapshot-product',
+      'code': 'M03-HOST-COFFEE',
+      'name': 'Replay host coffee',
+      'price': 21.0,
+    });
+  });
 }

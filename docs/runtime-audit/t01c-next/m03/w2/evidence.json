@@ -25,6 +25,12 @@
       "reason": "Reads the exact product id, code, name and price directly from SQLite after the local Host snapshot is imported."
     },
     {
+      "requirement_id": "SYS-006.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+      "selector": "replaying the same LAN host snapshot keeps one identical product row",
+      "reason": "Replays the same controlled Host snapshot through the client rebuild path and compares the exact SQLite product row and one-row cardinality before and after the retry."
+    },
+    {
       "requirement_id": "SYS-006.invalid_boundary",
       "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
       "selector": "LAN client rejects malformed host snapshot without changing SQLite",
