@@ -59,6 +59,12 @@
       "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
       "selector": "M03 database route denies a session without database grants",
       "reason": "Applies a session with no permissions and proves the DatabasePage displays its access-denied state while exposing neither the database export action nor the unlocked database route. This witnesses only route-level authorization for SYS-009."
+    },
+    {
+      "requirement_id": "SYS-030.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_permission_contract_test.dart",
+      "selector": "Google Drive backup settings require an authorized backup section",
+      "reason": "The source-contract witness checks that the Settings page exposes its backup section only when the session has backupExport, backupRestore, or backupManage, and that the Google Drive backup card is inside the guarded backup section. This covers section-level authorization only; runtime execution remains NOT_RUN."
     }
   ]
 }
