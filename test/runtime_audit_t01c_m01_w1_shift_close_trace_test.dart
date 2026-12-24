@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_page.dart';
@@ -122,6 +123,15 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       final db = SqliteMigrationManager.database!;
+      await expectLater(
+        AccountingService.closeCashDrawer(
+          authorization: store,
+          sessionId: 'm01-w1-shift-close-session',
+          countedCash: 82,
+          closedBy: 'M01 W1 shift close manager',
+        ),
+        throwsStateError,
+      );
       final session = await db.customSelect(
         'SELECT status, expected_cash, counted_cash, difference '
         'FROM cash_drawer_sessions WHERE id = ?',

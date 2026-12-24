@@ -658,6 +658,14 @@
       "line": 49,
       "reason": "The close action reconciles the session\u2019s cash ledger to counted cash, posts the cash_reconciliation journal, writes a shortage ledger entry and adjusts the linked cash-location balance from 87 to 82.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-002.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "closing a shift reconciles the counted amount against its ledger",
+      "line": 49,
+      "reason": "Replays closeCashDrawer with the same closed session after the UI close and confirms it rejects the replay with StateError; subsequent exact session, ledger, reconciliation journal and location queries still show one close/reconciliation outcome.",
+      "execution": "NOT_RUN"
     }
   ]
 }
