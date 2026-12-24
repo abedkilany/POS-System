@@ -6,10 +6,19 @@
   "bundle_summary": {
     "component": "Unified Batch Phase 4 startup cutover reversal",
     "bundle_size": 1,
-    "current_status_counts": {"MISSING": 1},
-    "evidence_update": "mapped existing startup-gate source test and exact absent cutover compensation evidence",
+    "current_status_counts": {
+      "MISSING": 1
+    },
+    "evidence_update": "startup lifecycle witness and cutover implementation match recorded base/current W1; no reversal result established",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "source_current_check": {
+      "test_matches_recorded_base_and_current_w1": true,
+      "implementation_files_match_recorded_base_and_current_w1": [
+        "lib/data/app_store_startup_migrations.dart"
+      ],
+      "status_preserved": "MISSING"
+    }
   },
   "items": [
     {
@@ -23,7 +32,9 @@
         "line_start": 122,
         "line_end": 140
       },
-      "source_reference": ["lib/data/app_store_startup_migrations.dart:73-105"],
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105"
+      ],
       "verification_logic": "The existing source-contract test checks the startup authority and blocked-state gate for inventory account reconciliation. Source shows Phase 4 closure invoked during startup, costing lock set after success, and a failure path that marks the cutover blocked. The witness does not inspect any inverse/compensation path or restore cutover effects after failure.",
       "proposed_status": "MISSING_RETAIN",
       "blocker": "The startup source test only asserts sequencing/gating, and the inspected closure path has no demonstrated safe reversal or compensation assertion. Owner Decision 05 requires a safe reversal, compensation, or recovery appropriate to durable inventory state. Keep MISSING pending an owner-approved recovery contract and direct witness.",
