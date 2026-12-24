@@ -1,0 +1,33 @@
+{
+  "bundle_id": "M03-W1-recovery-readiness-boundary-01",
+  "lane": "M03-W1",
+  "base_commit": "182e987",
+  "central_queue_head": "2b0b41588f34dca8dcd1d662db34174780a364c9",
+  "scope": "Single current-open M03-W1 pair for recovery readiness invalid boundary. The existing behavioral service test is mapped exactly; the parent maintenance UI route is not invoked, so status remains MISSING.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "candidate_behavioral_witnesses_mapped": 1,
+    "axes_proved": 0,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-016.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_boundary_test.dart",
+        "selector": "recovery readiness rejects a short Store Recovery Key",
+        "line_range": [9, 21]
+      },
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart#L209-L255; lib/features/maintenance/disaster_recovery_service.dart",
+      "verification_logic": "The test changes the fixture identity recovery key to 'short', directly invokes DisasterRecoveryService.assessReadiness(), then asserts hostDevice is true, recoveryKey is false and overall readiness is false. This is a meaningful service-level invalid boundary. It does not invoke _showRecoveryReadiness or assert the indexed maintenance screen's visible not-ready result.",
+      "proposed_status": "MISSING",
+      "blocker": "Exact invalid-boundary evidence covers the readiness service, but the indexed parent route's dialog/result is not driven or observed.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
