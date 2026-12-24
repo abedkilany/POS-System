@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "1c9b69ec4f0e0359e3451769ea725b0609d663d2",
+  "scope": "Current live RPT-016 physical_reads_writes and cross_module review",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-016.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "selector": "AUD-T01C-W07-RPT016-CALC approved count report shows independent variance value",
+        "line": 866
+      },
+      "source_reference": "lib/core/services/accounting_service_inventory_reports.dart:256-272; test/runtime_audit_w07_assets_reports_test.dart:888-908",
+      "verification_logic": "The test writes an inventory count through the inventory service, approves it, and then reads the matching product row through AccountingService.inventoryCountVarianceReport. It asserts the returned system quantity 5, counted quantity 6, difference 1, unit cost 4, variance value 4, and journal entry ID. The report implementation SELECTs the persisted inventory_counts and inventory_count_lines tables, so the returned row is a physical SQLite-backed observation of the approved count.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The test observes the report service result rather than independently querying SQLite after the report call; Architect should determine whether the report output is the required independent observer for this indexed physical read.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-016.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "selector": "AUD-T01C-W07-RPT016-CALC approved count report shows independent variance value",
+        "line": 866
+      },
+      "source_reference": "lib/core/services/accounting_service_inventory_reports.dart:256-272; test/runtime_audit_w07_assets_reports_test.dart:888-908",
+      "verification_logic": "The test initiates an inventory count session, records a count, approves it, and consumes the result through the accounting variance report. The returned product row is checked against system/count/difference quantities and the expected value, and its journalEntryId is asserted nonempty. This directly exercises the inventory-to-accounting-report boundary for the same product/count.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness only checks that a journalEntryId is nonempty; it does not independently load that journal row or prove its reference/amount matches the count variance. Architect should determine whether the inventory report result itself is sufficient for this cross-module axis.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
