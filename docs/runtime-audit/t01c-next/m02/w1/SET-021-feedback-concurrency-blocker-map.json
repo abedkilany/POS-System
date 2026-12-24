@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Settings barcode feedback forced playback concurrency",
     "bundle_size": 1,
-    "current_status_counts": {"MISSING": 1},
-    "evidence_update": "linked existing single-invocation route witness and identified absent overlapping-call assertions",
+    "current_status_counts": {
+      "MISSING": 1
+    },
+    "evidence_update": "Exact widget test taps once and waits for service cooldown; source serializes playback using `_activePlayback`, but no overlapping call/result assertion exists. MISSING/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -21,15 +23,20 @@
         "selector": "M02-W1 Settings device feedback control reaches barcode feedback service",
         "line": 35,
         "line_start": 35,
-        "line_end": 87
+        "line_end": 87,
+        "assertion_lines": [
+          67,
+          86
+        ]
       },
       "source_reference": [
         "lib/features/settings/settings_page_backup_widgets.dart:65-70",
-        "lib/core/services/barcode_feedback_service.dart:91-116"
+        "lib/core/services/barcode_feedback_service.dart:91-116",
+        "test/runtime_audit_t01c_m02_w1_barcode_feedback_route_test.dart:67-86"
       ],
-      "verification_logic": "The existing widget witness taps the settings feedback button once and observes the service cooldown transition. The source route calls play(force: true); the service awaits the shared `_activePlayback` before stopping/configuring/starting a new playback. No existing assertion overlaps calls or observes ordering, dropped calls, or final playback output.",
+      "verification_logic": "The widget test taps Test feedback once and observes canPlayNow transition to false after the service call (67-86). Service source skips cooldown only for forced calls and serializes playback by awaiting `_activePlayback` before stopping/starting (93-105), then may vibrate (112-114). No witness overlaps calls or asserts playback count/order/result or vibration behavior under concurrency.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "Single-call route reachability plus a shared playback future do not establish the behavior of concurrent forced calls. Keep MISSING pending overlapping invocations with independent order/count/result assertions.",
+      "blocker": "Keep MISSING: one route call and a source-level shared playback future do not prove concurrent forced-call semantics. No overlapping invocations or output/order assertions exist.",
       "execution": "NOT_RUN"
     }
   ]
