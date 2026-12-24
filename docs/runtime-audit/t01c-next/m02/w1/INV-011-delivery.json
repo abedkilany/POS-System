@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "failure_atomicity remains open; normal axis removed from worker manifest after central acceptance",
+    "evidence_update": "Clarified failure-axis scope: denial/wrong-type precondition cases and later success/replay do not inject persistence failure; source mutates live movement and sync before save. PARTIAL/NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -28,12 +28,12 @@
         "line": 1435
       },
       "source_reference": [
-        "lib/data/app_store_inventory_count_reversal_batches.dart:248-285",
-        "test/runtime_audit_w11_stock_expiry_test.dart:1413-1530"
+        "lib/data/app_store_inventory_count_reversal_batches.dart:248-284",
+        "test/runtime_audit_w11_stock_expiry_test.dart:1435-1530"
       ],
-      "verification_logic": "A non-authorized actor and a movement of the wrong type both throw before durable review metadata/version changes. The success/replay portion verifies a single final version and sync event. No injected failure is raised during persistence.",
+      "verification_logic": "Witness lines 1448-1457 verify permission denial leaves reviewed_at empty/version 1; lines 1481-1490 verify wrong movement type refusal leaves the same persisted values. Later successful concurrent review/replay checks a single transition/event, but no failure is injected during persistence. Source updates the live movement and records sync change at 275-281 before awaiting `_saveDirty` at 282.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The current implementation mutates the in-memory movement and records sync before awaiting persistence. A failure-injection witness is still needed to establish rollback across cache, durable row, and sync queue; retain PARTIAL.",
+      "blocker": "Precondition refusals are not persistence-failure coverage. No injected write failure compares in-memory movement, durable reviewed fields, and sync queue after the source mutation order at 275-282. Keep PARTIAL; do not infer rollback behavior.",
       "execution": "NOT_RUN"
     }
   ]
