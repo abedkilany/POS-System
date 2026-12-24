@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "d77e1da0b9b07d19a45e05896f2fd674bfc4060d",
+  "scope": "Edit purchase draft line: source-only review of eight live axes; excluded W02 witness",
+  "bundle_summary": {
+    "keys": 8,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-016.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:683-705; lib/features/purchases/purchases_page_dialog_actions_01.dart:347-597",
+      "verification_logic": "The line action opens an edit sheet seeded from the existing PurchaseItem and, after validation, replaces that item in the dialog\u2019s local list. No M01-owned witness drives the indexed edit and checks the final saved draft line and parent purchase.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavioral witness was not opened or used. The editor\u2019s control flow and constructed values are visible, but exact saved state and indexed invariants are not independently asserted here.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:683-705; lib/features/purchases/purchases_page_dialog_actions_01.dart:347-597",
+      "verification_logic": "The save handler rejects nonpositive quantity, negative cost, nonpositive unit conversion, fractional quantity for whole-unit products, and missing expiry date when tracking is enabled. No M01-owned witness asserts each invalid input leaves the line and purchase unchanged.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavioral witness was not opened or used. The editor\u2019s control flow and constructed values are visible, but exact saved state and indexed invariants are not independently asserted here.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:683-705; lib/features/purchases/purchases_page_dialog_actions_01.dart:347-597",
+      "verification_logic": "The UI exposes the edit action from the purchase line list and the inspected handler has no local actor guard. No M01-owned witness establishes permission admission/denial at the owning draft edit route.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavioral witness was not opened or used. The editor\u2019s control flow and constructed values are visible, but exact saved state and indexed invariants are not independently asserted here.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:683-705; lib/features/purchases/purchases_page_dialog_actions_01.dart:347-597",
+      "verification_logic": "The edited PurchaseItem preserves line/product IDs, converts entered cost to USD reference, stores original cost/currency/rate, and computes batch quantity as entered quantity times unit conversion. No M01-owned witness asserts expected totals, currency conversion or batch quantities.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavioral witness was not opened or used. The editor\u2019s control flow and constructed values are visible, but exact saved state and indexed invariants are not independently asserted here.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:683-705; lib/features/purchases/purchases_page_dialog_actions_01.dart:347-597",
+      "verification_logic": "This handler replaces the item only in the dialog\u2019s local `items` list; persistence occurs later through parent purchase save. No M01-owned witness independently reads durable purchase line state after save.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavioral witness was not opened or used. The editor\u2019s control flow and constructed values are visible, but exact saved state and indexed invariants are not independently asserted here.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:683-705; lib/features/purchases/purchases_page_dialog_actions_01.dart:347-597",
+      "verification_logic": "The edit propagates unit ID/name/conversion, original and normalized cost, expiry batch data and product metadata into the PurchaseItem consumed by the purchase document. No M01-owned witness checks inventory/cost/accounting consumers receive consistent values.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavioral witness was not opened or used. The editor\u2019s control flow and constructed values are visible, but exact saved state and indexed invariants are not independently asserted here.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:683-705; lib/features/purchases/purchases_page_dialog_actions_01.dart:347-597",
+      "verification_logic": "The action changes an unsaved draft line and shows no compensating/reversal operation. No M01-owned witness demonstrates restoration of the prior line or downstream effects after a later failed parent save.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavioral witness was not opened or used. The editor\u2019s control flow and constructed values are visible, but exact saved state and indexed invariants are not independently asserted here.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:683-705; lib/features/purchases/purchases_page_dialog_actions_01.dart:347-597",
+      "verification_logic": "The edit updates dialog-local state until the parent purchase is saved. No M01-owned witness saves/reloads the draft across restart and verifies the edited quantity, unit, cost and batch details.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source-only review; W02-owned behavioral witness was not opened or used. The editor\u2019s control flow and constructed values are visible, but exact saved state and indexed invariants are not independently asserted here.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
