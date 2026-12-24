@@ -352,7 +352,7 @@
       "requirement_id": "SYS-005.invalid_boundary",
       "test_path": "test/unified_snapshot_transfer_test.dart",
       "selector": "shared snapshot transfer rejects an empty manifest",
-      "reason": "Legacy behavioral declaration calls downloadEnvelope with an empty manifest and expects StateError. It covers one malformed transfer boundary only; no live Direct recovery or full validation set is asserted. Review candidate only; proposed status remains PARTIAL and execution remains NOT_RUN."
+      "reason": "DirectControlPlaneService.recoverExistingStoreFromDirect calls _downloadDirectSnapshotEnvelopeViaRelay, which delegates to UnifiedSnapshotTransferService.downloadEnvelope. This test supplies totalChunks=0 and asserts StateError. The indexed invalid boundary is independently rejected by the exact shared helper used on the Direct recovery path. Architect review candidate for ACCEPTED_NOT_RUN; no execution was performed."
     },
     {
       "requirement_id": "SYS-005.sync",

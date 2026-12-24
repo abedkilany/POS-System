@@ -1,0 +1,209 @@
+{
+  "bundle_id": "M03-W1-disjoint-recovery-partials-07",
+  "lane": "M03-W1",
+  "base_commit": "c4788e4aac5969d1c6a707ae1a117c401f10df22",
+  "central_queue_head": "cfeb3f4dd9e3ba7ca8617555352c97e71e89fa65",
+  "scope": "Seven current historical partials disjoint from the previous nine-row transport batch. One exact invalid-manifest helper test is traced through the Direct recovery call chain; all other locators remain scoped partials.",
+  "summary": {
+    "pairs": 7,
+    "partial": 7,
+    "historical_planning_links": 7,
+    "narrow_acceptance_candidate": 1,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-002.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "AUD-R48-SNAPSHOT-COLLECTION-KEYS",
+        "LEG-337",
+        "LEG-338",
+        "LEG-339",
+        "LEG-342"
+      ],
+      "witness": {
+        "test_path": "test/phase2_snapshot_behavior_test.dart",
+        "selector": "imports authoritative snapshots without double applying inventory",
+        "line_range": [
+          90,
+          194
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/data/app_store_backup_recovery_import.dart#L4-L31",
+      "verification_logic": "The test imports a snapshot twice and reads inventory rows back, but its operation is sync.importSnapshotJson rather than the indexed Settings selected-section backup importer. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "execution": "NOT_RUN",
+      "blocker": "The linked declaration does not independently prove the complete indexed operation-axis behavior; retain PARTIAL."
+    },
+    {
+      "requirement_id": "SYS-005.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-097",
+        "LEG-153",
+        "LEG-456",
+        "LEG-580",
+        "LEG-581"
+      ],
+      "witness": {
+        "test_path": "test/app_store_workflow_test_split_01.dart",
+        "selector": "online recovery keeps server identity when importing a backup",
+        "line_range": [
+          156,
+          192
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "The test uses online owner identity recovery followed by a local backup import. It asserts product/profile and server identity, but not recoverExistingStoreFromDirect. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "execution": "NOT_RUN",
+      "blocker": "The linked declaration does not independently prove the complete indexed operation-axis behavior; retain PARTIAL."
+    },
+    {
+      "requirement_id": "SYS-005.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-580",
+        "LEG-581"
+      ],
+      "witness": {
+        "test_path": "test/unified_snapshot_transfer_test.dart",
+        "selector": "shared snapshot transfer rejects an empty manifest",
+        "line_range": [
+          53,
+          59
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "The direct recovery implementation calls _downloadDirectSnapshotEnvelopeViaRelay, which calls UnifiedSnapshotTransferService.downloadEnvelope. This test passes a zero-chunk manifest to that exact helper and asserts StateError. The source chain and assertion cover the invalid empty-manifest boundary; Architect can review for ACCEPTED_NOT_RUN.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "source_chain": [
+        {
+          "path": "lib/core/services/direct_control_plane_service_methods_02.dart",
+          "line": 402,
+          "assertion": "recoverExistingStoreFromDirect invokes _downloadDirectSnapshotEnvelopeViaRelay"
+        },
+        {
+          "path": "lib/core/services/direct_control_plane_service_methods_05.dart",
+          "line": 407,
+          "assertion": "_downloadDirectSnapshotEnvelopeViaRelay delegates to UnifiedSnapshotTransferService.downloadEnvelope"
+        },
+        {
+          "path": "lib/core/snapshot/unified_snapshot_transfer.dart",
+          "line": 84,
+          "assertion": "downloadEnvelope rejects totalChunks <= 0 with StateError"
+        }
+      ],
+      "blocker": "Architect must confirm the shared helper assertion is sufficient for the indexed parent route. Worker leaves the central status unchanged."
+    },
+    {
+      "requirement_id": "SYS-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-153",
+        "LEG-456"
+      ],
+      "witness": {
+        "test_path": "test/recovery_file_service_test.dart",
+        "selector": "typed and compatibility APIs use the recovery file reader",
+        "line_range": [
+          113,
+          120
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "The declaration parses storeId and recoveryKey from an in-memory recovery-file string; it does not observe Direct recovery business rows written to SQLite. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "execution": "NOT_RUN",
+      "blocker": "The linked declaration does not independently prove the complete indexed operation-axis behavior; retain PARTIAL."
+    },
+    {
+      "requirement_id": "SYS-005.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-097",
+        "LEG-153",
+        "LEG-456"
+      ],
+      "witness": {
+        "test_path": "test/audit_recovered_startup_test.dart",
+        "selector": "recovered copy completes real database and AppStore startup twice",
+        "line_range": [
+          14,
+          40
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_backup.dart#L197-L215",
+      "verification_logic": "The test asserts readiness/integrity twice on a recovered copy but does not perform Direct data recovery, close the owning store, and reopen it. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "execution": "NOT_RUN",
+      "blocker": "The linked declaration does not independently prove the complete indexed operation-axis behavior; retain PARTIAL."
+    },
+    {
+      "requirement_id": "SYS-013.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-524",
+        "LEG-525",
+        "LEG-527",
+        "LEG-528",
+        "LEG-529",
+        "LEG-577",
+        "LEG-579",
+        "LEG-585",
+        "LEG-587"
+      ],
+      "witness": {
+        "test_path": "test/sync_and_permissions_test.dart",
+        "selector": "connect to store can turn a native standalone device into a client",
+        "line_range": [
+          363,
+          379
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
+      "verification_logic": "This declaration directly constructs the target AppIdentity and checks client/LAN/host fields; it does not drive the connect/pair implementation. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "execution": "NOT_RUN",
+      "blocker": "The linked declaration does not independently prove the complete indexed operation-axis behavior; retain PARTIAL."
+    },
+    {
+      "requirement_id": "SYS-013.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "historical_planning_gap": true,
+      "historical_candidate_ids": [
+        "LEG-587"
+      ],
+      "witness": {
+        "test_path": "test/runtime_audit_sync_settings_test.dart",
+        "selector": "LAN and Direct connect flows validate the pairing target and preserve the other active transport",
+        "line_range": [
+          15,
+          33
+        ]
+      },
+      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/features/settings/settings_page_sync_configuration.dart#L1-L225",
+      "verification_logic": "The source-level declaration asserts requirePermission(syncManage) is in the connect route but has no restricted actor or denial/side-effect assertion. Keep PARTIAL.",
+      "proposed_status": "PARTIAL",
+      "execution": "NOT_RUN",
+      "blocker": "The linked declaration does not independently prove the complete indexed operation-axis behavior; retain PARTIAL."
+    }
+  ]
+}
