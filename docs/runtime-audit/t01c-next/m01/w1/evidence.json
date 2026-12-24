@@ -722,6 +722,14 @@
       "line": 174,
       "reason": "Creates a received supplier purchase, verifies its exact supplier account ledger row in SQLite and the application ledger projection, then drives that supplier identity through the statement PDF action.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-006.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+      "selector": "supplier statement action prints the selected supplier ledger as a PDF",
+      "line": 174,
+      "reason": "Replays the same supplier statement action and date range after the first captured PDF; the output observer receives a second supplier-named PDF layout with a valid PDF header, making the repeated external-print side effect observable.",
+      "execution": "NOT_RUN"
     }
   ]
 }

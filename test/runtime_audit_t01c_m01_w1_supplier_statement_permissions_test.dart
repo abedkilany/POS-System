@@ -23,9 +23,11 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 
 class _StatementPrintObserver extends PrintingPlatform {
   bool called = false;
+  int calls = 0;
   String? name;
   PdfPageFormat? format;
   final output = Completer<Uint8List>();
+  final secondOutput = Completer<Uint8List>();
 
   @override
   Future<bool> layoutPdf(
@@ -40,9 +42,12 @@ class _StatementPrintObserver extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     called = true;
+    calls += 1;
     this.name = name;
     this.format = format;
-    output.complete(await onLayout(format));
+    final bytes = await onLayout(format);
+    if (!output.isCompleted) output.complete(bytes);
+    if (calls == 2 && !secondOutput.isCompleted) secondOutput.complete(bytes);
     return true;
   }
 
@@ -261,6 +266,18 @@ void main() {
       expect(observer.format?.width, PdfPageFormat.a4.width);
       expect(observer.format?.height, PdfPageFormat.a4.height);
       expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
+
+      await tester.tap(statement);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.byType(DateRangePickerDialog), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Save'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final retriedBytes = await tester.runAsync(
+        () => observer.secondOutput.future.timeout(const Duration(seconds: 10)),
+      );
+      expect(observer.calls, 2);
+      expect(observer.name, 'account-statement-M01 W1 statement ledger supplier');
+      expect(String.fromCharCodes(retriedBytes!), startsWith('%PDF-'));
     },
   );
 }
