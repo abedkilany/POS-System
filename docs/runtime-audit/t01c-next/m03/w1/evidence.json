@@ -245,6 +245,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_data_consent_replay_test.dart",
       "selector": "concurrent consent grants converge to one persisted provider value",
       "reason": "Two same-intent consent grants overlap against the same scoped preference key. The test checks the final preference value is the single defined provider revision and the consent service reads it as granted. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-054.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_boundary_test.dart",
+      "selector": "backup-only actor cannot reach assistant model refresh",
+      "reason": "The test applies a session granted only backupExport and pumps the owning SettingsPage. The assistant provider settings section containing the business-data consent switch is absent to this actor. This witnesses the parent route authorization boundary; execution remains NOT_RUN."
     }
   ]
 }
