@@ -2,10 +2,10 @@
   "schema_version": 1,
   "worker": "M01-W3",
   "base_commit": "b061bb2",
-  "scope": "DLV-003 repeated delivery transition physical persistence and idempotency review",
+  "scope": "DLV-003 delete delivery note axes: mismatch correction; mark-delivered witness excluded",
   "bundle_summary": {
     "keys": 2,
-    "review_candidates": 2,
+    "review_candidates": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
@@ -14,37 +14,22 @@
       "requirement_id": "DLV-003.physical_reads_writes",
       "axis": "physical_reads_writes",
       "current_status": "PARTIAL",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_delivery_test.dart",
-        "selector": "marking the same delivery note twice persists one attributable transition",
-        "line": [
-          54,
-          105
-        ]
-      },
-      "source_reference": "lib/data/app_store_sales_returns.dart:196-218; test/runtime_audit_t01c_m01_delivery_test.dart:54-105",
-      "verification_logic": "The test directly reads the delivery_notes SQLite row before and after the indexed mark-delivered operation, queries matching sync_events, and independently checks the persisted status, timestamp, version, store/branch identity and payload. A repeated call leaves the row and event list equal to the first delivered snapshot; inventory remains unchanged. This observes the physical persisted write and no extra write on repeat.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "Architect review should confirm the key\u2019s physical-write/idempotency requirement is satisfied by direct SQLite row and sync-event observations plus equality after the second call; no test was executed in this review.",
+      "source_reference": "lib/data/app_store_sales_returns.dart:220-239; test/runtime_audit_t01c_m01_delivery_test.dart:14-108",
+      "verification_logic": "The central function is Delete delivery note. The reviewed M01 delivery test exercises create and mark-as-delivered, not deleteDeliveryNote; its persisted status and sync-event assertions are for a different operation and do not prove this axis.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Earlier candidate locator was mismatched to the indexed delete function. No exact delete-action test was found in the lane-owned witness; do not use the mark-delivered test as deletion evidence.",
       "execution": "NOT_RUN"
     },
     {
       "requirement_id": "DLV-003.retry_idempotency",
       "axis": "retry_idempotency",
       "current_status": "PARTIAL",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_delivery_test.dart",
-        "selector": "marking the same delivery note twice persists one attributable transition",
-        "line": [
-          54,
-          105
-        ]
-      },
-      "source_reference": "lib/data/app_store_sales_returns.dart:196-218; test/runtime_audit_t01c_m01_delivery_test.dart:54-105",
-      "verification_logic": "The same markDeliveryNoteDelivered(note.id) intent is invoked twice. The test checks after the first invocation that one delivery event exists with the matching payload, then after the second that the persisted row and event list are byte-for-data equal to the first result and inventory remains 3. The source early-returns when already delivered, before recording another sync change.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "Architect review should confirm the key\u2019s physical-write/idempotency requirement is satisfied by direct SQLite row and sync-event observations plus equality after the second call; no test was executed in this review.",
+      "source_reference": "lib/data/app_store_sales_returns.dart:220-239; test/runtime_audit_t01c_m01_delivery_test.dart:14-108",
+      "verification_logic": "The central function is Delete delivery note. The reviewed M01 delivery test exercises create and mark-as-delivered, not deleteDeliveryNote; its persisted status and sync-event assertions are for a different operation and do not prove this axis.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Earlier candidate locator was mismatched to the indexed delete function. No exact delete-action test was found in the lane-owned witness; do not use the mark-delivered test as deletion evidence.",
       "execution": "NOT_RUN"
     }
-  ]
+  ],
+  "central_reconciliation": "Prior DLV-003 candidate mapping was mismatched: the central function is Delete delivery note. Mark-delivered test evidence is retained only as rejected-context in the verification logic and does not support these keys."
 }
