@@ -386,6 +386,14 @@
       "line": 76,
       "reason": "Seeds a balanced posted journal between the reversed endpoints and checks the exact report boundary behavior: neither period debit nor credit is included, while each account retains the seeded opening and closing balance computed before the supplied from-date.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-006.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_general_ledger_physical_read_test.dart",
+      "selector": "general ledger reads the persisted account journal line for its period",
+      "line": 17,
+      "reason": "Creates one posted period entry, independently reads the exact persisted account journal line, then queries the general ledger for that account and period and verifies the returned reference, line count and debit/credit totals match SQLite.",
+      "execution": "NOT_RUN"
     }
   ]
 }
