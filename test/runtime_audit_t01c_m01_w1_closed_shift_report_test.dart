@@ -15,6 +15,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_page.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -67,9 +68,17 @@ Widget _wrapCashPage(Widget child) => MaterialApp(
 
 Future<void> _setCashReportActor(AppStore store, {required bool allowed}) async {
   final grants = allowed ? <String>{AppPermission.cashBoxView} : <String>{};
-  final actorId = allowed ? 'm01-w1-cash-report-viewer' : 'm01-w1-cash-report-denied';
+  final actorId =
+      allowed ? 'm01-w1-cash-report-viewer' : 'm01-w1-cash-report-denied';
   await store.security.applySessionUser(
-    activeUser: store.security.activeUser!,
+    activeUser: AppUser(
+      id: actorId,
+      fullName: actorId,
+      username: actorId,
+      roleId: 'm01-w1-cash-report-role',
+      passwordHash: '',
+      extraPermissions: grants,
+    ),
     currentRole: actorId,
     permissions: grants,
     rememberLogin: false,
