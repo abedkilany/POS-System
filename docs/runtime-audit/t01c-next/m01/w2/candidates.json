@@ -1,0 +1,9 @@
+[
+  {
+    "requirement_id": "PUR-011.calculation",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase return cash refund settles the supplier refund entitlement",
+    "reason": "The owner-path fixture creates a two-unit credit purchase at unit cost 6, returns one unit, independently observes refundable cash of 6, then refunds exactly 6. This is a candidate calculation witness for the indexed purchase cash refund amount. It is authored but not run in this worker task."
+  }
+]
