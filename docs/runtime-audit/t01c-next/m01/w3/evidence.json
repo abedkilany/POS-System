@@ -123,5 +123,13 @@
     "line": 956,
     "reason": "The test logs in as a purchases-view-only actor and opens the purchase workstation. It checks that the exact Clear cart button is disabled and that no purchase row or inventory change exists, directly covering the restricted workstation action.",
     "execution": "NOT_RUN"
+  },
+  {
+    "requirement_id": "PUR-019.invalid_boundary",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "empty purchase history handles a missing result set",
+    "line": 1086,
+    "reason": "The test opens PurchasesPage with an empty purchase store and asserts the empty-state text, absence of the Duplicate purchase action, and zero persisted purchase rows. It is scoped to the indexed duplicate-template boundary where no source purchase exists.",
+    "execution": "NOT_RUN"
   }
 ]
