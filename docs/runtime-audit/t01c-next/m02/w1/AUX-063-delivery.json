@@ -9,9 +9,17 @@
     "current_status_counts": {
       "PARTIAL": 8
     },
-    "evidence_update": "existing service-level static tests mapped by exact axis and limitation",
+    "evidence_update": "all Phase 4 service tests and cited startup/closure implementation files match recorded base/current W1; axis-specific startup/consumer gaps remain",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "source_current_check": {
+      "witness_and_implementation_blobs_match_recorded_base_and_current_w1": [
+        "test/unified_batch_phase4_test.dart",
+        "lib/data/app_store_startup_migrations.dart",
+        "lib/core/services/unified_batch_phase4_closure_service.dart"
+      ],
+      "statuses_preserved": true
+    }
   },
   "items": [
     {
