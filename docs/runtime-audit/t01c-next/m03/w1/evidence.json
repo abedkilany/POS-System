@@ -71,6 +71,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
       "selector": "maintenance viewer cannot open technical diagnostics",
       "reason": "Applies a session with maintenance.view only and pumps MaintenancePage; the exact Diagnostics route action is disabled, so the actor cannot open the technical/audit diagnostics view. This covers the parent route authorization boundary only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-030.normal",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_connection_success_contract_test.dart",
+      "selector": "Google Drive connect publishes the successful connection state",
+      "reason": "The lane-owned source-contract witness checks that _startConnect awaits GoogleDriveBackupService.connectWithServer, then on a normal return updates the card settings, clears saving and pending-change state, and shows the connected confirmation. This covers the owning UI success branch only; provider connectivity remains unexecuted and NOT_RUN."
     }
   ]
 }
