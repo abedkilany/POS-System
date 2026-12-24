@@ -41,6 +41,12 @@
       "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
       "selector": "failed assistant retry survives a fresh app and history service after reopen",
       "reason": "Fails one assistant exchange, shuts down and reopens the SQLite file, creates a fresh AppStore and AssistantChatHistoryStore, verifies the same failed exchange and original question, then completes the same exchange without adding another row."
+    },
+    {
+      "requirement_id": "AUX-016.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_permission_test.dart",
+      "selector": "maintenance viewer cannot run recovery readiness",
+      "reason": "Applies a session with maintenance.view only, pumps the MaintenancePage, and verifies its exact Disaster Recovery Readiness action is disabled and no readiness result is presented. This covers UI authorization for the indexed readiness action only."
     }
   ]
 }
