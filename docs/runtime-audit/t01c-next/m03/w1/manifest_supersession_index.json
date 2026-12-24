@@ -4,8 +4,8 @@
   "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
   "selection_rule": "For repeated references, canonical points to the most recently committed W1 manifest. The current_central_dispositions section records current accepted states from the central queue even when a key occurs in only one worker manifest. Older duplicate references are retained for history and navigation only.",
   "summary": {
-    "duplicate_requirement_ids": 37,
-    "references_across_duplicates": 102,
+    "duplicate_requirement_ids": 47,
+    "references_across_duplicates": 122,
     "centrally_accepted_manifest_ids": 58,
     "execution": "NOT_RUN"
   },
@@ -602,6 +602,116 @@
       "superseded_manifests": [
         "partial_axis_review_manifest.json",
         "partial_backup_recovery_review_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.concurrency",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.cross_module",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.failure_atomicity",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.invalid_boundary",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.normal",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.permissions",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.physical_reads_writes",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.restart",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.retry_idempotency",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-076.sync",
+      "lane_assignment": "M03-W1",
+      "central_status": "MISSING",
+      "central_reason_code": "NO_WORKER_CLAIM",
+      "canonical_manifest": "aux076_device_registry_open_axes_manifest.json",
+      "canonical_manifest_commit": "d67eb4a9183d1f77140ba42339fe2a23e5f40cbf",
+      "superseded_manifests": [
+        "durable_state_lifecycle_manifest.json"
       ]
     },
     {
