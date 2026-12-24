@@ -455,6 +455,30 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_costing_method_observer_test.dart",
       "selector": "AUD-T01C-M02-W1-INV-034 settings reads persisted costing policy and history",
       "reason": "The Settings card displays inventory.inventoryCostingMethod and catalog.costingMethodHistory backed by the seeded costing policy data."
+    },
+    {
+      "requirement_id": "INV-033.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-033 report reads exact persisted waste records",
+      "reason": "Navigates to the indexed Waste & Loss view and renders the created waste record with its exact product identity and quantity."
+    },
+    {
+      "requirement_id": "INV-033.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-033 empty history and view permission are bounded",
+      "reason": "With an empty SQLite query result, the view renders its explicit empty state and does not expose a record action."
+    },
+    {
+      "requirement_id": "INV-033.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-033 empty history and view permission are bounded",
+      "reason": "A principal with inventoryView and inventoryWasteView can read the section without a manage button; an inventory-only principal receives the section denial."
+    },
+    {
+      "requirement_id": "INV-033.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w1_waste_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-033 report reads exact persisted waste records",
+      "reason": "Reads the exact waste movement directly from SQLite and checks product ID/name, signed quantity, warehouse and notes before verifying rendered history."
     }
   ],
   "historical": [
