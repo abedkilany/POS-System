@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -84,5 +86,66 @@ void main() {
         equals(beforeBranches));
     final afterProfile = await tester.runAsync(_persistedProfile);
     expect(afterProfile, beforeProfile);
+  });
+
+  testWidgets('M02-W1 Settings branch create reaches profile and sync payload', (tester) async {
+    tester.view.physicalSize = const Size(1100, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final store = (await tester.runAsync(support.readyPhase5SqliteStore))!;
+    const permissions = {AppPermission.settingsView, AppPermission.settingsManage};
+    await tester.runAsync(() => store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'm02-w1-branch-create-editor',
+        fullName: 'Branch create editor',
+        username: 'm02-w1-branch-create-editor',
+        passwordHash: '',
+        roleId: 'm02-w1-branch-create-editor',
+        extraPermissions: permissions,
+      ),
+      currentRole: 'Branch create editor',
+      permissions: permissions,
+      rememberLogin: false,
+    ));
+    await tester.pumpWidget(_settings(store));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Branches & Warehouses'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Add Branch'));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'North Annex');
+    await tester.enterText(fields.at(1), 'NORTH-02');
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      final deadline = DateTime.now().add(const Duration(seconds: 5));
+      while ((await _persistedProfile())?.contains('NORTH-02') != true) {
+        if (DateTime.now().isAfter(deadline)) {
+          throw StateError('New branch profile was not persisted before timeout.');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+    });
+    await tester.pumpAndSettle();
+
+    final branch = store.runtime.profile.branches.singleWhere((item) => item.code == 'NORTH-02');
+    expect(branch.name, 'North Annex');
+    final persistedProfile = jsonDecode((await tester.runAsync(_persistedProfile))!) as Map<String, dynamic>;
+    final persistedBranches = persistedProfile['branches'] as List<dynamic>;
+    final persistedBranch = persistedBranches
+        .cast<Map<String, dynamic>>()
+        .singleWhere((item) => item['code'] == 'NORTH-02');
+    expect(persistedBranch['name'], 'North Annex');
+    final change = store.sync.changes.lastWhere(
+      (item) => item.entityType == 'store_profile' && item.entityId == 'store',
+    );
+    final payloadBranches = change.payload['branches'] as List<dynamic>;
+    final payloadBranch = payloadBranches
+        .cast<Map<String, dynamic>>()
+        .singleWhere((item) => item['code'] == 'NORTH-02');
+    expect(payloadBranch['name'], 'North Annex');
   });
 }

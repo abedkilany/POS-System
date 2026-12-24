@@ -373,6 +373,18 @@
         "lib/features/settings/settings_page_organization_actions.dart:4-76",
         "lib/data/app_store_persistence_sync_core_maintenance.dart:343-360"
       ]
+    },
+    {
+      "requirement_id": "SET-020.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart",
+      "selector": "M02-W1 Settings branch create reaches profile and sync payload",
+      "reason": "Creates a branch through the actual Settings dialog as a settingsManage actor, then independently observes its exact name/code in the in-memory profile, the SQLite store_profile_v5 row, and the store_profile sync change payload.",
+      "source_refs": [
+        "lib/features/settings/settings_page_sections.dart:377-417",
+        "lib/features/settings/settings_page_organization_actions.dart:4-100,461-470",
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-360"
+      ],
+      "status": "NOT_RUN"
     }
   ],
   "blocked": [
