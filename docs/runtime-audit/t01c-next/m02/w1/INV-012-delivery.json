@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 5
     },
-    "evidence_update": "existing exact session witnesses inventoried with axis-specific limits",
+    "evidence_update": "both lane-local witnesses and all cited inventory/persistence implementations match the recorded M02-W1 base commit and current lane tree; axis-specific gaps remain",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -33,7 +33,7 @@
       ],
       "verification_logic": "Uses the selected warehouse and a fixture stock quantity 5, then checks the session names, line identity, and persisted opening quantity visible in the returned session.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "test confirms the owning AppStore operation; no route reachability beyond that indexed operation is claimed.",
+      "blocker": "The witness and cited implementation files have exact blob matches with the recorded W1 base and current W1 tree. It confirms the direct AppStore operation and persisted snapshot; retain PARTIAL pending independent semantic review of complete indexed normal-route coverage.",
       "execution": "NOT_RUN"
     },
     {
