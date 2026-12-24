@@ -9,9 +9,28 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "draft-line witness and transfer-page implementation match recorded base/current W1; no restart checkpoint in the exact function",
+    "evidence_update": "Added a source-current W12 UI restart witness for transient transfer draft behavior; status remains PARTIAL because the W12 fixture resets an uncommitted quantity draft and does not restart edited unit selection or a committed transfer line.",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "supporting_witnesses": [
+      {
+        "test_path": "test/runtime_audit_w12_traceability_test.dart",
+        "source_commit": "8366606d81abe72f95901c828d2df089cb2f194a",
+        "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+        "line": 433,
+        "line_start": 433,
+        "line_end": 597,
+        "source_current_sha256": "900c725f18a006f4ba1d90cd721ceecd7ca3740e27b0aab37b0aa867a83d9782"
+      }
+    ],
+    "source_current_check": {
+      "existing_primary_witness_and_source_match_recorded_base_and_current_w1": true,
+      "supporting_witness_matches_source_commit_and_current_w1": true,
+      "supporting_source_commit": "8366606d81abe72f95901c828d2df089cb2f194a",
+      "supporting_test_sha256": "900c725f18a006f4ba1d90cd721ceecd7ca3740e27b0aab37b0aa867a83d9782",
+      "transfer_page_sha256_base_and_current": "7e0e29179a81210db006e87b869575575577c73d7f12977a3ca07b1ae35aec68",
+      "status_preserved": true
+    }
   },
   "items": [
     {
@@ -28,10 +47,21 @@
       "source_reference": [
         "lib/features/inventory/warehouse_transfer_page.dart:587-618"
       ],
-      "verification_logic": "The UI case changes the draft's selected unit and quantity, asserts the converted availability and totals, then independently queries warehouse_transfer_orders and inventory_batch_balances and proves no order was created and stock is unchanged. The source stores unit changes in setState and quantity in a TextField controller in the draft row.",
+      "verification_logic": "The UI case changes the draft's selected unit and quantity, asserts the converted availability and totals, then independently queries warehouse_transfer_orders and inventory_batch_balances and proves no order was created and stock is unchanged. The source stores unit changes in setState and quantity in a TextField controller in the draft row. A separate UI lifecycle witness creates and edits a draft, closes and reconstructs AppStore, then independently confirms the draft resets to zero, no transfer-order row exists, and source warehouse quantity remains 5 (W12 test lines 530-568); it later checks overstock rejection/deletion preserve those invariants (570-597). Source at warehouse_transfer_page.dart:587-619 stores the unit selection in widget state and quantity in a TextField controller.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness and transfer-page implementation have exact blob matches with the recorded W1 base and current tree. It proves quantity/unit edits remain a local draft with no order or stock writes; it does not establish a committed transfer-line value across process restart. Preserve PARTIAL pending exact lifecycle/applicability review.",
-      "execution": "NOT_RUN"
+      "blocker": "M02 witness demonstrates selected-unit/quantity draft calculation and no writes; W12 supporting UI witness demonstrates quantity-draft reset across AppStore reconstruction and unchanged transfer rows/stock. Neither restarts an edited unit selection nor proves a committed transfer line survives. Keep PARTIAL unless the indexed restart outcome expressly defines ephemeral draft reset as sufficient.",
+      "execution": "NOT_RUN",
+      "related_witnesses": [
+        {
+          "test_path": "test/runtime_audit_w12_traceability_test.dart",
+          "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+          "line": 433,
+          "line_start": 433,
+          "line_end": 597,
+          "source_commit": "8366606d81abe72f95901c828d2df089cb2f194a",
+          "source_branch": "audit/t01c/m02/w12"
+        }
+      ]
     }
   ]
 }
