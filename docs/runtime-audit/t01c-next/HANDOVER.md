@@ -11,13 +11,13 @@ The ledger was reconciled from the launch baseline `b621e7efb353d42f00a1fa99c1ae
 
 | Mandatory requirement status | Count | Share of 3,428 |
 | --- | ---: | ---: |
-| `ACCEPTED_NOT_RUN` | 1,714 | 50.00% |
-| `PARTIAL` | 921 | 26.86% |
-| `MISSING` | 748 | 21.82% |
+| `ACCEPTED_NOT_RUN` | 1,734 | 50.58% |
+| `PARTIAL` | 904 | 26.43% |
+| `MISSING` | 745 | 21.74% |
 | `BLOCKED` | 45 | 1.31% |
 | **Total** | **3,428** | **100%** |
 
-There are **1,714 open mandatory pairs** (`PARTIAL` + `MISSING` + `BLOCKED`). The launch baseline had 1,323 accepted pairs (38.5939%). The review added 402 accepted pairs and reopened or unanchored 11, for a net increase of 391 to 1,714 (50.00%). The ledger records 821 distinct accepted witness selectors now and 202 new distinct accepted selectors relative to the baseline.
+There are **1,694 open mandatory pairs** (`PARTIAL` + `MISSING` + `BLOCKED`). The launch baseline had 1,323 accepted pairs (38.5939%). The initial review added 402 accepted pairs and reopened or unanchored 11. Continuation 02 added 20 independently accepted pairs, bringing the current total to 422 added and a net increase of 411 over the launch baseline. The ledger records 830 distinct accepted witness selectors now and 211 new distinct accepted selectors relative to the baseline.
 
 All accepted evidence remains `NOT_RUN`. Static acceptance means the witness, scope, registration, independent oracle, and assertions passed review; it does not mean execution succeeded.
 
@@ -26,7 +26,7 @@ All accepted evidence remains `NOT_RUN`. Static acceptance means the witness, sc
 | Historical cells in scope | 298 |
 | Cells with additional reviewed static support | 23 |
 | Cells counted fully closed | 0 |
-| Historical planning gaps still linked from open requirements | 566 |
+| Historical planning gaps still linked from open requirements | 557 |
 
 The supported cells include `AUX-041.R`, `AUX-013.R`, and `AUX-047.R`. Each retains its owner-authorized partial disposition and explicit scope limit. Do not upgrade a historical cell to full resolution from these supports.
 
@@ -36,10 +36,10 @@ These counts are current requirements tracked to each manager, including reopene
 
 | Group | Accepted | Partial | Missing | Blocked | Open total |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| M01 | 196 | 473 | 215 | 15 | 703 |
-| M02 | 182 | 355 | 89 | 18 | 462 |
-| M03 | 87 | 93 | 444 | 12 | 549 |
-| **Total** | **465** | **921** | **748** | **45** | **1,714** |
+| M01 | 205 | 464 | 215 | 15 | 694 |
+| M02 | 190 | 347 | 89 | 18 | 454 |
+| M03 | 90 | 93 | 441 | 12 | 546 |
+| **Total** | **485** | **904** | **745** | **45** | **1,694** |
 
 M01 still has 215 missing and 15 blocked pairs. `ACC-011.sync` remains missing: OD-021 explicitly requires cheque synchronization inside the company, while `phase8AccountingSnapshotTables` omits `cheques`. `ACC-011.failure_atomicity` remains partial because the source writes the cheque before the separate audit insert; the unrun fault-injection witness is a static test oracle only.
 
@@ -65,23 +65,29 @@ The nine current worker lanes have published checkpoints. `Accepted` is the numb
 
 | Lane | Branch | Latest commit | Claims | Accepted | Open lane keys |
 | --- | --- | --- | ---: | ---: | ---: |
-| M01-W1 | `audit/t01c/next/m01/w1` | `e63d880bf09fb65acf6ed6ccc7f517415f50bee2` | 21 | 19 | 212 |
+| M01-W1 | `audit/t01c/next/m01/w1` | `496516d4c77a76cf4cc0a58868ca6098a1492a53` | 30 | 28 | 203 |
 | M01-W2 | `audit/t01c/next/m01/w2` | `5035bec549a6e298826db51e2c3aeb329a0d956c` | 15 | 9 | 249 |
 | M01-W3 | `audit/t01c/next/m01/w3` | `7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e` | 29 | 26 | 241 |
-| M02-W1 | `audit/t01c/next/m02/w1` | `43b31fe57e70eddd69d6c24a3bbac48c59036603` | 47 | 43 | 128 |
+| M02-W1 | `audit/t01c/next/m02/w1` | `076adc0a5b007533327941a83b57095a34e917c3` | 55 | 51 | 120 |
 | M02-W2 | `audit/t01c/next/m02/w2` | `161369537e134cf0dd5ac242b40b04ef81fd8658` | 11 | 8 | 169 |
 | M02-W3 | `audit/t01c/next/m02/w3` | `06509aeca1e1725ef71f36c1f4d1228ec439d30f` | 8 | 8 | 155 |
-| M03-W1 | `audit/t01c/next/m03/w1` | `ba813fe99cb6a57e505b08a65c6e8ef6ff1634ba` | 2 | 0 | 198 |
+| M03-W1 | `audit/t01c/next/m03/w1` | `e076f06c413d9852ef6a9551f23b4b7a31d68e0e` | 5 | 3 | 195 |
 | M03-W2 | `audit/t01c/next/m03/w2` | `804aa232fe46e14043c2e6f044dd986147fe75e7` | 17 | 16 | 178 |
 | M03-W3 | `audit/t01c/next/m03/w3` | `c78a70aab40f483d12ca35efeb64a04827e100c2` | 25 | 25 | 173 |
 
-The nine lanes contain 108 distinct worker-authored declarations, of which 97 were accepted as static witness declarations. Some accepted requirement axes cite existing registered tests rather than new declarations.
+The nine lanes contained 108 distinct worker-authored declarations at the prior checkpoint. Continuation 02 added ten distinct declarations; 118 are now recorded, with 106 accepted as static witness declarations. Some accepted requirement axes cite existing registered tests rather than new declarations.
 
 ## Branch and session inventory
 
 [branch-inventory.csv](branch-inventory.csv) records 44 remote branch references and their latest observed commit: the 27 original manager/worker branches, the current manager integrations and worker lanes, three source checkpoints, the test registry, and this architect branch. The architect branch row is self-referential by design; its exact final HEAD is the commit containing this handover.
 
-No manager or worker session is active at handover. The last resumed worker sessions (M01-W3, M02-W1, and M03-W3) completed their current tasks. No further batch was launched after the pause request. The 24 original worker branches are frozen legacy checkpoints; the nine `next` lanes are the current continuation lanes.
+At the prior handover, no manager or worker session was active and no further batch had been launched after the pause request. The 24 original worker branches remain frozen legacy checkpoints; the nine `next` lanes remain the current continuation lanes.
+
+## Continuation 02
+
+This continuation adds 20 independently reviewed static acceptances. The current counts are 1,734 `ACCEPTED_NOT_RUN`, 904 `PARTIAL`, 745 `MISSING`, and 45 `BLOCKED`; 1,694 mandatory pairs remain open. Historical planning gaps linked from open requirements are 557. The 298 historical cells remain in scope and 0 are fully closed.
+
+The published continuation lane commits are M01-W1 `496516d4c77a76cf4cc0a58868ca6098a1492a53`, M02-W1 `076adc0a5b007533327941a83b57095a34e917c3`, and M03-W1 `e076f06c413d9852ef6a9551f23b4b7a31d68e0e`. Three workers are active (`gpt-6-luna`, reasoning `high`), with direct Architect management and no separate manager-agent seats. All evidence remains `NOT_RUN`; no application code or test execution, Analyzer, Build, app, or Actions were used. `AUX-012.normal` remains open because the 2 AM background schedule has no existing deterministic clock seam.
 
 ## Direct resumption instructions
 

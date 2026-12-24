@@ -53121,48 +53121,21 @@
       }
     },
     "INV-015.invalid_boundary": {
-      "status": "PARTIAL",
-      "reason": "No counted line is covered. The indexed expiry-tracked aggregate rejection also requires its own witness.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Rejects an empty aggregate count and a counted expiry-tracked product at the indexed approval route. Both rejections leave the session open and preserve stock, journal, movement and inventory-count sync-event state.",
       "case": {
         "manager": "M02",
-        "head": "34284ad55ac0aa5ae508ea1730bae77930c98a6e",
+        "head": "076adc0a5b007533327941a83b57095a34e917c3",
         "requirement_id": "INV-015.invalid_boundary",
-        "witness_ref": "34284ad55ac0aa5ae508ea1730bae77930c98a6e",
+        "witness_ref": "076adc0a5b007533327941a83b57095a34e917c3",
         "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
-        "selector": "M02 approval without a counted line preserves the open session",
-        "reason": "True open empty-count boundary: exact business error, no approved transition, no movement/journal event and no stock delta.",
+        "selector": "AUD-T01C-M02-W1-INV-015-INVALID_BOUNDARY: empty and expiry counts stay open",
+        "reason": "Rejects an empty aggregate count and a counted expiry-tracked product at the indexed approval route. Both rejections leave the session open and preserve stock, journal, movement and inventory-count sync-event state.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 424,
-        "end_line": 439,
-        "assertions": [
-          {
-            "line": 428,
-            "expression": "expectLater( store.inventory.approveInventoryCount(count.id), throwsA(isA<StateError>().having( (error) => error.message, 'response', 'No counted products to approve.', )), )"
-          },
-          {
-            "line": 434,
-            "expression": "expect((await _durableCount(db, count.id)).isOpen, isTrue)"
-          },
-          {
-            "line": 435,
-            "expression": "expect(await _quantity(store, warehouse), 8)"
-          },
-          {
-            "line": 436,
-            "expression": "expect(await _batchQuantity(db, warehouse), 8)"
-          },
-          {
-            "line": 437,
-            "expression": "expect(await _journals(db, 'inventory_count'), isEmpty)"
-          },
-          {
-            "line": 438,
-            "expression": "expect(await _operations(db, 'inventory_count'), isEmpty)"
-          }
-        ],
-        "declaration_sha256": "26671ce0903f2501e2b23585bcd3eeb0a3732b868430f60b1eab5990134c102c"
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 427,
+        "execution": "NOT_RUN"
       }
     },
     "MFG-002.normal": {
@@ -58149,60 +58122,20 @@
     },
     "CUS-003.sync": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "The real commerce create operation writes exactly one SQLite customer create event. An independent query checks entity type, id, operation, and decoded payload fields for the exact new customer.",
+      "reason": "After the actual CustomersPage delete confirmation, independently queries SQLite for exactly one customer delete event and decodes its payload to assert the stable customer ID and nonempty deletedAt value. The durable row is also independently read as soft-deleted. This declaration is scoped to CUS-003 delete synchronization, not customer creation or replay.",
       "case": {
         "manager": "M01",
-        "head": "e63d880bf09fb65acf6ed6ccc7f517415f50bee2",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
         "requirement_id": "CUS-003.sync",
-        "witness_ref": "e63d880bf09fb65acf6ed6ccc7f517415f50bee2",
-        "test_path": "test/runtime_audit_t01c_m01_w1_customer_sync_test.dart",
-        "selector": "customer create records one exact durable sync payload",
-        "reason": "Creates a customer through the commerce catalog owner path, then independently queries SQLite for exactly one customer create sync event and decodes its payload to assert the same customer ID, normalized name, phone and address.",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
+        "selector": "customer delete confirmation updates durable identity and active lookup",
+        "reason": "After the actual CustomersPage delete confirmation, independently queries SQLite for exactly one customer delete event and decodes its payload to assert the stable customer ID and nonempty deletedAt value. The durable row is also independently read as soft-deleted. This declaration is scoped to CUS-003 delete synchronization, not customer creation or replay.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 20,
-        "end_line": 50,
-        "assertions": [
-          {
-            "line": 38,
-            "expression": "expect(events, hasLength(1))"
-          },
-          {
-            "line": 39,
-            "expression": "expect(events.single.read<String>('entity_type'), 'customer')"
-          },
-          {
-            "line": 40,
-            "expression": "expect(events.single.read<String>('entity_id'), customerId)"
-          },
-          {
-            "line": 41,
-            "expression": "expect(events.single.read<String>('operation'), 'create')"
-          },
-          {
-            "line": 44,
-            "expression": "expect(payload['id'], customerId)"
-          },
-          {
-            "line": 45,
-            "expression": "expect(payload['name'], 'W1 Sync Customer')"
-          },
-          {
-            "line": 46,
-            "expression": "expect(payload['phone'], '555-5100')"
-          },
-          {
-            "line": 47,
-            "expression": "expect(payload['address'], '51 W1 Sync Road')"
-          },
-          {
-            "line": 48,
-            "expression": "expect(payload['syncStatus'], isNotEmpty)"
-          }
-        ],
-        "declaration_sha256": "1d689b83a77563e6eadbab012d96aeb8c976cdfdc299cc6ca1974bd7fd86c5e1",
-        "worker": "M01-W1"
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 88,
+        "execution": "NOT_RUN"
       }
     },
     "SUP-001.normal": {
@@ -69593,6 +69526,348 @@
         ],
         "declaration_sha256": "d8c56a670ea4b4d3bdab6b52368e21b0599eaca2cb37cd19f603f223a97858d1"
       }
+    },
+    "CUS-003.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the actual CustomersPage delete action and confirmation for a created customer, then independently queries SQLite to assert the same customer row remains with a nonempty deleted_at value and exactly one delete sync event. This is scoped to the customer delete normal path.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "CUS-003.normal",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
+        "selector": "customer delete confirmation updates durable identity and active lookup",
+        "reason": "Drives the actual CustomersPage delete action and confirmation for a created customer, then independently queries SQLite to assert the same customer row remains with a nonempty deleted_at value and exactly one delete sync event. This is scoped to the customer delete normal path.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 28,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CUS-003.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the CustomersPage confirmation, directly reads the durable customer row and delete sync event, then checks the commerce active-customer projection excludes the ID and resolveCustomerName falls back to the walk-in customer. This observes the named customer index and sync-state effects; no replay semantics are claimed.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "CUS-003.cross_module",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
+        "selector": "customer delete confirmation updates durable identity and active lookup",
+        "reason": "After the CustomersPage confirmation, directly reads the durable customer row and delete sync event, then checks the commerce active-customer projection excludes the ID and resolveCustomerName falls back to the walk-in customer. This observes the named customer index and sync-state effects; no replay semantics are claimed.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 51,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-018.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates a held cart through the SalesPage, opens the seller-gated held-cart dialog, and invokes its delete control. The list becomes empty and the restore affordance disappears; this declaration is scoped to the normal delete path.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "SAL-018.normal",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+        "selector": "deleting a held cart persists an empty list across SQLite reopen",
+        "reason": "Creates a held cart through the SalesPage, opens the seller-gated held-cart dialog, and invokes its delete control. The list becomes empty and the restore affordance disappears; this declaration is scoped to the normal delete path.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 86,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-018.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies only sales.view while one held cart exists and asserts canSell is false, the parent Restore action is disabled, and the nested delete tooltip is unavailable. This covers denial through the seller-gated route into the delete dialog.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "SAL-018.permissions",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+        "selector": "view-only actor cannot open the held-cart delete controls",
+        "reason": "Applies only sales.view while one held cart exists and asserts canSell is false, the parent Restore action is disabled, and the nested delete tooltip is unavailable. This covers denial through the seller-gated route into the delete dialog.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 163,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-018.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the UI delete, independently queries SQLite settings for sale_held_carts_v1 and decodes the persisted value as an empty list. The check reads durable storage rather than the page-held cart projection.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "SAL-018.physical_reads_writes",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+        "selector": "deleting a held cart persists an empty list across SQLite reopen",
+        "reason": "After the UI delete, independently queries SQLite settings for sale_held_carts_v1 and decodes the persisted value as an empty list. The check reads durable storage rather than the page-held cart projection.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 116,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-018.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Closes the original fixture database, initializes a distinct validated SQLite database instance, creates a fresh AppStore and SalesPage, and independently confirms sale_held_carts_v1 remains an empty list with no restore affordance.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "SAL-018.restart",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+        "selector": "deleting a held cart persists an empty list across SQLite reopen",
+        "reason": "Closes the original fixture database, initializes a distinct validated SQLite database instance, creates a fresh AppStore and SalesPage, and independently confirms sale_held_carts_v1 remains an empty list with no restore affordance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 132,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-017.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Scans one catalog item into the actual SalesPage draft and invokes the exact cart-line delete control; the UI then shows zero items and the selected line key is absent. This is scoped to normal draft-line removal.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "SAL-017.normal",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+        "selector": "removing a sale cart line updates draft totals without durable posting",
+        "reason": "Scans one catalog item into the actual SalesPage draft and invokes the exact cart-line delete control; the UI then shows zero items and the selected line key is absent. This is scoped to normal draft-line removal.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 55,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-017.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Uses one fixture item priced at 12 in the active invoice currency; independently asserts the exact subtotal and nonzero total before removal, then asserts the subtotal and total equal the currency-formatted zero after removing the only line.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "SAL-017.calculation",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+        "selector": "removing a sale cart line updates draft totals without durable posting",
+        "reason": "Uses one fixture item priced at 12 in the active invoice currency; independently asserts the exact subtotal and nonzero total before removal, then asserts the subtotal and total equal the currency-formatted zero after removing the only line.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 93,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-017.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independently compares SQLite counts for sales, sale_items, stock_movements and sync_events immediately before and after the in-memory cart-line removal; all durable business/posting counts must remain unchanged.",
+      "case": {
+        "manager": "M01",
+        "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "requirement_id": "SAL-017.physical_reads_writes",
+        "witness_ref": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+        "selector": "removing a sale cart line updates draft totals without durable posting",
+        "reason": "Independently compares SQLite counts for sales, sale_items, stock_movements and sync_events immediately before and after the in-memory cart-line removal; all durable business/posting counts must remain unchanged.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 110,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-015.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Queries inventory_count sync_events directly by the approved count ID and checks the emitted payload contains the approved state, warehouse, counted product, counted quantity and exact quantity/value variance.",
+      "case": {
+        "manager": "M02",
+        "head": "076adc0a5b007533327941a83b57095a34e917c3",
+        "requirement_id": "INV-015.sync",
+        "witness_ref": "076adc0a5b007533327941a83b57095a34e917c3",
+        "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-015-SYNC: approval publishes the approved count payload",
+        "reason": "Queries inventory_count sync_events directly by the approved count ID and checks the emitted payload contains the approved state, warehouse, counted product, counted quantity and exact quantity/value variance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 506,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-021.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates an indexed warehouse and stock-tracked product, posts eight units, opens the Warehouses tab, expands that warehouse, and observes the product with its displayed 8.0 balance.",
+      "case": {
+        "manager": "M02",
+        "head": "076adc0a5b007533327941a83b57095a34e917c3",
+        "requirement_id": "INV-021.normal",
+        "witness_ref": "076adc0a5b007533327941a83b57095a34e917c3",
+        "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+        "reason": "Creates an indexed warehouse and stock-tracked product, posts eight units, opens the Warehouses tab, expands that warehouse, and observes the product with its displayed 8.0 balance.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-021.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Checks absent product and warehouse identifiers return zero and the matching warehouse view renders only the exact durable stock result.",
+      "case": {
+        "manager": "M02",
+        "head": "076adc0a5b007533327941a83b57095a34e917c3",
+        "requirement_id": "INV-021.invalid_boundary",
+        "witness_ref": "076adc0a5b007533327941a83b57095a34e917c3",
+        "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+        "reason": "Checks absent product and warehouse identifiers return zero and the matching warehouse view renders only the exact durable stock result.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-021.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The inventory viewer without inventoryWarehousesManage is denied the Warehouses tab and cannot see the warehouse product or balance; the management principal can see them earlier in the same witness.",
+      "case": {
+        "manager": "M02",
+        "head": "076adc0a5b007533327941a83b57095a34e917c3",
+        "requirement_id": "INV-021.permissions",
+        "witness_ref": "076adc0a5b007533327941a83b57095a34e917c3",
+        "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+        "reason": "The inventory viewer without inventoryWarehousesManage is denied the Warehouses tab and cannot see the warehouse product or balance; the management principal can see them earlier in the same witness.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-021.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The fixture-derived eight-unit stock adjustment is independently asserted as eight in SQLite, the warehouse balance projection, and the rendered product row.",
+      "case": {
+        "manager": "M02",
+        "head": "076adc0a5b007533327941a83b57095a34e917c3",
+        "requirement_id": "INV-021.calculation",
+        "witness_ref": "076adc0a5b007533327941a83b57095a34e917c3",
+        "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+        "reason": "The fixture-derived eight-unit stock adjustment is independently asserted as eight in SQLite, the warehouse balance projection, and the rendered product row.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-021.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Reads the exact store/warehouse/product warehouse_inventory row directly from SQLite and compares it with the AppStore balance projection.",
+      "case": {
+        "manager": "M02",
+        "head": "076adc0a5b007533327941a83b57095a34e917c3",
+        "requirement_id": "INV-021.physical_reads_writes",
+        "witness_ref": "076adc0a5b007533327941a83b57095a34e917c3",
+        "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+        "reason": "Reads the exact store/warehouse/product warehouse_inventory row directly from SQLite and compares it with the AppStore balance projection.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-021.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Warehouse tab joins the persisted warehouse inventory quantity with the catalog product identity and renders the matching product name and quantity.",
+      "case": {
+        "manager": "M02",
+        "head": "076adc0a5b007533327941a83b57095a34e917c3",
+        "requirement_id": "INV-021.cross_module",
+        "witness_ref": "076adc0a5b007533327941a83b57095a34e917c3",
+        "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+        "reason": "The Warehouse tab joins the persisted warehouse inventory quantity with the catalog product identity and renders the matching product name and quantity.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-012.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Invokes the exact LocalAutoBackupService.runDueBackup background operation with auto backup enabled for a client fixture, then verifies it leaves the target directory empty and records no successful backup.",
+      "case": {
+        "manager": "M03",
+        "head": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+        "requirement_id": "AUX-012.permissions",
+        "witness_ref": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_behavior_test.dart",
+        "selector": "background local backup leaves client devices without a backup artifact",
+        "reason": "Invokes the exact LocalAutoBackupService.runDueBackup background operation with auto backup enabled for a client fixture, then verifies it leaves the target directory empty and records no successful backup.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-011.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Uses the Database admin page row-cell editor with an integer fixture, submits a non-integer, and verifies the persisted row payload is unchanged after the editor returns.",
+      "case": {
+        "manager": "M03",
+        "head": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+        "requirement_id": "SYS-011.invalid_boundary",
+        "witness_ref": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+        "test_path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+        "selector": "typed row cell rejects an invalid integer without changing the row",
+        "reason": "Uses the Database admin page row-cell editor with an integer fixture, submits a non-integer, and verifies the persisted row payload is unchanged after the editor returns.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 59,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-011.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Pumps the Database admin page as a database-view-only actor and verifies the exact typed row edit action is disabled and the fixture row remains unchanged.",
+      "case": {
+        "manager": "M03",
+        "head": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+        "requirement_id": "SYS-011.permissions",
+        "witness_ref": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+        "test_path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+        "selector": "database viewer cannot open the typed row editor action",
+        "reason": "Pumps the Database admin page as a database-view-only actor and verifies the exact typed row edit action is disabled and the fixture row remains unchanged.",
+        "structural_issues": [],
+        "notes": "Independently reviewed statically in T01c continuation 02; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 90,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -70209,7 +70484,7 @@
       "head": "e63d880bf09fb65acf6ed6ccc7f517415f50bee2",
       "line": 20,
       "sha256": "1d689b83a77563e6eadbab012d96aeb8c976cdfdc299cc6ca1974bd7fd86c5e1",
-      "is_accepted_support": true
+      "is_accepted_support": false
     },
     {
       "path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
@@ -71041,6 +71316,86 @@
       "head": "c78a70aab40f483d12ca35efeb64a04827e100c2",
       "line": 7,
       "sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
+      "selector": "customer delete confirmation updates durable identity and active lookup",
+      "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+      "line": 88,
+      "sha256": "d8b15a7755d6dc1c15e4e91e1b9fe229af459386030c1eca396ea7cf5b3106c0",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+      "selector": "deleting a held cart persists an empty list across SQLite reopen",
+      "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+      "line": 132,
+      "sha256": "0e744963ea4af67d737f30eeb99d8ae7393b0476082a33f7008847e3a5a54687",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+      "selector": "view-only actor cannot open the held-cart delete controls",
+      "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+      "line": 163,
+      "sha256": "0e744963ea4af67d737f30eeb99d8ae7393b0476082a33f7008847e3a5a54687",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+      "selector": "removing a sale cart line updates draft totals without durable posting",
+      "head": "496516d4c77a76cf4cc0a58868ca6098a1492a53",
+      "line": 110,
+      "sha256": "c882e4f44610295f9bd33970965981ee3f3a9949750706dc73b96d10c9f98204",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-015-INVALID_BOUNDARY: empty and expiry counts stay open",
+      "head": "076adc0a5b007533327941a83b57095a34e917c3",
+      "line": 427,
+      "sha256": "9b720de663a963ade8a92590cec515ddb283fdfd63ebeced0ec720c3a2404b5a",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-015-SYNC: approval publishes the approved count payload",
+      "head": "076adc0a5b007533327941a83b57095a34e917c3",
+      "line": 506,
+      "sha256": "9b720de663a963ade8a92590cec515ddb283fdfd63ebeced0ec720c3a2404b5a",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-021 warehouse view reads exact scoped balances",
+      "head": "076adc0a5b007533327941a83b57095a34e917c3",
+      "line": 32,
+      "sha256": "db96d7087acf5762870c5a7aa3d8b5dde7318f92640df219616298cac4b8c686",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_behavior_test.dart",
+      "selector": "background local backup leaves client devices without a backup artifact",
+      "head": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+      "line": 12,
+      "sha256": "ba45f7759789d88fa61c4ec36d26fe740a26544f538ecd0fe244080fc065b962",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+      "selector": "typed row cell rejects an invalid integer without changing the row",
+      "head": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+      "line": 59,
+      "sha256": "2dbe8797ddabad59622595c52794418f12c5d26ab7a36d0383fea68ecc2e1923",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
+      "selector": "database viewer cannot open the typed row editor action",
+      "head": "e076f06c413d9852ef6a9551f23b4b7a31d68e0e",
+      "line": 90,
+      "sha256": "2dbe8797ddabad59622595c52794418f12c5d26ab7a36d0383fea68ecc2e1923",
       "is_accepted_support": true
     }
   ],
