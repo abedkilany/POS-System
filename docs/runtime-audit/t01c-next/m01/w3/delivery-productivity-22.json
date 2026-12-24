@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "5e2aec0ba398116b600dea480f610674ca411ced",
+  "scope": "Current live CUS-008 unpaid customer accounts witness inventory",
+  "bundle_summary": {
+    "keys": 8,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-008.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {"test_path": "test/runtime_audit_sales_documents_test.dart", "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output", "line": 158},
+      "source_reference": "lib/features/customers/customers_page.dart:232-270; lib/core/services/customer_receivables_pdf_service.dart:25-99",
+      "verification_logic": "The existing test checks that source text contains a SQLite query and a PDF print call. It never invokes the report path or observes a generated PDF, so a successful normal unpaid-customer report remains unproven.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "Static source-string assertions do not establish the user-visible report output for a seeded unpaid customer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-008.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {"test_path": "test/runtime_audit_sales_documents_test.dart", "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output", "line": 158},
+      "source_reference": "lib/features/customers/customers_page.dart:241-270",
+      "verification_logic": "The test asserts that source text contains a positive-balance filter, but supplies no empty, zero-balance, or boundary customer data and observes no report result.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No driven boundary input and independently observed exclusion or empty-report artifact are present.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-008.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {"test_path": "test/runtime_audit_sales_documents_test.dart", "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output", "line": 158},
+      "source_reference": "lib/data/app_store_domains_security.dart:59-67; lib/features/customers/customers_page.dart:232-270",
+      "verification_logic": "The adjacent source-contract test has no actor, permission state, button interaction, denial assertion, or side-effect assertion.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No restricted or authorized actor exercises the exact unpaid-report action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-008.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": {"test_path": "test/runtime_audit_sales_documents_test.dart", "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output", "line": 158},
+      "source_reference": "lib/features/customers/customers_page.dart:241-270; lib/core/services/customer_receivables_pdf_service.dart:35-46,83-94",
+      "verification_logic": "The test checks source contains a fold and sort expression but provides no fixture-derived balances or expected total/order assertions against a generated artifact.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No expected amounts, row order, rounding, or PDF content are independently checked.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-008.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {"test_path": "test/runtime_audit_sales_documents_test.dart", "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output", "line": 158},
+      "source_reference": "lib/features/customers/customers_page.dart:241-270; lib/core/services/customer_receivables_pdf_service.dart:102-123",
+      "verification_logic": "The test only searches for a SQLite query and PDF service call in source text; it does not read persisted customer/ledger state or inspect output bytes.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No independent persisted-state or generated-artifact observer is used.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-008.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {"test_path": "test/runtime_audit_sales_documents_test.dart", "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output", "line": 158},
+      "source_reference": "lib/features/customers/customers_page.dart:241-270; lib/core/services/customer_receivables_pdf_service.dart:25-99",
+      "verification_logic": "The source contract mentions customer account balances and the receivables PDF service, but does not drive either module or assert a receiving PDF/report outcome.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No customer-ledger to report-artifact data flow is observed end to end.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-008.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {"test_path": "test/runtime_audit_sales_documents_test.dart", "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output", "line": 158},
+      "source_reference": "lib/features/customers/customers_page.dart:232-270",
+      "verification_logic": "The source test only checks the presence of a printing guard; it never replays the report request or compares artifact count and side effects.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No repeated invocation with observed output cardinality or unchanged business state is exercised.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-008.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {"test_path": "test/runtime_audit_sales_documents_test.dart", "selector": "unpaid customer report excludes walk-in and zero balances and sorts due balances before PDF output", "line": 158},
+      "source_reference": "lib/features/customers/customers_page.dart:232-270; lib/core/services/customer_receivables_pdf_service.dart:102-123",
+      "verification_logic": "No overlapping calls or assertions on the outputs and durable invariants exist in the source-contract case.",
+      "proposed_status": "KEEP_MISSING",
+      "blocker": "No concurrent report operation is driven or observed.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
