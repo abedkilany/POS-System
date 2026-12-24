@@ -788,6 +788,22 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-001.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_account_create_replay_test.dart",
+      "selector": "replaying account creation with the same code leaves one durable account",
+      "line": 19,
+      "reason": "Repeats createAccount with the same account code and fields, observes the second request is rejected, and independently queries SQLite to verify exactly one active account row remains with the first generated ID and requested values.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-015.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_accounting_masterdata_journal_test.dart",
+      "selector": "created cost center and branch are consumed by the posted journal",
+      "line": 19,
+      "reason": "Creates cost-center and accounting-branch master rows through the indexed master-data service, then posts a balanced journal using the created center and branch IDs. Independent SQLite reads verify the posted journal header retains the branch ID and both journal lines retain the cost-center ID.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-018.cross_module",
       "test_path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
       "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
