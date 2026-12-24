@@ -6,18 +6,37 @@
   "bundle_summary": {
     "component": "Online store-owner identity recovery authorization and concurrency contract",
     "bundle_size": 3,
-    "current_status_counts": {"MISSING": 3},
-    "evidence_update": "linked existing successful single-call recovery route as context; identified three independent absent assertions",
+    "current_status_counts": {
+      "MISSING": 3
+    },
+    "evidence_update": "successful recovery context test and cited implementation files match recorded base/current W1 blobs; three independent axis assertions remain absent",
     "acceptance_claims": 0,
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "source_current_check": {
+      "test_matches_recorded_base_and_current_w1": true,
+      "implementation_files_match_recorded_base_and_current_w1": [
+        "lib/features/security/login_gate_page_methods_01.dart",
+        "lib/data/app_store_access_auth.dart"
+      ],
+      "statuses_preserved": true
+    }
   },
   "items": [
     {
       "requirement_id": "SEC-011.permissions",
       "axis": "permissions",
       "current_status": "MISSING",
-      "witness": {"test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart", "selector": "M02-W1 online registration result provisions a local owner without session", "line": 16, "line_start": 16, "line_end": 89},
-      "source_reference": ["lib/features/security/login_gate_page_methods_01.dart:95-296", "lib/data/app_store_access_auth.dart:298-421"],
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
+        "selector": "M02-W1 online registration result provisions a local owner without session",
+        "line": 16,
+        "line_start": 16,
+        "line_end": 89
+      },
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_01.dart:95-296",
+        "lib/data/app_store_access_auth.dart:298-421"
+      ],
       "verification_logic": "The existing test performs a successful registration and directly invokes local owner identity recovery once, then checks resulting identity and owner data. It does not exercise the user-facing recovery route under authorized and restricted actors or assert denial/no-side-effects.",
       "proposed_status": "MISSING_RETAIN",
       "blocker": "No role/action-gate behavior is observed for identity recovery; direct domain invocation does not prove the permission boundary. Keep MISSING pending authorized and denied actor coverage.",
@@ -27,8 +46,17 @@
       "requirement_id": "SEC-011.retry_idempotency",
       "axis": "retry_idempotency",
       "current_status": "MISSING",
-      "witness": {"test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart", "selector": "M02-W1 online registration result provisions a local owner without session", "line": 16, "line_start": 16, "line_end": 89},
-      "source_reference": ["lib/data/app_store_access_auth.dart:298-421", "lib/features/security/login_gate_page_methods_01.dart:95-296"],
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
+        "selector": "M02-W1 online registration result provisions a local owner without session",
+        "line": 16,
+        "line_start": 16,
+        "line_end": 89
+      },
+      "source_reference": [
+        "lib/data/app_store_access_auth.dart:298-421",
+        "lib/features/security/login_gate_page_methods_01.dart:95-296"
+      ],
       "verification_logic": "The existing test invokes one successful recovery result and verifies local store/branch identity and owner provisioning. It does not repeat a recovery request or assert stable identity, account row count, credential state, or duplicate downstream effects across replay.",
       "proposed_status": "MISSING_RETAIN",
       "blocker": "No repeated recovery call or retry identity is asserted, and the operation spans remote and local state. Keep MISSING pending a defined replay contract and independent post-replay state checks.",
@@ -38,8 +66,17 @@
       "requirement_id": "SEC-011.concurrency",
       "axis": "concurrency",
       "current_status": "MISSING",
-      "witness": {"test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart", "selector": "M02-W1 online registration result provisions a local owner without session", "line": 16, "line_start": 16, "line_end": 89},
-      "source_reference": ["lib/data/app_store_access_auth.dart:298-421", "lib/features/security/login_gate_page_methods_01.dart:95-296"],
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
+        "selector": "M02-W1 online registration result provisions a local owner without session",
+        "line": 16,
+        "line_start": 16,
+        "line_end": 89
+      },
+      "source_reference": [
+        "lib/data/app_store_access_auth.dart:298-421",
+        "lib/features/security/login_gate_page_methods_01.dart:95-296"
+      ],
       "verification_logic": "The existing test observes a single registration/recovery sequence and its local identity and owner effects. It does not overlap recovery calls or assert a single owner identity, deterministic winner, and absence of duplicate sync/account side effects under concurrency.",
       "proposed_status": "MISSING_RETAIN",
       "blocker": "No concurrent recovery invocations or independently read outcomes are present. Keep MISSING pending overlapping calls with explicit identity and side-effect assertions.",
