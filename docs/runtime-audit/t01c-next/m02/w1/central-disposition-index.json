@@ -51,6 +51,20 @@
       "execution": "NOT_RUN",
       "worker_status_claim": "NONE",
       "note": "Removed from active M02-W1 worker manifest after central acceptance based on existing W12 restart witness."
+    },
+    {
+      "requirement_id": "AUX-063.concurrency",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Central accepted W11 concurrent Phase 4 closure witness; no active worker claim."
+    },
+    {
+      "requirement_id": "AUX-063.restart",
+      "central_status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN",
+      "worker_status_claim": "NONE",
+      "note": "Central accepted W11 AppStore restart witness; no active worker claim."
     }
   ]
 }
