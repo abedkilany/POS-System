@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-SYS-005-cross-module-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of SYS-005 cross-module behavior. The existing local-import test is compared with the indexed Direct recovery operation and its receiving data boundary.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-005.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/app_store_workflow_test_split_01.dart",
+        "selector": "online recovery keeps server identity when importing a backup",
+        "line_range": [156, 192]
+      },
+      "source_reference": "lib/features/settings/settings_page_backup.dart#L197-L215; lib/features/settings/settings_page_backup.dart#L394-L435",
+      "verification_logic": "The test performs recoverOnlineStoreOwnerIdentity and then local importBackupJson, then checks product/profile/identity through the recovered AppStore. The indexed operation is recovery of existing business data via Direct; this test does not invoke recoverExistingStoreFromDirect or any Direct recovery transport, nor assert a receiving Direct peer/consumer outcome.",
+      "proposed_status": "MISSING",
+      "blocker": "No test links the initiating Direct recovery action to a named receiving module or consumer outcome; local backup import after identity recovery is a different route. Keep MISSING for Architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
