@@ -4,13 +4,15 @@
   "base_commit": "8e0a158db94eba0cdde423140bbacef22de0bb61",
   "scope": "Single remaining CSH-010 cross-module key in the lane queue",
   "bundle_summary": {
-    "keys": 1,
+    "keys": 0,
     "proposed_static_witness": 1,
-    "open_no_exact_witness": 0
+    "open_no_exact_witness": 0,
+    "reconciled_accepted_count": 1
   },
   "execution": "NOT_RUN",
   "acceptance_claimed": false,
-  "requirements": [
+  "requirements": [],
+  "reconciled_accepted": [
     {
       "requirement_id": "CSH-010.cross_module",
       "axis": "cross_module",
@@ -24,7 +26,11 @@
       "verification_logic": "Seeds a closed cash_drawer_sessions row and a cash_ledger_transactions row, reads both exact persisted records before UI action, opens CashPage Reports, selects the named shift, and captures PDF bytes from the print callback. This links persisted cash operations to the reporting surface and output artifact.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "status_at_delivery": "PARTIAL",
+      "proposal_at_delivery": "PROPOSED_STATIC_WITNESS",
+      "central_status_at_reconciliation": "ACCEPTED_NOT_RUN"
     }
-  ]
+  ],
+  "central_reconciliation": "Accepted rows are preserved as delivery history under reconciled_accepted and removed from the active open-key manifest."
 }

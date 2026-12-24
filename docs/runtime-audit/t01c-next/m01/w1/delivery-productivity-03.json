@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "3ee1c6a55d39f4e70fde61ba3e1455538b0b7918",
+  "scope": "Post expense cash/partial/credit operation: source-only review of seven W1-owned live axes; excluded W05 reversal witness",
+  "bundle_summary": {
+    "keys": 7,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-004.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-686; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:479-530; lib/core/services/accounting_service_expenses.dart:14-52",
+      "verification_logic": "The UI post flow collects cash, partial or credit settlement choice and calls postExpense. The AppStore method resolves the expense, previews Posted state, then dispatches to the cash or credit accounting route. No M01-owned behavioral witness drives each indexed posting variant and observes the expected posted expense.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; the available posted-expense behavior witness is W05-owned and was not opened or used. Indexed actor, expected financial values, persisted cross-module agreement, replay or failure assertions remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-004.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-686; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:479-530; lib/core/services/accounting_service_expenses.dart:14-52",
+      "verification_logic": "The UI and AppStore both require expensesApprove or expensesManage before post. Source shows the guard locations, but no M01-owned actor test asserts grant/denial and no-side-effect behavior for the indexed route.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; the available posted-expense behavior witness is W05-owned and was not opened or used. Indexed actor, expected financial values, persisted cross-module agreement, replay or failure assertions remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-004.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-686; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:479-530; lib/core/services/accounting_service_expenses.dart:14-52",
+      "verification_logic": "The selected cash amount is forwarded to AccountingService.recordExpense; credit uses recordExpenseOnCredit. Service methods route to cash/credit journals and compatibility ledgers. No M01-owned witness asserts exact debit, credit, partial amount, remaining payable or rounding values.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; the available posted-expense behavior witness is W05-owned and was not opened or used. Indexed actor, expected financial values, persisted cross-module agreement, replay or failure assertions remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-004.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-686; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:479-530; lib/core/services/accounting_service_expenses.dart:14-52",
+      "verification_logic": "The accounting methods wrap expense row plus journal/cash/compatibility ledger writes in a database transaction; the AppStore then records sync metadata and refreshes account transactions. No M01-owned witness independently reads each durable row after posting.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; the available posted-expense behavior witness is W05-owned and was not opened or used. Indexed actor, expected financial values, persisted cross-module agreement, replay or failure assertions remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-004.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-686; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:479-530; lib/core/services/accounting_service_expenses.dart:14-52",
+      "verification_logic": "Posting dispatches to AccountingService and updates sync state/account transaction view after financial work. No M01-owned witness checks exact persisted expense, journal, cash movement and account balance agreement across the modules.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; the available posted-expense behavior witness is W05-owned and was not opened or used. Indexed actor, expected financial values, persisted cross-module agreement, replay or failure assertions remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-004.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-686; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:479-530; lib/core/services/accounting_service_expenses.dart:14-52",
+      "verification_logic": "postExpense returns early for an already posted or cancelled expense, before accounting writes. Source does not prove concurrent or replay behavior under overlapping submissions; no M01-owned witness asserts one financial posting and stable replay results.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; the available posted-expense behavior witness is W05-owned and was not opened or used. Indexed actor, expected financial values, persisted cross-module agreement, replay or failure assertions remain unobserved.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-004.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-686; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:479-530; lib/core/services/accounting_service_expenses.dart:14-52",
+      "verification_logic": "AccountingService wraps expense row, journal and cash/compatibility ledger writes in one SQLite transaction before AppStore updates posted state and sync metadata. No M01-owned witness injects an accounting or persistence failure and asserts rollback across durable and in-memory state.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "Source review only; the available posted-expense behavior witness is W05-owned and was not opened or used. Indexed actor, expected financial values, persisted cross-module agreement, replay or failure assertions remain unobserved.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
