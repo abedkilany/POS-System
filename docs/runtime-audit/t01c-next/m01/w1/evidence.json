@@ -242,6 +242,38 @@
       "line": 110,
       "reason": "Independently compares SQLite counts for sales, sale_items, stock_movements and sync_events immediately before and after the in-memory cart-line removal; all durable business/posting counts must remain unchanged.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-004.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "line": 90,
+      "reason": "Loads a persisted quotation in QuotationsPage, invokes its exact Print action as an authorized quotation actor, and observes the platform PDF layout callback return a complete PDF artifact. This is scoped to the normal quotation print path.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-004.permissions",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "line": 165,
+      "reason": "The authorized actor has the quotationsManage access grant and sees/uses the print control. After the session is replaced with an actor holding no quotation grant, QuotationsPage shows its no-access state and no print control.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-004.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "line": 126,
+      "reason": "Independently reads the persisted sale_quotations header and sale_quotation_items row before output, then captures the exact platform layout bytes and A4 format produced by the print action; no native printer or platform channel is invoked.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-004.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "line": 168,
+      "reason": "Drives the quotation page Print action through SimpleReportPdfService to the PrintingPlatform layout boundary and asserts the output title contains the persisted quotation number and the callback returns a complete PDF document.",
+      "execution": "NOT_RUN"
     }
   ]
 }
