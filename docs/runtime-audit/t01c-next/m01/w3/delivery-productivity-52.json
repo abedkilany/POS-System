@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "384e956",
+  "scope": "RPT-004 cash flow date-boundary and permission source/exact-owner-witness review",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-004.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_cash_tax_reports.dart:61-81,85-101; lib/features/accounting/accounting_page.dart:116; test/runtime_audit_t01c_m01_cash_reports_test.dart:11-80",
+      "verification_logic": "The cash-flow panel receives from/to dates and forwards them to cashFlowStatementReport; it renders a report error or empty state depending on the result. The reviewed M01-W3 cash reports test exercises cash-location monitoring and transfers, not the indexed cash-flow date boundary.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "No lane-owned test drives invalid/reversed/threshold date bounds through the cash-flow view and asserts report outcome and invariants.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-004.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "source_reference": "lib/features/accounting/accounting_page_cash_tax_reports.dart:61-81,85-101; lib/features/accounting/accounting_page.dart:116; test/runtime_audit_t01c_m01_cash_reports_test.dart:11-80",
+      "verification_logic": "The accounting page checks canViewAccounting before rendering; no reviewed lane-owned test mounts the cash-flow view for restricted and permitted actors and asserts the exact report access behavior.",
+      "proposed_status": "KEEP_PARTIAL",
+      "blocker": "The source gate is not behavioral proof; no exact actor-scope view test for this cash-flow report.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
