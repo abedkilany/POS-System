@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "8e0a158db94eba0cdde423140bbacef22de0bb61",
+  "scope": "Single remaining CSH-010 cross-module key in the lane queue",
+  "bundle_summary": {
+    "keys": 1,
+    "proposed_static_witness": 1,
+    "open_no_exact_witness": 0
+  },
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "CSH-010.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+        "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
+        "line": 92
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_04.dart:10; lib/core/services/accounting_service_cash_operations.dart:168-194",
+      "verification_logic": "Seeds a closed cash_drawer_sessions row and a cash_ledger_transactions row, reads both exact persisted records before UI action, opens CashPage Reports, selects the named shift, and captures PDF bytes from the print callback. This links persisted cash operations to the reporting surface and output artifact.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

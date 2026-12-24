@@ -8,7 +8,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "line": 34,
-      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1\u201330 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
       "execution": "NOT_RUN"
     },
     {
@@ -16,7 +16,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "line": 34,
-      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1\u201330 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
       "execution": "NOT_RUN"
     },
     {
@@ -24,7 +24,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
       "selector": "customer aging allocates a later receipt FIFO across dated invoices",
       "line": 34,
-      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1\u201330 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
+      "reason": "Seeds two dated customer receivables and a later 120 receipt, then asserts the surviving 40 on the newer invoice in the 1–30 day bucket; an independent SQLite query confirms the exact posted ledger references and line amounts.",
       "execution": "NOT_RUN"
     },
     {
@@ -472,7 +472,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
       "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
       "line": 69,
-      "reason": "Drives CashPage\u2019s Closed shift reports action for a persisted closed session, selects its Print button, and captures the resulting named A4 PDF at PrintingPlatform.layoutPdf with valid PDF framing.",
+      "reason": "Drives CashPage’s Closed shift reports action for a persisted closed session, selects its Print button, and captures the resulting named A4 PDF at PrintingPlatform.layoutPdf with valid PDF framing.",
       "execution": "NOT_RUN"
     },
     {
@@ -480,7 +480,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
       "selector": "closed shift report shows the empty state without a print action",
       "line": 180,
-      "reason": "Exercises CashPage\u2019s closed-shift report route with no closed session, asserts the explicit empty-report message, and verifies that no shift Print action is available.",
+      "reason": "Exercises CashPage’s closed-shift report route with no closed session, asserts the explicit empty-report message, and verifies that no shift Print action is available.",
       "execution": "NOT_RUN"
     },
     {
@@ -568,7 +568,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_cash_transfer_audit_permissions_test.dart",
       "selector": "accounting view grant opens cash transfer audit and restricted actor is denied",
       "line": 56,
-      "reason": "Installs a dedicated actor with only accounting.view, opens AccountingPage\u2019s Administration area, and observes the exact Cash transfer audit report section. Removing all grants renders the accounting access-denied state and removes the Administration tab/report from the actor.",
+      "reason": "Installs a dedicated actor with only accounting.view, opens AccountingPage’s Administration area, and observes the exact Cash transfer audit report section. Removing all grants renders the accounting access-denied state and removes the Administration tab/report from the actor.",
       "execution": "NOT_RUN"
     },
     {
@@ -696,7 +696,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
       "selector": "closing a shift reconciles the counted amount against its ledger",
       "line": 49,
-      "reason": "Drives CashPage\u2019s actual Close shift action for the seeded open device session and observes the completed closed session after a counted amount is entered.",
+      "reason": "Drives CashPage’s actual Close shift action for the seeded open device session and observes the completed closed session after a counted amount is entered.",
       "execution": "NOT_RUN"
     },
     {
@@ -720,7 +720,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
       "selector": "closing a shift reconciles the counted amount against its ledger",
       "line": 49,
-      "reason": "The close action reconciles the session\u2019s cash ledger to counted cash, posts the cash_reconciliation journal, writes a shortage ledger entry and adjusts the linked cash-location balance from 87 to 82.",
+      "reason": "The close action reconciles the session’s cash ledger to counted cash, posts the cash_reconciliation journal, writes a shortage ledger entry and adjusts the linked cash-location balance from 87 to 82.",
       "execution": "NOT_RUN"
     },
     {
@@ -736,7 +736,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
       "selector": "shift close failure rolls back reconciliation and location writes",
       "line": 197,
-      "reason": "Injects a SQLite abort on the final open-to-closed session update after the shortage reconciliation is prepared, then verifies rollback preserves the open session\u2019s prior values, the single original +12 receipt, zero reconciliation journal rows and the unchanged $87 location balance.",
+      "reason": "Injects a SQLite abort on the final open-to-closed session update after the shortage reconciliation is prepared, then verifies rollback preserves the open session’s prior values, the single original +12 receipt, zero reconciliation journal rows and the unchanged $87 location balance.",
       "execution": "NOT_RUN"
     },
     {
@@ -752,7 +752,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
       "selector": "supplier ledger grant enables statement print and view-only actor cannot use it",
       "line": 50,
-      "reason": "Seeds one supplier and applies suppliers.view plus suppliers.ledger.view to the authorized actor; the supplier\u2019s exact account-statement print action is enabled. Removing suppliers.ledger.view leaves supplier browsing available but disables that same statement action.",
+      "reason": "Seeds one supplier and applies suppliers.view plus suppliers.ledger.view to the authorized actor; the supplier’s exact account-statement print action is enabled. Removing suppliers.ledger.view leaves supplier browsing available but disables that same statement action.",
       "execution": "NOT_RUN"
     },
     {
@@ -768,7 +768,7 @@
       "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
       "selector": "supplier statement action prints the selected supplier ledger as a PDF",
       "line": 174,
-      "reason": "Drives the supplier\u2019s exact account-statement action through the selected date-range save into the print platform, then observes the supplier-specific output name, A4 format and PDF header.",
+      "reason": "Drives the supplier’s exact account-statement action through the selected date-range save into the print platform, then observes the supplier-specific output name, A4 format and PDF header.",
       "execution": "NOT_RUN"
     },
     {
@@ -905,6 +905,14 @@
       "selector": "accounting manager sees per-asset depreciation while viewer is denied",
       "line": 59,
       "reason": "Seeds an active fixed asset, grants accounting.view plus accounting.manage and observes its exact per-asset Depreciate action. Replacing the actor with accounting.view only leaves the fixed-assets section available but removes Depreciate. The witness does not execute the action or claim a depreciation result.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-010.cross_module",
+      "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+      "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
+      "line": 92,
+      "reason": "Seeds and independently reads the closed cash-drawer session and its cash-ledger movement, then drives CashPage Reports to the exact persisted shift and captures the print artifact. The receiving report path is AccountingService.listClosedCashDrawerSessions; the PDF selector is tied to the selected drawer/session identity.",
       "execution": "NOT_RUN"
     }
   ]
