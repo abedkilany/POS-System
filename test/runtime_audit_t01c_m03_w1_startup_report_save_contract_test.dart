@@ -34,4 +34,22 @@ void main() {
     expect(write, contains('await file.writeAsString(content)'));
     expect(write, contains('return file.path'));
   });
+
+  test('cancelled startup report save returns without a success message', () {
+    final page = readDartLibrarySource(
+      'lib/features/maintenance/diagnostics_page.dart',
+    );
+    final save = extractDartMethodSource(
+      page,
+      'Future<void> _saveStartupTimingReport()',
+    );
+    final cancelled = extractDartBlockAfter(
+      save,
+      'if (savedPath == null || savedPath.isEmpty)',
+    );
+
+    expect(cancelled, contains("tr.text('startup_timing_report_not_saved')"));
+    expect(cancelled, contains('return;'));
+    expect(save, contains("tr.format('startup_timing_report_saved'"));
+  });
 }
