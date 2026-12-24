@@ -130,6 +130,14 @@
       "line": 42,
       "reason": "Creates the quotation through the commerce path, then independently queries SQLite for exactly one header and one item row with stable quotation/customer/product IDs, draft status, currency, discount, note, quantity, unit price and unit relationship; physical stock remains at its pre-quotation quantity.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-003.restart",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_restart_test.dart",
+      "selector": "new customer identity and contact fields survive SQLite reopen",
+      "line": 19,
+      "reason": "Creates a customer through the commerce catalog path, shuts down the fixture store and SQLite connection, reopens the validated database, initializes a fresh AppStore and asserts exactly one customer retains the same ID, name, phone and address.",
+      "execution": "NOT_RUN"
     }
   ]
 }
