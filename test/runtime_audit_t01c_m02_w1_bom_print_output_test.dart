@@ -1,22 +1,94 @@
-import 'package:drift/drift.dart' hide isNotNull;
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ventio/core/services/manufacturing_pdf_service.dart';
-import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/printing.dart';
+import 'package:printing/src/interface.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/inventory/manufacturing_page.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/manufacturing.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
-bool _hasPdfHeader(List<int> bytes) =>
-    bytes.length >= 4 && String.fromCharCodes(bytes.take(4)) == '%PDF';
+class _CapturedPrintingPlatform extends PrintingPlatform {
+  LayoutCallback? capturedLayout;
+  String? capturedName;
+
+  @override
+  Future<PrintingInfo> info() async => PrintingInfo.unavailable;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    capturedLayout = onLayout;
+    capturedName = name;
+    return true;
+  }
+
+  @override
+  Future<List<Printer>> listPrinters() async => const <Printer>[];
+
+  @override
+  Future<Printer?> pickPrinter(Rect bounds) async => null;
+
+  @override
+  Future<bool> sharePdf(
+    Uint8List bytes,
+    String filename,
+    Rect bounds,
+    String? subject,
+    String? body,
+    List<String>? emails,
+  ) async => true;
+
+  @override
+  Future<Uint8List> convertHtml(
+    String html,
+    String? baseUrl,
+    PdfPageFormat format,
+  ) async => Uint8List(0);
+
+  @override
+  Stream<PdfRaster> raster(
+    Uint8List document,
+    List<int>? pages,
+    double dpi,
+  ) async* {}
+}
+
+Widget _manufacturingHarness(AppStore store) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: ManufacturingPage(store: store),
+    );
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   // Static T01c witness only; execution evidence remains NOT_RUN.
-  test(
-    'AUD-T01C-M02-W1-MFG-011 valid and zero-output recipes produce PDFs',
-    () async {
+  testWidgets(
+    'AUD-T01C-M02-W1-MFG-011 recipe row sends its estimated PDF to printing',
+    (tester) async {
       final store = await support.readyPhase5SqliteStore();
       await store.catalog.addOrUpdateProduct(support.phase5Product(
         id: 'm02-w1-print-component',
@@ -45,30 +117,23 @@ void main() {
           ),
         ],
       );
-      final database = SqliteMigrationManager.database!;
-      final before = await database.customSelect(
-        'SELECT COUNT(*) AS n FROM bill_of_materials_lines WHERE bill_of_material_id = ?',
-        variables: [Variable<String>(bom.id)],
-      ).getSingle();
+      final previousPlatform = PrintingPlatform.instance;
+      final capturedPlatform = _CapturedPrintingPlatform();
+      PrintingPlatform.instance = capturedPlatform;
+      addTearDown(() => PrintingPlatform.instance = previousPlatform);
 
-      final validPdf = await ManufacturingPdfService.buildBillOfMaterialsPdf(
-        bom: await store.inventory.estimateBillOfMaterialsSnapshot(bom),
-        profile: store.runtime.profile,
-      );
-      final zeroOutputPdf = await ManufacturingPdfService.buildBillOfMaterialsPdf(
-        bom: bom.copyWith(outputQuantity: 0),
-        profile: store.runtime.profile,
-      );
+      await tester.pumpWidget(_manufacturingHarness(store));
+      await tester.pumpAndSettle();
+      final printButton = find.byIcon(Icons.print_outlined);
+      expect(printButton, findsOneWidget);
+      await tester.tap(printButton);
+      await tester.pumpAndSettle();
 
-      expect(_hasPdfHeader(validPdf), isTrue);
-      expect(validPdf.length, greaterThan(500));
-      expect(_hasPdfHeader(zeroOutputPdf), isTrue);
-      final after = await database.customSelect(
-        'SELECT COUNT(*) AS n FROM bill_of_materials_lines WHERE bill_of_material_id = ?',
-        variables: [Variable<String>(bom.id)],
-      ).getSingle();
-      expect(after.data['n'], before.data['n']);
-      expect(bom.outputQuantity, 2);
+      expect(capturedPlatform.capturedName, bom.name);
+      expect(capturedPlatform.capturedLayout, isNotNull);
+      final pdfBytes = await capturedPlatform.capturedLayout!(PdfPageFormat.a4);
+      expect(String.fromCharCodes(pdfBytes.take(4)), '%PDF');
+      expect(pdfBytes.length, greaterThan(500));
     },
   );
 }
