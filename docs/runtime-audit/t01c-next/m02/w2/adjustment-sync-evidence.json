@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "requirement_id": "INV-004.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w2_manual_adjustment_sync_test.dart",
+      "selector": "M02 manual adjustment records the exact stock movement sync payload",
+      "reason": "Drives the manual adjustment through the owner API and checks the resulting stock_movement adjust event identity and payload fields in the application sync stream."
+    }
+  ]
+}
