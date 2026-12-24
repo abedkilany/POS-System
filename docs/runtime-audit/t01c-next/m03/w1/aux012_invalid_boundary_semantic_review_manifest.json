@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-AUX-012-invalid-boundary-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
+  "scope": "Exact behavior review of the Host-only boundary for automatic local backup execution.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "candidate_for_architect_acceptance": 1,
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-012.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_behavior_test.dart",
+        "selector": "background local backup leaves client devices without a backup artifact",
+        "line_range": [12, 31]
+      },
+      "source_reference": "lib/core/services/local_auto_backup_service_io.dart#L118-L138",
+      "verification_logic": "The test opens an isolated client fixture, saves enabled local-backup settings pointing at a dedicated temporary directory, then calls LocalAutoBackupService.runDueBackup with that client store. It independently asserts the configured output directory contains no artifacts and LocalAutoBackupService.lastSuccessAt remains null. The implementation’s exact operation returns early when store.runtime.identity.isClient. This proves the client-role boundary for automatic local backup without claiming Host success or Drive behavior.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "blocker": "Architect should confirm the indexed invalid_boundary axis treats a client role as the relevant excluded boundary for automatic local backup. The current status remains MISSING pending Architect disposition.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

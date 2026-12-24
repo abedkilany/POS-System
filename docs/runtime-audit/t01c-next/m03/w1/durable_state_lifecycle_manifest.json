@@ -4,9 +4,9 @@
   "base_commit": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
   "scope": "AUX-025, SYS-013, SYS-016, SYS-022, SYS-026, SYS-044, AUX-069, AUX-076, AUX-012",
   "summary": {
-    "pairs": 54,
+    "pairs": 53,
     "partial": 11,
-    "missing": 43,
+    "missing": 42,
     "blocked": 0,
     "new_claim_declarations": 10,
     "accepted_by_worker": 0,
@@ -360,17 +360,6 @@
       "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
       "proposed_status": "MISSING",
       "blocker": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-012.invalid_boundary",
-      "axis": "invalid_boundary",
-      "current_status": "MISSING",
-      "witness": null,
-      "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
-      "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
-      "proposed_status": "MISSING",
-      "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
       "execution": "NOT_RUN"
     },
     {
@@ -790,9 +779,20 @@
         "proposed_status": "MISSING",
         "blocker": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
         "execution": "NOT_RUN"
+      },
+      {
+        "requirement_id": "AUX-012.invalid_boundary",
+        "axis": "invalid_boundary",
+        "current_status": "MISSING",
+        "witness": null,
+        "source_reference": "https://github.com/abedkilany/POS-System/blob/02b8cef554d2caf26b485b6813e366963d97ee49/lib/core/services/local_auto_backup_service_io.dart#L118-L190",
+        "verification_logic": "No exact existing assertion was identified for this axis in the reviewed lane witnesses; a dedicated independent before/after assertion is required.",
+        "proposed_status": "MISSING",
+        "blocker": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+        "execution": "NOT_RUN"
       }
     ],
-    "archive_note": "AUX-025.normal records the central accepted disposition; the AUX-076 rows are superseded by the current focused batch and remain preserved here as original worker delivery history."
+    "archive_note": "AUX-025.normal records the central accepted disposition; the AUX-076 rows are superseded by the current focused batch and remain preserved here as original worker delivery history. The AUX-012.invalid_boundary row is preserved here and superseded by the exact client-boundary behavior review."
   },
   "central_disposition_sync": [
     {
