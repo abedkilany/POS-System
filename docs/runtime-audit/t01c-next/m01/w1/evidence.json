@@ -778,6 +778,22 @@
       "line": 174,
       "reason": "Replays the same supplier statement action and date range after the first captured PDF; the output observer receives a second supplier-named PDF layout with a valid PDF header, making the repeated external-print side effect observable.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-018.cross_module",
+      "test_path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
+      "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
+      "line": 19,
+      "reason": "Runs the indexed fixed-asset depreciation operation and independently reads its fixed_asset_depreciation rows and linked posted journal entries. The asset depreciation state and configured expense/accumulated-depreciation ledger receive three monthly postings totaling the $100 asset value.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-018.retry_idempotency",
+      "test_path": "test/runtime_audit_fixed_asset_depreciation_race_test.dart",
+      "selector": "parallel single and all-asset depreciation runs never exceed purchase value",
+      "line": 19,
+      "reason": "The same asset and through-date are included in parallel single-asset and all-assets runs; the operation returns work counts totaling only three monthly rows. A later replay for that exact asset/date returns zero, and SQLite retains one row per period with three linked journal entries total, preventing duplicate period posting.",
+      "execution": "NOT_RUN"
     }
   ]
 }
