@@ -6,8 +6,10 @@
   "bundle_summary": {
     "component": "Warehouse transfer draft line edit and persistence boundary",
     "bundle_size": 1,
-    "current_status_counts": {"PARTIAL": 1},
-    "evidence_update": "current lane UI witness verifies line quantity/unit changes remain a draft without order or stock writes",
+    "current_status_counts": {
+      "PARTIAL": 1
+    },
+    "evidence_update": "draft-line witness and transfer-page implementation match recorded base/current W1; no restart checkpoint in the exact function",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -23,10 +25,12 @@
         "line_start": 31,
         "line_end": 163
       },
-      "source_reference": ["lib/features/inventory/warehouse_transfer_page.dart:587-618"],
+      "source_reference": [
+        "lib/features/inventory/warehouse_transfer_page.dart:587-618"
+      ],
       "verification_logic": "The UI case changes the draft's selected unit and quantity, asserts the converted availability and totals, then independently queries warehouse_transfer_orders and inventory_batch_balances and proves no order was created and stock is unchanged. The source stores unit changes in setState and quantity in a TextField controller in the draft row.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The witness establishes the edit is still a local draft and therefore produces no durable transfer state to reopen. It does not exercise a committed transfer-line edit across process restart; keep the restart axis partial until the indexed restart applicability/expectation is resolved with a direct lifecycle witness or an approved applicability disposition.",
+      "blocker": "The witness and transfer-page implementation have exact blob matches with the recorded W1 base and current tree. It proves quantity/unit edits remain a local draft with no order or stock writes; it does not establish a committed transfer-line value across process restart. Preserve PARTIAL pending exact lifecycle/applicability review.",
       "execution": "NOT_RUN"
     }
   ]
