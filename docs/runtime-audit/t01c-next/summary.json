@@ -11,23 +11,23 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 1906,
-    "PARTIAL": 795,
-    "MISSING": 682,
+    "ACCEPTED_NOT_RUN": 1908,
+    "PARTIAL": 794,
+    "MISSING": 681,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 55.6009,
-  "newly_accepted": 594,
+  "accepted_percent_after": 55.6593,
+  "newly_accepted": 596,
   "reopened_or_unanchored": 11,
-  "net_change": 583,
-  "open_mandatory": 1522,
+  "net_change": 585,
+  "open_mandatory": 1520,
   "open_historical_planning": 477,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 518,
+    "ACCEPTED_NOT_RUN": 520,
     "PARTIAL": 14,
     "DUPLICATE": 4,
     "PENDING": 1,
@@ -36,22 +36,22 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 256,
-    "M02": 155,
+    "M01": 257,
+    "M02": 156,
     "M03": 116
   },
   "remaining_by_responsibility": {
-    "M01": 612,
-    "M02": 404,
+    "M01": 611,
+    "M02": 403,
     "M03": 506
   },
-  "accepted_distinct_witnesses_now": 960,
+  "accepted_distinct_witnesses_now": 962,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 541,
+  "new_distinct_accepted_witnesses": 543,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 188,
-  "worker_authored_distinct_accepted": 176,
+  "worker_authored_distinct_declarations": 190,
+  "worker_authored_distinct_accepted": 178,
   "managers": {
     "m01": {
       "branch": "audit/t01c/next/m01/integration",
@@ -94,7 +94,7 @@
       "accepted_authored_declarations": 8,
       "independently_new_accepted": 196,
       "newly_opened_again": 1,
-      "remaining": 694,
+      "remaining": 693,
       "lanes": {
         "M01-W3": {
           "still_open": 241,
@@ -106,11 +106,11 @@
           "BLOCKED": 2
         },
         "M01-W1": {
-          "newly_accepted": 96,
+          "newly_accepted": 97,
           "assigned": 299,
-          "ACCEPTED_NOT_RUN": 96,
-          "still_open": 203,
-          "PARTIAL": 126,
+          "ACCEPTED_NOT_RUN": 97,
+          "still_open": 202,
+          "PARTIAL": 125,
           "MISSING": 71,
           "BLOCKED": 6
         },
@@ -164,7 +164,7 @@
       "accepted_authored_declarations": 18,
       "independently_new_accepted": 119,
       "newly_opened_again": 10,
-      "remaining": 454,
+      "remaining": 403,
       "lanes": {
         "M02-W2": {
           "still_open": 169,
@@ -185,13 +185,13 @@
           "MISSING": 25
         },
         "M02-W1": {
-          "still_open": 120,
+          "still_open": 69,
           "assigned": 191,
           "PARTIAL": 86,
           "newly_accepted": 71,
           "ACCEPTED_NOT_RUN": 71,
           "BLOCKED": 6,
-          "MISSING": 28
+          "MISSING": 24
         }
       }
     },
@@ -606,7 +606,7 @@
     "W12-BACKFILL-COMPENSATION": 1
   },
   "continuation_02_newly_accepted": 20,
-  "active_workers_now": 0,
+  "active_workers_now": 3,
   "continuation_03_newly_accepted": 29,
   "continuation_04_newly_accepted": 24,
   "continuation_05_newly_accepted": 7,
@@ -618,6 +618,7 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 3,
-  "final_checkpoint": "pending publication",
-  "round_status": "Ended at user instruction; workers stopped after final central checkpoint publication."
+  "final_checkpoint": "continuation checkpoint pending publication",
+  "round_status": "T01c continuation in progress; no runtime execution authorized.",
+  "continuation_13_newly_accepted": 2
 }

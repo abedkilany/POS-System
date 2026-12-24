@@ -144,3 +144,21 @@ Three workers are active with `gpt-6-luna` / `high`, managed directly. No separa
 The user ended the work period and requested orderly closeout. Final central ledger reconciliation records 1,906 statically accepted pairs (55.6009%), 795 partial, 682 missing, and 45 blocked; 1,522 mandatory pairs remain open. M01 has 612 open, M02 404, and M03 506. The 298 historical cells remain unresolved (0 closed); 477 historical planning links remain open. All evidence is still `NOT_RUN`.
 
 At the final checkpoint, three workers were active on their existing lanes using `gpt-6-luna` / `high`; after publishing and verifying this handover, all three were stopped. Final lane heads: M01-W1 `46efa378a9c59ba1ad1a968d45417c03340372a7`, M02-W1 `c91872171d89903d4863c170f31e5d73a203c2c9`, M03-W1 `399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5`. No application code was changed and no tests, Analyzer, Build, app, or Actions were run. T01c remains open.
+
+
+## Continuation 13 — productivity optimization (2026-12-24 09:27 UTC)
+
+المقبول ساكناً 1,907، والجزئي 794، والمفقود 682، والمحجوب 45؛ بقي 1,521 زوجاً إلزامياً مفتوحاً. قُبل `CSH-010.cross_module` بعد مراجعة مستقلة لاختبار W1 الذي يقرأ جلسة الدرج وحركة الدفتر من SQLite، ثم يقود تقرير الوردية المحدد ويراقب ملف PDF. بقي التنفيذ `NOT_RUN`.
+
+نُشرت نقاط المسارات: M01-W1 `3ee1c6a55d39f4e70fde61ba3e1455538b0b7918`، M02-W1 `f10547e681cf1e6891fa5d51ed37505ea3b46a85`، M03-W1 `4428e6a92cb1b909b4f190310a8f03ffec849751`. هناك ثلاثة عمال نشطون، ولا مقاعد مدراء منفصلة. حزمة `AUX-072` وثّقت 4 مفاتيح بلا تغيير حالة. حزمة دورة M03 وثّقت 65 مفتاحاً، ثم راجعت 11 رابطاً جزئياً؛ لم يُقبل أي منها بعد.
+
+اختناق مثبت: لقطة مسار M01 كانت أقدم من السجل المركزي؛ 29 من 31 مفتاح RPT كانت مقبولة بالفعل. لم تُدمج هذه المطالبات وأعيد توجيه العامل إلى تصفية المفاتيح الحالية بحسب `tracking_lane` والحالة. لا تغيير في التطبيق ولا تشغيل للاختبارات أو Analyzer أو Build أو التطبيق أو Actions.
+
+
+## Continuation 14 — 2026-12-24 09:34 UTC
+
+تُراجع الدفعة الجديدة من M02 وأُضيف قبول ساكن مستقل واحد هو `SEC-010.cross_module`، الذي يتتبع تأكيد إعادة التعيين من `AccountAuthService` إلى تحديث مالك محلي محفوظ في SQLite. أصبحت الحصيلة 1,908 قبولاً، 794 جزئية، 681 مفقودة، و45 محجوبة؛ بقي 1,520 مفتوحاً: M01=611، M02=403، M03=506. الخانات التاريخية 298 بلا حسم؛ روابط المخطط التاريخي 477. التنفيذ `NOT_RUN`.
+
+آخر فروع العمال: M01-W1 `3ee1c6a55d39f4e70fde61ba3e1455538b0b7918`، M01-W2 `805b864d4057062f53cc6018be88fdda0388561f`، M02-W1 `cff9002c819d0dcdea65a04662b56a31c5a7661a`، M03-W1 `4428e6a92cb1b909b4f190310a8f03ffec849751`. ثلاثة عمال نشطون مباشرة. في أول 17 دقيقة تقريباً قُبل متطلبان جديدان؛ المعدل المرصود نحو 7.1 قبول/ساعة، أقل من الجولة السابقة (185/ساعة). هذا المعدل مؤقت ويعكس وقت إعداد الفروع والمراجعة واكتشاف دفعة M01 القديمة؛ عولج ذلك بتصفية السجل الحالي قبل الإسناد.
+
+دفعات موثقة منذ الاستئناف: M02-AUX-072 (4 مفاتيح، صفر قبول)، M03 دورة الحالة الدائمة (65، صفر قبول)، M03 مراجعة الجزئي (11، صفر قبول)، M02-SEC-010 (7، قبول واحد)، M02-SEC-013 (9، صفر قبول)، M01-CSH-010 (1، قبول واحد)، وM01-W2 CSH-008 (4، لا قبول حتى المراجعة). لم يُدمج أي شاهد مكرر من RPT؛ بقيت 29 مفتاحاً مقبولة سابقاً خارج الإسناد.

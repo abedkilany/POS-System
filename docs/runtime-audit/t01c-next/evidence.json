@@ -43658,6 +43658,36 @@
           "worker": "M03-W3"
         }
       }
+    },
+    {
+      "manager": "M01",
+      "head": "3ee1c6a55d39f4e70fde61ba3e1455538b0b7918",
+      "requirement_id": "CSH-010.cross_module",
+      "witness_ref": "3ee1c6a55d39f4e70fde61ba3e1455538b0b7918",
+      "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+      "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
+      "reason": "The indexed CashPage Reports flow loads the seeded closed cash-drawer session and its cash-ledger movement, selects the persisted shift by identity, and captures the resulting PDF bytes. The test independently reads the persisted session and ledger rows before driving the report, then verifies the named PDF output. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed by Architect from the exact lane-owned test and source path; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 92,
+      "end_line": 209,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "f10547e681cf1e6891fa5d51ed37505ea3b46a85",
+      "requirement_id": "SEC-010.cross_module",
+      "witness_ref": "f10547e681cf1e6891fa5d51ed37505ea3b46a85",
+      "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_success_test.dart",
+      "selector": "M02-W1 support reset applies remote confirmation to local SQLite owner",
+      "reason": "The test sends a normalized support-reset request through AccountAuthService, observes a successful remote response, then applies the confirmed password through AppStore security and verifies old/new login behavior plus the persisted user row from SQLite. The owning LoginGate source calls these same two operations sequentially. This independently establishes the remote-to-local identity boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed against the test, the LoginGate caller, AccountAuthService and AppStore local-user write; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 65,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -72946,6 +72976,44 @@
         "notes": "Independently reviewed statically in T01c final handover continuation; execution remains NOT_RUN.",
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 105,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-010.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The indexed CashPage Reports flow loads the seeded closed cash-drawer session and its cash-ledger movement, selects the persisted shift by identity, and captures the resulting PDF bytes. The test independently reads the persisted session and ledger rows before driving the report, then verifies the named PDF output. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "3ee1c6a55d39f4e70fde61ba3e1455538b0b7918",
+        "requirement_id": "CSH-010.cross_module",
+        "witness_ref": "3ee1c6a55d39f4e70fde61ba3e1455538b0b7918",
+        "test_path": "test/runtime_audit_t01c_m01_w1_closed_shift_report_test.dart",
+        "selector": "closed shift report loads ledger movement and prints the selected persisted shift",
+        "reason": "The indexed CashPage Reports flow loads the seeded closed cash-drawer session and its cash-ledger movement, selects the persisted shift by identity, and captures the resulting PDF bytes. The test independently reads the persisted session and ledger rows before driving the report, then verifies the named PDF output. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed by Architect from the exact lane-owned test and source path; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 92,
+        "end_line": 209,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-010.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test sends a normalized support-reset request through AccountAuthService, observes a successful remote response, then applies the confirmed password through AppStore security and verifies old/new login behavior plus the persisted user row from SQLite. The owning LoginGate source calls these same two operations sequentially. This independently establishes the remote-to-local identity boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "f10547e681cf1e6891fa5d51ed37505ea3b46a85",
+        "requirement_id": "SEC-010.cross_module",
+        "witness_ref": "f10547e681cf1e6891fa5d51ed37505ea3b46a85",
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_success_test.dart",
+        "selector": "M02-W1 support reset applies remote confirmation to local SQLite owner",
+        "reason": "The test sends a normalized support-reset request through AccountAuthService, observes a successful remote response, then applies the confirmed password through AppStore security and verifies old/new login behavior plus the persisted user row from SQLite. The owning LoginGate source calls these same two operations sequentially. This independently establishes the remote-to-local identity boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed against the test, the LoginGate caller, AccountAuthService and AppStore local-user write; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 65,
         "execution": "NOT_RUN"
       }
     }
