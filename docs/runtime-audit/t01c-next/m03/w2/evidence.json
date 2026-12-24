@@ -59,6 +59,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
       "selector": "role without backup scope cannot open the Settings Backups section",
       "reason": "Applies a restricted settingsView-only session with no backup/manage or sync/manage grants, then verifies the actual SettingsPage exposes its translated General section but omits Backups and the automatic backup control."
+    },
+    {
+      "requirement_id": "SYS-027.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
+      "selector": "SYS-027 replaying local backup settings keeps one identical SQLite postimage",
+      "reason": "Replays the same local backup settings through the real service against an isolated SQLite file, then compares the exact five-key postimage and confirms the key cardinality remains five."
     }
   ]
 }
