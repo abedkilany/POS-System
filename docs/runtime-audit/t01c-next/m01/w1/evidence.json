@@ -146,6 +146,14 @@
       "line": 21,
       "reason": "Creates a customer through the commerce catalog owner path, then independently queries SQLite for exactly one customer create sync event and decodes its payload to assert the same customer ID, normalized name, phone and address.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-001.normal",
+      "test_path": "test/runtime_audit_t01c_m01_w1_supplier_create_test.dart",
+      "selector": "supplier create exposes one normalized supplier in commerce state",
+      "line": 17,
+      "reason": "Calls the commerce owner method for supplier creation and asserts exactly one active supplier has the same stable ID and the trimmed name plus submitted phone, address and notes. This is a scoped domain-path witness; it does not claim a PurchasesPage UI interaction.",
+      "execution": "NOT_RUN"
     }
   ]
 }
