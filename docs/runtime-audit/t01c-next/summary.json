@@ -27,9 +27,9 @@
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 20,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 295,
-    "PARTIAL": 10,
-    "DUPLICATE": 5,
+    "ACCEPTED_NOT_RUN": 296,
+    "PARTIAL": 11,
+    "DUPLICATE": 4,
     "PENDING": 1,
     "REJECTED": 6
   },
@@ -50,7 +50,7 @@
   "new_distinct_accepted_witnesses": 145,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 50,
+  "worker_authored_distinct_declarations": 51,
   "worker_authored_distinct_accepted": 45,
   "managers": {
     "m01": {
@@ -302,12 +302,12 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w2",
-      "head": "344de2eee97e826f31c31a8f1f8bc2dfb081932d",
+      "head": "b89d82ab890e1dfe5941b73749d42f6079f386ab",
       "assigned_keys": 299,
       "state": "PUBLISHED_NOT_RUN",
       "authored_paths": [
+        "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
         "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
-        "test/runtime_audit_t01c_m01_w2_purchase_refund_calculation_test.dart",
         "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
         "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart"
       ],
@@ -315,12 +315,11 @@
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
-        "DUPLICATE": 1,
-        "ACCEPTED_NOT_RUN": 5,
+        "ACCEPTED_NOT_RUN": 6,
         "PARTIAL": 3,
         "REJECTED": 3
       },
-      "closed_in_ledger": 5,
+      "closed_in_ledger": 6,
       "open_lane_keys": 251,
       "authored_declarations": 4,
       "accepted_authored_declarations": 3
@@ -410,23 +409,25 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m02/w3",
-      "head": "c67a425dbb0ec80d14a6ecb6ba6b4f7b22df2eb0",
+      "head": "43c6539c83c57818afab7f8aee28b0111dc79b7c",
       "assigned_keys": 190,
       "state": "PUBLISHED_NOT_RUN",
       "authored_paths": [
+        "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
         "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
         "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
         "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart"
       ],
-      "claimed": 3,
+      "claimed": 4,
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
-        "ACCEPTED_NOT_RUN": 3
+        "ACCEPTED_NOT_RUN": 3,
+        "PARTIAL": 1
       },
       "closed_in_ledger": 3,
       "open_lane_keys": 160,
-      "authored_declarations": 3,
+      "authored_declarations": 4,
       "accepted_authored_declarations": 3
     },
     "M03-W1": {
