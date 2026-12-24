@@ -1,0 +1,206 @@
+{
+  "bundle_id": "M03-W1-AUX-076-device-registry-open-axes-01",
+  "lane": "M03-W1",
+  "central_queue_head": "17a73d699c931d6b7454f0c75de8969b18a50b86",
+  "scope": "Same-operation mapping for the Direct device registry adoption/refresh function. The only located test is source-text inspection; the ten axis declarations remain open.",
+  "summary": {
+    "pairs": 10,
+    "missing": 10,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "AUX-076.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The source-text declaration checks the host guard, device filtering, hostRegistry assignment, name/lastSeen update, and save call. It does not invoke the adoption operation or observe a successful persisted registry result.",
+      "proposed_status": "MISSING",
+      "blocker": "No behavior assertion proves an adopted or refreshed registry entry on the owning route.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks branches for empty/self device IDs, revoked devices, host-role rows, and mismatched host links in source text. It does not supply these inputs to a running operation or observe unchanged registry state.",
+      "proposed_status": "MISSING",
+      "blocker": "No behavior assertion exercises invalid registry rows or verifies the defined outcome.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks the source has an identity.isHost early return. It does not invoke the monitoring operation as a restricted actor or verify access denial and absence of registry writes.",
+      "proposed_status": "MISSING",
+      "blocker": "No restricted-actor behavior assertion establishes permission enforcement for the exact action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks source contains settings.hostRegistry assignment and a conditional settings.save call. It does not independently read the persisted settings after the operation.",
+      "proposed_status": "MISSING",
+      "blocker": "No independent persisted-state readback proves the registry write.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks source maps DirectDeviceStatus fields into a local HostRegistryDevice. It does not drive Direct monitoring and observe the settings registry consumer result.",
+      "proposed_status": "MISSING",
+      "blocker": "No end-to-end Direct registry to local Host Registry consumer assertion is present.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks a changed flag and conditional save in source text. It does not replay identical Direct device status input or compare write/event cardinality and resulting state.",
+      "proposed_status": "MISSING",
+      "blocker": "No same-input replay assertion establishes idempotency.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks source loops over a device list and conditionally saves. It does not overlap registry refreshes or assert conflict-free registry state.",
+      "proposed_status": "MISSING",
+      "blocker": "No concurrent refresh behavior assertion is present.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks conditional settings.save in source text. It does not inject save failure or compare in-memory and durable registry state after failure.",
+      "proposed_status": "MISSING",
+      "blocker": "No failure-injection assertion establishes rollback of registry changes.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks source-level mutation and save, but does not create a fresh settings/service instance or reopen persisted state.",
+      "proposed_status": "MISSING",
+      "blocker": "No restart/reopen assertion establishes durable adopted/refreshed registry state.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-076.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_sync_lifecycle_test.dart",
+        "selector": "Direct device registry adopts linked peers and refreshes trusted names",
+        "line_range": [
+          158,
+          180
+        ]
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L108-L166",
+      "verification_logic": "The declaration checks a local registry mapping and save path. It does not assert a serialized event, receiving module state, or sync acknowledgement for the registry change.",
+      "proposed_status": "MISSING",
+      "blocker": "No exact sync payload or receiver assertion proves this axis.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
