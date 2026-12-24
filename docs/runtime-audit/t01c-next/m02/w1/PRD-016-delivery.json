@@ -24,7 +24,8 @@
         "line_start": 13,
         "line_end": 63,
         "source_commit": "012d51a56860c3b970e2124249c2ceada023df2f",
-        "source_branch": "audit/t01c/next/m02/w1"
+        "source_branch": "audit/t01c/next/m02/w1",
+        "line": 13
       },
       "supporting_witness": {
         "test_path": "test/runtime_audit_w10_pricing_test.dart",
@@ -33,7 +34,8 @@
         "line_end": 271,
         "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
         "source_branch": "audit/t01c/m02/w10",
-        "scope": "Invalid values rejected without replacing an existing valid override; not a persistence failure injection."
+        "scope": "Invalid values rejected without replacing an existing valid override; not a persistence failure injection.",
+        "line": 252
       },
       "source_reference": [
         "lib/data/app_store_pricing_costing.dart:520-560",
