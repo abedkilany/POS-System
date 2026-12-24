@@ -118,5 +118,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_restart_test.dart",
     "selector": "M03 manual backup remains verifiable after reopening the local database",
     "reason": "Creates the Settings backup artifact, shuts down the original fixture, closes and reopens the file-backed SQLite store with a fresh fixture, and verifies the persisted backup settings still resolve the same .vtb through a fresh recovery service."
+  },
+  {
+    "requirement_id": "AUX-042.restart",
+    "test_path": "test/runtime_audit_t01c_m03_w3_audit_integrity_restart_test.dart",
+    "selector": "M03 audit integrity action finds persisted corruption after database reopen",
+    "reason": "Stores a deliberately invalid audit-chain row in a file-backed fixture, closes and reopens SQLite with a fresh fixture, then invokes the owning Diagnostics integrity action and checks the exact first-invalid row and checked-row count survive reopen."
   }
 ]
