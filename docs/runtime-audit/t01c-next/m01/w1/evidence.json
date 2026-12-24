@@ -666,6 +666,14 @@
       "line": 49,
       "reason": "Replays closeCashDrawer with the same closed session after the UI close and confirms it rejects the replay with StateError; subsequent exact session, ledger, reconciliation journal and location queries still show one close/reconciliation outcome.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-002.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m01_w1_shift_close_trace_test.dart",
+      "selector": "shift close failure rolls back reconciliation and location writes",
+      "line": 197,
+      "reason": "Injects a SQLite abort on the final open-to-closed session update after the shortage reconciliation is prepared, then verifies rollback preserves the open session\u2019s prior values, the single original +12 receipt, zero reconciliation journal rows and the unchanged $87 location balance.",
+      "execution": "NOT_RUN"
     }
   ]
 }

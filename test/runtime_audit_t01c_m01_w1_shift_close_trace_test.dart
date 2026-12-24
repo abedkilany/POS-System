@@ -193,4 +193,124 @@ void main() {
       expect(find.widgetWithText(OutlinedButton, 'Close shift'), findsNothing);
     },
   );
+
+  testWidgets(
+    'shift close failure rolls back reconciliation and location writes',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        final db = SqliteMigrationManager.database!;
+        final deviceId = ready.runtime.identity.deviceId;
+        final branchId = ready.runtime.identity.branchId;
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id, code, name, type, account_id, current_balance, created_at,
+             updated_at, store_id, branch_id, device_id)
+          VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 87, ?, ?, ?, ?, ?)
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-shift-close-fail-location'),
+          const Variable<String>('M01-W1-SHIFT-CLOSE-FAIL'),
+          const Variable<String>('M01 W1 shift close fail drawer'),
+          const Variable<String>('2042-03-06T10:00:00.000Z'),
+          const Variable<String>('2042-03-06T11:00:00.000Z'),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+        ]);
+        await db.customInsert('''
+          INSERT INTO cash_drawer_sessions
+            (id, drawer_no, cash_location_id, opened_at, status,
+             opening_balance, expected_cash, opened_by, store_id, branch_id)
+          VALUES (?, ?, ?, ?, 'open', 75, 75, 'M01 W1 cashier', ?, ?)
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-shift-close-fail-session'),
+          const Variable<String>('M01-W1-CLOSE-FAIL'),
+          const Variable<String>('m01-w1-shift-close-fail-location'),
+          const Variable<String>('2042-03-06T10:00:00.000Z'),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+        ]);
+        await db.customInsert('''
+          INSERT INTO cash_ledger_transactions
+            (id, type, direction, amount, cash_location_id,
+             cash_drawer_session_id, occurred_at, created_at, updated_at)
+          VALUES (?, 'receipt', 'in', 12, ?, ?, ?, ?, ?)
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-shift-close-fail-receipt'),
+          const Variable<String>('m01-w1-shift-close-fail-location'),
+          const Variable<String>('m01-w1-shift-close-fail-session'),
+          const Variable<String>('2042-03-06T10:30:00.000Z'),
+          const Variable<String>('2042-03-06T10:30:00.000Z'),
+          const Variable<String>('2042-03-06T10:30:00.000Z'),
+        ]);
+        await db.customStatement('''
+          CREATE TRIGGER m01_fail_shift_close
+          BEFORE UPDATE OF status ON cash_drawer_sessions
+          WHEN NEW.status = 'closed'
+          BEGIN
+            SELECT RAISE(ABORT, 'fixture shift close failure');
+          END
+          ''');
+        await _setShiftCloseManager(ready);
+        return ready;
+      }))!;
+
+      await tester.pumpWidget(_wrapCashPage(CashPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final closeShift = find.widgetWithText(OutlinedButton, 'Close shift');
+      expect(closeShift, findsOneWidget);
+      await tester.tap(closeShift);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final counted = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.labelText == 'Counted amount',
+      );
+      await tester.enterText(counted, '82');
+      await tester.tap(find.widgetWithText(FilledButton, 'Close'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final db = SqliteMigrationManager.database!;
+      final session = await db.customSelect(
+        'SELECT status, expected_cash, counted_cash, difference '
+        'FROM cash_drawer_sessions WHERE id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-shift-close-fail-session'),
+        ],
+      ).getSingle();
+      expect(session.read<String>('status'), 'open');
+      expect(session.read<double>('expected_cash'), 75);
+      expect(session.read<double>('counted_cash'), 0);
+      expect(session.read<double>('difference'), 0);
+      final ledger = await db.customSelect(
+        "SELECT type, direction, amount, reference_type FROM cash_ledger_transactions WHERE cash_drawer_session_id = ? AND deleted_at = ''",
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-shift-close-fail-session'),
+        ],
+      ).get();
+      expect(ledger, hasLength(1));
+      expect(ledger.single.read<String>('type'), 'receipt');
+      expect(ledger.single.read<String>('direction'), 'in');
+      expect(ledger.single.read<double>('amount'), 12);
+      expect(ledger.single.read<String>('reference_type'), '');
+      final reconciliationCount = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM journal_entries WHERE reference_type = 'cash_reconciliation' AND reference_id = ?",
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-shift-close-fail-session'),
+        ],
+      ).getSingle();
+      expect(reconciliationCount.read<int>('n'), 0);
+      final location = await db.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('m01-w1-shift-close-fail-location'),
+        ],
+      ).getSingle();
+      expect(location.read<double>('current_balance'), 87);
+    },
+  );
 }
