@@ -544,7 +544,7 @@
       "central_status": "MISSING",
       "central_reason_code": "NO_WORKER_CLAIM",
       "canonical_manifest": "aux021_normal_semantic_review_manifest.json",
-      "canonical_manifest_commit": "bcce6fb5da9d9ca2da5ff541f730047491590134",
+      "canonical_manifest_commit": "edf3b3f358703cbdc231feae5c01d64583c80139",
       "superseded_manifests": [
         "subscriber_edit_open_axes_manifest.json"
       ]
