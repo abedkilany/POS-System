@@ -162,6 +162,14 @@
       "line": 25,
       "reason": "Creates a supplier through commerce, then creates a received purchase through the purchase owner path with that supplier ID and a real catalog item; asserts the purchase result and commerce projection preserve the supplier ID/name and exact product/quantity relationship. This covers domain-owner integration, not the supplier screen UI.",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-001.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m01_w1_supplier_replay_test.dart",
+      "selector": "supplier replay with stable ID keeps one supplier and records update",
+      "line": 19,
+      "reason": "Replays the same supplier intent twice with one stable ID; direct SQLite reads assert one supplier row and the exact create-then-update sync event sequence. This documents the observed outcome, including the update event on replay, and does not claim side-effect-free idempotency.",
+      "execution": "NOT_RUN"
     }
   ]
 }
