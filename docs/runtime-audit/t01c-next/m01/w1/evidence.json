@@ -820,6 +820,22 @@
       "execution": "NOT_RUN"
     },
     {
+      "requirement_id": "ACC-001.restart",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "accounting records survive a real SQLite close and reopen",
+      "line": 1412,
+      "reason": "Creates an account, updates its name, closes the durable SQLite file, opens a new database connection and reads the same generated account ID with the edited name from a fresh service view. The reopened account row demonstrates stable identity and value survival.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-015.restart",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "accounting records survive a real SQLite close and reopen",
+      "line": 1412,
+      "reason": "Creates cost-center and accounting-branch master data before closing the real SQLite file, then opens a new database connection and directly queries each master table for its durable row. The count assertions confirm both master records survive the restart boundary.",
+      "execution": "NOT_RUN"
+    },
+    {
       "requirement_id": "ACC-001.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m01_w1_account_create_replay_test.dart",
       "selector": "replaying account creation with the same code leaves one durable account",
