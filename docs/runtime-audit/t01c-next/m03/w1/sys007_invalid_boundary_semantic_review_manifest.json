@@ -1,0 +1,32 @@
+{
+  "bundle_id": "M03-W1-SYS-007-invalid-boundary-semantic-review-01",
+  "lane": "M03-W1",
+  "central_queue_head": "18697def695e9d5dc3dba5032aec06524620de0d",
+  "scope": "Independent semantic review of SYS-007 invalid-boundary behavior for the host/business reset route. Existing factory-reset service behavior is checked against the UI token/password/confirmation boundaries.",
+  "summary": {
+    "pairs": 1,
+    "missing": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-007.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_w24_recovery_queue_behavior_test.dart",
+        "selector": "factory reset clears the local device and changes its identity on the isolated file",
+        "line_range": [400, 427]
+      },
+      "source_reference": "lib/features/settings/settings_page_data_actions.dart#L136-L357",
+      "verification_logic": "The test directly invokes store.recovery.factoryResetLocalDevice, expects an authorization exception before authorization, then authorizes and runs one reset successfully. The indexed UI route gathers a reset-protection token, password and typed CONFIRM values before invoking that service. The test does not drive malformed/short/wrong token, wrong confirmation, invalid password, cancellation or corresponding UI/side-effect outcomes.",
+      "proposed_status": "MISSING",
+      "blocker": "Service authorization rejection is not the UI confirmation boundary; no invalid reset token/confirmation input is driven and checked on the owning route. Keep MISSING.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
