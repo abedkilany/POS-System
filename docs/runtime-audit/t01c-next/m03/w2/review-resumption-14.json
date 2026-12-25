@@ -1,0 +1,31 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "fc33b43",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-015.restart",
+    "status_at_source": "PARTIAL",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_sync_restart_test.dart",
+    "selector": "M03 successful Sync now state survives SQLite reopen",
+    "test_line": 18,
+    "assertions": [
+      72,
+      73,
+      90,
+      93,
+      94
+    ],
+    "source_reference": "lib/features/settings/settings_page_sync_operations.dart#L5-L54; lib/core/sync_unified/lan_sync_transport_adapter.dart#L351-L373",
+    "rationale": "A local fixture Host completes the real SettingsPage Sync now route with a successful empty pull. The test closes the fixture database, creates a fresh fixture on the same SQLite file, and queries the persisted device sync state independently; the LAN transport and timestamp survive. It claims this operation state only and does not infer durability for all pulled business entities.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-015.failure_atomicity",
+      "reason": "A successful pull and reopen do not inject or compare a failed push, partial apply, audit, or queue boundary."
+    }
+  ]
+}

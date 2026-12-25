@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-015-sync-now-restart-01",
+  "worker": "M03-W2",
+  "source_architect_head": "fc33b43",
+  "execution": "NOT_RUN",
+  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "requirements": [
+    {
+      "requirement_id": "SYS-015.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_sync_restart_test.dart",
+        "selector": "M03 successful Sync now state survives SQLite reopen",
+        "line": 18
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_operations.dart#L5-L54; lib/core/sync_unified/lan_sync_transport_adapter.dart#L351-L373",
+      "verification_logic": "The real SettingsPage Sync now action performs one successful client pull against an isolated local Host. The test unmounts the page, closes the fixture, reopens the same SQLite file with a fresh fixture, and independently reads the persisted host_authoritative_sync_device_state_v1 record, checking the LAN transport and timestamp. This covers restart survival for the device sync state produced by the operation.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
