@@ -131,6 +131,10 @@ void main() {
     );
     final rawSettings = LocalDatabaseService.getString(LanSyncSettings.storageKey);
     expect(rawSettings, isNotNull);
+    final physicalSettings = await fixture.database.customSelect(
+      "SELECT value FROM settings WHERE key = '${LanSyncSettings.storageKey}'",
+    ).getSingle();
+    expect(physicalSettings.read<String>('value'), rawSettings);
     final persisted = jsonDecode(rawSettings!) as Map<String, dynamic>;
     final persistedRegistry =
         persisted['hostRegistry'] as Map<String, dynamic>;
