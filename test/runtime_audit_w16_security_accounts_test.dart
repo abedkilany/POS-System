@@ -16,6 +16,7 @@ import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/store_bootstrap_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/sync_unified/sync_device_state.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/main.dart' as ventio_entry;
 import 'package:ventio/features/account/store_account_dashboard_page.dart';
@@ -118,6 +119,63 @@ void main() {
       } finally {
         await restarted.runtime.prepareForShutdown();
         restarted.dispose();
+      }
+    });
+
+    test('AUD-T01C-W16-SEC-001-CANDIDATE user-row abort exposes split bootstrap state', () async {
+      // Candidate: independently observe identity, transport, user rows, and session after a durable user-write abort.
+      await LocalDatabaseService.setString(BusinessSqliteStore.usersKey, '[]');
+      await store.runtime.refreshAfterDatabaseChange(BusinessSqliteStore.usersKey);
+      await store.security.logout();
+      expect(store.security.users, isEmpty);
+      expect(store.security.activeUser, isNull);
+
+      final database = SqliteMigrationManager.database!;
+      final rolesBefore = (await BusinessSqliteStore.readRoles(database))
+          .map((role) => jsonEncode(role.toJson()))
+          .toList();
+      await database.customStatement('''
+        CREATE TRIGGER w16_reject_initial_admin_insert
+        BEFORE INSERT ON app_users
+        WHEN NEW.username = 'sec001_atomic_owner'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W16 initial admin persistence failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          StoreBootstrapService.completeInitialAdminSetup(
+            store,
+            fullName: 'Atomic Bootstrap Owner',
+            username: 'sec001_atomic_owner',
+            password: 'AtomicBootstrapPass123',
+          ),
+          throwsA(anything),
+        );
+
+        final persistedIdentity = jsonDecode(
+          LocalDatabaseService.getString('app_identity_v1')!,
+        ) as Map<String, dynamic>;
+        expect(store.runtime.identity.deviceRole, DeviceRole.host);
+        expect(persistedIdentity['deviceRole'], DeviceRole.host.name);
+        final persistedTransport =
+            SyncDeviceStateStore.load(store.runtime.identity).activeTransport;
+        expect(persistedTransport, store.runtime.identity.activeSyncTransport);
+
+        expect(await BusinessSqliteStore.readUsers(database), isEmpty);
+        expect(
+          (await BusinessSqliteStore.readRoles(database))
+              .map((role) => jsonEncode(role.toJson()))
+              .toList(),
+          rolesBefore,
+        );
+        expect(store.security.users, isEmpty);
+        expect(store.security.activeUser, isNull);
+        expect(LocalDatabaseService.getString('active_user_v1'), '');
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS w16_reject_initial_admin_insert',
+        );
       }
     });
 
