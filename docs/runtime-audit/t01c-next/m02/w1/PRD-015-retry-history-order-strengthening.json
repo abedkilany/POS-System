@@ -1,0 +1,16 @@
+{
+  "worker": "M02-W1",
+  "requirement": "PRD-015.retry_idempotency",
+  "status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "witness_selector": "M02-W1 repeated bulk price request records each adjustment",
+  "changed_path": "test/runtime_audit_t01c_m02_w1_bulk_price_retry_test.dart",
+  "source_refs": [
+    "lib/data/app_store_pricing_costing.dart:344-345",
+    "lib/data/app_store_pricing_costing.dart:365-395",
+    "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:264-288",
+    "test/runtime_audit_t01c_m02_w1_bulk_price_retry_test.dart:35-83"
+  ],
+  "candidate_update": "The two same-intent bulk adjustments now have an explicit short separation, and the durable history entries are sorted by changedAt and asserted as ordered 10→12 followed by 12→14.4. This preserves the existing checks for separate batch IDs, final durable price and two history entries.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. The ordered history verifies the repeated-call arithmetic more precisely, but the public API generates a fresh time-derived batch ID and has no request identity. It still cannot determine whether the second call was an intentional second adjustment or a transport retry; no idempotency contract is claimed."
+}
