@@ -83,6 +83,46 @@ void main() {
       }
     });
 
+    test('AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen', () async {
+      // AUD-T01C-W16-SEC-001-RESTART: successful initial setup survives a fresh store.
+      await LocalDatabaseService.setString(BusinessSqliteStore.usersKey, '[]');
+      await store.runtime.refreshAfterDatabaseChange(BusinessSqliteStore.usersKey);
+      expect(store.security.users, isEmpty);
+
+      await StoreBootstrapService.completeInitialAdminSetup(
+        store,
+        fullName: 'First Bootstrap Owner',
+        username: 'first_bootstrap_owner',
+        password: 'FirstBootstrapPass123',
+      );
+      final created = store.security.users.single;
+      final identityAfterSetup = store.runtime.identity;
+      expect(created.username, 'first_bootstrap_owner');
+      expect(identityAfterSetup.deviceRole, DeviceRole.host);
+      expect(
+        (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+            .singleWhere((item) => item.id == created.id)
+            .passwordHash,
+        isNot('FirstBootstrapPass123'),
+      );
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      final restarted = AppStore();
+      try {
+        await restarted.runtime.initialize();
+        expect(restarted.runtime.identity, identityAfterSetup);
+        final persisted = restarted.security.users.single;
+        expect(persisted.id, created.id);
+        expect(persisted.username, 'first_bootstrap_owner');
+        expect(persisted.fullName, 'First Bootstrap Owner');
+        expect(await restarted.security.login('FIRST_BOOTSTRAP_OWNER', 'FirstBootstrapPass123'), isTrue);
+      } finally {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      }
+    });
+
     test('AUD-T01C-W16-SEC-002 invalid login boundaries preserve session', () async {
       // AUD-T01C-W16-SEC-002-INVALID: malformed credentials cannot switch sessions.
       final activeBefore = store.security.activeUser?.id;
@@ -786,7 +826,20 @@ void main() {
       await _reopenValidatedSqlite();
       await ventio_entry.main();
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.runAsync(() async {
+        final deadline = DateTime.now().add(const Duration(seconds: 5));
+        while (DateTime.now().isBefore(deadline)) {
+          final safeJson = LocalDatabaseService.getString(AccountAuthCache.key);
+          final token =
+              LocalDatabaseService.getSecureString('account_auth_account_token_v1');
+          if (safeJson != null &&
+              !safeJson.contains('main-restart-account-token') &&
+              token == 'main-restart-account-token') {
+            return;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+        }
+      });
 
       final safeJson =
           jsonDecode(LocalDatabaseService.getString(AccountAuthCache.key)!) as Map;

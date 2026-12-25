@@ -297,8 +297,8 @@
     {
       "requirement_id": "SEC-001.restart",
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
-      "selector": "AUD-T01C-W16-SEC-001 repeat bootstrap is rejected without writes",
-      "reason": "Rejects a second initial-admin setup, closes and reopens validated SQLite, initializes a fresh AppStore, and verifies the prior identity, full persisted user rows, and successful owner login are unchanged. Candidate execution remains NOT_RUN."
+      "selector": "AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen",
+      "reason": "Starts from an empty durable user list, completes initial administrator setup, closes/reopens validated SQLite, initializes a fresh AppStore, and verifies the created owner identity/user and successful normalized login survive. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "AUX-080.restart",
