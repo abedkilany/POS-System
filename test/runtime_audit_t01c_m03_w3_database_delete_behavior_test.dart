@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -82,6 +84,10 @@ void main() {
       m03UseWideView(tester);
       final fixture = await m03OpenWidgetFixture(tester);
       const key = 'store_profile_v5';
+      await LocalDatabaseService.setString(
+        key,
+        jsonEncode(fixture.store.storeProfile.toJson()),
+      );
       expect(fixture.store.storeProfile.name, 'M03 isolated store');
 
       await tester.pumpWidget(_databaseApp(fixture));
