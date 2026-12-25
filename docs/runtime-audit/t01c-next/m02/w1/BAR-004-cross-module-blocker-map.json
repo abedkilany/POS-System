@@ -9,7 +9,7 @@
     "current_status_counts": {
       "MISSING": 1
     },
-    "evidence_update": "Grouped static witness review: test/runtime_audit_security_barcode_test.dart:434-455 is source-string inspection only; no route is behaviorally driven. MISSING/NOT_RUN preserved.",
+    "evidence_update": "Added an unexecuted purchase quick-product route candidate that drives generation into the draft, selected product, and SQLite; paired with the existing product-editor route witness. No status change; Architect review is pending. NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -19,24 +19,28 @@
       "axis": "cross_module",
       "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_security_barcode_test.dart",
-        "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
-        "line": 434,
-        "line_start": 434,
-        "line_end": 455,
+        "test_path": "test/runtime_audit_t01c_m02_w1_purchase_barcode_cross_module_test.dart",
+        "selector": "AUD-T01C-M02-W1-BAR-004-X-01 purchase quick product barcode reaches selected product and SQLite",
+        "line": 16,
+        "line_start": 16,
+        "line_end": 115,
         "assertion_lines": [
-          434,
-          455
+          99,
+          106,
+          107,
+          112
         ]
       },
       "source_reference": [
+        "test/runtime_audit_t01c_m02_w1_purchase_barcode_cross_module_test.dart:16-115",
+        "test/runtime_audit_w10_barcode_test.dart:177-225",
         "lib/features/products/products_page_methods_03.dart:85-105",
         "lib/features/products/products_page_components_04.dart:15-32",
         "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217"
       ],
-      "verification_logic": "The test checks source strings in three separate files for a generator method, check-digit/used-value logic, and quick-purchase controller assignment. It invokes no generator and observes no value in a receiving product, unit draft, or purchase form.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No behavioral route assertion proves that a generated barcode reaches and persists in the intended product base/unit field or purchase draft. Keep MISSING pending receiver-state assertions for each route.",
+      "verification_logic": "The new unexecuted UI case opens the purchase dialog, uses its quick-product bottom sheet to generate a 13-digit barcode, saves that product, observes the selected product in the purchase draft, and reads the persisted product barcode from SQLite. Existing test/runtime_audit_w10_barcode_test.dart behaviorally drives the product editor and reads its saved SQLite barcode. Together these cases cover product and purchase receivers at source level; Architect must review the exact scope and lifecycle before disposition.",
+      "proposed_status": "MISSING_REVIEW_CANDIDATE",
+      "blocker": "Worker candidate only; execution is forbidden and remains NOT_RUN. Independent Architect review is required before any central ledger disposition.",
       "execution": "NOT_RUN"
     }
   ]
