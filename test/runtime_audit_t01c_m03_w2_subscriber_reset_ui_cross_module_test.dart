@@ -97,5 +97,9 @@ void main() {
       'accountId': 'm03-reset-flow-account',
       'reason': 'owner requested recovery',
     });
+    final cacheAfterReset = AccountAuthCache.load();
+    expect(cacheAfterReset?.accountId, 'm03-admin-reset-flow');
+    expect(cacheAfterReset?.adminToken, 'm03-reset-flow-token');
+    expect(cacheAfterReset?.mode, 'admin');
   });
 }
