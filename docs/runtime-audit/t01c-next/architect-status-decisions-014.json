@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-023.physical_reads_writes",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "e877995a6d085ac2db9c9cb619c350e0125a0bec",
+      "witness_revision": "e877995a6d085ac2db9c9cb619c350e0125a0bec",
+      "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_reset_ui_cross_module_test.dart",
+      "line": 13,
+      "selector": "AUX-023 reset code flows from admin action to operator dialog",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "REMOTE_RESET_WRITE_NOT_OBSERVABLE",
+      "reason": "The unrun UI witness captures the mocked POST and verifies the local AccountAuthCache values remain unchanged after the operator receives a reset code. This proves the local physical boundary only; the mocked control plane provides no durable remote reset-state readback or independent remote write assertion. Keep PARTIAL and open pending an observable remote postimage or a narrower documented scope; execution remains NOT_RUN.",
+      "source_sha256": "6a544c8ed26549725e9b24f495f366ee771190eafaa6609bfa6aa4f927e4db54"
+    }
+  ]
+}

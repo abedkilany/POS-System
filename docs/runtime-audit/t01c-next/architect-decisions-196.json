@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-007.concurrency",
+      "manager": "M03",
+      "manager_head": "885215eebe1d17e41ede4c2f7b29928b1b0a17bf",
+      "witness_revision": "885215eebe1d17e41ede4c2f7b29928b1b0a17bf",
+      "test_path": "test/runtime_audit_t01c_m03_w1_factory_reset_concurrency_test.dart",
+      "line": 11,
+      "end_line": 48,
+      "selector": "overlapping local factory resets settle on one empty standalone store",
+      "reason": "The witness overlaps two local factory-reset service calls against a seeded product, then independently verifies both callers complete, the in-memory and persisted product lists are empty, the resulting identity is standalone/localOnly, and the sync queue is empty. It certifies the scoped repeated local-reset outcome; execution remains NOT_RUN."
+    }
+  ]
+}

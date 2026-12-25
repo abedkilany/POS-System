@@ -132,3 +132,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current totals: 2,213 accepted and 1,215 open globally. M03 has 309 accepted and 327 open (247 missing, 68 partial, 12 blocked).
 - Latest worker heads: W1 `885215eebe1d17e41ede4c2f7b29928b1b0a17bf`; W2 `0279c809a759f3a1dc307417e64107fb48b8aacb`; W3 `db4f1a45cd20a0685825926e2cc87963d72dfc1d`. W1 has SYS-007 reset concurrency and SYS-005 recovery failures; W2 has SYS-003 restore permission and AUX-028 read-only evidence; W3 has local checkpoint/transfer replay splits and AUX-024 mapping.
 - All workers remain active. No tests, analyzer, build, app, or CI were run. All test statuses are `NOT_RUN`.
+
+## Active production checkpoint 11
+
+- Decision `architect-decisions-196.json` accepts the overlapping local factory-reset witness. Decision `architect-decisions-197.json` accepts AUX-006 retry on the same durable conversation/turn IDs. Decision `architect-decisions-198.json` accepts AUX-024's blank-Host invalid boundary through the shared `_runClientSync` route. AUX-006.concurrency was already accepted and was not recounted.
+- Status decision `architect-status-decisions-014.json` keeps AUX-023.physical_reads_writes PARTIAL: the UI and local account-auth cache are observable, while remote reset persistence is not observable through the mocked endpoint.
+- Current counts: 2,216 accepted and 1,212 open globally; M03 has 312 accepted and 324 open (244 missing, 68 partial, 12 blocked). Tests remain `NOT_RUN`.
+- W1 candidates now include AUX-051 PDF export reopen and SYS-007 factory reset concurrency; W2 added AUX-023 UI concurrency and SYS-003 backup permission; W3 mapped AUX-024 invalid-host and added a local transfer failure split. Current fetched heads are listed below after fetch.

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-024.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "069bbd6825487381aaeb48c459a36ce530ebde84",
+      "witness_revision": "069bbd6825487381aaeb48c459a36ce530ebde84",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_blank_host_boundary_test.dart",
+      "line": 13,
+      "end_line": 74,
+      "selector": "M03 automatic LAN sync leaves a pending change untouched with blank Host",
+      "reason": "The actual automatic controller is started with auto-sync enabled but a whitespace Host. The witness compares durable queue JSON and attempts before/after and verifies the pending identity change remains untouched in memory and SQLite; no Host endpoint is contacted. It certifies this invalid configuration guard at _runClientSync; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-006.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "e3c0e0ef5f52fa7934c1faadff93316f2deeb8f6",
+      "witness_revision": "e3c0e0ef5f52fa7934c1faadff93316f2deeb8f6",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_exchange_retry_test.dart",
+      "line": 10,
+      "end_line": 54,
+      "selector": "replaying a failed assistant exchange retry reuses its durable row",
+      "reason": "The witness creates and fails one durable assistant exchange, calls retryExchange twice with the same exchange ID, and independently queries SQLite to verify one conversation row and one turn row remain with the same IDs and pending status. It certifies replay reuse of the existing exchange row; execution remains NOT_RUN."
+    }
+  ]
+}

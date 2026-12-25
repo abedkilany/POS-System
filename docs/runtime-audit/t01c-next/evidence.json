@@ -48413,6 +48413,51 @@
       "line": 13,
       "end_line": 112,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "885215eebe1d17e41ede4c2f7b29928b1b0a17bf",
+      "requirement_id": "SYS-007.concurrency",
+      "witness_ref": "885215eebe1d17e41ede4c2f7b29928b1b0a17bf",
+      "test_path": "test/runtime_audit_t01c_m03_w1_factory_reset_concurrency_test.dart",
+      "selector": "overlapping local factory resets settle on one empty standalone store",
+      "reason": "The witness overlaps two local factory-reset service calls against a seeded product, then independently verifies both callers complete, the in-memory and persisted product lists are empty, the resulting identity is standalone/localOnly, and the sync queue is empty. It certifies the scoped repeated local-reset outcome; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 48,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e3c0e0ef5f52fa7934c1faadff93316f2deeb8f6",
+      "requirement_id": "AUX-006.retry_idempotency",
+      "witness_ref": "e3c0e0ef5f52fa7934c1faadff93316f2deeb8f6",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_exchange_retry_test.dart",
+      "selector": "replaying a failed assistant exchange retry reuses its durable row",
+      "reason": "The witness creates and fails one durable assistant exchange, calls retryExchange twice with the same exchange ID, and independently queries SQLite to verify one conversation row and one turn row remain with the same IDs and pending status. It certifies replay reuse of the existing exchange row; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 54,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "069bbd6825487381aaeb48c459a36ce530ebde84",
+      "requirement_id": "AUX-024.invalid_boundary",
+      "witness_ref": "069bbd6825487381aaeb48c459a36ce530ebde84",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_blank_host_boundary_test.dart",
+      "selector": "M03 automatic LAN sync leaves a pending change untouched with blank Host",
+      "reason": "The actual automatic controller is started with auto-sync enabled but a whitespace Host. The witness compares durable queue JSON and attempts before/after and verifies the pending identity change remains untouched in memory and SQLite; no Host endpoint is contacted. It certifies this invalid configuration guard at _runClientSync; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 74,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83356,6 +83401,63 @@
         "end_line": 112,
         "execution": "NOT_RUN"
       }
+    },
+    "SYS-007.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness overlaps two local factory-reset service calls against a seeded product, then independently verifies both callers complete, the in-memory and persisted product lists are empty, the resulting identity is standalone/localOnly, and the sync queue is empty. It certifies the scoped repeated local-reset outcome; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "885215eebe1d17e41ede4c2f7b29928b1b0a17bf",
+        "requirement_id": "SYS-007.concurrency",
+        "witness_ref": "885215eebe1d17e41ede4c2f7b29928b1b0a17bf",
+        "test_path": "test/runtime_audit_t01c_m03_w1_factory_reset_concurrency_test.dart",
+        "selector": "overlapping local factory resets settle on one empty standalone store",
+        "reason": "The witness overlaps two local factory-reset service calls against a seeded product, then independently verifies both callers complete, the in-memory and persisted product lists are empty, the resulting identity is standalone/localOnly, and the sync queue is empty. It certifies the scoped repeated local-reset outcome; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 48,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-006.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates and fails one durable assistant exchange, calls retryExchange twice with the same exchange ID, and independently queries SQLite to verify one conversation row and one turn row remain with the same IDs and pending status. It certifies replay reuse of the existing exchange row; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e3c0e0ef5f52fa7934c1faadff93316f2deeb8f6",
+        "requirement_id": "AUX-006.retry_idempotency",
+        "witness_ref": "e3c0e0ef5f52fa7934c1faadff93316f2deeb8f6",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_exchange_retry_test.dart",
+        "selector": "replaying a failed assistant exchange retry reuses its durable row",
+        "reason": "The witness creates and fails one durable assistant exchange, calls retryExchange twice with the same exchange ID, and independently queries SQLite to verify one conversation row and one turn row remain with the same IDs and pending status. It certifies replay reuse of the existing exchange row; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 54,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-024.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual automatic controller is started with auto-sync enabled but a whitespace Host. The witness compares durable queue JSON and attempts before/after and verifies the pending identity change remains untouched in memory and SQLite; no Host endpoint is contacted. It certifies this invalid configuration guard at _runClientSync; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "069bbd6825487381aaeb48c459a36ce530ebde84",
+        "requirement_id": "AUX-024.invalid_boundary",
+        "witness_ref": "069bbd6825487381aaeb48c459a36ce530ebde84",
+        "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_blank_host_boundary_test.dart",
+        "selector": "M03 automatic LAN sync leaves a pending change untouched with blank Host",
+        "reason": "The actual automatic controller is started with auto-sync enabled but a whitespace Host. The witness compares durable queue JSON and attempts before/after and verifies the pending identity change remains untouched in memory and SQLite; no Host endpoint is contacted. It certifies this invalid configuration guard at _runClientSync; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 74,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -86759,6 +86861,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "a3dc84f417e9bc3ad5116937d699f701dd2950ad89e23dfc4e5b436e556ea3b9"
+      }
+    },
+    {
+      "requirement_id": "AUX-023.physical_reads_writes",
+      "status": "PARTIAL",
+      "reason_code": "REMOTE_RESET_WRITE_NOT_OBSERVABLE",
+      "reason": "The unrun UI witness captures the mocked POST and verifies the local AccountAuthCache values remain unchanged after the operator receives a reset code. This proves the local physical boundary only; the mocked control plane provides no durable remote reset-state readback or independent remote write assertion. Keep PARTIAL and open pending an observable remote postimage or a narrower documented scope; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e877995a6d085ac2db9c9cb619c350e0125a0bec",
+        "requirement_id": "AUX-023.physical_reads_writes",
+        "witness_ref": "e877995a6d085ac2db9c9cb619c350e0125a0bec",
+        "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_reset_ui_cross_module_test.dart",
+        "line": 13,
+        "selector": "AUX-023 reset code flows from admin action to operator dialog",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "6a544c8ed26549725e9b24f495f366ee771190eafaa6609bfa6aa4f927e4db54"
       }
     }
   ]
