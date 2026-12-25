@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-017.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "c9101c83313050e15b5c30d36fa193c8dc9d219a",
+      "witness_revision": "c9101c83313050e15b5c30d36fa193c8dc9d219a",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 261,
+      "end_line": 479,
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The owning purchase dialog performs add/edit/remove operations while the draft is unsaved; direct SQLite queries verify no purchase or purchase-item rows exist before save. After saving a 2×6 line, a direct query verifies the persisted quantity and unit cost. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

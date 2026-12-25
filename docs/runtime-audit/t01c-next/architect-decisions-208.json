@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-012.concurrency",
+      "manager": "M01",
+      "manager_head": "d388cd3c26cd0e1c9f406c4cd2ff854f948b9e30",
+      "witness_revision": "d388cd3c26cd0e1c9f406c4cd2ff854f948b9e30",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+      "line": 115,
+      "end_line": 257,
+      "selector": "AUD-T01C-M01-W3-CSH012-CONCURRENCY",
+      "reason": "The selected customer ledger receipt action dispatches two PDF layouts concurrently behind a barrier. Both outputs complete after release; independent SQLite reads confirm the customer still has exactly one posted receipt voucher for 7.50. The witness makes no PDF content claim. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

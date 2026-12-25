@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-011.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "e1189e1bba95127f3dff9793989d37c6b87e9e15",
+      "witness_revision": "e1189e1bba95127f3dff9793989d37c6b87e9e15",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_shift_report_print_test.dart",
+      "line": 102,
+      "end_line": 137,
+      "selector": "empty cash shift report still dispatches a valid summary PDF",
+      "reason": "A PrintingPlatform observer receives exactly one print dispatch for a closed shift with an empty movement list, the expected shift document name, and the actual PDF bytes supplied by the layout callback. The witness checks the artifact signature and nontrivial size without making semantic claims about opaque PDF contents. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-079.normal",
+      "manager": "M01",
+      "manager_head": "c9949e399335dc4479c4e068719da169ec35f45d",
+      "witness_revision": "c9949e399335dc4479c4e068719da169ec35f45d",
+      "test_path": "test/runtime_audit_t01c_m01_w3_dashboard_snapshot_test.dart",
+      "line": 17,
+      "end_line": 65,
+      "selector": "dashboard snapshot reflects a posted sale and persists the same summary",
+      "reason": "The witness creates a paid 20.00 sale, builds the dashboard snapshot for the sale date, and asserts a 20.00 today-sales total and one invoice. It independently reads the paid sale and persisted snapshot summary from SQLite and checks the same total/count. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

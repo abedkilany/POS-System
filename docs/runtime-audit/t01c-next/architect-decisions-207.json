@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-019.cross_module",
+      "manager": "M01",
+      "manager_head": "da9cd2d6ce1bd98dc71955fbaf01d31d7f69c6a1",
+      "witness_revision": "da9cd2d6ce1bd98dc71955fbaf01d31d7f69c6a1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart",
+      "line": 13,
+      "end_line": 136,
+      "selector": "AUD-T01C-M01-W2-ACC019-REVERSAL all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+      "reason": "The all-assets depreciation operation creates schedule rows linked to a posted general-ledger journal. Independent SQLite queries verify the exact schedule-to-journal link and two balanced ledger lines whose debit and credit each equal the fixture-derived schedule amount. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

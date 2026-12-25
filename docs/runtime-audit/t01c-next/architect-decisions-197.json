@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-011.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "bbcc117a7971d734c1d680bcf0720a69a2ade7b1",
+      "witness_revision": "bbcc117a7971d734c1d680bcf0720a69a2ade7b1",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 327,
+      "end_line": 363,
+      "selector": "shift report PDF summary and detail outputs follow requested mode",
+      "reason": "The witness supplies an empty movement list to both detailed and summary shift-report builders and asserts each boundary case still returns a nontrivial PDF with the required signature. It does not claim semantic contents of opaque PDF bytes. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

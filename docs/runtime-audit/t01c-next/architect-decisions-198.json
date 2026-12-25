@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SUP-005.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "7ce1617c715a8ac244ffe936fc5aec0efc5bd3a3",
+      "witness_revision": "7ce1617c715a8ac244ffe936fc5aec0efc5bd3a3",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart",
+      "line": 33,
+      "end_line": 178,
+      "selector": "supplier subledger recomputes the due balance after a partial payment",
+      "reason": "The witness creates a credit purchase and directly reads its persisted supplier/status and purchase_items count and total, posts a 19.00 payment, independently reads the posted payment voucher, then opens the supplier subledger and ledger sheet to verify the 35.00 remainder, 19.00 transaction, and exact reference. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SUP-005.normal",
+      "manager": "M01",
+      "manager_head": "7ce1617c715a8ac244ffe936fc5aec0efc5bd3a3",
+      "witness_revision": "7ce1617c715a8ac244ffe936fc5aec0efc5bd3a3",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart",
+      "line": 33,
+      "end_line": 178,
+      "selector": "supplier subledger recomputes the due balance after a partial payment",
+      "reason": "The owning Suppliers route opens the exact supplier account ledger after a credit purchase and partial settlement; the rendered ledger shows the 35.00 current balance and the posted payment reference with its 19.00 amount. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

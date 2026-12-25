@@ -389,3 +389,10 @@ Continue active production: review saved unapproved worker candidates first; kee
 After decision 206, static ledger totals are 2,286 accepted, 560 partial, 537 missing and 45 blocked (1,142 open of 3,428); 298 historical cells remain. M01 has 314 open by lane: W1 32, W2 135, W3 147. All execution remains `NOT_RUN`. The architect reviewed and reconciled saved EXP-014/017 evidence plus `AUX-029.concurrency`, `DLV-004.concurrency`, `ACC-019.sync`, and `CUS-006.invalid_boundary`.
 
 Workers are active on isolated worktrees; assigned model/effort is `gpt-6-luna` / `high`. Latest refs at the last check: W1 `5ba83da695f58ac02da1f79ecb324031d2fa3826`, W2 `da9cd2d6` (verify full hash), W3 `0931fe15f002322f13580c6da5c10aeab2ea94ed`. Continue reviewing saved candidates and assign fresh owned MISSING/PARTIAL bundles, avoiding accepted keys. Keep all states `NOT_RUN`; run only ledger/diff structural checks. No tests/analyzer/build/app/actions, application-code edits, or central merge. Commits include `[skip ci]`.
+
+
+## M01 active checkpoint — 2026-12-25 21:50 UTC
+
+Decisions 207–208 accepted `ACC-019.cross_module` and `CSH-012.concurrency`. Current totals: 2,288 accepted statically, 559 partial, 536 missing, 45 blocked; 1,140 open; 298 historical cells. M01 has 312 open by lane: W1 32, W2 134, W3 146. All execution remains `NOT_RUN`.
+
+Worker heads at the latest check: W1 `5ba83da695f58ac02da1f79ecb324031d2fa3826`, W2 `da9cd2d6ce1bd98dc71955fbaf01d31d7f69c6a1`, W3 `d388cd3c26cd0e1c9f406c4cd2ff854f948b9e30`; assigned model/effort is `gpt-6-luna` / `high`. Keep the three lanes active, review deliveries alongside production, and assign the next truly open owned bundle at task completion. Use structural checks only; no tests/analyzer/build/app/actions, no app edits, no central merge, and every commit gets `[skip ci]`.

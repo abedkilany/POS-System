@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-017.restart",
+      "manager": "M01",
+      "manager_head": "b9c03198f485c9f59fe885f7ab7fb60fdc0970d0",
+      "witness_revision": "b9c03198f485c9f59fe885f7ab7fb60fdc0970d0",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 832,
+      "end_line": 935,
+      "selector": "unsaved purchase line operations do not survive AppStore restart",
+      "reason": "The owning purchase dialog adds, edits, and removes an unsaved draft line, then shuts down the first store and reopens the file-backed SQLite database through a fresh AppStore. The reopened page shows no purchases, independent queries find no purchase or item rows, and inventory remains unchanged. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-017.normal",
+      "manager": "M01",
+      "manager_head": "b9c03198f485c9f59fe885f7ab7fb60fdc0970d0",
+      "witness_revision": "b9c03198f485c9f59fe885f7ab7fb60fdc0970d0",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 261,
+      "end_line": 480,
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The owning purchase dialog exercises add, edit, and remove actions and saves a draft line. The witness independently reads the exact product ID, quantity, and unit cost from SQLite, checks a single item row, and reconciles the persisted 2×6 subtotal to 12.00 and the saved purchase subtotal. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

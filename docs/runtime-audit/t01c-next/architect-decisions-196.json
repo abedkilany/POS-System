@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-012.reversal",
+      "manager": "M01",
+      "manager_head": "f2d49c9c9522514de23081434eca6d1627b7ac02",
+      "witness_revision": "f2d49c9c9522514de23081434eca6d1627b7ac02",
+      "test_path": "test/runtime_audit_cash_reversal_reconciliation_test.dart",
+      "line": 131,
+      "end_line": 301,
+      "selector": "generic supplier return refund reversal refuses or restores every balance",
+      "reason": "The witness reverses a persisted supplier return refund through CashReversalService, verifies one opposite cash-ledger movement linked by reversal_of_id, confirms the original refund journal is reversed and the new journal is balanced with equal/opposite lines, preserves the original row and allocations, restores entitlement and balances, and makes a second reversal a no-op. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-017.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "4dc32c87ffac983da090cd596a033e3bbe8227c4",
+      "witness_revision": "4dc32c87ffac983da090cd596a033e3bbe8227c4",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 261,
+      "end_line": 479,
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The owning purchase dialog rejects a zero-quantity add with no line or persisted row and zero total, then rejects a zero-quantity edit while preserving the existing 2×6 line and visible 12 total. This exercises both invalid boundaries and their state invariants. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-017.calculation",
+      "manager": "M01",
+      "manager_head": "4dc32c87ffac983da090cd596a033e3bbe8227c4",
+      "witness_revision": "4dc32c87ffac983da090cd596a033e3bbe8227c4",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 261,
+      "end_line": 479,
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The test saves a 2×6 draft purchase line, independently reads quantity and unit cost from SQLite, computes the persisted subtotal as 12, and asserts the purchase subtotal is also 12. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

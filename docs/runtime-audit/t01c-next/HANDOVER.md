@@ -434,3 +434,12 @@ Published worker heads last checked: W1 `5ba83da695f58ac02da1f79ecb324031d2fa382
 Technical blockers remain opaque PDF semantics, retry operations without a durable replay identity, stale concurrent writes, and state left in memory after rejected SQLite writes; resolving those requires application changes. Continue active production, review saved candidates, then assign the next owned open bundle to every finished worker. No tests, Analyzer, Build, application, or Actions; no app edits or central merge.
 
 **Continuation:** after publishing this checkpoint, resume at the updated architect branch HEAD. Recheck remote/local worker refs before importing any witness, then continue architect reviews and work allocation.
+
+
+## M01 active checkpoint — 2026-12-25 21:50 UTC
+
+Since decision 206, the architect accepted `ACC-019.cross_module` from W2 and `CSH-012.concurrency` from W3 (decisions 207–208). Ledger totals: 2,288 `ACCEPTED_NOT_RUN`, 559 `PARTIAL`, 536 `MISSING`, 45 `BLOCKED`, 1,140 open, and 298 historical cells. M01 has 312 open: W1 32 (19 missing, 7 partial, 6 blocked), W2 134 (17 missing, 111 partial, 6 blocked), W3 146 (43 missing, 101 partial, 2 blocked). All execution remains `NOT_RUN`.
+
+Latest verified worker refs: W1 `5ba83da695f58ac02da1f79ecb324031d2fa3826`, W2 `da9cd2d6ce1bd98dc71955fbaf01d31d7f69c6a1`, W3 `d388cd3c26cd0e1c9f406c4cd2ff854f948b9e30`. The assigned model/effort for all three is `gpt-6-luna` / `high`. W3 withdrew duplicate references to already accepted `DLV-004.concurrency` and `SUP-004.calculation`; W2 continues with another W2-owned open bundle.
+
+Next: publish the pending architect decisions and ledger update, then continue reviewing new worker candidates while all workers produce from their independent lanes. Keep PDF-content claims open without semantic output access; other actual blockers remain missing replay identity, stale concurrent writes, and in-memory state after rejected SQLite writes. No tests, Analyzer, Build, app, or Actions; no application edits or central merge.
