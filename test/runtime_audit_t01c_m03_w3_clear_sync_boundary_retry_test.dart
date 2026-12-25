@@ -8,7 +8,9 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
 import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/app_identity.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -50,6 +52,57 @@ Future<M03Fixture> _pendingIdentityFixture({File? file}) async {
 }
 
 void main() {
+  testWidgets(
+    'M03 sync-view-only actor cannot start the Settings clear-pending action',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = (await tester.runAsync(_pendingIdentityFixture))!;
+      await fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm03-w3-clear-sync-viewer',
+          fullName: 'M03 clear sync viewer',
+          username: 'm03-w3-clear-sync-viewer',
+          passwordHash: '',
+          roleId: 'm03-w3-clear-sync-viewer',
+        ),
+        currentRole: 'm03-w3-clear-sync-viewer',
+        permissions: const <String>{
+          AppPermission.settingsView,
+          AppPermission.syncView,
+        },
+        rememberLogin: false,
+      );
+      final before = await _syncStateRows(fixture);
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+
+      await tester.pumpWidget(
+        m03App(SettingsPage(
+          store: fixture.store,
+          onLocaleChanged: (_) {},
+          onThemeModeChanged: (_) {},
+          themeMode: ThemeMode.light,
+        )),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('sync')));
+      await tester.pumpAndSettle();
+
+      final clearAction =
+          find.widgetWithText(OutlinedButton, tr.text('clear_invalid_pending'));
+      expect(clearAction, findsOneWidget);
+      expect(tester.widget<OutlinedButton>(clearAction).onPressed, isNull);
+      await tester.tap(clearAction, warnIfMissed: false);
+      await tester.pumpAndSettle();
+
+      expect(find.text(tr.text('clear_sync_settings_pending')), findsNothing);
+      expect(await _syncStateRows(fixture), before);
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.security.hasPermission(AppPermission.syncManage),
+          isFalse);
+    },
+  );
+
   testWidgets(
     'M03 Settings clear action updates persisted sync changes and queue',
     (tester) async {
