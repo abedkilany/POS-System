@@ -175,3 +175,6 @@ audit/t01c/next/m02/w1,3d6e2086bb9dca696b0be128133e21e407ab9ae2,current-next,M02
 audit/t01c/next/m02-w3,d25db9a7bd7ecc95629d13ef17f1454a1843933a,current-next,M02-W3 continuation worker,remote verified; SET-018 barcode feedback consumer gap review
 
 audit/t01c/next/m02/w1,a9ab642316b814ecce72f8ebec0b6c14c7057bfe,current-next,M02-W1 continuation worker,remote verified; SET-006 durable failure candidate retained PARTIAL
+
+audit/t01c/next/m02/w1,d8aaa6e028f04d3872469dfe1cb857d14f73a22d,current-next,M02-W1 continuation worker,remote verified; SET-020 failure scope review
+audit/t01c/next/m02-w3,9720a6e5659d59f9c75032062b7ed4ab212c18c9,current-next,M02-W3 continuation worker,remote verified; SEC-012 remote/local failure gap review

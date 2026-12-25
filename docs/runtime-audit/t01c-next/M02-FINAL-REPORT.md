@@ -188,3 +188,10 @@ W3 added `SET-008.concurrency`, keeping it PARTIAL/NOT_RUN because concurrent fu
 
 
 W1 reviewed `SET-006.failure_atomicity` after its durable-row assertions were strengthened. The candidate still uses the shared `updateStoreProfile` route rather than the exact Settings UI action and reads cached sync changes rather than durable queue rows, so it remains PARTIAL/NOT_RUN. Latest W1 head verified: `a9ab642316b814ecce72f8ebec0b6c14c7057bfe`. Counts unchanged.
+
+
+## M02 continuation — 2026-12-25 18:30 UTC
+
+W1 reviewed `SET-020.failure_atomicity`; despite a branch replacement assertion, the shared failure witness does not drive the indexed organization UI or inspect durable sync rows, so it remains PARTIAL/NOT_RUN. W3 reviewed `SEC-012.failure_atomicity`: remote password success and local owner persistence are separate, while current tests cover success only; no injected local failure/recovery witness exists, so the row remains PARTIAL/NOT_RUN with required observations documented.
+
+Counts remain M02 436 accepted / 208 open, repository 2,231 accepted / 1,197 open. Latest worker heads verified: W1 `d8aaa6e028f04d3872469dfe1cb857d14f73a22d`, W2 `78903cd7f736b7d137a0904b879995cf002bc02c`, W3 `9720a6e5659d59f9c75032062b7ed4ab212c18c9`.
