@@ -509,6 +509,12 @@
       "test_path": "test/runtime_audit_stock_settings_test.dart",
       "selector": "Repeated selection keeps Unified Batch and costing history count stable",
       "reason": "Repeats the same Batch method selection and checks active method plus in-memory and directly queried costing_method_history cardinality remain unchanged. This supports same-method replay idempotency for the SQLite test-store owner path; candidate remains PARTIAL/NOT_RUN pending independent review and broader side-effect scope."
+    },
+    {
+      "requirement_id": "PRD-024.concurrency",
+      "test_path": "",
+      "selector": "Source review: quick-product-pages scalar has no deterministic interleaving seam",
+      "reason": "The owner performs a staleable read/transform followed by one awaited scalar save, while the static persistence service exposes no injected barrier, revision check, or lock. This is a source-grounded technical blocker only; no overlapping operation was executed and no race outcome is claimed."
     }
   ]
 }
