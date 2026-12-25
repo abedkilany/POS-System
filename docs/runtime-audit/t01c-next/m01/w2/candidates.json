@@ -439,5 +439,26 @@
     "test_path": "test/cash_phase6_test_registration_01.dart",
     "selector": "expected cash is opening balance plus current-session Cash Ledger only",
     "reason": "The test captures the successful withdrawal result identity and directly queries SQLite cash_ledger_transactions by reference_id, asserting the persisted direction is out and amount is USD 5. This is an independent physical read of the withdrawal write; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-014.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "period close records the closer and master data rejects unsupported tables",
+    "reason": "The test creates an ordered accounting period, calls closeAccountingPeriod with the exact period ID, then observes status=closed and closed_by=W03-reviewer. This is a successful close on the owner accounting service; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-014.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "period close records the closer and master data rejects unsupported tables",
+    "reason": "After closeAccountingPeriod, the witness directly selects status and closed_by from SQLite accounting_periods by the exact period ID and asserts closed/W03-reviewer. This independently reads the persisted close result; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-014.cross_module",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "closed period blocks reversal without changing the original journal",
+    "reason": "The witness closes an accounting period that covers a posted manual journal, then attempts the journal reversal and observes StateError. Direct reads confirm the original journal remains posted with no reversed_by link and no reversal entry exists. This checks the downstream accounting-journal effect of the close; execution remains NOT_RUN."
   }
 ]
