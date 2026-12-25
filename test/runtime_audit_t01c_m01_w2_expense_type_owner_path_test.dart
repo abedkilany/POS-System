@@ -108,6 +108,48 @@ void main() {
             .map((item) => item['en']),
         isNot(contains('Rent')),
       );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final reopenedStore = await support.readyPhase5SqliteStore();
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: ExpensesPage(store: reopenedStore)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedTranslations =
+          AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      await tester.tap(find.widgetWithText(
+        FilledButton,
+        reopenedTranslations.text('add_expense'),
+      ));
+      await tester.pumpAndSettle();
+      final reopenedCategory = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText ==
+                reopenedTranslations.text('expense_category'),
+      );
+      await tester.tap(reopenedCategory);
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Office').last);
+      await tester.pumpAndSettle();
+      final reopenedType = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText ==
+                reopenedTranslations.text('expense_type'),
+      );
+      final reopenedTypeItems =
+          tester.widget<DropdownButtonFormField<String>>(reopenedType).items;
+      expect(reopenedTypeItems?.map((item) => item.value), contains('Rent W2'));
     },
   );
 
