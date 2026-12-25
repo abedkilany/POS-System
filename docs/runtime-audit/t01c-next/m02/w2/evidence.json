@@ -383,6 +383,12 @@
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "Authorized transfer history UI displays persisted order number and warehouse endpoints",
       "reason": "After creating a transfer order and directly checking its durable identity and item payload, the test opens the authorized WarehouseTransferPage and expands Recent transfer orders. It asserts the exact order number and source/destination warehouse names are displayed. This is the normal inventory history route result; candidate remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "INV-022.permissions",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "Restricted actor is denied transfer history; authorized manager sees the persisted order",
+      "reason": "The test creates a durable transfer order, then applies a session with no warehouse-management permission and opens the exact transfer history page. It asserts the explicit denial message and that the persisted order number is not visible. After switching to an actor with inventoryWarehousesManage, it opens Recent transfer orders and asserts the exact order number and warehouse endpoints. This is scoped to the history page gate; candidate remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
