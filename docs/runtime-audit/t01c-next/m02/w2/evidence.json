@@ -641,6 +641,12 @@
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "injected store-profile persistence failure leaves cache ahead of durable profile",
       "reason": "The corrected failure witness checks the attempted 93,000 exchange rate in cache/event/pending payloads while durable settings and mirror stay at preimages; reload restores the old profile. Split-failure evidence only; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-022.failure_atomicity",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "injected store-profile persistence failure leaves cache ahead of durable profile",
+      "reason": "The corrected failure witness checks attempted defaultSaleInvoiceCurrency=LBP in cache/event/pending payloads while durable profile rows remain at preimages and reload returns to the old profile. Split-failure evidence only; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
