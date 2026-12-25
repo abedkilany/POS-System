@@ -1244,6 +1244,18 @@
         "lib/models/store_profile_split_02.dart:634-668",
         "test/runtime_audit_w14_store_currency_test.dart:639-659"
       ]
+    },
+    {
+      "requirement_id": "SET-008.invalid_boundary",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-008-I-01 invalid persisted profile values fall back safely",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test supplies an empty documentNumbering map to StoreProfile.fromJson and asserts the decoded invoicePrefix falls back to INV-. This witnesses the missing-field/default boundary for persisted document numbering. Other malformed prefix values, duplicate policy variants, the SettingsPage editor, and downstream number generation are not covered by this assertion and remain open. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/models/store_profile_split_02.dart:495-563",
+        "test/runtime_audit_w14_store_currency_test.dart:603-636"
+      ]
     }
   ]
 }
