@@ -1139,6 +1139,17 @@
         "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
         "test/runtime_audit_product_catalog_test.dart:367-483"
       ]
+    },
+    {
+      "requirement_id": "INV-014.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The existing count-line test exercises repeated/concurrent reset success, but injects no persistence failure. resetInventoryCountLine replaces the in-memory session with a reset line and calls _rememberSqliteDirtyBusinessRow before awaiting _saveDirty; there is no rollback around the awaited save. A failed SQLite write can leave the application-visible line reset while the persisted count session remains counted, with a dirty recovery row also staged. Keep the axis open pending a trigger failure at inventory_counts persistence and independent checks of in-memory line, durable line and dirty recovery behavior.",
+      "source_references": [
+        "lib/data/app_store_inventory.dart:113-148",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:50-59",
+        "test/runtime_audit_w12_counts_transfers_test.dart:224-325"
+      ]
     }
   ],
   "candidates": [
