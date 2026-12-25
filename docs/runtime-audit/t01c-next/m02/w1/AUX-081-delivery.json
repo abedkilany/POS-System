@@ -34,11 +34,11 @@
       "source_reference": [
         "lib/data/app_store_manufacturing_completion.dart:138-163",
         "lib/data/app_store_manufacturing_completion.dart:592-605",
-        "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart:288-331"
+        "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart:290-333"
       ],
-      "verification_logic": "After the injected failure path, two overlapping successful finish calls run; independent SQLite reads verify repaired input unit_cost=2, one batch-revaluation journal, expected raw/finished stock, and exactly one sync_events row with entity_type=manufacturing_order, matching entity_id, operation=complete (test lines 288-318). A replay keeps the order completed and revaluation count at one (319-331). Source records stock_movement and manufacturing_order complete sync changes at 592-605. It does not assert serialized zero-cost-repair details in the payload or any downstream receiver/ACK.",
+      "verification_logic": "After the injected failure path, two overlapping successful finish calls run; independent SQLite reads verify repaired input unit_cost=2, one batch-revaluation journal, expected raw/finished stock, and exactly one sync_events row with entity_type=manufacturing_order, matching entity_id, operation=complete. The test decodes payload_json and compares it with toJson() from the completed order returned by the owning operation. A replay keeps the order completed and revaluation count at one. Source records stock_movement and manufacturing_order complete sync changes at 592-605. It still does not assert any downstream receiver/ACK.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Keep PARTIAL: row count and operation identity prove an event was recorded, but not its repair/revaluation payload or downstream synchronization behavior.",
+      "blocker": "Keep PARTIAL: the exact manufacturing-order payload is now compared with the completed operation result, but no receiving application state or ACK is asserted.",
       "execution": "NOT_RUN"
     }
   ]
