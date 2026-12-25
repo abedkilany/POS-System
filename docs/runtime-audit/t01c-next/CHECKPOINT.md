@@ -408,3 +408,10 @@ Verified worker refs: W1 `73bdd34bd75a1414a7ac66051e619b9b528fb3ff`, W2 `3e96e6e
 ## M01 active checkpoint — 2026-12-25 21:56 UTC
 
 Architect decisions 210–215 are locally reconciled. Totals: 2,295 accepted, 556 partial, 532 missing, 45 blocked; 1,133 open and 298 historical cells. M01 open: W1 30, W2 130, W3 145. All execution remains `NOT_RUN`. Latest verified worker refs: W1 `86d3f5e6e7e1456bce2aac2952e5d9f770d3f005`, W2 `ec98383af8582cf061e15c5ab7128cc943b4a586`, W3 `abc2bd2bf607462f7bef22005253378171180b59`; assigned model/effort for each is `gpt-6-luna` / `high`. Continue all three lanes, structurally review and publish accepted witnesses, reconcile duplicates/gap characterizations, and assign the next open owned bundle to each worker. No tests/analyzer/build/app/actions, application edits, or central merge.
+
+
+## M01 active checkpoint — 2026-12-25 22:06 UTC
+
+Decision 216 accepted `PUR-004.permissions`; decision 217 accepted `AUX-062.restart`. Ledger: 2,297 accepted, 555 partial, 531 missing, 45 blocked; 1,131 open, 298 historical cells. M01 open by lane: W1 30, W2 129, W3 144. Every execution field is `NOT_RUN`.
+
+Latest verified worker refs: W1 `4d3c170ce43e8a494184ef130fce1c338cba341a`, W2 `677e698fca7b0b6bc978ec09b6b2c47d9f52bb73`, W3 `198019e98d1fc1a704173fe3b5c5a8a2eb650e39`; assigned model/effort `gpt-6-luna` / `high`. Continue all three independent lanes, check central requirements before every batch, and reconcile duplicate evidence without redoing accepted work. Structural checks only; no tests/analyzer/build/app/actions, app code edits, or central merge; commits use `[skip ci]`.

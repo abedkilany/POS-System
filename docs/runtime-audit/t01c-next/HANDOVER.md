@@ -461,3 +461,12 @@ Decisions 210–215 accepted six M01 witnesses: zero-quantity purchase creation 
 Last verified remote heads: W1 `86d3f5e6e7e1456bce2aac2952e5d9f770d3f005`, W2 `ec98383af8582cf061e15c5ab7128cc943b4a586`, W3 `abc2bd2bf607462f7bef22005253378171180b59`. Each assigned `gpt-6-luna` / `high`. W1’s expanded AUX-068 permission candidate duplicates an architect-accepted key and should be reconciled, then continue. W3 withdrew AUX-060 failure atomicity as a gap characterization instead of claiming acceptance. W2 continues production.
 
 Continue from the architect branch after this checkpoint is pushed. Review worker deliveries during their production, reconcile duplicate or gap evidence accurately, and assign each worker new open owned keys after completion. No app code, test/analyzer/build/app/action execution, or central merge.
+
+
+## M01 active checkpoint — 2026-12-25 22:06 UTC
+
+Decisions 216–217 accepted `PUR-004.permissions` and `AUX-062.restart`. Totals: 2,297 `ACCEPTED_NOT_RUN`, 555 `PARTIAL`, 531 `MISSING`, 45 `BLOCKED`; 1,131 open and 298 historical cells. M01 has 303 open: W1=30 (17 missing, 7 partial, 6 blocked), W2=129 (16 missing, 107 partial, 6 blocked), W3=144 (41 missing, 101 partial, 2 blocked). All execution remains `NOT_RUN`.
+
+Verified worker refs: W1 `4d3c170ce43e8a494184ef130fce1c338cba341a`, W2 `677e698fca7b0b6bc978ec09b6b2c47d9f52bb73`, W3 `198019e98d1fc1a704173fe3b5c5a8a2eb650e39`; each worker is assigned `gpt-6-luna` / `high`. W1 continues after recording expense rename races and AUX-029 failure replay as open gap evidence. W2 continues with new open items. W3's AUX-062 restart witness was accepted; AUX-060 restart/retry candidates are duplicates of existing accepted evidence and remain reconciled.
+
+Continue on the architect branch after publishing this checkpoint. Keep workers on genuinely open keys from the central ledger, review while they produce, and allocate the next owned bundle after each delivery. No execution tools or app edits; no central merge.

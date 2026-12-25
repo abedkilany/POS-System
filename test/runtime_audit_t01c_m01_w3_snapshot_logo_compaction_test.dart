@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/product.dart';
@@ -168,5 +169,75 @@ void main() {
     expect(await _readStoreProfile(), profileBeforeInjectedFailure);
     await db.customStatement(
         'DROP TRIGGER m01_w3_aux062_reject_snapshot_compaction');
+  });
+
+  // AUD-T01C-M01-W3-AUX062-RESTART
+  test('snapshot logo compaction survives closing and reopening SQLite',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(Product(
+      id: 'm01-w3-aux062-restart-product',
+      code: 'W3-AUX062-RESTART',
+      name: 'W3 Restart Snapshot Product',
+      price: 10,
+      cost: 4,
+      stock: 4,
+      category: 'Audit',
+    ));
+    final sale = await store.commerce.createSale(
+      customerName: 'W3 Restart Snapshot Customer',
+      paymentMethod: 'Cash',
+      paymentStatus: 'paid',
+      items: const <SaleItem>[
+        SaleItem(
+          productId: 'm01-w3-aux062-restart-product',
+          productName: 'W3 Restart Snapshot Product',
+          unitPrice: 10,
+          quantity: 1,
+        ),
+      ],
+    );
+    const logo = 'BQYHCA==';
+    final legacy = _legacySnapshot(logo, sale.id);
+    await SqliteMigrationManager.database!.customUpdate(
+      'UPDATE sales SET posted_snapshot_json = ? WHERE id = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(legacy),
+        Variable<String>(sale.id),
+      ],
+    );
+
+    await support.shutdownPhase5SqliteStoreForTesting();
+    final reopened =
+        await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+    final reopenedDb = SqliteMigrationManager.database;
+    if (!reopened.sqliteFoundationReady || reopenedDb == null) {
+      throw StateError('The isolated snapshot database did not reopen.');
+    }
+    await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDb);
+    await LocalDatabaseService.initialize();
+    final freshStore = AppStore();
+    try {
+      await freshStore.initialize(hydrateHeavyData: false);
+    } finally {
+      freshStore.dispose();
+    }
+
+    final compacted = await _readSnapshot(sale.id);
+    expect(compacted, isNot(legacy));
+    final snapshot = jsonDecode(compacted) as Map<String, dynamic>;
+    expect(snapshot['schemaVersion'], 3);
+    final profileJson = (snapshot['storeProfile'] as Map<String, dynamic>)
+        ['profileJson'] as Map<String, dynamic>;
+    final assetId = StoreProfile.logoAssetIdForData(logo);
+    expect(profileJson['logoAssetId'], assetId);
+    expect(profileJson.containsKey('logoDataBase64'), isFalse);
+    final persistedProfile = jsonDecode(await _readStoreProfile())
+        as Map<String, dynamic>;
+    expect(
+      (persistedProfile['historicalLogoAssetsBase64']
+          as Map<String, dynamic>)[assetId],
+      logo,
+    );
   });
 }

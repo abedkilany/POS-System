@@ -49493,6 +49493,36 @@
       "line": 2597,
       "end_line": 2655,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "677e698fca7b0b6bc978ec09b6b2c47d9f52bb73",
+      "requirement_id": "PUR-004.permissions",
+      "witness_ref": "677e698fca7b0b6bc978ec09b6b2c47d9f52bb73",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase creation stays unavailable without manage permission",
+      "reason": "A purchasesView-only actor reaches the actual PurchasesPage but the new-purchase control is disabled. Tapping it leaves the creation dialog closed, and independent SQLite queries confirm no purchase or item rows were created. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 775,
+      "end_line": 818,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "198019e98d1fc1a704173fe3b5c5a8a2eb650e39",
+      "requirement_id": "AUX-062.restart",
+      "witness_ref": "198019e98d1fc1a704173fe3b5c5a8a2eb650e39",
+      "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+      "selector": "snapshot logo compaction survives closing and reopening SQLite",
+      "reason": "A legacy posted-sale snapshot with inline logo bytes is written, the SQLite store is closed and reopened from the validated file, and a fresh AppStore initializes startup compaction. Independent reads verify the schema-v3 snapshot references the compacted logo asset, contains no inline data, and the exact historical logo bytes remain durable in settings. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 174,
+      "end_line": 255,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85901,6 +85931,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 2597,
         "end_line": 2655,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-004.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A purchasesView-only actor reaches the actual PurchasesPage but the new-purchase control is disabled. Tapping it leaves the creation dialog closed, and independent SQLite queries confirm no purchase or item rows were created. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "677e698fca7b0b6bc978ec09b6b2c47d9f52bb73",
+        "requirement_id": "PUR-004.permissions",
+        "witness_ref": "677e698fca7b0b6bc978ec09b6b2c47d9f52bb73",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase creation stays unavailable without manage permission",
+        "reason": "A purchasesView-only actor reaches the actual PurchasesPage but the new-purchase control is disabled. Tapping it leaves the creation dialog closed, and independent SQLite queries confirm no purchase or item rows were created. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 775,
+        "end_line": 818,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-062.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A legacy posted-sale snapshot with inline logo bytes is written, the SQLite store is closed and reopened from the validated file, and a fresh AppStore initializes startup compaction. Independent reads verify the schema-v3 snapshot references the compacted logo asset, contains no inline data, and the exact historical logo bytes remain durable in settings. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "198019e98d1fc1a704173fe3b5c5a8a2eb650e39",
+        "requirement_id": "AUX-062.restart",
+        "witness_ref": "198019e98d1fc1a704173fe3b5c5a8a2eb650e39",
+        "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+        "selector": "snapshot logo compaction survives closing and reopening SQLite",
+        "reason": "A legacy posted-sale snapshot with inline logo bytes is written, the SQLite store is closed and reopened from the validated file, and a fresh AppStore initializes startup compaction. Independent reads verify the schema-v3 snapshot references the compacted logo asset, contains no inline data, and the exact historical logo bytes remain durable in settings. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 174,
+        "end_line": 255,
         "execution": "NOT_RUN"
       }
     }

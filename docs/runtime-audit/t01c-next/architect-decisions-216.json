@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-004.permissions",
+      "manager": "M01",
+      "manager_head": "677e698fca7b0b6bc978ec09b6b2c47d9f52bb73",
+      "witness_revision": "677e698fca7b0b6bc978ec09b6b2c47d9f52bb73",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 775,
+      "end_line": 818,
+      "selector": "purchase creation stays unavailable without manage permission",
+      "reason": "A purchasesView-only actor reaches the actual PurchasesPage but the new-purchase control is disabled. Tapping it leaves the creation dialog closed, and independent SQLite queries confirm no purchase or item rows were created. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
