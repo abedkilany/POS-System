@@ -1115,6 +1115,18 @@
         "lib/models/store_profile_split_02.dart:495-563",
         "test/runtime_audit_w14_store_currency_test.dart:561-598"
       ]
+    },
+    {
+      "requirement_id": "SET-005.concurrency",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-005-C-01 concurrent edits preserve one complete profile snapshot",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test concurrently submits one full StoreProfile with organization branding field logoFileName changed and a second profile with only country changed. After reload, it checks the persisted profile is the complete first snapshot (including the exact logoFileName) or the complete second snapshot (including the original logoFileName), excluding a hybrid branding/profile result. This witnesses the shared-profile concurrency boundary for the logo filename field. It does not exercise the branding editor widget or image-asset merge behavior; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "test/runtime_audit_w14_store_currency_test.dart:491-535"
+      ]
     }
   ]
 }
