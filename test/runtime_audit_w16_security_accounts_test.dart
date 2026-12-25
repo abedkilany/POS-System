@@ -696,6 +696,20 @@ void main() {
           'DROP TRIGGER IF EXISTS w2_reject_user_soft_delete',
         );
       }
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(
+        store.security.users.singleWhere((item) => item.id == user.id).isActive,
+        isTrue,
+      );
+      expect(
+        store.sync.pendingChanges.where(
+          (change) =>
+              change.entityType == 'user' &&
+              change.entityId == user.id &&
+              change.operation == 'delete',
+        ),
+        isEmpty,
+      );
     });
 
     test('AUD-T01C-M02-W2-SEC-009-FA-01 failed role delete leaves cache ahead of SQLite', () async {

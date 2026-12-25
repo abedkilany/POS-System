@@ -484,7 +484,7 @@
       "requirement_id": "SEC-006.failure_atomicity",
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-006-FA-01 failed user delete leaves cache ahead of SQLite",
-      "reason": "Injects failure when soft-deleting the typed app_users row. The user has already been removed from the AppStore cache and one delete SyncChange is staged in memory, counted against the target user's pending-intent preimage; SQLite retains the active row and no durable pending_sync_changes delete exists. This is a negative atomicity finding, so keep SEC-006.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
+      "reason": "Injects failure when soft-deleting the typed app_users row. Cache shows the delete staged while SQLite retains the active row and no durable delete event exists; after trigger removal and full reload, the cache restores the active user and discards the staged delete. This is split plus explicit reload behavior, not proof of atomic rollback or an approved recovery contract; remains MISSING/NOT_RUN pending independent review."
     },
     {
       "requirement_id": "PRD-024.failure_atomicity",
