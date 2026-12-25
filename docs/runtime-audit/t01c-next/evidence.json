@@ -48728,6 +48728,36 @@
       "line": 61,
       "end_line": 139,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "50ec05f7c336ce955d9fa1c61514a3cab31fc1a0",
+      "requirement_id": "ACC-019.reversal",
+      "witness_ref": "50ec05f7c336ce955d9fa1c61514a3cab31fc1a0",
+      "test_path": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart",
+      "selector": "AUD-T01C-M01-W2-ACC019-REVERSAL all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+      "reason": "The witness invokes the all-assets depreciation operation for a fixture asset, reads its persisted schedule and original posted journal lines, reverses that exact depreciation reference, then independently reads the reversal journal and verifies the same accounts with equal-and-opposite debit/credit amounts while the original schedule amount and journal link remain. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 115,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "8408be44f5c34973da3a7de1af59a665ab1f8534",
+      "requirement_id": "RPT-019.permissions",
+      "witness_ref": "8408be44f5c34973da3a7de1af59a665ab1f8534",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "selector": "AUD-T01C-M01-W2-RPT019-PERM accounting view user can print the selected report",
+      "reason": "The test creates a view-only accounting session with accounting.view and without accounting.manage, navigates through Financial reports, and invokes the selected trial-balance report's visible print action. A PrintingPlatform observer sees exactly one dispatch for the selected report and a generated PDF signature. This supplies the missing exact actor/action permission boundary. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 146,
+      "end_line": 224,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84167,6 +84197,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 61,
         "end_line": 139,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-019.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness invokes the all-assets depreciation operation for a fixture asset, reads its persisted schedule and original posted journal lines, reverses that exact depreciation reference, then independently reads the reversal journal and verifies the same accounts with equal-and-opposite debit/credit amounts while the original schedule amount and journal link remain. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "50ec05f7c336ce955d9fa1c61514a3cab31fc1a0",
+        "requirement_id": "ACC-019.reversal",
+        "witness_ref": "50ec05f7c336ce955d9fa1c61514a3cab31fc1a0",
+        "test_path": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC019-REVERSAL all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+        "reason": "The witness invokes the all-assets depreciation operation for a fixture asset, reads its persisted schedule and original posted journal lines, reverses that exact depreciation reference, then independently reads the reversal journal and verifies the same accounts with equal-and-opposite debit/credit amounts while the original schedule amount and journal link remain. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 115,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-019.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test creates a view-only accounting session with accounting.view and without accounting.manage, navigates through Financial reports, and invokes the selected trial-balance report's visible print action. A PrintingPlatform observer sees exactly one dispatch for the selected report and a generated PDF signature. This supplies the missing exact actor/action permission boundary. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "8408be44f5c34973da3a7de1af59a665ab1f8534",
+        "requirement_id": "RPT-019.permissions",
+        "witness_ref": "8408be44f5c34973da3a7de1af59a665ab1f8534",
+        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-RPT019-PERM accounting view user can print the selected report",
+        "reason": "The test creates a view-only accounting session with accounting.view and without accounting.manage, navigates through Financial reports, and invokes the selected trial-balance report's visible print action. A PrintingPlatform observer sees exactly one dispatch for the selected report and a generated PDF signature. This supplies the missing exact actor/action permission boundary. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 146,
+        "end_line": 224,
         "execution": "NOT_RUN"
       }
     }

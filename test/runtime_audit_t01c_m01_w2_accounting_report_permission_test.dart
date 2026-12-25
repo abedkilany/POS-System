@@ -11,6 +11,7 @@ import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -142,7 +143,7 @@ void main() {
   );
 
   testWidgets(
-    'selected accounting report print exposes the generated PDF to the print platform',
+    'AUD-T01C-M01-W2-RPT019-PERM accounting view user can print the selected report',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -150,6 +151,36 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final store = await support.readyPhase5SqliteStore();
+      final cashAccount = await AccountingService.resolveAccountRole('cash');
+      final salesAccount =
+          await AccountingService.resolveAccountRole('sales_revenue');
+      await AccountingService.createPostedEntry(JournalEntryDraft(
+        entryDate: DateTime.now(),
+        referenceType: 'm01_w2_rpt019_print_calculation',
+        referenceId: 'm01-w2-rpt019-print-calculation',
+        referenceNo: 'M01-W2-RPT019-PRINT-CALC',
+        description: 'M01 W2 printed trial balance calculation fixture',
+        lines: <JournalLineDraft>[
+          JournalLineDraft(accountId: cashAccount, debit: 44, credit: 0),
+          JournalLineDraft(accountId: salesAccount, debit: 0, credit: 44),
+        ],
+      ));
+      const actorId = 'm01-w2-accounting-view-only-print-user';
+      const grants = <AppPermission>{AppPermission.accountingView};
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: actorId,
+          fullName: 'M01 W2 accounting view only',
+          username: actorId,
+          roleId: 'm01-w2-accounting-view-only-print-role',
+          passwordHash: '',
+        ),
+        currentRole: 'M01 W2 accounting view only',
+        permissions: grants,
+        rememberLogin: false,
+      );
+      expect(store.security.canViewAccounting, isTrue);
+      expect(store.security.canManageAccounting, isFalse);
       final observer = _AccountingReportPrintObserver();
       final previousPlatform = PrintingPlatform.instance;
       PrintingPlatform.instance = observer;
@@ -172,6 +203,10 @@ void main() {
 
       final tr = AppLocalizations.of(
         tester.element(find.byType(AccountingPage)),
+      );
+      expect(
+        find.text(formatUsdReferenceAmount(44, store.runtime.profile)),
+        findsWidgets,
       );
       final printButton = find.byTooltip(tr.text('print'));
       expect(printButton, findsOneWidget);
