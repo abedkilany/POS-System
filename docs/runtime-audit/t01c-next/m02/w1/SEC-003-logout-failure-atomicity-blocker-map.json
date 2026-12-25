@@ -9,7 +9,7 @@
     "current_status_counts": {
       "MISSING": 1
     },
-    "evidence_update": "Exact test covers two successful local logout calls and login afterward; source confirms swallowed remote failure and sequential cache/local clearing, but no later-stage failure is injected. MISSING/NOT_RUN preserved.",
+    "evidence_update": "Adds an unexecuted local logout-key failure candidate that compares cleared in-memory active user with the still-persisted active-user key after an injected settings write failure. Status remains MISSING / NOT_RUN pending review and execution evidence.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -19,19 +19,18 @@
       "axis": "failure_atomicity",
       "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
-        "selector": "AUD-T01C-W16-SEC-003 logout clears active session",
-        "line": 134,
-        "line_start": 134,
-        "line_end": 142
+        "test_path": "test/runtime_audit_t01c_m02_w1_logout_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-003-FA-01 logout active-user key failure compares memory and durable session",
+        "line_start": 11,
+        "line_end": 43
       },
       "source_reference": [
         "lib/data/app_store_identity_users_authentication.dart:219-237",
         "test/runtime_audit_w16_security_accounts_test.dart:134-142"
       ],
-      "verification_logic": "The test starts with an active local user, invokes logout twice, then checks activeUser is null and a later owner login succeeds. It does not establish a remote-auth cache state or inject failure. Source clears sensitive authorization first; attempts remote logout and swallows its errors; then awaits AccountAuthCache.clear before setting activeUser/remember flags and durable local keys (219-237). No witness tests cache-clear or local-key write failure.",
+      "verification_logic": "The candidate starts with an active owner and independently reads active_user_v1, installs a SQLite abort trigger for the logout clear write, invokes logout, then checks the in-memory active user and durable key value. The test is unexecuted and does not claim a particular recovery outcome.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "Keep MISSING: remote failure is intentionally swallowed, but failure at AccountAuthCache.clear or either local key write could interrupt later steps; no failure injection or independent cache/memory/durable post-state assertions establish the required outcome.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep MISSING pending independent review and permitted execution evidence for logout state when local persistence fails; owner-defined handling may be required for the active memory/durable-key divergence.",
       "execution": "NOT_RUN"
     }
   ]
