@@ -1,21 +1,38 @@
 # M03-W1 resume review 01
 
-Static review only; no test, analyzer, build, app, or Actions execution was performed. Execution remains `NOT_RUN`. This note makes no ledger disposition and does not claim acceptance.
+Static review only; no test, analyzer, build, app, or Actions execution was performed. Execution remains `NOT_RUN`. This note does not edit the central ledger or make a worker acceptance.
 
-## Ledger snapshot and reconciliation note
+## Ledger snapshot
 
-The current `audit/t01c/next/architect-delivery` `requirements.csv` has 407 open M03 pairs, including 147 assigned to M03-W1: 122 `MISSING`, 21 `PARTIAL`, and 4 `BLOCKED`. The same branch's `summary.json` reports 464 open M03 pairs. These values do not reconcile. Use the row-level CSV as the itemized source during review and reconcile the summary before publishing updated aggregate counts.
+At checkpoint `4942e1c3a6f4de7e365ba161adbd11267fb25875`, use `tracking_manager` for the manager totals: M03 has 464 open pairs, with M03-W1 147 (122 `MISSING`, 21 `PARTIAL`, 4 `BLOCKED`), M03-W2 162, and M03-W3 155. The earlier 407 total came from the legacy `manager` field and was incorrect.
 
-## Candidate reviewed
+The architect subsequently accepted `SYS-009.permissions` in decision 125 on the architect-resume branch. The reviewed W1 test was `test/runtime_audit_t01c_m03_database_test.dart`, declaration `M03 database route denies a session without database grants`. It installs an empty-permission session, confirms database grants are absent, pumps `DatabasePage`, and asserts the denial message plus absence of the popup menu and SQL export action. That supports this exact route-level permission pair; it does not support SQL execution or mutation. After that decision, the W1 open count is 146: 121 `MISSING`, 21 `PARTIAL`, 4 `BLOCKED`.
 
-`SYS-009.permissions` remains `MISSING` in the central ledger. The existing W1 claim points to `test/runtime_audit_t01c_m03_database_test.dart`, declaration `M03 database route denies a session without database grants`.
+## Existing open witness scan
 
-Static assertion review: the test installs a session with an empty permission set, confirms `databaseView` and `canManageDatabase` are false, pumps `DatabasePage`, dismisses the generic password prompt if present, and asserts the database access-denied message, absence of the popup menu, and absence of the SQL export action. This is aligned with the indexed Database route/query-view permission boundary. It does not exercise SQL execution or database mutation, and does not claim those permissions. The candidate is suitable for independent architect review of this exact route-level pair; status remains unchanged here.
+Reviewed the 23 other W1 lane evidence claims that still overlap `MISSING` or `PARTIAL` rows. None adds an exact, independently supportable witness for the current key and axis; retain their current statuses. Main scope mismatches:
 
-## M03-W1 blockers retained
+- `SYS-013.normal`, `.invalid_boundary`, `.permissions`, and `.sync`: settings-source assertions, a foreign-store Direct push, and a peer roundtrip do not exercise the indexed LAN pairing action through the settings route. The permission source assertion sees `requirePermission(syncManage)` but does not drive a restricted actor or verify denial and side effects.
+- `SYS-005.normal`, `.invalid_boundary`, and `.sync`: the import case proves product/profile restoration and preserved server identity; the empty-manifest case exercises a helper rather than Direct recovery; the pending-work case does not exercise transport or acknowledgement.
+- `AUX-051.cross_module`: PDF file existence, filename, extension, header, and EOF are asserted, but the central reason correctly requires a decoded report-content oracle.
+- `AUX-007.calculation`: the XLSX test checks serialized fixture values `125` and `3`; it does not independently derive an amount or quantity.
+- `AUX-020.physical_reads_writes` and `.concurrency`: the picker supplies fixture bytes rather than an independently read persisted file; the busy guard is inspected as source text, without overlapping operations.
+- `AUX-025.physical_reads_writes` and `.cross_module`: database rows are read after direct transfer replay, but the test does not drive the indexed automatic Direct controller trigger.
+- `AUX-026.normal`, `AUX-027.normal`, `AUX-032.normal`, and `AUX-056.invalid_boundary`: existing tests inspect source callbacks/branches; they do not execute the due backup or completed update paths, nor assert the invalid startup-updater outcome.
+- `AUX-052.normal`: the test verifies the supported model-list response, not refresh and persistence through the indexed settings action.
+- `AUX-069.failure_atomicity` and `AUX-076.normal`: tests assert source fragments for rollback/adoption; they do not inject a failed snapshot and inspect final state, or run registry adoption and inspect its result.
+- `SYS-026.permissions`: the existing permanent-delete test does not use a restricted actor or prove denial and side-effect absence.
+- `SYS-007.retry_idempotency`: clearing business data and retaining profile state does not replay the same reset intent or establish replay cardinality.
+- `AUX-021.failure_atomicity`: `test/runtime_audit_control_plane_subscriber_atomicity_test.mjs` injects a store-update failure after an `app_accounts` update. Its stub appends `app_accounts` to `committedStatements`, then throws on `app_stores`, but the assertion expects the array to be empty. That assertion contradicts the stub's own call sequence and measures attempted queries rather than durable rows or a transaction rollback. The declaration is not suitable evidence without repair and an independent durable-state oracle; it was not run.
 
-- `SYS-002.cross_module`, `SYS-002.retry_idempotency`, and `SYS-002.reversal` remain blocked by `M03-RESTORE-SELECTION`: selected-section SQLite restore replaces additional inventory state, so product/customer assertions do not prove selected-scope isolation, replay, or reversal behavior.
-- `AUX-059.failure_atomicity` remains blocked by `M03-SYNC-ATOMICITY`: application sync state and durable change/queue/sequence writes span separate writes; no existing transactional or compensation contract supports an atomicity claim.
-- Other partial cases retain their current scope. For example, `SYS-005.normal` asserts imported product/profile and preserved server identity but does not provide permission or failure-boundary evidence; `SYS-005.invalid_boundary` checks an empty manifest at the helper rather than through Direct recovery; and `SYS-005.sync` does not exercise live transport or acknowledgement.
+## First-batch test decision
 
-No application, test, ownership, status, or execution field was changed.
+No new test was added in this batch. The service tests that can deterministically mock a response already cover only the downstream `AccountAuthService` contract; the owned UI handlers construct that service internally and have no injection seam. The remaining high-priority candidates need a real pairing/restore/update operation or a durable failure oracle. Adding a direct helper call or source-fragment assertion would repeat existing coverage or claim a different route/axis. Keep those keys open until an exact test seam or scoped fixture is available.
+
+## Remaining status categories
+
+After the architect's decision 125, M03-W1 has 121 `MISSING` rows (`NO_WORKER_CLAIM`), 21 `PARTIAL` rows, and 4 `BLOCKED` rows. The partial rows are: `SYS-002.sync`; `SYS-005.normal`, `.invalid_boundary`, `.physical_reads_writes`, `.restart`, `.sync`; `SYS-013.normal`, `.invalid_boundary`, `.permissions`, `.sync`; `SYS-007.retry_idempotency`; `SYS-026.cross_module`, `.failure_atomicity`; `SYS-033.physical_reads_writes`; `AUX-021.failure_atomicity`; `AUX-025.invalid_boundary`, `.physical_reads_writes`, `.cross_module`, `.retry_idempotency`; and `AUX-052.normal`. They retain historical-signoff or axis-specific reasons recorded in the ledger.
+
+The four blocked rows remain `SYS-002.cross_module`, `SYS-002.retry_idempotency`, and `SYS-002.reversal` (`M03-RESTORE-SELECTION`: restore replaces extra inventory state, so selected-scope isolation/replay/reversal is not shown), plus `AUX-059.failure_atomicity` (`M03-SYNC-ATOMICITY`: application state and durable change/queue/sequence writes are separate and no atomicity/compensation contract is established).
+
+No application, test, ownership, central status, or execution field was changed.
