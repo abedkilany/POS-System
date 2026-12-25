@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/snapshot/unified_snapshot.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -169,6 +170,67 @@ void main() {
       expect(after.read<String>('base_currency_code'),
           before.read<String>('base_currency_code'));
       expect(historyAfter.read<int>('n'), historyBefore.read<int>('n'));
+    },
+  );
+
+  test(
+    'AUD-T01C-M02-W3-PRD-014-P-01 price viewer cannot edit a product price',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const productId = 'm02-w3-price-list-permission';
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: productId,
+        code: 'M02-W3-PRICE-PERMISSION',
+        stock: 0,
+        price: 12,
+      ));
+      await store.catalog.setProductBasePriceForList(
+        productId: productId,
+        priceListId: 'wholesale',
+        amount: 8.5,
+        currencyCode: 'USD',
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w3-price-viewer',
+          fullName: 'Price viewer',
+          username: 'm02-w3-price-viewer',
+          passwordHash: '',
+          roleId: 'm02-w3-price-viewer',
+        ),
+        currentRole: 'm02-w3-price-viewer',
+        permissions: const <String>{AppPermission.productsView},
+        rememberLogin: false,
+      );
+
+      await expectLater(
+        store.catalog.setProductBasePriceForList(
+          productId: productId,
+          priceListId: 'wholesale',
+          amount: 9.25,
+          currencyCode: 'USD',
+        ),
+        throwsStateError,
+      );
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        'SELECT base_amount FROM product_prices '
+        'WHERE product_id = ? AND price_list_id = ? AND unit_id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('wholesale'),
+          Variable<String>('base'),
+        ],
+      ).getSingle();
+      expect(persisted.read<double>('base_amount'), 8.5);
+      final history = await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS n FROM product_price_history '
+        'WHERE product_id = ? AND price_list_id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('wholesale'),
+        ],
+      ).getSingle();
+      expect(history.read<int>('n'), 1);
     },
   );
 }
