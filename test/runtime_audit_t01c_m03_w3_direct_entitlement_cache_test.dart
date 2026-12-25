@@ -10,6 +10,67 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   testWidgets(
+    'M03 replayed Direct entitlement refresh reuses the same refresh token',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      await AccountAuthCache.save(
+        const AccountAuthCache(
+          mode: 'login',
+          accountId: 'm03-entitlement-replay-account',
+          storeId: 'ST-M03AUDIT',
+          branchId: 'BR-M03AUDIT',
+          subscriptionStatus: 'active',
+          accountToken: 'm03-account-before-replay',
+          refreshToken: 'm03-refresh-replay-token',
+          directSyncEnabled: false,
+        ),
+      );
+      final requestBodies = <String>[];
+      final client = MockClient((request) async {
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/auth/session');
+        requestBodies.add(request.body);
+        return http.Response(
+          '{"ok":true,"accountId":"m03-entitlement-replay-account",'
+          '"storeId":"ST-M03AUDIT","branchId":"BR-M03AUDIT",'
+          '"subscriptionStatus":"active",'
+          '"accountToken":"m03-account-after-replay",'
+          '"refreshToken":"m03-refresh-after-replay",'
+          '"directSyncEnabled":true}',
+          200,
+        );
+      });
+      final service = AccountAuthService(client: client);
+
+      final first = await service.refreshSession(
+        accountToken: 'm03-account-before-replay',
+        refreshToken: 'm03-refresh-replay-token',
+      );
+      final replay = await service.refreshSession(
+        accountToken: 'm03-account-before-replay',
+        refreshToken: 'm03-refresh-replay-token',
+      );
+      await AccountAuthService.cacheOnlineResult(first, mode: 'login');
+      await AccountAuthService.cacheOnlineResult(replay, mode: 'login');
+
+      expect(first.ok, isTrue);
+      expect(replay.ok, isTrue);
+      expect(requestBodies, hasLength(2));
+      expect(requestBodies[0], requestBodies[1]);
+      expect(
+        jsonDecode(requestBodies.single),
+        <String, Object?>{'refreshToken': 'm03-refresh-replay-token'},
+      );
+      expect(
+        AccountAuthCache.load()?.accountToken,
+        'm03-account-after-replay',
+      );
+      expect(AccountAuthCache.load()?.directSyncEnabled, isTrue);
+      client.close();
+    },
+  );
+
+  testWidgets(
     'M03 failed Direct entitlement refresh preserves cached session state',
     (tester) async {
       final fixture = await m03OpenWidgetFixture(tester);
