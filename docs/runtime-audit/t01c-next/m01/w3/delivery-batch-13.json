@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "f7752d38",
+  "scope": "M01-W3 cash monitoring and open-drawer report access gate",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 2,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-021.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
+        "selector": "AUD-T01C-M01-W3-RPT021-PERMISSIONS",
+        "line": 50
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart#L50",
+      "verification_logic": "Seed a cash location and open drawer, then verify an accounting reader can reach the cash monitoring report section while a user without accounting access receives the no-access state.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-022.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
+        "selector": "AUD-T01C-M01-W3-RPT022-PERMISSIONS",
+        "line": 51
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart#L51",
+      "verification_logic": "Seed an open cash drawer and verify the accounting reader can view the open cash drawers report section while a user without accounting access cannot view the accounting report page.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

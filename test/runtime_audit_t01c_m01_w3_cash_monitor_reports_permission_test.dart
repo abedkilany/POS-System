@@ -1,0 +1,108 @@
+import 'package:drift/drift.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/accounting/accounting_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Future<void> _setActor(AppStore store, {required bool canViewAccounting}) async {
+  final permissions = canViewAccounting
+      ? <String>{AppPermission.accountingView}
+      : <String>{};
+  final id = canViewAccounting ? 'm01-w3-rpt021-reader' : 'm01-w3-rpt021-viewer';
+  await store.security.applySessionUser(
+    activeUser: AppUser(
+      id: id,
+      fullName: id,
+      username: id,
+      roleId: id,
+      passwordHash: '',
+      extraPermissions: permissions,
+    ),
+    currentRole: id,
+    permissions: permissions,
+    rememberLogin: false,
+  );
+}
+
+Widget _page(AppStore store) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: AccountingPage(store: store),
+    );
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  // AUD-T01C-M01-W3-RPT021-PERMISSIONS
+  // AUD-T01C-M01-W3-RPT022-PERMISSIONS
+  testWidgets(
+    'accounting reader can view cash monitoring and open drawer reports',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      await AccountingService.createCashLocation(
+        name: 'M01 W3 report permission drawer',
+        type: 'cash_drawer',
+        code: 'M01-W3-RPT021-DRAWER',
+        isDefault: false,
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+        createdBy: 'M01 W3 report permission fixture',
+      );
+      final location = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM cash_locations WHERE code = 'M01-W3-RPT021-DRAWER' "
+        "AND deleted_at = ''",
+      ).getSingle();
+      await AccountingService.openCashDrawer(
+        authorization: store,
+        drawerNo: 'M01 W3 report permission drawer',
+        openingBalance: 45,
+        cashLocationId: location.read<String>('id'),
+        openedBy: 'M01 W3 report permission fixture',
+        openedByUserId: store.security.activeUser!.id,
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+        deviceId: store.sync.deviceId,
+      );
+
+      await _setActor(store, canViewAccounting: true);
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Accounting operations'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text('Accounting administration').last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AccountingPage)),
+      );
+      expect(find.text(tr.text('cash_monitoring')), findsOneWidget);
+      expect(find.text(tr.text('open_cash_drawers_report')), findsOneWidget);
+      expect(find.text('M01 W3 report permission drawer'), findsWidgets);
+
+      await tester.runAsync(() => _setActor(store, canViewAccounting: false));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('no_access_accounting_data')), findsOneWidget);
+      expect(find.text(tr.text('open_cash_drawers_report')), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
