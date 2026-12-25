@@ -1,17 +1,18 @@
 {
   "reviewer_lane": "M02-W1 independent review",
   "candidate_lane": "M02-W2",
-  "candidate_head": "d5259a5ac8084e2c9b359c03169bee73716b1aa5",
+  "candidate_head": "b9a3c28ad53cb29248d7278a752d981e0cb0cf93",
   "requirement": "SET-012.failure_atomicity",
-  "candidate_status": "PARTIAL_RETAIN",
+  "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
-    "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:102-215",
+    "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:102-225",
     "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
     "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
-    "lib/data/app_store_persistence_sync_core_outbox.dart:92-135"
+    "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+    "lib/core/services/local_database_service_impl_03.dart:79-117"
   ],
-  "review": "The candidate injects a SQLite trigger abort on the store_profile_v5 settings insert and calls updateStoreProfile with a changed invoice printer/copies configuration. After the exception it observes the new value in the in-memory profile, the preimage JSON still in the settings row, one new in-memory update intent, and a durable sync event carrying the changed print settings. It also queries pending_sync_changes and sync_queue for that event, with expected presence tied to the event's is_synced flag. This distinguishes profile-row persistence from sync-event/outbox effects.",
-  "scope_limit": "This is a failure-divergence witness, not successful atomic rollback or recovery. It observes the settings profile row preimage and event/outbox state but does not establish a reconciliation policy for the cache/profile-versus-durable-row split. Keep PARTIAL/NOT_RUN pending an approved failure outcome and recovery evidence.",
+  "review": "The strengthened candidate captures both settings and local_key_values profile preimages, injects a settings-row abort, then observes the attempted in-memory printer change while both durable profile representations remain unchanged. It also observes one new in-memory update intent and one durable store_profile event with exact printerId/copies payload; the event-linked pending_sync_changes and sync_queue rows are checked against is_synced. This exposes the profile/outbox split and covers both SQLite profile mirrors.",
+  "scope_limit": "This is a detailed failure-divergence witness, not a passing atomic rollback or recovery outcome. It does not establish cache reconciliation, event compensation, or a fresh-reopen policy. Keep MISSING/NOT_RUN pending an approved failure result and recovery evidence.",
   "recommendation": "Accept only as evidence of the injected failure split, not as proof that the profile update is failure-atomic."
 }
