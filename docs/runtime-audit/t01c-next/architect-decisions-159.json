@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-044.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+      "witness_revision": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "line": 104,
+      "end_line": 179,
+      "selector": "LAN Host revocation reset survives a fresh application store",
+      "reason": "Uses a file-backed client fixture and exact Host wipe response, closes the first AppStore/database, reopens the same SQLite file in a fresh AppStore, then independently checks persisted standalone/local-only identity, cleared local data, and an empty sync queue. This covers the LAN-triggered local persistent reset boundary; execution remains NOT_RUN."
+    }
+  ]
+}

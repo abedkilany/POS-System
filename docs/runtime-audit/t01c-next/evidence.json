@@ -46793,6 +46793,36 @@
       "line": 11,
       "end_line": 58,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+      "requirement_id": "SYS-044.physical_reads_writes",
+      "witness_ref": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "LAN Host revocation reset survives a fresh application store",
+      "reason": "Uses a file-backed client fixture and exact Host wipe response, closes the first AppStore/database, reopens the same SQLite file in a fresh AppStore, then independently checks persisted standalone/local-only identity, cleared local data, and an empty sync queue. This covers the LAN-triggered local persistent reset boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 104,
+      "end_line": 179,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+      "requirement_id": "SYS-044.cross_module",
+      "witness_ref": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "LAN Host revocation triggers an isolated client reset and ACK",
+      "reason": "Drives a Host wipe-required response through the actual LAN pull path, checks the exact device-wipe acknowledgement payload sent back to the Host, and checks the receiving client reset outcome and role/mode/identity. This is limited to the Host response → client recovery → ACK boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 19,
+      "end_line": 66,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -79777,6 +79807,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 11,
         "end_line": 58,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-044.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Uses a file-backed client fixture and exact Host wipe response, closes the first AppStore/database, reopens the same SQLite file in a fresh AppStore, then independently checks persisted standalone/local-only identity, cleared local data, and an empty sync queue. This covers the LAN-triggered local persistent reset boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+        "requirement_id": "SYS-044.physical_reads_writes",
+        "witness_ref": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+        "selector": "LAN Host revocation reset survives a fresh application store",
+        "reason": "Uses a file-backed client fixture and exact Host wipe response, closes the first AppStore/database, reopens the same SQLite file in a fresh AppStore, then independently checks persisted standalone/local-only identity, cleared local data, and an empty sync queue. This covers the LAN-triggered local persistent reset boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 104,
+        "end_line": 179,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-044.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives a Host wipe-required response through the actual LAN pull path, checks the exact device-wipe acknowledgement payload sent back to the Host, and checks the receiving client reset outcome and role/mode/identity. This is limited to the Host response → client recovery → ACK boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+        "requirement_id": "SYS-044.cross_module",
+        "witness_ref": "1bcc8da97ed0793c21863a90fc2f788100907c24",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+        "selector": "LAN Host revocation triggers an isolated client reset and ACK",
+        "reason": "Drives a Host wipe-required response through the actual LAN pull path, checks the exact device-wipe acknowledgement payload sent back to the Host, and checks the receiving client reset outcome and role/mode/identity. This is limited to the Host response → client recovery → ACK boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "end_line": 66,
         "execution": "NOT_RUN"
       }
     }
