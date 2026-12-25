@@ -15,6 +15,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/journal_entry.dart';
+import 'package:ventio/models/manufacturing.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -292,6 +293,90 @@ void main() {
       expect(report.retainedEarnings, 31);
       expect(report.liabilitiesAndEquity, 31);
       expect(report.difference, 0);
+    },
+  );
+
+  test(
+    'manufacturing waste report reads the completed order waste record',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'm01-w2-waste-report-raw',
+        code: 'M01-W2-WASTE-RAW',
+        name: 'M01 W2 waste report raw',
+        stock: 0,
+        cost: 2,
+      ));
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'm01-w2-waste-report-finished',
+        code: 'M01-W2-WASTE-FINISHED',
+        name: 'M01 W2 waste report finished',
+        stock: 0,
+        cost: 0,
+      ));
+      final rawWarehouse = await store.inventory.createWarehouse(
+        name: 'M01 W2 waste raw warehouse',
+        code: 'M01-W2-WASTE-RAW',
+      );
+      final finishedWarehouse = await store.inventory.createWarehouse(
+        name: 'M01 W2 waste finished warehouse',
+        code: 'M01-W2-WASTE-FIN',
+      );
+      await store.inventory.adjustStock(
+        productId: 'm01-w2-waste-report-raw',
+        warehouseId: rawWarehouse.id,
+        quantityDelta: 5,
+        reason: 'M01 W2 waste report fixture stock',
+      );
+      final bom = await store.inventory.createBillOfMaterials(
+        name: 'M01 W2 waste report BOM',
+        outputProductId: 'm01-w2-waste-report-finished',
+        outputQuantity: 1,
+        components: const <BillOfMaterialsLine>[
+          BillOfMaterialsLine(
+            productId: 'm01-w2-waste-report-raw',
+            productName: 'M01 W2 waste report raw',
+            quantity: 4,
+            unitCost: 2,
+          ),
+        ],
+      );
+      final started = await store.inventory.startManufacturingOrder(
+        bomId: bom.id,
+        quantity: 1,
+        rawMaterialsWarehouseId: rawWarehouse.id,
+        finishedGoodsWarehouseId: finishedWarehouse.id,
+      );
+      final completed = await store.inventory.finishManufacturingOrder(
+        orderId: started.id,
+        actualQuantity: 1,
+        actualConsumedQuantities: const <String, double>{
+          'm01-w2-waste-report-raw': 4,
+        },
+        wasteQuantities: const <String, double>{
+          'm01-w2-waste-report-raw': 1,
+        },
+        wasteReasons: const <String, String>{
+          'm01-w2-waste-report-raw': 'M01 W2 trim loss',
+        },
+      );
+
+      final persistedOrder = await SqliteMigrationManager.database!
+          .customSelect(
+            'SELECT id, total_waste_cost FROM manufacturing_orders WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(completed.id)],
+          )
+          .getSingle();
+      final report = await AccountingService.manufacturingWasteReport();
+      final row = report.singleWhere((item) => item.orderId == completed.id);
+
+      expect(persistedOrder.read<String>('id'), completed.id);
+      expect((persistedOrder.read<num>('total_waste_cost')).toDouble(), 2);
+      expect(row.productId, 'm01-w2-waste-report-raw');
+      expect(row.quantity, 1);
+      expect(row.unitCost, 2);
+      expect(row.value, 2);
+      expect(row.reason, 'M01 W2 trim loss');
     },
   );
 }
