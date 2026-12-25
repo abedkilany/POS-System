@@ -479,6 +479,12 @@
       "test_path": "test/runtime_audit_pricing_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite",
       "reason": "The candidate injects an abort on insertion of the exact product_price_overrides LBP row during setProductPriceOverride. It checks the in-memory override is active at 900000, BusinessSqliteStore has no matching row, and a direct SQLite count for the exact product_price_id/currency row remains at its preimage. This is a cache/storage failure split, not passing atomicity; remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "INV-003.retry_idempotency",
+      "test_path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "Repeated selection keeps Unified Batch and costing history count stable",
+      "reason": "Repeats the same Batch method selection and checks active method plus in-memory and directly queried costing_method_history cardinality remain unchanged. This supports same-method replay idempotency for the SQLite test-store owner path; candidate remains PARTIAL/NOT_RUN pending independent review and broader side-effect scope."
     }
   ]
 }
