@@ -7,6 +7,61 @@ import 'package:ventio/core/services/account_auth_service.dart';
 
 void main() {
   test(
+    'AUX-023 concurrent password reset requests remain separate operations',
+    () async {
+      final requests = <http.Request>[];
+      var responseNumber = 0;
+      final service = AccountAuthService(
+        client: MockClient((request) async {
+          requests.add(request);
+          responseNumber += 1;
+          return http.Response(
+            '{"ok":true,"resetCode":"M03-CONCURRENT-$responseNumber"}',
+            200,
+            headers: const <String, String>{
+              'content-type': 'application/json',
+            },
+          );
+        }),
+      );
+      const subscriber = AdminSubscriber(
+        accountId: 'm03-w2-concurrent-reset-account',
+        storeId: 'ST-M03-CONCURRENT-RESET',
+        subscriptionId: 'm03-w2-concurrent-reset-subscription',
+        username: 'owner',
+        fullName: 'Store Owner',
+        storeSlug: 'm03-concurrent-reset',
+        storeName: 'M03 Concurrent Reset',
+        plan: 'standard',
+        subscriptionStatus: 'active',
+        accountStatus: 'active',
+        devicesLimit: 2,
+        deviceCount: 1,
+        directSyncEnabled: false,
+      );
+
+      final results = await Future.wait<AccountAuthResult>(<Future<AccountAuthResult>>[
+        service.createAdminPasswordReset(
+          adminToken: 'platform-admin-token',
+          subscriber: subscriber,
+          reason: 'owner requested recovery',
+        ),
+        service.createAdminPasswordReset(
+          adminToken: 'platform-admin-token',
+          subscriber: subscriber,
+          reason: 'owner requested recovery',
+        ),
+      ]);
+
+      expect(results.every((result) => result.ok), isTrue);
+      expect(requests, hasLength(2));
+      expect(requests.map((request) => request.method), everyElement('POST'));
+      expect(results.map((result) => result.resetCode).toSet(),
+          <String>{'M03-CONCURRENT-1', 'M03-CONCURRENT-2'});
+    },
+  );
+
+  test(
     'AUX-023 empty subscriber account ID returns server validation error',
     () async {
       http.Request? captured;
