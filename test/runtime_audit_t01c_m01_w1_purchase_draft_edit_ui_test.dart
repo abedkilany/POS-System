@@ -7,8 +7,10 @@ import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/supplier.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -269,6 +271,96 @@ void main() {
       ).getSingle();
       expect(restartedLine.read<double>('quantity'), 2);
       expect(restartedLine.read<double>('unit_cost'), 4);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'view-only actor cannot launch the purchase duplicate dialog',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        const productId = 'm01-w1-purchase-permission-product';
+        await ready.catalog.addOrUpdateProduct(
+          support.phase5Product(
+            id: productId,
+            code: 'M01-W1-PUR-PERMISSION',
+            name: 'M01 W1 purchase permission product',
+            stock: 0,
+            price: 9,
+            cost: 4,
+          ),
+        );
+        await ready.commerce.addOrUpdateSupplier(
+          const Supplier(
+            id: 'm01-w1-purchase-permission-supplier',
+            name: 'M01 W1 purchase permission supplier',
+            phone: '555-0122',
+            address: 'Audit address',
+            notes: '',
+          ),
+        );
+        final draft = await ready.commerce.createPurchase(
+          supplierId: 'm01-w1-purchase-permission-supplier',
+          supplierName: 'M01 W1 purchase permission supplier',
+          receiveNow: false,
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <PurchaseItem>[
+            PurchaseItem(
+              productId: productId,
+              productName: 'M01 W1 purchase permission product',
+              quantity: 1,
+              unitCost: 4,
+            ),
+          ],
+        );
+        const grants = <String>{AppPermission.purchasesView};
+        await ready.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'm01-w1-purchase-viewer',
+            fullName: 'M01 W1 purchase viewer',
+            username: 'm01-w1-purchase-viewer',
+            roleId: 'm01-w1-purchase-viewer-role',
+            passwordHash: '',
+            extraPermissions: grants,
+          ),
+          currentRole: 'M01 W1 purchase viewer',
+          permissions: grants,
+          rememberLogin: false,
+        );
+        return (store: ready, draft: draft);
+      }))!;
+      await tester.pumpWidget(
+        _wrapPurchasesPage(PurchasesPage(store: store.store)),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+      await tester.tap(find.text(store.draft.purchaseNo).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(
+        find.widgetWithText(FilledButton, tr.text('edit_purchase')),
+        findsNothing,
+      );
+      final duplicate = find.widgetWithText(
+        OutlinedButton,
+        tr.text('duplicate_purchase'),
+      );
+      expect(duplicate, findsOneWidget);
+      await tester.tap(duplicate);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('new_purchase')), findsNothing);
+      final purchaseCount = await tester.runAsync(() async {
+        return SqliteMigrationManager.database!.customSelect(
+          'SELECT COUNT(*) AS row_count FROM purchases',
+        ).getSingle();
+      });
+      expect(purchaseCount, isNotNull);
+      expect(purchaseCount!.read<int>('row_count'), 1);
       expect(tester.takeException(), isNull);
     },
   );

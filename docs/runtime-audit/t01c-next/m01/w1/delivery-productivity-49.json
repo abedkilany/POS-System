@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "13c8df85ecc2fe886d4516b079c68d562b83d818",
+  "scope": "One current-ledger-filtered PUR-016 restricted-actor duplicate-action witness through the Purchases dialog",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-016.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+        "selector": "view-only actor cannot launch the purchase duplicate dialog",
+        "line": 279
+      },
+      "source_reference": "lib/features/purchases/purchases_page_methods_02.dart:480-520; lib/features/purchases/purchases_page_methods_02.dart:570-580",
+      "verification_logic": "As an actor with purchases.view only, open a persisted draft's detail dialog, assert edit is absent, then activate the visible duplicate action. The guarded route must not open the new purchase form or create a second durable purchase.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
