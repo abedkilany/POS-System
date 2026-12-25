@@ -256,10 +256,10 @@ The 09:40 Continuation 23 figure of 2,029 did not match the published central le
 
 **Architect work saved in freeze commit:**
 
-- Freeze commit: `PENDING_THIS_COMMIT` on `audit/t01c/next/architect-delivery` (the owner-facing exact resume ref is replaced by the pushed hash immediately after commit).
+- Freeze commit: `4942e1c3a6f4de7e365ba161adbd11267fb25875` on `audit/t01c/next/architect-delivery`.
 - Includes decision 117 for SYS-015 retry idempotency, decisions 124 for SEC-007 normal/permissions, and reconciled evidence/gaps/summary plus branch inventory.
 - The current unreviewed M02-W3 cross-module candidate at `53dcf14` is not accepted. Resume review there first.
 
 **Known blockers and follow-up:** SET-012.retry_idempotency has a repeated-profile-save witness that statically shows two update sync events for two calls, so it is not accepted as idempotent. AUX-051.permissions lacks an apparent PDF-export permission gate. SYS-022 Direct pairing UI physical/cross-module paths lack an injectable fake client route through the cached factory and host-listener startup. Blocker details remain in BLOCKERS.md and M03 lane notes.
 
-**Exact resume:** Fetch `origin`, check out `audit/t01c/next/architect-delivery` at the freeze commit hash, and start with the pending `SEC-007.cross_module` witness on M02-W3 commit `53dcf14675f0aedc8eac2d9d4b042345e142a54f`. Then resume only the existing M01/M02/M03 ownership. Worker slots are currently stopped and must remain stopped until the owner resumes the task. This is a temporary pause, not T01c closure.
+**Exact resume:** Fetch `origin` and check out exact freeze commit `4942e1c3a6f4de7e365ba161adbd11267fb25875` on `audit/t01c/next/architect-delivery`. Start with the pending `SEC-007.cross_module` witness on M02-W3 commit `53dcf14675f0aedc8eac2d9d4b042345e142a54f`. Then resume only the existing M01/M02/M03 ownership. Worker slots are currently stopped and must remain stopped until the owner resumes the task. This is a temporary pause, not T01c closure.
