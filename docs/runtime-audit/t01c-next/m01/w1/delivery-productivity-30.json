@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "0a31083ad1aa09e986b57dd8adc8c0cbf3059f95",
+  "scope": "One current-ledger-filtered PUR-003 failure-atomicity witness with injected cancellation journal failure",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-003.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_cancel_trace_test.dart",
+        "selector": "failed purchase cancellation leaves durable effects and stock unchanged",
+        "line": 114
+      },
+      "source_reference": "lib/data/app_store_purchases_reversal.dart:370-520",
+      "verification_logic": "Seed a received purchase and snapshot purchases, lines, stock, inventory batches, accounting journals/lines, supplier account transactions and sync rows. Inject a temporary SQLite journal-insert abort during cancellation, expect failure, remove the trigger in finally, then compare all durable snapshots and verify hydrated purchase remains received with stock unchanged.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

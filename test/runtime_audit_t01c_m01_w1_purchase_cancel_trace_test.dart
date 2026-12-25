@@ -109,4 +109,87 @@ void main() {
       expect(supplierCancellation.single.read<double>('credit'), 0);
     },
   );
+
+  test(
+    'failed purchase cancellation leaves durable effects and stock unchanged',
+    () async {
+      const productId = 'm01-w1-purchase-cancel-failure-product';
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-PUR-CANCEL-FAIL',
+          name: 'M01 W1 purchase cancel failure item',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: 'm01-w1-purchase-cancel-failure-supplier',
+        supplierName: 'M01 W1 purchase cancel failure supplier',
+        receiveNow: true,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 purchase cancel failure item',
+            quantity: 5,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      Future<Map<String, List<Map<String, Object?>>>> snapshot() async {
+        final result = <String, List<Map<String, Object?>>>{};
+        for (final table in <String>[
+          'purchases',
+          'purchase_items',
+          'stock_movements',
+          'warehouse_inventory',
+          'inventory_batch_balances',
+          'journal_entries',
+          'journal_lines',
+          'account_transactions',
+          'sync_events',
+          'sync_queue',
+        ]) {
+          result[table] = (await db.customSelect(
+            'SELECT * FROM $table ORDER BY rowid',
+          ).get())
+              .map((row) => Map<String, Object?>.from(row.data))
+              .toList();
+        }
+        return result;
+      }
+
+      final before = await snapshot();
+      await db.customStatement('''
+        CREATE TEMP TRIGGER m01_w1_fail_purchase_cancel_journal
+        BEFORE INSERT ON journal_entries
+        WHEN NEW.reference_type = 'purchase'
+        BEGIN SELECT RAISE(ABORT, 'injected purchase cancellation failure'); END
+      ''');
+      try {
+        await expectLater(
+          store.commerce.cancelPurchase(
+            purchase.id,
+            reason: 'M01 W1 injected failure',
+          ),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS m01_w1_fail_purchase_cancel_journal',
+        );
+      }
+      expect(await snapshot(), before);
+      final inMemory = store.commerce.purchases.singleWhere(
+        (candidate) => candidate.id == purchase.id,
+      );
+      expect(inMemory.status, 'Received');
+      expect(inMemory.reversalApplied, isFalse);
+      expect(await store.inventory.totalStockFromSqlite(productId), 5);
+    },
+  );
 }
