@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "AUX-063.calculation",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/unified_batch_phase4_closure_service.dart:167-213",
+    "lib/core/services/unified_batch_phase4_closure_service.dart:91-113",
+    "test/unified_batch_phase4_test.dart:64-120"
+  ],
+  "candidate_review": "The existing normal closure test seeds product cost 2.5 and warehouse quantity 7, then checks one cutover, resulting batch quantity 7, costing method/history, and closure marker. It does not query the created inventory_batches.unit_cost or assert the expected opening cost.",
+  "source_observation": "_openingCost selects movement quantity and carrying value and uses carryingValue/warehouseQuantity only when movement quantity matches the warehouse balance; otherwise it falls back in order to averageCost, lastCost, usdCost, then product.cost. The closure then passes this computed value into ensureUnifiedCutoverInTransaction.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. The source defines several calculation branches, but the linked behavior witness does not observe the resulting unit cost. A calculation-specific fixture must set a known matching movement basis and independently read the created batch unit_cost; no sync or cross-device inference is made here.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
