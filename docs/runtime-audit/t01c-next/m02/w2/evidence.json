@@ -433,6 +433,12 @@
       "reason": "After updateStoreProfile disables negative cash, the candidate directly queries settings.value for store_profile_v5 and asserts the persisted allowNegativeCashBalance false before reload, then confirms the AccountingService policy denies an overdrawn cash outflow. This adds physical row evidence for the setting-to-consumer path; remains PARTIAL / NOT_RUN pending independent review."
     },
     {
+      "requirement_id": "SET-015.invalid_boundary",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-015-INVALID malformed persisted cash policy falls back to denial",
+      "reason": "Writes a malformed string where the typed StoreProfile bool is expected, reloads profile state, and checks the false fallback reaches AccountingService by denying an overdrawn cash outflow while the invalid durable value remains. This covers malformed persisted data, not interactive input; candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
+    },
+    {
       "requirement_id": "PRD-017.failure_atomicity",
       "test_path": "test/runtime_audit_pricing_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite",

@@ -240,6 +240,65 @@ void main() {
     expect(store.runtime.profile.allowNegativeCashBalance, finalPolicy);
   });
 
+  test(
+    'AUD-T01C-M02-W2-SET-015-INVALID malformed persisted cash policy falls back to denial',
+    () async {
+      await store.sync.ensureLoaded();
+      await AccountingService.createCashLocation(
+        name: 'Malformed policy drawer',
+        type: 'cash_drawer',
+        code: 'W2-MALFORMED-CASH',
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+      );
+      final cash = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM cash_locations WHERE code = 'W2-MALFORMED-CASH'",
+      ).getSingle();
+      final cashId = cash.read<String>('id');
+      await AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: cashId,
+        amount: 10,
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+      );
+      await store.runtime.updateStoreProfile(
+        store.runtime.profile.copyWith(allowNegativeCashBalance: true),
+      );
+
+      final profileRow = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final malformed = jsonDecode(profileRow.read<String>('value'))
+          as Map<String, dynamic>;
+      malformed['allowNegativeCashBalance'] = 'true';
+      await SqliteMigrationManager.database!.customUpdate(
+        "UPDATE settings SET value = ? WHERE key = 'store_profile_v5'",
+        variables: <Variable<Object>>[
+          Variable<String>(jsonEncode(malformed)),
+        ],
+      );
+      await store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(store.runtime.profile.allowNegativeCashBalance, isFalse);
+      expect(AccountingService.allowNegativeCashBalance, isFalse);
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      expect(
+        (jsonDecode(persisted.read<String>('value'))
+            as Map<String, dynamic>)['allowNegativeCashBalance'],
+        'true',
+      );
+      await expectLater(
+        AccountingService.ensureCashOutflowAllowed(
+          cashLocationId: cashId,
+          amount: 25,
+        ),
+        throwsStateError,
+      );
+    },
+  );
+
   test('AUD-T01C-W15-009 persisted invoice print settings select configured output',
     // Pair case IDs: AUD-T01C-W15-044, AUD-T01C-W15-045, AUD-T01C-W15-046, AUD-T01C-W15-073
     () async {
