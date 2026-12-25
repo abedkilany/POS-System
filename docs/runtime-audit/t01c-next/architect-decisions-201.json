@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-011.normal",
+      "manager": "M02",
+      "manager_head": "b88a93122bc4368379e1d088fc084d9652740bbb",
+      "witness_revision": "b88a93122bc4368379e1d088fc084d9652740bbb",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "line": 293,
+      "end_line": 330,
+      "selector": "AUD-T01C-W15-012 settings-view user can change locale and theme through SettingsPage callbacks",
+      "reason": "The test mounts SettingsPage, taps Dark, verifies the parent-rendered ThemeMode becomes dark, and reloads the persisted value through the runtime owner to confirm ThemeMode.dark. Source review ties the control to onThemeModeChanged and the theme_mode_v1 persistence path. This is the indexed theme-change successful UI route; execution remains NOT_RUN."
+    }
+  ]
+}

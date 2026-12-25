@@ -86,3 +86,6 @@ audit/t01c/next/m02-w3,29a2fd457e5e0837899042c54fda6da313e61c23,current-next,M02
 audit/t01c/next/m02/w1,977b16bb54f98573cdcbd18cf905d7fc3c51aa33,current-next,M02-W1 continuation worker,remote verified; BAR-003 concurrency blocker
 audit/t01c/next/m02-w2,b88a93122bc4368379e1d088fc084d9652740bbb,current-next,M02-W2 continuation worker,remote verified; PRD-024 concurrency blocker
 audit/t01c/next/m02-w3,cfb5b1d27c7daf209306f003712520a5b560007d,current-next,M02-W3 continuation worker,remote verified; INV-009 accepted
+audit/t01c/next/m02/w1,ecf96366e071d4d8ddc72e4f4f4eff058ecd32a1,current-next,M02-W1 continuation worker,remote verified; SEC-013 failure boundary
+audit/t01c/next/m02-w2,d82d4dcbf2089302a56278f4cc41490b8db6a514,current-next,M02-W2 continuation worker,remote verified; PRD-002 edit route blocker
+audit/t01c/next/m02-w3,e0c7b59bd1e2a430ec33cccc0d42993b0d38c971,current-next,M02-W3 continuation worker,remote verified; SET-016 consumer candidate

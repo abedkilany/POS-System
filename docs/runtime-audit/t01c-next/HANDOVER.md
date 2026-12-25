@@ -383,3 +383,8 @@ Decision 199 accepted the PRD-018 price-history UI witness. M02 now has 420 acce
 ## M02 continuation — 2026-12-25 19:07 UTC
 
 Decision 200 accepted `INV-009.invalid_boundary`: an untracked product is rejected before batch or movement rows are written. M02 now has 421 accepted, 156 partial, 49 missing, and 18 blocked (223 open); repository totals are 2,216 accepted and 1,212 open. W1 added a barcode-generation concurrency blocker review; W2’s settings and quick-grid rows remain candidates/blockers; W3 added a PRD-018 price-history UI witness and the accepted INV-009 boundary witness. Latest worker heads verified: W1 `977b16bb54f98573cdcbd18cf905d7fc3c51aa33`, W2 `b88a93122bc4368379e1d088fc084d9652740bbb`, W3 `cfb5b1d27c7daf209306f003712520a5b560007d`.
+
+
+## M02 continuation — 2026-12-25 19:08 UTC
+
+Decision 201 accepted `SET-011.normal` for the SettingsPage theme change and persisted theme readback. M02 now has 422 accepted, 155 partial, 49 missing, and 18 blocked. W1 mapped SEC-013’s local identity failure boundary but cannot observe/compensate a remote registration side effect; W2 mapped PRD-002’s missing edit route; W3 added a SET-016 accounting consumer candidate that does not claim widget interaction. All remain NOT_RUN. Latest worker heads checked: W1 `ecf96366e071d4d8ddc72e4f4f4eff058ecd32a1`, W2 `d82d4dcbf2089302a56278f4cc41490b8db6a514`, W3 `e0c7b59bd1e2a430ec33cccc0d42993b0d38c971`.

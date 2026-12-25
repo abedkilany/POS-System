@@ -163,3 +163,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `BAR-003.concurrency` remains MISSING: `_generating` is set after the confirmation await, allowing concurrent callbacks through; the unrun candidate checks unique cached/durable barcodes but not sync delivery (`m02/w1/BAR-003-concurrency-review.json`).
+
+
+`SEC-013.failure_atomicity` remains MISSING: local identity recovery updates memory before SQLite persistence after a remote registration call; the unrun candidate cannot observe or compensate the control-plane registration result. Preserve this as a two-boundary failure gap (`m02/w1/SEC-013-failure-atomicity-review.json`). `PRD-002.normal` remains PARTIAL because product create uses the catalog owner directly and no public ProductsPage edit route is covered (`m02/w2/continuation-26.md`).
