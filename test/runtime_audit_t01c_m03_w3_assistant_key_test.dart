@@ -395,4 +395,63 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'M03 assistant provider save serializes while secure storage is writing',
+    (tester) async {
+      final secureStorage = <String, String>{};
+      final fixture = (await tester.runAsync(
+        () => M03Fixture.open(secureStorageValues: secureStorage),
+      ))!;
+      const provider = AssistantProvider.gemini;
+      const key = 'M03-concurrent-provider-key';
+      await AssistantProviderSettingsService.savePreferredProvider(
+        store: fixture.store,
+        provider: provider,
+      );
+      final releaseWrite = Completer<void>();
+      var writeCalls = 0;
+      const channel = MethodChannel(
+        'plugins.it_nomads.com/flutter_secure_storage',
+      );
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'write') {
+          writeCalls++;
+          await releaseWrite.future;
+          secureStorage[call.arguments['key'] as String] =
+              call.arguments['value'] as String;
+          return null;
+        }
+        if (call.method == 'read') {
+          return secureStorage[call.arguments['key'] as String];
+        }
+        throw MissingPluginException(call.method);
+      });
+
+      await tester.pumpWidget(
+        m03App(AssistantProviderSettingsPage(store: fixture.store)),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AssistantProviderSettingsPage)),
+      );
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), 'gemini-2.0-flash');
+      await tester.enterText(fields.at(1), key);
+      final save = find.widgetWithText(
+        FilledButton,
+        tr.text('assistant_save_provider'),
+      );
+      await tester.tap(save);
+      await tester.pump();
+      expect(writeCalls, 1);
+      expect(tester.widget<FilledButton>(save).onPressed, isNull);
+
+      releaseWrite.complete();
+      await tester.pumpAndSettle();
+      expect(writeCalls, 1);
+      expect(secureStorage.values, [key]);
+    },
+  );
 }
