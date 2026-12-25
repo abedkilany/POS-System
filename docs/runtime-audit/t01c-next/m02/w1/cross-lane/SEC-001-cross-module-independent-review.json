@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SEC-001.cross_module",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/store_bootstrap_service.dart:62-133",
+    "lib/data/app_store_identity_users.dart:333-346",
+    "test/runtime_audit_w16_security_accounts_test.dart:82-123"
+  ],
+  "review": "The bootstrap owner service transitions runtime identity to Host, persists the first administrator and applies the active session. The candidate checks Host role in memory, the durable owner row and hashed credential, then reopens the same database and verifies identity and owner state together plus successful local login. This directly links runtime identity setup to local security provisioning across restart.",
+  "scope_limit": "The candidate does not inspect identity transport settings as a separate receiver, exact sync/outbox event payloads, or any remote control-plane consumer. It is a direct-service candidate and remains NOT_RUN.",
+  "recommendation": "Retain PARTIAL / NOT_RUN pending execution and the indexed cross-module contract's exact receiver scope. The observed source/test pairing supports the local identity-to-security handoff only."
+}
