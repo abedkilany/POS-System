@@ -1192,6 +1192,58 @@ void main() {
     restarted.dispose();
   });
 
+  // AUD-T01C-W12-INV017-CONCURRENCY
+  test('AUD-T01C-W12-INV017-CONCURRENCY approval and cancellation have one durable winner',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w12-count-lifecycle-race', code: 'W12-CLR', stock: 0, cost: 4),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W12 count lifecycle race',
+      code: 'W12-CLR',
+    );
+    final session = await store.inventory.createInventoryCountSession(
+      warehouseId: warehouse.id,
+    );
+    await store.inventory.countInventoryLine(
+      sessionId: session.id,
+      productId: 'w12-count-lifecycle-race',
+      countedQty: 5,
+    );
+
+    final outcomes = await Future.wait<bool>(<Future<bool>>[
+      _completes(store.inventory.approveInventoryCount(session.id)),
+      _completes(store.inventory.cancelInventoryCount(session.id)),
+    ]);
+    expect(outcomes.where((value) => value).length, 1);
+    expect(outcomes.where((value) => !value).length, 1);
+
+    final persisted = (await BusinessSqliteStore.readInventoryCounts(
+      SqliteMigrationManager.database!,
+    )).singleWhere((item) => item.id == session.id);
+    expect(persisted.status, anyOf('approved', 'cancelled'));
+    final movementCount = await _countRows(
+      'stock_movements',
+      "reference_id = ? AND movement_type = 'count_adjustment' AND deleted_at = ''",
+      <Variable<Object>>[Variable<String>(session.id)],
+    );
+    final journalCount = await _countRows(
+      'journal_entries',
+      "reference_type = 'inventory_count' AND reference_id = ? AND status = 'posted' AND deleted_at = ''",
+      <Variable<Object>>[Variable<String>(session.id)],
+    );
+    if (persisted.status == 'approved') {
+      expect(movementCount, 1);
+      expect(journalCount, 1);
+      expect(await _warehouseQuantity(store, 'w12-count-lifecycle-race', warehouse.id), 5);
+    } else {
+      expect(movementCount, 0);
+      expect(journalCount, 0);
+      expect(await _warehouseQuantity(store, 'w12-count-lifecycle-race', warehouse.id), 0);
+    }
+  });
+
   test('AUD-T01C-W12-017 concurrent transfer orders conserve both warehouse totals',
       () async {
     // AUD-T01C-W12-INV018-CONCURRENCY

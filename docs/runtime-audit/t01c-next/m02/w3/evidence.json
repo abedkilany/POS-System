@@ -899,6 +899,19 @@
         "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:711-742",
         "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:55-127"
       ]
+    },
+    {
+      "requirement_id": "INV-017.concurrency",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-INV017-CONCURRENCY approval and cancellation have one durable winner",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate creates a counted inventory session, overlaps approval and cancellation for the same session, and expects exactly one operation to complete. It then reads the durable session, stock movement rows, posted journal rows, and warehouse quantity directly; the assertions require those financial/inventory effects to agree with whichever lifecycle state won. This is a direct race across the approval and cancellation boundaries; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory.dart:151-190",
+        "lib/data/app_store_inventory_count_reversal_batches.dart:225-246",
+        "test/runtime_audit_w12_counts_transfers_test.dart:1089-1136"
+      ]
     }
   ]
 }
