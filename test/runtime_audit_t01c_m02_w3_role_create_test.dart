@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/services/permission_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sensitive_action.dart';
@@ -64,6 +65,14 @@ void main() {
       final linkedUser = (await BusinessSqliteStore.readUsers(db))
           .singleWhere((user) => user.id == staff.id);
       expect(linkedUser.roleId, role.id);
+      expect(
+        const PermissionService().hasPermission(
+          user: linkedUser,
+          roles: durable,
+          permission: AppPermission.inventoryView,
+        ),
+        isTrue,
+      );
     },
   );
 
