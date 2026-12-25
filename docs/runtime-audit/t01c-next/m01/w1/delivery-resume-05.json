@@ -4,8 +4,9 @@
   "base_commit": "c73f5f15",
   "scope": "AUX-068 malformed snapshot boundary and restricted actor permission",
   "bundle_summary": {
-    "keys": 5,
-    "review_candidates": 5,
+    "keys": 3,
+    "review_candidates": 2,
+    "gap_characterizations": 1,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
@@ -76,10 +77,24 @@
         "selector": "AUX-068.failure_atomicity snapshot backfill failure keeps SQLite and loaded sales consistent",
         "line": 718
       },
-      "verification_logic": "A SQLite trigger aborts the second snapshot update within a multi-document backfill. The case independently rereads both persisted snapshots and the freshly loaded model cache after the exception; both show no partial first snapshot and no second snapshot.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "This witness was not executed. It covers the observed SQLite and loaded-model state at the injected batch failure boundary.",
+      "verification_logic": "A SQLite trigger aborts the second snapshot update inside a multi-document transaction. The test independently rereads SQLite and the freshly loaded model cache after the exception: both durable snapshot columns are empty, but the first sale remains backfilled in memory while the second is still null.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The injected failure rolls back SQLite while the first in-memory model mutation survives, leaving application cache and durable rows divergent. This does not establish failure atomicity. The witness was not executed.",
       "execution": "NOT_RUN"
+    }
+  ],
+  "excluded_duplicate_keys": [
+    {
+      "requirement_id": "AUX-068.concurrency",
+      "axis": "concurrency",
+      "current_status": "ACCEPTED_NOT_RUN",
+      "reason": "Already accepted in the canonical ledger; this branch's stale requirements snapshot showed MISSING. No new claim is made."
+    },
+    {
+      "requirement_id": "AUX-068.cross_module",
+      "axis": "cross_module",
+      "current_status": "ACCEPTED_NOT_RUN",
+      "reason": "Already accepted in the canonical ledger; this branch's stale requirements snapshot showed MISSING. No new claim is made."
     }
   ]
 }

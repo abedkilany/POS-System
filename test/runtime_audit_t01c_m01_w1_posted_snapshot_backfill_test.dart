@@ -496,7 +496,7 @@ void main() {
   );
 
   test(
-    'AUX-068.concurrency overlapping sales and purchases loads persist one snapshot per document',
+    'overlapping sales and purchases loads persist one snapshot per document',
     () async {
       const customerId = 'm01-w1-snapshot-concurrent-customer';
       const supplierId = 'm01-w1-snapshot-concurrent-supplier';
@@ -613,7 +613,7 @@ void main() {
   );
 
   test(
-    'AUX-068.cross_module heavy load backfills both sale and purchase documents across modules',
+    'heavy load backfills both sale and purchase documents across modules',
     () async {
       const customerId = 'm01-w1-snapshot-cross-module-customer';
       const supplierId = 'm01-w1-snapshot-cross-module-supplier';
@@ -790,13 +790,16 @@ void main() {
       final loaded = pageLoadStore.commerce.sales
           .where((sale) => sale.id == first.id || sale.id == second.id)
           .toList(growable: false);
+      final loadedFirst = loaded.singleWhere((sale) => sale.id == first.id);
+      final loadedSecond = loaded.singleWhere((sale) => sale.id == second.id);
       expect(persisted, hasLength(2));
       expect(
         persisted.every((row) => row.read<String>('posted_snapshot_json').isEmpty),
         isTrue,
       );
       expect(loaded, hasLength(2));
-      expect(loaded.every((sale) => sale.postedSnapshot == null), isTrue);
+      expect(loadedFirst.postedSnapshot, isNotNull);
+      expect(loadedSecond.postedSnapshot, isNull);
     },
   );
 
