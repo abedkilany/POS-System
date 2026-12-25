@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "MFG-001.retry_idempotency",
+  "current_status": "BLOCKED",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_domains_inventory.dart:249-260",
+    "lib/data/app_store_manufacturing_order_lifecycle.dart:91-168",
+    "test/runtime_audit_w13_manufacturing_test.dart:618-675"
+  ],
+  "source_observation": "startManufacturingOrder accepts BOM, quantity, warehouse IDs/names and notes, but no caller-supplied request identity. It computes a fresh timestamp and derives both order.id and orderNo from that timestamp before persisting and recording a create sync event. Two valid calls with identical business fields therefore have no source-defined replay key and can create separate orders.",
+  "existing_witness_limit": "The referenced lifecycle test covers invalid quantities, missing/invalid stock conditions, an injected failed insert, and a later successful create. It does not replay one identified request or define whether matching valid create fields are duplicate intent or separate orders.",
+  "blocker": "Keep BLOCKED pending an owner-defined manufacturing create request identity or approved dispatch/replay boundary. Equal field values alone cannot distinguish a transport retry from a second intentional manufacturing order; asserting one outcome would invent the contract.",
+  "scope": "Source and test review only; no application or test code changed."
+}
