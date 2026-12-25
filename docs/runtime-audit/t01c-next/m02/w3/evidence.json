@@ -1231,6 +1231,19 @@
         "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:379-456",
         "test/runtime_audit_product_catalog_test.dart:187-295"
       ]
+    },
+    {
+      "requirement_id": "SET-005.invalid_boundary",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-M02-W3-SET-005-I-01 malformed legacy logo data keeps a stable content id",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate decodes a profile with malformed legacy logo Base64, computes the expected content ID independently as SHA-256 over the raw UTF-8 string, and checks both raw payload and ID survive a StoreProfile JSON round trip. This witnesses the source-defined malformed legacy payload compatibility boundary. It does not drive the branding editor, validate actual image decoding/display, or verify SQLite persistence; those scenarios remain open. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/models/store_profile_split_02.dart:400-411",
+        "lib/models/store_profile_split_02.dart:634-668",
+        "test/runtime_audit_w14_store_currency_test.dart:639-659"
+      ]
     }
   ]
 }

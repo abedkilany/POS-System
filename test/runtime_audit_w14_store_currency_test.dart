@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/services/local_database_service.dart';
@@ -632,6 +633,28 @@ void main() {
       expect(profile.documentNumbering.invoicePrefix, 'INV-');
       expect(profile.branches, hasLength(1));
       expect(profile.branches.single.id, 'valid-branch');
+    },
+  );
+
+  test(
+    'AUD-T01C-M02-W3-SET-005-I-01 malformed legacy logo data keeps a stable content id',
+    () {
+      const malformedLogoData = 'legacy-logo-payload?';
+      final expectedAssetId =
+          'logo_${sha256.convert(utf8.encode(malformedLogoData))}';
+      final profile = StoreProfile.fromJson(<String, dynamic>{
+        'logoDataBase64': malformedLogoData,
+        'logoFileName': 'legacy-brand-mark.png',
+        'logoMimeType': 'image/png',
+      });
+      final reloadedProfile = StoreProfile.fromJson(profile.toJson());
+
+      expect(profile.logoDataBase64, malformedLogoData);
+      expect(profile.logoAssetId, expectedAssetId);
+      expect(reloadedProfile.logoDataBase64, malformedLogoData);
+      expect(reloadedProfile.logoAssetId, expectedAssetId);
+      expect(profile.logoFileName, 'legacy-brand-mark.png');
+      expect(profile.logoMimeType, 'image/png');
     },
   );
 
