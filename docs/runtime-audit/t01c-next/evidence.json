@@ -48788,6 +48788,21 @@
       "line": 36,
       "end_line": 117,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "07b8667da7f2afcadcb473974550443dcc3bcf75",
+      "requirement_id": "AUX-047.concurrency",
+      "witness_ref": "07b8667da7f2afcadcb473974550443dcc3bcf75",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_reopen_retry_test.dart",
+      "selector": "M03 concurrent assistant conversation renames keep one saved conversation",
+      "reason": "Two renameConversation calls overlap on the same saved assistant conversation with distinct titles. The witness independently verifies one durable conversation row remains, its title is one of the submitted values, and all turn rows are byte/value unchanged. It certifies concurrent rename cardinality and turn preservation without claiming ordering; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 91,
+      "end_line": 150,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84206,6 +84221,25 @@
         "end_line": 117,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-047.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two renameConversation calls overlap on the same saved assistant conversation with distinct titles. The witness independently verifies one durable conversation row remains, its title is one of the submitted values, and all turn rows are byte/value unchanged. It certifies concurrent rename cardinality and turn preservation without claiming ordering; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "07b8667da7f2afcadcb473974550443dcc3bcf75",
+        "requirement_id": "AUX-047.concurrency",
+        "witness_ref": "07b8667da7f2afcadcb473974550443dcc3bcf75",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_reopen_retry_test.dart",
+        "selector": "M03 concurrent assistant conversation renames keep one saved conversation",
+        "reason": "Two renameConversation calls overlap on the same saved assistant conversation with distinct titles. The witness independently verifies one durable conversation row remains, its title is one of the submitted values, and all turn rows are byte/value unchanged. It certifies concurrent rename cardinality and turn preservation without claiming ordering; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 91,
+        "end_line": 150,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -87753,6 +87787,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "78007c664b953ba2eeecca5a7a77b30e01a8107a2c6dbf1a1377387bf437b666"
+      }
+    },
+    {
+      "requirement_id": "AUX-047.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "RENAME_REPLAY_CHANGES_UPDATED_AT",
+      "reason": "The unrun history UI witness applies the same rename twice and independently queries SQLite after each call. The title remains the same but updated_at changes on replay; source assigns a new timestamp on every valid rename and has no replay key. This demonstrates a duplicate write side effect rather than idempotency; keep PARTIAL and open, execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "07b8667da7f2afcadcb473974550443dcc3bcf75",
+        "requirement_id": "AUX-047.retry_idempotency",
+        "witness_ref": "07b8667da7f2afcadcb473974550443dcc3bcf75",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_rename_replay_test.dart",
+        "line": 12,
+        "selector": "M03 replaying the same history rename updates its timestamp again",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "f14016b79317e6fc51dd6659f9f9eccd0a4001bb5a0c077568be898868140d00"
       }
     }
   ]

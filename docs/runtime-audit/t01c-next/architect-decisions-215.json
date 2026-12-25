@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-047.concurrency",
+      "manager": "M03",
+      "manager_head": "07b8667da7f2afcadcb473974550443dcc3bcf75",
+      "witness_revision": "07b8667da7f2afcadcb473974550443dcc3bcf75",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_reopen_retry_test.dart",
+      "line": 91,
+      "end_line": 150,
+      "selector": "M03 concurrent assistant conversation renames keep one saved conversation",
+      "reason": "Two renameConversation calls overlap on the same saved assistant conversation with distinct titles. The witness independently verifies one durable conversation row remains, its title is one of the submitted values, and all turn rows are byte/value unchanged. It certifies concurrent rename cardinality and turn preservation without claiming ordering; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -191,3 +191,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,238 accepted and 1,190 open globally. M03 has 334 accepted and 302 open. Tests remain `NOT_RUN`.
 - W1 added AUX-012 concurrency and continues on unique keys; W2 added AUX-050 calculation and is continuing; W3 is producing further Sync Monitoring or distinct M03 witnesses. Current remote heads follow.
 - Status-specific failure splits already recorded remain PARTIAL, including backup preference writes, local reset state, LAN revocation/reset, and sync queue persistence. No prohibited execution was performed.
+
+## Active production checkpoint 19
+
+- Decision `architect-decisions-215.json` accepts AUX-047.concurrent assistant conversation renames, with one row and unchanged turn rows. Status `architect-status-decisions-019.json` records AUX-047.retry_idempotency as PARTIAL because repeating the same title advances updated_at again.
+- Decision `architect-decisions-213.json` and `214.json` remain the most recent W1 backup concurrency and W2 report calculation decisions. Each witness is static-only and NOT_RUN.
+- Current global and M03 counts are reported by the structural verifier; all three workers are active and continue on their lanes. Latest branch heads are recorded below after fetch.
+- No tests/analyzer/build/app/CI were run. Continue producing and reviewing distinct MISSING/PARTIAL axes.
