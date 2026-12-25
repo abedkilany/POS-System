@@ -416,6 +416,84 @@ void main() {
       expect(stillPosted.isPosted, isTrue);
       expect(stillPosted.version, before.version);
 
+      final expenseBeforeInjectedFailure = await db.customSelect(
+        'SELECT expense_status, version, amount, payload_json '
+        'FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      final journalsBeforeInjectedFailure = await db.customSelect(
+        'SELECT id, reference_id, reversed_entry_id, status FROM journal_entries '
+        'WHERE reference_id = ? OR reversed_entry_id IN '
+        '(SELECT id FROM journal_entries WHERE reference_id = ?)',
+        variables: <Variable<Object>>[
+          Variable<String>(expenseId),
+          Variable<String>(expenseId),
+        ],
+      ).get();
+      final accountsBeforeInjectedFailure = await db.customSelect(
+        'SELECT id, reference_id, debit, credit FROM account_transactions '
+        'WHERE reference_id = ? ORDER BY id',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).get();
+      final failingEditReference =
+          '$expenseId:expense_edit:v${before.version + 1}';
+      await db.customStatement('''
+        CREATE TEMP TRIGGER m01_w1_fail_posted_expense_repost
+        BEFORE INSERT ON journal_entries
+        WHEN NEW.reference_type = 'expense'
+          AND NEW.reference_id = '$failingEditReference'
+        BEGIN SELECT RAISE(ABORT, 'injected posted expense repost failure'); END
+      ''');
+      try {
+        await expectLater(
+          store.commerce.editPostedExpense(
+            expenseId: expenseId,
+            expectedVersion: before.version,
+            amount: 31.25,
+            notes: 'M01 W1 injected repost failure',
+          ),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS m01_w1_fail_posted_expense_repost',
+        );
+      }
+      final expenseAfterInjectedFailure = await db.customSelect(
+        'SELECT expense_status, version, amount, payload_json '
+        'FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(expenseAfterInjectedFailure.data, expenseBeforeInjectedFailure.data);
+      final journalsAfterInjectedFailure = await db.customSelect(
+        'SELECT id, reference_id, reversed_entry_id, status FROM journal_entries '
+        'WHERE reference_id = ? OR reversed_entry_id IN '
+        '(SELECT id FROM journal_entries WHERE reference_id = ?)',
+        variables: <Variable<Object>>[
+          Variable<String>(expenseId),
+          Variable<String>(expenseId),
+        ],
+      ).get();
+      expect(
+        journalsAfterInjectedFailure.map((row) => row.data).toList(),
+        journalsBeforeInjectedFailure.map((row) => row.data).toList(),
+      );
+      final accountsAfterInjectedFailure = await db.customSelect(
+        'SELECT id, reference_id, debit, credit FROM account_transactions '
+        'WHERE reference_id = ? ORDER BY id',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).get();
+      expect(
+        accountsAfterInjectedFailure.map((row) => row.data).toList(),
+        accountsBeforeInjectedFailure.map((row) => row.data).toList(),
+      );
+      final stillPostedAfterFailure = store.commerce.expenses.singleWhere(
+        (expense) => expense.id == expenseId,
+      );
+      expect(stillPostedAfterFailure.isPosted, isTrue);
+      expect(stillPostedAfterFailure.version, before.version);
+      expect(stillPostedAfterFailure.amount, before.amount);
+
       final edited = await store.commerce.editPostedExpense(
         expenseId: expenseId,
         expectedVersion: before.version,
