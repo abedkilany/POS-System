@@ -5,12 +5,12 @@
   "requirement": "BAR-001.cross_module",
   "test_path": "test/runtime_audit_w10_barcode_test.dart",
   "selector": "scanned barcode populates the product editor field",
-  "candidate_status": "ACCEPT_READY_NOT_RUN_FOR_SCANNER_TO_PRODUCT_EDITOR",
+  "candidate_status": "MISSING_RETAIN_WORKTREE_MISMATCH",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/features/products/products_page_methods_03.dart:53-65",
     "test/runtime_audit_w10_barcode_test.dart:589-627"
   ],
-  "review": "The widget test opens ProductsPage, opens the Add Product dialog, taps the camera scan control, feeds a padded barcode through the fake scanner platform, and asserts the product editor barcode TextFormField contains the trimmed returned value. The owning method awaits BarcodeScannerPage's string result, checks mounted/nonempty, and writes that value to barcodeController. This is the exact indexed scanner-to-product-editor consumer handoff. Recommend accept-ready for field population only; save/persistence of the product is outside this cross-module assertion.",
-  "scope_note": "The tested route is product editor only; scanner-to-sales flow is not claimed. Execution remains NOT_RUN."
+  "review": "The candidate content in the W1 checkout opens ProductsPage, opens Add Product, taps the camera scan control, feeds a padded barcode through a fake scanner platform, and asserts the editor field contains the trimmed value; the owning method awaits BarcodeScannerPage's result and writes it to barcodeController. However, the architect pinned working tree at `9ea66e7629710fc6333456969a341d1b3e662e71` does not contain `test/runtime_audit_w10_barcode_test.dart` (`git cat-file -e HEAD:test/runtime_audit_w10_barcode_test.dart` fails). This candidate cannot be counted in the designated architect snapshot until the test is integrated there. Keep the central row open despite the scoped behavior seen in the separate worker checkout.",
+  "scope_note": "Worktree mismatch: test file exists in W1 checkout but not architect pinned checkout. Scanner-to-sales and product persistence are not claimed. Execution remains NOT_RUN."
 }
