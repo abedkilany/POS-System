@@ -62,4 +62,33 @@ void main() {
     ).getSingle();
     expect(persisted.read<int>('count'), 0);
   });
+
+  testWidgets('AUX-077 active Direct pairing code survives Sync settings mount',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    await LocalDatabaseService.setString('direct_pairing_code_v1', 'M03-ACTIVE');
+    await LocalDatabaseService.setString(
+      'direct_pairing_expires_at_v1',
+      DateTime.now().add(const Duration(minutes: 2)).toIso8601String(),
+    );
+    m03UseWideView(tester);
+    await tester.pumpWidget(
+      m03App(SettingsPage(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      )),
+    );
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+    await tester.tap(find.text(tr.text('sync')));
+    await tester.pumpAndSettle();
+    expect(find.text('Regenerate Direct Code'), findsOneWidget);
+    expect(LocalDatabaseService.getString('direct_pairing_code_v1'),
+        'M03-ACTIVE');
+    await tester.tap(find.text(tr.text('show_code')));
+    await tester.pumpAndSettle();
+    expect(find.text('M03-ACTIVE'), findsOneWidget);
+  });
 }
