@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "d103af15cebb88439b1cc5a7f0c29a98efdb672d",
+  "scope": "M01-W3 received purchase edit transaction failure atomicity",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-020.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_received_purchase_edit_atomicity_test.dart",
+        "selector": "received purchase edit rolls back when replacement receipt insert fails",
+        "line": 10
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:159-160, 236-257, 288-289, 338-346; test/runtime_audit_t01c_m01_w3_received_purchase_edit_atomicity_test.dart:10-150",
+      "verification_logic": "The test starts with a received 4 × USD 6 purchase and injects a SQLite abort only on the replacement purchase_receive movement for an attempted 5 × USD 6 edit. That insertion happens after the edit transaction has reversed the original stock and accounting effects. The failure assertion is followed by exact SQLite checks of purchase status/version and item quantity/cost, counts of stock movements, journal entries, supplier account transactions and sync events, inventory stock, and the in-memory purchase version. All must retain their pre-edit state.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Static review maps the trigger to the repost insert inside the received-edit transaction and checks durable, application-memory and side-effect invariants; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
