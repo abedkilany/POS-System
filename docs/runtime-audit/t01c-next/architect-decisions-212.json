@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-031.cross_module",
+      "manager": "M02",
+      "manager_head": "4b517cddb21fe5af6cdec6452281f4ed630ff154",
+      "witness_revision": "4b517cddb21fe5af6cdec6452281f4ed630ff154",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 589,
+      "end_line": 614,
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "The rendered transfer list consumes a catalog product and its source-warehouse availability: it shows Available: 5 and selecting the product creates a local draft line with total 5. Direct SQLite reads establish that the transfer-order row is absent and source stock remains five before submission. W1 independently reviewed this exact catalog/inventory-to-draft consumer boundary. This accepts the pre-submit UI consumer scope only; no posted-transfer effect is claimed. Execution remains NOT_RUN."
+    }
+  ]
+}

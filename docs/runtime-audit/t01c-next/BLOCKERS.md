@@ -184,3 +184,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `AUX-063.reversal` remains MISSING: failed startup transactions may be retried, but no source-level post-commit compensation/reversal path or approved contract exists for a completed cutover. Required evidence is a durable committed-cutover state and a supported compensation/recovery outcome; no application change is authorized in this round.
+
+
+`BAR-003.failure_atomicity` remains MISSING: the candidate injects a second product write failure and observes a cached/durable split, but no batch transaction or approved compensation is present. Evidence remains NOT_RUN and does not establish successful atomicity.

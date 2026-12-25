@@ -129,3 +129,10 @@ W3 added `SEC-001.cross_module` for the first-bootstrap path spanning runtime Ho
 Decision 211 accepted `INV-031.permissions` for the local transfer-draft action: a session without warehouse-management permission receives the denial message and has no draft controls; a manager with the permission can add a draft item. W1 independently reviewed this boundary. Posted-transfer and server authorization remain outside the claim. M02 now has 432 accepted / 212 open (145 partial, 49 missing, 18 blocked); repository totals 2,227 accepted / 1,201 open.
 
 W1 also documented `AUX-063.reversal` as MISSING because retry after failed startup transaction does not establish compensation of an already committed cutover. W2 added `INV-031.reversal` for the local draft inverse; it remains PARTIAL/NOT_RUN pending independent review. Latest observed worker heads: W1 `c56f77601530179ed6fc0115282b0dfce5649395`, W2 `3b1db041d32c96eb955441a80e76aa366cc4b652`, W3 `8fb31277856e45a5ce6858f735a402c4d83494c4`.
+
+
+## M02 continuation — 2026-12-25 18:03 UTC
+
+Decision 212 accepted `INV-031.cross_module` for the catalog and warehouse-availability consumer into the local transfer draft. The rendered row shows the seeded available quantity, selection creates the expected draft total, and direct SQLite reads show no order or stock change before submission. W1 independently reviewed the exact boundary. M02 now has 433 accepted / 211 open (144 partial, 49 missing, 18 blocked); repository totals 2,228 accepted / 1,200 open.
+
+W1 separately reviewed `BAR-003.failure_atomicity`: the unrun second-row failure candidate observes cached/durable divergence and lacks approved compensation, so the row remains MISSING/NOT_RUN. Latest worker heads observed: W1 `49f1509eb3fe374e86334d7f50e4c9654831caf4`, W2 `4b517cddb21fe5af6cdec6452281f4ed630ff154`, W3 `584c82d2a5584340417911781a73929567d7526a`.

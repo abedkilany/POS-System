@@ -148,3 +148,7 @@ audit/t01c/next/m02-w3,8fb31277856e45a5ce6858f735a402c4d83494c4,current-next,M02
 
 audit/t01c/next/m02/w1,c56f77601530179ed6fc0115282b0dfce5649395,current-next,M02-W1 continuation worker,remote verified; AUX-063 committed-cutover reversal gap
 audit/t01c/next/m02-w2,3b1db041d32c96eb955441a80e76aa366cc4b652,current-next,M02-W2 continuation worker,remote verified; INV-031 draft reversal candidate; review pending
+
+audit/t01c/next/m02/w1,49f1509eb3fe374e86334d7f50e4c9654831caf4,current-next,M02-W1 continuation worker,remote verified; BAR-003 split witness reviewed and retained MISSING
+audit/t01c/next/m02-w2,ea02bd7c324037bec79049be8c222cccfca9393d,current-next,M02-W2 continuation worker,remote verified; INV-031 restart candidate
+audit/t01c/next/m02-w3,584c82d2a5584340417911781a73929567d7526a,current-next,M02-W3 continuation worker,remote verified; INV-017 failure split candidate
