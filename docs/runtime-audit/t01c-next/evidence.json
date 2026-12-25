@@ -47123,6 +47123,21 @@
       "line": 48,
       "end_line": 84,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "4070de67201da8643b67e912bac017017f249570",
+      "requirement_id": "AUX-061.retry_idempotency",
+      "witness_ref": "4070de67201da8643b67e912bac017017f249570",
+      "test_path": "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-AUX-061 repeated incomplete-bootstrap startup stays invalidated",
+      "reason": "The same persisted incomplete Direct-client bootstrap is reopened twice with fresh AppStores. Each startup clears durable active_user and remember_login values, leaves the owner row singular, and adds no sync events. This proves the local startup invalidation replay is stable; no remote claim is made. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 29,
+      "end_line": 95,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80620,6 +80635,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 48,
         "end_line": 84,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-061.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The same persisted incomplete Direct-client bootstrap is reopened twice with fresh AppStores. Each startup clears durable active_user and remember_login values, leaves the owner row singular, and adds no sync events. This proves the local startup invalidation replay is stable; no remote claim is made. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "4070de67201da8643b67e912bac017017f249570",
+        "requirement_id": "AUX-061.retry_idempotency",
+        "witness_ref": "4070de67201da8643b67e912bac017017f249570",
+        "test_path": "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart",
+        "selector": "AUD-T01C-M02-W2-AUX-061 repeated incomplete-bootstrap startup stays invalidated",
+        "reason": "The same persisted incomplete Direct-client bootstrap is reopened twice with fresh AppStores. Each startup clears durable active_user and remember_login values, leaves the owner row singular, and adds no sync events. This proves the local startup invalidation replay is stable; no remote claim is made. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 29,
+        "end_line": 95,
         "execution": "NOT_RUN"
       }
     }
