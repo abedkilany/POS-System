@@ -1,0 +1,15 @@
+{
+  "worker": "M02-W1",
+  "requirement": "SET-003.failure_atomicity",
+  "status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-W14-SET-003-FA-01 injected store-profile persistence failure leaves profile unchanged",
+  "changed_path": "test/runtime_audit_w14_store_currency_test.dart",
+  "source_refs": [
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-476",
+    "test/runtime_audit_w14_store_currency_test.dart:855-919"
+  ],
+  "candidate_update": "The shared failure case now reads the durable store_profile_v5 value directly before injecting the settings trigger failure and compares the SQLite value again after the failed update and reload. Existing assertions cover live profile fields and in-memory sync-change state.",
+  "review_disposition": "Retain PARTIAL/NOT_RUN. This adds an independent durable profile-row observation for the failing store-profile write. The shared selector maps multiple SET IDs and drives updateStoreProfile directly rather than each indexed settings UI action, so exact per-row route coverage remains for architect review; the candidate is unexecuted."
+}
