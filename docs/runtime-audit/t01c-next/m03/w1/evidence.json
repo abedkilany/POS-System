@@ -491,6 +491,18 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_concurrency_test.dart",
       "selector": "provider model refresh suppresses overlapping requests while loading",
       "reason": "Holds the provider-model GET pending, verifies the refresh control is disabled, taps again, and asserts only one GET, the first response model in UI, and the same securely stored key afterward. Scope is overlapping input within one provider-settings widget. Candidate only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-044.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "LAN Host revocation reset survives a fresh application store",
+      "reason": "Runs the exact Host wipe response against a file-backed client fixture, closes the first AppStore/database, reopens the same SQLite file in a fresh AppStore, and independently checks persisted standalone/local-only identity, cleared local data, and empty sync queue. Candidate only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-044.cross_module",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
+      "selector": "LAN Host revocation triggers an isolated client reset and ACK",
+      "reason": "Drives the isolated Host revocation response through the LAN pull, checks the exact device-wipe ACK payload sent to the Host, and checks the receiving client reset result and role/mode/identity outcome. Candidate is limited to Host response → client recovery → ACK boundary; no M01/M02 work claimed. Execution remains NOT_RUN."
     }
   ]
 }
