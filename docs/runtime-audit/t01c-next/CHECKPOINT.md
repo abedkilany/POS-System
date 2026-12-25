@@ -569,3 +569,6 @@ W2 documented `SEC-014.retry_idempotency`: the resume button invokes a general s
 
 
 W2 documented `SEC-014.concurrency`: the page-local `_checkingSuspension` flag serializes one widget instance, but shared sync orchestration has no in-flight lock; separate instances or other initiators can overlap push/pull and state updates. No controlled schedule/transport seam exists, so the row remains MISSING/NOT_RUN. Latest local W2 head: `91851b5537fc6bf2b28a79d7a8697d4b9e0d5b0d`; counts unchanged.
+
+
+W2 documented `SEC-014.failure_atomicity`: the sync routine can complete push, then fail during pull/snapshot repair while retaining the successful push count; the routine has no compensating push or rollback, and the login gate does not compare remote/local state. This is source evidence only and remains MISSING/NOT_RUN. Latest local W2 head: `6bcf406cb226c5117cf4c733c759b1327267df45`; counts unchanged.
