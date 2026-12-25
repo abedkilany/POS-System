@@ -9,7 +9,7 @@
     "current_status_counts": {
       "MISSING": 2
     },
-    "evidence_update": "Adds a worker candidate that injects a SQLite failure on the second product update through the missing-barcode UI action and compares both in-memory and durable product rows. The test is unexecuted and no partial-result policy is inferred; both axes remain MISSING/NOT_RUN.",
+    "evidence_update": "Adds unexecuted concurrency and failure-injection candidate witnesses for missing-barcode batch generation. The concurrency candidate opens two confirmation flows before starting them and compares generated values in memory/SQLite; the failure candidate rejects the later product write. Both remain MISSING/NOT_RUN pending review and execution.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -19,19 +19,18 @@
       "axis": "concurrency",
       "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_security_barcode_test.dart",
-        "selector": "missing barcode generation requires permission and confirmation before saving",
-        "line": 422,
-        "line_start": 422,
-        "line_end": 431
+        "test_path": "test/runtime_audit_t01c_m02_w1_batch_barcode_concurrency_test.dart",
+        "selector": "AUD-T01C-M02-W1-BAR-003-C-01 overlapping confirmed batches preserve unique durable barcodes",
+        "line_start": 29,
+        "line_end": 89
       },
       "source_reference": [
         "lib/features/barcode/barcode_labels_page.dart:138-159",
         "test/runtime_audit_security_barcode_test.dart:422-431"
       ],
-      "verification_logic": "The linked test only searches source text for the permission/_generating guard, confirmation gate, missing-barcode filter, and update call. Source places the `_generating` check at line 139 before awaiting confirmation at 140-146, and sets it only after confirmation at 147; the witness does not overlap triggers or assert unique resulting values. This is a potential race window only, not an observed concurrent outcome.",
+      "verification_logic": "The candidate invokes the exposed UI callback twice before either confirmation resolves, confirms both dialogs, then compares both generated product barcodes in memory and independent SQLite reads for nonempty unique outcomes. This exercises the pending-confirmation overlap window identified in source. The candidate is unexecuted and claims no observed outcome.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No behavioral overlap witness. Because confirmation is awaited before `_generating` is set and the guard is not rechecked after the await, concurrent confirmed triggers are not ruled out by this source test. Keep MISSING until overlapping UI triggers and resulting product/barcode state are observed.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep MISSING pending independent review and permitted execution evidence establishing overlap order, unique product values, durable state and any sync effects.",
       "execution": "NOT_RUN"
     },
     {
