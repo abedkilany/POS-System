@@ -512,3 +512,10 @@ Latest verified worker heads: W1 `7ddfd93184b491f692199fce61273cbfb6973a6d`, W2 
 Decision 213 accepted `INV-022.normal` for the owning transfer-history UI: after checking the durable transfer identity and item payload, the authorized history page displays its order number and warehouse endpoints. W1 independently reviewed the route. M02 now has 434 accepted / 210 open (143 partial, 49 missing, 18 blocked); repository totals 2,229 accepted / 1,199 open.
 
 W3 added `SET-002.invalid_boundary` for malformed currency/rate normalization in `StoreProfile.fromJson`; it remains PARTIAL/NOT_RUN because UI persistence and reload are outside the witness. Latest observed remote heads: W1 `60457c19e5bc812113c492fbda212e1e42d00779`, W2 `eae2d5b6c502ad04ed8f74732520be26b60753eb`, W3 `5688fff6df3324c8958c244561922917e3a95501`.
+
+
+## M02 continuation — 2026-12-25 18:12 UTC
+
+W2 added `INV-022.permissions`: a restricted actor is denied on the history route, while an authorized manager sees the persisted order. It remains PARTIAL/NOT_RUN pending W1 review and is scoped to UI history access. W3 recorded `SET-002.invalid_boundary` for currency/rate fallback during model decoding only; persistence and UI remain unproven. M02 remains 434 accepted / 210 open (143 partial, 49 missing, 18 blocked); repository totals remain 2,229 accepted / 1,199 open.
+
+Latest verified worker heads: W1 `60457c19e5bc812113c492fbda212e1e42d00779`, W2 `00341e082d3f8697625b852c4a6e60dee825d20b`, W3 `5688fff6df3324c8958c244561922917e3a95501`.
