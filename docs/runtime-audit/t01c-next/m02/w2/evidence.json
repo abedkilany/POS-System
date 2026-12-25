@@ -653,6 +653,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-001-C-01 overlapping initial admin setup has one durable winner",
       "reason": "Starts two first-admin setup calls against the same empty store and asserts one winner, one durable admin row, cache-to-durable agreement, and Host identity. This is an unrun candidate for the concurrent bootstrap invariant; independent review is pending and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-018.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_barcode_feedback_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-018-FA-01 second feedback setting write failure preserves a split",
+      "reason": "Injects failure on the vibration setting after the sound setting has been saved, then checks all three exact values in the service and SQLite. The candidate records a partial multi-key write, not successful atomicity; execution remains NOT_RUN and independent review is pending."
     }
   ]
 }
