@@ -1,0 +1,68 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SEC-003-010-BOUNDARY-REVIEW",
+  "checkpoint": "dd9ee7a3859ea9f93b42c5d5b838db2bbd6c336b",
+  "current_status_counts": {
+    "MISSING": 2
+  },
+  "evidence_update": "Reviewed the logout and support-password-reset candidates against their local SQLite and remote control-plane boundaries. Neither establishes the required failure atomicity or replay contract; exact blockers and existing candidate scope are recorded below.",
+  "acceptance_claims": 0,
+  "execution": "NOT_RUN",
+  "items": [
+    {
+      "requirement_id": "SEC-003.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": [
+        {
+          "test_path": "test/runtime_audit_t01c_m02_w1_logout_failure_atomicity_test.dart",
+          "selector": "AUD-T01C-M02-W1-SEC-003-FA-01 logout active-user key failure compares memory and durable session",
+          "source_branch": "audit/t01c/next/m02/w1 at 9a135ed9e82eb371e012f6eb0c93090b70e2711c"
+        },
+        {
+          "test_path": "test/runtime_audit_t01c_m02_w1_logout_remote_failure_test.dart",
+          "selector": "AUD-T01C-M02-W1-SEC-003-FA-02 remote logout transport failure still clears local session",
+          "source_branch": "audit/t01c/next/m02/w1 at 9a135ed9e82eb371e012f6eb0c93090b70e2711c"
+        }
+      ],
+      "source_reference": [
+        "lib/data/app_store_identity_users_authentication.dart:219-237",
+        "lib/core/services/account_auth_service.dart:473-484",
+        "lib/core/services/account_auth_service.dart:278-285",
+        "lib/core/services/local_database_service_impl_03.dart:75-115"
+      ],
+      "verification_logic": "The remote transport-failure candidate throws from /api/auth/logout and verifies that fallback logout clears local state. It does not inject local persistence failure. The separate active_user_v1 abort candidate compares memory with the durable setting and is unexecuted. In logout(), the remote error is swallowed, AccountAuthCache.clear() runs, then _activeUser and _rememberLogin change before sequential active_user_v1 and remember_login_v1 writes; no cross-store transaction or compensation is visible.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "Local persistence can fail after in-memory logout; secure token/cache clearing and settings writes are separate persistence boundaries. The existing transport-failure witness covers a different stage and the local-key abort candidate is NOT_RUN. Keep open until an authorized execution and an owner-approved failure outcome or a passing atomic recovery witness resolve the cache/session split.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-010.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": [
+        {
+          "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_permission_test.dart",
+          "selector": "AUD-T01C-M02-W1-SEC-010-C-01 pending support reset disables duplicate submission",
+          "scope_note": "This only proves the UI disables a second submission while the first remote request is unresolved."
+        },
+        {
+          "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_ui_test.dart",
+          "selector": "AUD-T01C-M02-W1-SEC-010-N-01 accepted support reset updates the local owner",
+          "scope_note": "This proves one successful reset request and local credential update, not replay behavior."
+        }
+      ],
+      "source_reference": [
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/features/security/login_gate_page_methods_02.dart:119-150",
+        "lib/data/app_store_identity_users_authentication.dart:332-351",
+        "lib/data/app_store_identity_users.dart:631-640"
+      ],
+      "verification_logic": "The control-plane request body carries loginName, resetCode and newPassword but no request identity. The UI disables overlapping form submission only until that response completes. After a successful remote reset, the app separately hashes and persists the local credential. Replaying the same code may be a second server operation or may be rejected as consumed; the server contract is not represented here. Local replay also generates a fresh salted hash and updatedAt even for the same username/password intent.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No supported server replay identity or approved single-use reset-code retry rule is available. The current UI duplicate-submit candidate is in-flight gating, not post-response idempotency. The local method has no stable operation key and changes salt/timestamp on each call. Keep open until the server/owner defines replay semantics and a witness asserts remote and local effects for that contract.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "SEC-011-review": "The strengthened owner recovery replay candidate independently reads active_user_v1 and store_profile_v5 in addition to the owner and identity. It remains unaccepted until architect review decides whether fresh salted hashes and updatedAt are acceptable retry side effects."
+}
