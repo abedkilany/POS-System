@@ -388,3 +388,8 @@ Decision 200 accepted `INV-009.invalid_boundary`: an untracked product is reject
 ## M02 continuation — 2026-12-25 19:08 UTC
 
 Decision 201 accepted `SET-011.normal` for the SettingsPage theme change and persisted theme readback. M02 now has 422 accepted, 155 partial, 49 missing, and 18 blocked. W1 mapped SEC-013’s local identity failure boundary but cannot observe/compensate a remote registration side effect; W2 mapped PRD-002’s missing edit route; W3 added a SET-016 accounting consumer candidate that does not claim widget interaction. All remain NOT_RUN. Latest worker heads checked: W1 `ecf96366e071d4d8ddc72e4f4f4eff058ecd32a1`, W2 `d82d4dcbf2089302a56278f4cc41490b8db6a514`, W3 `e0c7b59bd1e2a430ec33cccc0d42993b0d38c971`.
+
+
+## M02 continuation — 2026-12-25 19:15 UTC
+
+Workers remain active. W1 added BAR-005 permission and SEC-013/INV-013/PRD-016 reviews; accepted/duplicate rows were excluded from new decisions. W2 mapped PRD-002 calculation/persistence, PRD-007 retry, and SET-012 durable printer-setting gaps. W3 added SET-002/SET-016/PRD-021 cross-module wiring notes; widget interaction is not claimed. M02 remains 422 accepted, 155 partial, 49 missing, 18 blocked. All execution stays `NOT_RUN`; no test, build, analyzer, app, or Actions were run.
