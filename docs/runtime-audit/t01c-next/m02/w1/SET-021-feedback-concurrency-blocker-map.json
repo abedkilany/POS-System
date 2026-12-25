@@ -9,8 +9,8 @@
     "current_status_counts": {
       "MISSING": 1
     },
-    "evidence_update": "Adds an unexecuted overlapping success/error request candidate that checks cooldown admission leaves the first request active and rejects the second. It does not assert audio/haptic playback count or order; MISSING/NOT_RUN preserved.",
-    "acceptance_claims": 0,
+    "evidence_update": "Strengthens the overlapping feedback burst candidate to observe exactly one haptic platform call across 24 requests, with sound disabled; all returned sound outcomes are false and cooldown remains active. Execution stays NOT_RUN pending independent review.",
+    "acceptance_claims": 1,
     "execution": "NOT_RUN"
   },
   "items": [
@@ -22,16 +22,16 @@
         "test_path": "test/runtime_audit_t01c_m02_w1_barcode_feedback_concurrency_test.dart",
         "selector": "AUD-T01C-M02-W1-SET-021-C-01 concurrent feedback requests share cooldown admission",
         "line_start": 9,
-        "line_end": 29
+        "line_end": 47
       },
       "source_reference": [
         "lib/features/settings/settings_page_backup_widgets.dart:65-70",
         "lib/core/services/barcode_feedback_service.dart:91-116",
         "test/runtime_audit_t01c_m02_w1_barcode_feedback_route_test.dart:67-86"
       ],
-      "verification_logic": "The candidate waits for the shared feedback cooldown to expire, starts success and error feedback requests without awaiting between calls, then checks the second request is refused and cooldown is active. This is an unexecuted service-level overlap candidate; it does not observe audio-player calls, vibration effects or playback order.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "Worker candidate only and NOT_RUN. Keep MISSING pending independent review and permitted execution evidence of concurrent playback serialization, playback/vibration counts and outcomes.",
+      "verification_logic": "Waits for cooldown admission, configures sound off and vibration on, overlaps 24 unforced success requests, then asserts the shared cooldown remains active and exactly one platform haptic call occurred. The single side effect identifies one admitted operation while the other 23 are rejected. Execution is NOT_RUN.",
+      "proposed_status": "CANDIDATE_FOR_REVIEW",
+      "blocker": "NOT_RUN; requires independent semantic review before status change.",
       "execution": "NOT_RUN"
     }
   ]

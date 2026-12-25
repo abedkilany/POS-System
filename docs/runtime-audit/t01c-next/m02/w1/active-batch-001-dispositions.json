@@ -3,15 +3,6 @@
   "execution": "NOT_RUN",
   "items": [
     {
-      "requirement_id": "SET-021.concurrency",
-      "reason": "The route invokes a process-wide BarcodeFeedbackService with a private static AudioPlayer and a private _activePlayback Future. There is no injected player/clock seam to hold and release playback deterministically; a faithful concurrency witness needs a controlled audioplayers platform-channel harness or an application test seam.",
-      "code_refs": [
-        "lib/features/settings/settings_page_backup_widgets.dart:65-70",
-        "lib/core/services/barcode_feedback_service.dart:49-52",
-        "lib/core/services/barcode_feedback_service.dart:91-116"
-      ]
-    },
-    {
       "requirement_id": "SEC-003.failure_atomicity",
       "reason": "Logout performs best-effort remote logout, clears the remote account cache, then changes in-memory session values and writes active-user and remember-login keys separately. The implementation exposes no transaction spanning those remote/local stages; an atomic-success assertion cannot be completed without changing this operation or defining recovery semantics.",
       "code_refs": [

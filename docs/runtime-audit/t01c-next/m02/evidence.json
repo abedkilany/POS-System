@@ -785,6 +785,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_ui_test.dart",
       "selector": "AUD-T01C-M02-W1-SEC-010-N-01 accepted support reset updates the local owner",
       "reason": "Drives the actual LoginGate support-reset dialog through a successful mocked remote confirmation, checks normalized login/code request values, and verifies the old local owner password fails while the new password succeeds. A separate BusinessSqliteStore read checks the persisted non-plaintext hash matches the owner row. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-021.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w1_barcode_feedback_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W1-SET-021-C-01 concurrent feedback requests share cooldown admission",
+      "reason": "Overlaps 24 unforced success-feedback requests with sound disabled, asserts every request reports no sound, and observes exactly one haptic call through the platform channel; the remaining requests are rejected by the shared 650 ms cooldown. Execution remains NOT_RUN."
     }
   ],
   "historical": [
