@@ -1,0 +1,81 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/sensitive_action.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test(
+    'AUD-T01C-M02-W2-SEC-006 concurrent deletion produces one durable delete',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const target = AppUser(
+        id: 'm02-w2-concurrent-delete',
+        fullName: 'M02 W2 Concurrent Delete',
+        username: 'm02_w2_concurrent_delete',
+        passwordHash: '',
+        roleId: 'admin',
+      );
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateUser(target, password: 'StaffPass123');
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+
+      Future<Object?> attemptDelete() async {
+        try {
+          await store.security.deleteUser(target.id);
+          return null;
+        } catch (error) {
+          return error;
+        }
+      }
+
+      final outcomes = await Future.wait<Object?>(<Future<Object?>>[
+        attemptDelete(),
+        attemptDelete(),
+      ]);
+      expect(outcomes.where((outcome) => outcome == null), hasLength(1));
+      expect(outcomes.whereType<StateError>(), hasLength(1));
+      expect(store.security.users.any((user) => user.id == target.id), isFalse);
+      expect(
+        (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+            .any((user) => user.id == target.id),
+        isFalse,
+      );
+      final syncRows = await SqliteMigrationManager.database!.customSelect(
+        'SELECT operation, payload_json FROM pending_sync_changes '
+        'WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('user'),
+          Variable<String>(target.id),
+        ],
+      ).get();
+      expect(syncRows, hasLength(1));
+      expect(syncRows.single.read<String>('operation'), 'delete');
+      final payload = jsonDecode(
+        syncRows.single.read<String>('payload_json'),
+      ) as Map<String, dynamic>;
+      expect(payload['id'], target.id);
+      expect(payload['username'], target.username);
+    },
+  );
+}
