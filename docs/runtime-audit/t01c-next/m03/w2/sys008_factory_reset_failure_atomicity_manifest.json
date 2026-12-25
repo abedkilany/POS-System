@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-008-factory-reset-failure-split-01",
+  "worker": "M03-W2",
+  "source_architect_head": "25a55a3",
+  "execution": "NOT_RUN",
+  "status": "INCOMPLETE_SCOPED_WITNESS_KEEP_OPEN",
+  "requirements": [
+    {
+      "requirement_id": "SYS-008.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_failure_atomicity_test.dart",
+        "selector": "M03 factory reset failure exposes identity and product split",
+        "line": 12
+      },
+      "source_reference": "lib/data/app_store_persistence_sync_core_maintenance.dart#L12-L27; lib/data/app_store_persistence_sync_core_maintenance.dart#L61-L93; lib/data/app_store_persistence_sync_core.dart#L308-L365",
+      "verification_logic": "On an isolated fixture, a SQLite trigger aborts the products_v4 settings write during factory reset. The failure is observed after the method has already changed and persisted device identity and cleared in-memory catalog state; independent reads show old products remain on disk while runtime identity differs from its preimage. This is a negative split witness only. It cannot certify or establish end-to-end failure atomicity, and the operation remains open for architect review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

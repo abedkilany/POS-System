@@ -1,0 +1,40 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "25a55a3",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-008.failure_atomicity",
+    "status_at_source": "MISSING",
+    "disposition": "INCOMPLETE_SCOPED_WITNESS_KEEP_OPEN",
+    "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_failure_atomicity_test.dart",
+    "selector": "M03 factory reset failure exposes identity and product split",
+    "test_line": 12,
+    "assertions": [
+      39,
+      53,
+      54,
+      55,
+      56,
+      57
+    ],
+    "source_reference": "lib/data/app_store_persistence_sync_core_maintenance.dart#L12-L27; lib/data/app_store_persistence_sync_core_maintenance.dart#L61-L93; lib/data/app_store_persistence_sync_core.dart#L308-L365",
+    "rationale": "An injected abort at the products_v4 write surfaces the current split: reset identity has already been written and catalog memory cleared, while independent SQL still sees the old product preimage. The source orders audit and identity writes before `_saveAll`, whose independent settings writes are not enclosed by one transaction. The witness documents a failure gap and does not claim success or atomicity.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-008.retry_idempotency",
+      "reason": "Factory reset is destructive and rotates local device identity; no stable request identity or replay contract exists in the inspected path."
+    },
+    {
+      "requirement_id": "SYS-008.concurrency",
+      "reason": "The user route serializes the action with its UI runner; directly double-invoking the private handler would bypass the user-reachable lifecycle."
+    },
+    {
+      "requirement_id": "SYS-008.reversal",
+      "reason": "The reset route has no compensating operation or preserved operation identity from which a reversal can be asserted."
+    }
+  ]
+}
