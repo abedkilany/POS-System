@@ -50,6 +50,17 @@ void main() {
       quantityDelta: 3,
       reason: 'independent print report quantity',
     );
+    final emptyWarehouse = await store.inventory.createWarehouse(
+      name: 'W12 print empty warehouse',
+      code: 'W12-PRINT-EMPTY',
+    );
+    expect(
+      await store.inventory.warehouseStockFromSqlite(
+        product.id,
+        warehouseId: emptyWarehouse.id,
+      ),
+      0,
+    );
 
     await store.security.applySessionUser(
       activeUser: const AppUser(
@@ -82,11 +93,12 @@ void main() {
 
     final beforeMovements = await _rows('stock_movements');
     final emptyReport = await WarehouseInventoryPdfService.buildWarehouseInventoryPdf(
-      warehouse: warehouse,
+      warehouse: emptyWarehouse,
       rows: const <WarehouseInventoryPdfRow>[],
       profile: store.runtime.profile,
     );
     expect(_hasPdfHeader(emptyReport), isTrue);
+    expect(await _rows('stock_movements'), beforeMovements);
     final populatedRows = <WarehouseInventoryPdfRow>[
       WarehouseInventoryPdfRow(product: product, stock: 3),
     ];
