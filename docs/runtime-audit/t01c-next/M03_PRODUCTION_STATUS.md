@@ -146,3 +146,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Latest ledger: 2,217 accepted and 1,211 open globally. Current M03 totals are recorded by `requirements.csv`; all accepted tests remain `NOT_RUN`.
 - W1 is back on distinct keys after removing the duplicate restart test; W2 has started more AUX-004 cleanup coverage; W3 has been directed to continue outside AUX-024 after documenting its open limits.
 - Continue active production until the remaining feasible M03 axes have witnesses or technical blockers with source references. No tests/analyzer/build/app/CI were run.
+
+## Active production checkpoint 13
+
+- Decision `architect-decisions-201.json` accepts AUX-004 normal/in-memory cleanup, retention cutoff, overlap, and repeated-call behavior. Status `architect-status-decisions-015.json` keeps its durable product write, restart, and injected-failure splits PARTIAL/open.
+- Decision `architect-decisions-202.json` accepts SYS-007.reversal through a real authorized backup restore after factory reset, including an assertion that the new standalone identity is retained.
+- Latest ledger at this point: 2,222 accepted and 1,206 open globally; M03 has 318 accepted and 318 open (235 missing, 71 partial, 12 blocked). Every test remains `NOT_RUN`.
+- After credit renewal, all three workers resumed on their existing separate branches. Latest reported heads are W1 `bad5468976b3fa18044997adc88f2c30ea11e722`, W2 `0ee3351f65d56ed85d2f0978f8a371d76f33fdd7`, W3 `657e2ed11283a2456e916464c42169d6d2ba66ee`; refresh these before the next checkpoint.
+- No tests, analyzer, build, app, or CI were run. Production changes remain test-only and `[skip ci]`; no M01/M02 work was merged into M03.

@@ -48473,6 +48473,81 @@
       "line": 8,
       "end_line": 51,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "requirement_id": "AUX-004.normal",
+      "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "selector": "AUX-004 cleanup removes expired unreferenced product tombstones",
+      "reason": "The public cleanup method receives acknowledged expired and recent unreferenced product tombstones, removes exactly the expired one from the live catalogue, and leaves the recent one. This certifies the normal in-memory eligibility behavior; durable divergence is separately recorded as PARTIAL for physical/restart/failure axes. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 9,
+      "end_line": 50,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "requirement_id": "AUX-004.invalid_boundary",
+      "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "selector": "AUX-004 cleanup honors the retention cutoff on both sides",
+      "reason": "The witness puts one acknowledged tombstone just beyond the 30-day retention cutoff and one just inside it, calls the public cleanup method, and verifies only the older item is removed from the live catalogue. It certifies the exact retention boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 177,
+      "end_line": 215,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "requirement_id": "AUX-004.concurrency",
+      "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "selector": "AUX-004 overlapping cleanup calls remove a tombstone once",
+      "reason": "Two overlapping cleanup calls act on one acknowledged expired tombstone. The combined return count is one, the live catalogue no longer contains it, and a third replay returns zero. It certifies single in-memory removal under overlap; durable persistence is separately open. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 217,
+      "end_line": 244,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "requirement_id": "AUX-004.retry_idempotency",
+      "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "selector": "AUX-004 overlapping cleanup calls remove a tombstone once",
+      "reason": "After concurrent cleanup removes the acknowledged expired tombstone from the live catalogue, a repeated cleanup returns zero and cannot remove that in-memory tombstone again. This certifies the bounded in-memory replay outcome; durable restart behavior remains separately PARTIAL/open. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 217,
+      "end_line": 244,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "bad5468976b3fa18044997adc88f2c30ea11e722",
+      "requirement_id": "SYS-007.reversal",
+      "witness_ref": "bad5468976b3fa18044997adc88f2c30ea11e722",
+      "test_path": "test/runtime_audit_t01c_m03_w1_factory_reset_reversal_test.dart",
+      "selector": "authorized backup restore compensates factory reset business loss",
+      "reason": "The witness creates a product, exports a backup, performs the real authorized factory reset and verifies the business catalog is empty, then authorizes backup restore. It verifies the original product is restored while the reset-generated standalone/localOnly identity remains. This certifies the explicit compensation path for reset business data; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 23,
+      "end_line": 57,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83492,6 +83567,101 @@
         "end_line": 51,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-004.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The public cleanup method receives acknowledged expired and recent unreferenced product tombstones, removes exactly the expired one from the live catalogue, and leaves the recent one. This certifies the normal in-memory eligibility behavior; durable divergence is separately recorded as PARTIAL for physical/restart/failure axes. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "requirement_id": "AUX-004.normal",
+        "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+        "selector": "AUX-004 cleanup removes expired unreferenced product tombstones",
+        "reason": "The public cleanup method receives acknowledged expired and recent unreferenced product tombstones, removes exactly the expired one from the live catalogue, and leaves the recent one. This certifies the normal in-memory eligibility behavior; durable divergence is separately recorded as PARTIAL for physical/restart/failure axes. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "end_line": 50,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-004.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness puts one acknowledged tombstone just beyond the 30-day retention cutoff and one just inside it, calls the public cleanup method, and verifies only the older item is removed from the live catalogue. It certifies the exact retention boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "requirement_id": "AUX-004.invalid_boundary",
+        "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+        "selector": "AUX-004 cleanup honors the retention cutoff on both sides",
+        "reason": "The witness puts one acknowledged tombstone just beyond the 30-day retention cutoff and one just inside it, calls the public cleanup method, and verifies only the older item is removed from the live catalogue. It certifies the exact retention boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 177,
+        "end_line": 215,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-004.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two overlapping cleanup calls act on one acknowledged expired tombstone. The combined return count is one, the live catalogue no longer contains it, and a third replay returns zero. It certifies single in-memory removal under overlap; durable persistence is separately open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "requirement_id": "AUX-004.concurrency",
+        "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+        "selector": "AUX-004 overlapping cleanup calls remove a tombstone once",
+        "reason": "Two overlapping cleanup calls act on one acknowledged expired tombstone. The combined return count is one, the live catalogue no longer contains it, and a third replay returns zero. It certifies single in-memory removal under overlap; durable persistence is separately open. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 217,
+        "end_line": 244,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-004.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After concurrent cleanup removes the acknowledged expired tombstone from the live catalogue, a repeated cleanup returns zero and cannot remove that in-memory tombstone again. This certifies the bounded in-memory replay outcome; durable restart behavior remains separately PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "requirement_id": "AUX-004.retry_idempotency",
+        "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+        "selector": "AUX-004 overlapping cleanup calls remove a tombstone once",
+        "reason": "After concurrent cleanup removes the acknowledged expired tombstone from the live catalogue, a repeated cleanup returns zero and cannot remove that in-memory tombstone again. This certifies the bounded in-memory replay outcome; durable restart behavior remains separately PARTIAL/open. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 217,
+        "end_line": 244,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-007.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates a product, exports a backup, performs the real authorized factory reset and verifies the business catalog is empty, then authorizes backup restore. It verifies the original product is restored while the reset-generated standalone/localOnly identity remains. This certifies the explicit compensation path for reset business data; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "bad5468976b3fa18044997adc88f2c30ea11e722",
+        "requirement_id": "SYS-007.reversal",
+        "witness_ref": "bad5468976b3fa18044997adc88f2c30ea11e722",
+        "test_path": "test/runtime_audit_t01c_m03_w1_factory_reset_reversal_test.dart",
+        "selector": "authorized backup restore compensates factory reset business loss",
+        "reason": "The witness creates a product, exports a backup, performs the real authorized factory reset and verifies the business catalog is empty, then authorizes backup restore. It verifies the original product is restored while the reset-generated standalone/localOnly identity remains. This certifies the explicit compensation path for reset business data; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 23,
+        "end_line": 57,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -86913,6 +87083,60 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "6a544c8ed26549725e9b24f495f366ee771190eafaa6609bfa6aa4f927e4db54"
+      }
+    },
+    {
+      "requirement_id": "AUX-004.physical_reads_writes",
+      "status": "PARTIAL",
+      "reason_code": "DURABLE_PRODUCT_REMOVAL_NOT_PERSISTED",
+      "reason": "The unrun normal cleanup witness independently reads local_key_values after the operation and finds the expired product still present in products_v4 although the live catalogue removed it. Source review shows cleanup persists sync state only, not the business product list. Keep PARTIAL and open until durable deletion is verified or the operation contract is narrowed; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "requirement_id": "AUX-004.physical_reads_writes",
+        "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+        "line": 9,
+        "selector": "AUX-004 cleanup removes expired unreferenced product tombstones",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "88cad3fd3a284ac99fce3e8a92d58b2d7c049a812260b3e25f1cdd7629c974a7"
+      }
+    },
+    {
+      "requirement_id": "AUX-004.restart",
+      "status": "PARTIAL",
+      "reason_code": "TOMBSTONE_RESURRECTS_AFTER_REOPEN",
+      "reason": "The file-backed witness cleans an expired tombstone from live memory, closes the store, then reopens the same SQLite file and observes the tombstone reconstructed from stale durable products_v4. This shows cleanup does not persist across fixture restart. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "requirement_id": "AUX-004.restart",
+        "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+        "line": 143,
+        "selector": "AUX-004 cleanup state is reconstructed from durable tombstones",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "88cad3fd3a284ac99fce3e8a92d58b2d7c049a812260b3e25f1cdd7629c974a7"
+      }
+    },
+    {
+      "requirement_id": "AUX-004.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_CLEANUP_MEMORY_DURABLE_SPLIT",
+      "reason": "A SQLite trigger aborts the final sync-sequence persistence after cleanup has removed the eligible tombstone from the in-memory catalogue. The call throws, but an independent products_v4 query still finds the product row. This is a concrete memory/durable failure split, not atomic completion or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "requirement_id": "AUX-004.failure_atomicity",
+        "witness_ref": "ba86576770ac87b10328edc18f662d7da32eb635",
+        "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+        "line": 101,
+        "selector": "AUX-004 persistence failure splits memory from durable product state",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "88cad3fd3a284ac99fce3e8a92d58b2d7c049a812260b3e25f1cdd7629c974a7"
       }
     }
   ]

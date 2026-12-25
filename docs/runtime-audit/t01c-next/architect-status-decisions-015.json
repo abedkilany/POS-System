@@ -1,0 +1,49 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-004.physical_reads_writes",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "witness_revision": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "line": 9,
+      "selector": "AUX-004 cleanup removes expired unreferenced product tombstones",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DURABLE_PRODUCT_REMOVAL_NOT_PERSISTED",
+      "reason": "The unrun normal cleanup witness independently reads local_key_values after the operation and finds the expired product still present in products_v4 although the live catalogue removed it. Source review shows cleanup persists sync state only, not the business product list. Keep PARTIAL and open until durable deletion is verified or the operation contract is narrowed; execution remains NOT_RUN.",
+      "source_sha256": "88cad3fd3a284ac99fce3e8a92d58b2d7c049a812260b3e25f1cdd7629c974a7"
+    },
+    {
+      "requirement_id": "AUX-004.restart",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "witness_revision": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "line": 143,
+      "selector": "AUX-004 cleanup state is reconstructed from durable tombstones",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "TOMBSTONE_RESURRECTS_AFTER_REOPEN",
+      "reason": "The file-backed witness cleans an expired tombstone from live memory, closes the store, then reopens the same SQLite file and observes the tombstone reconstructed from stale durable products_v4. This shows cleanup does not persist across fixture restart. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "88cad3fd3a284ac99fce3e8a92d58b2d7c049a812260b3e25f1cdd7629c974a7"
+    },
+    {
+      "requirement_id": "AUX-004.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "witness_revision": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "line": 101,
+      "selector": "AUX-004 persistence failure splits memory from durable product state",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_CLEANUP_MEMORY_DURABLE_SPLIT",
+      "reason": "A SQLite trigger aborts the final sync-sequence persistence after cleanup has removed the eligible tombstone from the in-memory catalogue. The call throws, but an independent products_v4 query still finds the product row. This is a concrete memory/durable failure split, not atomic completion or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "88cad3fd3a284ac99fce3e8a92d58b2d7c049a812260b3e25f1cdd7629c974a7"
+    }
+  ]
+}

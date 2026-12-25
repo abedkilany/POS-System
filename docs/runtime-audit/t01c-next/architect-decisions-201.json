@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-004.normal",
+      "manager": "M03",
+      "manager_head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "witness_revision": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "line": 9,
+      "end_line": 50,
+      "selector": "AUX-004 cleanup removes expired unreferenced product tombstones",
+      "reason": "The public cleanup method receives acknowledged expired and recent unreferenced product tombstones, removes exactly the expired one from the live catalogue, and leaves the recent one. This certifies the normal in-memory eligibility behavior; durable divergence is separately recorded as PARTIAL for physical/restart/failure axes. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-004.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "witness_revision": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "line": 177,
+      "end_line": 215,
+      "selector": "AUX-004 cleanup honors the retention cutoff on both sides",
+      "reason": "The witness puts one acknowledged tombstone just beyond the 30-day retention cutoff and one just inside it, calls the public cleanup method, and verifies only the older item is removed from the live catalogue. It certifies the exact retention boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-004.concurrency",
+      "manager": "M03",
+      "manager_head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "witness_revision": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "line": 217,
+      "end_line": 244,
+      "selector": "AUX-004 overlapping cleanup calls remove a tombstone once",
+      "reason": "Two overlapping cleanup calls act on one acknowledged expired tombstone. The combined return count is one, the live catalogue no longer contains it, and a third replay returns zero. It certifies single in-memory removal under overlap; durable persistence is separately open. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-004.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "witness_revision": "ba86576770ac87b10328edc18f662d7da32eb635",
+      "test_path": "test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart",
+      "line": 217,
+      "end_line": 244,
+      "selector": "AUX-004 overlapping cleanup calls remove a tombstone once",
+      "reason": "After concurrent cleanup removes the acknowledged expired tombstone from the live catalogue, a repeated cleanup returns zero and cannot remove that in-memory tombstone again. This certifies the bounded in-memory replay outcome; durable restart behavior remains separately PARTIAL/open. Execution remains NOT_RUN."
+    }
+  ]
+}
