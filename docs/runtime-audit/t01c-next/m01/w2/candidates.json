@@ -489,4 +489,18 @@
     "selector": "cash withdrawal ledger failure rolls back every posting row",
     "reason": "A SQLite ABORT trigger rejects the cash_withdrawal ledger insert after the service begins posting. The test asserts drawer balance is unchanged and direct counts for cash_operations, cash_ledger_transactions, and the corresponding journal are all zero, proving the failed withdrawal leaves no partial posting; execution remains NOT_RUN."
   }
+  ,{
+    "requirement_id": "CSH-004.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash out rejects invalid and unauthorized movement without writes",
+    "reason": "With a USD 10 drawer balance, the witness requests a USD 11 withdrawal and expects StateError. It independently checks cash balance remains USD 10 and cash_operations remains empty. This covers the insufficient-funds boundary of the indexed withdrawal; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-004.cross_module",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_01.dart",
+    "selector": "expected cash is opening balance plus current-session Cash Ledger only",
+    "reason": "For the exact cash_withdrawal operation ID, the test directly reads its journal lines and asserts the withdrawal debit belongs to acc_owner_capital, the cash credit belongs to acc_cash, and both totals equal USD 5. This checks the accounting-journal outcome of the cash withdrawal; execution remains NOT_RUN."
+  }
 ]

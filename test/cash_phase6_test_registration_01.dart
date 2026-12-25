@@ -31,6 +31,29 @@ void _registerCashPhase6TestsPart1() {
     ).getSingle();
     expect(withdrawalLedger.read<String>('direction'), 'out');
     expect(withdrawalLedger.read<double>('amount'), 5);
+    final journalLines = await db.customSelect(
+      '''
+      SELECT jl.account_id, jl.debit, jl.credit
+      FROM journal_entries je
+      INNER JOIN journal_lines jl ON jl.entry_id = je.id
+      WHERE je.reference_type = 'cash_withdrawal' AND je.reference_id = ?
+      ORDER BY jl.line_no
+      ''',
+      variables: <Variable<Object>>[Variable<String>(withdrawal.id)],
+    ).get();
+    expect(journalLines, hasLength(2));
+    expect(
+      journalLines.map((row) => row.read<String>('account_id')),
+      containsAll(<String>['acc_owner_capital', 'acc_cash']),
+    );
+    expect(
+      journalLines.fold<double>(0, (sum, row) => sum + row.read<double>('debit')),
+      5,
+    );
+    expect(
+      journalLines.fold<double>(0, (sum, row) => sum + row.read<double>('credit')),
+      5,
+    );
   });
 
   test('shortage close writes immutable ledger, journal and reconciles balance',
