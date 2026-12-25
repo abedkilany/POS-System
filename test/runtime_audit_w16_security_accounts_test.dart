@@ -55,7 +55,9 @@ void main() {
       // AUD-T01C-W16-SEC-001-ATOMIC: invalid repeated setup cannot alter identity.
       // AUD-T01C-W16-SEC-001-RESTART: rejected setup leaves the durable completed setup intact.
       final identityBefore = store.runtime.identity;
-      final usersBefore = await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!);
+      final usersBefore = (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+          .map((item) => jsonEncode(item.toJson()))
+          .toList();
       await expectLater(
         StoreBootstrapService.completeInitialAdminSetup(
           store,
@@ -66,7 +68,12 @@ void main() {
         throwsStateError,
       );
       expect(store.runtime.identity, identityBefore);
-      expect(await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!), usersBefore);
+      expect(
+        (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+            .map((item) => jsonEncode(item.toJson()))
+            .toList(),
+        usersBefore,
+      );
 
       await support.shutdownPhase5SqliteStoreForTesting();
       await _reopenValidatedSqlite();
@@ -111,7 +118,10 @@ void main() {
       final restarted = AppStore();
       try {
         await restarted.runtime.initialize();
-        expect(restarted.runtime.identity, identityAfterSetup);
+        expect(
+          restarted.runtime.identity.toJson(),
+          identityAfterSetup.toJson(),
+        );
         final persisted = restarted.security.users.single;
         expect(persisted.id, created.id);
         expect(persisted.username, 'first_bootstrap_owner');
