@@ -302,3 +302,7 @@ audit/t01c/next/architect-m02,cff4853348ce3b2fc53e9a52a6719cd50634b164,current-n
 audit/t01c/next/m02/w1,5fa28a4c89e1f920ed859b0ed1c8bd5c14c562ce,current-next,M02-W1 continuation worker,AUX-015 reversal blocker review
 audit/t01c/next/m02-w2,459534a4235429042604df129055f23e68376158,current-next,M02-W2 continuation worker,PRD-025 sync source blocker
 audit/t01c/next/m02-w3,9de251c66117ad8921491e3d8cbb3069dad76475,current-next,M02-W3 continuation worker,INV-024 cross-module and AUX-073 reversal notes
+audit/t01c/next/architect-m02,553253a,current-next,M02 architect continuation,latest local M02 row-specific blocker checkpoint
+audit/t01c/next/m02/w1,b682166acb66bed832fd0b0f57e91c5ea805ac29,current-next,M02-W1 continuation worker,BAR-002 retry identity review
+audit/t01c/next/m02-w2,209576ac8af0f211d4805f720aba26485c0de55f,current-next,M02-W2 continuation worker,INV-003 accounting receiver gap
+audit/t01c/next/m02-w3,881961de072dd28041df137cd1ad43d6e8431365,current-next,M02-W3 continuation worker,INV-003 invalid-boundary review
