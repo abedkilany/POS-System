@@ -425,6 +425,12 @@
       "test_path": "test/runtime_audit_sync_entity_families_test.dart",
       "selector": "authoritative replay stores batch, transfer, and accounting delta rows",
       "reason": "Applies one remote batch/transfer/accounting delta and checks independently persisted rows/references. Cross-module results are explicit; controller trigger remains outside this test. Architect review candidate; status remains PARTIAL and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-005.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_permission_test.dart",
+      "selector": "existing-store Direct recovery denies a backup manager without sync-manage permission",
+      "reason": "Pumps the exact existing-store recovery action with a non-empty host identity and a session holding settings.view/backup.manage but not sync.manage. It asserts the localized denial and compares the app identity and persisted Direct settings before and after. Static candidate for the restricted-actor permission gate; no acceptance or execution claimed. Execution remains NOT_RUN."
     }
   ]
 }
