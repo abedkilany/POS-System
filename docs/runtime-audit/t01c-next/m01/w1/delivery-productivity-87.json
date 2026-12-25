@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "25bcc06ccf142c4cb21417a273f333768c3a4feb",
+  "scope": "M01-W1 AUX-071 legacy ledger materialization restart witness",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-071.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+        "selector": "cash history materialization remains stable after SQLite reopen",
+        "line": 357
+      },
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-83; lib/core/services/payment_voucher_service_methods_06.dart:177-233; test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart:357-483",
+      "verification_logic": "The UI witness seeds one legacy customer account receipt and a cash location, opens Cash Box to materialize its cash-ledger row, then closes and reopens the existing validated SQLite database in a distinct store. Reopening Cash Box must preserve the same ledger row identity and exact amount, direction, source reference, and drawer balance, with a row count of one.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; all assertions remain NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

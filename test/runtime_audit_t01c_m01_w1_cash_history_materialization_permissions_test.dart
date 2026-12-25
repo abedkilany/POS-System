@@ -12,6 +12,7 @@ import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/app.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_page.dart';
@@ -349,6 +350,134 @@ void main() {
         1,
       );
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'cash history materialization remains stable after SQLite reopen',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        final db = SqliteMigrationManager.database!;
+        final now = DateTime.now().toUtc().toIso8601String();
+        final deviceId = ready.runtime.identity.deviceId;
+        final branchId = ready.runtime.identity.branchId;
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id, code, name, type, account_id, current_balance, created_at,
+             updated_at, store_id, branch_id, device_id)
+          VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 40, ?, ?, ?, ?, ?)
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-aux071-restart-location'),
+          const Variable<String>('M01-W1-AUX071-RESTART'),
+          const Variable<String>('M01 W1 AUX071 restart drawer'),
+          Variable<String>(now),
+          Variable<String>(now),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+        ]);
+        await db.customInsert('''
+          INSERT INTO account_transactions
+            (id, entity_type, created_at, updated_at, deleted_at, device_id,
+             sync_status, store_id, branch_id, version,
+             last_modified_by_device_id, sort_index, account_type, account_id,
+             account_name, transaction_date, transaction_type, reference_id,
+             reference_no, debit, credit, currency, payment_method, note)
+          VALUES (?, 'account_transaction', ?, ?, '', ?, 'synced', ?, ?, 1,
+             ?, 1, 'customer', 'm01-w1-aux071-restart-customer',
+             'M01 W1 restart customer', ?, 'paymentReceived',
+             'm01-w1-aux071-restart-source', 'M01-W1-AUX071-RESTART-RECEIPT',
+             0, 14.25, 'USD', 'Cash', 'restart materialization')
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-aux071-restart-account-row'),
+          Variable<String>(now),
+          Variable<String>(now),
+          Variable<String>(deviceId),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+          Variable<String>(now),
+        ]);
+        await _setCashHistoryActor(ready, allowed: true);
+        return ready;
+      });
+      expect(store, isNotNull);
+
+      await _mountMainShell(tester, store!);
+      final tr = AppLocalizations.of(tester.element(find.byType(MainShell)));
+      await tester.tap(find.text(tr.text('cash_box')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.byType(CashPage), findsOneWidget);
+      final beforeRestart = await tester.runAsync(() async {
+        final rows = await SqliteMigrationManager.database!.customSelect('''
+          SELECT id, amount, direction, reference_id
+          FROM cash_ledger_transactions
+          WHERE reference_id = 'm01-w1-aux071-restart-source'
+        ''').get();
+        final location = await SqliteMigrationManager.database!.customSelect('''
+          SELECT current_balance FROM cash_locations
+          WHERE id = 'm01-w1-aux071-restart-location'
+        ''').getSingle();
+        return (rows: rows, balance: location.read<double>('current_balance'));
+      });
+      expect(beforeRestart!.rows, hasLength(1));
+      final originalRow = beforeRestart.rows.single;
+      expect(originalRow.read<double>('amount'), 14.25);
+      expect(originalRow.read<String>('direction'), 'in');
+      expect(originalRow.read<String>('reference_id'),
+          'm01-w1-aux071-restart-source');
+      expect(beforeRestart.balance, 40);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      final reopened = await tester.runAsync(() async {
+        await support.shutdownPhase5SqliteStoreForTesting();
+        final foundation =
+            await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+        expect(foundation.sqliteFoundationReady, isTrue);
+        final reopenedDatabase = SqliteMigrationManager.database!;
+        await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+        await LocalDatabaseService.initialize();
+        final next = AppStore();
+        addTearDown(() async {
+          await next.runtime.prepareForShutdown();
+          next.dispose();
+        });
+        await next.runtime.initialize();
+        await _setCashHistoryActor(next, allowed: true);
+        return next;
+      });
+      expect(reopened, isNotNull);
+      await _mountMainShell(tester, reopened!);
+      final reopenedTr =
+          AppLocalizations.of(tester.element(find.byType(MainShell)));
+      await tester.tap(find.text(reopenedTr.text('cash_box')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final afterRestart = await tester.runAsync(() async {
+        final rows = await SqliteMigrationManager.database!.customSelect('''
+          SELECT id, amount, direction, reference_id
+          FROM cash_ledger_transactions
+          WHERE reference_id = 'm01-w1-aux071-restart-source'
+        ''').get();
+        final location = await SqliteMigrationManager.database!.customSelect('''
+          SELECT current_balance FROM cash_locations
+          WHERE id = 'm01-w1-aux071-restart-location'
+        ''').getSingle();
+        return (rows: rows, balance: location.read<double>('current_balance'));
+      });
+      expect(afterRestart!.rows, hasLength(1));
+      final persistedRow = afterRestart.rows.single;
+      expect(persistedRow.read<String>('id'), originalRow.read<String>('id'));
+      expect(persistedRow.read<double>('amount'), 14.25);
+      expect(persistedRow.read<String>('direction'), 'in');
+      expect(persistedRow.read<String>('reference_id'),
+          'm01-w1-aux071-restart-source');
+      expect(afterRestart.balance, 40);
     },
   );
 }
