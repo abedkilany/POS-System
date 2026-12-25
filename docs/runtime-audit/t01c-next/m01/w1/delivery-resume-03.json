@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "dccf7474eccb532336647786492e20b72216ecc9",
+  "scope": "EXP-013/016 category and type preference write outcomes",
+  "bundle_summary": {
+    "keys": 4,
+    "review_candidates": 2,
+    "open_no_exact_witness": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-013.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_catalog_atomicity_test.dart",
+        "selector": "EXP-013.failure_atomicity category persistence failure preserves both durable catalogs",
+        "line": 16
+      },
+      "verification_logic": "The category editor reaches its normal save path. SQLite rejects the actual category setting insert/update; the test reads both settings rows independently and verifies the failed category is absent and both serialized catalogs equal their original durable values.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. Assertions and the injected persistence boundary are offered for static review only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_catalog_atomicity_test.dart",
+        "selector": "EXP-016.failure_atomicity type persistence failure keeps the durable type catalog",
+        "line": 123
+      },
+      "verification_logic": "The type editor reaches its normal save path. SQLite rejects the type setting insert/update; the test independently reads the persisted setting and verifies that the failed type is absent and the serialized type catalog equals its original value.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. Assertions and the injected persistence boundary are offered for static review only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-013.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Category manager mutations are held in per-dialog in-memory lists and persisted as sequential preference writes. No deterministic interleaving seam exists to drive two real category editor saves and independently assert all durable outcomes without relying on scheduling or adding application code.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Type manager mutations are held in per-dialog in-memory lists and persisted as sequential preference writes. No deterministic interleaving seam exists to drive two real type editor saves and independently assert all durable outcomes without relying on scheduling or adding application code.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

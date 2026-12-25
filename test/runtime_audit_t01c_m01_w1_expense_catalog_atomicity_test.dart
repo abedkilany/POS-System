@@ -14,7 +14,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'expense category save failure preserves the previous durable catalog',
+    'EXP-013.failure_atomicity category persistence failure preserves both durable catalogs',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -38,26 +38,26 @@ void main() {
       final originalCategories = before?.read<String>('value');
       final originalTypes = beforeTypes?.read<String>('value');
       await db.customStatement('''
-        CREATE TRIGGER m01_w1_reject_expense_types_insert
+        CREATE TRIGGER m01_w1_reject_expense_categories_insert
         BEFORE INSERT ON settings
-        WHEN NEW.key = 'expense_types_master_v1'
+        WHEN NEW.key = 'expense_categories_master_v1'
         BEGIN
-          SELECT RAISE(ABORT, 'M01 W1 injected expense type setting failure');
+          SELECT RAISE(ABORT, 'M01 W1 injected expense category setting failure');
         END
         ''');
       await db.customStatement('''
-        CREATE TRIGGER m01_w1_reject_expense_types_update
+        CREATE TRIGGER m01_w1_reject_expense_categories_update
         BEFORE UPDATE ON settings
-        WHEN NEW.key = 'expense_types_master_v1'
+        WHEN NEW.key = 'expense_categories_master_v1'
         BEGIN
-          SELECT RAISE(ABORT, 'M01 W1 injected expense type setting failure');
+          SELECT RAISE(ABORT, 'M01 W1 injected expense category setting failure');
         END
         ''');
       addTearDown(() async {
         await db.customStatement(
-            'DROP TRIGGER IF EXISTS m01_w1_reject_expense_types_insert');
+            'DROP TRIGGER IF EXISTS m01_w1_reject_expense_categories_insert');
         await db.customStatement(
-            'DROP TRIGGER IF EXISTS m01_w1_reject_expense_types_update');
+            'DROP TRIGGER IF EXISTS m01_w1_reject_expense_categories_update');
       });
 
       await tester.pumpWidget(MaterialApp(
@@ -121,7 +121,7 @@ void main() {
   );
 
   testWidgets(
-    'expense type save failure keeps the previous durable type catalog',
+    'EXP-016.failure_atomicity type persistence failure keeps the durable type catalog',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
