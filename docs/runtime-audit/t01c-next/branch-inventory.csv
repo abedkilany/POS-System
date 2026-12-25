@@ -254,3 +254,7 @@ audit/t01c/next/architect-m02,d8b0cc7,current-next,M02 architect continuation,lo
 audit/t01c/next/m02/w1,5f83776bd6845d64f969df8514cb4b27b0eaf453,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
 audit/t01c/next/m02-w2,3e6267ca837b54b0cf79f0448ef2bda4dc5343e8,current-next,M02-W2 continuation worker,local head; not pushed because GitHub token invalid
 audit/t01c/next/m02-w3,3cf99c5ccdb0e4e9215d62101270aecc943e880c,current-next,M02-W3 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/architect-m02,b1c52e7,current-next,M02 architect continuation,local checkpoint before Decision 217; not pushed because GitHub token invalid
+audit/t01c/next/m02/w1,a5e6cc1486dad6022740a7eff559ed5bcb9dd96e,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w2,b75b09eeadeb914c24972fbf456cf23d4cc60143,current-next,M02-W2 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w3,3cf99c5ccdb0e4e9215d62101270aecc943e880c,current-next,M02-W3 continuation worker,local head; not pushed because GitHub token invalid

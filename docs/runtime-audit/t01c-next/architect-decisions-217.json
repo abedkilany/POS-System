@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-020.cross_module",
+      "manager": "M02",
+      "manager_head": "b75b09eeadeb914c24972fbf456cf23d4cc60143",
+      "witness_revision": "b75b09eeadeb914c24972fbf456cf23d4cc60143",
+      "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_purchase_consumer_test.dart",
+      "line": 15,
+      "end_line": 95,
+      "selector": "AUD-T01C-M02-W2-PRD-020-X-01 saved supplier price becomes purchase workstation suggested cost",
+      "reason": "The test saves two different supplier prices for the same product through the supplier-price owner, selects the USD 4.50 supplier in PurchaseWorkstationPage, opens that product's purchase dialog, and asserts the suggested cost is 4.50 rather than the competing supplier's 2.25 or the product fallback. W1 independently reviewed the owner lookup and UI consumer path: the workstation queries by both productId and selected supplierId, and the service returns that matching row. This accepts the cross-module handoff only through purchase dialog cost prefill; purchase creation, durable purchase cost, and accounting effects are outside scope. Execution remains NOT_RUN."
+    }
+  ]
+}

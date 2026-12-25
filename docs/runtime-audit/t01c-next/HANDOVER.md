@@ -664,3 +664,6 @@ Independent review of W1's INV-013.failure_atomicity strengthening retained PART
 
 
 W2's latest source reviews narrow PRD-019 physical reads and INV-025 PDF calculation: the cost candidate omits the owner's latest-purchase query over `inventory_batches`/`stock_movements`, and the warehouse PDF candidate only checks a PDF header without asserting rendered stock quantity/units. Both stay PARTIAL/NOT_RUN with exact refs in `M02-remaining.csv`. W1 independently reviewed SET-012 retry evidence and retained MISSING: duplicate identical sync events are visible, but no request identity or approved retry contract distinguishes a replay from two intentional saves.
+
+
+Decision 217 accepts `PRD-020.cross_module` only for the purchase-dialog handoff: two competing supplier prices are saved for one product, the chosen supplier is selected in PurchaseWorkstationPage, and its exact cost is prefilled in the draft dialog. W1 independently reviewed the ID-scoped owner/consumer path. Purchase posting, durable purchase cost, and accounting effects remain outside scope; execution stays `NOT_RUN`. M02 now has 438 statically accepted / 206 open (139 PARTIAL, 49 MISSING, 18 BLOCKED). Repository structural ledger: 3,428 mandatory pairs, 2,233 accepted, 1,195 open, 298 historical cells.

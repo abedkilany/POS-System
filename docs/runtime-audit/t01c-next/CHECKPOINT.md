@@ -628,3 +628,11 @@ INV-013 failure review: W2 independently confirmed the strengthened raw SQLite c
 
 
 Follow-up source reviews: `PRD-019.physical_reads_writes` remains PARTIAL because the snapshot candidate omits the separate latest-purchase query (`app_store_pricing_costing_policy.dart`); `INV-025.calculation` remains PARTIAL because generated PDF bytes are only checked for a header, not the derived stock value/units. W1's SET-012 retry review confirms duplicate sync events but no replay identity/contract, so it remains MISSING. No status count changed.
+
+
+### Latest local checkpoint after Decision 217
+
+- Architect local branch `audit/t01c/next/architect-m02`; Decision 217 accepts PRD-020.cross_module for the chosen supplier's cost appearing in the purchase draft dialog only. No purchase posting/accounting claim; `NOT_RUN`.
+- M02: 438 accepted / 206 open (139 PARTIAL, 49 MISSING, 18 BLOCKED). Structural verifier: 3,428 mandatory, 2,233 accepted, 1,195 open, 298 historical cells.
+- Independent reviewer W1 confirmed two same-product supplier prices (4.50 and 2.25) discriminate the selected-supplier consumer path. Candidate is in worker commit `b75b09eeadeb914c24972fbf456cf23d4cc60143`; architect integrated head to be recorded after checkpoint commit.
+- All tests remain `NOT_RUN`; no test/analyzer/build/app/actions were run. GitHub authentication remains invalid, so work is local only.
