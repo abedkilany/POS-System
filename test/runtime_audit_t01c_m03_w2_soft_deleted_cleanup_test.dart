@@ -49,6 +49,32 @@ void main() {
         reason: 'Cleanup writes sync state only; the business key remains stale.');
   });
 
+  test('AUX-004 cleanup protects tombstones until their sync is acknowledged',
+      () async {
+    final fixture = await M03Fixture.open();
+    const productId = 'm03-pending-expired-tombstone';
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: productId,
+        name: productId,
+        code: productId,
+        price: 12,
+        cost: 5,
+        stock: 0,
+        category: 'M03',
+        deletedAt: DateTime.now().subtract(const Duration(days: 31)),
+      ),
+    );
+
+    expect(await fixture.store.sync.cleanupSoftDeletedRecords(), 0);
+    expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
+        contains(productId));
+    await fixture.store.sync.markAllChangesSynced();
+    expect(await fixture.store.sync.cleanupSoftDeletedRecords(), 1);
+    expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
+        isNot(contains(productId)));
+  });
+
   test('AUX-004 cleanup retains tombstones referenced by inventory movements',
       () async {
     final fixture = await M03Fixture.open();
