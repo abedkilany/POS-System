@@ -318,3 +318,8 @@ W2's latest specific gaps are PRD-019 physical reads (missing latest-purchase in
 ### Current continuation status after Decisions 217–218
 
 M02 is at 439 accepted and 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W2 mapped SEC-014's missing injectable response seam and added negative failure-state evidence for SET-015 and SET-012. W1 independently reviewed SET-012: injected settings-row failure leaves changed live printer settings, unchanged durable profile, and a staged/persisted sync event, so the behavior is a failure split rather than atomic recovery. These cases remain open and `NOT_RUN`.
+
+
+### Latest local continuation checkpoint
+
+M02 remains 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W1 independently reviewed SET-009 and SET-015 as failure divergence without atomic recovery. A duplicate SET-011 candidate was removed after confirming all its axes already have accepted witnesses. W3's INV-002 consumer mismatch remains open pending a corrected UI route or a precise blocker. All tests remain `NOT_RUN`; only structural verification was run.

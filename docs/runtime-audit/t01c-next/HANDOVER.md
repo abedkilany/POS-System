@@ -670,3 +670,6 @@ Decision 217 accepts `PRD-020.cross_module` only for the purchase-dialog handoff
 
 
 Current checkpoint after Decisions 217 and 218: M02 has 439 accepted / 205 open (`138 PARTIAL`, `49 MISSING`, `18 BLOCKED`). W2's SEC-014 rows now carry exact concrete-adapter injection gaps; its latest negative failure candidates cover SET-015 accounting/profile divergence and SET-012 profile/outbox divergence. W1 independently reviewed SET-012, confirming a failed settings write can leave the live profile changed, durable profile unchanged, and a sync event present; it remains open as failure divergence, not atomic recovery. Execution remains `NOT_RUN`.
+
+
+Checkpoint after Decision 218: M02 remains at 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W1's latest independent reviews of SET-015 and SET-009 confirm the injected failures observe live/durable divergence only, not atomic recovery. W2 removed its redundant SET-011 candidate after we confirmed all SET-011 axes were already accepted. Latest local heads at capture: architect `80686ae`, W1 `faa6f0901b04b696ecfc64b723748acce1df8e18`, W2 `455c00e66121164fc99b294e26d07869897958b6`, W3 `3cf99c5ccdb0e4e9215d62101270aecc943e880c`. W3 has not supplied a newer local commit despite requests for an INV-002 correction/status. GitHub push remains unavailable with invalid authentication.

@@ -644,3 +644,12 @@ Follow-up source reviews: `PRD-019.physical_reads_writes` remains PARTIAL becaus
 - M02: 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). Structural ledger: 3,428 mandatory, 2,234 accepted, 1,194 open, 298 historical cells. All test execution remains `NOT_RUN`.
 - W2's SEC-014 transport note records that the concrete adapters lack an injectable resume response seam. W2's SET-015 candidate observes cached profile/accounting-policy change vs unchanged durable profile on injected failure; W1's SET-012 cross-review confirms profile/outbox split on settings write failure. Neither demonstrates atomic recovery or an approved desired failure outcome.
 - No tests, analyzer, build, app, or Actions were run. GitHub authentication is still invalid; commits remain local/unpublished.
+
+
+### Continuation checkpoint (latest local heads)
+
+- Architect HEAD `80686aee83c32262a68f05a1c749da0cbcfca01e`; branch `audit/t01c/next/architect-m02`.
+- M02 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED); repository 3,428 mandatory, 2,234 accepted, 1,194 open, 298 historical cells. All remain `NOT_RUN`.
+- W1 head `faa6f0901b04b696ecfc64b723748acce1df8e18`; W2 `455c00e66121164fc99b294e26d07869897958b6`; W3 `3cf99c5ccdb0e4e9215d62101270aecc943e880c` (no newer local update reported).
+- W1 reviewed SET-009 and SET-015 failure candidates as divergence only. W2's SET-011 candidate was removed because all SET-011 axes were already accepted. W3 INV-002 candidate remains unaccepted: `createSale` does not read `saleWarehouseId`; worker was asked for a real UI consumer or specific blocker.
+- No tests/analyzer/build/app/Actions run. Structural verifier and `git diff --check` only. Worker config requested `gpt-6-luna/high`; no independent runtime receipts, architect config cannot be queried. Last confirmed published architect head is `f0bc9eb`; GitHub auth invalid.
