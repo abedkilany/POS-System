@@ -1,0 +1,38 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/models/product.dart';
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+void main() {
+  test('AUX-004 cleanup removes expired unreferenced product tombstones', () async {
+    final fixture = await M03Fixture.open();
+    final expiredId = 'm03-expired-tombstone';
+    final recentId = 'm03-recent-tombstone';
+    final now = DateTime.now();
+
+    Product tombstone(String id, DateTime deletedAt) => Product(
+          id: id,
+          name: id,
+          code: id,
+          price: 12,
+          cost: 5,
+          stock: 0,
+          category: 'M03',
+          deletedAt: deletedAt,
+        );
+
+    await fixture.store.catalog.addOrUpdateProduct(
+      tombstone(expiredId, now.subtract(const Duration(days: 31))),
+    );
+    await fixture.store.catalog.addOrUpdateProduct(
+      tombstone(recentId, now.subtract(const Duration(days: 2))),
+    );
+    await fixture.store.sync.markAllChangesSynced();
+
+    final removed = await fixture.store.sync.cleanupSoftDeletedRecords();
+    expect(removed, 1);
+    expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
+        isNot(contains(expiredId)));
+    expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
+        contains(recentId));
+  });
+}
