@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
@@ -76,6 +77,7 @@ void main() {
       expect(setup, isNotNull);
       final result = setup!;
       final store = result.store;
+      final originalDatabase = SqliteMigrationManager.database!;
       final draft = result.draft;
       expect(draft.isDraft, isTrue);
       expect(draft.subtotal, 8);
@@ -184,6 +186,42 @@ void main() {
       ).getSingle();
       expect(revertedLine.read<double>('quantity'), 2);
       expect(revertedLine.read<double>('unit_cost'), 4);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedStore = await tester.runAsync(() async {
+        await support.shutdownPhase5SqliteStoreForTesting();
+        final foundation =
+            await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+        expect(foundation.sqliteFoundationReady, isTrue);
+        final reopenedDatabase = SqliteMigrationManager.database!;
+        expect(identical(reopenedDatabase, originalDatabase), isFalse);
+        await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+        await LocalDatabaseService.initialize();
+        final reopened = AppStore();
+        addTearDown(() async {
+          await reopened.runtime.prepareForShutdown();
+          reopened.dispose();
+        });
+        await reopened.runtime.initialize();
+        await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
+        return reopened;
+      });
+      final afterRestart = reopenedStore!.commerce.purchases.singleWhere(
+        (purchase) => purchase.id == draft.id,
+      );
+      expect(afterRestart.isDraft, isTrue);
+      expect(afterRestart.version, draft.version + 2);
+      expect(afterRestart.items, hasLength(1));
+      expect(afterRestart.items.single.quantity, 2);
+      expect(afterRestart.items.single.unitCost, 4);
+      expect(afterRestart.subtotal, 8);
+      final restartedLine = await SqliteMigrationManager.database!.customSelect(
+        'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).getSingle();
+      expect(restartedLine.read<double>('quantity'), 2);
+      expect(restartedLine.read<double>('unit_cost'), 4);
       expect(tester.takeException(), isNull);
     },
   );

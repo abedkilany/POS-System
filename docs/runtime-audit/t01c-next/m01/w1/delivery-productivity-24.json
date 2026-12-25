@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "fa64e55e76c516e4bba800e7f1143800b0751b55",
+  "scope": "One current-ledger-filtered PUR-016 restart witness through a fresh validated SQLite/AppStore reopen",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-016.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+        "selector": "Purchases dialog edits an existing draft line and saves the new total",
+        "line": 31
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart:347-411; lib/features/purchases/purchases_page_dialog_ui.dart:683-696",
+      "verification_logic": "After two edits through the Purchases dialog restore the original line values, the witness closes the UI, shuts down the SQLite store, initializes a distinct validated database handle from the durable file, hydrates a fresh AppStore, and checks that the same draft identity, version, quantity, unit cost and subtotal survive the reopen in both hydrated state and a direct SQLite line read.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
