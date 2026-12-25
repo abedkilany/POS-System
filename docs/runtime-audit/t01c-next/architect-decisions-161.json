@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-014.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "c4716ac91adb8d762f92e46c2975543779e308a3",
+      "witness_revision": "c4716ac91adb8d762f92e46c2975543779e308a3",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 856,
+      "end_line": 924,
+      "selector": "period close records the closer and master data rejects unsupported tables",
+      "reason": "The same accounting period close intent is retried with a different actor after the period is closed. Direct reads confirm status and the original closer are unchanged, while accounting_audit_log contains exactly one close_period entry for that period. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -886,6 +886,22 @@ void main() {
       ).getSingle();
       expect(closed.data['status'], 'closed');
       expect(closed.data['closed_by'], 'W03-reviewer');
+      await AccountingService.closeAccountingPeriod(
+        periodId: periodId,
+        closedBy: 'W03-retry-actor',
+      );
+      final afterRepeat = await database.customSelect(
+        'SELECT status, closed_by FROM accounting_periods WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(periodId)],
+      ).getSingle();
+      expect(afterRepeat.data['status'], 'closed');
+      expect(afterRepeat.data['closed_by'], 'W03-reviewer');
+      final closeAuditCount = await _count(
+        database,
+        'accounting_audit_log',
+        where: "WHERE action = 'close_period' AND entity_id = '$periodId'",
+      );
+      expect(closeAuditCount, 1);
 
       await expectLater(
         AccountingService.createSimpleMasterData(

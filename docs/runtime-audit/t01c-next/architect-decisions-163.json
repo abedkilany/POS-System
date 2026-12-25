@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-014.permissions",
+      "manager": "M01",
+      "manager_head": "0c8e6743caddf6b5230f0054f43e68cd31362093",
+      "witness_revision": "9972596e26ae3eb7e36c7e7e1f54ccc9b0996206",
+      "test_path": "test/runtime_audit_w03_accounting_permissions_test.dart",
+      "line": 30,
+      "end_line": 132,
+      "selector": "accounting controls stay unavailable to a user without accounting permission",
+      "reason": "Under a view-only accounting actor, the witness opens Accounting administration and expands the accounting-period section. The exact open period remains visible but no close action is available; period creation controls are also disabled. This verifies denial for the indexed close action against the canManageAccounting gate. Execution remains NOT_RUN."
+    }
+  ]
+}

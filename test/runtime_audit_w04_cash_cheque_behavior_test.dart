@@ -1274,6 +1274,20 @@ void main() {
         service.backfillLegacyCashLedger(),
       ]);
       final once = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
+      final overlappingResult = await db.customSelect('''
+        SELECT id, type, direction, amount, reference_type, reference_id
+        FROM cash_ledger_transactions
+        WHERE reference_number = 'RC-W04' AND deleted_at = ''
+      ''').getSingle();
+      expect(overlappingResult.read<String>('id'),
+          'legacy_account_payment_w04-legacy-cash');
+      expect(overlappingResult.read<String>('type'), 'receipt');
+      expect(overlappingResult.read<String>('direction'), 'in');
+      expect(overlappingResult.read<double>('amount'), 9.99);
+      expect(overlappingResult.read<String>('reference_type'),
+          'legacy_account_transaction');
+      expect(overlappingResult.read<String>('reference_id'), 'w04-legacy-cash');
+      expect(await _balance(db), 100);
       await db.close();
       db = VentioDriftDatabase(NativeDatabase(file));
       await db.initializeFoundation();
@@ -1287,6 +1301,7 @@ void main() {
       final twice = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
       expect(once.read<int>('n'), 1);
       expect(twice.read<int>('n'), 1);
+      expect(await _balance(db), 100);
       final history = await CashLedgerService(db).list(
         cashLocationId: 'w04-drawer', search: 'RC-W04');
       expect(history.map((item) => item.id), contains('legacy_account_payment_w04-legacy-cash'));
@@ -1344,6 +1359,22 @@ void main() {
         ''', variables: const <Variable<Object>>[
         Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
       ]);
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id,entity_type,created_at,updated_at,deleted_at,device_id,sync_status,store_id,branch_id,
+           version,last_modified_by_device_id,sort_index,account_type,account_id,account_name,
+           transaction_date,transaction_type,reference_id,reference_no,debit,credit,currency,payment_method,note)
+        VALUES
+          ('w04-zero-receipt','account_transaction',?,?,'','dev-1','synced','store-1','main',
+            1,'dev-1',2,'customer','w04-customer','W04 customer',?,'paymentReceived','',
+            'RC-W04-ZERO',0,0,'USD','Cash','zero legacy cash receipt'),
+          ('w04-deleted-receipt','account_transaction',?,?,'2026-01-01T00:00:00.000Z','dev-1','synced','store-1','main',
+            1,'dev-1',3,'customer','w04-customer','W04 customer',?,'paymentReceived','',
+            'RC-W04-DELETED',0,50,'USD','Cash','deleted legacy cash receipt')
+        ''', variables: const <Variable<Object>>[
+        Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
+        Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
+      ]);
       final migrations = await Future.wait(<Future<dynamic>>[
         CashPhase7MigrationService(db).run(),
         CashPhase7MigrationService(db).run(),
@@ -1377,6 +1408,19 @@ void main() {
       );
       expect(voucherCount.read<int>('n'), 1);
       expect(ledgerCount.read<int>('n'), 1);
+      final invalidVoucherCount = await db.customSelect('''
+        SELECT COUNT(*) AS n FROM receipt_vouchers
+        WHERE id IN ('legacy_receipt_w04-zero-receipt',
+                     'legacy_receipt_w04-deleted-receipt')
+      ''').getSingle();
+      final invalidLedgerCount = await db.customSelect('''
+        SELECT COUNT(*) AS n FROM cash_ledger_transactions
+        WHERE reference_id IN ('legacy_receipt_w04-zero-receipt',
+                               'legacy_receipt_w04-deleted-receipt')
+          AND deleted_at = ''
+      ''').getSingle();
+      expect(invalidVoucherCount.read<int>('n'), 0);
+      expect(invalidLedgerCount.read<int>('n'), 0);
       expect(second.vouchersCreated, 0);
       expect(second.ledgerRowsCreated, 0);
       expect(location.read<double>('current_balance'), 321);
@@ -1447,6 +1491,154 @@ void main() {
       expect(report.legacyReceiptsFound, 0);
       expect(report.legacyPaymentsFound, 0);
       expect(report.ledgerRowsCreated, 0);
+    });
+
+    test('cash withdrawal reversal restores cash and preserves original rows',
+        () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db);
+      final operation = await CashOperationService(
+        db,
+        authorization: TestBusinessSessionContext(),
+      ).withdrawal(
+        cashLocationId: 'w04-drawer',
+        cashDrawerSessionId: 'w04-shift',
+        counterpartAccountId: 'acc_owner_capital',
+        amount: 25,
+        idempotencyKey: 'w04-withdraw-reversal',
+      );
+      expect(await _balance(db), 75);
+      expect(
+        await CashReversalService(db).reverseReference(
+          referenceType: 'cash_withdrawal',
+          referenceId: operation.id,
+          reason: 'W04 withdrawal correction',
+          createdBy: 'W04 operator',
+          createdByUserId: 'w04-user',
+        ),
+        1,
+      );
+      expect(await _balance(db), 100);
+      final original = await db.customSelect(
+        "SELECT id, type, direction FROM cash_ledger_transactions "
+        "WHERE reference_type = 'cash_withdrawal' AND reference_id = ? "
+        "AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(operation.id)],
+      ).getSingle();
+      final movements = await db.customSelect(
+        'SELECT type, direction, reversal_of_id FROM cash_ledger_transactions '
+        'WHERE id = ? OR reversal_of_id = ? ORDER BY created_at',
+        variables: <Variable<Object>>[
+          Variable<String>(original.read<String>('id')),
+          Variable<String>(original.read<String>('id')),
+        ],
+      ).get();
+      expect(movements, hasLength(2));
+      expect(movements.first.read<String>('type'), 'cash_withdrawal');
+      expect(movements.first.read<String>('direction'), 'out');
+      expect(movements.last.read<String>('type'), 'reversal');
+      expect(movements.last.read<String>('direction'), 'in');
+      expect(
+        movements.last.read<String>('reversal_of_id'),
+        original.read<String>('id'),
+      );
+      final persistedOperation = await db.customSelect(
+        'SELECT status FROM cash_operations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(operation.id)],
+      ).getSingle();
+      expect(persistedOperation.read<String>('status'), 'reversed');
+    });
+
+    test('concurrent cash withdrawals cannot spend the same drawer balance',
+        () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db);
+      final service = CashOperationService(
+        db,
+        authorization: TestBusinessSessionContext(),
+      );
+      Future<Object> withdraw(String key) async {
+        try {
+          return await service.withdrawal(
+            cashLocationId: 'w04-drawer',
+            cashDrawerSessionId: 'w04-shift',
+            counterpartAccountId: 'acc_owner_capital',
+            amount: 60,
+            idempotencyKey: key,
+          );
+        } catch (error) {
+          return error;
+        }
+      }
+
+      final results = await Future.wait<Object>(<Future<Object>>[
+        withdraw('w04-withdraw-race-a'),
+        withdraw('w04-withdraw-race-b'),
+      ]);
+      expect(results.whereType<CashOperationResult>(), hasLength(1));
+      expect(await _balance(db), 40);
+      final operations = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_operations "
+        "WHERE operation_type = 'cash_withdrawal'",
+      ).getSingle();
+      expect(operations.read<int>('n'), 1);
+    });
+
+    test('cash withdrawal ledger failure rolls back every posting row',
+        () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await _seedDrawer(db);
+      await db.customStatement('''
+        CREATE TEMP TRIGGER w04_reject_withdrawal_ledger
+        BEFORE INSERT ON cash_ledger_transactions
+        WHEN NEW.type = 'cash_withdrawal'
+        BEGIN SELECT RAISE(ABORT, 'W04 injected withdrawal ledger failure'); END
+      ''');
+      await expectLater(
+        CashOperationService(
+          db,
+          authorization: TestBusinessSessionContext(),
+        ).withdrawal(
+          cashLocationId: 'w04-drawer',
+          cashDrawerSessionId: 'w04-shift',
+          counterpartAccountId: 'acc_owner_capital',
+          amount: 25,
+          idempotencyKey: 'w04-withdraw-atomic',
+        ),
+        throwsA(anything),
+      );
+      expect(await _balance(db), 100);
+      final operationCount = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_operations "
+        "WHERE idempotency_key = 'w04-withdraw-atomic'",
+      ).getSingle();
+      final ledgerCount = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM cash_ledger_transactions "
+        "WHERE type = 'cash_withdrawal' "
+        "AND idempotency_key = 'w04-withdraw-atomic:ledger'",
+      ).getSingle();
+      final journalCount = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM journal_entries "
+        "WHERE reference_type = 'cash_withdrawal' "
+        "AND reference_id IN (SELECT id FROM cash_operations "
+        "WHERE idempotency_key = 'w04-withdraw-atomic')",
+      ).getSingle();
+      expect(operationCount.read<int>('n'), 0);
+      expect(ledgerCount.read<int>('n'), 0);
+      expect(journalCount.read<int>('n'), 0);
+      await db.customStatement('DROP TRIGGER w04_reject_withdrawal_ledger');
     });
   });
 }

@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-004.normal",
+      "manager": "M01",
+      "manager_head": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "witness_revision": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 313,
+      "end_line": 398,
+      "selector": "account activation persists and posted-history deletion is refused",
+      "reason": "After creating and using an account, the witness confirms referenced-account deletion is refused, then deletes an unused account and observes the completed soft-delete path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-004.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "witness_revision": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 313,
+      "end_line": 398,
+      "selector": "account activation persists and posted-history deletion is refused",
+      "reason": "The test attempts to delete an account used by a posted journal, expects StateError, and checks the account remains active and its direct SQLite row has no deletion marker. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-004.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "witness_revision": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 313,
+      "end_line": 398,
+      "selector": "account activation persists and posted-history deletion is refused",
+      "reason": "Direct SQLite counts verify a journal-referenced account remains undeleted after rejection and an eligible unused account is soft-deleted with exactly one row. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-004.cross_module",
+      "manager": "M01",
+      "manager_head": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "witness_revision": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 313,
+      "end_line": 398,
+      "selector": "account activation persists and posted-history deletion is refused",
+      "reason": "The test creates a posted journal that references the account, then verifies the account deletion is refused and the source account remains active and persisted. This scopes the chart-account deletion guard to its journal consumer. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-004.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "witness_revision": "67c909b8f1b65ab2c9e8a45845251c34ecd6e1cc",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 380,
+      "end_line": 398,
+      "selector": "account activation persists and posted-history deletion is refused",
+      "reason": "After one successful deletion, the test retries deleteAccount for the same account ID and checks the direct SQLite count remains exactly one soft-deleted account row. Execution remains NOT_RUN."
+    }
+  ]
+}

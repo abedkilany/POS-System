@@ -99,6 +99,17 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       await tester.tap(find.text('Accounting administration').last);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('accounting_periods')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final openPeriod = find.widgetWithText(
+        ListTile,
+        'Permission-gated open period',
+      );
+      expect(openPeriod, findsOneWidget);
+      expect(
+        find.descendant(of: openPeriod, matching: find.text(tr.text('close'))),
+        findsNothing,
+      );
       for (final key in const <String>[
         'manual_journal',
         'create_period',

@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-004.reversal",
+      "manager": "M01",
+      "manager_head": "361ab09a2f8698739f930497af8b848bf403aef7",
+      "witness_revision": "361ab09a2f8698739f930497af8b848bf403aef7",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1419,
+      "end_line": 1469,
+      "selector": "cash withdrawal reversal restores cash and preserves original rows",
+      "reason": "The witness withdraws USD 25 and reverses that exact cash_withdrawal reference. It checks drawer cash returns to USD 100, the original outgoing row remains, a linked incoming reversal row is added, and cash_operations records the original as reversed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-004.concurrency",
+      "manager": "M01",
+      "manager_head": "361ab09a2f8698739f930497af8b848bf403aef7",
+      "witness_revision": "361ab09a2f8698739f930497af8b848bf403aef7",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1471,
+      "end_line": 1507,
+      "selector": "concurrent cash withdrawals cannot spend the same drawer balance",
+      "reason": "Two distinct USD 60 withdrawals overlap against a USD 100 drawer. The assertions require one successful CashOperationResult, USD 40 final cash and exactly one durable cash_withdrawal operation. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-004.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "361ab09a2f8698739f930497af8b848bf403aef7",
+      "witness_revision": "361ab09a2f8698739f930497af8b848bf403aef7",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1509,
+      "end_line": 1545,
+      "selector": "cash withdrawal ledger failure rolls back every posting row",
+      "reason": "A SQLite ABORT trigger rejects the cash_withdrawal ledger write during posting. The witness checks unchanged drawer cash and zero operation, ledger and journal rows for the failed intent, including the service's exact ledger idempotency key. Execution remains NOT_RUN."
+    }
+  ]
+}

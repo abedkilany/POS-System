@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-071.concurrency",
+      "manager": "M01",
+      "manager_head": "547159fddb0df2c9342da2414b0a41fa9d10ef7e",
+      "witness_revision": "547159fddb0df2c9342da2414b0a41fa9d10ef7e",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1252,
+      "end_line": 1308,
+      "selector": "cash materialization rerun preserves stable transaction count",
+      "reason": "The witness overlaps two backfillLegacyCashLedger calls and awaits both. Direct SQL checks one exact legacy receipt row, its ID/type/direction/USD 9.99 amount/reference identity and unchanged drawer balance; after reopening SQLite and replaying it checks one row, the same balance and the exact history item. Execution remains NOT_RUN."
+    }
+  ]
+}

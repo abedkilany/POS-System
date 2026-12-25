@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-004.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "098d160d2bb914f5194a925343572daf68e2104c",
+      "witness_revision": "361ab09a2f8698739f930497af8b848bf403aef7",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 95,
+      "end_line": 111,
+      "selector": "cash out rejects invalid and unauthorized movement without writes",
+      "reason": "With a USD 10 drawer balance, the witness requests an USD 11 withdrawal and expects StateError, then directly checks cash remains USD 10 and no cash_operations row was written. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-004.cross_module",
+      "manager": "M01",
+      "manager_head": "098d160d2bb914f5194a925343572daf68e2104c",
+      "witness_revision": "098d160d2bb914f5194a925343572daf68e2104c",
+      "test_path": "test/cash_phase6_test_registration_01.dart",
+      "line": 4,
+      "end_line": 60,
+      "selector": "expected cash is opening balance plus current-session Cash Ledger only",
+      "reason": "The withdrawal witness independently queries journal_lines for the exact cash_withdrawal ID and asserts the counterpart debit is acc_owner_capital, the cash credit is acc_cash, and each side totals USD 5. This verifies the cash-to-accounting journal posting. Execution remains NOT_RUN."
+    }
+  ]
+}
