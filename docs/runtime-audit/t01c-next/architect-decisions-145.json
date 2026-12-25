@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-015.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "33a2d6caaf95c00c454376432f73e9496cb14a80",
+      "witness_revision": "33a2d6caaf95c00c454376432f73e9496cb14a80",
+      "test_path": "test/runtime_audit_t01c_m02_w3_cost_repair_database_boundary_test.dart",
+      "line": 13,
+      "end_line": 35,
+      "selector": "AUD-T01C-M02-W3-AUX-015-I-01 cost repair rejects a missing authoritative database before changing cache",
+      "reason": "The test closes the authoritative SQLite fixture, verifies the database is absent, invokes ProductCostRepairService and asserts the explicit StateError boundary, then checks cached cost, updatedAt and version remain unchanged. Source lines 47–50 throw before repair reads/writes. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
