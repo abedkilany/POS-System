@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
@@ -82,5 +84,16 @@ void main() {
 
     expect(pullCount, 1);
     expect(find.textContaining(tr.text('sync_completed')), findsOneWidget);
+    final persistedRows = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('host_authoritative_sync_device_state_v1'),
+      ],
+    ).get();
+    expect(persistedRows, hasLength(1));
+    final persistedState =
+        jsonDecode(persistedRows.single.read<String>('value')) as Map<String, dynamic>;
+    expect(persistedState['lastSyncTransport'], 'lan');
+    expect(DateTime.tryParse(persistedState['lastSeenAt'].toString()), isNotNull);
   });
 }
