@@ -9,6 +9,24 @@ import 'package:ventio/features/settings/settings_page.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
+Future<String> _waitForNewExpiry(
+  WidgetTester tester, {
+  String? differentFrom,
+}) async {
+  final value = await tester.runAsync(() async {
+    final timer = Stopwatch()..start();
+    while (timer.elapsed < const Duration(seconds: 5)) {
+      final current =
+          LocalDatabaseService.getString('lan_pairing_expires_at_v1');
+      if (current != null && current != differentFrom) return current;
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    throw StateError('No current LAN pairing expiry was persisted.');
+  });
+  await tester.pump();
+  return value!;
+}
+
 void main() {
   testWidgets('M03 LAN pairing-code regeneration keeps one persisted active code',
       (tester) async {
@@ -45,20 +63,20 @@ void main() {
     await tester.tap(find.text(tr.text('sync')));
     await tester.pumpAndSettle();
     await tester.tap(find.text(tr.text('generate_lan_code')));
-    await tester.pumpAndSettle();
+    await tester.pump();
 
+    final firstExpiry = await _waitForNewExpiry(tester);
     final first = LanSyncSettings.load();
     expect(first.secret, isNotEmpty);
-    final firstExpiry = LocalDatabaseService.getString('lan_pairing_expires_at_v1');
-    expect(firstExpiry, isNotNull);
     await tester.tap(find.text(tr.text('regenerate_new_lan_code')));
-    await tester.pumpAndSettle();
+    await tester.pump();
 
+    final regeneratedExpiry = await _waitForNewExpiry(
+      tester,
+      differentFrom: firstExpiry,
+    );
     final regenerated = LanSyncSettings.load();
-    final regeneratedExpiry =
-        LocalDatabaseService.getString('lan_pairing_expires_at_v1');
     expect(regenerated.secret, isNotEmpty);
-    expect(regeneratedExpiry, isNotNull);
     expect(
       DateTime.parse(regeneratedExpiry!).isAtSameMomentAs(
         regenerated.pairingCodeExpiresAt!,
