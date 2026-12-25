@@ -46928,6 +46928,66 @@
       "line": 18,
       "end_line": 96,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+      "requirement_id": "SYS-013.normal",
+      "witness_ref": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+      "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+      "reason": "Drives the actual SettingsPage Sync > LAN > Connect to Store flow to a loopback Host. It asserts the exact pairing claim, manifest and all chunks, then verifies the resulting client role, token, LAN setup and active transport. This proves the owning route reaches its observable success state; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 154,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+      "requirement_id": "SYS-013.physical_reads_writes",
+      "witness_ref": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+      "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+      "reason": "After the Settings LAN pairing flow, the witness independently reads the persisted app_identity_v1 value through LocalDatabaseService and loads LanSyncSettings, checking host identity/token, client mode, setup, host and port. It also observes the real manifest and chunk exchange. The scope is these exact durable identity/settings fields; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 154,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+      "requirement_id": "SYS-013.cross_module",
+      "witness_ref": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+      "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+      "reason": "Drives Settings through the LAN claim request and snapshot manifest/chunk exchange into receiving client identity and transport state. The loopback Host captures the exact code/device claim, while the app’s persisted identity, settings and active transport are asserted. This covers the Settings-to-LAN service/Host-to-client boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 154,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "32d1397874387e7752ed412a9b43764411c1737b",
+      "requirement_id": "AUX-038.restart",
+      "witness_ref": "32d1397874387e7752ed412a9b43764411c1737b",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 displayed diagnostics export remains after app fixture reopen",
+      "reason": "Uses the actual DiagnosticsPage displayed-data download action to write a JSON artifact, independently verifies the artifact contains a seeded durable log row, closes the file-backed app fixture, and opens a fresh fixture on the same database. The written file remains present and parses identically after reopen. This is limited to the external download artifact; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 178,
+      "end_line": 217,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80083,6 +80143,82 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 18,
         "end_line": 96,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-013.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the actual SettingsPage Sync > LAN > Connect to Store flow to a loopback Host. It asserts the exact pairing claim, manifest and all chunks, then verifies the resulting client role, token, LAN setup and active transport. This proves the owning route reaches its observable success state; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+        "requirement_id": "SYS-013.normal",
+        "witness_ref": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+        "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+        "reason": "Drives the actual SettingsPage Sync > LAN > Connect to Store flow to a loopback Host. It asserts the exact pairing claim, manifest and all chunks, then verifies the resulting client role, token, LAN setup and active transport. This proves the owning route reaches its observable success state; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 154,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-013.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the Settings LAN pairing flow, the witness independently reads the persisted app_identity_v1 value through LocalDatabaseService and loads LanSyncSettings, checking host identity/token, client mode, setup, host and port. It also observes the real manifest and chunk exchange. The scope is these exact durable identity/settings fields; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+        "requirement_id": "SYS-013.physical_reads_writes",
+        "witness_ref": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+        "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+        "reason": "After the Settings LAN pairing flow, the witness independently reads the persisted app_identity_v1 value through LocalDatabaseService and loads LanSyncSettings, checking host identity/token, client mode, setup, host and port. It also observes the real manifest and chunk exchange. The scope is these exact durable identity/settings fields; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 154,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-013.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives Settings through the LAN claim request and snapshot manifest/chunk exchange into receiving client identity and transport state. The loopback Host captures the exact code/device claim, while the app’s persisted identity, settings and active transport are asserted. This covers the Settings-to-LAN service/Host-to-client boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+        "requirement_id": "SYS-013.cross_module",
+        "witness_ref": "f52e12240fab0871af87dbbc186c0afb25c945d5",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+        "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+        "reason": "Drives Settings through the LAN claim request and snapshot manifest/chunk exchange into receiving client identity and transport state. The loopback Host captures the exact code/device claim, while the app’s persisted identity, settings and active transport are asserted. This covers the Settings-to-LAN service/Host-to-client boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 154,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-038.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Uses the actual DiagnosticsPage displayed-data download action to write a JSON artifact, independently verifies the artifact contains a seeded durable log row, closes the file-backed app fixture, and opens a fresh fixture on the same database. The written file remains present and parses identically after reopen. This is limited to the external download artifact; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "32d1397874387e7752ed412a9b43764411c1737b",
+        "requirement_id": "AUX-038.restart",
+        "witness_ref": "32d1397874387e7752ed412a9b43764411c1737b",
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 displayed diagnostics export remains after app fixture reopen",
+        "reason": "Uses the actual DiagnosticsPage displayed-data download action to write a JSON artifact, independently verifies the artifact contains a seeded durable log row, closes the file-backed app fixture, and opens a fresh fixture on the same database. The written file remains present and parses identically after reopen. This is limited to the external download artifact; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 178,
+        "end_line": 217,
         "execution": "NOT_RUN"
       }
     }
