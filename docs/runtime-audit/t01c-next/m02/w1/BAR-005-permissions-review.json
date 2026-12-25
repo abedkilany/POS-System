@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "BAR-005.permissions",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_methods_01.dart:226-247",
+    "lib/features/products/products_page_methods_02.dart:571-578",
+    "lib/features/products/products_page_methods_03.dart:75-82",
+    "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_test.dart:75-114"
+  ],
+  "candidate_review": "The existing widget candidate configures a products.view-only actor and verifies the existing-product editor cannot be entered through ProductsPage. The barcode copy handler is nested inside that editor, so this covers the denied route for the restricted actor.",
+  "technical_limit": "This candidate never opens the editor as an authorized actor, invokes the copy handler, or observes Clipboard.getData. It therefore proves only that the restricted actor is gated away from the action; it does not verify the allowed permission path or copied barcode value.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN pending an authorized actor witness that copies a concrete barcode and independently reads the clipboard output. No clipboard permission or output claim is made.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
