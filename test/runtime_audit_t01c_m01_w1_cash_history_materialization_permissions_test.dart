@@ -563,7 +563,7 @@ void main() {
   );
 
   test(
-    'legacy customer and supplier movements materialize with stable amounts',
+    'AUX-071.calculation cross_module retry_idempotency legacy movements materialize with exact durable values',
     () async {
       final store = await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
