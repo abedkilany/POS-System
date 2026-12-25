@@ -787,6 +787,18 @@
         "lib/data/app_store_pricing_costing.dart:489-512",
         "test/runtime_audit_t01c_m02_w3_price_history_view_test.dart:13-59"
       ]
+    },
+    {
+      "requirement_id": "INV-009.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_batch_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-009-I-01 batch adjustment rejects an untracked product before movement writes",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate calls expiry-batch adjustment with a positive delta for a known product whose stock tracking is disabled. It expects the source-defined LocalizedDomainException, then directly checks that neither a stock movement nor an inventory batch row exists for the attempted product/batch identity. This adds the product-tracking invalid boundary and no-write invariants; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:366-389",
+        "test/runtime_audit_t01c_m02_w3_expiry_batch_boundary_test.dart:9-64"
+      ]
     }
   ]
 }
