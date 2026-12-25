@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "e4cd1a99",
+  "scope": "M01-W1 remaining unsupported reversal, sync, and statement calculation keys",
+  "bundle_summary": {
+    "keys": 5,
+    "review_candidates": 0,
+    "open_no_exact_witness": 5,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-002.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Cash drawer close persists status=closed and close totals. Static inspection found no owning workflow to reopen or compensate a closed drawer, so a safe reversal expectation cannot be derived from the authorized application surface.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-013.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The cheque bounce operation transitions pending to bounced and appends an audit record. No owner-supported transition or compensating workflow for a bounced cheque was found; inventing one would not test existing behavior.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-013.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The current accounting snapshot/delta collection map includes neither cheques nor a cheque status collection. A positive cross-device sync witness needs application coverage that is absent from the current contract; no app changes were authorized.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The backfill is a one-way repair of a derived posted-document snapshot during load. No owner-approved compensation or unbackfill operation exists in the application surface, so a reversal outcome is unspecified.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-006.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The supplier statement calculation is private to PDF layout construction. Existing route coverage checks only that the supplier statement action reaches the report service; there is no current report-row/export observer in the test surface for independently asserting fixture-derived opening, interval totals, signs, and closing balance without relying on PDF byte encoding or adding an app seam.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
