@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/snapshot/unified_snapshot.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -11,7 +12,7 @@ void main() {
   test(
     'AUD-T01C-M01-W2-ACC019-REVERSAL all-assets depreciation reversal preserves linked equal-and-opposite journal history',
     () async {
-      await support.readyPhase5SqliteStore();
+      final store = await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
       final assetAccount = await AccountingService.createAccount(
         code: 'M019901',
@@ -54,6 +55,39 @@ void main() {
       ).get();
       expect(schedule, hasLength(2));
       final originalJournalId = schedule.first.read<String>('journal_entry_id');
+      final chunks = await store.sync.exportSnapshotChunks(
+        sectionIds: <String>{UnifiedSnapshotCatalog.cashAndAccounting.id},
+      );
+      final payload = store.sync.snapshotPayloadFromChunks(chunks);
+      List<Map<String, dynamic>> payloadRows(String key) =>
+          (payload[key] as List<dynamic>)
+              .map((item) => Map<String, dynamic>.from(item as Map))
+              .toList(growable: false);
+      final snapshotEntry = payloadRows('journalEntries').singleWhere(
+        (row) => row['id'] == originalJournalId,
+      );
+      expect(snapshotEntry['status'], 'posted');
+      expect(snapshotEntry['reference_type'], 'fixed_asset_depreciation');
+      expect(
+        snapshotEntry['reference_id'],
+        schedule.first.read<String>('id'),
+      );
+      final snapshotLines = payloadRows('journalLines')
+          .where((row) => row['entry_id'] == originalJournalId)
+          .toList(growable: false);
+      expect(snapshotLines, hasLength(2));
+      final depreciationAmount =
+          (schedule.first.read<num>('amount')).toDouble();
+      final snapshotDebit = snapshotLines.fold<double>(
+        0,
+        (sum, row) => sum + (row['debit'] as num).toDouble(),
+      );
+      final snapshotCredit = snapshotLines.fold<double>(
+        0,
+        (sum, row) => sum + (row['credit'] as num).toDouble(),
+      );
+      expect(snapshotDebit, depreciationAmount);
+      expect(snapshotCredit, depreciationAmount);
       final originalLines = await db.customSelect(
         'SELECT account_id, debit, credit FROM journal_lines '
         'WHERE entry_id = ? ORDER BY line_no',

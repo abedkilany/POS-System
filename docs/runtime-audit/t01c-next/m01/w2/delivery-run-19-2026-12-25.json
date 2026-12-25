@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "b9c03198",
+  "scope": "Depreciation journal in accounting sync snapshot",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-019.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC019-REVERSAL all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+        "line": 13
+      },
+      "source_reference": "lib/core/services/accounting_service_fixed_assets.dart:282-455; lib/core/snapshot/unified_snapshot.dart:143-160",
+      "verification_logic": "After all-assets depreciation creates its journal, exports the authorized cash/accounting snapshot section and asserts the exact depreciation journal reference and depreciation schedule ID are present. It checks the serialized journal lines contain two entries whose fixture-derived debit and credit totals each equal the persisted depreciation amount.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; serialized snapshot membership and amount reconciliation remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
