@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-010.restart",
+      "manager": "M03",
+      "manager_head": "018857467174e346e230a8e861f275ec77d2dc27",
+      "witness_revision": "018857467174e346e230a8e861f275ec77d2dc27",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "line": 144,
+      "end_line": 224,
+      "selector": "M03 SQL result export remains readable after a fresh app store reopen",
+      "reason": "Exports the selected SQL result to a test-owned JSON file, closes the file-backed fixture, reopens the same SQLite file in a fresh AppStore fixture, and independently reads both the exported JSON rows and the durable source table. This covers the selected result artifact and backing rows across fresh-store reopen; execution remains NOT_RUN."
+    }
+  ]
+}

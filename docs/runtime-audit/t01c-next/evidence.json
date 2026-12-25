@@ -46823,6 +46823,21 @@
       "line": 19,
       "end_line": 66,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "018857467174e346e230a8e861f275ec77d2dc27",
+      "requirement_id": "SYS-010.restart",
+      "witness_ref": "018857467174e346e230a8e861f275ec77d2dc27",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 SQL result export remains readable after a fresh app store reopen",
+      "reason": "Exports the selected SQL result to a test-owned JSON file, closes the file-backed fixture, reopens the same SQLite file in a fresh AppStore fixture, and independently reads both the exported JSON rows and the durable source table. This covers the selected result artifact and backing rows across fresh-store reopen; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 144,
+      "end_line": 224,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -79845,6 +79860,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 19,
         "end_line": 66,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-010.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Exports the selected SQL result to a test-owned JSON file, closes the file-backed fixture, reopens the same SQLite file in a fresh AppStore fixture, and independently reads both the exported JSON rows and the durable source table. This covers the selected result artifact and backing rows across fresh-store reopen; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "018857467174e346e230a8e861f275ec77d2dc27",
+        "requirement_id": "SYS-010.restart",
+        "witness_ref": "018857467174e346e230a8e861f275ec77d2dc27",
+        "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+        "selector": "M03 SQL result export remains readable after a fresh app store reopen",
+        "reason": "Exports the selected SQL result to a test-owned JSON file, closes the file-backed fixture, reopens the same SQLite file in a fresh AppStore fixture, and independently reads both the exported JSON rows and the durable source table. This covers the selected result artifact and backing rows across fresh-store reopen; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 144,
+        "end_line": 224,
         "execution": "NOT_RUN"
       }
     }
