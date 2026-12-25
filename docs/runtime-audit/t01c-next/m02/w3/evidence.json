@@ -1568,6 +1568,17 @@
         "test/runtime_audit_t01c_m02_w2_supplier_price_concurrency_test.dart:12-106",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-134.md"
       ]
+    },
+    {
+      "requirement_id": "PRD-020.invalid_boundary",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the public owner rejects an empty productId and a negative cost before its cache mutation path. The candidate checks that neither rejected ID has an active typed supplier_product_prices row and that global supplier-price sync_events and pending_sync_changes counts remain unchanged. This is a direct invalid-input/no-side-effect witness for these two inputs. It does not cover other applicable validation boundaries such as missing supplier reference, boundary currency normalization, duplicate resolution, or behavior for otherwise valid references; retain PARTIAL / NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_supplier_insights.dart:212-239",
+        "test/runtime_audit_product_catalog_test.dart:458-512",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-135.md"
+      ]
     }
   ],
   "candidates": [
