@@ -1,0 +1,15 @@
+{
+  "lane": "M02-W1",
+  "requirement": "PRD-015.retry_idempotency",
+  "status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_pricing_costing.dart:310-350",
+    "lib/data/app_store_pricing_costing.dart:378-470",
+    "lib/models/product_pricing.dart:233-307"
+  ],
+  "technical_blocker": "bulkAdjustProductPrices accepts product IDs, list, percentage, direction, and unit but no request or idempotency key. Every non-empty invocation derives a fresh microsecond batchId and changedAt timestamp, computes its amount from the current persisted price, creates new history entries, increments retail product version, and records another audit event.",
+  "why_no_acceptance_witness": "Calling the method twice with identical arguments could be a replay or two intentional adjustments. Without an approved caller retry boundary or stable request identity, asserting one mutation versus two would invent the contract. A test can characterize compounding, but cannot prove safe retry semantics.",
+  "disposition": "Keep PARTIAL until the owner defines the replay identity/contract or adds a stable idempotency token. No test was added because its expected replay cardinality is unspecified.",
+  "verification": "Static source review only; no candidate execution."
+}
