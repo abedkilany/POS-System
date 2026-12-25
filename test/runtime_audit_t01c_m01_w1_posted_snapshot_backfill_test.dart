@@ -1,14 +1,20 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/sales/sales_page.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/customer.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/supplier.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -688,6 +694,89 @@ void main() {
       );
       expect(loaded, hasLength(2));
       expect(loaded.every((sale) => sale.postedSnapshot == null), isTrue);
+    },
+  );
+
+  testWidgets(
+    'sales snapshot backfill does not run for an actor denied sales access',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      const customerId = 'm01-w1-snapshot-denied-customer';
+      const productId = 'm01-w1-snapshot-denied-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Denied Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-DENIED',
+          name: 'M01 W1 Snapshot Denied Product',
+          stock: 0,
+          price: 8,
+          cost: 2,
+        ),
+      );
+      final sale = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Denied Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Denied Product',
+            quantity: 1,
+            unitPrice: 8,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      await db.customUpdate(
+        "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm01-w1-snapshot-denied-user',
+          fullName: 'M01 W1 Snapshot Denied User',
+          username: 'm01-w1-snapshot-denied-user',
+          passwordHash: '',
+          roleId: 'm01-w1-snapshot-denied-role',
+        ),
+        currentRole: 'M01 W1 Snapshot Denied Role',
+        permissions: <AppPermission>{},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: SalesPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final persisted = await db.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+
+      expect(store.security.canViewSales, isFalse);
+      expect(find.text(tr.text('no_access_sales_data')), findsOneWidget);
+      expect(persisted.read<String>('posted_snapshot_json'), isEmpty);
     },
   );
 }
