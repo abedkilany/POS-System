@@ -45098,6 +45098,21 @@
       "line": 219,
       "end_line": 318,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "a7a0aaae230209d9ed08955aaf5c45de352f971c",
+      "requirement_id": "AUX-001.calculation",
+      "witness_ref": "a7a0aaae230209d9ed08955aaf5c45de352f971c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+      "selector": "M03 maintenance health calculates dangling price reference count",
+      "reason": "Two persisted supplier-price rows are seeded with three absent foreign references total. The health service reports warning level and exact `problemCount: 3`, names each missing reference, and an independent SQLite read confirms both source rows remain present. This covers the indexed health calculation. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 141,
+      "end_line": 192,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -76116,6 +76131,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 219,
         "end_line": 318,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-001.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two persisted supplier-price rows are seeded with three absent foreign references total. The health service reports warning level and exact `problemCount: 3`, names each missing reference, and an independent SQLite read confirms both source rows remain present. This covers the indexed health calculation. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a7a0aaae230209d9ed08955aaf5c45de352f971c",
+        "requirement_id": "AUX-001.calculation",
+        "witness_ref": "a7a0aaae230209d9ed08955aaf5c45de352f971c",
+        "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+        "selector": "M03 maintenance health calculates dangling price reference count",
+        "reason": "Two persisted supplier-price rows are seeded with three absent foreign references total. The health service reports warning level and exact `problemCount: 3`, names each missing reference, and an independent SQLite read confirms both source rows remain present. This covers the indexed health calculation. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 141,
+        "end_line": 192,
         "execution": "NOT_RUN"
       }
     }

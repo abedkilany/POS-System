@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-001.calculation",
+      "manager": "M03",
+      "manager_head": "a7a0aaae230209d9ed08955aaf5c45de352f971c",
+      "witness_revision": "a7a0aaae230209d9ed08955aaf5c45de352f971c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+      "line": 141,
+      "end_line": 192,
+      "selector": "M03 maintenance health calculates dangling price reference count",
+      "reason": "Two persisted supplier-price rows are seeded with three absent foreign references total. The health service reports warning level and exact `problemCount: 3`, names each missing reference, and an independent SQLite read confirms both source rows remain present. This covers the indexed health calculation. Execution remains NOT_RUN."
+    }
+  ]
+}
