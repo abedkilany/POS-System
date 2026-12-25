@@ -127,4 +127,64 @@ void main() {
       expect(auditRows.read<int>('row_count'), 1);
     },
   );
+
+  testWidgets(
+    'M03 database-key deletion leaves durable deletion before a failed audit write',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      const key = 'm03-sys039-audit-failure-key';
+      await LocalDatabaseService.setString(key, 'delete-before-audit');
+      await fixture.database.customStatement('''
+        CREATE TRIGGER m03_fail_sys039_delete_audit
+        BEFORE INSERT ON audit_logs
+        WHEN NEW.entity_type = 'database'
+          AND NEW.entity_id = '$key'
+          AND NEW.action = 'delete_key'
+        BEGIN
+          SELECT RAISE(ABORT, 'M03 injected database deletion audit failure');
+        END;
+      ''');
+
+      await tester.pumpWidget(_databaseApp(fixture));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(DatabasePage)),
+      );
+      await _unlockDatabase(tester, tr);
+      expect(
+        await tester.runAsync(() => fixture.store.security
+            .authorizeSensitiveAction(
+              action: SensitiveAction.databaseDestructive,
+              password: M03Fixture.ownerPassword,
+            )),
+        isTrue,
+      );
+
+      await tester.tap(find.text(key));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(tr.text('delete_selected_table_key')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('delete_key')));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.takeException().toString(),
+        contains('M03 injected database deletion audit failure'),
+      );
+      expect(find.text(key), findsOneWidget);
+      final persisted = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM local_key_values WHERE key = ?',
+        variables: <Variable<Object>>[Variable<String>(key)],
+      ).getSingle();
+      final auditRows = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM audit_logs "
+        "WHERE entity_type = 'database' AND entity_id = ? "
+        "AND action = 'delete_key'",
+        variables: <Variable<Object>>[Variable<String>(key)],
+      ).getSingle();
+      expect(persisted.read<int>('row_count'), 0);
+      expect(auditRows.read<int>('row_count'), 0);
+    },
+  );
 }
