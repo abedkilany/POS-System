@@ -11,6 +11,37 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   testWidgets(
+    'M03 subscriber register requires an admin token before requesting data',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      await AccountAuthCache.save(const AccountAuthCache(
+        mode: 'admin',
+        accountId: 'm03-admin-no-token',
+        storeId: '',
+        branchId: '',
+        subscriptionStatus: 'active',
+      ));
+      var requestCount = 0;
+      final client = MockClient((_) async {
+        requestCount += 1;
+        return http.Response('unexpected request', 500);
+      });
+
+      await http.runWithClient(() async {
+        await tester.pumpWidget(m03App(const AdminSubscribersPage()));
+        await tester.pumpAndSettle();
+      }, () => client);
+
+      expect(requestCount, 0);
+      expect(
+        find.text('Please sign in again as admin@ventio.'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
     'M03 subscriber register renders bounded data from the admin response',
     (tester) async {
       m03UseWideView(tester);
