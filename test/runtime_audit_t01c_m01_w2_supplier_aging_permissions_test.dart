@@ -82,6 +82,7 @@ void main() {
 
       expect(find.text(tr.text('no_access_accounting_data')), findsOneWidget);
       expect(find.text(tr.text('supplier_aging')), findsNothing);
+      expect(find.byType(Tab), findsNothing);
 
       await tester.runAsync(() => _setAccountingAccess(store, true));
       tr = await _mountAccountingPage(tester, store);
