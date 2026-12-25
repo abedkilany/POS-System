@@ -1,0 +1,14 @@
+{
+  "worker": "M02-W1",
+  "requirement": "SEC-011.failure_atomicity",
+  "status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-SEC-011-FA-01 owner persistence failure leaves recovered identity without durable owner",
+  "changed_path": "test/runtime_audit_t01c_m02_w1_owner_recovery_failure_atomicity_test.dart",
+  "source_refs": [
+    "lib/data/app_store_access_auth.dart:366-411",
+    "test/runtime_audit_t01c_m02_w1_owner_recovery_failure_atomicity_test.dart:12-96"
+  ],
+  "candidate_update": "The unexecuted failure witness now directly queries active_user_v1 after the injected app_users owner-insert failure and asserts that the durable active-user selection is empty, matching the activateUser=false request. Existing evidence compares the changed identity/profile caches with durable values and the cached owner with no durable owner.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. This records another completed durable side effect before the failing owner write, but the operation still exposes changed identity/profile and an in-memory owner without a durable owner. The test documents the split and does not establish compensation/recovery semantics; no execution was performed."
+}
