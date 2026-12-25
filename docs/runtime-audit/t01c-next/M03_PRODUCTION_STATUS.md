@@ -87,3 +87,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Partial status decisions now also include AUX-021.concurrency (two PATCH requests; server-side outcome unavailable), AUX-021.restart (fresh widget/page recreation only, no process restart), AUX-011.failure_atomicity (ACK in memory becomes synced while durable queue stays inProgress after injected save failure), and SYS-041.permissions (backup.export-only actor can persist credentials without backup.manage). Each remains open with `NOT_RUN` execution.
 - Latest ledger: 2,193 accepted; 1,237 open globally. M03 has 289 accepted and 347 open. Latest fetched worker heads: W1 `a7020af97144742b15c80bcabb8aeba303346848`, W2 `5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e`, W3 `dcf431816e8ab91ddde77ea27965017dc9b7397a`.
 - Workers continue production on disjoint M03 keys. Architect configuration remains uninspectable; workers confirmed requested `gpt-6-luna` / `high`. No tests/analyzer/build/app/CI were run; all execution remains `NOT_RUN`.
+
+## Active production checkpoint 5
+
+- Decision `architect-decisions-188.json` adds SYS-017 normal automatic retry, fixture-restart recovery, and repeated-start suppression; and AUX-077 valid active-code behavior. All use local deterministic fixtures; every test remains `NOT_RUN`.
+- Current ledger: 2,197 accepted, 673 partial, 513 missing, 45 blocked globally; 1,231 open. M03 has 293 accepted and 343 open: 266 missing, 65 partial, 12 blocked. Lane state counts (missing/partial/blocked): W1 88/18/4, W2 96/19/4, W3 82/28/4.
+- The most recent review outcomes include explicit partial findings for permission leaks, persistence splits, overlapping requests without observable remote state, and widget recreation offered as restart evidence. These stay open pending a full contract witness.
+- Latest fetched heads: W1 `a7020af97144742b15c80bcabb8aeba303346848`; W2 `991570033536d971dc93f983b46752dc39910725`; W3 `dcf431816e8ab91ddde77ea27965017dc9b7397a`. Workers continue producing new M03 candidates.
+- No tests, analyzer, build, app, or CI were run. Structural verification and Git diff checks only. Architect model/reasoning remains uninspectable; worker settings remain confirmed as `gpt-6-luna` / `high`.

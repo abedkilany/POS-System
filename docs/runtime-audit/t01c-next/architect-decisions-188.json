@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-017.normal",
+      "manager": "M03",
+      "manager_head": "991570033536d971dc93f983b46752dc39910725",
+      "witness_revision": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+      "test_path": "test/runtime_audit_t01c_m03_w2_auto_retry_restart_test.dart",
+      "line": 14,
+      "end_line": 122,
+      "selector": "SYS-017 automatic retry resumes a due failed queue after reopen",
+      "reason": "The file-backed Client fixture reopens a due failed Host queue item, starts the real UnifiedAutoLanSyncController, and observes one local loopback push, ACK settlement, and synced queue state. This certifies the positive automatic retry route for the persisted item; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-017.restart",
+      "manager": "M03",
+      "manager_head": "991570033536d971dc93f983b46752dc39910725",
+      "witness_revision": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+      "test_path": "test/runtime_audit_t01c_m03_w2_auto_retry_restart_test.dart",
+      "line": 14,
+      "end_line": 122,
+      "selector": "SYS-017 automatic retry resumes a due failed queue after reopen",
+      "reason": "The witness creates a failed Host queue entry and due retry timestamp in file-backed SQLite, closes and reopens the Client fixture, independently verifies the entry is still failed, then observes automatic delivery and ACK settlement. It certifies retry state survival and execution across fixture reopen; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-017.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "991570033536d971dc93f983b46752dc39910725",
+      "witness_revision": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+      "test_path": "test/runtime_audit_t01c_m03_w2_auto_retry_restart_test.dart",
+      "line": 14,
+      "end_line": 122,
+      "selector": "SYS-017 automatic retry resumes a due failed queue after reopen",
+      "reason": "The local Host holds the first push while the controller start is invoked again. The witness verifies the repeated start does not emit a second push, the one queue entry receives the same bounded ACK, and it settles to synced. It certifies duplicate-start suppression for this one due failed queue entry; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-077.normal",
+      "manager": "M03",
+      "manager_head": "991570033536d971dc93f983b46752dc39910725",
+      "witness_revision": "6f772ab4886bf2e5b94bfff856a5c269d8482039",
+      "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+      "line": 82,
+      "end_line": 109,
+      "selector": "AUX-077 active Direct pairing code survives Sync settings mount",
+      "reason": "The Settings > Sync witness seeds a Direct pairing code with future expiry, mounts the section, and verifies the regenerate control and exact active code are visible while persisted values remain. It certifies the non-expired valid-code route complementary to expiry cleanup; execution remains NOT_RUN."
+    }
+  ]
+}
