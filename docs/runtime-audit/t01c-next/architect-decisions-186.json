@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-014.permissions",
+      "manager": "M01",
+      "manager_head": "c9f9a7541d80fb6542c2b40f530ffec5df901b3c",
+      "witness_revision": "c9f9a7541d80fb6542c2b40f530ffec5df901b3c",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+      "line": 170,
+      "end_line": 214,
+      "selector": "AUD-T01C-M01-W2-EXP014-PERM category manager is unreachable without expense management permission",
+      "reason": "The witness uses the owning ExpensesPage route with an actor who has expenses.view but lacks expenses.manage. It asserts that expense viewing remains available, the add action is disabled, and both category and type management entry points are absent. This directly exercises the indexed category-management permission boundary. The witness is statically reviewed only; execution remains NOT_RUN."
+    }
+  ]
+}

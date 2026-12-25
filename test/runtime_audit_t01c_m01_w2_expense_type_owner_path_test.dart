@@ -87,6 +87,19 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Rent W2'), findsOneWidget);
 
+      final renamedType = find.widgetWithText(ListTile, 'Rent W2');
+      final renameAgain = find.descendant(
+        of: renamedType,
+        matching: find.byTooltip(tr.text('edit')),
+      );
+      expect(renameAgain, findsOneWidget);
+      await tester.tap(renameAgain);
+      await tester.pumpAndSettle();
+      await tester.enterText(englishName, 'Rent W2');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ListTile, 'Rent W2'), findsOneWidget);
+
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')));
       await tester.pumpAndSettle();
       final persisted = await SqliteMigrationManager.database!.customSelect(
@@ -108,11 +121,53 @@ void main() {
             .map((item) => item['en']),
         isNot(contains('Rent')),
       );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final reopenedStore = await support.readyPhase5SqliteStore();
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: ExpensesPage(store: reopenedStore)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedTranslations =
+          AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      await tester.tap(find.widgetWithText(
+        FilledButton,
+        reopenedTranslations.text('add_expense'),
+      ));
+      await tester.pumpAndSettle();
+      final reopenedCategory = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText ==
+                reopenedTranslations.text('expense_category'),
+      );
+      await tester.tap(reopenedCategory);
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Office').last);
+      await tester.pumpAndSettle();
+      final reopenedType = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText ==
+                reopenedTranslations.text('expense_type'),
+      );
+      final reopenedTypeItems =
+          tester.widget<DropdownButtonFormField<String>>(reopenedType).items;
+      expect(reopenedTypeItems?.map((item) => item.value), contains('Rent W2'));
     },
   );
 
   testWidgets(
-    'expense type manager is unreachable without expense management permission',
+    'AUD-T01C-M01-W2-EXP014-PERM category manager is unreachable without expense management permission',
     (tester) async {
       final store = await support.readyPhase5SqliteStore();
       const id = 'm01-w2-expense-viewer';
@@ -153,6 +208,7 @@ void main() {
       expect(addExpense, findsOneWidget);
       expect(tester.widget<FilledButton>(addExpense).onPressed, isNull);
       expect(find.byTooltip(tr.text('manage_expense_types')), findsNothing);
+      expect(find.byTooltip(tr.text('manage_expense_categories')), findsNothing);
     },
   );
 }
