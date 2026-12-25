@@ -340,4 +340,60 @@ void main() {
       expect(durableQueue.read<int>('row_count'), 0);
     },
   );
+
+  test(
+    'M03 Client reload repairs a stale synced queue row only once',
+    () async {
+      final fixture = await M03Fixture.open(
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+      );
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'M03-stale-queue-retry-secret',
+      ).save();
+      await fixture.store.sync.updateAppIdentityLocalOnly(
+        fixture.store.runtime.identity.copyWith(activeSyncTransport: 'lan'),
+      );
+      await fixture.store.runtime.updateDeviceName('M03 stale queue repair');
+      final changeId = fixture.store.sync.pendingChanges.single.id;
+      await fixture.database.customStatement(
+        "UPDATE sync_queue SET status = 'synced', attempts = 3, "
+        "last_error = 'stale status', next_retry_at = '2026-04-01T12:00:00.000Z' "
+        'WHERE change_id = ?',
+        <Object?>[changeId],
+      );
+
+      await fixture.store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(fixture.store.sync.pendingQueue, hasLength(1));
+      expect(fixture.store.sync.pendingQueue.single.changeId, changeId);
+      expect(fixture.store.sync.pendingQueue.single.status, 'pending');
+      expect(fixture.store.sync.pendingQueue.single.nextRetryAt, isNull);
+      final repaired = await _syncRows(fixture);
+      final repairedQueue =
+          jsonDecode(repaired[SyncSqliteStore.syncQueueKey]! as String)
+              as List<dynamic>;
+      expect(repairedQueue, hasLength(1));
+      expect(
+        (repairedQueue.single as Map<String, dynamic>)['status'],
+        'pending',
+      );
+      expect(
+        (repairedQueue.single as Map<String, dynamic>)['nextRetryAt'],
+        isNull,
+      );
+
+      await fixture.store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(await _syncRows(fixture), repaired);
+      expect(fixture.store.sync.pendingQueue.single.status, 'pending');
+      expect(fixture.store.sync.pendingQueue.single.nextRetryAt, isNull);
+    },
+  );
 }
