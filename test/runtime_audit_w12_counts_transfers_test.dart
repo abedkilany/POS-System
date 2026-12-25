@@ -1055,11 +1055,16 @@ void main() {
       rememberLogin: false,
     );
     await store.inventory.cancelInventoryCount(session.id);
+    final firstCancellation =
+        (await BusinessSqliteStore.readInventoryCounts(
+      SqliteMigrationManager.database!,
+    )).singleWhere((item) => item.id == session.id);
     await store.inventory.cancelInventoryCount(session.id);
     final cancelled = (await BusinessSqliteStore.readInventoryCounts(
       SqliteMigrationManager.database!,
     )).singleWhere((item) => item.id == session.id);
     expect(cancelled.status, 'cancelled');
+    expect(cancelled.updatedAt, firstCancellation.updatedAt);
     expect(cancelled.lines.singleWhere((line) => line.productId == 'w12-cancel-product').countedQty, 4);
     expect(await _countRows(
       'stock_movements',
