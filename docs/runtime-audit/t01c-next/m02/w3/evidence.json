@@ -1222,6 +1222,18 @@
         "lib/features/settings/settings_page_sections.dart:482-519",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-118.md"
       ]
+    },
+    {
+      "requirement_id": "SET-009.failure_atomicity",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms this is a concrete failure-divergence witness, not an atomicity/recovery pass. The injected settings-row abort leaves AppStore identity at the attempted device name while the typed settings and local_key_values mirror remain at their preimages; sync event count is unchanged because event recording follows the failed write. This proves the failure boundary can split application-visible from durable state and does not show rollback or compensation of the cache. Keep MISSING pending an approved recovery/rollback behavior and a witness asserting it. Execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_t01c_m02_w2_device_name_failure_atomicity_test.dart:12-87",
+        "lib/data/app_store_identity_users.dart:64-90",
+        "lib/core/services/local_database_service_impl_03.dart:79-117",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-119.md"
+      ]
     }
   ],
   "candidates": [
