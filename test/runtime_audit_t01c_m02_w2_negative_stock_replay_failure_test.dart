@@ -92,6 +92,7 @@ void main() {
         "AND operation = 'update'",
       ).getSingle();
       final changesBefore = store.sync.changes.length;
+      String? attemptedEventId;
       await db.customStatement('''
         CREATE TRIGGER w2_reject_negative_stock_profile_write
         BEFORE INSERT ON settings
@@ -142,6 +143,7 @@ void main() {
                 as Map<String, dynamic>;
         expect(payload['allowNegativeStock'], desiredValue);
         final eventId = durableEvent.read<String>('id');
+        attemptedEventId = eventId;
         final pendingRows = await db.customSelect(
           'SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = ?',
           variables: <Variable<Object>>[Variable<String>(eventId)],
@@ -158,6 +160,15 @@ void main() {
           'DROP TRIGGER IF EXISTS w2_reject_negative_stock_profile_write',
         );
       }
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(
+        store.runtime.profile.allowNegativeStock,
+        beforeProfile['allowNegativeStock'],
+      );
+      expect(
+        store.sync.changes.any((change) => change.id == attemptedEventId),
+        isTrue,
+      );
     },
   );
 }
