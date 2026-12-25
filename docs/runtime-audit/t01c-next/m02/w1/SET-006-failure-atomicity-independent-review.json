@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1",
+  "requirement": "SET-006.failure_atomicity",
+  "status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/settings/settings_page_financial_actions.dart:22-239",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-476",
+    "test/runtime_audit_w14_store_currency_test.dart:855-909"
+  ],
+  "review": "The shared witness injects a SQLite trigger failure for store_profile_v5 while updateStoreProfile changes base currency, currency rows, exchange rates, branches, numbering and defaults. It asserts the in-memory profile fields remain at their prior values, the in-memory store_profile sync change is absent, and a subsequent reload retains the prior name. The owning settings dialog builds a financial profile and calls updateStoreProfile, so the candidate reaches the same profile persistence boundary, but it does not drive that exact UI route or independently query the durable profile and sync-queue rows after the failed write. This is relevant failure evidence but leaves exact route and durable/queue invariants short of a complete independent witness; retain PARTIAL/NOT_RUN.",
+  "scope_limit": "No execution or acceptance is claimed; the shared test selector maps multiple SET IDs and does not distinguish their individual UI actions."
+}

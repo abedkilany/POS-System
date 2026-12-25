@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "d95711a10608e9a6f6b62f9cec253949420aff38",
+  "requirement": "INV-031.permissions",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:276-285",
+    "test/runtime_audit_w12_traceability_test.dart:29-42",
+    "test/runtime_audit_w12_traceability_test.dart:476-526"
+  ],
+  "review": "The widget route has an exact gate on inventoryWarehousesManage and returns only the localized no-access page when the permission is absent. The fixture first applies a session with an empty permission set, asserts the denial text and absence of draft controls/product, then applies a manager session with inventoryWarehousesManage and exercises adding/editing a local transfer draft line. This directly supports denied and allowed behavior for the draft route. Scope is only the UI draft route; it does not establish submit-time/server authorization or posted-transfer effects. Candidate is adequate for this narrow permission axis, pending execution and architect disposition.",
+  "scope_limit": "No runtime execution or acceptance is claimed."
+}
