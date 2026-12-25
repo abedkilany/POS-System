@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "9a06bd8298e58546360d30a4d027a5e2b6f2c3cd",
+  "scope": "One current-ledger-filtered EXP-004 normal credit posting witness through the Expenses page",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-004.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "Expenses page posts a draft to credit with exact accounting rows",
+        "line": 31
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-680; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:479-545",
+      "verification_logic": "Through the Expenses card action and Post dialog, select Credit and post a stored draft expense, then assert the AppStore reaches Posted and the expense is independently present as Posted in SQLite with a posted journal.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
