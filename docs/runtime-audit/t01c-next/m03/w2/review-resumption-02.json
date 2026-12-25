@@ -848,6 +848,14 @@
       "selector": "M03 wipe-pending token write failure leaves split durable state",
       "line": 343,
       "reason": "Injected token-write failure is followed by a durable pending-ID row with no token row. This is evidence of split state, not atomicity; no application/owner remedy is in scope."
+    },
+    {
+      "requirement_id": "SYS-012.permissions",
+      "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_delete_permission_test.dart",
+      "selector": "M03 database-view actor cannot invoke selected-row deletion",
+      "line": 36,
+      "reason": "The actual DatabasePage is driven under an actor with only database.view. With a selected row, the exact deleteSelected PopupMenuItem is asserted disabled; no confirmation dialog appears; an independent SQLite settings-row read matches the pre-action expected list. Source checks at database_page_methods_01.dart:51-53 (service guard) and :577-582 (menu guard) align with the exact permission axis. Execution remains NOT_RUN."
     }
   ],
   "blockers": [

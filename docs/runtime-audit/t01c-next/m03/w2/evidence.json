@@ -101,6 +101,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
       "selector": "SYS-027 replaying local backup settings keeps one identical SQLite postimage",
       "reason": "Replays the same local backup settings through the real service against an isolated SQLite file, then compares the exact five-key postimage and confirms the key cardinality remains five."
+    },
+    {
+      "requirement_id": "SYS-012.permissions",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_delete_permission_test.dart",
+      "selector": "M03 database-view actor cannot invoke selected-row deletion",
+      "reason": "Applies a session with database.view and no database.manage permission, selects a row in the real DatabasePage, and verifies the exact deleteSelected menu command is disabled. It also asserts no confirmation dialog appears and independently reads the same settings row from SQLite after the denied action. This is a candidate static witness only; execution remains NOT_RUN."
     }
   ]
 }
