@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "15f854a19938320ef009509f21fa6b2fe1520b35",
+  "scope": "One current-ledger-filtered PUR-016 inventory cross-module witness through the Purchases dialog and reopen",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-016.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+        "selector": "Purchases dialog edits an existing draft line and saves the new total",
+        "line": 32
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:650-710",
+      "verification_logic": "The Purchases dialog edits and reverses a draft line. The witness checks the receiving inventory module in hydrated AppStore state and SQLite: product stock remains zero and no stock movement rows appear, both before and after reopening the durable SQLite file in a fresh AppStore.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

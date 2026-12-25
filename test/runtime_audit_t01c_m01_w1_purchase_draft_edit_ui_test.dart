@@ -180,6 +180,15 @@ void main() {
       expect(reverted.items.single.quantity, 2);
       expect(reverted.items.single.unitCost, 4);
       expect(reverted.subtotal, 8);
+      expect(
+        store.catalog.productById('m01-w1-purchase-draft-ui-product')!.stock,
+        0,
+      );
+      final stockMovementCount =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS row_count FROM stock_movements',
+      ).getSingle();
+      expect(stockMovementCount.read<int>('row_count'), 0);
       final revertedLine = await SqliteMigrationManager.database!.customSelect(
         'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
         variables: <Variable<Object>>[Variable<String>(draft.id)],
@@ -216,6 +225,17 @@ void main() {
       expect(afterRestart.items.single.quantity, 2);
       expect(afterRestart.items.single.unitCost, 4);
       expect(afterRestart.subtotal, 8);
+      expect(
+        reopenedStore.catalog
+            .productById('m01-w1-purchase-draft-ui-product')!
+            .stock,
+        0,
+      );
+      final restartedStockMovementCount =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS row_count FROM stock_movements',
+      ).getSingle();
+      expect(restartedStockMovementCount.read<int>('row_count'), 0);
       final restartedLine = await SqliteMigrationManager.database!.customSelect(
         'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
         variables: <Variable<Object>>[Variable<String>(draft.id)],
