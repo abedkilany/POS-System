@@ -46433,6 +46433,81 @@
       "line": 31,
       "end_line": 88,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "requirement_id": "SYS-022.physical_reads_writes",
+      "witness_ref": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "Drives the Settings Sync Direct pairing-code action through a deterministic mock entitlement and pairing-create HTTP response. It checks the POST method and Direct transport payload, then independently reads persisted Direct settings, pairing code, expiry, and visible result. This covers the local durable write and returned artifact, not downstream client consumption; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 119,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "requirement_id": "SYS-022.cross_module",
+      "witness_ref": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "Traces the Settings Sync action through UnifiedSyncFactory.directEngine to the Direct pairing-create endpoint, asserts the Direct transport request, and verifies the server-returned code and expiry reach the local Direct settings/storage/UI boundary. It does not claim a client consumes or completes pairing with the code; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 119,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "requirement_id": "SYS-022.physical_reads_writes",
+      "witness_ref": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "Drives the Settings Sync Direct pairing-code action through a deterministic mock entitlement and pairing-create HTTP response. It checks the POST method and Direct transport payload, then independently reads persisted Direct settings, pairing code, expiry, and visible result. This covers the local durable write and returned artifact, not downstream client consumption; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 119,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "requirement_id": "SYS-022.cross_module",
+      "witness_ref": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "Traces the Settings Sync action through UnifiedSyncFactory.directEngine to the Direct pairing-create endpoint, asserts the Direct transport request, and verifies the server-returned code and expiry reach the local Direct settings/storage/UI boundary. It does not claim a client consumes or completes pairing with the code; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 119,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "01672e0b2cc5ed69c19d7f9fd0e2036d1c453be9",
+      "requirement_id": "SYS-037.permissions",
+      "witness_ref": "01672e0b2cc5ed69c19d7f9fd0e2036d1c453be9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_add_permission_test.dart",
+      "selector": "M03 database-view actor cannot add a database record",
+      "reason": "Drives the actual DatabasePage table add-record menu as a database.view-only actor after unlocking and selecting a list-valued table. It asserts the add action is disabled, tapping it opens no editor, the original SQLite JSON value is unchanged, and no raw_write audit row exists. This covers the add-record permission boundary only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 34,
+      "end_line": 100,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -79056,6 +79131,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 31,
         "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-022.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the Settings Sync Direct pairing-code action through a deterministic mock entitlement and pairing-create HTTP response. It checks the POST method and Direct transport payload, then independently reads persisted Direct settings, pairing code, expiry, and visible result. This covers the local durable write and returned artifact, not downstream client consumption; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+        "requirement_id": "SYS-022.physical_reads_writes",
+        "witness_ref": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+        "selector": "Direct pairing code action persists the server-issued code and expiry",
+        "reason": "Drives the Settings Sync Direct pairing-code action through a deterministic mock entitlement and pairing-create HTTP response. It checks the POST method and Direct transport payload, then independently reads persisted Direct settings, pairing code, expiry, and visible result. This covers the local durable write and returned artifact, not downstream client consumption; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 119,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-022.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Traces the Settings Sync action through UnifiedSyncFactory.directEngine to the Direct pairing-create endpoint, asserts the Direct transport request, and verifies the server-returned code and expiry reach the local Direct settings/storage/UI boundary. It does not claim a client consumes or completes pairing with the code; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+        "requirement_id": "SYS-022.cross_module",
+        "witness_ref": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+        "selector": "Direct pairing code action persists the server-issued code and expiry",
+        "reason": "Traces the Settings Sync action through UnifiedSyncFactory.directEngine to the Direct pairing-create endpoint, asserts the Direct transport request, and verifies the server-returned code and expiry reach the local Direct settings/storage/UI boundary. It does not claim a client consumes or completes pairing with the code; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 119,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-037.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the actual DatabasePage table add-record menu as a database.view-only actor after unlocking and selecting a list-valued table. It asserts the add action is disabled, tapping it opens no editor, the original SQLite JSON value is unchanged, and no raw_write audit row exists. This covers the add-record permission boundary only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "01672e0b2cc5ed69c19d7f9fd0e2036d1c453be9",
+        "requirement_id": "SYS-037.permissions",
+        "witness_ref": "01672e0b2cc5ed69c19d7f9fd0e2036d1c453be9",
+        "test_path": "test/runtime_audit_t01c_m03_w2_database_add_permission_test.dart",
+        "selector": "M03 database-view actor cannot add a database record",
+        "reason": "Drives the actual DatabasePage table add-record menu as a database.view-only actor after unlocking and selecting a list-valued table. It asserts the add action is disabled, tapping it opens no editor, the original SQLite JSON value is unchanged, and no raw_write audit row exists. This covers the add-record permission boundary only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 34,
+        "end_line": 100,
         "execution": "NOT_RUN"
       }
     }

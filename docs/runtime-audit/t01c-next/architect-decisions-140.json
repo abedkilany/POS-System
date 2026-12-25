@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-037.permissions",
+      "manager": "M03",
+      "manager_head": "01672e0b2cc5ed69c19d7f9fd0e2036d1c453be9",
+      "witness_revision": "01672e0b2cc5ed69c19d7f9fd0e2036d1c453be9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_add_permission_test.dart",
+      "line": 34,
+      "end_line": 100,
+      "selector": "M03 database-view actor cannot add a database record",
+      "reason": "Drives the actual DatabasePage table add-record menu as a database.view-only actor after unlocking and selecting a list-valued table. It asserts the add action is disabled, tapping it opens no editor, the original SQLite JSON value is unchanged, and no raw_write audit row exists. This covers the add-record permission boundary only; execution remains NOT_RUN."
+    }
+  ]
+}
