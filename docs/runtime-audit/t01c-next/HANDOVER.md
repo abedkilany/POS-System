@@ -241,3 +241,25 @@ The three workers remain active on their existing manager ownership. Interval ca
 The verified central ledger has 2,048 `ACCEPTED_NOT_RUN`, 699 `PARTIAL`, 636 `MISSING`, and 45 `BLOCKED`; 1,380 mandatory pairs remain open (M01=530, M02=377, M03=473). Historical planning cells remain 298, with 422 open planning links. All execution results are `NOT_RUN`. Net progress from the 1,950 assignment baseline is +98, about 60 accepted/hour across the approximately 98-minute active interval. Ten architect decisions were applied since the verified 2,038-count ledger HEAD (two M01, five M02, three M03), preserving ownership and prior accepted decisions.
 
 The 09:40 Continuation 23 figure of 2,029 did not match the published central ledger HEAD, which already contained 2,038. This checkpoint uses the verified ledger and records 2,048 current acceptances. Worker intervals and effort estimates are documented in CHECKPOINT.md. Three workers remain active; their latest published lane refs are in branch-inventory.csv. `verify_ledger.py` passed and no runtime/test/analyzer/build/app/Actions execution occurred. No app code was changed and nothing was merged to main. T01c remains open; continue current ownership and reserve the final ten minutes for closeout and the next resume point.
+
+## Temporary pause — 2026-12-25 10:28 UTC
+
+**Reason and status:** The owner requested an immediate temporary freeze due to remaining balance. M01, M02, and M03 workers have all stopped. Their latest reports say clean worktrees, no in-flight or uncommitted work, and no work was started after the freeze request. No tests, analyzer, build, app, or Actions were run. No app source changed and nothing was merged to main.
+
+**Central ledger at pause:** `verify_ledger.py` passed with 3,428 mandatory pairs: 2,076 `ACCEPTED_NOT_RUN`, 677 `PARTIAL`, 630 `MISSING`, 45 `BLOCKED`; 1,352 open (M01=525, M02=363, M03=464). Historical cells: 298; open historical planning links: 403. Every execution status remains `NOT_RUN`.
+
+**Worker stop points:**
+
+- M01: W1 `6f20a2fbb0eab8237244361781764288b17c135a` (clean; AUX-018 permission witness accepted, manifest locator corrected); W2 `805b864d4057062f53cc6018be88fdda0388561f`; W3 `f5090ea38168481268431a81657ba95dad1b66d5`. No active candidate at stop.
+- M02: W1 `3d4e169a1b2cb8971155405dd4e1dae2c86c39a5`; W2 `f2c1297ba3444455e20f554b029cd00ea2b0d121`; W3 `53dcf14675f0aedc8eac2d9d4b042345e142a54f`. All clean. Last published bundle contains accepted SEC-007 normal/permissions cases plus an unreviewed `SEC-007.cross_module` candidate. No in-flight changes.
+- M03: W1 `c64420691bfa90beab656769956b6ea97363d322`; W2 `c92f0cbbcce6ce01e18b5aaf8d174ec11309b004`; W3 `7f4858c9abb700facff3d6f7963683b3608800d1`. All clean. Last completed item was SYS-015.sync acceptance and stale-manifest cleanup. No pending worker commit.
+
+**Architect work saved in freeze commit:**
+
+- Freeze commit: `PENDING_THIS_COMMIT` on `audit/t01c/next/architect-delivery` (the owner-facing exact resume ref is replaced by the pushed hash immediately after commit).
+- Includes decision 117 for SYS-015 retry idempotency, decisions 124 for SEC-007 normal/permissions, and reconciled evidence/gaps/summary plus branch inventory.
+- The current unreviewed M02-W3 cross-module candidate at `53dcf14` is not accepted. Resume review there first.
+
+**Known blockers and follow-up:** SET-012.retry_idempotency has a repeated-profile-save witness that statically shows two update sync events for two calls, so it is not accepted as idempotent. AUX-051.permissions lacks an apparent PDF-export permission gate. SYS-022 Direct pairing UI physical/cross-module paths lack an injectable fake client route through the cached factory and host-listener startup. Blocker details remain in BLOCKERS.md and M03 lane notes.
+
+**Exact resume:** Fetch `origin`, check out `audit/t01c/next/architect-delivery` at the freeze commit hash, and start with the pending `SEC-007.cross_module` witness on M02-W3 commit `53dcf14675f0aedc8eac2d9d4b042345e142a54f`. Then resume only the existing M01/M02/M03 ownership. Worker slots are currently stopped and must remain stopped until the owner resumes the task. This is a temporary pause, not T01c closure.

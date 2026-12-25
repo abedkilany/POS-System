@@ -46178,6 +46178,36 @@
       "line": 18,
       "end_line": 108,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+      "requirement_id": "SEC-007.normal",
+      "witness_ref": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-N-01 authorized role create persists role and sync change",
+      "reason": "After authorizing the sensitive role-management action, the witness creates a named role through the security owner and checks exact name/permissions in memory, an independently reloaded SQLite role record, and a pending create sync change. This covers successful role creation and its durable/sync result. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 48,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+      "requirement_id": "SEC-007.permissions",
+      "witness_ref": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-P-01 role create without roles permission has no effects",
+      "reason": "The witness applies a session with roles.view but without roles.manage, attempts role creation, and expects StateError. It verifies no role appears in memory, no durable SQLite role exists, and no pending sync change was created for the rejected role ID. This directly covers the restricted-principal permission boundary and side effects. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 52,
+      "end_line": 88,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78478,6 +78508,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 18,
         "end_line": 108,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-007.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After authorizing the sensitive role-management action, the witness creates a named role through the security owner and checks exact name/permissions in memory, an independently reloaded SQLite role record, and a pending create sync change. This covers successful role creation and its durable/sync result. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+        "requirement_id": "SEC-007.normal",
+        "witness_ref": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+        "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+        "selector": "AUD-T01C-M02-W3-SEC-007-N-01 authorized role create persists role and sync change",
+        "reason": "After authorizing the sensitive role-management action, the witness creates a named role through the security owner and checks exact name/permissions in memory, an independently reloaded SQLite role record, and a pending create sync change. This covers successful role creation and its durable/sync result. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 48,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-007.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness applies a session with roles.view but without roles.manage, attempts role creation, and expects StateError. It verifies no role appears in memory, no durable SQLite role exists, and no pending sync change was created for the rejected role ID. This directly covers the restricted-principal permission boundary and side effects. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+        "requirement_id": "SEC-007.permissions",
+        "witness_ref": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+        "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+        "selector": "AUD-T01C-M02-W3-SEC-007-P-01 role create without roles permission has no effects",
+        "reason": "The witness applies a session with roles.view but without roles.manage, attempts role creation, and expects StateError. It verifies no role appears in memory, no durable SQLite role exists, and no pending sync change was created for the rejected role ID. This directly covers the restricted-principal permission boundary and side effects. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 52,
+        "end_line": 88,
         "execution": "NOT_RUN"
       }
     }

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-015.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "70343e5403476f8044bed4c671f0d11b8fabd176",
+      "witness_revision": "70343e5403476f8044bed4c671f0d11b8fabd176",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_retry_test.dart",
+      "line": 20,
+      "end_line": 139,
+      "selector": "M03 retrying Sync now does not resend an acknowledged change",
+      "reason": "The witness seeds one stable sync change and its pending host queue item, then drives SettingsPage Sync now twice against a local fake Host. The Host acknowledges the exact change ID on the first push. The test verifies the queue transitions to synced, the second sync performs another pull, the captured push IDs contain only the original single ID, and one queue row remains synced. This exercises replay through the UI path and checks stable identity/cardinality after acknowledgment. Execution remains NOT_RUN."
+    }
+  ]
+}

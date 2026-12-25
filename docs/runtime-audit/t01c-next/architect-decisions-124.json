@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-007.normal",
+      "manager": "M02",
+      "manager_head": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+      "witness_revision": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "line": 15,
+      "end_line": 48,
+      "selector": "AUD-T01C-M02-W3-SEC-007-N-01 authorized role create persists role and sync change",
+      "reason": "After authorizing the sensitive role-management action, the witness creates a named role through the security owner and checks exact name/permissions in memory, an independently reloaded SQLite role record, and a pending create sync change. This covers successful role creation and its durable/sync result. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-007.permissions",
+      "manager": "M02",
+      "manager_head": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+      "witness_revision": "b113fddeb74d3afdb312ba68868a8eab13a0389c",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "line": 52,
+      "end_line": 88,
+      "selector": "AUD-T01C-M02-W3-SEC-007-P-01 role create without roles permission has no effects",
+      "reason": "The witness applies a session with roles.view but without roles.manage, attempts role creation, and expects StateError. It verifies no role appears in memory, no durable SQLite role exists, and no pending sync change was created for the rejected role ID. This directly covers the restricted-principal permission boundary and side effects. Execution remains NOT_RUN."
+    }
+  ]
+}
