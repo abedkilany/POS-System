@@ -12,6 +12,45 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   test(
+    'M03 concurrent deletes of one saved conversation leave no orphan turns',
+    () async {
+      final fixture = await M03Fixture.open();
+      final history = AssistantChatHistoryStore();
+      final exchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'Delete this conversation concurrently.',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: exchange.exchangeId,
+        assistantContent: 'One saved answer.',
+        reports: const <Map<String, Object?>>[],
+      );
+
+      await Future.wait<void>(<Future<void>>[
+        history.deleteConversation(
+          fixture.store,
+          conversationId: exchange.conversationId,
+        ),
+        history.deleteConversation(
+          fixture.store,
+          conversationId: exchange.conversationId,
+        ),
+      ]);
+
+      expect(await history.listConversations(fixture.store), isEmpty);
+      final rows = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM assistant_chat_turns '
+        'WHERE conversation_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(exchange.conversationId),
+        ],
+      ).getSingle();
+      expect(rows.read<int>('row_count'), 0);
+    },
+  );
+
+  test(
     'M03 failed conversation delete preserves the conversation and its turns',
     () async {
       final fixture = await M03Fixture.open();
