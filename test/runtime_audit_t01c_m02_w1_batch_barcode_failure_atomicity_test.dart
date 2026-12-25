@@ -107,6 +107,31 @@ void main() {
         memoryB.barcode,
         isNot(durableBarcodeById['m02-w1-barcode-batch-b']),
       );
+
+      final cachedUpdateEvents = store.sync.changes
+          .where((change) =>
+              change.entityType == 'product' &&
+              change.operation == 'update' &&
+              <String>{
+                'm02-w1-barcode-batch-a',
+                'm02-w1-barcode-batch-b',
+              }.contains(change.entityId))
+          .toList();
+      expect(cachedUpdateEvents.map((change) => change.entityId).toSet(), {
+        'm02-w1-barcode-batch-a',
+        'm02-w1-barcode-batch-b',
+      });
+      final durableUpdateEvents = await database.customSelect(
+        '''SELECT entity_id FROM sync_events
+           WHERE entity_type = 'product' AND operation = 'update'
+             AND entity_id IN (
+               'm02-w1-barcode-batch-a', 'm02-w1-barcode-batch-b'
+             )''',
+      ).get();
+      expect(
+        durableUpdateEvents.map((row) => row.read<String>('entity_id')).toSet(),
+        {'m02-w1-barcode-batch-a'},
+      );
     },
   );
 }
