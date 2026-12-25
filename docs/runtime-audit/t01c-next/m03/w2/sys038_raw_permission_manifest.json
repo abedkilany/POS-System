@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-038-raw-json-permissions-01",
+  "worker": "M03-W2",
+  "source_architect_head": "2d04e0b52584ca27236e7fda81d5df111152fc71",
+  "execution": "NOT_RUN",
+  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "requirements": [
+    {
+      "requirement_id": "SYS-038.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_permission_test.dart",
+        "selector": "M03 database-view actor cannot open raw JSON editing",
+        "line": 34
+      },
+      "source_reference": "lib/features/database/database_page_methods_01.dart#L542-L587; lib/features/database/database_page_methods_03.dart#L186-L225",
+      "verification_logic": "The isolated fixture first selects a real settings key through DatabasePage, then applies a database.view-only session. The real popup item's enabled state is false; tapping it leaves the raw editor dialog absent. Independent SQLite reads preserve the exact settings value and show no raw_write audit for the key. The direct _openRawEditor route also has a canManageDatabase guard, and the guarded write path is not reached.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

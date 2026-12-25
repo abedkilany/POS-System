@@ -1,0 +1,37 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "2d04e0b52584ca27236e7fda81d5df111152fc71",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-038.permissions",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_permission_test.dart",
+    "selector": "M03 database-view actor cannot open raw JSON editing",
+    "test_line": 34,
+    "assertions": [
+      70,
+      72,
+      79,
+      80,
+      83,
+      91,
+      99
+    ],
+    "source_reference": "lib/features/database/database_page_methods_01.dart#L542-L587; lib/features/database/database_page_methods_03.dart#L186-L225",
+    "rationale": "A real database-view-only session has canManageDatabase false. On the exact DatabasePage action menu, the raw edit item is disabled; tapping it produces no editor dialog. Independent reads confirm no settings value change and no raw_write audit for the selected key. Source also guards _openRawEditor and _writeSelectedKey, but this witness claims only the demonstrated UI permission denial and its side effects. It does not claim that a direct method invocation is blocked by the test.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-038.invalid_boundary",
+      "reason": "The test does not submit malformed JSON, cancel a save, or reach JSON validation. It only exercises authorization denial, so it cannot support invalid-boundary evidence."
+    },
+    {
+      "requirement_id": "SYS-038.failure_atomicity",
+      "reason": "No raw edit is saved and no failure is injected at storage, audit, or refresh. The unchanged value is an authorization-denial side effect, not a failure-atomicity result."
+    }
+  ]
+}
