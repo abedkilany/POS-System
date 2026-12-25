@@ -655,6 +655,20 @@
         "lib/data/app_store_inventory_batch_reversal.dart:4-230",
         "test/runtime_audit_w11_stock_expiry_test.dart:594-625"
       ]
+    },
+    {
+      "requirement_id": "INV-024.physical_reads_writes",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Before running the integrity audit, the test independently reads the exact persisted transfer_out/transfer_in rows by movement group from SQLite and asserts both row count, source/destination warehouse IDs, and -2/+2 quantities. The owning audit then reads the same durable store and reports a clean baseline; a subsequent test phase mutates a durable transfer row and verifies the audit flags it. This supplies an independent persisted-state observer for the indexed read path; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_domains_inventory.dart:506-507",
+        "lib/core/services/inventory_traceability_service.dart:365-380",
+        "lib/core/services/inventory_traceability_service.dart:543-572",
+        "test/runtime_audit_w12_traceability_test.dart:161-199"
+      ]
     }
   ]
 }

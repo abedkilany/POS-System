@@ -196,6 +196,29 @@ void main() {
         ),
       ],
     );
+    final persistedTransferRows = await SqliteMigrationManager.database!
+        .customSelect(
+      '''
+      SELECT movement_type AS movementType, warehouse_id AS warehouseId,
+             batch_id AS batchId, quantity
+      FROM stock_movements
+      WHERE movement_group_id = ? AND deleted_at = ''
+        AND movement_type IN ('transfer_out', 'transfer_in')
+      ORDER BY movement_type
+      ''',
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).get();
+    expect(persistedTransferRows, hasLength(2));
+    final persistedOut = persistedTransferRows.singleWhere(
+      (row) => row.read<String>('movementType') == 'transfer_out',
+    );
+    final persistedIn = persistedTransferRows.singleWhere(
+      (row) => row.read<String>('movementType') == 'transfer_in',
+    );
+    expect(persistedOut.read<String>('warehouseId'), source.id);
+    expect(persistedOut.read<double>('quantity'), -2);
+    expect(persistedIn.read<String>('warehouseId'), destination.id);
+    expect(persistedIn.read<double>('quantity'), 2);
     final healthy = await store.inventory.verifyTraceabilityIntegrity();
     expect(healthy['healthy'], isTrue);
     expect(healthy['issueCount'], 0);
