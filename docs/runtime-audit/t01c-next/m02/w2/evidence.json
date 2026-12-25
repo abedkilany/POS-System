@@ -244,7 +244,7 @@
       "requirement_id": "SET-015.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-015-RI-01 repeated negative-cash setting records two sync effects",
-      "reason": "Repeats the same negative-cash StoreProfile update and independently reads the durable profile and both newest store_profile sync-event payloads. The same logical setting produces two durable update events, so this candidate documents duplicate side effects rather than idempotency. Keep SET-015.retry_idempotency open pending a replay contract or behavior change. Candidate execution remains NOT_RUN."
+      "reason": "Repeats the same negative-cash StoreProfile update and checks exact settings/local_key_values profile JSON, two distinct durable event IDs and matching payloads, and each event's pending_sync_changes/sync_queue cardinality according to is_synced. This records duplicate effects rather than idempotency; the call has no stable replay identity. Keep MISSING/NOT_RUN pending an approved replay contract."
     },
     {
       "requirement_id": "SET-015.failure_atomicity",
