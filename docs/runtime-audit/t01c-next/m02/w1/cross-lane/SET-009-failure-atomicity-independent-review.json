@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "884258313a19ca1031a4a5d9f76232f5f61e7141",
+  "requirement": "SET-009.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_device_name_failure_atomicity_test.dart:12-75",
+    "lib/data/app_store_identity_users.dart:64-90"
+  ],
+  "review": "The candidate injects an abort on the app_identity_v1 settings insert, calls the public runtime.updateDeviceName route with a valid changed name, then observes the thrown persistence failure, changed in-memory deviceName, unchanged durable identity JSON, and unchanged durable app_identity update-event count. This matches the source ordering: _appIdentity is replaced before the awaited settings write, while _recordSyncChange occurs only after that write succeeds.",
+  "scope_limit": "This is exact evidence of the first persistence-stage split; no sync intent/outbox entry is expected because execution fails before _recordSyncChange. It does not establish rollback, cache restoration, retry recovery or an owner-approved failure outcome. Keep MISSING/NOT_RUN until the required response to the live/durable identity divergence is defined and evidenced.",
+  "recommendation": "Retain as a failure-state witness only, not as evidence that device-name persistence is failure-atomic."
+}
