@@ -28,6 +28,11 @@ Future<String> _readKey(String table, String key) async {
   return row.read<String>('value');
 }
 
+Future<void> _expectStoredAndMirrored(String key, String expected) async {
+  expect(await _readKey('settings', key), expected);
+  expect(await _readKey('local_key_values', key), expected);
+}
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -53,10 +58,14 @@ void main() {
       final suspendedAt = ClientSuspensionStateStore.updatedAt;
       expect(suspendedAt, isNotNull);
       expect(store.runtime.isSuspendedByHost, isTrue);
-      expect(await _readKey('settings', 'client_suspended_by_host_v1'), 'true');
-      expect(
-        await _readKey('local_key_values', 'client_suspended_by_host_v1'),
-        'true',
+      await _expectStoredAndMirrored('client_suspended_by_host_v1', 'true');
+      await _expectStoredAndMirrored(
+        'client_suspended_by_host_reason_v1',
+        suspensionReason,
+      );
+      await _expectStoredAndMirrored(
+        'client_suspended_by_host_updated_at_v1',
+        suspendedAt!.toIso8601String(),
       );
 
       await support.shutdownPhase5SqliteStoreForTesting();
@@ -68,6 +77,15 @@ void main() {
         expect(restarted.runtime.isSuspendedByHost, isTrue);
         expect(restarted.runtime.suspendedByHostReason, suspensionReason);
         expect(ClientSuspensionStateStore.updatedAt, suspendedAt);
+        await _expectStoredAndMirrored('client_suspended_by_host_v1', 'true');
+        await _expectStoredAndMirrored(
+          'client_suspended_by_host_reason_v1',
+          suspensionReason,
+        );
+        await _expectStoredAndMirrored(
+          'client_suspended_by_host_updated_at_v1',
+          suspendedAt.toIso8601String(),
+        );
         final identitySettings =
             await _readKey('settings', 'app_identity_v1');
         final identityMirror =
@@ -82,6 +100,12 @@ void main() {
         expect(restarted.runtime.isSuspendedByHost, isFalse);
         final clearedAt = ClientSuspensionStateStore.updatedAt;
         expect(clearedAt, isNotNull);
+        await _expectStoredAndMirrored('client_suspended_by_host_v1', 'false');
+        await _expectStoredAndMirrored('client_suspended_by_host_reason_v1', '');
+        await _expectStoredAndMirrored(
+          'client_suspended_by_host_updated_at_v1',
+          clearedAt!.toIso8601String(),
+        );
       } finally {
         await restarted.runtime.prepareForShutdown();
         restarted.dispose();
@@ -95,14 +119,8 @@ void main() {
         expect(afterClear.runtime.identity.isClient, isTrue);
         expect(afterClear.runtime.isSuspendedByHost, isFalse);
         expect(afterClear.runtime.suspendedByHostReason, isEmpty);
-        expect(
-          await _readKey('settings', 'client_suspended_by_host_v1'),
-          'false',
-        );
-        expect(
-          await _readKey('local_key_values', 'client_suspended_by_host_v1'),
-          'false',
-        );
+        await _expectStoredAndMirrored('client_suspended_by_host_v1', 'false');
+        await _expectStoredAndMirrored('client_suspended_by_host_reason_v1', '');
       } finally {
         await afterClear.runtime.prepareForShutdown();
         afterClear.dispose();

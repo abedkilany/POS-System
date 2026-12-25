@@ -337,6 +337,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_suspension_restart_test.dart",
       "selector": "AUD-T01C-M02-W3-SEC-014-R-01 suspended client projection survives SQLite AppStore restarts",
       "reason": "Directly persists suspension and client identity through owner runtime methods, reopens validated SQLite in fresh AppStore instances, and checks settings/mirror and cleared state after a second reopen. This demonstrates local projection persistence only; it does not invoke LoginGate resume-status syncNow or observe transport result. Candidate remains MISSING/NOT_RUN pending route-level restart boundary."
+    },
+    {
+      "requirement_id": "SEC-014.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w3_suspension_restart_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-014-PH-01 suspension restart reads identity and three persisted suspension keys",
+      "reason": "Reads settings and local_key_values for app_identity_v1 plus suspended flag/reason/timestamp before and across fresh AppStore reopen and clear. It proves local SQLite/mirror reads and writes through owner runtime methods; no LoginGate action or transport I/O is exercised. Candidate remains MISSING/NOT_RUN pending exact indexed route scope."
     }
   ],
   "candidate_reviews": [
