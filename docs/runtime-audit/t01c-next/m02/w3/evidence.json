@@ -1655,6 +1655,19 @@
         "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:14-100",
         "docs/runtime-audit/t01c-next/M02-remaining.csv:SET-012.retry_idempotency"
       ]
+    },
+    {
+      "requirement_id": "SET-015.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the Settings switch uses updateStoreProfile, and the candidate repeats the same desired allowNegativeCashBalance profile twice. It observes the final persisted scalar plus two new durable store_profile update events, each carrying the same boolean. The owner appends a fresh event for each call and exposes no retry/request identity or dedupe key; this is duplicate-effect evidence, not idempotent replay. Retain MISSING / NOT_RUN pending an approved replay contract.",
+      "source_references": [
+        "lib/features/settings/settings_page_sections.dart:198-210",
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+        "test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart:12-57",
+        "docs/runtime-audit/t01c-next/M02-remaining.csv"
+      ]
     }
   ],
   "candidates": [
