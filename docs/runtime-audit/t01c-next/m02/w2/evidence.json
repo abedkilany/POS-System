@@ -17,6 +17,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_document_numbering_invalid_boundary_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-012-I-01 blank document prefixes restore exact defaults",
       "reason": "Drives the Settings document-numbering dialog with every prefix blank, then checks the exact configured defaults in AppStore profile and independently reads the durable settings JSON. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-007.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w2_brand_create_normal_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-007-N-01 creating a brand persists its catalog row",
+      "reason": "Creates a catalog brand through the AppStore owner, checks both localized names in the in-memory catalog, then independently reads its identity, entity type, and sync state from catalog_brands. Candidate execution remains NOT_RUN."
     }
   ]
 }
