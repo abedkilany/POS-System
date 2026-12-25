@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W3-AUX-019-settings-chat-consumer-01",
+  "worker": "M03-W3",
+  "scope": "Provider key removal in Assistant settings propagates to the Assistant chat setup state.",
+  "bundle_size": 1,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-019.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+        "selector": "M03 assistant chat reflects provider key removal from settings",
+        "line": 294
+      },
+      "source_reference": "lib/features/assistant/assistant_chat_page_split_02.dart#L249-L264; lib/features/assistant/assistant_provider_settings_page.dart#L256-L275; lib/features/assistant/assistant_provider_settings_service.dart",
+      "verification_logic": "Configures a chat-ready provider, opens Assistant settings from the actual chat page, removes the key, returns to the chat consumer, and verifies the consumer now shows setup required and the key service reads absent.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

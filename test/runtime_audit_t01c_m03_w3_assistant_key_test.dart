@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/assistant/assistant_provider.dart';
+import 'package:ventio/features/assistant/assistant_chat_page.dart';
 import 'package:ventio/features/assistant/assistant_provider_settings_page.dart';
 import 'package:ventio/features/assistant/assistant_provider_settings_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
@@ -286,6 +287,61 @@ void main() {
 
       expect(find.byType(AssistantProviderSettingsPage), findsNothing);
       expect(find.text(tr.text('assistant_settings_title')), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'M03 assistant chat reflects provider key removal from settings',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      const provider = AssistantProvider.gemini;
+      await AssistantProviderSettingsService.saveApiKey(
+        store: fixture.store,
+        provider: provider,
+        apiKey: 'M03-cross-module-provider-key',
+      );
+      await AssistantProviderSettingsService.savePreferredProvider(
+        store: fixture.store,
+        provider: provider,
+      );
+      await AssistantProviderSettingsService.saveSelectedModel(
+        store: fixture.store,
+        provider: provider,
+        model: 'gemini-2.0-flash',
+      );
+      await AssistantProviderSettingsService.setBusinessDataConsent(
+        store: fixture.store,
+        provider: provider,
+        granted: true,
+      );
+
+      await tester.pumpWidget(m03App(AssistantChatPage(store: fixture.store)));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AssistantChatPage)),
+      );
+      expect(find.text(tr.text('assistant_setup_required')), findsNothing);
+      await tester.tap(find.text(tr.text('assistant_settings_open')));
+      await tester.pumpAndSettle();
+      final remove = find.widgetWithText(
+        OutlinedButton,
+        tr.text('assistant_remove_key'),
+      );
+      expect(remove, findsOneWidget);
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+      expect(find.text(tr.text('assistant_key_removed')), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text(tr.text('assistant_setup_required')), findsOneWidget);
+      expect(
+        await AssistantProviderSettingsService.hasApiKey(
+          store: fixture.store,
+          provider: provider,
+        ),
+        isFalse,
+      );
     },
   );
 }
