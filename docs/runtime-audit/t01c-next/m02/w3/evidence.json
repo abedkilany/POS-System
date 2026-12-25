@@ -23,6 +23,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_role_invalid_boundary_test.dart",
       "selector": "AUD-T01C-M02-W3-SEC-007-I-01 blank role name is rejected before state or sync mutation",
       "reason": "Authorizes roles.manage, submits a blank role name, checks the validation error, and verifies the role does not appear in in-memory roles, SQLite role rows, or pending sync changes. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-014.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-014-N-01 set product price persists selected list and history",
+      "reason": "Creates a product and sets its wholesale price through the catalog owner, then checks the exact normalized price in memory and an independent SQLite product_prices row, plus the corresponding price history entry. Candidate execution remains NOT_RUN."
     }
   ]
 }
