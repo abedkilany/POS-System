@@ -296,6 +296,31 @@ void main() {
       quantityDelta: 2,
       reason: 'independent W12 movement fixture',
     );
+    final persistedMovement = await SqliteMigrationManager.database!.customSelect(
+      'SELECT id, product_id, warehouse_id, quantity, reason FROM stock_movements '
+      'WHERE product_id = ? AND warehouse_id = ? AND reason = ? '
+      "AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(product.id),
+        Variable<String>(warehouse.id),
+        Variable<String>('independent W12 movement fixture'),
+      ],
+    ).getSingle();
+    final movementId = persistedMovement.read<String>('id');
+    expect(movementId, isNotEmpty);
+    expect(persistedMovement.read<String>('product_id'), product.id);
+    expect(persistedMovement.read<String>('warehouse_id'), warehouse.id);
+    expect(persistedMovement.read<double>('quantity'), 2);
+    expect(
+      persistedMovement.read<String>('reason'),
+      'independent W12 movement fixture',
+    );
+    final visibleMovement = store.inventory.stockMovements
+        .singleWhere((movement) => movement.id == movementId);
+    expect(visibleMovement.productId, persistedMovement.read<String>('product_id'));
+    expect(visibleMovement.warehouseId, persistedMovement.read<String>('warehouse_id'));
+    expect(visibleMovement.quantity, persistedMovement.read<double>('quantity'));
+    expect(visibleMovement.reason, persistedMovement.read<String>('reason'));
     await _denyMovementRead(store);
     await tester.pumpWidget(_inventoryHarness(store));
     await tester.pumpAndSettle();
