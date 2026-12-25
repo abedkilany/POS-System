@@ -587,6 +587,12 @@
       "test_path": "test/runtime_audit_w12_printing_test.dart",
       "selector": "AUD-T01C-W12 warehouse inventory PDF candidate",
       "reason": "The builder receives an independently read quantity and returns a PDF byte signature, but no content reader asserts the quantity/name/code cell. No formatted output value is claimed; status remains PARTIAL/NOT_RUN pending an artifact-content oracle."
+    },
+    {
+      "requirement_id": "INV-025.retry_idempotency",
+      "test_path": "",
+      "selector": "Source review: warehouse print action has no platform replay receipt",
+      "reason": "The UI print action delegates to static platform print APIs without request identity, dedupe, artifact ID, or completion receipt. A retry cannot be distinguished from intentional reprint or counted at the app boundary; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
