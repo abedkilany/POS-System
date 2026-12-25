@@ -20,6 +20,11 @@ void main() {
       addTearDown(() => server.close(force: true));
       final downloadRequested = Completer<void>();
       final keepResponseOpen = Completer<void>();
+      final fileName =
+          'm03-cancelled-setup-${DateTime.now().microsecondsSinceEpoch}.exe';
+      final partialInstaller = File(
+        '${Directory.systemTemp.path}${Platform.pathSeparator}$fileName',
+      );
       server.listen((request) async {
         request.response.statusCode = HttpStatus.ok;
         request.response.contentLength = 1024;
@@ -37,11 +42,12 @@ void main() {
       final update = AppUpdateInfo(
         version: '99.0.0',
         build: 9900,
-        windowsUrl: 'http://127.0.0.1:${server.port}/ventio-test-setup.exe',
+        windowsUrl: 'http://127.0.0.1:${server.port}/$fileName',
         sizeBytes: 1024,
       );
       AppUpdateService.status.value = AppUpdateUiState(latest: update);
       addTearDown(() {
+        if (partialInstaller.existsSync()) partialInstaller.deleteSync();
         AppUpdateService.status.value = const AppUpdateUiState();
       });
 
@@ -67,13 +73,33 @@ void main() {
         () => downloadRequested.future.timeout(const Duration(seconds: 5)),
       );
       expect(AppUpdateService.status.value.downloading, isTrue);
+      await tester.runAsync(() async {
+        final deadline = DateTime.now().add(const Duration(seconds: 5));
+        while ((AppUpdateService.status.value.downloadProgress ?? 0) <= 0 &&
+            DateTime.now().isBefore(deadline)) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+      });
+      expect(AppUpdateService.status.value.downloadProgress, greaterThan(0));
       await tester.tap(find.widgetWithText(TextButton, tr.text('cancel')));
       await tester.pumpAndSettle();
       keepResponseOpen.complete();
+      await tester.runAsync(() async {
+        final deadline = DateTime.now().add(const Duration(seconds: 5));
+        while ((!partialInstaller.existsSync() || partialInstaller.lengthSync() < 16) &&
+            DateTime.now().isBefore(deadline)) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        }
+      });
 
       expect(AppUpdateService.status.value.downloading, isFalse);
       expect(AppUpdateService.status.value.downloadProgress, isNull);
       expect(AppUpdateService.status.value.downloadedInstallerPath, isNull);
+      expect(partialInstaller.existsSync(), isTrue);
+      expect(
+        await tester.runAsync(partialInstaller.readAsBytes),
+        List<int>.filled(16, 7),
+      );
       expect(
         find.widgetWithText(FilledButton, tr.text('install_update')),
         findsOneWidget,
