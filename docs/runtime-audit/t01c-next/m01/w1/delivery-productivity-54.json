@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "e87090762db28b2f7e7c24b2a547d75dc71015ab",
+  "scope": "One current-ledger-filtered EXP-004 restricted-actor posting permission witness through the Expenses page",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-004.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "expense viewer cannot access draft posting action",
+        "line": 118
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:440-460; lib/features/expenses/expenses_page_split_01.dart:527-680",
+      "verification_logic": "As an expenses.view-only actor, open a persisted draft expense's action menu and assert the Post action is absent; independently verify the expense remains Draft and no expense journal was written.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
