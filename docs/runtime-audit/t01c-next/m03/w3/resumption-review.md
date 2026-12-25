@@ -103,6 +103,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `SYS-039.invalid_boundary` remains open after reviewing `database_page_methods_03.dart#L256-L279` and the database table menu in `database_page_methods_01.dart#L543-L591`. The UI offers deletion only for the currently selected key from the loaded database entries; after confirmation, `_confirmDeleteKey` deletes that selected key and refreshes. The source defines no behavior for an invalid key identifier, and an absent key cannot be selected through this UI. A test would need to invent an invalid-input route or an expected no-op/error result, so no witness was added. `SYS-039.failure_atomicity` is also unsuitable for a new claim from this seam because deletion, audit insertion, and runtime refresh are sequential operations rather than a single transaction; no source contract establishes rollback across those side effects.
 
+`AUX-013.retry_idempotency` remains open after reviewing `DisasterRecoveryService.createVerifiedCheckpoint` (`disaster_recovery_service_io.dart#L82-L117`) and `LocalAutoBackupService.createBackupNow` (`local_auto_backup_service_io.dart#L140-L205`). The service has a process-local running guard for concurrent requests, but a later replay after completion creates a new timestamp-based artifact, updates verification/checkpoint metadata, and appends another `recovery_checkpoint_created` audit row. No stable request identity or same-operation replay contract is present, so a second-call artifact count or final metadata assertion would not establish idempotency.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
