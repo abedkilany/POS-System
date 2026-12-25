@@ -298,7 +298,7 @@
       "requirement_id": "SET-014.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-014-FA-01 failed stock policy save leaves cache ahead of SQLite",
-      "reason": "Injects rejection of the store_profile_v5 settings insert after updateStoreProfile changes the in-memory negative-stock policy. The durable profile remains unchanged. This is a failure-divergence finding, not proof of atomicity; keep SET-014.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
+      "reason": "Injected profile-row failure leaves the attempted allowNegativeStock value in cache and durable profile rows at preimage while a matching sync event, event-linked pending payload, and sync_queue row persist. After trigger removal, reload restores the old profile but the attempted event remains. This is an observed cross-store failure split and later reload result, not atomic rollback or compensation; PARTIAL/NOT_RUN."
     },
     {
       "requirement_id": "SET-014.invalid_boundary",
@@ -418,7 +418,7 @@
       "requirement_id": "SET-014.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-014-FA-01 failed stock policy save leaves cache ahead of SQLite",
-      "reason": "After an injected profile-row abort, the candidate confirms cache has the attempted allowNegativeStock value and durable profile JSON remains at its preimage, while one independent sync event persists with that attempted policy payload. It follows the event ID and checks pending_sync_changes and sync_queue postimages against is_synced. This is a profile/outbox failure split, not a passing atomicity result; remains MISSING / NOT_RUN."
+      "reason": "Injected profile-row failure leaves the attempted allowNegativeStock value in cache and durable profile rows at preimage while a matching sync event, event-linked pending payload, and sync_queue row persist. After trigger removal, reload restores the old profile but the attempted event remains. This is an observed cross-store failure split and later reload result, not atomic rollback or compensation; PARTIAL/NOT_RUN."
     },
     {
       "requirement_id": "SET-015.invalid_boundary",
