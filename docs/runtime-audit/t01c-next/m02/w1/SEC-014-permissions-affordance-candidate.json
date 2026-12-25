@@ -1,0 +1,16 @@
+{
+  "worker": "M02-W1",
+  "requirement": "SEC-014.permissions",
+  "status": "MISSING_RETAIN_NOT_RUN",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-SEC-014-P-01 unauthenticated suspended client sees resume status action",
+  "changed_path": "test/runtime_audit_t01c_m02_w1_suspended_client_resume_affordance_test.dart",
+  "source_refs": [
+    "lib/features/security/login_gate_page.dart:189-235",
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/sync_unified/unified_auto_sync_controller.dart:121-132"
+  ],
+  "candidate_update": "The widget candidate clears the local session, seeds a client identity and host-suspension state, then verifies LoginGate renders the suspended state and Check Resume Status button while activeUser is null.",
+  "technical_limit": "The candidate does not tap the button or invoke sync. It only records the available UI affordance for an unauthenticated suspended client. The source has no actor or AppPermission gate in the handler, but the owner has not defined whether recovery polling must be available to this actor. The candidate therefore cannot determine whether the visible affordance is permitted or a defect.",
+  "review_disposition": "Keep MISSING / NOT_RUN pending the required recovery-actor access policy and independent review. Do not infer authorization from button visibility alone."
+}
