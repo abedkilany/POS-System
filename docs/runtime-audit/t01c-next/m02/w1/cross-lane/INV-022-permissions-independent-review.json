@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "00341e082d3f8697625b852c4a6e60dee825d20b",
+  "requirement": "INV-022.permissions",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:276-285",
+    "lib/features/inventory/warehouse_transfer_page.dart:630-685",
+    "test/runtime_audit_w12_traceability_test.dart:299-359"
+  ],
+  "review": "After creating and directly confirming the transfer order, the test applies an empty-permission actor and opens the exact WarehouseTransferPage. The page's inventoryWarehousesManage gate returns the denial view, and the persisted order number is absent. It then applies a manager with inventoryWarehousesManage and confirms the order number/endpoints through the Recent transfer orders history UI. The denied and authorized observations match the page-level history view scope.",
+  "scope_limit": "This does not establish authorization at the service/backend endpoint, print/edit action authorization, or enforcement for posted transfers. Candidate remains PARTIAL/NOT_RUN pending execution and architect disposition."
+}
