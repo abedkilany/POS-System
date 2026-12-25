@@ -233,3 +233,6 @@ Counts remain M02 436 accepted / 208 open; repository 2,231 accepted / 1,197 ope
 W2 documented `SEC-006.failure_atomicity`: deleting a user can leave the cached row absent while the durable row remains active; the candidate does not inspect the in-memory staged sync intent or earlier profile writes, so it stays MISSING/NOT_RUN. W1 strengthened `INV-012.retry_idempotency` by reading the surviving durable open session and confirming the rejected second request leaves no row; it remains PARTIAL/NOT_RUN because the second call errors rather than returning the original result and has no request identity.
 
 Counts remain M02 436 accepted / 208 open, repository 2,231 accepted / 1,197 open. Local worker heads: W1 `7f7111963e59b7e86221620e23bff8ff865eba4c`, W2 `d42b445d868eb5d193c2a53593f24fbc919316e6`, W3 `d944c6802977501620b7ff19cf3664c2db1fbcec`; architect local HEAD `b3571e4`. GitHub auth remains invalid; these local progress commits are not published.
+
+
+W2 documented `SEC-009.failure_atomicity`: an injected role-delete failure leaves the cached role absent while its SQLite row remains, and the durable pending-delete row count remains zero; the staged in-memory sync intent is not inspected, so this remains MISSING/NOT_RUN. Latest local W2 head: `b28557ac61cac58f6c15ba0a4d9ec36db43f8761`. Counts unchanged. GitHub auth is still invalid; no push attempted.
