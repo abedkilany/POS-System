@@ -292,3 +292,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Ledger: 2,283 accepted and 1,145 open globally. M03: 543 accepted, 154 MISSING, 60 PARTIAL, 6 BLOCKED (220 open). Execution remains `NOT_RUN`.
 - Latest remote heads: W1 `7182d5468e8d044c928340b0403a9adc34afadb8`, W2 `232c0d211bfc316bc7f026857ce2b9f5dd0e4b0f`, W3 `ea05a8e11c1230d73fc14524c5813391e2e6855f`. W1 is selecting another open key; W2's AUX-040 reversal candidate lacks a compensation/original-link witness and remains uncredited; W3's AUX-046 local retry candidate is supplemental to an already accepted history idempotence axis and remains uncredited.
 - Work continues on all three isolated M03 branches. No tests, analyzer, build, app, or Actions were run.
+
+## Active production checkpoint 33
+
+- Status decision `047` records AUX-075.retry_idempotency as PARTIAL: the Host-side repair service sends the same linked-client POST twice for a replay; receiver dedupe, remote persistence, and the Settings repair/relist UI remain unobserved.
+- Current ledger: 2,283 accepted, 702 partial, 400 missing, 43 blocked (1,145 open) globally. M03: 543 accepted and 220 open (153 MISSING, 61 PARTIAL, 6 BLOCKED). All execution remains `NOT_RUN`.
+- Latest remote heads: W1 `7182d5468e8d044c928340b0403a9adc34afadb8`, W2 `232c0d211bfc316bc7f026857ce2b9f5dd0e4b0f`, W3 `86691f365df7ad3b6a801bdcab0279c7263af32d`. W1 and W2 are continuing on distinct open M03 keys; W3 was assigned a fresh MISSING key after the bounded Direct retry witness.
+- No tests, analyzer, build, app, or Actions were run. The architect branch remains isolated from main/central.

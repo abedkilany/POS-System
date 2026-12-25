@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-075.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "86691f365df7ad3b6a801bdcab0279c7263af32d",
+      "witness_revision": "86691f365df7ad3b6a801bdcab0279c7263af32d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart",
+      "line": 12,
+      "selector": "M03 Direct repair retry sends the same linked client intent twice",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_REPAIR_REPLAY_DISPATCHES_DUPLICATE_POST",
+      "reason": "The Host-side repair service receives the same stable linked-client intent twice and the MockClient captures two identical POST bodies, proving the client re-dispatches the replay. Receiver dedupe, persisted remote cardinality, and the owning Settings page repair/relist route are not observed; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "4324aa041f8dd0df252355124de766eac214036fd60582838225459aeef9d28c"
+    }
+  ]
+}
