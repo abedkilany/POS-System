@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:http/http.dart' as http;
@@ -754,6 +756,86 @@ void main() {
       expect(LocalDatabaseService.getSecureString('account_auth_account_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), isNull);
     });
+
+    test(
+      'AUD-T01C-W16-AUX-080-FAILURE-CANDIDATE secure write failure leaves legacy JSON and partial secure values',
+      () async {
+        // Candidate only: a failing platform write can expose split state.
+        // It does not assert rollback or an approved migration failure contract.
+        const secureStorageChannel =
+            MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+        const failingKey = 'account_auth_account_token_v1';
+        final secureValues = <String, String>{};
+        final writesSettled = Completer<void>();
+        var writeCalls = 0;
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(secureStorageChannel, (call) async {
+          final arguments = call.arguments as Map<Object?, Object?>? ??
+              const <Object?, Object?>{};
+          final key = arguments['key'] as String? ?? '';
+          switch (call.method) {
+            case 'read':
+              return secureValues[key];
+            case 'write':
+              writeCalls += 1;
+              if (writeCalls == 3 && !writesSettled.isCompleted) {
+                writesSettled.complete();
+              }
+              if (key == failingKey) {
+                throw PlatformException(code: 'injected_secure_write_failure');
+              }
+              secureValues[key] = arguments['value'] as String? ?? '';
+              return null;
+            case 'delete':
+              secureValues.remove(key);
+              return null;
+            case 'containsKey':
+              return secureValues.containsKey(key);
+            case 'readAll':
+              return secureValues;
+            default:
+              return null;
+          }
+        });
+        addTearDown(
+          () => messenger.setMockMethodCallHandler(secureStorageChannel, null),
+        );
+
+        final legacy = <String, Object?>{
+          'mode': 'account',
+          'accountId': 'w16-atomicity-account',
+          'storeId': 'ST-W16ATOMIC',
+          'branchId': 'BR-W16ATOMIC',
+          'subscriptionStatus': 'active',
+          'accountType': 'store_owner',
+          'adminToken': 'atomic-admin-token',
+          'accountToken': 'atomic-account-token',
+          'refreshToken': 'atomic-refresh-token',
+        };
+        await LocalDatabaseService.setString(
+          AccountAuthCache.key,
+          jsonEncode(legacy),
+        );
+
+        await AccountAuthCache.migrateLegacySecrets();
+        await writesSettled.future;
+
+        final persisted = await SqliteMigrationManager.database!.customSelect(
+          'SELECT value FROM settings WHERE key = ?',
+          variables: <Variable<Object>>[
+            Variable<String>(AccountAuthCache.key),
+          ],
+        ).getSingle();
+        final persistedJson =
+            jsonDecode(persisted.read<String>('value')) as Map<String, dynamic>;
+        expect(persistedJson['adminToken'], 'atomic-admin-token');
+        expect(persistedJson['accountToken'], 'atomic-account-token');
+        expect(persistedJson['refreshToken'], 'atomic-refresh-token');
+        expect(secureValues, isNotEmpty);
+        expect(secureValues.containsKey(failingKey), isFalse);
+      },
+    );
 
     testWidgets('AUD-T01C-W16-AUX-080 main startup migrates legacy secrets after SQLite reopen', (tester) async {
       final legacy = <String, Object?>{
