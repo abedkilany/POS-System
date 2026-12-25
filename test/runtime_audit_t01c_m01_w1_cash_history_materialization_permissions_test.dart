@@ -480,4 +480,84 @@ void main() {
       expect(afterRestart.balance, 40);
     },
   );
+
+  testWidgets(
+    'zero-value legacy account transaction is not materialized as cash history',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        final db = SqliteMigrationManager.database!;
+        final now = DateTime.now().toUtc().toIso8601String();
+        final deviceId = ready.runtime.identity.deviceId;
+        final branchId = ready.runtime.identity.branchId;
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id, code, name, type, account_id, current_balance, created_at,
+             updated_at, store_id, branch_id, device_id)
+          VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 40, ?, ?, ?, ?, ?)
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-aux071-zero-location'),
+          const Variable<String>('M01-W1-AUX071-ZERO'),
+          const Variable<String>('M01 W1 AUX071 zero drawer'),
+          Variable<String>(now),
+          Variable<String>(now),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+        ]);
+        await db.customInsert('''
+          INSERT INTO account_transactions
+            (id, entity_type, created_at, updated_at, deleted_at, device_id,
+             sync_status, store_id, branch_id, version,
+             last_modified_by_device_id, sort_index, account_type, account_id,
+             account_name, transaction_date, transaction_type, reference_id,
+             reference_no, debit, credit, currency, payment_method, note)
+          VALUES (?, 'account_transaction', ?, ?, '', ?, 'synced', ?, ?, 1,
+             ?, 1, 'customer', 'm01-w1-aux071-zero-customer',
+             'M01 W1 zero receipt customer', ?, 'paymentReceived',
+             'm01-w1-aux071-zero-source', 'M01-W1-AUX071-ZERO-RECEIPT',
+             0, 0, 'USD', 'Cash', 'zero legacy amount boundary')
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-aux071-zero-account-row'),
+          Variable<String>(now),
+          Variable<String>(now),
+          Variable<String>(deviceId),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+          Variable<String>(now),
+        ]);
+        await _setCashHistoryActor(ready, allowed: true);
+        return ready;
+      }))!;
+
+      await _mountMainShell(tester, store);
+      final tr = AppLocalizations.of(tester.element(find.byType(MainShell)));
+      await tester.tap(find.text(tr.text('cash_box')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.byType(CashPage), findsOneWidget);
+      final counts = await tester.runAsync(() async {
+        final database = SqliteMigrationManager.database!;
+        final source = await database.customSelect('''
+          SELECT COUNT(*) AS row_count FROM account_transactions
+          WHERE id = 'm01-w1-aux071-zero-account-row'
+        ''').getSingle();
+        final materialized = await database.customSelect('''
+          SELECT COUNT(*) AS row_count FROM cash_ledger_transactions
+          WHERE reference_type = 'legacy_account_transaction'
+            AND reference_id = 'm01-w1-aux071-zero-source'
+        ''').getSingle();
+        return (
+          source: source.read<int>('row_count'),
+          materialized: materialized.read<int>('row_count'),
+        );
+      });
+      expect(counts!.source, 1);
+      expect(counts.materialized, 0);
+    },
+  );
 }
