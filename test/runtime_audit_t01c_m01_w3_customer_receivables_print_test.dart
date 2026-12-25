@@ -81,6 +81,8 @@ Widget _page(AppStore store) => MaterialApp(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-M01-W3-CUS008-NORMAL
+  // AUD-T01C-M01-W3-CUS008-PERMISSIONS
   testWidgets(
     'AUD-T01C-M01-W3-CUS008: ledger permission gates receivable report dispatch and prints a PDF from the customer ledger',
     (tester) async {

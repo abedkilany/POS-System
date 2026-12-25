@@ -62,6 +62,10 @@ Widget _page(AppStore store) => MaterialApp(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-M01-W3-DLV004-NORMAL
+  // AUD-T01C-M01-W3-DLV004-PERMISSIONS
+  // AUD-T01C-M01-W3-DLV004-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-DLV004-CROSS_MODULE
   testWidgets(
     'AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note',
     (tester) async {
