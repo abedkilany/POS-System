@@ -114,3 +114,5 @@ audit/t01c/next/m02-w3,79faba62f18e407464cf2294185b86038d34edd6,current-next,M02
 audit/t01c/next/m02/w1,43621f3dc64a39be71f7c388e569e554efe64e13,current-next,M02-W1 continuation worker,remote verified; INV-022 UI gap reviewed; follow-up active
 audit/t01c/next/m02-w2,1acdcb46a74997abe592187157fa59afe737eb3f,current-next,M02-W2 continuation worker,remote verified; INV-005 journal assertions added; review pending
 audit/t01c/next/m02-w3,bb9aa89b4ef426967c623412df370776180302ae,current-next,M02-W3 continuation worker,remote verified; AUX-064 mismatch boundary candidate; review pending
+
+audit/t01c/next/m02/w1,1c8ab9edf7ba14cf9c86d27d0fe56bc7d5b0ec09,current-next,M02-W1 continuation worker,remote verified; INV-005 cross-review and BAR-003 failure witness; follow-up assigned
