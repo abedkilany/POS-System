@@ -302,3 +302,6 @@ Local architect HEAD is `56e8b09`. Worker heads: W1 `9f1168d47a9721fd1bd441e9e2e
 ### Latest decision update
 
 Decision 216 accepts `BAR-005.permissions` in a deliberately narrow scope: the authorized existing-product editor can copy the saved barcode through Flutter's platform channel, and the existing view-only case cannot enter that editor. Independent W2 review confirmed the permission gate, action path, exact copied value, and success message. Execution remains `NOT_RUN`; the decision does not cover OS clipboard persistence. M02 now has 437 accepted and 207 open (140 PARTIAL, 49 MISSING, 18 BLOCKED). Overall structural ledger counts are 3,428 mandatory pairs, 2,232 statically accepted, 1,196 open, and 298 historical cells.
+
+
+W1 strengthened INV-013 failure evidence with a direct query of `inventory_count_lines`; W2 independently reviewed it. The row stays PARTIAL because the source mutates the in-memory count line before the awaited DB write and does not compensate it after the transactional durable write aborts. The live counted state diverges from the durable old row; this does not establish atomicity or recovery. Exact technical refs are in the updated `M02-remaining.csv`.

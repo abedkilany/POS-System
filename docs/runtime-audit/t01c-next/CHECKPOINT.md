@@ -622,3 +622,6 @@ W2 documented `SEC-014.normal`: the expected owning-UI outcome is a successful r
 ### Latest decision checkpoint (local; 2026-01-07)
 
 Decision 216 accepts `BAR-005.permissions` for the existing-product editor copy path: authorized editor opens the record, dispatches the exact barcode via Flutter `Clipboard.setData`, and shows the success message; existing view-only case blocks editor entry. No claim is made about OS clipboard persistence. This requirement remains `NOT_RUN`. M02 is 437 accepted / 207 open (140 PARTIAL, 49 MISSING, 18 BLOCKED). Structural verifier: 3,428 mandatory, 2,232 statically accepted, 1,196 open, 298 historical cells. W3 INV-002 remains unaccepted while its actual UI consumer witness is being revised.
+
+
+INV-013 failure review: W2 independently confirmed the strengthened raw SQLite child-line read, but the requirement remains PARTIAL because `countInventoryLine` updates cache before durable persistence and has no cache rollback (`app_store_inventory.dart:94-110`); the durable parent/child transaction rolls back while the in-memory line stays changed. The ledger now records this specific divergence and refs. Execution remains NOT_RUN.

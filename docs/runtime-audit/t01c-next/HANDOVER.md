@@ -658,3 +658,6 @@ Continuation checkpoint: M02 remains 436 statically accepted and 208 open (141 P
 
 
 Latest decision checkpoint: Decision 216 accepts `BAR-005.permissions` for the existing-product editor's local barcode-copy action only, including the Flutter clipboard channel dispatch. Execution remains `NOT_RUN`; OS clipboard persistence is outside scope. M02 is now 437 statically accepted and 207 open (140 PARTIAL, 49 MISSING, 18 BLOCKED). The repository verifier now reports 3,428 mandatory pairs, 2,232 statically accepted and 1,196 open; 298 historical cells remain. W3's `INV-002.concurrency` candidate remains rejected pending revision because `createSale` does not consume the sale-warehouse preference.
+
+
+Independent review of W1's INV-013.failure_atomicity strengthening retained PARTIAL/NOT_RUN: after an injected parent write abort, the live line is counted (qty 3 plus note), while the durable child row remains at qty 0/empty note because the parent/child transaction rolled back. The owner mutates cache before awaiting persistence and has no compensating cache rollback. This is a concrete divergence, not atomicity. See `M02-remaining.csv` for specific source refs.
