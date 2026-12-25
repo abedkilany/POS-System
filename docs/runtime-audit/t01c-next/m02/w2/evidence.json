@@ -55,6 +55,12 @@
       "reason": "Saves the same configured sales-invoice print profile twice through the runtime owner and checks the final exact value in memory, the durable profile, and sync payload. It also counts the durable profile row and update events before/after: the profile row stays singular but each call appends an update event, so this characterization does not establish idempotent sync effects and remains insufficient for acceptance. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "SET-012.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_restart_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-012-R print setting survives SQLite and AppStore reopen",
+      "reason": "Persists the sales-invoice auto-print option through the profile runtime owner, closes the isolated SQLite store, reopens the validated database, initializes a fresh AppStore, and checks the option remains false. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "SET-012.normal",
       "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_normal_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-012-N-01 print setting from Settings persists and syncs",
