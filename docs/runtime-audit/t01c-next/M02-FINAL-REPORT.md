@@ -326,3 +326,6 @@ M02 remains 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W1 in
 
 
 W1 independently reviewed W2's PRD-017 trigger witness and found it covers `setProductPriceOverride` create failure, not the indexed removal UPDATE failure; the row stays PARTIAL. W2's SET-014 failure candidate now queries profile and event-linked outbox state; W1 verifies it records a complete failure split, not rollback or recovery, so it remains MISSING. No status changed; all evidence remains NOT_RUN.
+
+
+Latest open work: SET-001 gained a stronger direct settings/mirror observation for a valid setup identity write; its independent review is pending. SET-015 retry review confirms equal policy updates produce duplicate durable profile events and lack a request identity or approved replay rule. No status changes; both remain open and NOT_RUN.

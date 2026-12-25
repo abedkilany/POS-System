@@ -676,3 +676,6 @@ Checkpoint after Decision 218: M02 remains at 439 accepted / 205 open (138 PARTI
 
 
 Latest continuation review: W2's PRD-017 failure candidate is for `setProductPriceOverride` (new row/create), while the indexed failure case is `removeProductPriceOverride` (existing-row UPDATE); W1 verified the mismatch, so PRD-017 remains PARTIAL/NOT_RUN. W2's SET-014 candidate now checks the failed profile row and event-linked pending/queue postimage; W1 independently confirms a full negative divergence, but no rollback/recovery contract is shown, so it remains MISSING/NOT_RUN. M02 count is unchanged at 439 accepted / 205 open.
+
+
+Current local checkpoint: M02 remains 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W2's SET-001 physical-read candidate now queries both the `settings` row and `local_key_values` mirror after a valid setup identity update. W1 is independently reviewing that candidate. W1 also reviewed SET-015.retry and confirmed duplicate identical profile events with no request identity/approved replay semantics; it remains MISSING/NOT_RUN.

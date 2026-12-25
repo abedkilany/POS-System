@@ -656,3 +656,11 @@ Follow-up source reviews: `PRD-019.physical_reads_writes` remains PARTIAL becaus
 
 
 Latest reviewed gaps: PRD-017's injected failure is the wrong operation (set/create rather than remove/update), confirmed by W1; SET-014 now has complete negative profile/outbox divergence evidence, independently reviewed, but no accepted atomic recovery behavior. M02 remains 439 / 205 open with 138 PARTIAL, 49 MISSING, 18 BLOCKED. Current architect HEAD `d71a46b`; worker heads W1 `4238165f0b0bcf17579bd7d636857a5bf16fe25d`, W2 `bb21588ff0c90fba061fbc16c1ccd7643a0e3397`, W3 `3cf99c5ccdb0e4e9215d62101270aecc943e880c` (no newer verified update).
+
+
+### Current checkpoint after SET-001 / SET-015 work
+
+- M02 remains at 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED); global structural counts remain 3,428 mandatory, 2,234 accepted, 1,194 open, 298 historical cells.
+- W2 added SET-001 physical reads of the settings row and `local_key_values` mirror; independent W1 review is pending. W1 independently reviewed SET-015 retry behavior and found two identical durable events without request identity/approved semantics; row remains MISSING/NOT_RUN.
+- Architect local HEAD `d751c02`; W1 `6111ce84125deef5846ac623e25c34941e0d4386`; W2 `2c064d896dacc3d72a266b2278f1ca80ddd09222`; W3 last verified `3cf99c5ccdb0e4e9215d62101270aecc943e880c`.
+- Tests remain `NOT_RUN`. No test/analyzer/build/app/actions. Push unavailable due invalid GitHub auth.
