@@ -1,0 +1,31 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SEC-010-FAILURE-ATOMICITY",
+  "checkpoint": "163d964d3bed19ce13aacba0e2def5c6d3708f23",
+  "current_status_counts": {
+    "MISSING": 1
+  },
+  "evidence_update": "Adds an unexecuted specialized support-password-reset persistence-failure candidate. It checks the cached owner hash against an independent SQLite user-row read after an injected app_users insert abort. The assertion expects the currently sourced cache/durable split; this is a failure finding, not evidence that failure atomicity is satisfied. Keep SEC-010.failure_atomicity MISSING and NOT_RUN pending permitted execution and an accepted behavior resolution.",
+  "acceptance_claims": 0,
+  "execution": "NOT_RUN",
+  "items": [
+    {
+      "requirement_id": "SEC-010.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-010-FA-01 failed support reset write splits cached and durable owner credentials"
+      },
+      "source_reference": [
+        "lib/data/app_store_identity_users_authentication.dart:332-351",
+        "lib/data/app_store_identity_users.dart:631-640",
+        "lib/core/storage/sqlite/business_sqlite_store_impl.dart:160-174"
+      ],
+      "verification_logic": "The candidate initializes a local owner, reads the cached user and durable SQLite app_users row, then aborts a later app_users insert during applySupportPasswordResetToLocalUser. It expects the cache hash to change while the durable hash stays at its initial value. This assertion documents a likely partial-failure divergence and does not satisfy the required atomicity result.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "The implementation replaces the cached owner passwordHash before _saveRolesAndUsers awaits persistence and has no rollback in the specialized support-reset path. The candidate is NOT_RUN; runtime outcome and the accepted failure contract remain unresolved. An application fix or owner-approved behavior and a passing follow-up witness are outside this test-only scope.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
