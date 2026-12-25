@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_database_service.dart';
@@ -401,14 +403,29 @@ void main() {
     expect(restarted.inventory.billsOfMaterials.where((item) => item.id == bom.id), hasLength(1));
     expect(replay.components.single.productName, 'Edited raw material');
     expect(replay.unitCost, 5);
-    expect(
-      await _rowCount(
-        'sync_events',
-        "entity_type = 'bill_of_materials' AND entity_id = ? AND operation = 'update'",
-        <Variable<Object>>[Variable<String>(bom.id)],
-      ),
-      1,
+    final updateEventCount = await _rowCount(
+      'sync_events',
+      "entity_type = 'bill_of_materials' AND entity_id = ? AND operation = 'update'",
+      <Variable<Object>>[Variable<String>(bom.id)],
     );
+    expect(updateEventCount, 2,
+        reason: 'each identical owner call currently appends an update event');
+    final latestUpdate = await SqliteMigrationManager.database!.customSelect(
+      "SELECT payload_json FROM sync_events "
+      "WHERE entity_type = 'bill_of_materials' AND entity_id = ? "
+      "AND operation = 'update' ORDER BY sequence DESC LIMIT 1",
+      variables: <Variable<Object>>[Variable<String>(bom.id)],
+    ).getSingle();
+    final latestPayload =
+        jsonDecode(latestUpdate.read<String>('payload_json'))
+            as Map<String, dynamic>;
+    expect(latestPayload['id'], bom.id);
+    expect(latestPayload['name'], 'W13 revised recipe');
+    expect(latestPayload['outputQuantity'], 4);
+    final payloadComponents =
+        (latestPayload['components'] as List<dynamic>).cast<Map>();
+    expect(payloadComponents.single['productId'], 'w13-edited-raw');
+    expect(payloadComponents.single['quantity'], 5);
   });
 
   // AUD-T01C-W13-MFG-002-CONCURRENCY checks independent recipe edits in parallel.
@@ -722,7 +739,7 @@ void main() {
   // AUD-T01C-W13-MFG-006-RESTART
   // AUD-T01C-W13-MFG-006-RETRY_IDEMPOTENCY
   // AUD-T01C-W13-MFG-006-CONCURRENCY
-  test('open order edit updates its recipe, warehouses and saved quantity atomically',
+  test('open order edit persists exact state, sync payload, replay and concurrency',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await _seedProducts(store);
@@ -806,6 +823,26 @@ void main() {
     expect(persisted.data['bom_id'], otherBom.id);
     expect(persisted.data['quantity'], 5);
     expect(persisted.data['notes'], 'changed work order');
+    final firstUpdateEventCount = await _rowCount(
+      'sync_events',
+      "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
+      <Variable<Object>>[Variable<String>(order.id)],
+    );
+    expect(firstUpdateEventCount, 1);
+    final firstUpdateEvent =
+        await SqliteMigrationManager.database!.customSelect(
+      "SELECT payload_json FROM sync_events "
+      "WHERE entity_type = 'manufacturing_order' AND entity_id = ? "
+      "AND operation = 'update' ORDER BY sequence DESC LIMIT 1",
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    final firstUpdatePayload =
+        jsonDecode(firstUpdateEvent.read<String>('payload_json'))
+            as Map<String, dynamic>;
+    expect(firstUpdatePayload['id'], order.id);
+    expect(firstUpdatePayload['bomId'], otherBom.id);
+    expect(firstUpdatePayload['quantity'], 5);
+    expect(firstUpdatePayload['notes'], 'changed work order');
     final restarted = AppStore();
     await restarted.runtime.initialize(hydrateHeavyData: false);
     await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
@@ -834,7 +871,14 @@ void main() {
     expect(restarted.inventory.manufacturingOrders.where((item) => item.id == order.id), hasLength(1));
     expect(retry.quantity, 5);
     expect(retry.bomId, otherBom.id);
-    await Future.wait(<Future<ManufacturingOrder>>[
+    final afterReplayEventCount = await _rowCount(
+      'sync_events',
+      "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
+      <Variable<Object>>[Variable<String>(order.id)],
+    );
+    expect(afterReplayEventCount, 2);
+    final beforeConcurrencyEventCount = afterReplayEventCount;
+    final concurrentResults = await Future.wait(<Future<ManufacturingOrder>>[
       restarted.inventory.updateManufacturingOrder(
         id: order.id,
         bomId: bom.id,
@@ -856,6 +900,9 @@ void main() {
         notes: 'concurrent edit B',
       ),
     ]);
+    expect(concurrentResults, hasLength(2));
+    expect(concurrentResults.map((item) => item.notes).toSet(),
+        {'concurrent edit A', 'concurrent edit B'});
     final concurrentPersisted = await SqliteMigrationManager.database!.customSelect(
       'SELECT bom_id, quantity, notes FROM manufacturing_orders WHERE id = ?',
       variables: <Variable<Object>>[Variable<String>(order.id)],
@@ -867,24 +914,28 @@ void main() {
             concurrentPersisted.data['quantity'] == 7 &&
             concurrentPersisted.data['notes'] == 'concurrent edit B');
     expect(coherentState, isTrue);
+    final cachedConcurrentOrder = restarted.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == order.id);
+    expect(cachedConcurrentOrder.bomId, concurrentPersisted.data['bom_id']);
+    expect(cachedConcurrentOrder.quantity, concurrentPersisted.data['quantity']);
+    expect(cachedConcurrentOrder.notes, concurrentPersisted.data['notes']);
     expect(await _rowCount(
       'manufacturing_orders',
       'id = ? AND deleted_at = ?',
       <Variable<Object>>[Variable<String>(order.id), const Variable<String>('')],
     ), 1);
-    expect(
-      await _rowCount(
-        'sync_events',
-        "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
-        <Variable<Object>>[Variable<String>(order.id)],
-      ),
-      1,
+    final afterConcurrencyEventCount = await _rowCount(
+      'sync_events',
+      "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
+      <Variable<Object>>[Variable<String>(order.id)],
     );
+    expect(afterConcurrencyEventCount - beforeConcurrencyEventCount, 2);
+    expect(afterConcurrencyEventCount, 4);
   });
 
-  // AUD-T01C-W13-MFG-006-FAILURE_ATOMICITY asserts memory and SQLite remain
-  // aligned when the authoritative write fails before commit.
-  test('a rejected open-order update preserves both the cached and durable order',
+  // AUD-T01C-W13-MFG-006-FAILURE_ATOMICITY records the current cache/outbox
+  // divergence when the authoritative order write fails before commit.
+  test('a rejected open-order update leaves cache and memory outbox ahead of SQLite',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await _seedProducts(store);
@@ -898,6 +949,11 @@ void main() {
       finishedGoodsWarehouseId: finished.id,
     );
     final db = SqliteMigrationManager.database!;
+    final persistedUpdateEventsBefore = await _rowCount(
+      'sync_events',
+      "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
+      <Variable<Object>>[Variable<String>(order.id)],
+    );
     await db.customStatement('''
       CREATE TEMP TRIGGER w13_reject_open_order_edit
       BEFORE INSERT ON manufacturing_orders
@@ -930,8 +986,21 @@ void main() {
       store.inventory.manufacturingOrders
           .singleWhere((item) => item.id == order.id)
           .quantity,
-      2,
+      7,
     );
+    final cachedUpdate = store.sync.changes.singleWhere(
+      (change) =>
+          change.entityType == 'manufacturing_order' &&
+          change.entityId == order.id &&
+          change.operation == 'update',
+    );
+    expect(cachedUpdate.payload['quantity'], 7);
+    final persistedUpdateEventsAfter = await _rowCount(
+      'sync_events',
+      "entity_type = 'manufacturing_order' AND entity_id = ? AND operation = 'update'",
+      <Variable<Object>>[Variable<String>(order.id)],
+    );
+    expect(persistedUpdateEventsAfter, persistedUpdateEventsBefore);
   });
 
   // AUD-T01C-W13-MFG-007-PERMISSIONS

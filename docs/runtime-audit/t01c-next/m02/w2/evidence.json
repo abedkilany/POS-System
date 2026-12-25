@@ -7,6 +7,12 @@
       "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 \u00d7 11 \u00f7 2 = 16.5. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "MFG-002.retry_idempotency",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "editing a recipe recalculates a new component cost from the current catalog row",
+      "reason": "After a fresh-store replay of the same recipe edit, the test checks one durable BOM identity and the exact latest serialized recipe payload. It also observes two update sync events for the initial edit plus identical replay, so current sync side effects are not idempotent and this evidence does not accept safe retry behavior. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "SET-011.restart",
       "test_path": "test/runtime_audit_t01c_m02_w2_theme_restart_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-011-R-01 selected theme survives SQLite and AppStore reopen",
@@ -101,6 +107,30 @@
       "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
       "selector": "completion posts hand-calculated material cost, stock and reverses once",
       "reason": "Verifies the reversal journal mirrors the original journal with debit and credit swapped, the original posted entry is linked, and inventory quantities return to their pre-production totals. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-006.sync",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "open order edit persists exact state, sync payload, replay and concurrency",
+      "reason": "For one successful open-order edit, the test independently queries sync_events and verifies the exact manufacturing order ID, selected BOM, quantity, and notes in the serialized update payload alongside the durable order row. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-006.retry_idempotency",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "open order edit persists exact state, sync payload, replay and concurrency",
+      "reason": "Replays the identical open-order edit after a fresh AppStore startup, checks one durable order identity and unchanged requested state, and counts two update events for the original call plus replay. The duplicate event shows current retry side effects are not idempotent, so this does not accept safe retry behavior. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-006.concurrency",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "open order edit persists exact state, sync payload, replay and concurrency",
+      "reason": "Overlaps two same-ID open-order updates and asserts both operations return their requested notes, SQLite and the cache agree on one complete state from one writer (never a mixed field tuple), only one live order row exists, and two update events were appended for the two calls. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-006.failure_atomicity",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "a rejected open-order update leaves cache and memory outbox ahead of SQLite",
+      "reason": "Injects an SQLite abort for the authoritative order upsert and observes the current defect: the in-memory order and AppStore sync-change list already carry quantity 7 while the SQLite row remains at quantity 2 and no durable update event is added. This is defect characterization, not an atomicity witness and must remain open. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "INV-005.normal",
