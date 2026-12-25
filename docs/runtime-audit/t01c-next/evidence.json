@@ -46268,6 +46268,36 @@
       "line": 10,
       "end_line": 32,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f661a7643996b380311c88ec9ceb9a1f47b6046f",
+      "requirement_id": "AUX-052.normal",
+      "witness_ref": "f661a7643996b380311c88ec9ceb9a1f47b6046f",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_success_test.dart",
+      "selector": "provider settings refresh displays the supported Gemini models from the selected provider",
+      "reason": "Drives the owning AssistantProviderSettingsPage refresh action with a typed key and a deterministic MockClient response. It asserts the exact Gemini list-model GET URL and API-key header, then checks the selected flash model, the pro model in the UI list, and exclusion of a non-text embedding model. Source review confirms the transport uses this endpoint/header and filters model IDs by provider and modality. This covers the successful model-refresh route only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 89,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "732992e5c1d4d506550d7e6123f1efc3fc5a7fe8",
+      "requirement_id": "AUX-039.permissions",
+      "witness_ref": "732992e5c1d4d506550d7e6123f1efc3fc5a7fe8",
+      "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_permissions_test.dart",
+      "selector": "M03 viewer without maintenance management cannot open diagnostics export",
+      "reason": "Applies a maintenanceView-only actor, drives the MaintenancePage Diagnostics route control, and asserts its handler is absent. It also checks that DiagnosticsPage never mounts and the mocked file-save picker receives no export request. Static source review confirms this is the owning route to Diagnostics and requires maintenance management. This covers the restricted access boundary for diagnostic export only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 53,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78682,6 +78712,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 10,
         "end_line": 32,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-052.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the owning AssistantProviderSettingsPage refresh action with a typed key and a deterministic MockClient response. It asserts the exact Gemini list-model GET URL and API-key header, then checks the selected flash model, the pro model in the UI list, and exclusion of a non-text embedding model. Source review confirms the transport uses this endpoint/header and filters model IDs by provider and modality. This covers the successful model-refresh route only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f661a7643996b380311c88ec9ceb9a1f47b6046f",
+        "requirement_id": "AUX-052.normal",
+        "witness_ref": "f661a7643996b380311c88ec9ceb9a1f47b6046f",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_success_test.dart",
+        "selector": "provider settings refresh displays the supported Gemini models from the selected provider",
+        "reason": "Drives the owning AssistantProviderSettingsPage refresh action with a typed key and a deterministic MockClient response. It asserts the exact Gemini list-model GET URL and API-key header, then checks the selected flash model, the pro model in the UI list, and exclusion of a non-text embedding model. Source review confirms the transport uses this endpoint/header and filters model IDs by provider and modality. This covers the successful model-refresh route only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 89,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-039.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies a maintenanceView-only actor, drives the MaintenancePage Diagnostics route control, and asserts its handler is absent. It also checks that DiagnosticsPage never mounts and the mocked file-save picker receives no export request. Static source review confirms this is the owning route to Diagnostics and requires maintenance management. This covers the restricted access boundary for diagnostic export only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "732992e5c1d4d506550d7e6123f1efc3fc5a7fe8",
+        "requirement_id": "AUX-039.permissions",
+        "witness_ref": "732992e5c1d4d506550d7e6123f1efc3fc5a7fe8",
+        "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_permissions_test.dart",
+        "selector": "M03 viewer without maintenance management cannot open diagnostics export",
+        "reason": "Applies a maintenanceView-only actor, drives the MaintenancePage Diagnostics route control, and asserts its handler is absent. It also checks that DiagnosticsPage never mounts and the mocked file-save picker receives no export request. Static source review confirms this is the owning route to Diagnostics and requires maintenance management. This covers the restricted access boundary for diagnostic export only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 53,
         "execution": "NOT_RUN"
       }
     }

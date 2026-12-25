@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-052.normal",
+      "manager": "M03",
+      "manager_head": "f661a7643996b380311c88ec9ceb9a1f47b6046f",
+      "witness_revision": "f661a7643996b380311c88ec9ceb9a1f47b6046f",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_success_test.dart",
+      "line": 16,
+      "end_line": 89,
+      "selector": "provider settings refresh displays the supported Gemini models from the selected provider",
+      "reason": "Drives the owning AssistantProviderSettingsPage refresh action with a typed key and a deterministic MockClient response. It asserts the exact Gemini list-model GET URL and API-key header, then checks the selected flash model, the pro model in the UI list, and exclusion of a non-text embedding model. Source review confirms the transport uses this endpoint/header and filters model IDs by provider and modality. This covers the successful model-refresh route only; execution remains NOT_RUN."
+    }
+  ]
+}

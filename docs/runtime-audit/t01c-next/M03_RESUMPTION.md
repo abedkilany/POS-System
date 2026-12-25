@@ -8,7 +8,7 @@
 - Starting ledger: 3,428 mandatory pairs; 2,076 `ACCEPTED_NOT_RUN`, 677 `PARTIAL`, 630 `MISSING`, 45 `BLOCKED`; 1,352 open overall.
 - M03 ownership at this checkpoint: 464 open pairs (383 `MISSING`, 69 `PARTIAL`, 12 `BLOCKED`).
 - M03 lane queues: W1 122 `MISSING`, 21 `PARTIAL`, 4 `BLOCKED`; W2 140 `MISSING`, 18 `PARTIAL`, 4 `BLOCKED`; W3 121 `MISSING`, 30 `PARTIAL`, 4 `BLOCKED`.
-- Historical scope: 298 cells; 403 open planning links; none fully closed.
+- Historical scope at start: 298 cells; 403 open planning links; none fully closed.
 - All execution states remain `NOT_RUN`.
 
 ## Ownership and constraints
@@ -27,9 +27,9 @@ The initial structural verifier passed at the requested freeze checkpoint: 3,428
 
 ## Reviewed dispositions
 
-The architect independently reviewed four exact witnesses and recorded scoped static acceptances: `SYS-009.permissions` (W1 database route denial), `SYS-012.permissions` (W2 selected-row deletion denied to database.view-only actor), `AUX-042.invalid_boundary` (W3 invalid persisted audit digest reported through Diagnostics), and `AUX-005.invalid_boundary` (W3 whitespace assistant submission returns without history or settings navigation). The accepted test files are on the architect branch; no unrelated lane claims were merged. Current ledger: 2,080 accepted, 675 partial, 628 missing, 45 blocked; 1,348 open overall. M03 has 460 open pairs.
+The architect independently reviewed six exact witnesses and recorded scoped static acceptances: `SYS-009.permissions` (W1 database route denial), `SYS-012.permissions` (W2 selected-row deletion denied to database.view-only actor), `AUX-042.invalid_boundary` (W3 invalid persisted audit digest reported through Diagnostics), `AUX-005.invalid_boundary` (W3 whitespace assistant submission returns without history or settings navigation), `AUX-052.normal` (W1 provider-model refresh through settings with a deterministic mock), and `AUX-039.permissions` (W3 maintenance-view actor denied access to diagnostic export). The accepted test files are on the architect branch; no unrelated lane claims were merged. Current ledger: 2,082 accepted, 674 partial, 627 missing, 45 blocked; 1,346 open overall. M03 has 458 open pairs (380 `MISSING`, 66 `PARTIAL`, 12 `BLOCKED`). Historical planning links remaining open: 400; none of 298 historical cells is fully closed.
 
 The W2 `SYS-021.concurrency` candidate was withdrawn. It invokes the same callback twice directly, bypassing the disabled UI button, while the handler does not visibly set `_busy` or serialize the operation. Its assertion of exactly one expiry write was unsupported by static source review. The W3 `AUX-047.retry_idempotency` candidate remains open pending a scoped contract: `renameConversation` changes `updated_at` on every replay, while the candidate checks only title/ID and turn cardinality. All execution remains `NOT_RUN`.
 
-At this point W1 has 146 open pairs (121 missing, 21 partial, 4 blocked), W2 has 161 (139 missing, 18 partial, 4 blocked), and W3 has 153 (121 missing, 28 partial, 4 blocked). These reflect the four reviewed dispositions above. W1's review found no further existing exact witness and documented an internally inconsistent `AUX-021.failure_atomicity` candidate; W2's review found no other valid existing open claim beyond `SYS-012`; W3 is continuing its owned lane after submitting its first assistant/diagnostics batch.
+At this point W1 has 145 open pairs (121 missing, 20 partial, 4 blocked), W2 has 161 (139 missing, 18 partial, 4 blocked), and W3 has 152 (120 missing, 28 partial, 4 blocked). W1 documented an internally inconsistent `AUX-021.failure_atomicity` candidate; `AUX-052.normal` was accepted by decision 129. W2 withdrew unsupported `SYS-021.concurrency`; `SYS-012.permissions` was accepted, and the worker is reviewing whether a later audit-write failure can support a partial `SYS-012.failure_atomicity` disposition. W3 removed the `AUX-047.retry_idempotency` candidate because `updated_at` changes on each replay; `AUX-039.permissions` was accepted by decision 130.
 

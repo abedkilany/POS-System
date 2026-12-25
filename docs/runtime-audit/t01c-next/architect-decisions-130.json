@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-039.permissions",
+      "manager": "M03",
+      "manager_head": "732992e5c1d4d506550d7e6123f1efc3fc5a7fe8",
+      "witness_revision": "732992e5c1d4d506550d7e6123f1efc3fc5a7fe8",
+      "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_permissions_test.dart",
+      "line": 13,
+      "end_line": 53,
+      "selector": "M03 viewer without maintenance management cannot open diagnostics export",
+      "reason": "Applies a maintenanceView-only actor, drives the MaintenancePage Diagnostics route control, and asserts its handler is absent. It also checks that DiagnosticsPage never mounts and the mocked file-save picker receives no export request. Static source review confirms this is the owning route to Diagnostics and requires maintenance management. This covers the restricted access boundary for diagnostic export only; execution remains NOT_RUN."
+    }
+  ]
+}
