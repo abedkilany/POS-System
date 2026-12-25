@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-013.restart",
+      "manager": "M01",
+      "manager_head": "56b8b80b71ec27cdc5c27fe187f1e8c266243173",
+      "witness_revision": "56b8b80b71ec27cdc5c27fe187f1e8c266243173",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 220,
+      "end_line": 333,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "After the category is independently read from SQLite, the witness disposes the UI, shuts down the original store, reopens a distinct validated SQLite handle, initializes a fresh AppStore, and checks the category remains selectable in a new expense form. This demonstrates the saved master catalog survives a fresh store/database lifecycle. Execution remains NOT_RUN."
+    }
+  ]
+}

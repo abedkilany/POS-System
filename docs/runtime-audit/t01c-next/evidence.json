@@ -45053,6 +45053,36 @@
       "line": 260,
       "end_line": 292,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "56b8b80b71ec27cdc5c27fe187f1e8c266243173",
+      "requirement_id": "EXP-013.restart",
+      "witness_ref": "56b8b80b71ec27cdc5c27fe187f1e8c266243173",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "After the category is independently read from SQLite, the witness disposes the UI, shuts down the original store, reopens a distinct validated SQLite handle, initializes a fresh AppStore, and checks the category remains selectable in a new expense form. This demonstrates the saved master catalog survives a fresh store/database lifecycle. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 220,
+      "end_line": 333,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5f09ca01ff733e1e5dfca7d37de222ac3720476f",
+      "requirement_id": "AUX-013.failure_atomicity",
+      "witness_ref": "5f09ca01ff733e1e5dfca7d37de222ac3720476f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_failure_atomicity_test.dart",
+      "selector": "M03 failed checkpoint write leaves no verification metadata or artifact",
+      "reason": "The MaintenancePage checkpoint action is invoked with a destination path blocked by a file. The witness verifies the action reports failure, all three checkpoint/verification metadata values remain absent, and no recovery directory/artifact was created. This covers the failed-write boundary without claiming runtime execution. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 74,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -76014,6 +76044,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 260,
         "end_line": 292,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-013.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the category is independently read from SQLite, the witness disposes the UI, shuts down the original store, reopens a distinct validated SQLite handle, initializes a fresh AppStore, and checks the category remains selectable in a new expense form. This demonstrates the saved master catalog survives a fresh store/database lifecycle. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "56b8b80b71ec27cdc5c27fe187f1e8c266243173",
+        "requirement_id": "EXP-013.restart",
+        "witness_ref": "56b8b80b71ec27cdc5c27fe187f1e8c266243173",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "reason": "After the category is independently read from SQLite, the witness disposes the UI, shuts down the original store, reopens a distinct validated SQLite handle, initializes a fresh AppStore, and checks the category remains selectable in a new expense form. This demonstrates the saved master catalog survives a fresh store/database lifecycle. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 220,
+        "end_line": 333,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-013.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The MaintenancePage checkpoint action is invoked with a destination path blocked by a file. The witness verifies the action reports failure, all three checkpoint/verification metadata values remain absent, and no recovery directory/artifact was created. This covers the failed-write boundary without claiming runtime execution. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5f09ca01ff733e1e5dfca7d37de222ac3720476f",
+        "requirement_id": "AUX-013.failure_atomicity",
+        "witness_ref": "5f09ca01ff733e1e5dfca7d37de222ac3720476f",
+        "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_failure_atomicity_test.dart",
+        "selector": "M03 failed checkpoint write leaves no verification metadata or artifact",
+        "reason": "The MaintenancePage checkpoint action is invoked with a destination path blocked by a file. The witness verifies the action reports failure, all three checkpoint/verification metadata values remain absent, and no recovery directory/artifact was created. This covers the failed-write boundary without claiming runtime execution. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 74,
         "execution": "NOT_RUN"
       }
     }

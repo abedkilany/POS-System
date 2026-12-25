@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-013.failure_atomicity",
+      "manager": "M03",
+      "manager_head": "5f09ca01ff733e1e5dfca7d37de222ac3720476f",
+      "witness_revision": "5f09ca01ff733e1e5dfca7d37de222ac3720476f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_failure_atomicity_test.dart",
+      "line": 13,
+      "end_line": 74,
+      "selector": "M03 failed checkpoint write leaves no verification metadata or artifact",
+      "reason": "The MaintenancePage checkpoint action is invoked with a destination path blocked by a file. The witness verifies the action reports failure, all three checkpoint/verification metadata values remain absent, and no recovery directory/artifact was created. This covers the failed-write boundary without claiming runtime execution. Execution remains NOT_RUN."
+    }
+  ]
+}
