@@ -5,10 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/expense.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -52,6 +55,11 @@ void main() {
         return ready;
       });
       expect(store, isNotNull);
+      final drawerBalancesBefore = await SqliteMigrationManager.database!
+          .customSelect(
+            'SELECT id, current_balance FROM cash_locations ORDER BY id',
+          )
+          .get();
       await tester.pumpWidget(_wrapExpensesPage(ExpensesPage(store: store!)));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
@@ -104,11 +112,114 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(entries.single.read<String>('id'))],
       ).get();
       expect(lines, hasLength(2));
+      final expenseAccount =
+          await AccountingService.resolveAccountRole('office_expense');
+      final payableAccount =
+          await AccountingService.resolveAccountRole('accounts_payable');
+      expect(lines.first.read<String>('account_id'), expenseAccount);
       expect(lines.first.read<double>('debit'), 23.5);
       expect(lines.first.read<double>('credit'), 0);
+      expect(lines.last.read<String>('account_id'), payableAccount);
       expect(lines.last.read<double>('debit'), 0);
       expect(lines.last.read<double>('credit'), 23.5);
+
+      final accountTransactions = await db.customSelect(
+        "SELECT account_type, account_id, transaction_type, reference_id, "
+        'debit, credit FROM account_transactions WHERE reference_id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).get();
+      expect(accountTransactions, hasLength(1));
+      expect(accountTransactions.single.read<String>('account_type'), 'supplier');
+      expect(accountTransactions.single.read<String>('account_id'), expenseId);
+      expect(accountTransactions.single.read<String>('transaction_type'), 'expense');
+      expect(accountTransactions.single.read<double>('debit'), 23.5);
+      expect(accountTransactions.single.read<double>('credit'), 0);
+      final cashOperations = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM cash_operations '
+        "WHERE idempotency_key = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>('expense:$expenseId')],
+      ).getSingle();
+      expect(cashOperations.read<int>('row_count'), 0);
+      final cashLedgerRows = await db.customSelect(
+        "SELECT COUNT(*) AS row_count FROM cash_ledger_transactions "
+        "WHERE reference_type = 'expense' AND reference_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(cashLedgerRows.read<int>('row_count'), 0);
+      final drawerBalancesAfter = await db.customSelect(
+        'SELECT id, current_balance FROM cash_locations ORDER BY id',
+      ).get();
+      expect(
+        drawerBalancesAfter.map((row) => row.data).toList(),
+        drawerBalancesBefore.map((row) => row.data).toList(),
+      );
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'expense viewer cannot access draft posting action',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      const expenseId = 'm01-w1-expense-post-viewer';
+      final store = await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateExpense(
+          Expense(
+            id: expenseId,
+            title: 'M01 W1 view-only draft expense',
+            category: 'Office',
+            amount: 23.5,
+            date: DateTime.utc(2026, 6, 15),
+            notes: 'M01 W1 permission witness',
+            status: 'Draft',
+          ),
+        );
+        const grants = <String>{AppPermission.expensesView};
+        await ready.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'm01-w1-expense-viewer',
+            fullName: 'M01 W1 expense viewer',
+            username: 'm01-w1-expense-viewer',
+            roleId: 'm01-w1-expense-viewer-role',
+            passwordHash: '',
+            extraPermissions: grants,
+          ),
+          currentRole: 'M01 W1 expense viewer',
+          permissions: grants,
+          rememberLogin: false,
+        );
+        return ready;
+      });
+      await tester.pumpWidget(_wrapExpensesPage(ExpensesPage(store: store!)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final card = find.ancestor(
+        of: find.text('M01 W1 view-only draft expense'),
+        matching: find.byType(Card),
+      );
+      expect(card, findsOneWidget);
+      final actions = find.descendant(
+        of: card,
+        matching: find.byType(PopupMenuButton<String>),
+      );
+      await tester.tap(actions);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('post_expense')), findsNothing);
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        'SELECT expense_status FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(persisted.read<String>('expense_status'), 'Draft');
+      final journals = await SqliteMigrationManager.database!.customSelect(
+        "SELECT COUNT(*) AS row_count FROM journal_entries "
+        "WHERE reference_type = 'expense' AND reference_id = ?",
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(journals.read<int>('row_count'), 0);
     },
   );
 }

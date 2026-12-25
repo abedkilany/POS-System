@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker": "M01-W1",
-  "base_commit": "9a06bd8298e58546360d30a4d027a5e2b6f2c3cd",
+  "base_commit": "e87090762db28b2f7e7c24b2a547d75dc71015ab",
   "scope": "One current-ledger-filtered EXP-004 exact credit journal calculation witness",
   "bundle_summary": {
     "keys": 1,
@@ -22,7 +22,7 @@
         "line": 31
       },
       "source_reference": "lib/core/services/accounting_service_expense_posting.dart:300-400",
-      "verification_logic": "Post the $23.50 expense to credit and independently read its journal lines, asserting the expense debit and payable credit are each exactly $23.50 with zero on their opposite sides.",
+      "verification_logic": "Post the $23.50 expense to credit, resolve the office-expense and accounts-payable role IDs, and assert those exact roles receive the debit and credit respectively, each for exactly $23.50 with zero on their opposite sides.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"

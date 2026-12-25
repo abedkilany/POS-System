@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "worker": "M01-W1",
-  "base_commit": "9a06bd8298e58546360d30a4d027a5e2b6f2c3cd",
+  "base_commit": "e87090762db28b2f7e7c24b2a547d75dc71015ab",
   "scope": "One current-ledger-filtered EXP-004 accounting receiving-module witness for posted expense",
   "bundle_summary": {
     "keys": 1,
@@ -22,7 +22,7 @@
         "line": 31
       },
       "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-680; lib/core/services/accounting_service_expense_posting.dart:300-400",
-      "verification_logic": "Drive the owning Expenses post dialog to credit, then verify accounting receives a posted expense journal with an expense debit and accounts-payable credit for the same fixture total.",
+      "verification_logic": "Drive the owning Expenses post dialog to credit, then verify the exact office-expense and accounts-payable role IDs in the posted journal, the linked supplier account transaction, and the expected absence of cash operations, cash-ledger rows and drawer balance changes.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"
