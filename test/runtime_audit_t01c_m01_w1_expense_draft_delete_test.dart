@@ -243,6 +243,10 @@ void main() {
             widget.decoration?.labelText == tr.text('english_name'),
       );
       expect(englishName, findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('required')), findsOneWidget);
+      expect(find.text('M01 W1 Audit Category'), findsNothing);
       await tester.enterText(englishName, 'M01 W1 Audit Category');
       await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
