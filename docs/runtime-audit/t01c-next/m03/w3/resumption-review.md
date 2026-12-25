@@ -107,6 +107,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `SYS-028.failure_atomicity` is a narrow candidate on the existing manual-backup destination-boundary test. It configures a regular file as the destination root; the first `Directory.create(recursive: true)` in `LocalAutoBackupService.createBackupNow` fails before backup bytes are generated or written (`local_auto_backup_service_io.dart#L160-L184`). The test checks the Settings failure feedback, unchanged blocker-file bytes, no created artifacts, and an unchanged durable last-success timestamp. It claims only this early destination-creation failure path, not failures after backup serialization or during artifact writes. Execution remains `NOT_RUN`.
 
+`SYS-023.normal` is a direct sync-domain candidate in `test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart`. A local LAN Client fixture and saved local LAN settings allow `updateDeviceName` to enqueue exactly one `app_identity` update without starting a socket or control-plane request. The witness calls `clearLocalOnlyPendingSyncChanges`, the exact domain operation used by Settings `_clearInvalidPendingChanges` (`settings_page_sync_pairing_actions.dart#L589-L616`), and compares in-memory pending state plus independently read SQLite `local_key_values` entries for sync changes, queue, and sequence. It does not claim the Settings confirmation-dialog interaction. Source review covers `app_store_identity_users.dart#L64-L87`, `app_store_persistence_sync_core_outbox.dart#L279-L301`, and `app_store_persistence_sync_core_dirty_writes.dart#L564-L590`. Execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point

@@ -12,6 +12,12 @@
     "reason": "Exercises the manual Settings backup with a regular file where its destination directory must be. It checks the failure feedback, preserved blocker file, absence of created backup artifacts, and unchanged last-success metadata. Scope is this early destination-creation failure only; execution remains NOT_RUN."
   },
   {
+    "requirement_id": "SYS-023.normal",
+    "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart",
+    "selector": "M03 clearing a local pending identity update removes its change and queue rows",
+    "reason": "Seeds a local LAN Client without starting transport, creates one pending app_identity update through the store runtime, and invokes the exact sync-domain clear operation called by the Settings action. It checks one removed queue row, empty in-memory pending state, exact empty persisted change/queue lists, and unchanged sync sequence. Route dialog behavior is not claimed; execution remains NOT_RUN."
+  },
+  {
     "requirement_id": "AUX-042.calculation",
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action reports a known invalid stored record",
