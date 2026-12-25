@@ -44873,6 +44873,21 @@
       "line": 14,
       "end_line": 143,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "5bd7d0ab01b12d26828eef859ef2ddf63b9f21b3",
+      "requirement_id": "PUR-012.failure_atomicity",
+      "witness_ref": "5bd7d0ab01b12d26828eef859ef2ddf63b9f21b3",
+      "test_path": "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
+      "selector": "purchase-return cash collection rounds a partial request and caps the last receipt",
+      "reason": "The owning service is invoked with a valid $10 refund while a temporary SQLite trigger rejects the cash-ledger insert. After removing the trigger, the witness checks the refundable amount remains $40, there are no refund cash-ledger or journal rows, and the drawer balance remains $100. The trigger is removed in finally and subsequent valid collection checks continue. This gives a rollback witness across the durable effects. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 198,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -75606,6 +75621,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 143,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-012.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owning service is invoked with a valid $10 refund while a temporary SQLite trigger rejects the cash-ledger insert. After removing the trigger, the witness checks the refundable amount remains $40, there are no refund cash-ledger or journal rows, and the drawer balance remains $100. The trigger is removed in finally and subsequent valid collection checks continue. This gives a rollback witness across the durable effects. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "5bd7d0ab01b12d26828eef859ef2ddf63b9f21b3",
+        "requirement_id": "PUR-012.failure_atomicity",
+        "witness_ref": "5bd7d0ab01b12d26828eef859ef2ddf63b9f21b3",
+        "test_path": "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
+        "selector": "purchase-return cash collection rounds a partial request and caps the last receipt",
+        "reason": "The owning service is invoked with a valid $10 refund while a temporary SQLite trigger rejects the cash-ledger insert. After removing the trigger, the witness checks the refundable amount remains $40, there are no refund cash-ledger or journal rows, and the drawer balance remains $100. The trigger is removed in finally and subsequent valid collection checks continue. This gives a rollback witness across the durable effects. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 198,
         "execution": "NOT_RUN"
       }
     }
