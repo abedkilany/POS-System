@@ -100,6 +100,31 @@ void main() {
     client.close();
   });
 
+  test('M03 subscriber delete returns the endpoint permission denial',
+      () async {
+    var requests = 0;
+    final client = MockClient((request) async {
+      requests++;
+      expect(request.method, 'DELETE');
+      expect(request.headers['authorization'], 'Bearer m03-limited-admin');
+      return http.Response(
+        '{"ok":false,"error":"M03 admin permission denied"}',
+        403,
+      );
+    });
+    final service = AccountAuthService(client: client);
+
+    final result = await service.deleteAdminSubscriber(
+      adminToken: 'm03-limited-admin',
+      subscriber: _subscriber,
+    );
+
+    expect(requests, 1);
+    expect(result.ok, isFalse);
+    expect(result.message, 'M03 admin permission denied');
+    client.close();
+  });
+
   test('M03 overlapping subscriber deletes preserve both request identities',
       () async {
     final bothRequestsReceived = Completer<void>();
