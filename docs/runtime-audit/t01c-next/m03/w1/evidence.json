@@ -461,6 +461,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_download_artifact_test.dart",
       "selector": "Google Drive download writes the selected remote backup bytes to the chosen file",
       "reason": "Drives the SettingsPage Google Drive download route with deterministic Drive folder/file/media responses and an explicit FilePicker destination. It independently reads the selected output file and compares exact media bytes; it also confirms the media endpoint was requested. This is the selected-file artifact witness for the download action; candidate only and NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-022.concurrency",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_concurrency_test.dart",
+      "selector": "Direct pairing UI suppresses a second create while the first request is pending",
+      "reason": "Holds the Direct pairing-create POST pending with a completer, observes the owning UI control become disabled, taps it again, and asserts only one POST and one persisted returned pairing code. This is limited to overlapping repeated input on the same SettingsPage action; no cross-widget or server-side serialization claim. Candidate only; execution remains NOT_RUN."
     }
   ]
 }
