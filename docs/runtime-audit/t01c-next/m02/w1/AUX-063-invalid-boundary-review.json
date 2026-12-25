@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "AUX-063.invalid_boundary",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/unified_batch_phase4_closure_service.dart:46-117",
+    "test/unified_batch_phase4_test.dart:294-327"
+  ],
+  "candidate_review": "The candidate seeds a negative warehouse balance with negative stock disabled, calls Phase 4 close, expects StateError, and independently verifies no inventory_stock_deficits row and no completed-closure marker. The neighboring allowed-policy case seeds negative stock with allowNegativeStock=true and checks the warehouse deficit representation and replay cardinality.",
+  "source_observation": "The closure loop checks quantity < -0.000001 against allowNegativeStock before ensuring cutover for that product/warehouse pair. The close path is wrapped in a database transaction, so the rejection occurs before closure metadata is written; the test checks the key no-deficit/no-marker boundary.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN pending execution and architect review of the accepted negative-stock policy boundary. The candidate covers the service-level guard, but not the native startup caller's policy wiring or the user-facing recovery path.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
