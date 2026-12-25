@@ -125,4 +125,77 @@ void main() {
     expect(peer.lastAckSequence, 23);
     expect(peer.lastAppliedSequence, 23);
   });
+
+  testWidgets('SettingsPage delete leaves a durable wipe-pending device',
+      (tester) async {
+    final directory = await Directory.systemTemp.createTemp('m03-w2-delete-');
+    addTearDown(() => directory.delete(recursive: true));
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(
+        file: File('${directory.path}/delete.sqlite'),
+      ),
+    ))!;
+    m03UseWideView(tester);
+    const clientId = 'm03-w2-settings-delete-client';
+    const clientToken = 'm03-w2-settings-delete-token';
+    await LanSyncSettings(
+      host: '127.0.0.1',
+      port: 8787,
+      autoSyncEnabled: false,
+      hostModeEnabled: true,
+      setupComplete: true,
+      mode: LanSyncDeviceMode.host,
+      hostRegistry: const <String, HostRegistryDevice>{
+        clientId: HostRegistryDevice(
+          clientDeviceId: clientId,
+          deviceToken: clientToken,
+          deviceName: 'M03 delete fixture client',
+        ),
+      },
+    ).save();
+    await SyncDeviceStateStore.recordPeerSyncResult(
+      deviceId: clientId,
+      transport: 'lan',
+      appliedSequence: 31,
+      ackSequence: 31,
+    );
+
+    await tester.pumpWidget(
+      m03App(SettingsPage(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      )),
+    );
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+    await tester.tap(find.text(tr.text('sync')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(OutlinedButton, tr.text('delete')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('delete')));
+    await tester.pumpAndSettle();
+
+    expect(SyncDeviceAccessStore.isWipePending(clientId), isTrue);
+    final pendingRows = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_wipe_pending_devices_v1'),
+      ],
+    ).get();
+    expect(pendingRows.single.read<String>('value'), contains(clientId));
+    final tokenRows = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_wipe_pending_device_tokens_v1'),
+      ],
+    ).get();
+    expect(tokenRows.single.read<String>('value'), contains(clientToken));
+    expect(LanSyncSettings.load().hostRegistry.containsKey(clientId), isTrue);
+    expect(find.text(tr.text('permanent_delete')), findsOneWidget);
+    final peer = SyncDeviceStateStore.loadPeerStates()
+        .singleWhere((state) => state.deviceId == clientId);
+    expect(peer.lastAckSequence, 31);
+  });
 }
