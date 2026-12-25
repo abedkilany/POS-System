@@ -16,7 +16,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'SUP-001.retry_idempotency retry after transient supplier row failure leaves one durable create and sync event',
+    'SUP-001.retry_idempotency identical successful replay emits a supplier update event',
     () async {
       final database = SqliteMigrationManager.database!;
       const supplierId = 'm01-w1-sup001-retry';
@@ -50,6 +50,14 @@ void main() {
         notes: 'same payload on every attempt',
       ));
 
+      await store.commerce.addOrUpdateSupplier(const Supplier(
+        id: supplierId,
+        name: 'M01 W1 Retry Supplier',
+        phone: '555-7101',
+        address: 'W1 retry address',
+        notes: 'same payload on every attempt',
+      ));
+
       final rows = await database.customSelect(
         'SELECT id, name, phone, deleted_at FROM suppliers WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(supplierId)],
@@ -69,8 +77,11 @@ void main() {
           Variable<String>(supplierId),
         ],
       ).get();
-      expect(events, hasLength(1));
-      expect(events.single.read<String>('operation'), 'create');
+      expect(events, hasLength(2));
+      expect(
+        events.map((row) => row.read<String>('operation')),
+        unorderedEquals(<String>['create', 'update']),
+      );
     },
   );
 }

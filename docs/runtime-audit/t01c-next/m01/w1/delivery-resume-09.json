@@ -17,12 +17,12 @@
       "current_status": "PARTIAL",
       "witness": {
         "test_path": "test/runtime_audit_t01c_m01_w1_supplier_create_retry_test.dart",
-        "selector": "SUP-001.retry_idempotency retry after transient supplier row failure leaves one durable create and sync event",
+        "selector": "SUP-001.retry_idempotency identical successful replay emits a supplier update event",
         "line": 19
       },
-      "verification_logic": "A trigger aborts the first insert for a stable supplier ID. Replaying the identical supplier intent after removing the trigger leaves one supplier row, one application supplier, and one persisted supplier sync event with operation=create.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. It covers retry after a known pre-insert failure, not an ambiguous post-commit response.",
+      "verification_logic": "A trigger aborts the first insert for a stable supplier ID. The identical intent is replayed to create the row and replayed a third time after commit. Independent reads show one row but two supplier sync events, create and update.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The successful identical replay emits an update sync event, so side effects are not deduplicated. The witness was not executed.",
       "execution": "NOT_RUN"
     },
     {
