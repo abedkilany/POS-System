@@ -101,6 +101,42 @@
       "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
       "selector": "completion posts hand-calculated material cost, stock and reverses once",
       "reason": "Verifies the reversal journal mirrors the original journal with debit and credit swapped, the original posted entry is linked, and inventory quantities return to their pre-production totals. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-005.normal",
+      "test_path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
+      "selector": "posted adjustment edit replaces stock effect and preserves reversal",
+      "reason": "Posts an adjustment, submits an accepted edit with the current version and verifies the new stock total and version. It also confirms a zero-quantity edit is rejected without changing the prior stock effect. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-005.physical_reads_writes",
+      "test_path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
+      "selector": "posted adjustment edit replaces stock effect and preserves reversal",
+      "reason": "Directly queries SQLite stock_movements after the edit and checks the original adjustment, its linked reversal, and the replacement movement with exact quantities and movement types. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-023.normal",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "reason": "Creates a warehouse transfer, retrieves its persisted transfer-in batch ID, calls traceBatch for that batch, and checks the returned root, balance, movement count and transfer reference. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-023.physical_reads_writes",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch",
+      "reason": "Reads the transfer batch ID directly from SQLite and verifies traceBatch returns the stored batch's destination balance and transfer reference. The trace service reads authoritative inventory_batches, balances and stock_movements rows. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-014.normal",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "selector": "recipe component add and remove persist aligned rows and retain one component",
+      "reason": "Drives the Manufacturing UI add-component action, removes the second draft component, saves the recipe, and asserts the resulting BOM contains exactly the retained product and quantity. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-014.cross_module",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "selector": "recipe component add and remove persist aligned rows and retain one component",
+      "reason": "Seeds raw components through the Catalog owner, selects a catalog product in the Manufacturing UI, saves the recipe and checks the resulting component productId and quantity in the Manufacturing BOM. Candidate execution remains NOT_RUN."
     }
   ]
 }
