@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "BAR-002.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/barcode/barcode_labels_page.dart:186-219",
+    "lib/features/barcode/barcode_labels_page.dart:275-307",
+    "lib/core/services/barcode_label_pdf_service.dart:119-141",
+    "test/runtime_audit_w10_barcode_test.dart:443-455"
+  ],
+  "technical_blocker": "A print-button activation saves options and then delegates to Printing.layoutPdf with fixed document name `barcode-labels`; the print call carries no stable job/request identity and its platform result is discarded. Repeating after an uncertain platform response may submit a second external print job, while source-only or buildPdf concurrency tests cannot observe printer-side accepted/printed cardinality. The only cited W10 test runs concurrent PDF byte builds, not platform dispatch, and that W10 file is absent from the pinned architect checkout. No deterministic printer seam or owner-approved duplicate-job/retry policy is available in the indexed snapshot. Keep MISSING until a platform dispatch observer and retry identity/contract are established.",
+  "scope_note": "No test was executed."
+}
