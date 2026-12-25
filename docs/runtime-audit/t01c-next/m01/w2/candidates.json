@@ -26,5 +26,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
     "selector": "replaying the same account role update retains one setting row",
     "reason": "The W2-scoped test performs a successful accounts_receivable role update to a valid postable account, then independently observes that the role resolves to the selected account and that the persisted setting names it. This is a normal-path candidate; it is authored but not run."
+  },
+  {
+    "requirement_id": "RPT-009.permissions",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_permissions_test.dart",
+    "selector": "supplier aging is visible to an accounting viewer and denied without accounting access",
+    "reason": "Mounts the owner AccountingPage under an actor without accountingView and asserts the access-denied message and absence of the supplier-aging section; then grants accountingView and asserts the aging reports tab exposes the supplier-aging title/subtitle. This is direct UI access evidence for the indexed supplier-aging report action. Static source path: AccountingPage checks canViewAccounting before constructing the tabs, and the aging reports tab renders the supplier-aging section. Execution remains NOT_RUN."
   }
 ]
