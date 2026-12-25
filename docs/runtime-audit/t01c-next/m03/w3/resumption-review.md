@@ -115,6 +115,8 @@ Architect accepted `SYS-023.normal` and `SYS-023.physical_reads_writes` at the c
 
 `AUX-057.physical_reads_writes` uses the same narrow witness: the indicator reads the LAN configuration via `LanSyncSettings.load`, and the test independently queries `fixture.database` directly for the exact `local_key_values` row afterward. This avoids relying on the LocalDatabaseService in-memory mirror for the physical-state assertion. No network or transport state is claimed.
 
+`AUX-082.normal` and `AUX-082.physical_reads_writes` have a new candidate in `test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart`. The fixture is a local LAN Client with a saved local LAN configuration and active LAN transport. `updateDeviceName` creates one real pending `app_identity` change and queue item; the test removes only the serialized queue value, directly verifies the change-without-queue gap in SQLite, then calls `reloadAllAfterDatabaseChange`. Static source review confirms the reload reads changes/queue and invokes `_reconcileUnsyncedChangesWithQueue` (`app_store_startup_migrations_deferred_loading.dart#L495-L585`), which recreates the deterministic pending host queue item for a same-device unsynced Client change (`app_store_persistence_sync_core_outbox.dart#L320-L372`). It asserts the exact change ID and queue target/status in memory and SQLite, plus unchanged sequence. No sync transport is started; execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point

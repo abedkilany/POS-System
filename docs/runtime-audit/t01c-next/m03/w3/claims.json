@@ -36,6 +36,18 @@
     "reason": "The indicator reads malformed LAN settings through its normal settings loader; the witness independently queries SQLite local_key_values afterward and confirms the exact malformed bytes remain unchanged. This is limited to local settings I/O for a local-only Client. Static review only; execution remains NOT_RUN."
   },
   {
+    "requirement_id": "AUX-082.normal",
+    "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+    "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+    "reason": "Creates one unsynced local Client identity change, removes only its persisted queue row, and calls the owning store reload entry point. It checks reload restores the exact pending host queue item for the same change ID without network transport. Static review only; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-082.physical_reads_writes",
+    "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+    "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+    "reason": "Independently queries SQLite local_key_values for exact serialized sync changes, queue, and sequence before the seeded gap and after reload reconciliation, and checks the corresponding in-memory projections. Static review only; execution remains NOT_RUN."
+  },
+  {
     "requirement_id": "AUX-042.calculation",
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action reports a known invalid stored record",
