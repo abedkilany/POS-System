@@ -41,6 +41,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-008-N-01 brand rename persists and updates linked product",
       "reason": "Creates a brand and linked product, renames the brand through the catalog owner, then checks localized brand values and the propagated product brand in memory and independent SQLite rows. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-012.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
+      "reason": "Creates old and replacement units plus a product using the old unit, then uses the catalog owner to replace and delete the old unit. Checks the product reference, old deletion marker, and active replacement in memory and independent SQLite rows. Candidate execution remains NOT_RUN."
     }
   ]
 }
