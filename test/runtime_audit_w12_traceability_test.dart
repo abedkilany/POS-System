@@ -577,6 +577,10 @@ void main() {
       home: Scaffold(body: WarehouseTransferPage(store: store)),
     ));
     await tester.pumpAndSettle();
+    expect(
+      find.text('This section is not available for your current role.'),
+      findsOneWidget,
+    );
     expect(find.byType(TextField), findsNothing);
     expect(find.text(product.name), findsNothing);
 

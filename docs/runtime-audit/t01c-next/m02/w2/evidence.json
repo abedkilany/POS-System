@@ -353,6 +353,12 @@
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "Direct SQLite reads show draft product selection has no durable transfer row or stock change",
       "reason": "After the rendered transfer page adds one product draft line, the test directly queries warehouse_transfer_orders and warehouse_inventory. It observes no durable transfer order and the source warehouse still has five units before submit. This is physical state evidence for the draft-add boundary only; remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "INV-031.permissions",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "Restricted actor sees transfer access denial; authorized manager can open the draft route",
+      "reason": "The candidate applies a session without inventoryWarehousesManage, opens WarehouseTransferPage, asserts the explicit denial message and absence of draft fields/products, then applies a manager session with the permission and successfully adds the tracked product to the draft. This covers denied and authorized access for the exact local draft action; it does not claim server-side permission enforcement or posted-transfer authorization. Remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
