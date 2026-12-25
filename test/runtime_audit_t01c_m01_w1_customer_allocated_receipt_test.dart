@@ -133,6 +133,48 @@ void main() {
         store.accounting.accountBalance('customer', customerId),
         36,
       );
+
+      await store.accounting.settleAccountPayment(
+        accountType: 'customer',
+        accountId: customerId,
+        accountName: 'M01 W1 Allocated Receipt Customer',
+        amount: 24,
+        paymentMethod: 'Card',
+        idempotencyKey: 'm01-w1-allocated-receipt-key',
+        allocations: <PaymentAllocationDraft>[
+          PaymentAllocationDraft(
+            referenceId: sale.id,
+            referenceNumber: sale.invoiceNo,
+            amount: 24,
+            referenceAmount: 24,
+            referenceCurrency: 'USD',
+            exchangeRate: 1,
+          ),
+        ],
+      );
+      final receiptCount = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM receipt_vouchers '
+        'WHERE idempotency_key = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-allocated-receipt-key'),
+        ],
+      ).getSingle();
+      final allocationCount = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM payment_allocations '
+        'WHERE voucher_id = ? AND deleted_at = ? AND status = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(receipt.read<String>('id')),
+          const Variable<String>(''),
+          const Variable<String>('active'),
+        ],
+      ).getSingle();
+      final saleAfterReplay = await db.customSelect(
+        'SELECT paid_amount FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      expect(receiptCount.read<int>('row_count'), 1);
+      expect(allocationCount.read<int>('row_count'), 1);
+      expect(saleAfterReplay.read<double>('paid_amount'), 24);
     },
   );
 }
