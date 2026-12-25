@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SET-018.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/barcode_feedback_service.dart:71-78",
+    "lib/core/services/local_database_service_impl_03.dart:108-117",
+    "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
+    "test/runtime_audit_settings_test.dart:215-267"
+  ],
+  "review": "The test seeds sound=true, vibration=true, volume=0.25, then injects an abort at the second `settings` write and calls saveSettings with false/false/0.73. It observes durable settings and the loaded projection as sound=false, vibration=true, volume=0.25. Source writes the three scalars sequentially, and LocalDatabaseService mirrors each successful SQLite write after that individual save.",
+  "technical_limit": "This identifies a concrete partial durable settings update and matching loaded projection, not an atomic save or compensation. It does not assert a UI-level caller, post-reopen state, or an approved recovery policy for mixed configuration. No application runtime outcome is claimed.",
+  "recommendation": "Retain MISSING / NOT_RUN pending a defined expected failure outcome and evidence that the three-setting configuration is rolled back or reconciled as a whole."
+}
