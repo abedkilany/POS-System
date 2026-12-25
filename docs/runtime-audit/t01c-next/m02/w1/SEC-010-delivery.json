@@ -10,7 +10,7 @@
       "PARTIAL": 1,
       "MISSING": 5
     },
-    "evidence_added": "Reviewed exact live evidence for successful remote/local application and remote-success/local-missing-user split; normal remains PARTIAL, failure atomicity remains MISSING pending compensation contract. NOT_RUN.",
+    "evidence_added": "Added a candidate restart witness for the durable local owner credential after support reset and fresh SQLite/AppStore reopen. No status change; all evidence remains NOT_RUN pending independent review.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -127,15 +127,27 @@
       "requirement_id": "SEC-010.restart",
       "axis": "restart",
       "current_status": "MISSING",
-      "witness": null,
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_restart_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-010-R-01 support reset credential survives SQLite and AppStore restart",
+        "lines": [
+          13,
+          54
+        ],
+        "assertion_lines": [
+          40,
+          53
+        ]
+      },
       "source_reference": [
+        "test/runtime_audit_t01c_m02_w1_support_password_reset_restart_test.dart:13-54",
         "lib/features/security/login_gate_page_methods_02.dart:121-138",
         "lib/core/services/account_auth_service.dart:456-470",
         "lib/data/app_store_identity_users_authentication.dart:332-351"
       ],
-      "verification_logic": "No exact scoped assertion is currently linked for this axis; execution evidence is unavailable and must remain NOT_RUN.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact scoped witness for this axis in the selected evidence.",
+      "verification_logic": "After local support reset, close the SQLite/AppStore fixture, reopen validated SQLite, create and initialize a fresh AppStore, reject the former password, accept the reset password, and directly read the durable owner row. This is an unexecuted worker candidate; Architect must review the exact requirement scope, test lifecycle and current source before deciding disposition.",
+      "proposed_status": "MISSING_REVIEW_CANDIDATE",
+      "blocker": "Worker candidate only; execution is forbidden and remains NOT_RUN. Independent Architect review is required before any central ledger disposition.",
       "execution": "NOT_RUN"
     }
   ]
