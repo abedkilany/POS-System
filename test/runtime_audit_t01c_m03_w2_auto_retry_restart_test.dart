@@ -44,9 +44,6 @@ void main() {
       hostQueueItem.id,
       'M03 persisted retry fixture',
     );
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pumpAndSettle();
-    await tester.runAsync(fixture.close);
     await fixture.database.customStatement(
       'UPDATE sync_queue SET next_retry_at = ? WHERE id = ?',
       <Object?>[
@@ -54,6 +51,9 @@ void main() {
         hostQueueItem.id,
       ],
     );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.runAsync(fixture.close);
     fixture = (await tester.runAsync(
       () => M03Fixture.open(
         file: databaseFile,
