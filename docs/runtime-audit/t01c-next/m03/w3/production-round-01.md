@@ -39,6 +39,18 @@ The selected-key cancellation assertion is retained as an additional invariant b
 
 The all-diagnostics export/reopen test is supplemental only, not an `AUX-039.restart` candidate: its output is an external file artifact, so app reopen does not exercise an app-owned restart contract. The `AUX-046.retry_idempotency` witness is limited to replaying a completed conversation; pending/interrupted conversation recovery has separate durable behavior and remains outside this witness. `SYS-043.permissions` demonstrates the current sync-view UI behavior only; no actor authorization contract is inferred.
 
+## Remaining technical limits observed in this lane
+
+| Open area | Specific limitation and source reference |
+| --- | --- |
+| `AUX-046.failure_atomicity` | Reopening history loads conversation and turn records through scoped reads; no persistent mutation or commit boundary exists in this action to inject and compare. See `assistant_chat_history_store.dart` read methods and `assistant_chat_page_split_02.dart` load path. A failed read can fail the display operation but cannot leave a partial durable write. |
+| `AUX-047.retry_idempotency` | `renameConversation` writes a fresh `updated_at` on each invocation and accepts no stable operation ID (`assistant_chat_history_store.dart:322-341`). Replaying the same title is therefore a new write; no idempotent retry contract is defined. |
+| `AUX-039.restart` | The diagnostics export writes a user-selected external file; reopening Ventio does not own or restore that artifact. The external file witness is supplemental only. |
+| `AUX-058.concurrency` | The indexed behavior includes the Windows close request and active exit guard (`app_split_01.dart:241-299`). Calling `prepareForShutdown` directly only exercises the storage helper and cannot establish the application close guard's overlapping-event behavior. |
+| `AUX-075.*`, `AUX-078.*`, `SYS-014.*` | The covered repair/entitlement/Direct pairing paths invoke Direct control-plane or peer HTTP with no isolated local transport injection seam in these fixtures. Testing them without an authorized mock seam would require live external service access, so no remote effects are claimed. |
+| `AUX-082.sync` | Reconciliation creates/repairs local pending queue rows, but successful synchronization requires a configured Host/peer transport. The local-only fixture can assert queue state only; it cannot certify remote delivery or acknowledgement. |
+| `AUX-005.cross_module` | The concurrent witness covers `AssistantConversationService` with a mocked provider and deliberately does not navigate through `AssistantChatPage` or persist a saved exchange. The UI-to-history consumer effect remains open. |
+
 ## Constraints and verification
 
 - No application code or requirements/evidence ledger files were modified.
