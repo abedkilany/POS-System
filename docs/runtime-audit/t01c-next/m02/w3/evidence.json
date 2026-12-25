@@ -235,12 +235,6 @@
       "reason": "After product deletion, directly reads the product and supplier-product-price pending sync rows and verifies delete operation, exact entity/product IDs, and serialized deletedAt values. Candidate execution remains NOT_RUN."
     },
     {
-      "requirement_id": "PRD-021.normal",
-      "test_path": "test/runtime_audit_product_catalog_test.dart",
-      "selector": "supplier product price edits normalize fields, append history, and enforce one preferred supplier",
-      "reason": "Creates two supplier-price records, deletes the exact secondary record through deleteSupplierProductPrice, and verifies the product's supplier-price projection contains only the retained record and lookup for the deleted supplier returns null. This supports the normal observable deletion path; it does not claim an independent durable read. Candidate execution remains NOT_RUN."
-    },
-    {
       "requirement_id": "INV-030.normal",
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
