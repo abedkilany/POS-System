@@ -79,5 +79,23 @@ void main() {
     expect(multipart, contains('application/zip'));
     expect(GoogleDriveBackupService.lastSuccessAt(), isNotNull);
     expect(GoogleDriveBackupService.status.value.lastError, isNull);
+    expect(requests, hasLength(3));
+    expect(
+      requests.where((request) =>
+          request.method == 'GET' &&
+          request.url.path == '/drive/v3/files/m03-drive-root'),
+      hasLength(1),
+    );
+    expect(
+      requests.where((request) =>
+          request.method == 'GET' && request.url.path == '/drive/v3/files'),
+      hasLength(1),
+    );
+    expect(
+      requests.where((request) =>
+          request.method == 'POST' &&
+          request.url.path == '/upload/drive/v3/files'),
+      hasLength(1),
+    );
   });
 }
