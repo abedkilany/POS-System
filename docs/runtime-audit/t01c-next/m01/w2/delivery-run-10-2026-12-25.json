@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "1ec9ba0b",
+  "scope": "Purchase print permission for persisted received purchases",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 2,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-014.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "received purchase invoice print stays hidden for view-only role",
+        "line": 621
+      },
+      "source_reference": "lib/features/purchases/purchases_page_methods_02.dart:466-489; lib/features/purchases/purchases_page_methods_02.dart:553-575",
+      "verification_logic": "Creates and independently reloads a received purchase with one persisted item, signs in as a role with purchasesView only, opens that exact purchase's detail sheet, and asserts the print action is absent while the purchase and item rows remain present. The selected item is received rather than a draft, so draft state does not explain the hidden print action.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; route visibility and persisted fixture checks remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-014.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase PDF retries and overlapping builds leave business rows intact",
+        "line": 1272
+      },
+      "source_reference": "lib/core/services/purchase_pdf_service.dart:72-120; lib/features/purchases/purchases_page_methods_02.dart:553-575",
+      "verification_logic": "Before the identical-request replay and overlapping PDF builds, captures the persisted purchase status, version, paid amount, payment status, and the purchase item quantity and unit cost through direct SQLite queries. After every build, independently rereads and compares those exact values and confirms row cardinality is unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; generated PDF calls and exact persisted row invariance remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

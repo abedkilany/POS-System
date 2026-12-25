@@ -615,6 +615,103 @@ void main() {
     expect(await _rowCount('purchases', '1 = 1', const []), 1);
   });
 
+  // AUD-T01C-M01-W2-PUR014-PERM: a persisted received purchase keeps its
+  // print action unavailable to a role that can view purchase records only.
+  testWidgets(
+      'received purchase invoice print stays hidden for view-only role',
+      (tester) async {
+    final store = await _readyStore();
+    await store.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(purchase.isDraft, isFalse);
+    expect(await store.commerce.reloadPurchaseFromSqlite(purchase.id), isNotNull);
+
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.rolesManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateRole(
+      const UserRole(
+        id: 'audit-w02-purchase-print-view-only-role',
+        name: 'W02 purchase record viewer',
+        permissions: <String>{AppPermission.purchasesView},
+      ),
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.usersManage,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.security.addOrUpdateUser(
+      const AppUser(
+        id: 'audit-w02-purchase-print-view-only-user',
+        fullName: 'W02 purchase viewer',
+        username: 'audit_w02_purchase_print_viewer',
+        passwordHash: '',
+        roleId: 'audit-w02-purchase-print-view-only-role',
+      ),
+      password: 'AuditW02PrintView123',
+    );
+    expect(
+      await store.security.login(
+        'audit_w02_purchase_print_viewer',
+        'AuditW02PrintView123',
+      ),
+      isTrue,
+    );
+
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    await tester.tap(find.textContaining(purchase.purchaseNo).first);
+    await tester.pumpAndSettle();
+    expect(find.text(tr.text('print_invoice')), findsNothing);
+    expect(find.text(tr.text('edit_purchase')), findsNothing);
+    expect(await _rowCount('purchases', 'id = ?', <Object>[purchase.id]), 1);
+    expect(
+      await _rowCount(
+        'purchase_items',
+        'purchase_id = ?',
+        <Object>[purchase.id],
+      ),
+      1,
+    );
+  });
+
   // AUD-T01C-W02-067.
   testWidgets('cash page disables supplier return refund without payment grant',
       (tester) async {
@@ -1183,6 +1280,14 @@ void main() {
         );
 
     final beforeRows = await _rowCount('purchases', '1 = 1', const []);
+    final beforePurchase = await SqliteMigrationManager.database!.customSelect(
+      'SELECT status, version, paid_amount, payment_status FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    final beforeItem = await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
     final first = await PurchasePdfService.buildPurchasePdf(
       purchase: purchase,
       profile: profileA,
@@ -1213,6 +1318,20 @@ void main() {
     expect(await digest(concurrent[0]), isNot(await digest(concurrent[1])));
     expect(await _rowCount('purchases', '1 = 1', const []), beforeRows);
     expect(await _rowCount('purchase_items', 'purchase_id = ?', <Object>[purchase.id]), 1);
+    final afterPurchase = await SqliteMigrationManager.database!.customSelect(
+      'SELECT status, version, paid_amount, payment_status FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    final afterItem = await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    expect(afterPurchase.read<String>('status'), beforePurchase.read<String>('status'));
+    expect(afterPurchase.read<int>('version'), beforePurchase.read<int>('version'));
+    expect(afterPurchase.read<double>('paid_amount'), beforePurchase.read<double>('paid_amount'));
+    expect(afterPurchase.read<String>('payment_status'), beforePurchase.read<String>('payment_status'));
+    expect(afterItem.read<double>('quantity'), beforeItem.read<double>('quantity'));
+    expect(afterItem.read<double>('unit_cost'), beforeItem.read<double>('unit_cost'));
   });
 
   // AUD-T01C-W02-102.
