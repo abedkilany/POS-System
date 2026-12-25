@@ -449,6 +449,12 @@
       "test_path": "test/runtime_audit_w15_device_policy_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-014-INVALID SettingsPage negative-stock switch persists both boolean endpoints",
       "reason": "The candidate drives the SettingsPage negative-stock switch through both supported boolean endpoints, false and true, and independently reads settings.value for store_profile_v5 after each callback. It confirms the AppStore projection and durable profile agree at each boundary; remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "SET-014.physical_reads_writes",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-014-INVALID SettingsPage negative-stock switch persists both boolean endpoints",
+      "reason": "After each of the two SettingsPage switch callbacks, the candidate independently queries the typed settings row store_profile_v5 and asserts the exact allowNegativeStock value (false then true). This proves the physical durable postimage for both writes; remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
