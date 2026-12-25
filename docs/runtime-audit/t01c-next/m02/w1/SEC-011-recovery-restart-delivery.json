@@ -1,0 +1,36 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SEC-011-recovery-restart",
+  "base_lane_head": "1292a7e46583cb2d5732439b3a2e7d3f223d1ccb",
+  "bundle_summary": {
+    "component": "Store owner identity recovery restart durability",
+    "bundle_size": 1,
+    "current_status_counts": {
+      "PARTIAL": 1
+    },
+    "evidence_update": "Adds a direct identity-recovery candidate that logs out, closes the SQLite/AppStore fixture, initializes a fresh AppStore over the validated database, and checks recovered store/branch identity, local-only mode, no active session, local owner presence, and owner login. This is an unexecuted candidate; status remains PARTIAL / NOT_RUN.",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "SEC-011.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_owner_identity_recovery_restart_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-011-R-02 recovered owner and identity survive SQLite reopen",
+        "line_start": 12,
+        "line_end": 57
+      },
+      "source_reference": [
+        "lib/data/app_store_access_auth.dart:298-421",
+        "test/runtime_audit_t01c_m02_w1_owner_identity_recovery_restart_test.dart:15-56"
+      ],
+      "verification_logic": "The candidate directly calls recoverOnlineStoreOwnerIdentity with activateUser=false, verifies the initial recovered identity and owner login, logs out and shuts down the fixture, reopens the validated SQLite database, constructs a fresh AppStore, and checks store/branch identity, local-only sync mode, no active session, local admin presence, and owner login. No test or analyzer was run, so this is candidate evidence only.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "Worker candidate only, execution NOT_RUN. Keep PARTIAL pending independent Architect review and permitted execution evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
