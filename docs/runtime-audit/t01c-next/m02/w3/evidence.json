@@ -1197,6 +1197,20 @@
         "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-444",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-111.md"
       ]
+    },
+    {
+      "requirement_id": "INV-003.invalid_boundary",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent source review supports the reachability blocker. The public setter accepts a closed InventoryCostingMethod enum, so malformed text cannot be supplied through this API. The explicit rejection of non-Batch methods is guarded to production mode only; readyPhase5SqliteStore invokes useSqliteDatabaseForTesting, so the existing FIFO transition test does not reach that production-only guard. No current deterministic test seam is identified for the production-mode case or an invalid persisted-input contract. Keep PARTIAL / NOT_RUN until a supported boundary path is reachable and asserts its outcome; the test-mode FIFO result cannot certify the production guard.",
+      "source_references": [
+        "lib/data/app_store_domains_inventory.dart:58-63",
+        "lib/data/app_store_pricing_costing_policy.dart:486-503",
+        "lib/core/services/local_database_service_impl_01.dart:31-36",
+        "test/phase5_manufacturing_transfer_test.dart:54-93",
+        "test/runtime_audit_w11_stock_expiry_test.dart:927-936",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-116.md"
+      ]
     }
   ],
   "candidates": [
