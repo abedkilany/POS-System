@@ -703,6 +703,55 @@ void main() {
       expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), isNull);
     });
 
+    test('AUD-T01C-W16-AUX-080 legacy secret migration survives SQLite reopen', () async {
+      final legacy = <String, Object?>{
+        'mode': 'account',
+        'accountId': 'w16-restart-legacy-account',
+        'storeId': 'ST-W16RESTART',
+        'branchId': 'BR-W16RESTART',
+        'subscriptionStatus': 'active',
+        'accountType': 'store_owner',
+        'adminToken': 'restart-legacy-admin-token',
+        'accountToken': 'restart-legacy-account-token',
+        'refreshToken': 'restart-legacy-refresh-token',
+      };
+      await LocalDatabaseService.setString(AccountAuthCache.key, jsonEncode(legacy));
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      await AccountAuthCache.migrateLegacySecrets();
+
+      final safeJson =
+          jsonDecode(LocalDatabaseService.getString(AccountAuthCache.key)!) as Map;
+      expect(safeJson.containsKey('adminToken'), isFalse);
+      expect(safeJson.containsKey('accountToken'), isFalse);
+      expect(safeJson.containsKey('refreshToken'), isFalse);
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_admin_token_v1'),
+        'restart-legacy-admin-token',
+      );
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_account_token_v1'),
+        'restart-legacy-account-token',
+      );
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'),
+        'restart-legacy-refresh-token',
+      );
+      final restarted = AppStore();
+      try {
+        await restarted.runtime.initialize();
+        await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+        expect(
+          AccountAuthCache.load()?.accountToken,
+          'restart-legacy-account-token',
+        );
+      } finally {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      }
+    });
+
     test('AUD-T01C-W16-AUX-061 incomplete direct bootstrap clears remembered login on restart', () async {
       // AUD-T01C-W16-AUX-061-RESTART: initialize a new store from persisted incomplete bootstrap state.
       // AUD-T01C-W16-AUX-061-RESTART-AXIS: rehydrate session state from fresh AppStore object.

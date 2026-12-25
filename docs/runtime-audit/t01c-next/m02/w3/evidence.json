@@ -295,10 +295,10 @@
       "reason": "After closing the authoritative SQLite fixture, asserts the database/authority preconditions are absent, the repair service throws StateError, and the cached product cost, update time, and version remain unchanged. This exercises the source's explicit null-database boundary. Candidate execution remains NOT_RUN."
     },
     {
-      "requirement_id": "AUX-015.normal",
-      "test_path": "test/runtime_audit_t01c_m02_w3_cost_repair_normal_test.dart",
-      "selector": "AUD-T01C-M02-W3-AUX-015-N-01 maintenance UI repairs product cost from positive batch valuation",
-      "reason": "Seeds a positive-cost inventory batch, makes the product cost stale, then drives the MaintenancePage repair action and confirmation. It verifies the in-memory and independently reloaded SQLite product costs are rebuilt from the batch valuation. Candidate execution remains NOT_RUN."
+      "requirement_id": "AUX-080.restart",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-AUX-080 legacy secret migration survives SQLite reopen",
+      "reason": "Writes legacy account tokens to SQLite, closes and reopens the validated database, runs the exact migration, checks token fields were removed from the local JSON and moved into secure storage, then initializes a fresh AppStore and checks the token remains available. Candidate execution remains NOT_RUN."
     }
   ]
 }
