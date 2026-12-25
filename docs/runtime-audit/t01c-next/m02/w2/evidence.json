@@ -345,8 +345,8 @@
     {
       "requirement_id": "INV-031.normal",
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
-      "selector": "Adding product creates a visible transfer draft line without durable order or stock mutation",
-      "reason": "Through the rendered warehouse transfer route, the candidate selects a product and observes one draft line and its expected total. Before submission it directly checks there are zero durable warehouse_transfer_orders and the source warehouse still contains five units. This verifies the normal draft-add action and its pre-submit boundary; row remains PARTIAL / NOT_RUN pending independent review."
+      "selector": "Removing the rendered product clears the transfer draft line and keeps product and stock intact",
+      "reason": "The rendered remove action deletes the selected product from the local transfer draft. The test directly observes the delete affordance and draft count/total return to zero, while the catalog product remains, source stock stays at five and no durable transfer order exists. This is the successful normal behavior for the indexed remove action; candidate remains PARTIAL / NOT_RUN pending independent review."
     },
     {
       "requirement_id": "INV-031.physical_reads_writes",
@@ -365,6 +365,12 @@
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "Warehouse transfer list renders catalog product with source warehouse availability and adds it to the draft",
       "reason": "The rendered warehouse transfer page consumes the seeded stock-tracked catalog product and source-warehouse balance. The test asserts the item row shows Available: 5, selects it, and observes one local draft line with total 5. The preceding row reads directly from warehouse_inventory and confirms no durable order or stock mutation before submission. This is scoped to the catalog/inventory-to-transfer UI consumer; no posted transfer is claimed. Remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "INV-031.reversal",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "Removing the added transfer draft line restores the empty local draft without mutating stock or orders",
+      "reason": "The candidate adds and edits one draft line, then removes that same rendered line. UI count/total return to zero, the catalog product remains, direct warehouse stock stays five and durable transfer-order count remains zero. This verifies only the local draft inverse and does not claim posted-transfer reversal or durable reversal history. Candidate remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }

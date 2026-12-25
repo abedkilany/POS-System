@@ -51,6 +51,23 @@ Future<int> _matchingRows(String table, String where, List<Variable<Object>> var
   return (row.data['n'] as num).toInt();
 }
 
+Future<double> _warehouseQuantity(
+  AppStore store,
+  String productId,
+  String warehouseId,
+) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    '''SELECT COALESCE(SUM(quantity), 0) AS quantity FROM warehouse_inventory
+       WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+    variables: <Variable<Object>>[
+      Variable<String>(store.runtime.identity.storeId),
+      Variable<String>(warehouseId),
+      Variable<String>(productId),
+    ],
+  ).getSingle();
+  return (row.data['quantity'] as num).toDouble();
+}
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -615,7 +632,9 @@ void main() {
     expect(find.text(product.name), findsWidgets);
     expect(find.textContaining('(1)'), findsOneWidget);
     expect(find.textContaining('Total: 5'), findsOneWidget);
-    // AUD-T01C-W12-INV031-NORMAL: adding the rendered product creates one
+    // AUD-T01C-W12-INV031-CROSS_MODULE
+    // AUD-T01C-W12-INV031-PHYSICAL_READS_WRITES
+    // Adding the rendered product creates one
     // visible draft line while leaving the durable transfer and source stock
     // untouched until the user submits the transfer.
     expect(await _matchingRows(
@@ -694,8 +713,9 @@ void main() {
     ), 0);
     expect(await _warehouseQuantity(restarted, product.id, source.id), 5);
 
-    // AUD-T01C-W12-INV031-NORMAL: remove the rendered draft line and prove
-    // its delete affordance is gone while the catalog product remains.
+    // AUD-T01C-W12-INV031-NORMAL
+    // AUD-T01C-W12-INV031-REVERSAL: removing this line restores the local
+    // draft to its empty state while preserving the catalog product.
     expect(find.byIcon(Icons.delete_outline), findsOneWidget);
     await tester.tap(find.byIcon(Icons.delete_outline).first);
     await tester.pumpAndSettle();
