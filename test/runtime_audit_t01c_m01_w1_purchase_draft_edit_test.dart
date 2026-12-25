@@ -301,4 +301,110 @@ void main() {
       expect(inMemory.items.single.unitCost, 4);
     },
   );
+
+  test(
+    'editing a draft back preserves both update events and original values',
+    () async {
+      const productId = 'm01-w1-purchase-draft-reversal-product';
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-DRAFT-REVERSAL',
+          name: 'M01 W1 draft reversal product',
+          stock: 0,
+          price: 9,
+          cost: 4,
+        ),
+      );
+      final draft = await store.commerce.createPurchase(
+        supplierId: 'm01-w1-purchase-draft-reversal-supplier',
+        supplierName: 'M01 W1 draft reversal supplier',
+        receiveNow: false,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 draft reversal product',
+            quantity: 2,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final firstEdit = await store.commerce.updatePurchaseDraft(
+        purchaseId: draft.id,
+        expectedVersion: draft.version,
+        supplierId: draft.supplierId,
+        supplierName: draft.supplierName,
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 draft reversal product',
+            quantity: 3,
+            unitCost: 7,
+          ),
+        ],
+        paymentStatus: 'credit',
+        paymentMethod: 'Credit',
+      );
+      final reverted = await store.commerce.updatePurchaseDraft(
+        purchaseId: firstEdit.id,
+        expectedVersion: firstEdit.version,
+        supplierId: firstEdit.supplierId,
+        supplierName: firstEdit.supplierName,
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 draft reversal product',
+            quantity: 2,
+            unitCost: 4,
+          ),
+        ],
+        paymentStatus: 'credit',
+        paymentMethod: 'Credit',
+      );
+      expect(reverted.id, draft.id);
+      expect(reverted.version, draft.version + 2);
+      expect(reverted.items, hasLength(1));
+      expect(reverted.items.single.quantity, 2);
+      expect(reverted.items.single.unitCost, 4);
+      expect(reverted.subtotal, 8);
+      final db = SqliteMigrationManager.database!;
+      final persisted = await db.customSelect(
+        'SELECT id, version, status FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).getSingle();
+      expect(persisted.read<String>('id'), draft.id);
+      expect(persisted.read<int>('version'), draft.version + 2);
+      expect(persisted.read<String>('status'), 'Draft');
+      final persistedLines = await db.customSelect(
+        'SELECT product_id, quantity, unit_cost FROM purchase_items '
+        'WHERE purchase_id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).get();
+      expect(persistedLines, hasLength(1));
+      expect(persistedLines.single.read<String>('product_id'), productId);
+      expect(persistedLines.single.read<double>('quantity'), 2);
+      expect(persistedLines.single.read<double>('unit_cost'), 4);
+      final history = await db.customSelect(
+        "SELECT operation, payload_json FROM sync_events "
+        "WHERE entity_type = 'purchase' AND entity_id = ? "
+        "AND operation = 'update' ORDER BY rowid",
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).get();
+      expect(history, hasLength(2));
+      final firstPayload = jsonDecode(
+        history.first.read<String>('payload_json'),
+      ) as Map<String, dynamic>;
+      final secondPayload = jsonDecode(
+        history.last.read<String>('payload_json'),
+      ) as Map<String, dynamic>;
+      expect(firstPayload['id'], draft.id);
+      expect(firstPayload['version'], draft.version + 1);
+      expect((firstPayload['items'] as List<dynamic>).single['quantity'], 3);
+      expect(secondPayload['id'], draft.id);
+      expect(secondPayload['version'], draft.version + 2);
+      expect((secondPayload['items'] as List<dynamic>).single['quantity'], 2);
+    },
+  );
 }
