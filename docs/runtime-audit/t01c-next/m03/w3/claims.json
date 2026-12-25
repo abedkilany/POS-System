@@ -214,5 +214,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_permissions_test.dart",
     "selector": "M03 viewer without maintenance management cannot open diagnostics export",
     "reason": "Narrow route-denial evidence only: the restricted actor cannot enter DiagnosticsPage and the audit-integrity verification control is absent. Makes no claim about integrity-action authorization after page access."
+  },
+  {
+    "requirement_id": "AUX-047.permissions",
+    "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_permissions_test.dart",
+    "selector": "M03 assistant history hides another user conversation from rename controls",
+    "reason": "Creates and completes a saved conversation under the fixture owner, switches to a different signed-in user, opens the actual assistant history dialog, and verifies the other user\u2019s title and rename/delete controls are absent while the persisted conversation remains."
   }
 ]
