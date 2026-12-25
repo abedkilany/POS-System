@@ -428,3 +428,8 @@ Decision 205 accepted the negative-quantity boundary for individual warehouse tr
 ## M02 continuation — 2026-12-25 17:31 UTC
 
 Decision 206 accepted `INV-020.failure_atomicity` for the tested late transfer-order update failure boundary only. Repository totals: 3,428 mandatory pairs, 2,222 accepted, 1,206 open, 298 historical cells; M02: 427 accepted, 150 partial, 49 missing, 18 blocked. Every execution field remains `NOT_RUN`. Latest remote M02 worker heads verified: W1 `43621f3dc64a39be71f7c388e569e554efe64e13`, W2 `1acdcb46a74997abe592187157fa59afe737eb3f`, W3 `bb9aa89b4ef426967c623412df370776180302ae`. New W2 `INV-005.cross_module` and W3 `AUX-064.invalid_boundary` candidates await independent review. Workers remain assigned distinct M02-only follow-up work. Requested configuration is `gpt-6-luna` / `high`; independent runtime receipts are unavailable, including for the architect.
+
+
+## M02 continuation — 2026-12-25 17:36 UTC
+
+Decision 207 accepted `AUX-064.invalid_boundary` only for rejecting the source-defined GL/valuation mismatch and persisting the blocked marker without a new journal entry. `AUX-064.sync` remains blocked. Repository totals: 3,428 mandatory pairs, 2,223 accepted, 1,205 open; M02: 428 accepted, 149 partial, 49 missing, 18 blocked. All execution remains `NOT_RUN`. Latest verified worker heads: W1 `26efc1b495bcb72504fb721c539643a4bf6da4e4`, W2 `7148c228e6e691be5e7f0588c8b8f71fa723a098`, W3 `bb9aa89b4ef426967c623412df370776180302ae`. W2's PRD-020 failure candidate remains partial; worker follow-ups continue.

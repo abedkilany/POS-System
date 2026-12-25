@@ -118,3 +118,7 @@ audit/t01c/next/m02-w3,bb9aa89b4ef426967c623412df370776180302ae,current-next,M02
 audit/t01c/next/m02/w1,1c8ab9edf7ba14cf9c86d27d0fe56bc7d5b0ec09,current-next,M02-W1 continuation worker,remote verified; INV-005 cross-review and BAR-003 failure witness; follow-up assigned
 
 audit/t01c/next/m02/w1,8edc0d7e8d39ce5eade44eaf221ed7c2983b7919,current-next,M02-W1 continuation worker,remote verified; SEC-011 replay semantics remain missing; follow-up assigned
+
+audit/t01c/next/m02/w1,26efc1b495bcb72504fb721c539643a4bf6da4e4,current-next,M02-W1 continuation worker,remote verified; SEC-013 replay gap retained; follow-up active
+audit/t01c/next/m02-w2,7148c228e6e691be5e7f0588c8b8f71fa723a098,current-next,M02-W2 continuation worker,remote verified; PRD-020 failure candidate PARTIAL; follow-up active
+audit/t01c/next/m02-w3,bb9aa89b4ef426967c623412df370776180302ae,current-next,M02-W3 continuation worker,remote verified; AUX-064 invalid boundary accepted in decision 207; follow-up active

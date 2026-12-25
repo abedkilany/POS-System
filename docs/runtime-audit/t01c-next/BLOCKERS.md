@@ -172,3 +172,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `INV-020.failure_atomicity` was accepted in decision 206 only for the late `warehouse_transfer_orders` update failure boundary inside transfer editing. The witness checks durable order/items, both warehouse quantities, active movement rows and posted-edit sync events remain unchanged; it does not certify other failure points. Execution remains `NOT_RUN`. `INV-005.cross_module` and `AUX-064.invalid_boundary` have new unexecuted candidates and are pending independent review.
+
+
+`AUX-064.invalid_boundary` is accepted by decision 207 for the GL/physical-valuation mismatch guard and durable `blocked:*` marker only. `AUX-064.sync` remains BLOCKED because the normative sync representation is unspecified. No runtime execution occurred.

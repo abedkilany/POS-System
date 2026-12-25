@@ -2,9 +2,9 @@
 
 ## Current continuation checkpoint — active work
 
-The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–206 independently accepted 48 M02 pairs. M02 now has 427 `ACCEPTED_NOT_RUN` and 217 open pairs: 150 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
+The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–207 independently accepted 49 M02 pairs. M02 now has 428 `ACCEPTED_NOT_RUN` and 216 open pairs: 149 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
 
-The central ledger reports 3,428 mandatory pairs, 2,222 statically accepted, 1,206 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
+The central ledger reports 3,428 mandatory pairs, 2,223 statically accepted, 1,205 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
 
 ## Worker status and output
 
@@ -44,7 +44,7 @@ Other `PARTIAL` and `MISSING` items remain open because the current record lacks
 - M02-W2: `audit/t01c/next/m02-w2` at `d263df817ff9e84f99be071eaa8eafe53c74c409`.
 - M02-W3: `audit/t01c/next/m02-w3` at `c5430c5217ed47d60309fccf6989c1ed0f1d9d54`.
 
-No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,222 statically accepted, 1,206 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
+No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,223 statically accepted, 1,205 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
 
 ## Exact resume point
 
@@ -64,3 +64,10 @@ W1 independently reviewed the W2 `INV-005.cross_module` candidate and kept it PA
 
 
 W1 reviewed `SEC-011.retry_idempotency`: the candidate keeps one local owner ID but rehashes credential state and updates timestamps, and it cannot establish remote replay semantics. The row remains MISSING/NOT_RUN. The review is recorded at `m02/w1/SEC-011-retry-idempotency-review.json`; no acceptance was recorded.
+
+
+## M02 continuation — 2026-12-25 17:36 UTC
+
+Decision 207 accepted `AUX-064.invalid_boundary` for the specific valuation-mismatch guard: the candidate makes physical batch valuation disagree with the GL by more than the source threshold, observes a false migration result, reads the durable `blocked:*` marker, and checks no journal entry is added. W2 independently reviewed the W3 witness. This does not close `AUX-064.sync`; the normative migration sync representation remains unresolved. M02 now has 428 accepted and 216 open (149 partial, 49 missing, 18 blocked); repository totals are 2,223 accepted and 1,205 open.
+
+W2 added a `PRD-020.failure_atomicity` failure candidate that observes cache/durable divergence and remains PARTIAL/NOT_RUN. Latest remote heads verified before this report: W1 `26efc1b495bcb72504fb721c539643a4bf6da4e4`, W2 `7148c228e6e691be5e7f0588c8b8f71fa723a098`, W3 `bb9aa89b4ef426967c623412df370776180302ae`. Follow-up work remains assigned to all lanes.

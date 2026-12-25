@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-064.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "bb9aa89b4ef426967c623412df370776180302ae",
+      "witness_revision": "bb9aa89b4ef426967c623412df370776180302ae",
+      "test_path": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "line": 62,
+      "end_line": 102,
+      "selector": "AUD-T01C-W12-AUX064-I-01 classification blocks a ledger valuation mismatch",
+      "reason": "The witness creates posted inventory value, lowers the authoritative batch unit cost to make the independently computed physical valuation disagree with the general-ledger total beyond the source's 0.05 tolerance, and invokes the classification migration. It observes false, reads the durable blocked:* marker, and verifies the journal-entry count is unchanged. Independent W2 review found the candidate aligned to this invalid-boundary axis. This accepts only the no-reclassification boundary under a valuation mismatch; execution remains NOT_RUN."
+    }
+  ]
+}
