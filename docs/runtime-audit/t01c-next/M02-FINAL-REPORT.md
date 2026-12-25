@@ -2,9 +2,9 @@
 
 ## Current continuation checkpoint — active work
 
-The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–194 independently accepted 34 M02 pairs. M02 now has 415 `ACCEPTED_NOT_RUN` and 229 open pairs: 162 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
+The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–194 independently accepted 34 M02 pairs. M02 now has 416 `ACCEPTED_NOT_RUN` and 228 open pairs: 161 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
 
-The central ledger reports 3,428 mandatory pairs, 2,212 statically accepted, 1,216 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
+The central ledger reports 3,428 mandatory pairs, 2,213 statically accepted, 1,215 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
 
 ## Worker status and output
 
@@ -44,7 +44,7 @@ Other `PARTIAL` and `MISSING` items remain open because the current record lacks
 - M02-W2: `audit/t01c/next/m02-w2` at `e4706c7b03feb04227a6124dfb92fb1cacbcd4c4`.
 - M02-W3: `audit/t01c/next/m02-w3` at `ea77ff98b9b48dbe49f96b246599c2a84df6da45`.
 
-No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,212 statically accepted, 1,216 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
+No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,213 statically accepted, 1,215 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
 
 ## Exact resume point
 

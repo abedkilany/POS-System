@@ -148,3 +148,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `MFG-006.failure_atomicity` update: the W13 failure witness deterministically observes the live order projection and in-memory outbox ahead of unchanged SQLite order/event state (`lib/data/app_store_manufacturing_order_lifecycle.dart:61-86`, test `test/runtime_audit_w13_manufacturing_test.dart:887`). It shows a split-state defect rather than successful atomicity; implementation recovery support or a recovery contract is still needed. See `m02/cross-lane/MFG-006-failure-atomicity-review.json`.
+
+
+`INV-016.failure_atomicity` is now accepted for the tested final audit-insert failure boundary in decision 197; broader count-reversal failure points remain open where separately indexed.

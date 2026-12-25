@@ -309,3 +309,8 @@ Worker updates after decision 194: W1 independently identified a concrete stale-
 ## M02 continuation — 2026-12-25 16:58 UTC
 
 Decisions 195–196 accepted PRD-008.invalid_boundary, PRD-014.invalid_boundary, SEC-002.restart, and PRD-014.permissions. M02 now has 415 accepted, 162 partial, 49 missing, and 18 blocked; central ledger has 2,212 accepted and 1,216 open. W1 added a precise MFG-006 failure split review; W2 strengthened SEC-002 remembered-login restart; W3 added PRD-014 permission evidence. The remaining blocker snapshot continues to include the concrete stale-callback contract gap for INV-031 and failure recovery gap for MFG-006. Latest remote heads verified: W1 `7246307f4ef00621f70c762ce0ac8dc54ab7b8aa`, W2 `e4706c7b03feb04227a6124dfb92fb1cacbcd4c4`, W3 `ea77ff98b9b48dbe49f96b246599c2a84df6da45`.
+
+
+## M02 continuation — 2026-12-25 16:59 UTC
+
+Decision 197 accepted the injected inventory-count reversal failure boundary. M02 now has 416 accepted, 161 partial, 49 missing, and 18 blocked; all remain `NOT_RUN`. The test’s final audit insert is inside the SQLite transaction; after the injected abort, it checks cached and durable count state, stock, reversal movement, sync, and audit rows. W1 has continued with MFG-012 print-route and INV-031 UI reviews; W2 added SEC-002 restart and INV-016 rollback evidence; W3 added PRD-014 permission evidence. As of this entry the latest worker heads are recorded in the branch inventory.

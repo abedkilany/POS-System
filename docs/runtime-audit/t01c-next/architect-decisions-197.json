@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-016.failure_atomicity",
+      "manager": "M02",
+      "manager_head": "1e599314d3f8e5b8ed842d5a29d04d2c5c75c7b9",
+      "witness_revision": "1e599314d3f8e5b8ed842d5a29d04d2c5c75c7b9",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 686,
+      "end_line": 817,
+      "selector": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "reason": "A SQLite trigger aborts the final reverse_inventory_count audit insert inside the reversal transaction. The failure-path assertions independently verify cached and durable count status stay approved, the reversal journal link remains empty, stock stays unchanged, and no reversal movement, sync event, or audit row persists. Static source review confirms the writes are enclosed in the transaction and the live cache updates only after it returns. This certifies the tested injected failure boundary, not all failure points; execution remains NOT_RUN."
+    }
+  ]
+}
