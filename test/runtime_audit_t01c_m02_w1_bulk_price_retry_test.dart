@@ -49,6 +49,7 @@ void main() {
       percentage: 20,
       increase: true,
     );
+    await Future<void>.delayed(const Duration(milliseconds: 2));
     final second = await store.catalog.bulkAdjustProductPrices(
       productIds: [product.id],
       priceListId: 'retail',
@@ -77,7 +78,8 @@ void main() {
       (entry) => entry.batchId == first.batchId || entry.batchId == second.batchId,
     ).toList();
     expect(retryEntries, hasLength(2));
-    expect(retryEntries.map((entry) => entry.oldAmount).toSet(), {10.0, 12.0});
-    expect(retryEntries.map((entry) => entry.newAmount).toSet(), {12.0, 14.4});
+    retryEntries.sort((a, b) => a.changedAt.compareTo(b.changedAt));
+    expect(retryEntries.map((entry) => entry.oldAmount), [10.0, 12.0]);
+    expect(retryEntries.map((entry) => entry.newAmount), [12.0, 14.4]);
   });
 }
