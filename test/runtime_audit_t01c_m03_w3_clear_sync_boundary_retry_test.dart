@@ -104,6 +104,41 @@ void main() {
   );
 
   testWidgets(
+    'M03 Settings clear action is a no-op when no pending changes exist',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await M03Fixture.open();
+      addTearDown(fixture.close);
+      expect(fixture.store.sync.pendingCount, 0);
+      final before = await _syncStateRows(fixture);
+
+      await tester.pumpWidget(
+        m03App(SettingsPage(
+          store: fixture.store,
+          onLocaleChanged: (_) {},
+          onThemeModeChanged: (_) {},
+          themeMode: ThemeMode.light,
+        )),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('sync')));
+      await tester.pumpAndSettle();
+
+      final clearAction =
+          find.widgetWithText(OutlinedButton, tr.text('clear_invalid_pending'));
+      expect(clearAction, findsOneWidget);
+      await tester.tap(clearAction);
+      await tester.pumpAndSettle();
+
+      expect(find.text(tr.text('clear_sync_settings_pending')), findsNothing);
+      expect(fixture.store.sync.pendingChanges, isEmpty);
+      expect(fixture.store.sync.pendingQueue, isEmpty);
+      expect(await _syncStateRows(fixture), before);
+    },
+  );
+
+  testWidgets(
     'M03 Settings clear action updates persisted sync changes and queue',
     (tester) async {
       m03UseWideView(tester);
