@@ -51,15 +51,6 @@
       ]
     },
     {
-      "requirement_id": "SEC-013.concurrency",
-      "reason": "Multiple registration submissions can independently issue remote requests and then mutate shared local identity/user state. No client request identity or serialized registration contract is exposed to assert one coherent remote/local result.",
-      "code_refs": [
-        "lib/features/security/login_gate_page_methods_02.dart:189-220",
-        "lib/core/services/account_auth_service.dart:395-413",
-        "lib/data/app_store_identity_users.dart:90-140"
-      ]
-    },
-    {
       "requirement_id": "SEC-013.failure_atomicity",
       "reason": "The route accepts remote registration first, then writes the auth cache and provisions local identity/owner state. Those remote and local changes are not covered by one transaction or compensating server call, so local failure after remote success can leave a partially provisioned registration.",
       "code_refs": [

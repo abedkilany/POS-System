@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -67,6 +68,88 @@ Future<AppStore> _storeWithoutLocalOwner() async {
 }
 
 void main() {
+  testWidgets(
+    'AUD-T01C-M02-W1-SEC-013-C-01 pending registration disables duplicate submission',
+    (tester) async {
+      final store = await _storeWithoutLocalOwner();
+      addTearDown(() async {
+        await store.runtime.prepareForShutdown();
+        store.dispose();
+        await support.shutdownPhase5SqliteStoreForTesting();
+      });
+
+      final responseGate = Completer<void>();
+      final requestStarted = Completer<void>();
+      var requestCount = 0;
+      final client = MockClient((request) async {
+        requestCount += 1;
+        if (!requestStarted.isCompleted) requestStarted.complete();
+        await responseGate.future;
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': false,
+            'message': 'Store registration is not authorized.',
+          }),
+          403,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      addTearDown(client.close);
+      await const VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'https://w1-register-overlap.invalid',
+      ).save();
+
+      await http.runWithClient(() async {
+        await tester.pumpWidget(MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          home: LoginGatePage(
+            store: store,
+            child: const SizedBox.shrink(),
+            onLocaleChanged: (_) {},
+          ),
+        ));
+        await tester.pumpAndSettle();
+        final tr = AppLocalizations.of(tester.element(find.byType(LoginGatePage)));
+        await tester.tap(find.text(tr.text('register')));
+        await tester.pumpAndSettle();
+
+        final fields = find.byType(TextField);
+        await tester.enterText(fields.at(0), 'Overlap Shop');
+        await tester.enterText(fields.at(1), 'overlap_owner');
+        await tester.enterText(fields.at(2), 'ValidOwnerPass123');
+        await tester.enterText(fields.at(3), 'ValidOwnerPass123');
+        final submit = find.widgetWithText(
+          FilledButton,
+          tr.text('register_admin'),
+        );
+        await tester.tap(submit);
+        await tester.pump();
+        await requestStarted.future;
+
+        final pendingSubmit = tester.widget<FilledButton>(submit);
+        expect(pendingSubmit.onPressed, isNull);
+        await tester.tap(submit);
+        await tester.pump();
+        expect(requestCount, 1);
+        expect(store.security.hasLocalAdminUser, isFalse);
+
+        responseGate.complete();
+        await tester.pumpAndSettle();
+        expect(requestCount, 1);
+        expect(store.security.hasLocalAdminUser, isFalse);
+        expect(AccountAuthCache.load(), isNull);
+      }, () => client);
+    },
+  );
+
   testWidgets(
     'AUD-T01C-M02-W1-SEC-013-P-01 denied online registration does not provision a local owner',
     (tester) async {
