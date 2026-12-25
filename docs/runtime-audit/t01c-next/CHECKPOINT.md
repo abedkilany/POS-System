@@ -608,3 +608,17 @@ W2 documented `BAR-002.retry_idempotency`: barcode printing calls `Printing.layo
 
 
 W2 documented `SEC-014.normal`: the expected owning-UI outcome is a successful resume response, local suspension flag clear and resume-detected screen, but the active Direct/LAN engine has no injectable response fixture. No normal behavioral witness is available, so it remains MISSING/NOT_RUN. Latest local W2 head: `cec046d6b11ab37155fc8263e6749375dbf3245f`; counts unchanged.
+
+
+### Continuation checkpoint (local; 2026-01-07, latest)
+
+- Architect branch `audit/t01c/next/architect-m02`, local HEAD `56e8b09`; last confirmed published architect head `f0bc9eb` (GitHub auth invalid).
+- M02: 436 accepted / 208 open (141 PARTIAL, 49 MISSING, 18 BLOCKED). Repository verifier: 3,428 mandatory pairs, 2,231 statically accepted, 1,197 open, 298 historical cells. Every test remains `NOT_RUN`.
+- W1 HEAD `9f1168d47a9721fd1bd441e9e2e5a460da59a6f0` (BAR-005 authorized copy candidate); W2 `5dd179534010e629284941a85bea9736cdd4b9f3` (PRD-019 route scope gap); W3 `3cf99c5ccdb0e4e9215d62101270aecc943e880c` (INV-002 candidate under revision). Requested model/effort: `gpt-6-luna/high` for all workers. No independent runtime receipts; architect runtime configuration cannot be queried.
+- W2 independently found W3's INV-002 test claims a consumer relationship absent from source: `createSale` never reads `saleWarehouseId`; candidate remains unaccepted and NOT_RUN. W1 BAR-005 candidate is awaiting independent review.
+- Only structural ledger validation and `git diff --check` were used. No tests, analyzer, build, app, or Actions were run. No application code changed.
+
+
+### Latest decision checkpoint (local; 2026-01-07)
+
+Decision 216 accepts `BAR-005.permissions` for the existing-product editor copy path: authorized editor opens the record, dispatches the exact barcode via Flutter `Clipboard.setData`, and shows the success message; existing view-only case blocks editor entry. No claim is made about OS clipboard persistence. This requirement remains `NOT_RUN`. M02 is 437 accepted / 207 open (140 PARTIAL, 49 MISSING, 18 BLOCKED). Structural verifier: 3,428 mandatory, 2,232 statically accepted, 1,196 open, 298 historical cells. W3 INV-002 remains unaccepted while its actual UI consumer witness is being revised.

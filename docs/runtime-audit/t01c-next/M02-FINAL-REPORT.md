@@ -290,3 +290,15 @@ W2 documented `BAR-002.retry_idempotency`: barcode printing calls `Printing.layo
 
 
 W2 documented `SEC-014.normal`: the expected owning-UI outcome is a successful resume response, local suspension flag clear and resume-detected screen, but the active Direct/LAN engine has no injectable response fixture. No normal behavioral witness is available, so it remains MISSING/NOT_RUN. Latest local W2 head: `cec046d6b11ab37155fc8263e6749375dbf3245f`; counts unchanged.
+
+
+### Local continuation update (2026-01-07, latest)
+
+M02 is still at 436 accepted and 208 open (141 PARTIAL, 49 MISSING, 18 BLOCKED). No new requirement was accepted. W3's `INV-002.concurrency` candidate does not satisfy its claimed sale-consumer behavior: source shows `createSale` defaults `warehouseId` to empty and resolves the supplied argument rather than reading the saved sale warehouse preference. W2 independently identified the mismatch; W3 was directed to revise to a real UI consumer path. The candidate remains `NOT_RUN`. W1's BAR-005 authorized copy witness exercises the protected editor and captures `Clipboard.setData`, but remains pending independent review and `NOT_RUN`. W2's latest PRD-019 note retains PARTIAL because the snapshot owner witness does not verify the rendered editor.
+
+Local architect HEAD is `56e8b09`. Worker heads: W1 `9f1168d47a9721fd1bd441e9e2e5a460da59a6f0`, W2 `5dd179534010e629284941a85bea9736cdd4b9f3`, W3 `3cf99c5ccdb0e4e9215d62101270aecc943e880c`. Requested worker model/effort is `gpt-6-luna/high`; no independent runtime receipts are exposed, and architect model/effort cannot be independently verified. GitHub authentication is invalid, so commits are local only; last confirmed published architect head is `f0bc9eb`.
+
+
+### Latest decision update
+
+Decision 216 accepts `BAR-005.permissions` in a deliberately narrow scope: the authorized existing-product editor can copy the saved barcode through Flutter's platform channel, and the existing view-only case cannot enter that editor. Independent W2 review confirmed the permission gate, action path, exact copied value, and success message. Execution remains `NOT_RUN`; the decision does not cover OS clipboard persistence. M02 now has 437 accepted and 207 open (140 PARTIAL, 49 MISSING, 18 BLOCKED). Overall structural ledger counts are 3,428 mandatory pairs, 2,232 statically accepted, 1,196 open, and 298 historical cells.
