@@ -8,6 +8,46 @@ import 'package:ventio/features/assistant/assistant_chat_history_store.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
+  test(
+    'M03 replaying a saved conversation delete keeps the same empty state',
+    () async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      final history = AssistantChatHistoryStore();
+      final exchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'Delete this conversation twice.',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: exchange.exchangeId,
+        assistantContent: 'Stored answer.',
+        reports: const <Map<String, Object?>>[],
+      );
+
+      await history.deleteConversation(
+        fixture.store,
+        conversationId: exchange.conversationId,
+      );
+      final firstState = await history.listConversations(fixture.store);
+      await history.deleteConversation(
+        fixture.store,
+        conversationId: exchange.conversationId,
+      );
+      final secondState = await history.listConversations(fixture.store);
+      final turns = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS turn_count FROM assistant_chat_turns '
+        'WHERE conversation_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(exchange.conversationId),
+        ],
+      ).getSingle();
+
+      expect(firstState, isEmpty);
+      expect(secondState, isEmpty);
+      expect(turns.read<int>('turn_count'), 0);
+    },
+  );
+
   testWidgets(
     'M03 cancelling saved conversation deletion preserves persisted history',
     (tester) async {
