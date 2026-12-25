@@ -1315,6 +1315,18 @@
         "lib/data/app_store_supplier_insights.dart:335-351",
         "test/runtime_audit_product_catalog_test.dart:367-483"
       ]
+    },
+    {
+      "requirement_id": "INV-014.cross_module",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test directly creates tracked product stock and an inventory count line keyed by the same product ID, then resets that line. It reads the persisted inventory-count session from SQLite and asserts the line is uncounted, the session remains open, and the warehouse quantity remains 8; after reopening AppStore it checks both the reset line and stock again. This witnesses the inventory count consumer relationship and retained stock state for the reset operation. It does not drive an inventory count UI widget; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory.dart:113-148",
+        "test/runtime_audit_w12_counts_transfers_test.dart:224-340"
+      ]
     }
   ]
 }
