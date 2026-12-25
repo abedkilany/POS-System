@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-031.normal",
+      "manager": "M02",
+      "manager_head": "ad9490055a5c41d8d9c981504166622a3b096525",
+      "witness_revision": "ad9490055a5c41d8d9c981504166622a3b096525",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 519,
+      "end_line": 689,
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "The test drives the warehouse-transfer page as an authorized manager, adds a product draft, and verifies the rendered draft quantity and total. After restart and a rejected save path, it removes the rendered draft line and checks the delete affordance disappears, the catalog product remains visible, source stock is unchanged, and no transfer order row exists. This establishes the UI normal path and its no-posting behavior; execution remains NOT_RUN."
+    }
+  ]
+}
