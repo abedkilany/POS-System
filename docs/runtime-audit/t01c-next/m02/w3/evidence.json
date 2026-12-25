@@ -328,13 +328,13 @@
       "requirement_id": "MFG-007.failure_atomicity",
       "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
       "selector": "open order delete is idempotent and completed order is retained for audit",
-      "reason": "Injects a SQLite abort at the tombstone write and verifies the cached order remains open, its durable row remains active, and no delete envelope is serialized for the target. Candidate execution remains NOT_RUN."
+      "reason": "Injects a SQLite abort at the tombstone write, then independently reads deleted_at, status and quantity from SQLite and checks they remain active/original; also verifies cached state and that the failed attempt emits no delete envelope. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "MFG-007.sync",
       "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
       "selector": "open order delete is idempotent and completed order is retained for audit",
-      "reason": "Parses the outbound sync changes JSON after a real open-order deletion and checks the serialized delete event identifies the exact order and non-empty deletion timestamp. Candidate execution remains NOT_RUN."
+      "reason": "Performs one successful open-order delete, parses the public outbound sync changes JSON, requires exactly one target delete envelope and compares its deletedAt to the in-memory tombstone and independent SQLite tombstone. Candidate execution remains NOT_RUN."
     }
   ]
 }
