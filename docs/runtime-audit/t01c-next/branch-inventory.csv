@@ -47,3 +47,9 @@ audit/t01c/next/m03/w2,c92f0cbbcce6ce01e18b5aaf8d174ec11309b004,current-next,wor
 audit/t01c/next/m03/w3,7f4858c9abb700facff3d6f7963683b3608800d1,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
 audit/t01c/preparation,d0d097c474d1e33cbb9852edf1facc1bd6d52eb3,reference,preparation source,reference branch; not active
 audit/test-registry-v1,578b9281841d620c112d2af5b7b497e1e48a6f8c,reference,test registry baseline,reference branch; not active
+audit/t01c/next/m02-w1,9759633be9a5ab14e60b525ae4a71e660f075c14,current-next,M02-W1 continuation worker,published continuation checkpoint; follow-up active
+audit/t01c/next/m02-w2,c4b7b202211aec44da985a5af76f9e6447ccd2a1,current-next,M02-W2 continuation worker,published continuation checkpoint; follow-up active
+audit/t01c/next/m02-w3,990f1a702c1fec3e576963d5f1a9532b6d3fa47f,current-next,M02-W3 continuation worker,published continuation checkpoint; follow-up active
+audit/t01c/next/m02-w1,dd9ee7a3859ea9f93b42c5d5b838db2bbd6c336b,current-next,M02-W1 continuation worker,published; follow-up active
+audit/t01c/next/m02-w2,334562b9ffa17f40a94ce51f8da8534d2830071f,current-next,M02-W2 continuation worker,published; follow-up active
+audit/t01c/next/m02-w3,4193bca0f17b02cf1fea0a393d1d10560b3e8457,current-next,M02-W3 continuation worker,published; follow-up active

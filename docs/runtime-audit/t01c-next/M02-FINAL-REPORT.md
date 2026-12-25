@@ -2,23 +2,23 @@
 
 ## Final secured state
 
-The requested M02 session resumed on `audit/t01c/next/architect-m02` from the supplied checkpoint `3fa39d50d52f2707c92b2f059662328ff620c15b`. At that point the reported M02 open set was 310 pairs (71 `MISSING`, 221 `PARTIAL`, 18 `BLOCKED`). The current ledger has 379 `ACCEPTED_NOT_RUN` and 265 open pairs: 198 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. That is 45 additional accepted pairs; no blocked pair was closed. All execution fields remain `NOT_RUN`. The full current open inventory, reason code, technical basis, lane, and available code/evidence references are in [M02-remaining.csv](M02-remaining.csv).
+The active continuation resumed from the supplied checkpoint `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. The starting M02 inventory contained 379 `ACCEPTED_NOT_RUN` and 265 open pairs: 198 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. Independent review accepted `SET-001.concurrency` after strengthening its witness to assert a complete identity tuple from both a reloaded runtime model and a direct SQLite row read. M02 now has 380 `ACCEPTED_NOT_RUN` and 264 open pairs: 197 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed; all execution fields remain `NOT_RUN`. Decision 171 pins the review. The full open inventory, reason code, technical basis, lane, and available code/evidence references are in [M02-remaining.csv](M02-remaining.csv).
 
-The central ledger reports 3,428 mandatory pairs, 2,174 statically accepted, 1,254 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
+The central ledger reports 3,428 mandatory pairs, 2,175 statically accepted, 1,253 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
 
 ## Worker status and output
 
-All workers have stopped; the agent registry reports no active child agents. Worktrees are clean, and each local branch head matches its GitHub remote head. Worker productivity below is branch output since the supplied checkpoint; test file counts describe changed test files, not tests executed.
+Three workers were dispatched in parallel with requested configuration `gpt-6-luna` / `high`; each reports that the dispatch configuration is known but no independent runtime receipt is available. The workers were assigned follow-up batches. Worker productivity below is output since this continuation began; test file counts describe authored test files, not tests executed.
 
 | Worker | Branch head | Test files changed | Evidence claims recorded | Current assigned lane (accepted / partial / missing / blocked) |
 | --- | --- | ---: | ---: | --- |
-| M02-W1 | `9a135ed9e82eb371e012f6eb0c93090b70e2711c` | 83 | 138 in shared M02 evidence manifest | 152 / 24 / 9 / 6 |
-| M02-W2 | `d9b4dff74c1bedd2409a87c1c89bc4427d69eb34` | 26 | 69 | 71 / 92 / 22 / 5 |
-| M02-W3 | `5c40779d4d20581f4cd461c70d2e76e67fb0c007` | 28 | 59 | 86 / 80 / 18 / 6 |
+| M02-W1 | `dd9ee7a3859ea9f93b42c5d5b838db2bbd6c336b` | 4 new or strengthened | 0 acceptance claims | 152 / 24 / 9 / 6 |
+| M02-W2 | `334562b9ffa17f40a94ce51f8da8534d2830071f` | 5 new or strengthened | 1 accepted after independent review | 72 / 91 / 22 / 5 |
+| M02-W3 | `4193bca0f17b02cf1fea0a393d1d10560b3e8457` | 3 new or strengthened | 0 acceptance claims | 86 / 80 / 18 / 6 |
 
-W2's last secured change records the SET-001 concurrent identity-write candidate. W3's last secured change adds same-warehouse transfer boundary assertions for `INV-018.invalid_boundary`. These are committed and pushed to their worker branches; they are not promoted to accepted status by this handover. W1 had no uncommitted changes.
+W1's candidates record injected support password-reset and registration persistence failures, an owner-recovery replay candidate with durable identity/profile/session checks, and a barcode-label batch failure; BAR-004 and AUX-063 were documented as lacking a deterministic clock/reservation boundary and inverse operation. W2 added a direct SQLite read to the concurrent setup identity witness, then added negative settings/user/role failure candidates and duplicate profile sync effects. W2 documented that `SEC-014` calls a live sync engine without an injectable transport seam. W3 added a legacy-secret migration failure candidate and a scanner platform-stream witness, and documented that the scanner candidate does not exercise hardware decode or a calculation; W3 also retained same-warehouse transfer assertions and an adjustment replay candidate. No unrun failure or replay candidate was accepted from its expected result alone.
 
-Persisted audit metadata identifies the M02 resumption model as `gpt-6-luna` with `high` reasoning. The available records do not preserve a per-worker runtime model receipt, so the exact model/reasoning pair for each individual worker cannot be independently verified from the repository.
+Persisted audit metadata identifies the architect session's requested model as `gpt-6-luna` with `high` reasoning. Orchestration accepted that exact configuration for all three worker launches. Neither architect nor worker sessions exposed a separate runtime receipt that independently verifies the active model and effort.
 
 ## Open technical blockers
 
@@ -37,12 +37,12 @@ Other `PARTIAL` and `MISSING` items remain open because the current record lacks
 
 ## Branches and verification
 
-- Architect branch: `audit/t01c/next/architect-m02`; secured report commit: to be recorded after this handover commit.
-- M02-W1: `audit/t01c/next/m02/w1` at `9a135ed9e82eb371e012f6eb0c93090b70e2711c`.
-- M02-W2: `audit/t01c/next/m02/w2` at `d9b4dff74c1bedd2409a87c1c89bc4427d69eb34`.
-- M02-W3: `audit/t01c/next/m02/w3` at `5c40779d4d20581f4cd461c70d2e76e67fb0c007`.
+- Architect branch: `audit/t01c/next/architect-m02`; current review checkpoint includes decision 171 for `SET-001.concurrency`.
+- M02-W1 continuation: `audit/t01c/next/m02-w1` at `dd9ee7a3859ea9f93b42c5d5b838db2bbd6c336b`.
+- M02-W2 continuation: `audit/t01c/next/m02-w2` at `334562b9ffa17f40a94ce51f8da8534d2830071f`.
+- M02-W3 continuation: `audit/t01c/next/m02-w3` at `4193bca0f17b02cf1fea0a393d1d10560b3e8457`.
 
-No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,174 statically accepted, 1,254 open, 298 historical cells; execution remains `NOT_RUN`. A `git diff --check` is also required before publishing this report. No changes were merged to `main` or the central branch.
+No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,175 statically accepted, 1,253 open, 298 historical cells; execution remains `NOT_RUN`. `git diff --check` passes. No changes were merged to `main` or the central branch.
 
 ## Exact resume point
 

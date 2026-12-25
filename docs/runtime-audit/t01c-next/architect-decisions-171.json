@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-001.concurrency",
+      "manager": "M02",
+      "manager_head": "49125b1c7f6beb9ac719ee0d3a4cecb784380efe",
+      "witness_revision": "88e5fe252b2a9caf926f3fab7249129ea64d5324",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "line": 746,
+      "end_line": 787,
+      "selector": "AUD-T01C-W14-SET-001-C-01 concurrent setup identities persist one complete identity",
+      "reason": "Two setup identity writes overlap through Future.wait with distinct store, branch, and token tuples. After reloading the runtime identity, the witness checks both the reloaded tuple and an independent SQLite read of local_key_values.app_identity_v1; each must match one complete writer tuple, so a mixed cached or durable identity fails. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
