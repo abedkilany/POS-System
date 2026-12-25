@@ -1,15 +1,16 @@
 {
-  "reviewer_lane": "M02-W1 independent review",
+  "reviewer_lane": "M02-W1 independent source review",
   "candidate_lane": "M02-W3",
   "requirement": "SEC-012.concurrency",
+  "candidate_commit": "a319e50d11cebf1e137038e1605e31cc4f746a15",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
-    "lib/features/account/store_account_dashboard_page.dart:60-111",
     "lib/core/services/account_auth_service.dart:487-509",
-    "test/runtime_audit_w16_security_accounts_test.dart:1373-1464"
+    "lib/features/account/store_account_dashboard_page.dart:60-116",
+    "test/runtime_audit_t01c_m02_w3_owner_password_concurrency_test.dart"
   ],
-  "review": "The widget candidate holds a mocked password-change response pending, taps Save once, verifies exactly one request and disabled button, taps again, and verifies the request count remains one before completing the response. It directly witnesses the single dialog instance's in-flight duplicate-submit guard.",
-  "scope_limit": "The candidate does not observe a second widget/session or another caller of changePassword, and after response completion it asserts only one request count, not account cache, local owner row/hash, event, or durable state invariants. It therefore does not establish cross-instance/server concurrency behavior for the full remote/local credential update.",
-  "recommendation": "Retain MISSING / NOT_RUN pending a defined concurrency scope and complete remote/local postimages for the applicable overlapping callers."
+  "candidate_review": "The MockClient barrier waits for both identical AccountAuthService.changePassword POST calls to reach the transport before releasing either response. The test checks both bodies and two synthetic successful results. This is a controlled overlap at the service's client-call boundary.",
+  "technical_limit": "The candidate bypasses StoreAccountDashboardPage, whose single dialog sets `saving` before authorization and disables its submit action while awaiting the response. It does not model two UI sessions or another supported overlapping caller, and it does not apply either response to the local owner or account cache. The mock's synthetic successes cannot establish server-side password concurrency, credential postimages, or which password remains valid.",
+  "recommendation": "Retain MISSING / NOT_RUN pending the intended concurrency scope and any required remote/local credential outcome. The service-level overlap is useful narrow evidence but does not prove the indexed UI-to-remote/local update behavior."
 }
