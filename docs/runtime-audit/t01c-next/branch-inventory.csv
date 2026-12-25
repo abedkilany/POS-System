@@ -298,3 +298,7 @@ audit/t01c/next/m02-w3,e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4,current-next,M02
 audit/t01c/next/m02/w1,a7fef43b9cc84997acd8526e48d9b714aa83b0e1,current-next,M02-W1 continuation worker,BAR-001.calculation independent review
 audit/t01c/next/m02-w2,02c50f0d60f6ef31e1b0d7bb95eb419747a0e54c,current-next,M02-W2 continuation worker,SET-015 concurrency candidate
 audit/t01c/next/m02-w3,87bfb46501b7bfb7a6e167b9c8f6aa264741c989,current-next,M02-W3 continuation worker,INV-010 failure boundary note
+audit/t01c/next/architect-m02,cff4853348ce3b2fc53e9a52a6719cd50634b164,current-next,M02 architect continuation,local decision 225 pending documentation checkpoint
+audit/t01c/next/m02/w1,5fa28a4c89e1f920ed859b0ed1c8bd5c14c562ce,current-next,M02-W1 continuation worker,AUX-015 reversal blocker review
+audit/t01c/next/m02-w2,459534a4235429042604df129055f23e68376158,current-next,M02-W2 continuation worker,PRD-025 sync source blocker
+audit/t01c/next/m02-w3,9de251c66117ad8921491e3d8cbb3069dad76475,current-next,M02-W3 continuation worker,INV-024 cross-module and AUX-073 reversal notes

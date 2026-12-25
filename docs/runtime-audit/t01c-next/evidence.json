@@ -48668,6 +48668,36 @@
       "line": 55,
       "end_line": 211,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "6deed710184bc3e9a129056b5381b784546a73d7",
+      "requirement_id": "BAR-001.calculation",
+      "witness_ref": "6deed710184bc3e9a129056b5381b784546a73d7",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+      "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+      "reason": "W1 independently reviewed the fake-platform scanner route. It emits null, blank, padded and second raw values; BarcodeScannerPage returns exactly the first trimmed nonempty decoded value and closes. Accepts the page-level decoded-value normalization/one-result behavior only; it does not claim camera hardware or library symbol decoding. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 82,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "6deed710184bc3e9a129056b5381b784546a73d7",
+      "requirement_id": "BAR-001.physical_reads_writes",
+      "witness_ref": "6deed710184bc3e9a129056b5381b784546a73d7",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+      "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+      "reason": "W1 independently reviewed the fake MobileScannerPlatform stream-to-route result. The widget observes exactly the first trimmed nonempty decoded value from null/blank/padded/second-value capture input; the source handler returns the result to its caller and has no persistence write in this bounded path. Accepts only this read-only platform abstraction to route output. Real camera hardware, symbol decoding, and parent product-editor behavior remain outside scope. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 82,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84024,6 +84054,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 55,
         "end_line": 211,
+        "execution": "NOT_RUN"
+      }
+    },
+    "BAR-001.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "W1 independently reviewed the fake-platform scanner route. It emits null, blank, padded and second raw values; BarcodeScannerPage returns exactly the first trimmed nonempty decoded value and closes. Accepts the page-level decoded-value normalization/one-result behavior only; it does not claim camera hardware or library symbol decoding. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "6deed710184bc3e9a129056b5381b784546a73d7",
+        "requirement_id": "BAR-001.calculation",
+        "witness_ref": "6deed710184bc3e9a129056b5381b784546a73d7",
+        "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+        "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+        "reason": "W1 independently reviewed the fake-platform scanner route. It emits null, blank, padded and second raw values; BarcodeScannerPage returns exactly the first trimmed nonempty decoded value and closes. Accepts the page-level decoded-value normalization/one-result behavior only; it does not claim camera hardware or library symbol decoding. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 82,
+        "execution": "NOT_RUN"
+      }
+    },
+    "BAR-001.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "W1 independently reviewed the fake MobileScannerPlatform stream-to-route result. The widget observes exactly the first trimmed nonempty decoded value from null/blank/padded/second-value capture input; the source handler returns the result to its caller and has no persistence write in this bounded path. Accepts only this read-only platform abstraction to route output. Real camera hardware, symbol decoding, and parent product-editor behavior remain outside scope. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "6deed710184bc3e9a129056b5381b784546a73d7",
+        "requirement_id": "BAR-001.physical_reads_writes",
+        "witness_ref": "6deed710184bc3e9a129056b5381b784546a73d7",
+        "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+        "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+        "reason": "W1 independently reviewed the fake MobileScannerPlatform stream-to-route result. The widget observes exactly the first trimmed nonempty decoded value from null/blank/padded/second-value capture input; the source handler returns the result to its caller and has no persistence write in this bounded path. Accepts only this read-only platform abstraction to route output. Real camera hardware, symbol decoding, and parent product-editor behavior remain outside scope. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 82,
         "execution": "NOT_RUN"
       }
     }
