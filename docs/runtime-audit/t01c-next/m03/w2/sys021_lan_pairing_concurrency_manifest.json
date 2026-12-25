@@ -18,5 +18,10 @@
       "verification_logic": "The unrun widget candidate invokes the SettingsPage LAN pairing callback twice before yielding to Host startup and instruments the persisted expiry write count. Static source review shows the callback does not enter the shared busy wrapper; no runtime duplication or serialization conclusion is made while execution is NOT_RUN.",
       "execution": "NOT_RUN"
     }
-  ]
+  ],
+  "review": {
+    "disposition": "REJECTED_OPEN",
+    "reviewer": "M03-W2 resumption static review",
+    "reason": "The test directly invokes the callback twice, bypassing the UI onPressed busy guard. _handleLanPairingButton does not set _busy or call _run, and the statically visible _generateLanToken path starts two asynchronous createPairingCode flows without a single-flight guard. The single expiry-write assertion is unsupported by this code path. Keep SYS-021.concurrency MISSING; execution remains NOT_RUN."
+  }
 }
