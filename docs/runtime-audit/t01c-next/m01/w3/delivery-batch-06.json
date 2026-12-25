@@ -4,27 +4,13 @@
   "base_commit": "93682c17",
   "scope": "M01-W3 cash receipt permission, calculation, retry and concurrent dispatch",
   "bundle_summary": {
-    "keys": 5,
-    "review_candidates": 3,
+    "keys": 2,
+    "review_candidates": 2,
     "open_no_exact_witness": 2,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
   "requirements": [
-    {
-      "requirement_id": "CSH-012.permissions",
-      "axis": "permissions",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
-        "selector": "AUD-T01C-M01-W3-CSH012-PERMISSIONS",
-        "line": 113
-      },
-      "verification_logic": "A customer viewer without ledger permission sees no supplier/customer account ledger action; the authorized receipt operator sees the ledger path and can open the receipt print action.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
     {
       "requirement_id": "CSH-012.retry_idempotency",
       "axis": "retry_idempotency",
@@ -37,7 +23,8 @@
       "verification_logic": "Print the same receipt again after completion and verify the persisted receipt count and amount remain one voucher totaling 7.50.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart#L116"
     },
     {
       "requirement_id": "CSH-012.concurrency",
@@ -51,7 +38,8 @@
       "verification_logic": "Hold the external receipt print callback and dispatch another print intent; both calls eventually return artifacts without creating another receipt voucher.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart#L117"
     }
   ],
   "open_requirements": [

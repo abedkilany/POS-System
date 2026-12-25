@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "404ded27",
+  "scope": "M01-W3 supplier subledger permission gate",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-005.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP005-PERMISSIONS",
+        "line": 50
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_subledger_test.dart#L50",
+      "verification_logic": "A customer-only viewer is denied access to accounting data; after switching to an accounting viewer, the supplier subledger page loads and exposes the target supplier row.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

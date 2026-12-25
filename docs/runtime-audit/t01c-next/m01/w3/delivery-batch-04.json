@@ -4,8 +4,8 @@
   "base_commit": "0c7841b0",
   "scope": "M01-W3 customer receivables report from persisted credit and settled customer scenarios",
   "bundle_summary": {
-    "keys": 8,
-    "review_candidates": 4,
+    "keys": 2,
+    "review_candidates": 2,
     "open_no_exact_witness": 4,
     "acceptance_claimed": false
   },
@@ -23,35 +23,8 @@
       "verification_logic": "Authorize the unpaid customer report action for seeded customer receivable state and observe a generated PDF artifact.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "CUS-008.permissions",
-      "axis": "permissions",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
-        "selector": "AUD-T01C-M01-W3-CUS008-PERMISSIONS",
-        "line": 92
-      },
-      "verification_logic": "A user with customer-view permission but without ledger-view permission sees no print action and triggers no printing dispatch; granting ledger-view permission enables the report action.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "CUS-008.concurrency",
-      "axis": "concurrency",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
-        "selector": "AUD-T01C-M01-W3-CUS008-CONCURRENCY",
-        "line": 96
-      },
-      "verification_logic": "Hold one report build at the printing platform and issue another print intent; the pending action does not begin a second build, then repeated dispatches complete without application exceptions.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart#L90"
     },
     {
       "requirement_id": "CUS-008.retry_idempotency",
@@ -65,7 +38,8 @@
       "verification_logic": "Repeated print intent after a completed build starts a subsequent external print while the persisted customer receivable state remains unchanged.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart#L97"
     }
   ],
   "open_requirements": [

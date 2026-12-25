@@ -4,9 +4,9 @@
   "base_commit": "0aab60b1",
   "scope": "M01-W3 expense category and type lifecycle axes",
   "bundle_summary": {
-    "keys": 16,
-    "review_candidates": 16,
-    "open_no_exact_witness": 0,
+    "keys": 6,
+    "review_candidates": 6,
+    "open_no_exact_witness": 3,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
@@ -23,7 +23,8 @@
       "verification_logic": "Add an expense category through the owner page, then verify it appears in the saved catalog.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L61"
     },
     {
       "requirement_id": "EXP-012.invalid_boundary",
@@ -37,7 +38,8 @@
       "verification_logic": "Submit an empty category name and a duplicate Office category; the UI rejects empty input and durable catalog state retains one Office entry.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L62"
     },
     {
       "requirement_id": "EXP-012.permissions",
@@ -51,7 +53,8 @@
       "verification_logic": "A view-only actor cannot start expense management; a manager actor can open the category workflow.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L63"
     },
     {
       "requirement_id": "EXP-012.physical_reads_writes",
@@ -65,7 +68,8 @@
       "verification_logic": "Read the catalog setting and referenced expense row after the UI mutation; verify the saved category and expense survive.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L64"
     },
     {
       "requirement_id": "EXP-012.retry_idempotency",
@@ -79,7 +83,8 @@
       "verification_logic": "Repeatedly add the already-existing Office name and assert the durable catalog still contains one Office category.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L65"
     },
     {
       "requirement_id": "EXP-012.cross_module",
@@ -93,147 +98,28 @@
       "verification_logic": "Archive a category referenced by an expense and assert the expense remains linked to the same category in SQLite.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L64"
+    }
+  ],
+  "open_requirements": [
+    {
+      "requirement_id": "EXP-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "reason": "Existing category manager witness does not overlap concurrent owner operations."
     },
     {
-      "requirement_id": "EXP-015.normal",
-      "axis": "normal",
+      "requirement_id": "EXP-012.failure_atomicity",
+      "axis": "failure_atomicity",
       "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP015-NORMAL",
-        "line": 56
-      },
-      "verification_logic": "Remove the unused Other category and archive used Office through the expense manager UI.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "reason": "No injected commit-stage failure is observed in the category owner witness."
     },
     {
-      "requirement_id": "EXP-015.invalid_boundary",
-      "axis": "invalid_boundary",
+      "requirement_id": "EXP-012.restart",
+      "axis": "restart",
       "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP015-INVALID-BOUNDARY",
-        "line": 57
-      },
-      "verification_logic": "An empty category name is rejected and deleting a category with an expense reference archives it rather than removing the reference.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-015.permissions",
-      "axis": "permissions",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP015-PERMISSIONS",
-        "line": 58
-      },
-      "verification_logic": "A view-only actor cannot start expense management; manager role exposes the category action.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-015.physical_reads_writes",
-      "axis": "physical_reads_writes",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP015-PHYSICAL-READS-WRITES",
-        "line": 59
-      },
-      "verification_logic": "Read the updated catalog preference and referenced expense row directly after management operations.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-015.cross_module",
-      "axis": "cross_module",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP015-CROSS-MODULE",
-        "line": 60
-      },
-      "verification_logic": "Verify expense row remains categorized as Office after the category is archived.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-018.normal",
-      "axis": "normal",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP018-NORMAL",
-        "line": 182
-      },
-      "verification_logic": "Remove the unused Gas type and archive the Water type referenced by a saved expense.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-018.invalid_boundary",
-      "axis": "invalid_boundary",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP018-INVALID-BOUNDARY",
-        "line": 183
-      },
-      "verification_logic": "Adding duplicate Water type does not create another Water entry; deleting a used type archives it.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-018.permissions",
-      "axis": "permissions",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP018-PERMISSIONS",
-        "line": 184
-      },
-      "verification_logic": "A view-only actor cannot start expense management; manager role exposes expense type management.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-018.physical_reads_writes",
-      "axis": "physical_reads_writes",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP018-PHYSICAL-READS-WRITES",
-        "line": 185
-      },
-      "verification_logic": "Read the persisted type catalog and referenced expense row after type changes.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-018.cross_module",
-      "axis": "cross_module",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP018-CROSS-MODULE",
-        "line": 186
-      },
-      "verification_logic": "The saved expense still references Water/Utilities after that type is archived.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
+      "reason": "The category owner witness does not close and reopen the SQLite file before asserting catalog state."
     }
   ]
 }

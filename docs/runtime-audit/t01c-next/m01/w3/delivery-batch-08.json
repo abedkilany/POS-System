@@ -4,98 +4,13 @@
   "base_commit": "7707038f",
   "scope": "M01-W3 snapshot logo compaction boundaries and persisted asset preservation",
   "bundle_summary": {
-    "keys": 7,
-    "review_candidates": 6,
+    "keys": 0,
+    "review_candidates": 0,
     "open_no_exact_witness": 1,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
-  "requirements": [
-    {
-      "requirement_id": "AUX-062.invalid_boundary",
-      "axis": "invalid_boundary",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
-        "selector": "AUD-T01C-M01-W3-AUX062-INVALID_BOUNDARY",
-        "line": 70
-      },
-      "verification_logic": "Seed malformed historical snapshot JSON and verify the fresh store initialization leaves the exact malformed snapshot bytes intact.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN. This test reinitializes AppStore over the open database and does not prove process/database restart.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-062.physical_reads_writes",
-      "axis": "physical_reads_writes",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
-        "selector": "AUD-T01C-M01-W3-AUX062-PHYSICAL_READS_WRITES",
-        "line": 71
-      },
-      "verification_logic": "Read the sales posted_snapshot_json and store_profile_v5 settings directly from SQLite before/after the compaction and verify the transformed row and preserved base64 asset.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN. This test reinitializes AppStore over the open database and does not prove process/database restart.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-062.cross_module",
-      "axis": "cross_module",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
-        "selector": "AUD-T01C-M01-W3-AUX062-CROSS_MODULE",
-        "line": 72
-      },
-      "verification_logic": "Compact a posted sale snapshot containing a historical store logo and verify the sale now references a logo asset retained in the store profile.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN. This test reinitializes AppStore over the open database and does not prove process/database restart.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-062.retry_idempotency",
-      "axis": "retry_idempotency",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
-        "selector": "AUD-T01C-M01-W3-AUX062-RETRY_IDEMPOTENCY",
-        "line": 73
-      },
-      "verification_logic": "Initialize a fresh AppStore a second time and verify the compacted snapshot and historical asset are byte-for-byte stable.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN. This test reinitializes AppStore over the open database and does not prove process/database restart.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-062.concurrency",
-      "axis": "concurrency",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
-        "selector": "AUD-T01C-M01-W3-AUX062-CONCURRENCY",
-        "line": 74
-      },
-      "verification_logic": "Initialize two fresh AppStore instances concurrently over the same store and verify a single consistent compacted snapshot and retained logo.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN. This test reinitializes AppStore over the open database and does not prove process/database restart.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-062.failure_atomicity",
-      "axis": "failure_atomicity",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
-        "selector": "AUD-T01C-M01-W3-AUX062-FAILURE_ATOMICITY",
-        "line": 75
-      },
-      "verification_logic": "Install an SQLite trigger that aborts the snapshot update and verify both the historical sale snapshot and store profile remain unchanged.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN. This test reinitializes AppStore over the open database and does not prove process/database restart.",
-      "execution": "NOT_RUN"
-    }
-  ],
+  "requirements": [],
   "open_requirements": [
     {
       "requirement_id": "AUX-062.restart",

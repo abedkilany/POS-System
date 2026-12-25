@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "404ded27",
+  "scope": "M01-W3 overlapping accounting mutations and durable accounting sync capture",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 1,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-060.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_capture_concurrency_test.dart",
+        "selector": "AUD-T01C-M01-W3-AUX060-CONCURRENCY",
+        "line": 14
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_accounting_mutation_capture_concurrency_test.dart#L14",
+      "verification_logic": "Create two cash locations concurrently with the accounting mutation listener connected to recordPhase8AccountingMutationForSync. Independently read both durable SQLite cash location rows and verify both IDs appear in the resulting persisted cash_accounting_delta collections after overlapping capture calls settle.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": [
+    {
+      "requirement_id": "AUX-060.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "reason": "The concurrency witness does not inject a failure into queue or cursor persistence and cannot establish atomicity at that boundary."
+    }
+  ]
+}
