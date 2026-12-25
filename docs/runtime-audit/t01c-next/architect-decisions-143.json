@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-015.permissions",
+      "manager": "M02",
+      "manager_head": "953626afd7f99e8aa65b5fe951f858081313aecb",
+      "witness_revision": "953626afd7f99e8aa65b5fe951f858081313aecb",
+      "test_path": "test/runtime_audit_t01c_m02_w3_cost_repair_permissions_test.dart",
+      "line": 28,
+      "end_line": 62,
+      "selector": "AUD-T01C-M02-W3-AUX-015-P-01 maintenance viewer cannot start product cost repair",
+      "reason": "The test seeds a stock-tracked product so the repair action is applicable, then renders MaintenancePage with maintenanceView but without maintenanceManage and asserts the repair-specific button is disabled. Source lines 725–731 gate the action on canManageMaintenance; static acceptance only, execution remains NOT_RUN."
+    }
+  ]
+}
