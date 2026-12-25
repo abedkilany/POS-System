@@ -2392,6 +2392,20 @@
         "lib/data/app_store_access_auth.dart:149-165",
         "test/runtime_audit_t01c_m02_w3_suspension_restart_test.dart"
       ]
+    },
+    {
+      "requirement_id": "SEC-014.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w3_suspension_restart_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-014-IO-01 suspension and identity settings have matching SQLite rows and compatibility mirrors across reopen",
+      "status": "CANDIDATE_NOT_RUN",
+      "execution": "NOT_RUN",
+      "reason": "Directly reads settings and local_key_values for client identity and the three suspension keys before/after fresh AppStore reopen and after clearSuspendedByHost. This witnesses bounded local durable state reads/writes only; it does not observe the transport I/O performed by LoginGate _checkSuspensionStatus.",
+      "source_references": [
+        "lib/core/sync_unified/sync_device_state.dart:732-761",
+        "lib/core/services/local_database_service_impl_03.dart:108-117",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:822-835",
+        "test/runtime_audit_t01c_m02_w3_suspension_restart_test.dart"
+      ]
     }
   ]
 }
