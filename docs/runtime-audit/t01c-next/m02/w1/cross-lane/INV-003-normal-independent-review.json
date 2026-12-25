@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_commit": "edf070d7c3f34af47dab18433d07e2253ef35af3",
+  "requirement": "INV-003.normal",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart:11-44",
+    "lib/data/app_store_pricing_costing_policy.dart:486-580",
+    "lib/data/app_store_persistence_sync_core.dart:369-378"
+  ],
+  "review": "The candidate calls the public setter for FIFO, asserts the active in-memory method, then directly checks exactly one open FIFO costing_method_history row and verifies the same transition in the exported full_store snapshot. The source persists the transition history and selected method in the authoritative SQLite branch and then reloads owner caches.",
+  "scope_limit": "The fixture is the Phase 5 SQLite testing store. The owner explicitly rejects non-Batch methods when neither in-memory nor SQLite testing mode is active (pricing policy:489-494), so this candidate does not show production-mode availability of FIFO or the production Batch setter path. It also does not reopen the database. The witness is a valid successful test-store transition with durable and snapshot postimages, but should not imply production availability or restart survival.",
+  "recommendation": "Retain PARTIAL / NOT_RUN. Candidate assertions are behaviorally scoped and adequate for the SQLite test-store transition; production-mode normal behavior and restart remain outside the evidence."
+}
