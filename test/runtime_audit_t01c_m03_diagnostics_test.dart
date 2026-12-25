@@ -216,6 +216,53 @@ void main() {
     expect(output.existsSync(), isTrue);
   });
 
+  testWidgets('M03 all diagnostics export remains after app fixture reopen',
+      (tester) async {
+    final directory = Directory.systemTemp.createTempSync('m03-all-diagnostics-restart-');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final databaseFile = File('${directory.path}/app.sqlite');
+    final output = File('${directory.path}/all.json');
+    var fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    addTearDown(() => fixture.close());
+    await _writeTechnical(
+      fixture,
+      id: 'm03-all-restart-export-row',
+      message: 'all diagnostics restart witness',
+      time: DateTime.utc(2026, 8, 5, 12),
+    );
+    await _writeAudit('m03-all-restart-audit', 'all diagnostics audit witness');
+    final tr = await _openPage(tester, fixture);
+    final exported = await _download(
+      tester,
+      tr.text('download_all_data'),
+      output,
+    ) as Map<String, dynamic>;
+    expect(
+      (exported['technicalLogs'] as List<dynamic>)
+          .map((row) => row['id']),
+      contains('m03-all-restart-export-row'),
+    );
+    expect(
+      (exported['auditLogs'] as List<dynamic>)
+          .map((row) => row['entityId']),
+      contains('m03-all-restart-audit'),
+    );
+    expect(exported['summary'], isA<Map<String, dynamic>>());
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await fixture.close();
+    fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    await _openPage(tester, fixture);
+
+    expect(jsonDecode(output.readAsStringSync()), exported);
+    expect(output.existsSync(), isTrue);
+  });
+
   testWidgets('M03 log cleanup and clear persist their technical scope and retain business audit rows',
       (tester) async {
     final fixture = await m03OpenWidgetFixture(tester);
