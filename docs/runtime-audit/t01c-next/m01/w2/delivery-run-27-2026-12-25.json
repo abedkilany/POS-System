@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "677e698f",
+  "scope": "Purchase receipt reversal restores linked journal history",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-004.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "full purchase return reverses payable, stock, and replay once",
+        "line": 2483
+      },
+      "source_reference": "lib/data/app_store_purchases_create.dart:4-140; lib/data/app_store_purchases_reversal.dart:4-198; lib/core/services/accounting_service_journal_reversals.dart:330-540",
+      "verification_logic": "Creates and receives the fixture purchase, returns it, and reads the original posted purchase journal and its linked reversal through SQLite. It asserts the original is reversed, the reversal is posted, and every journal line keeps its account while swapping debit and credit. The existing witness also checks stock and supplier-ledger return amounts.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; linked journal reversal, stock, and supplier ledger effects remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

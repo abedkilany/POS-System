@@ -2507,6 +2507,48 @@ void main() {
     expect(returned!.status, 'Returned');
     expect(returned.reversalApplied, isTrue);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    final originalJournal = await SqliteMigrationManager.database!.customSelect(
+      "SELECT id, status FROM journal_entries "
+      "WHERE reference_type = 'purchase' AND reference_id = ? AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    expect(originalJournal.read<String>('status'), 'reversed');
+    final reversalJournal = await SqliteMigrationManager.database!.customSelect(
+      "SELECT id FROM journal_entries WHERE reversed_entry_id = ? "
+      "AND status = 'posted' AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(originalJournal.read<String>('id')),
+      ],
+    ).getSingle();
+    final originalJournalLines = await SqliteMigrationManager.database!.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines '
+      'WHERE entry_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[
+        Variable<String>(originalJournal.read<String>('id')),
+      ],
+    ).get();
+    final reversalJournalLines = await SqliteMigrationManager.database!.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines '
+      'WHERE entry_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[
+        Variable<String>(reversalJournal.read<String>('id')),
+      ],
+    ).get();
+    expect(reversalJournalLines, hasLength(originalJournalLines.length));
+    for (var index = 0; index < originalJournalLines.length; index++) {
+      expect(
+        reversalJournalLines[index].read<String>('account_id'),
+        originalJournalLines[index].read<String>('account_id'),
+      );
+      expect(
+        reversalJournalLines[index].read<double>('debit'),
+        originalJournalLines[index].read<double>('credit'),
+      );
+      expect(
+        reversalJournalLines[index].read<double>('credit'),
+        originalJournalLines[index].read<double>('debit'),
+      );
+    }
     final supplierRows = await SqliteMigrationManager.database!.customSelect(
       "SELECT debit, credit FROM account_transactions WHERE account_type = 'supplier' AND account_id = ? AND reference_id = ? AND transaction_type = 'purchaseReturn' AND deleted_at = ''",
       variables: <Variable<Object>>[

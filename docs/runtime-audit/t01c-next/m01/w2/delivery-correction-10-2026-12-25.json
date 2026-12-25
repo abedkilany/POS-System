@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_branch_head": "02b0fa61",
+  "architect_decisions": [210, 213, 215, 216],
+  "correction_type": "architect_acceptance_reconciliation",
+  "execution": "NOT_RUN",
+  "note": "The architect accepted these candidates statically; no runtime execution is claimed.",
+  "accepted_not_run": [
+    {
+      "requirement_id": "PUR-004.invalid_boundary",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase creation rejects a zero-quantity line without writes",
+      "source_delivery": "delivery-run-23-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-004.permissions",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase creation stays unavailable without manage permission",
+      "source_delivery": "delivery-run-26-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-007.invalid_boundary",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase return rejects quantity beyond source without writes",
+      "source_delivery": "delivery-run-24-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-007.concurrency",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: concurrent partial returns cannot exceed source invoice quantity",
+      "source_delivery": "delivery-run-25-2026-12-25.json"
+    }
+  ]
+}
