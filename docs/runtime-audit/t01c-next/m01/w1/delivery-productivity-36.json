@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "a105ddb4d9d53815130c6a2587195af96fd8e903",
+  "scope": "One current-ledger-filtered EXP-013 category-management permission witness through the Expenses page",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-013.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expenses viewer cannot open category creation controls",
+        "line": 276
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:285-300; lib/features/expenses/expenses_page_split_03.dart:220-240",
+      "verification_logic": "Apply a view-only expenses actor, open the owning Expenses page, and assert the Add Expense action is disabled, category-manager control is absent, and no category-master setting has been created.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

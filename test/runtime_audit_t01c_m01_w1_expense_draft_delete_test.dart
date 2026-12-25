@@ -243,10 +243,25 @@ void main() {
             widget.decoration?.labelText == tr.text('english_name'),
       );
       expect(englishName, findsOneWidget);
+      final catalogBeforeRejectedSave = await tester.runAsync(() =>
+          SqliteMigrationManager.database!.customSelect(
+            "SELECT value FROM settings "
+            "WHERE key = 'expense_categories_master_v1'",
+          ).get());
       await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text(tr.text('required')), findsOneWidget);
       expect(find.text('M01 W1 Audit Category'), findsNothing);
+      final catalogAfterRejectedSave = await tester.runAsync(() =>
+          SqliteMigrationManager.database!.customSelect(
+            "SELECT value FROM settings "
+            "WHERE key = 'expense_categories_master_v1'",
+          ).get());
+      expect(catalogAfterRejectedSave, isNotNull);
+      expect(
+        catalogAfterRejectedSave!.map((row) => row.data).toList(),
+        catalogBeforeRejectedSave!.map((row) => row.data).toList(),
+      );
       await tester.enterText(englishName, 'M01 W1 Audit Category');
       await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -269,6 +284,44 @@ void main() {
         isTrue,
       );
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'expenses viewer cannot open category creation controls',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await tester.runAsync(support.readyPhase5SqliteStore);
+      await _setExpenseActor(
+        store!,
+        'm01-w1-expense-category-viewer',
+        const <String>{AppPermission.expensesView},
+      );
+      await tester.pumpWidget(_wrapExpensesPage(ExpensesPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      expect(store.security.canViewExpenses, isTrue);
+      expect(store.security.canManageExpenses, isFalse);
+      final addExpense = find.widgetWithText(
+        FilledButton,
+        tr.text('add_expense'),
+      );
+      expect(addExpense, findsOneWidget);
+      expect(tester.widget<FilledButton>(addExpense).onPressed, isNull);
+      expect(
+        find.byTooltip(tr.text('manage_expense_categories')),
+        findsNothing,
+      );
+      final catalogRows = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            "SELECT value FROM settings "
+            "WHERE key = 'expense_categories_master_v1'",
+          ).get());
+      expect(catalogRows, isNotNull);
+      expect(catalogRows, isEmpty);
     },
   );
 }
