@@ -71,6 +71,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
       "reason": "Creates an unreferenced product, deletes it through the catalog owner, and checks absence from the active in-memory catalog, the durable product deletion marker, and the matching product delete sync event. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-005.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert",
+      "reason": "Attempts to create a category whose name differs only by case, surrounding whitespace, and repeated internal whitespace, then checks the duplicate is absent in memory and that SQLite row and sync-event cardinality did not change. Candidate execution remains NOT_RUN."
     }
   ]
 }

@@ -98,4 +98,60 @@ void main() {
       expect(productRow.read<String>('brand'), 'M02 Updated Brand');
     },
   );
+
+  test(
+    'AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateCategory(
+        CatalogItem(
+          id: 'm02-w3-category-duplicate-owner',
+          nameEn: 'M02 Duplicate Category',
+          nameAr: 'مكرر',
+        ),
+      );
+      final db = SqliteMigrationManager.database!;
+      final before = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM catalog_categories "
+        "WHERE lower(trim(name_en)) = lower(trim(?)) AND deleted_at = ?",
+        variables: <Variable<Object>>[
+          const Variable<String>('m02 duplicate category'),
+          const Variable<String>(''),
+        ],
+      ).getSingle();
+
+      await expectLater(
+        store.catalog.addOrUpdateCategory(
+          CatalogItem(
+            id: 'm02-w3-category-duplicate-rejected',
+            nameEn: ' m02   duplicate category ',
+            nameAr: '',
+          ),
+        ),
+        throwsArgumentError,
+      );
+
+      expect(
+        store.catalog.categories.any(
+          (item) => item.id == 'm02-w3-category-duplicate-rejected',
+        ),
+        isFalse,
+      );
+      final after = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM catalog_categories "
+        "WHERE lower(trim(name_en)) = lower(trim(?)) AND deleted_at = ?",
+        variables: <Variable<Object>>[
+          const Variable<String>('m02 duplicate category'),
+          const Variable<String>(''),
+        ],
+      ).getSingle();
+      expect(after.read<int>('n'), before.read<int>('n'));
+      final rejectedEventCount = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'category' "
+        "AND entity_id = 'm02-w3-category-duplicate-rejected'",
+      ).getSingle();
+      expect(rejectedEventCount.read<int>('n'), 0);
+    },
+  );
 }
