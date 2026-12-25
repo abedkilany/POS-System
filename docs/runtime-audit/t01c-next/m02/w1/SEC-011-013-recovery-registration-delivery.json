@@ -22,7 +22,7 @@
         "lib/data/app_store_access_auth.dart:336-370",
         "lib/data/app_store_access_auth.dart:378-408"
       ],
-      "verification_logic": "Replays the same valid store/branch/username/password recovery intent, independently reads app_users and app_identity_v1 from SQLite, and checks that exactly one owner row remains under the same ID, durable identity matches the requested store and branch, the session remains inactive, and the password still authenticates. The method generates a fresh salted hash and updatedAt on replay; the test checks effective credential and identity cardinality rather than byte-for-byte hash equality.",
+      "verification_logic": "Replays the same valid store/branch/username/password recovery intent, independently reads app_users, app_identity_v1, active_user_v1, and store_profile_v5 from SQLite, and checks that exactly one owner row remains under the same ID, identity and profile match the requested values, the active-user key stays empty, and the password still authenticates. The method generates a fresh salted hash and updatedAt on replay; the test checks effective credential and identity cardinality rather than byte-for-byte hash equality.",
       "proposed_status": "REVIEW_FOR_STATIC_ACCEPTANCE",
       "blocker": "Candidate is NOT_RUN. Independent review must decide whether the stable username/store/branch key and asserted durable cardinality/effective credential cover the indexed retry contract despite updatedAt and salted-hash changes.",
       "execution": "NOT_RUN"
