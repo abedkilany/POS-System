@@ -53,6 +53,17 @@ Future<M03Fixture> _openDatabaseFixture() async {
   return fixture;
 }
 
+Future<M03Fixture> _openFileDatabaseFixture(File file) async {
+  final fixture = await M03Fixture.open(file: file);
+  await fixture.database.customStatement(
+    'CREATE TABLE m03_database_fixture (id INTEGER PRIMARY KEY, label TEXT NOT NULL)',
+  );
+  await fixture.database.customStatement(
+    "INSERT INTO m03_database_fixture VALUES (1, 'M03 oak'), (2, 'M03 cedar')",
+  );
+  return fixture;
+}
+
 void main() {
   testWidgets('M03 read-only SQL returns the selected durable row and exports that result',
       (tester) async {
@@ -128,6 +139,87 @@ void main() {
       {'id': 1, 'label': 'M03 oak'},
       {'id': 2, 'label': 'M03 cedar'},
     ]);
+  });
+
+  testWidgets('M03 SQL result export remains readable after a fresh app store reopen',
+      (tester) async {
+    m03UseWideView(tester);
+    final directory = Directory.systemTemp.createTempSync('m03-sql-restart-');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final databaseFile = File('${directory.path}/store.sqlite');
+    final fixture = (await tester
+        .runAsync(() => _openFileDatabaseFixture(databaseFile)))!;
+    final output = File('${directory.path}/query.json');
+    final picker = M03SavePicker(output.path);
+    m03UsePicker(picker);
+    await tester.pumpWidget(_databaseApp(fixture));
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(DatabasePage)));
+    await _unlock(tester, tr);
+    await _enterEditor(tester, tr);
+    expect(
+      await tester.runAsync(() => fixture.store.security.authorizeSensitiveAction(
+        action: SensitiveAction.rolesManage,
+        password: M03Fixture.ownerPassword,
+      )),
+      isTrue,
+    );
+    await fixture.store.security.addOrUpdateRole(const UserRole(
+      id: 'm03-sql-restart-reader',
+      name: 'M03 SQL restart reader',
+      permissions: {AppPermission.databaseView},
+    ));
+    await fixture.store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'm03-sql-restart-reader',
+        fullName: 'M03 SQL restart reader',
+        username: 'm03-sql-restart-reader',
+        passwordHash: '',
+        roleId: 'm03-sql-restart-reader',
+      ),
+      currentRole: 'm03-sql-restart-reader',
+      permissions: {AppPermission.databaseView},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(_databaseApp(fixture));
+    await tester.pumpAndSettle();
+    await _enterSql(
+      tester,
+      tr,
+      'SELECT id, label FROM m03_database_fixture WHERE id = 2',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('run_query')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(tr.text('export_sql_result')));
+    await tester.pumpAndSettle();
+    final jsonAction = find.widgetWithText(InkWell, 'JSON');
+    await tester.runAsync(() async {
+      await tester.tap(jsonAction);
+      await m03ReadWrittenJson(output);
+    });
+    await tester.pumpAndSettle();
+    expect(output.existsSync(), isTrue);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(fixture.close);
+    final reopened =
+        (await tester.runAsync(() => M03Fixture.open(file: databaseFile)))!;
+    final exportedRows =
+        jsonDecode(await output.readAsString()) as List<dynamic>;
+    expect(exportedRows, [
+      {'id': 2, 'label': 'M03 cedar'},
+    ]);
+    expect(
+      (await reopened.database.customSelect(
+        'SELECT id, label FROM m03_database_fixture ORDER BY id',
+      ).get())
+          .map((row) => row.data),
+      [
+        {'id': 1, 'label': 'M03 oak'},
+        {'id': 2, 'label': 'M03 cedar'},
+      ],
+    );
+    await tester.runAsync(reopened.close);
   });
 
   testWidgets('M03 database route denies a session without database grants',

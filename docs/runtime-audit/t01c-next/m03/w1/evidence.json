@@ -503,6 +503,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.dart",
       "selector": "LAN Host revocation triggers an isolated client reset and ACK",
       "reason": "Drives the isolated Host revocation response through the LAN pull, checks the exact device-wipe ACK payload sent to the Host, and checks the receiving client reset result and role/mode/identity outcome. Candidate is limited to Host response → client recovery → ACK boundary; no M01/M02 work claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-010.restart",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "selector": "M03 SQL result export remains readable after a fresh app store reopen",
+      "reason": "Exports a selected SQL result to a chosen JSON file from a file-backed database fixture, closes the DatabasePage/AppStore/database, reopens the same SQLite file through a fresh M03Fixture/AppStore, then independently reads the exported artifact and confirms its exact rows plus the durable source table. Candidate only; execution remains NOT_RUN."
     }
   ]
 }
