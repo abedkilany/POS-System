@@ -8,6 +8,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/purchases/purchases_page.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/customer.dart';
@@ -977,6 +978,99 @@ void main() {
         tester.element(find.byType(SalesPage)),
       ).text('no_access_sales_data')), findsNothing);
       expect(snapshot['documentId'], sale.id);
+      expect(snapshot['legacyBackfill'], isTrue);
+      expect((snapshot['totals'] as Map)['grandTotal'], 8);
+    },
+  );
+
+  testWidgets(
+    'AUX-068.permissions read-only purchase access permits load-time snapshot backfill',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      const supplierId = 'm01-w1-purchase-snapshot-viewer-supplier';
+      const productId = 'm01-w1-purchase-snapshot-viewer-product';
+      await store.commerce.addOrUpdateSupplier(
+        const Supplier(
+          id: supplierId,
+          name: 'M01 W1 Purchase Snapshot Viewer Supplier',
+          phone: '',
+          address: '',
+          notes: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-PURCHASE-SNAPSHOT-VIEWER',
+          name: 'M01 W1 Purchase Snapshot Viewer Product',
+          stock: 0,
+          price: 8,
+          cost: 3,
+        ),
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: supplierId,
+        supplierName: 'M01 W1 Purchase Snapshot Viewer Supplier',
+        receiveNow: true,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 Purchase Snapshot Viewer Product',
+            quantity: 1,
+            unitCost: 8,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      await db.customUpdate(
+        "UPDATE purchases SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      );
+      const viewerId = 'm01-w1-purchase-snapshot-viewer';
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: viewerId,
+          fullName: 'M01 W1 Purchase Snapshot Viewer',
+          username: viewerId,
+          passwordHash: '',
+          roleId: 'm01-w1-purchase-snapshot-viewer-role',
+          extraPermissions: <String>{AppPermission.purchasesView},
+        ),
+        currentRole: 'M01 W1 Purchase Snapshot Viewer',
+        permissions: const <String>{AppPermission.purchasesView},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: PurchasesPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await store.commerce.ensurePurchasesLoaded();
+
+      final persisted = await db.customSelect(
+        'SELECT posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      final snapshot = jsonDecode(
+        persisted.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      expect(store.security.canViewPurchases, isTrue);
+      expect(store.security.canManagePurchases, isFalse);
+      expect(snapshot['documentId'], purchase.id);
+      expect(snapshot['documentType'], 'purchase_invoice');
       expect(snapshot['legacyBackfill'], isTrue);
       expect((snapshot['totals'] as Map)['grandTotal'], 8);
     },

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "a59d40c6",
+  "scope": "AUX-068 read-only permissions across sales and purchase backfill loads",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-068.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witnesses": [
+        {
+          "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+          "selector": "AUX-068.permissions read-only sales access permits load-time snapshot backfill"
+        },
+        {
+          "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+          "selector": "AUX-068.permissions read-only purchase access permits load-time snapshot backfill"
+        }
+      ],
+      "proposed_status": "REVIEW_CANDIDATE",
+      "verification_logic": "For each owning page route, a user receives its view grant without the management/create grant. The test loads the page, completes the public sales or purchase data-load operation, and directly checks the durable snapshot's document identity, type where applicable, backfill marker, and fixture-derived total. Prior no-access coverage remains in delivery-resume-05.json.",
+      "blocker": "These cases characterize the read-only allowed side of the permission boundary and remain NOT_RUN. No application code changed and no acceptance is claimed.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
