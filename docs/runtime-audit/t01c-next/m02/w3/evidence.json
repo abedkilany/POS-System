@@ -1664,6 +1664,19 @@
         "lib/core/services/print_service.dart:61-115",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-141.md"
       ]
+    },
+    {
+      "requirement_id": "INV-025.concurrency",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent source review confirms the warehouse Print icon is enabled once stock rows are loaded and `_printWarehouseInventory` awaits the PDF service without a local in-flight guard. The print service delegates to static platform directPrintPdf/layoutPdf and exposes no job identity or completion receipt to the page. Two taps may overlap, but no source or test establishes whether the platform serializes, duplicates, or rejects jobs; existing coverage builds bytes only. Retain PARTIAL / NOT_RUN pending an injectable print adapter and overlap/result oracle.",
+      "source_references": [
+        "lib/features/inventory/inventory_page_split_03.dart:125-143",
+        "lib/features/inventory/inventory_page_split_03.dart:190-207",
+        "lib/core/services/warehouse_inventory_pdf_service.dart:74-104",
+        "lib/core/services/print_service.dart:61-115",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-142.md"
+      ]
     }
   ],
   "candidates": [
