@@ -497,6 +497,12 @@
       "test_path": "test/runtime_audit_w12_printing_test.dart",
       "selector": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
       "reason": "The widget candidate checks the Print warehouse inventory action is visible for a user granted inventoryView and inventoryWarehousesManage, then absent for an inventoryView-only restricted user. It does not invoke the print callback or assert platform acceptance. Candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
+    },
+    {
+      "requirement_id": "INV-003.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
+      "selector": "M02 costing method transition is independently visible in SQLite and exported full_store snapshot",
+      "reason": "Calls the public costing-method setter for FIFO, checks the active in-memory method changed, directly reads the single open FIFO history row, and verifies the full_store snapshot contains the same transition. The SQLite test-store normal path remains PARTIAL/NOT_RUN pending independent review; it does not show production availability because Phase 4 locks production to Batch."
     }
   ]
 }
