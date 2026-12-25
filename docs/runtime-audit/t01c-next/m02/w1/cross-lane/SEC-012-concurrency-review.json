@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SEC-012.concurrency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/account/store_account_dashboard_page.dart:60-111",
+    "lib/core/services/account_auth_service.dart:487-509",
+    "test/runtime_audit_w16_security_accounts_test.dart:1373-1464"
+  ],
+  "review": "The widget candidate holds a mocked password-change response pending, taps Save once, verifies exactly one request and disabled button, taps again, and verifies the request count remains one before completing the response. It directly witnesses the single dialog instance's in-flight duplicate-submit guard.",
+  "scope_limit": "The candidate does not observe a second widget/session or another caller of changePassword, and after response completion it asserts only one request count, not account cache, local owner row/hash, event, or durable state invariants. It therefore does not establish cross-instance/server concurrency behavior for the full remote/local credential update.",
+  "recommendation": "Retain MISSING / NOT_RUN pending a defined concurrency scope and complete remote/local postimages for the applicable overlapping callers."
+}
