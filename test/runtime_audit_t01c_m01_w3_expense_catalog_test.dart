@@ -28,18 +28,21 @@ Widget _page(AppStore store) => MaterialApp(
       home: Scaffold(body: ExpensesPage(store: store)),
     );
 
-Future<void> _setExpenseManager(AppStore store) async {
-  const permissions = <String>{AppPermission.expensesManage};
+Future<void> _setExpenseActor(AppStore store, {required bool canManage}) async {
+  final permissions = canManage
+      ? <String>{AppPermission.expensesManage}
+      : <String>{AppPermission.expensesView};
+  final id = canManage ? 'm01-w3-expense-manager' : 'm01-w3-expense-viewer';
   await store.security.applySessionUser(
-    activeUser: const AppUser(
-      id: 'm01-w3-exp015-manager',
-      fullName: 'W3 Expense Manager',
-      username: 'm01-w3-exp015-manager',
-      roleId: 'm01-w3-exp015-manager',
+    activeUser: AppUser(
+      id: id,
+      fullName: id,
+      username: id,
+      roleId: id,
       passwordHash: '',
       extraPermissions: permissions,
     ),
-    currentRole: 'W3 Expense Manager',
+    currentRole: id,
     permissions: permissions,
     rememberLogin: false,
   );
@@ -50,9 +53,11 @@ void main() {
 
   // AUD-T01C-M01-W3-EXP015-NORMAL
   // AUD-T01C-M01-W3-EXP015-INVALID_BOUNDARY
+  // AUD-T01C-M01-W3-EXP015-PERMISSIONS
   // AUD-T01C-M01-W3-EXP015-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-EXP012-NORMAL
   // AUD-T01C-M01-W3-EXP012-INVALID_BOUNDARY
+  // AUD-T01C-M01-W3-EXP012-PERMISSIONS
   // AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-EXP012-RETRY_IDEMPOTENCY
   testWidgets(
@@ -73,13 +78,21 @@ void main() {
           date: DateTime(2026, 1, 3),
           notes: 'Expense catalog archival witness',
         ));
-        await _setExpenseManager(ready);
+        await _setExpenseActor(ready, canManage: false);
         return ready;
       }))!;
 
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final addExpenseButton = find.widgetWithText(
+        FilledButton,
+        tr.text('add_expense'),
+      );
+      expect(tester.widget<FilledButton>(addExpenseButton).onPressed, isNull);
+      await tester.runAsync(() => _setExpenseActor(store, canManage: true));
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
       await tester.tap(find.text(tr.text('add_expense')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       await tester.tap(find.byTooltip(tr.text('manage_expense_categories')));
@@ -156,8 +169,8 @@ void main() {
 
   // AUD-T01C-M01-W3-EXP018-NORMAL
   // AUD-T01C-M01-W3-EXP018-INVALID_BOUNDARY
+  // AUD-T01C-M01-W3-EXP018-PERMISSIONS
   // AUD-T01C-M01-W3-EXP018-PHYSICAL_READS_WRITES
-  // AUD-T01C-M01-W3-EXP018-RETRY_IDEMPOTENCY
   testWidgets(
     'type manager removes an unused type and archives a type referenced by a saved expense',
     (tester) async {
@@ -176,13 +189,21 @@ void main() {
           date: DateTime(2026, 1, 4),
           notes: 'Expense type archival witness',
         ));
-        await _setExpenseManager(ready);
+        await _setExpenseActor(ready, canManage: false);
         return ready;
       }))!;
 
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final addExpenseButton = find.widgetWithText(
+        FilledButton,
+        tr.text('add_expense'),
+      );
+      expect(tester.widget<FilledButton>(addExpenseButton).onPressed, isNull);
+      await tester.runAsync(() => _setExpenseActor(store, canManage: true));
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
       await tester.tap(find.text(tr.text('add_expense')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final categoryField = find.byType(DropdownButtonFormField<String>).last;
