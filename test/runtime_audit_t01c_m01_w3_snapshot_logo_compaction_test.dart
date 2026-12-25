@@ -49,6 +49,20 @@ Future<void> _initializeFreshStore() async {
   }
 }
 
+Future<void> _initializeFreshStoresConcurrently() async {
+  final first = AppStore();
+  final second = AppStore();
+  try {
+    await Future.wait<void>(<Future<void>>[
+      first.initialize(hydrateHeavyData: false),
+      second.initialize(hydrateHeavyData: false),
+    ]);
+  } finally {
+    first.dispose();
+    second.dispose();
+  }
+}
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -57,6 +71,7 @@ void main() {
   // AUD-T01C-M01-W3-AUX062-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-AUX062-CROSS_MODULE
   // AUD-T01C-M01-W3-AUX062-RETRY_IDEMPOTENCY
+  // AUD-T01C-M01-W3-AUX062-CONCURRENCY
   // AUD-T01C-M01-W3-AUX062-FAILURE_ATOMICITY
   test('startup compacts snapshot logo bytes and preserves the historical asset transactionally',
       () async {
@@ -95,7 +110,7 @@ void main() {
       ],
     );
 
-    await _initializeFreshStore();
+    await _initializeFreshStoresConcurrently();
     final compacted = await _readSnapshot(sale.id);
     expect(compacted, isNot(legacy));
     final decoded = jsonDecode(compacted) as Map<String, dynamic>;
