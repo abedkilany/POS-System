@@ -83,6 +83,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-009-RI-01 repeated role delete does not duplicate durable effects",
       "reason": "Reads the exact durable role delete event payload after deleting the role and asserts its ID, name and permissions match the removed role. The repeated delete leaves the event count at one. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-009.cross_module",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role",
+      "reason": "Creates a role, assigns a user to that role through the user service, then drives role deletion and verifies the operation rejects the cross-module reference while the role remains in memory and SQLite. Candidate execution remains NOT_RUN."
     }
   ]
 }
