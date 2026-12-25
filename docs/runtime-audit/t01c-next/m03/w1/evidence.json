@@ -443,6 +443,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
       "selector": "Direct pairing code action persists the server-issued code and expiry",
       "reason": "Drives SettingsPage through the Direct pairing-code action with deterministic entitlement/create HTTP responses. It asserts the create POST and independently reads the saved DirectSyncSettings, server-issued local pairing code, and expiry from LocalDatabaseService. This is a scoped exact persisted-state witness for the Direct code action; candidate only and NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-022.cross_module",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "Drives the SettingsPage action through UnifiedSyncFactory into the Direct pairing HTTP consumer, captures the create POST with the Direct transport payload, and verifies the returned code/expiry become the local persisted pairing artifact. This is a narrowly scoped UI-to-Direct-service consumer boundary candidate; it does not assert downstream client claim or pairing completion. Execution remains NOT_RUN."
     }
   ]
 }
