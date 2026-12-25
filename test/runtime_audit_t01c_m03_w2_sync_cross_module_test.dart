@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/core/sync_unified/sync_device_state.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/sync_change.dart';
 
@@ -101,5 +102,9 @@ void main() {
         .singleWhere((item) => item.id == customerId);
     expect(customer.name, 'M03 Sync cross-module customer');
     expect(customer.phone, '5550103');
+    expect(
+      SyncDeviceStateStore.lastAppliedSequenceForTransport(identity, 'lan'),
+      1,
+    );
   });
 }
