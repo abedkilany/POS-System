@@ -180,5 +180,40 @@
     "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
     "selector": "cash materialization rerun preserves stable transaction count",
     "reason": "Two backfillLegacyCashLedger calls are launched concurrently against the same legacy receipt on one SQLite file. The witness awaits both operations, then independently reads one resulting cash_ledger_transactions row for that reference. This directly observes the concurrent materialization outcome; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "RPT-020.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+    "selector": "AUD-T01C-W07-AUX079-CALC dashboard reconciles sale revenue and margin",
+    "reason": "DashboardSnapshotService.buildState is the data-building path used by the dashboard page. With a posted sale fixture, the test observes a completed dashboard state with sales USD 20, profit USD 12 and one invoice. This candidate covers the successful dashboard data result, without claiming widget rendering; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "RPT-020.calculation",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+    "selector": "AUD-T01C-W07-AUX079-CALC dashboard reconciles sale revenue and margin",
+    "reason": "The fixture posts two units at USD 10 with USD 4 unit cost each. Independent expected dashboard totals are sales USD 20, profit USD 12 and invoice count one; the witness asserts those exact values from buildState. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "RPT-020.cross_module",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+    "selector": "AUD-T01C-W07-AUX079-CROSS dashboard margin agrees with posted accounting result",
+    "reason": "The test builds dashboard state from a posted sale and independently requests the accounting income statement over a range covering that sale. It asserts dashboard sales USD 20, dashboard profit USD 12 and accounting net profit USD 12, directly reconciling the dashboard margin to the accounting report. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "RPT-020.concurrency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+    "selector": "AUD-T01C-W07-AUX079-CONCURRENT overlapping dashboard builds share one stable total",
+    "reason": "Three overlapping DashboardSnapshotService.buildState requests run against one posted sale fixture. All three must return sales USD 20 and profit USD 12, and the resulting cached summary retains one invoice. This observes the concurrent dashboard result without claiming a separate durable-row cardinality check; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "RPT-020.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+    "selector": "AUD-T01C-W07-RPT020-RETRY repeated dashboard builds preserve the persisted summary",
+    "reason": "The witness independently reads the persisted dashboard_snapshot_summary_v2 string through LocalDatabaseService after a build, repeats the build, reads the stored payload again, and compares its summary and revision fields. This traces the cache payload read/write path; execution remains NOT_RUN."
   }
 ]
