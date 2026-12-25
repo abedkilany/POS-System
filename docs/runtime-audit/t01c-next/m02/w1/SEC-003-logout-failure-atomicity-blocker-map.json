@@ -1,0 +1,49 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SEC-003-logout-failure-atomicity",
+  "checkpoint": "a26153d6d14b2b86a83d61596026af134e945d40",
+  "base_lane_head": "0a7444d46a90d60f7c066727db9c96ffc9791444",
+  "bundle_summary": {
+    "component": "Logout remote and local state transition",
+    "bundle_size": 1,
+    "current_status_counts": {
+      "MISSING": 1
+    },
+    "evidence_update": "Adds a positive remote transport-failure fallback witness: local session/cache keys are cleared and user row plus sync queue remain stable. Existing local active-user-key abort candidate still shows a memory/durable split; retain MISSING pending review of that local commit-stage failure.",
+    "acceptance_claims": 0,
+    "execution": "NOT_RUN"
+  },
+  "items": [
+    {
+      "requirement_id": "SEC-003.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_logout_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-003-FA-01 logout active-user key failure compares memory and durable session",
+        "line_start": 11,
+        "line_end": 43
+      },
+      "source_reference": [
+        "lib/data/app_store_identity_users_authentication.dart:219-237",
+        "test/runtime_audit_w16_security_accounts_test.dart:134-142"
+      ],
+      "verification_logic": "The candidate starts with an active owner and independently reads active_user_v1 from both settings and local_key_values, installs a SQLite abort trigger for the logout clear write, invokes logout, then checks the in-memory active user and both durable values. The test is unexecuted and does not claim a particular recovery outcome.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "The remote transport-failure fallback is covered by a second candidate. Keep MISSING pending independent review and any owner contract for local settings persistence failure, because the active-user-key abort candidate leaves in-memory signed out while the settings row and its compatibility mirror remain populated; atomicity or approved recovery is unresolved.",
+      "execution": "NOT_RUN",
+      "supplemental_witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_logout_remote_failure_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-003-FA-02 remote logout transport failure still clears local session",
+        "line_start": 16,
+        "line_end": 79,
+        "source_reference": [
+          "lib/data/app_store_identity_users_authentication.dart:219-237",
+          "lib/core/services/account_auth_service.dart:477-483"
+        ],
+        "verification_logic": "Throws ClientException from the actual /api/auth/logout MockClient request and then checks local session/remember/cache clearing, durable user retention, and unchanged sync event/pending queue cardinality.",
+        "execution": "NOT_RUN"
+      }
+    }
+  ]
+}
