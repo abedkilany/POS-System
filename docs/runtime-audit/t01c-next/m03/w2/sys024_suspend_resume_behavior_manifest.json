@@ -1,0 +1,23 @@
+{
+  "bundle_id": "M03-W2-SYS-024-suspend-resume-behavior-01",
+  "worker": "M03-W2",
+  "scope": "Behavioral candidate for the local persisted suspend/resume state and preservation of existing peer sync progress.",
+  "bundle_size": 1,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SYS-024.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "suspend and resume persist access state without resetting peer cursor",
+        "line": 10
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L177-L199; lib/core/sync_unified/sync_device_state.dart#L764-L818",
+      "verification_logic": "Seeds a Host peer with an acknowledged sequence, invokes the same SyncDeviceAccessStore suspend/resume methods used by the settings monitoring action, and independently queries the fixture SQLite settings row after each transition. It checks the client is present after suspension, absent after resume, and its existing applied/acknowledged sequence remains 17.",
+      "execution": "NOT_RUN",
+      "worker_review_note": "Candidate only. The existing source contract test maps _toggleSuspend to these state transitions; this behavior test supplies the missing persisted-state and cursor assertions. The central status remains unchanged pending independent review."
+    }
+  ]
+}
