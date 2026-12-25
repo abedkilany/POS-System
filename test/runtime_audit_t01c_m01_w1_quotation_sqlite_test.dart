@@ -92,4 +92,73 @@ void main() {
       expect(await store.inventory.totalStockFromSqlite('m01-w1-quote-sqlite-product'), 3);
     },
   );
+
+  test(
+    'cancelling a quotation-converted sale retains its quote link and reverses effects',
+    () async {
+      const productId = 'm01-w1-quote-sqlite-product';
+      final quotation = await store.commerce.createSaleQuotation(
+        customerId: 'm01-w1-quote-reversal-customer',
+        customerName: 'W1 Quote Reversal Customer',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'W1 Quote Product',
+            quantity: 2,
+            unitPrice: 10,
+          ),
+        ],
+        discount: 2,
+        invoiceCurrency: 'USD',
+      );
+      final sale = await store.commerce.convertSaleQuotationToSale(
+        quotation.id,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+      );
+      expect(sale.invoiceTotal, 18);
+      expect(await store.inventory.totalStockFromSqlite(productId), 1);
+
+      await store.commerce.cancelSale(sale.id);
+
+      final db = SqliteMigrationManager.database!;
+      final quoteRow = await db.customSelect(
+        'SELECT status, converted_sale_id FROM sale_quotations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(quotation.id)],
+      ).getSingle();
+      expect(quoteRow.read<String>('status'), 'Converted');
+      expect(quoteRow.read<String>('converted_sale_id'), sale.id);
+      final saleRow = await db.customSelect(
+        'SELECT status FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      expect(saleRow.read<String>('status'), 'Cancelled');
+      expect(await store.inventory.totalStockFromSqlite(productId), 3);
+
+      final journalFamily = await db.customSelect(
+        'SELECT id, reference_id, reversed_entry_id, status FROM journal_entries '
+        "WHERE reference_type = 'sale' AND reference_id = ? AND deleted_at = '' "
+        'UNION ALL '
+        'SELECT id, reference_id, reversed_entry_id, status FROM journal_entries '
+        "WHERE reversed_entry_id IN (SELECT id FROM journal_entries "
+        "WHERE reference_type = 'sale' AND reference_id = ?) AND deleted_at = ''",
+        variables: <Variable<Object>>[
+          Variable<String>(sale.id),
+          Variable<String>(sale.id),
+        ],
+      ).get();
+      expect(journalFamily, hasLength(2));
+      final original = journalFamily
+          .where((row) => row.read<String>('reference_id') == sale.id)
+          .single;
+      final reversal = journalFamily
+          .where(
+            (row) =>
+                row.data['reversed_entry_id'] == original.read<String>('id'),
+          )
+          .single;
+      expect(original.read<String>('status'), 'reversed');
+      expect(reversal.read<String>('status'), 'posted');
+    },
+  );
 }
