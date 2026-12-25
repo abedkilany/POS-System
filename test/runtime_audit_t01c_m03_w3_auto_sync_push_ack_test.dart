@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
 import 'package:ventio/core/sync_unified/unified_auto_sync_controller.dart';
 import 'package:ventio/models/app_identity.dart';
 
@@ -14,8 +16,12 @@ void main() {
   testWidgets(
     'M03 automatic LAN sync pushes a pending identity change and receives its ACK',
     (tester) async {
+      final root = Directory.systemTemp.createTempSync('m03-auto-sync-restart-');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final databaseFile = File('${root.path}${Platform.pathSeparator}store.sqlite');
       final fixture = (await tester.runAsync(
         () => M03Fixture.open(
+          file: databaseFile,
           role: DeviceRole.client,
           syncMode: SyncMode.lanOnly,
         ),
@@ -104,6 +110,33 @@ void main() {
         0,
       );
       await controller.stop();
+      await fixture.close();
+
+      final reopened = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          role: DeviceRole.client,
+          syncMode: SyncMode.lanOnly,
+        ),
+      ))!;
+      final durableQueue = await reopened.database.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>(SyncSqliteStore.syncQueueKey),
+        ],
+      ).getSingle();
+      final durableRows = jsonDecode(durableQueue.read<String>('value'))
+          as List<dynamic>;
+      final expectedIds = expectedChanges.map((change) => change.id).toSet();
+      final durableChanges = durableRows
+          .map((row) => row as Map<String, dynamic>)
+          .where((row) => expectedIds.contains(row['changeId']))
+          .toList();
+      expect(durableChanges, hasLength(expectedIds.length));
+      expect(durableChanges.map((row) => row['status']),
+          everyElement('synced'));
+      expect(reopened.store.runtime.identity.deviceName,
+          'M03 automatic sync payload');
     },
   );
 }
