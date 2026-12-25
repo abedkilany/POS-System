@@ -404,5 +404,12 @@
     "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
     "selector": "purchase dialog adds edits and removes draft lines",
     "reason": "After removing the first and then last unsaved purchase lines, the witness independently queries SQLite-backed inventory for both fixture products and asserts each stock quantity remains zero. It also confirms no purchase row was created during removal. This checks the inventory boundary of the purchase draft-line action; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.failure_atomicity",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+    "selector": "supplier refund accounting failure rolls back cash and permits same-key retry",
+    "reason": "The witness injects an ABORT trigger on the supplier refund paymentReversal account_transactions insert after the refund transaction begins. It then queries SQLite to assert zero refund cash-ledger, posted journal, and supplier movement rows, verifies cash balance and refundable entitlement are unchanged, removes the trigger, and retries the same idempotency key. The retry asserts one ledger row, one journal, one supplier movement, expected cash, and balanced USD 20 debit/credit. This is direct failure atomicity evidence; execution remains NOT_RUN."
   }
 ]
