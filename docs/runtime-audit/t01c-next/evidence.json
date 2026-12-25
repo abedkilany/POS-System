@@ -48023,6 +48023,96 @@
       "line": 13,
       "end_line": 112,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "requirement_id": "AUX-021.normal",
+      "witness_ref": "53756c1814a94541237f3b48ee122c4488552282",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "selector": "admin subscriber edit sends the scoped update and reloads it",
+      "reason": "The Admin Subscribers widget witness loads one deterministic record, edits its full name through the real dialog, and verifies the exact PATCH route payload includes the target account ID and fields. The mocked control-plane record is then returned by reload and the updated subscriber is visibly rendered. It certifies the scoped edit and refresh route; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 108,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "requirement_id": "AUX-021.physical_reads_writes",
+      "witness_ref": "53756c1814a94541237f3b48ee122c4488552282",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "selector": "admin subscriber edit sends the scoped update and reloads it",
+      "reason": "The widget witness captures the actual outgoing PATCH body, including accountId and edited fullName, then reads the mocked control-plane postimage through the subsequent subscribers GET and verifies the rendered value. This certifies the bounded request/response physical boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 108,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "requirement_id": "AUX-021.invalid_boundary",
+      "witness_ref": "53756c1814a94541237f3b48ee122c4488552282",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "selector": "negative subscriber device limit is rejected before a PATCH",
+      "reason": "The widget witness enters a negative device limit through the actual edit dialog, observes the localized validation error, confirms the dialog remains open, and asserts no PATCH was sent and the original row remains. It certifies rejection of this invalid local input before side effects; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 110,
+      "end_line": 183,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "requirement_id": "AUX-021.permissions",
+      "witness_ref": "53756c1814a94541237f3b48ee122c4488552282",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "selector": "non-admin account token cannot see or edit admin subscribers",
+      "reason": "An account-only token is sent through the actual Admin Subscribers page request. The mocked service responds 403; the witness verifies the authenticated account token, no subscriber data or edit control is rendered, and the access error is visible. It certifies this role-denial route; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 185,
+      "end_line": 223,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+      "requirement_id": "SYS-041.concurrency",
+      "witness_ref": "c12ee3708e4780424f9b16475ac1bc06b5a1b6d9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_credentials_restart_test.dart",
+      "selector": "SYS-041 overlapping Google credential imports remain separate actions",
+      "reason": "The actual Settings import button is tapped twice while both picker futures are held unresolved. The picker receives two requests; completing both with the same deterministic credentials results in the expected stored client ID and secret. This certifies the overlapping local import action outcome without a provider network call; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 72,
+      "end_line": 126,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+      "requirement_id": "AUX-077.restart",
+      "witness_ref": "f364eeeb313e5f08298f36409e42c3a0c1952112",
+      "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+      "selector": "AUX-077 expired Direct pairing code is cleared after fixture reopen",
+      "reason": "The file-backed witness seeds an expired Direct pairing code, closes and reopens the same SQLite fixture, mounts Settings > Sync, and verifies both runtime values and the settings-table rows are absent. It certifies durable expiry cleanup across fixture reopen; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 64,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -82472,6 +82562,120 @@
         "end_line": 112,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-021.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Admin Subscribers widget witness loads one deterministic record, edits its full name through the real dialog, and verifies the exact PATCH route payload includes the target account ID and fields. The mocked control-plane record is then returned by reload and the updated subscriber is visibly rendered. It certifies the scoped edit and refresh route; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+        "requirement_id": "AUX-021.normal",
+        "witness_ref": "53756c1814a94541237f3b48ee122c4488552282",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+        "selector": "admin subscriber edit sends the scoped update and reloads it",
+        "reason": "The Admin Subscribers widget witness loads one deterministic record, edits its full name through the real dialog, and verifies the exact PATCH route payload includes the target account ID and fields. The mocked control-plane record is then returned by reload and the updated subscriber is visibly rendered. It certifies the scoped edit and refresh route; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 108,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-021.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget witness captures the actual outgoing PATCH body, including accountId and edited fullName, then reads the mocked control-plane postimage through the subsequent subscribers GET and verifies the rendered value. This certifies the bounded request/response physical boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+        "requirement_id": "AUX-021.physical_reads_writes",
+        "witness_ref": "53756c1814a94541237f3b48ee122c4488552282",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+        "selector": "admin subscriber edit sends the scoped update and reloads it",
+        "reason": "The widget witness captures the actual outgoing PATCH body, including accountId and edited fullName, then reads the mocked control-plane postimage through the subsequent subscribers GET and verifies the rendered value. This certifies the bounded request/response physical boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 108,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-021.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget witness enters a negative device limit through the actual edit dialog, observes the localized validation error, confirms the dialog remains open, and asserts no PATCH was sent and the original row remains. It certifies rejection of this invalid local input before side effects; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+        "requirement_id": "AUX-021.invalid_boundary",
+        "witness_ref": "53756c1814a94541237f3b48ee122c4488552282",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+        "selector": "negative subscriber device limit is rejected before a PATCH",
+        "reason": "The widget witness enters a negative device limit through the actual edit dialog, observes the localized validation error, confirms the dialog remains open, and asserts no PATCH was sent and the original row remains. It certifies rejection of this invalid local input before side effects; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 110,
+        "end_line": 183,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-021.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An account-only token is sent through the actual Admin Subscribers page request. The mocked service responds 403; the witness verifies the authenticated account token, no subscriber data or edit control is rendered, and the access error is visible. It certifies this role-denial route; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+        "requirement_id": "AUX-021.permissions",
+        "witness_ref": "53756c1814a94541237f3b48ee122c4488552282",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+        "selector": "non-admin account token cannot see or edit admin subscribers",
+        "reason": "An account-only token is sent through the actual Admin Subscribers page request. The mocked service responds 403; the witness verifies the authenticated account token, no subscriber data or edit control is rendered, and the access error is visible. It certifies this role-denial route; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 185,
+        "end_line": 223,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-041.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Settings import button is tapped twice while both picker futures are held unresolved. The picker receives two requests; completing both with the same deterministic credentials results in the expected stored client ID and secret. This certifies the overlapping local import action outcome without a provider network call; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+        "requirement_id": "SYS-041.concurrency",
+        "witness_ref": "c12ee3708e4780424f9b16475ac1bc06b5a1b6d9",
+        "test_path": "test/runtime_audit_t01c_m03_w2_google_credentials_restart_test.dart",
+        "selector": "SYS-041 overlapping Google credential imports remain separate actions",
+        "reason": "The actual Settings import button is tapped twice while both picker futures are held unresolved. The picker receives two requests; completing both with the same deterministic credentials results in the expected stored client ID and secret. This certifies the overlapping local import action outcome without a provider network call; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 72,
+        "end_line": 126,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-077.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The file-backed witness seeds an expired Direct pairing code, closes and reopens the same SQLite fixture, mounts Settings > Sync, and verifies both runtime values and the settings-table rows are absent. It certifies durable expiry cleanup across fixture reopen; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+        "requirement_id": "AUX-077.restart",
+        "witness_ref": "f364eeeb313e5f08298f36409e42c3a0c1952112",
+        "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+        "selector": "AUX-077 expired Direct pairing code is cleared after fixture reopen",
+        "reason": "The file-backed witness seeds an expired Direct pairing code, closes and reopens the same SQLite fixture, mounts Settings > Sync, and verifies both runtime values and the settings-table rows are absent. It certifies durable expiry cleanup across fixture reopen; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 64,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -85659,6 +85863,78 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "11ee7a59b3da0562aaa403aacfcd9899a4b9f3c74ff8f493d7932980c57b9f0e"
+      }
+    },
+    {
+      "requirement_id": "AUX-021.concurrency",
+      "status": "PARTIAL",
+      "reason_code": "REMOTE_CONCURRENCY_SIDE_EFFECT_UNOBSERVED",
+      "reason": "The unrun UI witness holds the first PATCH pending, taps Save again, and observes a second PATCH for the same account. This establishes overlapping duplicate requests but cannot observe server-side serialization, deduplication, or resulting durable account state through the mocked control plane. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+        "requirement_id": "AUX-021.concurrency",
+        "witness_ref": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+        "line": 231,
+        "selector": "overlapping admin subscriber saves issue separate PATCH requests",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "90678d1053500ec5f7f9287c33e7335c7d75485e7a083b87322a5a27b65b987d"
+      }
+    },
+    {
+      "requirement_id": "AUX-021.restart",
+      "status": "PARTIAL",
+      "reason_code": "FRESH_WIDGET_ONLY_NO_PROCESS_RESTART",
+      "reason": "The witness disposes and recreates AdminSubscribersPage and observes the mock API return the updated value. It does not reopen a fresh application process, service, or durable control-plane state. This supports only widget recreation/readback, not the required restart persistence contract. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+        "requirement_id": "AUX-021.restart",
+        "witness_ref": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+        "line": 17,
+        "selector": "admin subscriber edit sends the scoped update and reloads it",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "90678d1053500ec5f7f9287c33e7335c7d75485e7a083b87322a5a27b65b987d"
+      }
+    },
+    {
+      "requirement_id": "AUX-011.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun local-loopback witness gates a successful Host ACK after the queue is durably marked inProgress, then injects a SQLite abort for the final synced JSON. The in-memory queue becomes synced while SQLite retains inProgress, and the controller does not issue the follow-up pull. Source review confirms memory mutation precedes separate sync-state writes. This is a concrete split, not proof of atomic ACK handling; keep PARTIAL and open, execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "72e70d35192a1febbbccd10755983fe2d3fef50c",
+        "requirement_id": "AUX-011.failure_atomicity",
+        "witness_ref": "72e70d35192a1febbbccd10755983fe2d3fef50c",
+        "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_ack_failure_split_test.dart",
+        "line": 14,
+        "selector": "M03 ACK persistence failure exposes an in-memory and durable queue split",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "a3dc84f417e9bc3ad5116937d699f701dd2950ad89e23dfc4e5b436e556ea3b9"
+      }
+    },
+    {
+      "requirement_id": "SYS-041.permissions",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_UNAUTHORIZED_CREDENTIAL_WRITE",
+      "reason": "The unrun Settings widget witness assigns only backup.export, verifies backup.manage is absent, then invokes the enabled import control and observes OAuth client credentials saved. The button predicate at settings_page_backup_widgets.dart:797-800 checks only disabled/saving and the import path writes secure credentials; this is a concrete unauthorized credential-write path, not successful access control. Keep PARTIAL and open until the action is denied or its permission contract is clarified; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+        "requirement_id": "SYS-041.permissions",
+        "witness_ref": "c12ee3708e4780424f9b16475ac1bc06b5a1b6d9",
+        "test_path": "test/runtime_audit_t01c_m03_w2_google_credentials_restart_test.dart",
+        "line": 128,
+        "selector": "SYS-041 backup-export-only actor can import Google credentials",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "4b27144363fa36ece9f25499d30c456b20e29a09722614fde8c1a409f9fcc32a"
       }
     }
   ]

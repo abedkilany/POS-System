@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-041.permissions",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+      "witness_revision": "c12ee3708e4780424f9b16475ac1bc06b5a1b6d9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_credentials_restart_test.dart",
+      "line": 128,
+      "selector": "SYS-041 backup-export-only actor can import Google credentials",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_UNAUTHORIZED_CREDENTIAL_WRITE",
+      "reason": "The unrun Settings widget witness assigns only backup.export, verifies backup.manage is absent, then invokes the enabled import control and observes OAuth client credentials saved. The button predicate at settings_page_backup_widgets.dart:797-800 checks only disabled/saving and the import path writes secure credentials; this is a concrete unauthorized credential-write path, not successful access control. Keep PARTIAL and open until the action is denied or its permission contract is clarified; execution remains NOT_RUN.",
+      "source_sha256": "4b27144363fa36ece9f25499d30c456b20e29a09722614fde8c1a409f9fcc32a"
+    }
+  ]
+}

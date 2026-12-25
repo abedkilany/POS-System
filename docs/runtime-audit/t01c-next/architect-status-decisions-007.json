@@ -1,0 +1,49 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-021.concurrency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "witness_revision": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "line": 231,
+      "selector": "overlapping admin subscriber saves issue separate PATCH requests",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "REMOTE_CONCURRENCY_SIDE_EFFECT_UNOBSERVED",
+      "reason": "The unrun UI witness holds the first PATCH pending, taps Save again, and observes a second PATCH for the same account. This establishes overlapping duplicate requests but cannot observe server-side serialization, deduplication, or resulting durable account state through the mocked control plane. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "90678d1053500ec5f7f9287c33e7335c7d75485e7a083b87322a5a27b65b987d"
+    },
+    {
+      "requirement_id": "AUX-021.restart",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "witness_revision": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "line": 17,
+      "selector": "admin subscriber edit sends the scoped update and reloads it",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "FRESH_WIDGET_ONLY_NO_PROCESS_RESTART",
+      "reason": "The witness disposes and recreates AdminSubscribersPage and observes the mock API return the updated value. It does not reopen a fresh application process, service, or durable control-plane state. This supports only widget recreation/readback, not the required restart persistence contract. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "90678d1053500ec5f7f9287c33e7335c7d75485e7a083b87322a5a27b65b987d"
+    },
+    {
+      "requirement_id": "AUX-011.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "72e70d35192a1febbbccd10755983fe2d3fef50c",
+      "witness_revision": "72e70d35192a1febbbccd10755983fe2d3fef50c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_ack_failure_split_test.dart",
+      "line": 14,
+      "selector": "M03 ACK persistence failure exposes an in-memory and durable queue split",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun local-loopback witness gates a successful Host ACK after the queue is durably marked inProgress, then injects a SQLite abort for the final synced JSON. The in-memory queue becomes synced while SQLite retains inProgress, and the controller does not issue the follow-up pull. Source review confirms memory mutation precedes separate sync-state writes. This is a concrete split, not proof of atomic ACK handling; keep PARTIAL and open, execution remains NOT_RUN.",
+      "source_sha256": "a3dc84f417e9bc3ad5116937d699f701dd2950ad89e23dfc4e5b436e556ea3b9"
+    }
+  ]
+}

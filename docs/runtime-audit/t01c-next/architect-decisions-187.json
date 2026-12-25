@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-041.concurrency",
+      "manager": "M03",
+      "manager_head": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+      "witness_revision": "c12ee3708e4780424f9b16475ac1bc06b5a1b6d9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_credentials_restart_test.dart",
+      "line": 72,
+      "end_line": 126,
+      "selector": "SYS-041 overlapping Google credential imports remain separate actions",
+      "reason": "The actual Settings import button is tapped twice while both picker futures are held unresolved. The picker receives two requests; completing both with the same deterministic credentials results in the expected stored client ID and secret. This certifies the overlapping local import action outcome without a provider network call; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-077.restart",
+      "manager": "M03",
+      "manager_head": "5e7c4dcb79e6dad7fd39552bc5a8cc1d0212069e",
+      "witness_revision": "f364eeeb313e5f08298f36409e42c3a0c1952112",
+      "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+      "line": 13,
+      "end_line": 64,
+      "selector": "AUX-077 expired Direct pairing code is cleared after fixture reopen",
+      "reason": "The file-backed witness seeds an expired Direct pairing code, closes and reopens the same SQLite fixture, mounts Settings > Sync, and verifies both runtime values and the settings-table rows are absent. It certifies durable expiry cleanup across fixture reopen; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-021.normal",
+      "manager": "M03",
+      "manager_head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "witness_revision": "53756c1814a94541237f3b48ee122c4488552282",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "line": 17,
+      "end_line": 108,
+      "selector": "admin subscriber edit sends the scoped update and reloads it",
+      "reason": "The Admin Subscribers widget witness loads one deterministic record, edits its full name through the real dialog, and verifies the exact PATCH route payload includes the target account ID and fields. The mocked control-plane record is then returned by reload and the updated subscriber is visibly rendered. It certifies the scoped edit and refresh route; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-021.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "witness_revision": "53756c1814a94541237f3b48ee122c4488552282",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "line": 17,
+      "end_line": 108,
+      "selector": "admin subscriber edit sends the scoped update and reloads it",
+      "reason": "The widget witness captures the actual outgoing PATCH body, including accountId and edited fullName, then reads the mocked control-plane postimage through the subsequent subscribers GET and verifies the rendered value. This certifies the bounded request/response physical boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-021.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "witness_revision": "53756c1814a94541237f3b48ee122c4488552282",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "line": 110,
+      "end_line": 183,
+      "selector": "negative subscriber device limit is rejected before a PATCH",
+      "reason": "The widget witness enters a negative device limit through the actual edit dialog, observes the localized validation error, confirms the dialog remains open, and asserts no PATCH was sent and the original row remains. It certifies rejection of this invalid local input before side effects; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-021.permissions",
+      "manager": "M03",
+      "manager_head": "28d082d6d114f33da14fb5bc4373dd7e3d4c9908",
+      "witness_revision": "53756c1814a94541237f3b48ee122c4488552282",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_behavior_test.dart",
+      "line": 185,
+      "end_line": 223,
+      "selector": "non-admin account token cannot see or edit admin subscribers",
+      "reason": "An account-only token is sent through the actual Admin Subscribers page request. The mocked service responds 403; the witness verifies the authenticated account token, no subscriber data or edit control is rendered, and the access error is visible. It certifies this role-denial route; execution remains NOT_RUN."
+    }
+  ]
+}
