@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "d22a551470e089a4602942840de8a3b49da87b97",
+  "scope": "M01-W1 AUX-029 startup recovery; independent SQLite cursor and queue witnesses",
+  "bundle_summary": {
+    "keys": 3,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 3,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/app_split_01.dart:125-137; lib/data/app_store_persistence_sync_core_outbox.dart:184-193; test/cash_phase8_integration_contract_test.dart:231-304",
+      "verification_logic": "The witness seeds an accounting synchronization cursor and a cash-location row committed after that cursor, initializes a fresh AppStore and invokes recoverPhase8AccountingSyncAfterStartup. It requires one accounting delta containing the expected drawer and a pending queue item.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-029.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/data/app_store_persistence_sync_core_outbox.dart:196-232; test/cash_phase8_integration_contract_test.dart:241-312",
+      "verification_logic": "The test seeds the accounting source row and persisted cursor, then reads the advanced cursor directly from SQLite settings (not the LocalDatabaseService cache). It also queries sync_queue directly and asserts the sole pending row references the exact emitted delta change ID.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-029.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/app_split_01.dart:125-137; lib/data/app_store_persistence_sync_core_outbox.dart:184-232; test/cash_phase8_integration_contract_test.dart:284-312",
+      "verification_logic": "Recovery must emit exactly one cash_accounting_delta containing the post-cursor drawer, persist exactly one pending sync_queue row linked by change_id to that delta, and advance the cursor in SQLite settings.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

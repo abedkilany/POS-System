@@ -297,10 +297,20 @@ void main() {
     );
     expect(store.sync.queue.any((item) => item.status == 'pending'), isTrue);
 
+    final cursorRow = await db.customSelect(
+      "SELECT value FROM settings WHERE key = 'phase8_accounting_sync_cursor_v1'",
+    ).getSingle();
     final persistedCursor = DateTime.parse(
-      LocalDatabaseService.getString('phase8_accounting_sync_cursor_v1')!,
+      cursorRow.read<String>('value'),
     ).toUtc();
     expect(persistedCursor.isAfter(cursor), isTrue);
+
+    final pendingQueueRows = await db.customSelect(
+      "SELECT change_id, target, status FROM sync_queue WHERE status = 'pending'",
+    ).get();
+    expect(pendingQueueRows, hasLength(1));
+    expect(pendingQueueRows.single.read<String>('change_id'), deltas.single.id);
+    expect(pendingQueueRows.single.read<String>('status'), 'pending');
     store.dispose();
   });
 
