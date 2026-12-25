@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "3e640972883683abcc08158d8d08fefa1389c678",
+  "scope": "One current-ledger-filtered EXP-005 direct bulk-post normal witness for two cash expenses",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-005.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_bulk_post_test.dart",
+        "selector": "bulk expense post records both cash settlements and exact journal values",
+        "line": 13
+      },
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:545-615; lib/core/services/accounting_service_expense_posting.dart:1-20",
+      "verification_logic": "With an open funded drawer, call the supported bulk-create-and-post service for two expenses and assert both AppStore and SQLite rows reach Posted with their own posted journal and cash operation.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
