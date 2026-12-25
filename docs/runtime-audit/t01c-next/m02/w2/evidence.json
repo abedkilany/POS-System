@@ -503,6 +503,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-020-FA failed supplier price update exposes cache and outbox divergence",
       "reason": "The candidate seeds one supplier price, injects an abort on the subsequent INSERT OR REPLACE row persistence, and invokes addOrUpdateSupplierProductPrice. It directly checks the changed AppStore price, unchanged physical supplier_product_prices row/version/history and the attempted update event. This is a negative failure-divergence finding and does not prove successful atomicity; keep PARTIAL / NOT_RUN pending independent review or an approved failure contract."
+    },
+    {
+      "requirement_id": "PRD-020.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-020-C-01 concurrent supplier cost edits expose stale history postimage",
+      "reason": "Two overlapping updates start from the same caller snapshot; the candidate checks final cache and SQLite coherence, row version, one retained latest history step, and two durable update events. This exposes the stale history input boundary and is not a safety claim; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
