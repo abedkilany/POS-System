@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W2",
+  "requirement": "MFG-012.physical_reads_writes",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/manufacturing_page_methods_01.dart:352-428",
+    "lib/core/services/manufacturing_pdf_service.dart:295-322",
+    "lib/core/services/print_service.dart:61-115",
+    "test/runtime_audit_w13_manufacturing_component_ui_test.dart:405-444"
+  ],
+  "existing_witness": "The existing widget test reads the movement and sync-event counts before and after cancelling the selected-order print dialog and confirms they are unchanged.",
+  "physical_boundary": "Successful print builds PDF bytes and calls Printing.layoutPdf or Printing.directPrintPdf. The reviewed widget test does not capture that plugin call or output bytes; the durable row assertions cover only the no-mutation cancel path.",
+  "review_disposition": "Keep PARTIAL. A successful artifact witness needs a controlled print-platform capture; no such capture helper was found in the reviewed repository tests. The cancelled-dialog row checks do not prove the external output artifact.",
+  "scope": "Audit note only; no W2 test or application code was changed."
+}
