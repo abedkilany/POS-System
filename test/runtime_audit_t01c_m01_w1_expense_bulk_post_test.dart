@@ -126,6 +126,47 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(drawerId)],
       ).getSingle();
       expect(finalBalance.read<double>('current_balance'), 80);
+
+      final invalidBatch = <Expense>[
+        Expense(
+          id: 'm01-w1-bulk-expense-invalid-valid-peer',
+          title: 'M01 W1 valid peer in invalid batch',
+          category: 'Office',
+          amount: 5,
+          date: DateTime.utc(2026, 6, 15),
+          notes: 'M01 W1 invalid bulk boundary',
+          status: 'Draft',
+        ),
+        Expense(
+          id: 'm01-w1-bulk-expense-zero',
+          title: 'M01 W1 zero bulk expense',
+          category: 'Office',
+          amount: 0,
+          date: DateTime.utc(2026, 6, 15),
+          notes: 'M01 W1 invalid bulk boundary',
+          status: 'Draft',
+        ),
+      ];
+      await expectLater(
+        store.commerce.createAndPostExpensesBulk(invalidBatch),
+        throwsArgumentError,
+      );
+      for (final expense in invalidBatch) {
+        expect(
+          store.commerce.expenses.any((item) => item.id == expense.id),
+          isFalse,
+        );
+        final persisted = await db.customSelect(
+          'SELECT COUNT(*) AS row_count FROM expenses WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(expense.id)],
+        ).getSingle();
+        expect(persisted.read<int>('row_count'), 0);
+      }
+      final balanceAfterRejectedBatch = await db.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(drawerId)],
+      ).getSingle();
+      expect(balanceAfterRejectedBatch.read<double>('current_balance'), 80);
     },
   );
 }
