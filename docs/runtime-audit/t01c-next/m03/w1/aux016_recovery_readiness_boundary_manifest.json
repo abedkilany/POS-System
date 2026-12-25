@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W1-AUX-016-recovery-readiness-boundary-01",
+  "worker": "M03-W1",
+  "scope": "Maintenance recovery-readiness UI reports a below-minimum Store Recovery Key as not ready without changing it.",
+  "bundle_size": 1,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-016.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_boundary_test.dart",
+        "selector": "M03 recovery readiness reports a too-short recovery key",
+        "line": 8
+      },
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart#L209-L257; lib/features/maintenance/disaster_recovery_service_io.dart#L47-L80",
+      "verification_logic": "Drives the actual MaintenancePage recovery-readiness action with a short key, asserts the UI reports not ready and the recovery-key check, and verifies the invalid key value is not silently rewritten.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
