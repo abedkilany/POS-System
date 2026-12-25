@@ -91,6 +91,21 @@ void main() {
       await _tapTab(tester, tr.text('aging_reports'));
       expect(find.text(tr.text('supplier_aging_subtitle')), findsOneWidget);
       expect(find.text(tr.text('supplier_aging')), findsOneWidget);
+
+      await _tapTab(tester, 'Financial reports');
+      final rangeSelector = find.byType(DropdownButton).first;
+      await tester.tap(rangeSelector);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Custom range').last);
+      await tester.pumpAndSettle();
+      final reportRangePicker = tester.widget<DateRangePickerDialog>(
+        find.byType(DateRangePickerDialog),
+      );
+      expect(reportRangePicker.firstDate, DateTime(2000));
+      expect(
+        reportRangePicker.lastDate,
+        DateTime(DateTime.now().year + 5, 12, 31),
+      );
     },
   );
 }
