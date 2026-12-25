@@ -2300,6 +2300,20 @@
         "lib/data/app_store_persistence_sync_core_outbox.dart:92-155",
         "test/runtime_audit_t01c_m02_w3_role_replay_test.dart"
       ]
+    },
+    {
+      "requirement_id": "INV-008.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_retry_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-008-RI-01 repeating exact blocked status writes two events",
+      "status": "CANDIDATE_NOT_RUN",
+      "execution": "NOT_RUN",
+      "reason": "Creates one expiry batch and submits the same blocked status twice. Checks durable status, version +2, and two durable status-event payloads for the same batch/status. The method has no caller replay ID; this records repeated effect rather than safe idempotency.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:286-312",
+        "lib/core/services/batch_inventory_service_methods_01.dart:205-237",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+        "test/runtime_audit_t01c_m02_w3_expiry_status_retry_test.dart"
+      ]
     }
   ]
 }
