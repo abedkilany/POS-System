@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "AUX-015.sync",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/maintenance/product_cost_repair_service.dart:116-151",
+    "lib/features/maintenance/product_cost_repair_service.dart:375-407",
+    "lib/features/maintenance/product_cost_repair_service.dart:546-577",
+    "lib/core/services/accounting_service_inventory_mutations.dart:166-235",
+    "lib/data/app_store_backup_recovery.dart:451-503"
+  ],
+  "technical_blocker": "Repair writes product/batch/manufacturing cost postimages directly in a SQLite transaction; some rows are marked sync_status='pending', and a revaluation journal is created through AccountingService. The ProductCostRepairService itself does not record a SyncChange or inspect an event payload, receiver state, or ACK. The backup export includes productCosts, stockMovements and related inventory sections, but a backup snapshot is not evidence that the indexed sync contract emitted or applied the repaired postimage. There is no current behavioral candidate that observes exact sync representation and receiver effect for a repair. Keep MISSING until the owner contract identifies whether pending row state, journal sync, a snapshot, or another envelope is normative and a witness observes it.",
+  "scope_note": "This is a source/contract gap, not a claim that no sync mechanism elsewhere exists. No test was executed."
+}
