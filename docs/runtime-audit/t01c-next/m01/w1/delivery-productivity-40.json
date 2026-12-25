@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "56b8b80b71ec27cdc5c27fe187f1e8c266243173",
+  "scope": "One current-ledger-filtered EXP-013 duplicate-category retry witness through the owning manager",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-013.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "line": 219
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-570",
+      "verification_logic": "After creating a category, replay the same category name through the manager's Add flow. Assert the catalog list still contains one matching category and the persisted master settings contain exactly one matching item, then verify the category remains available after restart.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
