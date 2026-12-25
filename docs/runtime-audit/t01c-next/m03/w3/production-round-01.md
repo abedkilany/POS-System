@@ -8,7 +8,7 @@
 - Previous W3 resume head reviewed: `de4a325aaf0c98b538c31b0a8f4cfaf1ede3a419`.
 - Isolated branch: `audit/t01c/next/m03/w3-production`.
 - Worktree: `/workspace/POS-System-M03-W3`.
-- Current worker head before this report refresh: `882840365af9f8635436b84a16dbabf888711727`.
+- Current worker head before this report refresh: `bb1367562576c10e858d88790663ae3c6f8a3cb4`.
 - Starting W3 ledger: 102 `MISSING`, 25 `PARTIAL`, 4 `BLOCKED`; all execution states are `NOT_RUN`.
 
 ## New behavioral witness candidates
@@ -19,6 +19,7 @@
 | `SYS-039.invalid_boundary` | same file | A key removed externally while its confirmation is open is confirmed as a stale selection; the page reloads, the key remains absent, and one audit row is recorded. |
 | `SYS-039.failure_atomicity` | same file | Injected audit insert failure after key deletion leaves the durable key absent, no audit row, and stale selected-key UI text. This is a failure split only; it does not establish atomicity. |
 | `SYS-023.invalid_boundary`, `SYS-023.retry_idempotency`, `SYS-023.cross_module`, `SYS-023.concurrency`, `SYS-023.failure_atomicity` | `test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart` | Covers empty-set no-op, sequential replay, Settings confirmation route, overlapping requests, and injected SQLite failure with comparison of memory, pending changes, and queue state. The failure case only establishes a split. |
+| `SYS-023.permissions` | same file | A settings/sync-view actor without sync-manage sees the Settings clear action disabled; confirmation does not open and the exact pending state remains unchanged. |
 | `SYS-023.restart` | same file | Clearing a pending Client identity change, closing SQLite, and reopening the file-backed fixture leaves no event, pending-change, or queue row for that change ID. |
 | `AUX-082.invalid_boundary`, `AUX-082.retry_idempotency`, `AUX-082.concurrency`, `AUX-082.failure_atomicity` | `test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart` | Covers foreign-device scope, second reload replay, concurrent reloads, and a queue INSERT failure that leaves an in-memory-only reconstructed row. The failure case only establishes a split. |
 | `AUX-041.concurrency` | same file | Overlapping technical-log clear requests remove both technical records while retaining the append-only audit row. |
