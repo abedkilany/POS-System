@@ -351,6 +351,27 @@ void main() {
       expect(find.text('M01 W1 Audit Type'), findsOneWidget);
       await tester.tap(find.text('M01 W1 Audit Type').last);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byTooltip(tr.text('manage_expense_types')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('add')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final duplicateTypeName = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('english_name'),
+      );
+      await tester.enterText(duplicateTypeName, 'M01 W1 Audit Type');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('M01 W1 Audit Type'),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('done')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       final persistedCatalog = await tester.runAsync(() async {
         final row = await SqliteMigrationManager.database!.customSelect(

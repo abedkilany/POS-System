@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "bd6e34d8d810f507d70ab618f083bc95dceed67f",
+  "scope": "One current-ledger-filtered EXP-016 duplicate-type retry witness through the owning manager",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-016.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "line": 220
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-570",
+      "verification_logic": "After creating the type in its category, replay the same type name through Manage Expense Types. Assert one matching item remains in the manager and exactly one matching type is persisted under the category key, then verify it remains selectable after restart.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
