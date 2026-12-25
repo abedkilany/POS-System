@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "4d4deb2c0945be052dc633eade0edb4ad88d3c48",
+  "scope": "One current-ledger-filtered EXP-013 category creation witness through the owning Expenses form",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-013.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "line": 219
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:220-240; lib/features/expenses/expenses_page_split_03.dart:392-570",
+      "verification_logic": "Open the actual Add Expense form, use the category manager to create a new English category, return to the form, then independently decode the SQLite settings value for the expense category master catalog and assert the new category is present.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

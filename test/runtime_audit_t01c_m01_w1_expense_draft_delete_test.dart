@@ -214,4 +214,57 @@ void main() {
       expect(persisted['deleted_at'], isEmpty);
     },
   );
+
+  testWidgets(
+    'expense form creates a category and persists the master catalog',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await tester.runAsync(support.readyPhase5SqliteStore);
+      await tester.pumpWidget(_wrapExpensesPage(ExpensesPage(store: store!)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('add_expense')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final manageCategories = find.byTooltip(
+        tr.text('manage_expense_categories'),
+      );
+      expect(manageCategories, findsOneWidget);
+      await tester.tap(manageCategories);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('add')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final englishName = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('english_name'),
+      );
+      expect(englishName, findsOneWidget);
+      await tester.enterText(englishName, 'M01 W1 Audit Category');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('M01 W1 Audit Category'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('done')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final persistedCatalog = await tester.runAsync(() async {
+        final row = await SqliteMigrationManager.database!.customSelect(
+          "SELECT value FROM settings "
+          "WHERE key = 'expense_categories_master_v1'",
+        ).getSingle();
+        return jsonDecode(row.read<String>('value')) as List<dynamic>;
+      });
+      expect(persistedCatalog, isNotNull);
+      expect(
+        (persistedCatalog! as List<dynamic>).whereType<Map<String, dynamic>>().any(
+              (item) => item['en'] == 'M01 W1 Audit Category',
+            ),
+        isTrue,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
