@@ -277,6 +277,12 @@
       "reason": "The first authorized deleteUser call succeeds for the created user; independent cache and SQLite reads show the user absent, and the stored pending delete payload preserves the exact ID and username. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "SEC-006.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-006 restricted actor cannot delete a user",
+      "reason": "Creates a target user under an authorized session, switches to a session with no permissions, attempts the exact delete action, and asserts denial leaves the target present in cache and independently read SQLite with no delete sync event. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "SEC-006.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-006 replayed deletion has no duplicate durable effects",
@@ -299,6 +305,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-009 replayed role deletion has no duplicate durable effects",
       "reason": "The first authorized deleteRole call succeeds for the created unused role; independent cache and SQLite reads show the role absent, and the single pending delete payload retains the role identity. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-009.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-009 restricted actor cannot delete a role",
+      "reason": "Creates a custom role under an authorized session, switches to a session with no permissions, attempts the exact role deletion, and asserts denial leaves the role present in cache and independently read SQLite with no delete sync event. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "SET-015.retry_idempotency",

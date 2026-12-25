@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -139,6 +140,57 @@ void main() {
       final payload = syncRows.single.read<String>('payload_json');
       expect(payload, contains(role.id));
       expect(payload, contains(role.name));
+    },
+  );
+
+  test(
+    'AUD-T01C-M02-W2-SEC-009 restricted actor cannot delete a role',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const role = UserRole(
+        id: 'm02-w2-denied-role-delete',
+        name: 'M02 W2 Denied Role Delete',
+        permissions: <String>{AppPermission.salesView},
+      );
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateRole(role);
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w2-role-delete-viewer',
+          fullName: 'M02 W2 Viewer',
+          username: 'm02_w2_role_delete_viewer',
+          passwordHash: '',
+          roleId: 'viewer',
+        ),
+        currentRole: 'viewer',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
+
+      await expectLater(
+        store.security.deleteRole(role.id),
+        throwsA(isA<StateError>()),
+      );
+      expect(store.security.roleById(role.id)?.name, role.name);
+      expect(
+        (await BusinessSqliteStore.readRoles(SqliteMigrationManager.database!))
+            .any((item) => item.id == role.id),
+        isTrue,
+      );
+      expect(
+        await SqliteMigrationManager.database!.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'delete'",
+          variables: <Variable<Object>>[Variable<String>(role.id)],
+        ).getSingle().then((row) => row.read<int>('n')),
+        0,
+      );
     },
   );
 }

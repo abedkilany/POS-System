@@ -144,4 +144,57 @@ void main() {
       );
     },
   );
+
+  test(
+    'AUD-T01C-M02-W2-SEC-006 restricted actor cannot delete a user',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const target = AppUser(
+        id: 'm02-w2-denied-user-delete',
+        fullName: 'M02 W2 Denied User Delete',
+        username: 'm02_w2_denied_user_delete',
+        passwordHash: '',
+        roleId: 'admin',
+      );
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateUser(target, password: 'StaffPass123');
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w2-user-delete-viewer',
+          fullName: 'M02 W2 Viewer',
+          username: 'm02_w2_user_delete_viewer',
+          passwordHash: '',
+          roleId: 'viewer',
+        ),
+        currentRole: 'viewer',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
+
+      await expectLater(
+        store.security.deleteUser(target.id),
+        throwsA(isA<StateError>()),
+      );
+      expect(store.security.users.any((user) => user.id == target.id), isTrue);
+      expect(
+        (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+            .any((user) => user.id == target.id),
+        isTrue,
+      );
+      expect(
+        await SqliteMigrationManager.database!.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+          variables: <Variable<Object>>[Variable<String>(target.id)],
+        ).getSingle().then((row) => row.read<int>('n')),
+        0,
+      );
+    },
+  );
 }
