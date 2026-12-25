@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-019.calculation",
+      "manager": "M01",
+      "manager_head": "a05f740628cf288fa25b7a2dbb15a55fb231128d",
+      "witness_revision": "e16a5d32ded4ebf8a8cc183b06d88927f32d6b9f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 145,
+      "end_line": 227,
+      "selector": "AUD-T01C-M01-W2-RPT019-CALC accounting report print retains fixture account signs",
+      "reason": "The selected trial-balance report is derived from a persisted 44 debit cash / 44 credit revenue fixture. The witness identifies the fixture accounts by code and asserts each exact row's debit and credit cells, zero side, and the report's balanced 44/44 totals before invoking the selected report print action. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-083.permissions",
+      "manager": "M01",
+      "manager_head": "a05f740628cf288fa25b7a2dbb15a55fb231128d",
+      "witness_revision": "e16a5d32ded4ebf8a8cc183b06d88927f32d6b9f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_embedded_report_permission_test.dart",
+      "line": 17,
+      "end_line": 85,
+      "selector": "AUD-T01C-M01-W2-AUX083-PERM reports viewer rebuilds the persisted summary through the report route",
+      "reason": "A reports.view-only actor reaches the owning ReportsPage action after the daily_metrics cache is cleared. The exact fixture-derived 34.00 sale total is shown and the rebuilt SQLite daily_metrics row is independently queried. This demonstrates access to the indexed report action under the viewer grant. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-021.permissions",
+      "manager": "M01",
+      "manager_head": "951df2e60ed07ff9cf0aafad8660a47d3f334e37",
+      "witness_revision": "951df2e60ed07ff9cf0aafad8660a47d3f334e37",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
+      "line": 53,
+      "end_line": 131,
+      "selector": "accounting reader can view cash monitoring and open drawer reports",
+      "reason": "The witness first mounts the owning AccountingPage without accounting.view and observes its denied state. It then remounts with an accounting reader, opens the accounting administration route, expands the cash monitoring and open-drawers reports, and asserts the seeded active cash location/drawer appears in each exact report section. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-022.permissions",
+      "manager": "M01",
+      "manager_head": "951df2e60ed07ff9cf0aafad8660a47d3f334e37",
+      "witness_revision": "951df2e60ed07ff9cf0aafad8660a47d3f334e37",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
+      "line": 53,
+      "end_line": 131,
+      "selector": "accounting reader can view cash monitoring and open drawer reports",
+      "reason": "The witness verifies the no-accounting-access actor cannot enter AccountingPage, then applies accounting.view and opens the specific open cash drawers report section. A seeded active drawer appears in that section, establishing the report's permitted route and rendered result. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

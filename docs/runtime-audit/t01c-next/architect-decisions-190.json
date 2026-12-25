@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-020.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "1ec9ba0b56277b8bc74a8c1564ced03c7054ee2e",
+      "witness_revision": "3d2d8aef5d0d93118ee4b77d0def6e61964e8ad0",
+      "test_path": "test/runtime_audit_t01c_m01_w2_dashboard_summary_failure_atomicity_test.dart",
+      "line": 14,
+      "end_line": 92,
+      "selector": "AUD-T01C-M01-W2-RPT020-FAILURE dashboard cache write failure preserves the prior persisted summary",
+      "reason": "The witness first persists a 26.00 dashboard summary, injects an abort on the next settings insert for a different report date, and then verifies the prior cached JSON and persisted SQLite value, cached total/date, dashboard revision, and pending-sync count are unchanged after the failed refresh. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-010.permissions",
+      "manager": "M01",
+      "manager_head": "e7e6cfa94ce0832f767ce464706b3e25a9ff1c0c",
+      "witness_revision": "e7e6cfa94ce0832f767ce464706b3e25a9ff1c0c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
+      "line": 54,
+      "end_line": 220,
+      "selector": "accounting reader can view cash monitoring and open drawer reports",
+      "reason": "The test observes denial for an actor without accounting.view, remounts AccountingPage with an accounting reader, then opens the Cash & banks report route and compares its rendered outcome with cashBankMovementReport: the defined empty state or a returned account code. This exercises the exact indexed report under the permitted actor. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-011.permissions",
+      "manager": "M01",
+      "manager_head": "e7e6cfa94ce0832f767ce464706b3e25a9ff1c0c",
+      "witness_revision": "e7e6cfa94ce0832f767ce464706b3e25a9ff1c0c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
+      "line": 54,
+      "end_line": 220,
+      "selector": "accounting reader can view cash monitoring and open drawer reports",
+      "reason": "The witness first observes the denied state without accounting.view, then under accounting.view opens the drawer-variance report section and asserts the seeded closed drawer with its variance is present in the exact report. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-014.permissions",
+      "manager": "M01",
+      "manager_head": "654cd7baa1a0c9fe0c4198eed1d36b806f9804da",
+      "witness_revision": "654cd7baa1a0c9fe0c4198eed1d36b806f9804da",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
+      "line": 54,
+      "end_line": 230,
+      "selector": "accounting reader can view cash monitoring and open drawer reports",
+      "reason": "The witness observes denial for an actor without accounting.view, then under accounting.view opens Financial reports, selects Inventory, expands Manufacturing order cost, and verifies the exact report's empty-state result for the empty fixture. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

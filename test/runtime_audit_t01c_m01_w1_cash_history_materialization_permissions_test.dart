@@ -13,6 +13,7 @@ import 'package:printing/src/printer.dart';
 import 'package:ventio/app.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/services/payment_voucher_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_page.dart';
@@ -558,6 +559,112 @@ void main() {
       });
       expect(counts!.source, 1);
       expect(counts.materialized, 0);
+    },
+  );
+
+  test(
+    'AUX-071.calculation cross_module retry_idempotency legacy movements materialize with exact durable values',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      final now = DateTime.now().toUtc().toIso8601String();
+      final deviceId = store.runtime.identity.deviceId;
+      final branchId = store.runtime.identity.branchId;
+      final storeId = store.runtime.identity.storeId;
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id, entity_type, created_at, updated_at, deleted_at, device_id,
+           sync_status, store_id, branch_id, version,
+           last_modified_by_device_id, sort_index, account_type, account_id,
+           account_name, transaction_date, transaction_type, reference_id,
+           reference_no, debit, credit, currency, payment_method, note)
+        VALUES (?, 'account_transaction', ?, ?, '', ?, 'synced', ?, ?, 1,
+           ?, 1, 'customer', 'm01-w1-aux071-calc-customer',
+           'M01 W1 materialized customer', ?, 'paymentReceived', ?,
+           'M01-W1-LEGACY-RECEIPT', 0, 19.37, 'USD', 'Cash', 'receipt')
+        ''', variables: <Variable<Object>>[
+        const Variable<String>('m01-w1-aux071-calc-receipt'),
+        Variable<String>(now),
+        Variable<String>(now),
+        Variable<String>(deviceId),
+        Variable<String>(storeId),
+        Variable<String>(branchId),
+        Variable<String>(deviceId),
+        Variable<String>(now),
+        const Variable<String>('m01-w1-aux071-calc-receipt'),
+      ]);
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id, entity_type, created_at, updated_at, deleted_at, device_id,
+           sync_status, store_id, branch_id, version,
+           last_modified_by_device_id, sort_index, account_type, account_id,
+           account_name, transaction_date, transaction_type, reference_id,
+           reference_no, debit, credit, currency, payment_method, note)
+        VALUES (?, 'account_transaction', ?, ?, '', ?, 'synced', ?, ?, 1,
+           ?, 2, 'supplier', 'm01-w1-aux071-calc-supplier',
+           'M01 W1 materialized supplier', ?, 'paymentPaid', ?,
+           'M01-W1-LEGACY-PAYMENT', 7.21, 0, 'USD', 'Cash', 'payment')
+        ''', variables: <Variable<Object>>[
+        const Variable<String>('m01-w1-aux071-calc-payment'),
+        Variable<String>(now),
+        Variable<String>(now),
+        Variable<String>(deviceId),
+        Variable<String>(storeId),
+        Variable<String>(branchId),
+        Variable<String>(deviceId),
+        Variable<String>(now),
+        const Variable<String>('m01-w1-aux071-calc-payment'),
+      ]);
+      final locationBefore = await db.customSelect('''
+        SELECT current_balance FROM cash_locations
+        WHERE id = 'cl_main_drawer'
+        ''').getSingle();
+      final service = PaymentVoucherService(db);
+
+      await Future.wait<void>(<Future<void>>[
+        service.backfillLegacyCashLedger(),
+        service.backfillLegacyCashLedger(),
+      ]);
+      await service.backfillLegacyCashLedger();
+
+      final rows = await db.customSelect('''
+        SELECT reference_id, amount, direction, party_type, party_id, currency
+        FROM cash_ledger_transactions
+        WHERE reference_type = 'legacy_account_transaction'
+          AND reference_id IN (?, ?)
+        ORDER BY reference_id
+        ''', variables: const <Variable<Object>>[
+        Variable<String>('m01-w1-aux071-calc-payment'),
+        Variable<String>('m01-w1-aux071-calc-receipt'),
+      ]).get();
+      final locationAfter = await db.customSelect('''
+        SELECT current_balance FROM cash_locations
+        WHERE id = 'cl_main_drawer'
+        ''').getSingle();
+      final receipt = rows.singleWhere(
+        (row) =>
+            row.read<String>('reference_id') == 'm01-w1-aux071-calc-receipt',
+      );
+      final payment = rows.singleWhere(
+        (row) =>
+            row.read<String>('reference_id') == 'm01-w1-aux071-calc-payment',
+      );
+
+      expect(rows, hasLength(2));
+      expect(receipt.read<double>('amount'), 19.37);
+      expect(receipt.read<String>('direction'), 'in');
+      expect(receipt.read<String>('party_type'), 'customer');
+      expect(receipt.read<String>('party_id'), 'm01-w1-aux071-calc-customer');
+      expect(receipt.read<String>('currency'), 'USD');
+      expect(payment.read<double>('amount'), 7.21);
+      expect(payment.read<String>('direction'), 'out');
+      expect(payment.read<String>('party_type'), 'supplier');
+      expect(payment.read<String>('party_id'), 'm01-w1-aux071-calc-supplier');
+      expect(payment.read<String>('currency'), 'USD');
+      expect(
+        locationAfter.read<double>('current_balance'),
+        locationBefore.read<double>('current_balance'),
+      );
     },
   );
 }

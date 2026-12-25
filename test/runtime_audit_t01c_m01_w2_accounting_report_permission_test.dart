@@ -143,7 +143,7 @@ void main() {
   );
 
   testWidgets(
-    'AUD-T01C-M01-W2-RPT019-PERM accounting view user can print the selected report',
+    'AUD-T01C-M01-W2-RPT019-CALC accounting report print retains fixture account signs',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -165,6 +165,17 @@ void main() {
           JournalLineDraft(accountId: salesAccount, debit: 0, credit: 44),
         ],
       ));
+      final fixtureAccounts = await SqliteMigrationManager.database!.customSelect(
+        'SELECT id, code FROM accounts WHERE id IN (?, ?)',
+        variables: <Variable<Object>>[
+          Variable<String>(cashAccount),
+          Variable<String>(salesAccount),
+        ],
+      ).get();
+      final accountCodes = <String, String>{
+        for (final row in fixtureAccounts)
+          row.read<String>('id'): row.read<String>('code'),
+      };
       const actorId = 'm01-w2-accounting-view-only-print-user';
       const grants = <AppPermission>{AppPermission.accountingView};
       await store.security.applySessionUser(
@@ -204,10 +215,22 @@ void main() {
       final tr = AppLocalizations.of(
         tester.element(find.byType(AccountingPage)),
       );
-      expect(
-        find.text(formatUsdReferenceAmount(44, store.runtime.profile)),
-        findsWidgets,
-      );
+      final reportTable = tester.widget<DataTable>(find.byType(DataTable).first);
+      DataRow rowFor(String accountId) => reportTable.rows.singleWhere(
+            (row) =>
+                (row.cells.first.child as Text).data == accountCodes[accountId],
+          );
+      final cashRow = rowFor(cashAccount);
+      final salesRow = rowFor(salesAccount);
+      final fortyFour = formatUsdReferenceAmount(44, store.runtime.profile);
+      final zero = formatUsdReferenceAmount(0, store.runtime.profile);
+      expect((cashRow.cells[3].child as Text).data, fortyFour);
+      expect((cashRow.cells[4].child as Text).data, zero);
+      expect((salesRow.cells[3].child as Text).data, zero);
+      expect((salesRow.cells[4].child as Text).data, fortyFour);
+      final totals = reportTable.rows.last;
+      expect((totals.cells[3].child as Text).data, fortyFour);
+      expect((totals.cells[4].child as Text).data, fortyFour);
       final printButton = find.byTooltip(tr.text('print'));
       expect(printButton, findsOneWidget);
       await tester.tap(printButton);
