@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-053.concurrency",
+      "manager": "M03",
+      "manager_head": "9e57dbfb882082474267ded8c5d4b57b3160a611",
+      "witness_revision": "9e57dbfb882082474267ded8c5d4b57b3160a611",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+      "line": 201,
+      "end_line": 255,
+      "selector": "M03 assistant key removal serializes overlapping UI requests",
+      "reason": "The test holds the actual platform delete operation in flight and checks the owning Remove Key control has no callback while the operation is pending. It confirms only one delete reached secure storage, then releases the operation and verifies the key is absent. This covers the UI concurrency boundary for overlapping removal attempts. Execution remains NOT_RUN."
+    }
+  ]
+}
