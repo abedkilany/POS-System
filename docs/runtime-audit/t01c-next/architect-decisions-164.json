@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-015.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "8580de9ab0499dfab7f0551d1e32f5b7997fa0e5",
+      "witness_revision": "8580de9ab0499dfab7f0551d1e32f5b7997fa0e5",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_invalid_boundary_test.dart",
+      "line": 17,
+      "end_line": 78,
+      "selector": "M03 Sync now reports a rejected Host pull without advancing",
+      "reason": "The actual Settings Sync now action reaches a local Host fixture that returns HTTP 503 for /changes/pull. The witness asserts exactly one pull request, a visible failure carrying 503, no sync-completed result, and an unchanged persisted pull cursor. This is a focused transport failure boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-004.restart",
+      "manager": "M03",
+      "manager_head": "20089fa591ec56b30379d20a4d1b6011fc45b16b",
+      "witness_revision": "20089fa591ec56b30379d20a4d1b6011fc45b16b",
+      "test_path": "test/runtime_audit_t01c_m03_w3_recovery_identity_restart_test.dart",
+      "line": 11,
+      "end_line": 60,
+      "selector": "M03 recovery identity export uses the persisted identity after database reopen",
+      "reason": "The witness writes a recovery key, closes the original fixture through orderly shutdown and database reset, then opens a fresh fixture against the same SQLite file. It asserts store, branch, and recovery identities after reopen and validates the emitted recovery export against the persisted recovery key. This covers the indexed persistence checkpoint; execution remains NOT_RUN."
+    }
+  ]
+}
