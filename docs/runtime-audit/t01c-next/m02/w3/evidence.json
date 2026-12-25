@@ -1513,6 +1513,20 @@
         "lib/data/app_store_domains_security.dart:268-269",
         "test/runtime_audit_w16_security_accounts_test.dart:560-640"
       ]
+    },
+    {
+      "requirement_id": "PRD-024.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the widget candidate checks the product form's add-to-quick-products path, which persists the product before calling the quick-page preference writer. The trigger rejects the later local_key_values mirror insert; direct postimages show the settings scalar contains the newly assigned quick slot while local_key_values and LocalDatabaseService still expose the old JSON. This is concrete split-write evidence. The test does not assert an error/recovery contract, compensation, or reconciliation after reload, and does not establish atomicity. Retain PARTIAL / NOT_RUN.",
+      "source_references": [
+        "lib/features/products/products_page_components_02.dart:592-594",
+        "lib/features/products/products_page_methods_02.dart:580-585",
+        "lib/features/products/products_page_methods_02.dart:606-679",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-836",
+        "lib/core/services/local_database_service_impl_03.dart:108-117",
+        "test/runtime_audit_t01c_m02_w2_quick_product_failure_atomicity_test.dart:15-105"
+      ]
     }
   ],
   "candidates": [
