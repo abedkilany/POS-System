@@ -391,7 +391,7 @@ void main() {
   );
 
   test(
-    'cash transfer audit report exposes the rounded fixture amount',
+    'RPT-012.calculation cash transfer audit report exposes the rounded fixture amount',
     () async {
       final db = await _openDb();
       addTearDown(SqliteMigrationManager.resetForTesting);

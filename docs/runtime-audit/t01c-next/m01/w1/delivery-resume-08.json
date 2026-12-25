@@ -5,7 +5,8 @@
   "scope": "SUP-001 stable supplier create replay after a transient insert failure",
   "bundle_summary": {
     "keys": 1,
-    "review_candidates": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },

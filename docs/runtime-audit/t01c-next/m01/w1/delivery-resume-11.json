@@ -5,11 +5,13 @@
   "scope": "AUX-071 cash-ledger materialization calculation, receiving table, and replay cardinality",
   "bundle_summary": {
     "keys": 3,
-    "review_candidates": 3,
+    "review_candidates": 0,
+    "architect_accepted_not_run": 3,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
+  "architect_review_note": "The Architect reported acceptance of all three witnesses as ACCEPTED_NOT_RUN after commit 20a60b6c. The latest fetched architect ledger snapshot 89061713 still showed PARTIAL; this worker manifest records the review outcome while canonical ledger reconciliation remains with the Architect.",
   "requirements": [
     {
       "requirement_id": "AUX-071.calculation",
@@ -21,8 +23,9 @@
         "line": 566
       },
       "verification_logic": "Fixture source transactions have customer credit 19.37 USD and supplier debit 7.21 USD. The test independently reads derived cash_ledger_transactions and asserts the exact amounts, in/out signs, party types and IDs, currency, and unchanged drawer balance.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "This witness was not executed. Assertions are scoped to the two explicit fixture movements.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "architect_disposition": "ACCEPTED_NOT_RUN",
+      "blocker": "Accepted by Architect after static review; execution remains NOT_RUN.",
       "execution": "NOT_RUN"
     },
     {
@@ -35,8 +38,9 @@
         "line": 566
       },
       "verification_logic": "The materialization service consumes account_transactions with stable receipt/payment references and produces corresponding cash_ledger_transactions rows. Direct SQLite reads verify both receiving rows and their account-party identity.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "This witness was not executed. It exercises the service materialization path and does not add a new owner-page UI trigger.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "architect_disposition": "ACCEPTED_NOT_RUN",
+      "blocker": "Accepted by Architect after static review; execution remains NOT_RUN.",
       "execution": "NOT_RUN"
     },
     {
@@ -49,8 +53,9 @@
         "line": 566
       },
       "verification_logic": "Two concurrent backfill calls are followed by a third sequential replay for the same two source references. The final direct query asserts exactly two ledger rows, one per stable reference, with the original fixture values.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "This witness was not executed. It checks durable materialization cardinality but does not assert a separate sync-event or audit-event replay contract.",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "architect_disposition": "ACCEPTED_NOT_RUN",
+      "blocker": "Accepted by Architect after static review; execution remains NOT_RUN.",
       "execution": "NOT_RUN"
     }
   ]

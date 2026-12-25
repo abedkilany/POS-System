@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "20a60b6c",
+  "scope": "SAL-011 refund compensation and RPT-012 rounded report calculation",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 2,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-011.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+        "selector": "SAL-011.reversal partial return cash refund is capped by the credit note and posts matching journals",
+        "line": 209
+      },
+      "verification_logic": "The cash refund is capped at the return credit note entitlement, reduces the drawer by the exact refundable amount, and posts linked sale_return and sale_refund journal entries. The test checks the receivable, returns/tax, inventory, COGS, cash, and cash-ledger compensation lines by stable source reference, then verifies an excess refund has no effects.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It covers the sale-return cash compensation flow and its financial links.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-012.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_accounting_reports_test.dart",
+        "selector": "RPT-012.calculation cash transfer audit report exposes the rounded fixture amount",
+        "line": 394
+      },
+      "verification_logic": "A 12.345 fixture transfer is created between named locations. Direct SQLite verifies it persisted as 12.35, and the cash transfer audit report independently returns 12.35 with the exact source/destination and posted status.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It covers the report's rounded amount and named fixture locations.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
