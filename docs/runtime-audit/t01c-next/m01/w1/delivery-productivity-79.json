@@ -5,7 +5,7 @@
   "scope": "Current-ledger-filtered M01-W1 cash-history materialization permission witness",
   "bundle_summary": {
     "keys": 1,
-    "newly_authored_test_cases": 1,
+    "newly_authored_test_cases": 2,
     "modified_test_cases": 0,
     "review_candidates": 1,
     "acceptance_claimed": false
@@ -19,10 +19,18 @@
       "witness": {
         "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
         "selector": "cash history access gate prevents legacy ledger materialization for a denied actor",
-        "line": 66
+        "line": 140
       },
-      "source_reference": "lib/app_split_02.dart:661-668; lib/features/cash/cash_history_panel.dart:70-83; lib/core/services/payment_voucher_service_methods_06.dart:180-293",
-      "verification_logic": "Creates a matching device/branch cash drawer and one eligible legacy customer cash receipt. With no cash_box.view grant, MainShell omits CashPage and an independent SQLite count remains zero. After granting only cash_box.view and opening the Cash Box route, CashHistoryPanel materializes exactly one cash-ledger row; the row has the expected $9.99 inbound amount and source ID while the drawer balance remains 40.",
+      "additional_witnesses": [
+        {
+          "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+          "selector": "customer ledger permission gates receipt lookup backfill and printing",
+          "line": 229
+        }
+      ],
+      "source_reference": "lib/app_split_02.dart:661-668; lib/features/cash/cash_history_panel.dart:70-83; lib/features/customers/customers_page.dart:413-435; lib/features/accounts/account_ledger_widgets.dart:257-365; lib/core/services/payment_voucher_service_methods_01.dart:312-350; lib/core/services/payment_voucher_service_methods_02.dart:6-45; lib/core/services/payment_voucher_service_methods_06.dart:180-293",
+      "verification_logic": "Covers both user-facing backfill triggers: CashHistoryPanel load and printing a legacy account receipt whose ledger row is missing. For each, it first proves the restricted route/control is unavailable and the ledger is unchanged; after granting the owning view permission, it drives the exact route and asserts one $9.99 inbound durable row with the source transaction ID while the drawer balance remains 40. The receipt is actually sent through the print callback and returns PDF bytes.",
+      "scope_note": "The owner index also groups a voucher-edit history prerequisite. Repository-wide source search at this checkpoint found no application call site for PaymentVoucherService.editReceipt or editPayment; backfill there is an internal service preflight, not a separately reachable UI action with an actor permission to assert. The permission witness therefore scopes to the two actor-reachable trigger routes above; it does not claim that direct service invocation is authorized or accepted.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"

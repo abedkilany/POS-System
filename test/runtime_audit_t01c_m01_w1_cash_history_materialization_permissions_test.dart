@@ -1,16 +1,53 @@
+import 'dart:async';
+import 'dart:typed_data';
+
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/src/callback.dart';
+import 'package:printing/src/interface.dart';
+import 'package:printing/src/output_type.dart';
+import 'package:printing/src/printer.dart';
 import 'package:ventio/app.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/cash/cash_page.dart';
+import 'package:ventio/features/customers/customers_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/customer.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+
+class _ReceiptPrintObserver extends PrintingPlatform {
+  int calls = 0;
+  final output = Completer<Uint8List>();
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    calls += 1;
+    final bytes = await onLayout(format);
+    if (!output.isCompleted) output.complete(bytes);
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Only receipt print dispatch is observed.');
+}
 
 Future<void> _setCashHistoryActor(AppStore store, {required bool allowed}) async {
   final grants = allowed ? <String>{AppPermission.cashBoxView} : <String>{};
@@ -23,6 +60,28 @@ Future<void> _setCashHistoryActor(AppStore store, {required bool allowed}) async
       fullName: actorId,
       username: actorId,
       roleId: 'm01-w1-aux071-cash-history-role',
+      passwordHash: '',
+      extraPermissions: grants,
+    ),
+    currentRole: actorId,
+    permissions: grants,
+    rememberLogin: false,
+  );
+}
+
+Future<void> _setCustomerLedgerActor(AppStore store,
+    {required bool canViewLedger}) async {
+  final grants = <String>{AppPermission.customersView};
+  if (canViewLedger) grants.add(AppPermission.customersLedgerView);
+  final actorId = canViewLedger
+      ? 'm01-w1-aux071-customer-ledger-viewer'
+      : 'm01-w1-aux071-customer-ledger-denied';
+  await store.security.applySessionUser(
+    activeUser: AppUser(
+      id: actorId,
+      fullName: actorId,
+      username: actorId,
+      roleId: 'm01-w1-aux071-customer-ledger-role',
       passwordHash: '',
       extraPermissions: grants,
     ),
@@ -52,10 +111,25 @@ Future<void> _mountMainShell(WidgetTester tester, AppStore store) async {
   await tester.pumpAndSettle(const Duration(milliseconds: 100));
 }
 
-Future<int> _legacyLedgerRows() async {
+Widget _wrapCustomersPage(Widget child) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: Scaffold(body: child),
+    );
+
+Future<int> _legacyLedgerRows({
+  String referenceId = 'm01-w1-aux071-source-row',
+}) async {
   final result = await SqliteMigrationManager.database!.customSelect(
     'SELECT COUNT(*) AS row_count FROM cash_ledger_transactions '
-    "WHERE reference_id = 'm01-w1-aux071-legacy-account-transaction'",
+    'WHERE reference_id = ?',
+    variables: <Variable<Object>>[Variable<String>(referenceId)],
   ).getSingle();
   return result.read<int>('row_count');
 }
@@ -139,17 +213,142 @@ void main() {
                    cl.current_balance
             FROM cash_ledger_transactions clt
             JOIN cash_locations cl ON cl.id = clt.cash_location_id
-            WHERE clt.reference_id =
-              'm01-w1-aux071-legacy-account-transaction'
+            WHERE clt.reference_id = 'm01-w1-aux071-source-row'
           ''').getSingle());
       expect(persisted, isNotNull);
       expect(persisted!.read<double>('amount'), 9.99);
       expect(persisted.read<String>('direction'), 'in');
       expect(
         persisted.read<String>('reference_id'),
-        'm01-w1-aux071-legacy-account-transaction',
+        'm01-w1-aux071-source-row',
       );
       expect(persisted.read<double>('current_balance'), 40);
+    },
+  );
+
+  testWidgets(
+    'customer ledger permission gates receipt lookup backfill and printing',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        const customerId = 'm01-w1-aux071-account-customer';
+        await ready.commerce.addOrUpdateCustomer(
+          const Customer(
+            id: customerId,
+            name: 'M01 W1 AUX071 customer',
+            phone: '555-0171',
+            address: 'AUX071 address',
+          ),
+        );
+        final db = SqliteMigrationManager.database!;
+        final now = DateTime.now().toUtc().toIso8601String();
+        final deviceId = ready.runtime.identity.deviceId;
+        final branchId = ready.runtime.identity.branchId;
+        await db.customInsert('''
+          INSERT INTO cash_locations
+            (id, code, name, type, account_id, current_balance, created_at,
+             updated_at, store_id, branch_id, device_id)
+          VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 40, ?, ?, ?, ?, ?)
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-aux071-account-location'),
+          const Variable<String>('M01-W1-AUX071-ACCOUNT'),
+          const Variable<String>('M01 W1 AUX071 account drawer'),
+          Variable<String>(now),
+          Variable<String>(now),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+        ]);
+        await db.customInsert('''
+          INSERT INTO account_transactions
+            (id, entity_type, created_at, updated_at, deleted_at, device_id,
+             sync_status, store_id, branch_id, version,
+             last_modified_by_device_id, sort_index, account_type, account_id,
+             account_name, transaction_date, transaction_type, reference_id,
+             reference_no, debit, credit, currency, payment_method, note)
+          VALUES (?, 'account_transaction', ?, ?, '', ?, 'synced', ?, ?, 1,
+             ?, 1, 'customer', ?, 'M01 W1 AUX071 customer', ?,
+             'paymentReceived', '', 'M01-W1-AUX071-ACCOUNT-RECEIPT',
+             0, 9.99, 'USD', 'Cash', 'legacy receipt lookup')
+          ''', variables: <Variable<Object>>[
+          const Variable<String>('m01-w1-aux071-account-transaction'),
+          Variable<String>(now),
+          Variable<String>(now),
+          Variable<String>(deviceId),
+          Variable<String>(ready.runtime.identity.storeId),
+          Variable<String>(branchId),
+          Variable<String>(deviceId),
+          const Variable<String>(customerId),
+          Variable<String>(now),
+        ]);
+        await ready.accounting.refreshFromSqlite();
+        await _setCustomerLedgerActor(ready, canViewLedger: false);
+        return ready;
+      }))!;
+
+      await tester.pumpWidget(
+        _wrapCustomersPage(CustomersPage(store: store)),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(CustomersPage)));
+      final customerRow = find.ancestor(
+        of: find.text('M01 W1 AUX071 customer'),
+        matching: find.byType(ListTile),
+      );
+      expect(customerRow, findsOneWidget);
+      final ledgerButton = find.descendant(
+        of: customerRow,
+        matching: find.byTooltip(tr.text('account_ledger')),
+      );
+      expect(ledgerButton, findsOneWidget);
+      expect(tester.widget<IconButton>(ledgerButton).onPressed, isNull);
+      expect(await tester.runAsync(_legacyLedgerRows), 0);
+
+      await tester.runAsync(
+          () => _setCustomerLedgerActor(store, canViewLedger: true));
+      await tester.pumpWidget(
+        _wrapCustomersPage(CustomersPage(store: store)),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final allowedRow = find.ancestor(
+        of: find.text('M01 W1 AUX071 customer'),
+        matching: find.byType(ListTile),
+      );
+      final allowedLedgerButton = find.descendant(
+        of: allowedRow,
+        matching: find.byTooltip(tr.text('account_ledger')),
+      );
+      expect(allowedLedgerButton, findsOneWidget);
+      expect(tester.widget<IconButton>(allowedLedgerButton).onPressed,
+          isNotNull);
+      await tester.tap(allowedLedgerButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final receiptButton = find.byTooltip('Print receipt');
+      expect(receiptButton, findsOneWidget);
+
+      final observer = _ReceiptPrintObserver();
+      final previousPlatform = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previousPlatform);
+      await tester.tap(receiptButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final bytes = await tester.runAsync(
+        () => observer.output.future.timeout(const Duration(seconds: 10)),
+      );
+      expect(observer.calls, 1);
+      expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
+      expect(
+        await tester.runAsync(() => _legacyLedgerRows(
+              referenceId: 'm01-w1-aux071-account-transaction',
+            )),
+        1,
+      );
+      expect(tester.takeException(), isNull);
     },
   );
 }
