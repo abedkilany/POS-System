@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "INV-001.failure_atomicity",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_warehouse_cash.dart:14-59",
+    "test/runtime_audit_t01c_m02_w1_warehouse_create_failure_atomicity_test.dart:14-85"
+  ],
+  "source_observation": "createWarehouse appends the warehouse to `_warehouses`, remembers its SQLite dirty payload, and records a create sync change before awaiting `_saveDirty(warehouses: true, sync: true)`. There is no local rollback in the method after that await fails.",
+  "candidate_review": "The unexecuted candidate injects failures for the matching SQLite warehouse insert/update, expects the operation to throw, then checks the cached warehouse and sync change against independent durable warehouse and sync_events reads. Its assertions are aligned with the source ordering and expose both state layers.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. The candidate is designed to show a memory/queue versus durable split and cannot establish atomicity; no acceptance claim is made until execution and an approved recovery/consistency result are available.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
