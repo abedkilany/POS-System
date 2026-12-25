@@ -898,6 +898,20 @@
         "lib/data/app_store_catalog_parties_expenses.dart:128-176",
         "test/runtime_audit_t01c_m02_w3_product_create_test.dart:15-48"
       ]
+    },
+    {
+      "requirement_id": "PRD-001.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-001-R-01 created product survives closing and reopening SQLite",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate creates a product, shuts down the fixture AppStore and SQLite connection, reopens the validated existing SQLite database, initializes a fresh AppStore, and checks the product through both the rehydrated catalog and a direct products-table query for exact ID, code, name, price, cost, and active deletion marker. This is a durable restart checkpoint; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_catalog_parties_expenses.dart:78-176",
+        "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:404-431",
+        "test/runtime_audit_t01c_m02_w3_product_create_test.dart:12-30",
+        "test/runtime_audit_t01c_m02_w3_product_create_test.dart:121-152"
+      ]
     }
   ]
 }
