@@ -1,0 +1,101 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/direct_sync_settings.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_identity.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Future<void> _reopenValidatedSqlite() async {
+  final status =
+      await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+  expect(status.sqliteFoundationReady, isTrue);
+  await LocalDatabaseService.useSqliteDatabaseForTesting(
+    SqliteMigrationManager.database!,
+  );
+  await LocalDatabaseService.initialize();
+}
+
+Future<int> _syncEventCount() async => (await SqliteMigrationManager.database!
+        .customSelect('SELECT COUNT(*) AS count FROM sync_events')
+        .getSingle())
+    .read<int>('count');
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test(
+    'AUD-T01C-M02-W2-AUX-061 repeated incomplete-bootstrap startup stays invalidated',
+    () async {
+      final setup = await support.readyPhase5SqliteStore();
+      final ownerId = setup.security.storeOwnerUser!.id;
+      await LocalDatabaseService.setString('active_user_v1', ownerId);
+      await LocalDatabaseService.setString('remember_login_v1', 'true');
+      final eventsBeforeRestart = await _syncEventCount();
+      final clientIdentity = setup.runtime.identity.copyWith(
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        hostDeviceId: 'm02-w2-bootstrap-host',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(clientIdentity.toJson()),
+      );
+      await const DirectSyncSettings(
+        apiBaseUrl: 'https://m02-w2-bootstrap.invalid',
+        peerDeviceId: 'm02-w2-bootstrap-host',
+        setupComplete: false,
+      ).save();
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      final firstStartup = AppStore();
+      try {
+        await firstStartup.runtime.initialize();
+        expect(firstStartup.runtime.identity.isClient, isTrue);
+        expect(firstStartup.security.activeUser, isNull);
+        expect(firstStartup.security.rememberLogin, isFalse);
+        expect(LocalDatabaseService.getString('active_user_v1'), '');
+        expect(LocalDatabaseService.getString('remember_login_v1'), 'false');
+        expect(
+          (await BusinessSqliteStore.readUsers(
+            SqliteMigrationManager.database!,
+          )).any((user) => user.id == ownerId),
+          isTrue,
+        );
+        expect(await _syncEventCount(), eventsBeforeRestart);
+      } finally {
+        await firstStartup.runtime.prepareForShutdown();
+        firstStartup.dispose();
+      }
+
+      await LocalDatabaseService.resetForTesting();
+      await _reopenValidatedSqlite();
+      final replayedStartup = AppStore();
+      try {
+        await replayedStartup.runtime.initialize();
+        expect(replayedStartup.runtime.identity.isClient, isTrue);
+        expect(replayedStartup.security.activeUser, isNull);
+        expect(replayedStartup.security.rememberLogin, isFalse);
+        expect(LocalDatabaseService.getString('active_user_v1'), '');
+        expect(LocalDatabaseService.getString('remember_login_v1'), 'false');
+        expect(await _syncEventCount(), eventsBeforeRestart);
+        expect(
+          (await BusinessSqliteStore.readUsers(
+            SqliteMigrationManager.database!,
+          )).where((user) => user.id == ownerId),
+          hasLength(1),
+        );
+      } finally {
+        await replayedStartup.runtime.prepareForShutdown();
+        replayedStartup.dispose();
+      }
+    },
+  );
+}
