@@ -1,5 +1,9 @@
 import 'package:drift/drift.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
+import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/core/sync_unified/sync_device_state.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -44,5 +48,73 @@ void main() {
         .singleWhere((state) => state.deviceId == clientId);
     expect(peer.lastAckSequence, 17);
     expect(peer.lastAppliedSequence, 17);
+  });
+
+  testWidgets('SettingsPage suspend and resume keep the device cursor',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    m03UseWideView(tester);
+    const clientId = 'm03-w2-settings-suspend-client';
+    await LanSyncSettings(
+      host: '127.0.0.1',
+      port: 8787,
+      autoSyncEnabled: false,
+      hostModeEnabled: true,
+      setupComplete: true,
+      mode: LanSyncDeviceMode.host,
+      hostRegistry: const <String, HostRegistryDevice>{
+        clientId: HostRegistryDevice(
+          clientDeviceId: clientId,
+          deviceToken: 'm03-w2-settings-token',
+          deviceName: 'M03 test client',
+        ),
+      },
+    ).save();
+    await SyncDeviceStateStore.recordPeerSyncResult(
+      deviceId: clientId,
+      transport: 'lan',
+      appliedSequence: 23,
+      ackSequence: 23,
+    );
+
+    await tester.pumpWidget(
+      m03App(SettingsPage(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      )),
+    );
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+    await tester.tap(find.text(tr.text('sync')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(tr.text('suspend')).first);
+    await tester.pumpAndSettle();
+    expect(SyncDeviceAccessStore.isSuspended(clientId), isTrue);
+    var rows = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_suspended_devices_v1'),
+      ],
+    ).get();
+    expect(rows.single.read<String>('value'), contains(clientId));
+    expect(find.text(tr.text('resume')), findsOneWidget);
+
+    await tester.tap(find.text(tr.text('resume')));
+    await tester.pumpAndSettle();
+    expect(SyncDeviceAccessStore.isSuspended(clientId), isFalse);
+    rows = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_suspended_devices_v1'),
+      ],
+    ).get();
+    expect(rows.single.read<String>('value'), isNot(contains(clientId)));
+    final peer = SyncDeviceStateStore.loadPeerStates()
+        .singleWhere((state) => state.deviceId == clientId);
+    expect(peer.lastAckSequence, 23);
+    expect(peer.lastAppliedSequence, 23);
   });
 }
