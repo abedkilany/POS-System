@@ -59,6 +59,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_expiry_batch_adjust_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-INV-009-N-01 expiry batch quantity adjustment persists movement",
       "reason": "Seeds an active warehouse batch, applies a positive adjustment through the inventory owner, and independently checks the batch-balance quantity/version and matching durable stock movement. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-012.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-012-I-01 used unit cannot be deleted without replacement",
+      "reason": "Attempts to delete a unit still referenced by a product without a replacement, checks the expected rejection, and verifies the linked product and active unit remain unchanged in memory and SQLite. Candidate execution remains NOT_RUN."
     }
   ]
 }

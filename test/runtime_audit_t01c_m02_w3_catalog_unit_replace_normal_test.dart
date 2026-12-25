@@ -65,4 +65,48 @@ void main() {
       expect(replacementRow.read<String>('deleted_at'), isEmpty);
     },
   );
+
+  test(
+    'AUD-T01C-M02-W3-PRD-012-I-01 used unit cannot be deleted without replacement',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final unit = CatalogItem(
+        id: 'm02-w3-unit-reject-delete',
+        nameEn: 'M02 Used Unit',
+        nameAr: 'وحدة',
+      );
+      const productId = 'm02-w3-unit-reject-product';
+      await store.catalog.addOrUpdateUnit(unit);
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: productId,
+        code: 'M02-W3-UNIT-REJECT',
+        stock: 0,
+      ).copyWith(unit: unit.nameEn));
+
+      await expectLater(
+        store.catalog.replaceAndDeleteCatalogItem(type: 'unit', item: unit),
+        throwsStateError,
+      );
+
+      expect(store.catalog.productById(productId)!.unit, unit.nameEn);
+      expect(
+        store.catalog.units.singleWhere((item) => item.id == unit.id).isDeleted,
+        isFalse,
+      );
+      final db = SqliteMigrationManager.database!;
+      final productRow = await db.customSelect(
+        'SELECT id, unit FROM products WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(productId)],
+      ).getSingle();
+      expect(productRow.read<String>('id'), productId);
+      expect(productRow.read<String>('unit'), unit.nameEn);
+      final unitRow = await db.customSelect(
+        'SELECT id, name_en, deleted_at FROM catalog_units WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(unit.id)],
+      ).getSingle();
+      expect(unitRow.read<String>('id'), unit.id);
+      expect(unitRow.read<String>('name_en'), unit.nameEn);
+      expect(unitRow.read<String>('deleted_at'), isEmpty);
+    },
+  );
 }
