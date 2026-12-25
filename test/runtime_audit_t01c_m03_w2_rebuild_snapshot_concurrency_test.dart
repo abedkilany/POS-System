@@ -42,6 +42,7 @@ void main() {
     );
     addTearDown(fixture.close);
     final clientDeviceId = fixture.store.runtime.identity.deviceId;
+    const staleProductId = 'm03-rebuild-concurrency-client-only';
     await fixture.store.catalog.addOrUpdateProduct(
       Product(
         id: productId,
@@ -51,6 +52,17 @@ void main() {
         cost: 4,
         stock: 1,
         category: 'M03',
+      ),
+    );
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: staleProductId,
+        name: 'Client-only preimage',
+        code: 'M03-CLIENT-ONLY',
+        price: 8,
+        cost: 3,
+        stock: 2,
+        category: 'M03 local',
       ),
     );
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -104,6 +116,11 @@ void main() {
           .name,
       'Authoritative Host product',
     );
+    expect(
+      fixture.store.catalog.allProductsForDiagnostics
+          .any((product) => product.id == staleProductId),
+      isFalse,
+    );
     expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
     expect(fixture.store.runtime.identity.deviceId, clientDeviceId);
     final durableProduct = await fixture.database.customSelect(
@@ -111,5 +128,12 @@ void main() {
       variables: <Variable<Object>>[Variable.withString(productId)],
     ).getSingle();
     expect(durableProduct.read<String>('name'), 'Authoritative Host product');
+    final staleDurableRows = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS count FROM products WHERE id = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString(staleProductId),
+      ],
+    ).getSingle();
+    expect(staleDurableRows.read<int>('count'), 0);
   });
 }
