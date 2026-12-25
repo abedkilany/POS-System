@@ -95,3 +95,6 @@ audit/t01c/next/m02-w3,adbe80637df255c4a234ce0bfd145f66689c108a,current-next,M02
 audit/t01c/next/m02/w1,319e01d7a838dc19b636f60fc07e529f431ca323,current-next,M02-W1 continuation worker,remote verified; SEC-010 retry blocker
 audit/t01c/next/m02-w2,2259dd14c1b12c29057cba4ab1e975513e2e45bc,current-next,M02-W2 continuation worker,remote verified; INV-003 normal candidate
 audit/t01c/next/m02-w3,de82ba08f2781d67ad82fad67c8e8a23ed485bec,current-next,M02-W3 continuation worker,remote verified; PRD-001 cross-module candidate
+audit/t01c/next/m02/w1,7b3275eab701d1c076a70f74c92cc5b247856600,current-next,M02-W1 continuation worker,remote verified; AUX-063 invalid boundary
+audit/t01c/next/m02-w2,40ddac427d6373adb9287022a6c4e602f4ab1df1,current-next,M02-W2 continuation worker,remote verified; INV-003 production guard
+audit/t01c/next/m02-w3,ac395ada07d6b4b54e68b6b8bfefdde7dbf652e1,current-next,M02-W3 continuation worker,remote verified; PRD-001 replay contract

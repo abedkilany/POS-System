@@ -354,3 +354,8 @@ Workers remain active. W1 added BAR-005 permission and SEC-013/INV-013/PRD-016 r
 ## M02 continuation — 2026-12-25 19:16 UTC
 
 No additional acceptance since decision 201. W1 added exact retry/permission/physical-read blockers; W2 added product edit calculation/persistence, printer-setting physical read, and cost-method normal candidates; W3 added SET-002/SET-016 consumer and PRD-001 quick-add wiring candidates. Current M02 counts are 422 accepted, 155 partial, 49 missing, 18 blocked; open inventory has 222 rows and no blank technical-reference fields. Current worker heads: W1 `319e01d7a838dc19b636f60fc07e529f431ca323`, W2 `2259dd14c1b12c29057cba4ab1e975513e2e45bc`, W3 `de82ba08f2781d67ad82fad67c8e8a23ed485bec`.
+
+
+## M02 continuation — 2026-12-25 19:17 UTC
+
+W1 mapped AUX-063.invalid_boundary; the service-level negative-stock guard is tested as a candidate, but startup policy wiring and UI recovery remain uncovered. W2 mapped the INV-003 production guard seam; tests enable a test-only cost override, so production rejection is not directly observed. W3 documented PRD-001’s missing stable replay identity. No additional acceptance since decision 201. M02 remains 422 accepted, 155 partial, 49 missing, 18 blocked; repository totals are 2,217 accepted and 1,211 open.
