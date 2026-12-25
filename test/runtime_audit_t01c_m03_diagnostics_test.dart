@@ -349,4 +349,48 @@ void main() {
     expect(report, contains('status=ok | isolated fixture'));
     expect(report, contains('recordCount:'));
   });
+
+  test('M03 rejected technical-log delete preserves all durable log rows', () async {
+    final fixture = await M03Fixture.open();
+    addTearDown(fixture.close);
+    final now = DateTime.now().toUtc();
+    await _writeTechnical(
+      fixture,
+      id: 'm03-delete-failure-regular',
+      message: 'regular row survives rejected clear',
+      time: now,
+    );
+    await _writeTechnical(
+      fixture,
+      id: 'm03-delete-failure-important',
+      message: 'important row survives rejected clear',
+      time: now,
+      important: true,
+    );
+    await fixture.database.customStatement('''
+      CREATE TRIGGER m03_reject_technical_log_delete
+      BEFORE DELETE ON app_logs
+      BEGIN
+        SELECT RAISE(ABORT, 'M03 injected technical-log delete failure');
+      END;
+    ''');
+
+    await expectLater(
+      AppLogger.deleteAll(includeImportant: true),
+      throwsA(predicate<Object>((error) => error
+          .toString()
+          .contains('M03 injected technical-log delete failure'))),
+    );
+
+    final rows = await fixture.database.customSelect(
+      "SELECT id FROM app_logs WHERE id LIKE 'm03-delete-failure-%' ORDER BY id",
+    ).get();
+    expect(
+      rows.map((row) => row.read<String>('id')).toList(),
+      <String>[
+        'm03-delete-failure-important',
+        'm03-delete-failure-regular',
+      ],
+    );
+  });
 }
