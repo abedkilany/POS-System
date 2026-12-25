@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "AUX-015.reversal",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/maintenance/product_cost_repair_service.dart:47-65",
+    "lib/features/maintenance/product_cost_repair_service.dart:116-151",
+    "lib/features/maintenance/product_cost_repair_service.dart:375-407",
+    "lib/features/maintenance/product_cost_repair_service.dart:535-577",
+    "lib/core/services/accounting_service_inventory_mutations.dart:166-220"
+  ],
+  "technical_blocker": "The repair recalculates product reference cost and ProductCost snapshots, updates batch unit cost, updates manufacturing movement/order cost fields, and can post a linked inventory batch revaluation journal. No inverse repair or compensating reversal routine is exposed in the inspected service; re-running the same repair is not a reversal of the prior revaluation/history. A safe inverse requires an owner-defined policy for restoring prior batch/product costs, movement/order snapshots, and journal history without erasing the original repair attribution. No witness or approved compensation contract establishes those semantics. Keep MISSING until the inverse contract and durable before/after assertions exist.",
+  "scope_note": "No test was executed."
+}
