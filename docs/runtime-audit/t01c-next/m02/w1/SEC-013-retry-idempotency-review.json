@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "SEC-013.retry_idempotency",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-SEC-013-RI-01 repeated registration result retains one local owner",
+  "source_refs": [
+    "lib/core/services/account_auth_service.dart:395-413",
+    "lib/features/security/login_gate_page_methods_02.dart:186-238",
+    "test/runtime_audit_t01c_m02_w1_registration_retry_idempotency_test.dart:15-112"
+  ],
+  "candidate_review": "The candidate sends the same normalized registration payload twice to a MockClient, applies the same stable returned result to local recovery twice, and checks one in-memory/durable owner with a stable ID. It now also asserts both captured request bodies exactly match the same username/password/fullName/storeName/trialDays fields.",
+  "technical_limit": "The mock returns a fixed successful account/store/branch result on every call, so it cannot demonstrate whether the real control plane deduplicates a replay or creates duplicate remote accounts. The registration API has no caller-supplied request identity in its signature/body.",
+  "review_disposition": "Keep MISSING/NOT_RUN. The stronger witness confirms identical request payloads and local owner cardinality, but does not establish remote idempotency or server duplicate prevention. No acceptance claim is made.",
+  "scope": "Source/candidate review only; test remains unexecuted and no application code changed."
+}
