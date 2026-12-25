@@ -46658,6 +46658,36 @@
       "line": 12,
       "end_line": 57,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "09dba10bb744e20ead04defcd7ca50fd4b2b04af",
+      "requirement_id": "AUX-019.permissions",
+      "witness_ref": "09dba10bb744e20ead04defcd7ca50fd4b2b04af",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_settings_route_permissions_test.dart",
+      "selector": "M03 settings-view actor can open provider setup from assistant chat",
+      "reason": "Drives the actual assistant send path without a configured provider as a settings.view-only actor, then asserts navigation to AssistantProviderSettingsPage and zero durable conversation rows. It establishes authorized access to the provider setup route for the restricted settings viewer; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 48,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "29b6d27d2a24a9dcbaa2326002864d7e443e680d",
+      "requirement_id": "AUX-047.permissions",
+      "witness_ref": "29b6d27d2a24a9dcbaa2326002864d7e443e680d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_permissions_test.dart",
+      "selector": "M03 assistant history hides another user conversation from rename controls",
+      "reason": "Creates one persisted assistant conversation as user A, switches to user B, and opens the real history dialog. It asserts the foreign title and rename/delete controls are absent while the underlying conversation remains stored. This covers per-user history permission/isolation only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 58,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -79528,6 +79558,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 12,
         "end_line": 57,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-019.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the actual assistant send path without a configured provider as a settings.view-only actor, then asserts navigation to AssistantProviderSettingsPage and zero durable conversation rows. It establishes authorized access to the provider setup route for the restricted settings viewer; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "09dba10bb744e20ead04defcd7ca50fd4b2b04af",
+        "requirement_id": "AUX-019.permissions",
+        "witness_ref": "09dba10bb744e20ead04defcd7ca50fd4b2b04af",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_settings_route_permissions_test.dart",
+        "selector": "M03 settings-view actor can open provider setup from assistant chat",
+        "reason": "Drives the actual assistant send path without a configured provider as a settings.view-only actor, then asserts navigation to AssistantProviderSettingsPage and zero durable conversation rows. It establishes authorized access to the provider setup route for the restricted settings viewer; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 48,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-047.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates one persisted assistant conversation as user A, switches to user B, and opens the real history dialog. It asserts the foreign title and rename/delete controls are absent while the underlying conversation remains stored. This covers per-user history permission/isolation only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "29b6d27d2a24a9dcbaa2326002864d7e443e680d",
+        "requirement_id": "AUX-047.permissions",
+        "witness_ref": "29b6d27d2a24a9dcbaa2326002864d7e443e680d",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_permissions_test.dart",
+        "selector": "M03 assistant history hides another user conversation from rename controls",
+        "reason": "Creates one persisted assistant conversation as user A, switches to user B, and opens the real history dialog. It asserts the foreign title and rename/delete controls are absent while the underlying conversation remains stored. This covers per-user history permission/isolation only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 58,
         "execution": "NOT_RUN"
       }
     }

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-047.permissions",
+      "manager": "M03",
+      "manager_head": "29b6d27d2a24a9dcbaa2326002864d7e443e680d",
+      "witness_revision": "29b6d27d2a24a9dcbaa2326002864d7e443e680d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_permissions_test.dart",
+      "line": 12,
+      "end_line": 58,
+      "selector": "M03 assistant history hides another user conversation from rename controls",
+      "reason": "Creates one persisted assistant conversation as user A, switches to user B, and opens the real history dialog. It asserts the foreign title and rename/delete controls are absent while the underlying conversation remains stored. This covers per-user history permission/isolation only; execution remains NOT_RUN."
+    }
+  ]
+}
