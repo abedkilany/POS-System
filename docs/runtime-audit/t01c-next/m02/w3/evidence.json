@@ -1783,6 +1783,20 @@
         "test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart:12-57",
         "docs/runtime-audit/t01c-next/M02-remaining.csv"
       ]
+    },
+    {
+      "requirement_id": "SET-015.failure_atomicity",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the candidate injects a settings.store_profile_v5 insert failure and asserts AppStore plus AccountingService allowNegativeCashBalance changed while the durable settings row remains at its preimage. This is a cache/accounting-to-durable split. It does not read the local_key_values mirror, sync_events, pending_sync_changes, or sync_queue after failure, nor does it test retry/recovery. Source records a sync change before save and schedules profile and sync writes as separate futures, so the missing outbox postimage is material. Retain MISSING / NOT_RUN pending full affected-state and recovery-contract evidence.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:364-479",
+        "lib/core/services/accounting_service_inventory_setup.dart:27-35",
+        "test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart:61-107",
+        "docs/runtime-audit/t01c-next/M02-remaining.csv"
+      ]
     }
   ],
   "candidates": [
