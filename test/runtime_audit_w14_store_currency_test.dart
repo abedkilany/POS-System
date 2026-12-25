@@ -228,7 +228,7 @@ void main() {
     expect((matching.single.payload['branches'] as List).single['code'], 'TRP');
   });
 
-  test('AUD-T01C-W14-SET-022-P-01 settings permission denies currency/default changes',
+  test('AUD-T01C-W14-SET-002-P-01 AUD-T01C-W14-SET-022-P-01 settings permission denies currency/default changes',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await store.security.applySessionUser(
@@ -245,6 +245,10 @@ void main() {
     );
 
     final before = store.runtime.profile;
+    final persistedBefore = await SqliteMigrationManager.database!.customSelect(
+      "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+    ).getSingle();
+    final persistedProfileBefore = persistedBefore.read<String>('value');
     await expectLater(
       store.runtime.updateStoreProfile(before.copyWith(
         baseCurrency: 'LBP',
@@ -257,8 +261,16 @@ void main() {
     expect(store.runtime.profile.baseCurrency, before.baseCurrency);
     expect(store.runtime.profile.defaultProductCurrency,
         before.defaultProductCurrency);
+    expect(store.runtime.profile.defaultSaleInvoiceCurrency,
+        before.defaultSaleInvoiceCurrency);
+    expect(store.runtime.profile.defaultSalePaymentCurrency,
+        before.defaultSalePaymentCurrency);
     expect(store.sync.changes.where((item) => item.entityType == 'store_profile'),
         isEmpty);
+    final persistedAfter = await SqliteMigrationManager.database!.customSelect(
+      "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+    ).getSingle();
+    expect(persistedAfter.read<String>('value'), persistedProfileBefore);
   });
 
   test(

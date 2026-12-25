@@ -708,6 +708,18 @@
         "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
         "test/runtime_audit_w14_store_currency_test.dart:461-520"
       ]
+    },
+    {
+      "requirement_id": "SET-002.permissions",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-P-01 settings permission denies currency/default changes",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "With a session user holding no permissions, the candidate invokes the store-profile settings mutation and expects a permission denial. It verifies live currency fields and the serialized store_profile_v5 settings row remain unchanged and no store_profile sync change is queued. This independently observes the denied action's cache, durable profile, and sync side effects; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+        "test/runtime_audit_w14_store_currency_test.dart:232-271"
+      ]
     }
   ]
 }
