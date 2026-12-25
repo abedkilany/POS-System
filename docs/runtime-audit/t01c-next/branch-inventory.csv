@@ -43,10 +43,10 @@ audit/t01c/next/m03/w2,c92f0cbbcce6ce01e18b5aaf8d174ec11309b004,current-next,wor
 audit/t01c/next/m03/w3,7f4858c9abb700facff3d6f7963683b3608800d1,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
 audit/t01c/preparation,d0d097c474d1e33cbb9852edf1facc1bd6d52eb3,reference,preparation source,reference branch; not active
 audit/test-registry-v1,578b9281841d620c112d2af5b7b497e1e48a6f8c,reference,test registry baseline,reference branch; not active
-audit/t01c/next/m01/architect-resume,c4df51b6a1d176e19158f3fcf198467c2a21c1e2,current-next,M01 architect,verified remote resume base; active continuation commits are local pending periodic push
+audit/t01c/next/m01/architect-resume,f573e2377a070f38b74aba400a0c672a54392c42,current-next,M01 architect,M01 architect; last verified published session checkpoint; final closure report pending next architect commit
 audit/t01c/next/m01/w1-resume-2026-12-25,547159fddb0df2c9342da2414b0a41fa9d10ef7e,current-next,M01-W1 worker,active M01-W1 continuation; ownership crosswalk and concurrency witness published; gpt-6-luna high
 audit/t01c/next/m01/w2-resume-2026-12-25,0c8e6743caddf6b5230f0054f43e68cd31362093,current-next,M01-W2 worker,final ownership crosswalk published; no further candidate duplication; gpt-6-luna high
 audit/t01c/next/m01/w3-resume-2026-12-25,a1017d64d641e79805305cb3d76a121fc6255594,current-next,M01-W3 worker,final ownership crosswalk complete; no further eligible witness identified; gpt-6-luna high
-audit/t01c/next/m01/w1-active-2026-12-25,8ae0ae19e4506c0033eb09a27bf05508268491fe,current-next,M01-W1 worker,active continuation; current candidates include quotation print dispatch; permission/source blockers documented; gpt-6-luna high
-audit/t01c/next/m01/w2-active-2026-12-25,f18845adb137caf901fc458dc0d52566efa1d912,current-next,M01-W2 worker,active continuation; report, quotation and manufacturing report candidates integrated/reviewed; next SAL-016 batch ongoing; gpt-6-luna high
-audit/t01c/next/m01/w3-active-2026-12-25,81e42cf5871775814115a105ef80bf2c43e33e4d,current-next,M01-W3 worker,active continuation; supplier payment reversal/concurrency/boundary candidates published; next batch ongoing; gpt-6-luna high
+audit/t01c/next/m01/w1-active-2026-12-25,666af6e2df9f848f7629962440a81619f603c67f,current-next,M01-W1 worker,worker stopped; head/remote match; last commit preserves duplicate ACC-018 permission candidate; GPT-6 Luna High assigned
+audit/t01c/next/m01/w2-active-2026-12-25,bc97c1272f4f522b4a6f07fefb2e8028a3492407,current-next,M01-W2 worker,worker stopped; head/remote match; last commit preserves unreviewed credit-expense settlement candidate; GPT-6 Luna High assigned
+audit/t01c/next/m01/w3-active-2026-12-25,c81e98754d2c2de53994746c813b7f02a06514b2,current-next,M01-W3 worker,worker stopped; head/remote match; no uncommitted files; GPT-6 Luna High assigned
