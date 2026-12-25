@@ -695,6 +695,19 @@
         "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
         "test/runtime_audit_w14_store_currency_test.dart:424-457"
       ]
+    },
+    {
+      "requirement_id": "MFG-008.reversal",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "AUD-T01C-W13-MFG-008-R-01 completion reverses with linked compensating movements and journal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test queries durable original and compensating manufacturing movements after reversal and checks that each compensation links to its original through both reversal_of_movement_id and source_movement_id, preserves product and warehouse, and has the exact inverse quantity. It also checks the posted journal reversal reverses the original legs, stock totals return to their pre-completion values, only two compensating movement rows exist, and the order remains reversed after reopening. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_manufacturing_reversal.dart:106-124",
+        "lib/data/app_store_manufacturing_reversal.dart:194-230",
+        "test/runtime_audit_w13_manufacturing_test.dart:1320-1607"
+      ]
     }
   ]
 }
