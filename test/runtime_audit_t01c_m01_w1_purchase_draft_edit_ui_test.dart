@@ -111,6 +111,15 @@ void main() {
             widget is TextFormField &&
             widget.decoration?.labelText == tr.text('unit_cost'),
       ).last;
+      Future<List<Map<String, Object?>>> purchaseSyncSnapshot() async =>
+          (await SqliteMigrationManager.database!.customSelect(
+            'SELECT operation, payload_json FROM sync_events '
+            "WHERE entity_type = 'purchase' AND entity_id = ? ORDER BY rowid",
+            variables: <Variable<Object>>[Variable<String>(draft.id)],
+          ).get())
+              .map((row) => Map<String, Object?>.from(row.data))
+              .toList();
+      final syncBeforeInvalidAttempt = await purchaseSyncSnapshot();
       await tester.enterText(quantity, '0');
       await tester.tap(find.text(tr.text('save')).last);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -138,6 +147,7 @@ void main() {
       expect(invalidLines.single.read<String>('product_id'), productId);
       expect(invalidLines.single.read<double>('quantity'), 2);
       expect(invalidLines.single.read<double>('unit_cost'), 4);
+      expect(await purchaseSyncSnapshot(), syncBeforeInvalidAttempt);
       await tester.enterText(quantity, '3');
       await tester.enterText(unitCost, '7');
       await tester.tap(find.text(tr.text('save')).last);
