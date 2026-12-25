@@ -12,6 +12,7 @@ void main() {
   // AUD-T01C-M01-W3-SUP004-CALCULATION
   // AUD-T01C-M01-W3-SUP004-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-SUP004-CROSS_MODULE
+  // AUD-T01C-M01-W3-SUP004-RETRY_IDEMPOTENCY
   test('supplier payment persists the voucher and its balanced accounting entry',
       () async {
     final store = await support.readyPhase5SqliteStore();
@@ -37,8 +38,26 @@ void main() {
       date: DateTime.utc(2030, 4, 20),
       idempotencyKey: 'm01-w3-sup004-payment',
     );
+    await store.accounting.settleAccountPayment(
+      accountType: 'supplier',
+      accountId: supplierId,
+      accountName: 'M01 W3 supplier payment fixture',
+      amount: 14.60,
+      discount: 1.25,
+      paymentMethod: 'Bank transfer',
+      referenceNo: 'M01-W3-SUP004',
+      date: DateTime.utc(2030, 4, 20),
+      idempotencyKey: 'm01-w3-sup004-payment',
+    );
 
     final db = SqliteMigrationManager.database!;
+    final voucherRows = await db.customSelect(
+      "SELECT id FROM payment_vouchers WHERE idempotency_key = ? AND deleted_at = ''",
+      variables: const <Variable<Object>>[
+        Variable<String>('m01-w3-sup004-payment'),
+      ],
+    ).get();
+    expect(voucherRows, hasLength(1));
     final voucher = await db.customSelect(
       '''
       SELECT id, supplier_id, amount, discount, unallocated_amount, status
@@ -74,5 +93,14 @@ void main() {
     ).getSingle();
     expect(totals.read<double>('debit'), closeTo(15.85, 0.0001));
     expect(totals.read<double>('credit'), closeTo(15.85, 0.0001));
+    final postedEntries = await db.customSelect(
+      '''
+      SELECT COUNT(*) AS n FROM journal_entries
+      WHERE reference_type = 'payment_voucher' AND reference_id = ?
+        AND status = 'posted' AND deleted_at = ''
+      ''',
+      variables: <Variable<Object>>[Variable<String>(voucherId)],
+    ).getSingle();
+    expect(postedEntries.read<int>('n'), 1);
   });
 }
