@@ -533,6 +533,12 @@
       "test_path": "",
       "selector": "Source review: warehouse print action has no platform replay receipt",
       "reason": "The UI print action delegates to static platform print APIs without request identity, dedupe, artifact ID, or completion receipt. A retry cannot be distinguished from intentional reprint or counted at the app boundary; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-025.concurrency",
+      "test_path": "",
+      "selector": "Source review: warehouse print action has no in-flight guard or overlap receipt",
+      "reason": "The print icon remains enabled while the awaited platform print call is pending; no local guard, request identity, or completion receipt is available. Source establishes a possible overlap only, not a platform outcome; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
