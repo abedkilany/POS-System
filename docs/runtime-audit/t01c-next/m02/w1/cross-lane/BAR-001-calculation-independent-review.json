@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "6deed710184bc3e9a129056b5381b784546a73d7",
+  "requirement": "BAR-001.calculation",
+  "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+  "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+  "candidate_status": "ACCEPT_READY_NOT_RUN_FOR_CAPTURE_NORMALIZATION",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/barcode/barcode_scanner_page.dart:85-93",
+    "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart:13-82"
+  ],
+  "review": "The fake scanner platform emits null, whitespace-only, a padded barcode value, and a second value in one BarcodeCapture. Through BarcodeScannerPage, the route returns exactly the trimmed first nonempty decoded value and closes the scanner route. This directly covers the bounded handler's invalid/empty skipping, barcode string normalization, and one-result behavior. The test does not validate camera hardware or the scanner library's symbol-decoding algorithm; it verifies the page's handling of decoded Barcode.rawValue values. Recommend accept-ready for the source-stated output normalization boundary only. No test was executed.",
+  "scope_note": "No physical persistence is asserted by this calculation/normalization witness."
+}
