@@ -78,4 +78,70 @@ void main() {
       expect(payload['username'], target.username);
     },
   );
+
+  test(
+    'AUD-T01C-M02-W2-SEC-006 replayed deletion has no duplicate durable effects',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const target = AppUser(
+        id: 'm02-w2-replayed-delete',
+        fullName: 'M02 W2 Replayed Delete',
+        username: 'm02_w2_replayed_delete',
+        passwordHash: '',
+        roleId: 'admin',
+      );
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateUser(target, password: 'StaffPass123');
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+
+      final db = SqliteMigrationManager.database!;
+      await store.security.deleteUser(target.id);
+      final firstDelete = await db.customSelect(
+        'SELECT operation, payload_json FROM pending_sync_changes '
+        'WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('user'),
+          Variable<String>(target.id),
+        ],
+      ).get();
+      expect(firstDelete, hasLength(1));
+
+      await expectLater(
+        store.security.deleteUser(target.id),
+        throwsA(isA<StateError>()),
+      );
+      final afterReplay = await db.customSelect(
+        'SELECT operation, payload_json FROM pending_sync_changes '
+        'WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('user'),
+          Variable<String>(target.id),
+        ],
+      ).get();
+      expect(afterReplay, hasLength(1));
+      expect(afterReplay.single.read<String>('operation'), 'delete');
+      expect(
+        afterReplay.single.read<String>('payload_json'),
+        firstDelete.single.read<String>('payload_json'),
+      );
+      expect(store.security.users.any((user) => user.id == target.id), isFalse);
+      expect(
+        (await BusinessSqliteStore.readUsers(db))
+            .any((user) => user.id == target.id),
+        isFalse,
+      );
+    },
+  );
 }
