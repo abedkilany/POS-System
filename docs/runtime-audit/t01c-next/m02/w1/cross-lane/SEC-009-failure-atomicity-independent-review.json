@@ -1,16 +1,17 @@
 {
   "reviewer_lane": "M02-W1 independent review",
   "candidate_lane": "M02-W2",
-  "candidate_head": "a0a1d98825f7e7e312b0ac86c9f9b9acd12dcbc2",
+  "candidate_head": "b1d67b7857afb6239c608638581f5baf01e67ec5",
   "requirement": "SEC-009.failure_atomicity",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
-    "test/runtime_audit_w16_security_accounts_test.dart:681-720",
-    "lib/data/app_store_identity_users_authentication.dart:451-469",
-    "lib/data/app_store_identity_users.dart:631-639"
+    "test/runtime_audit_w16_security_accounts_test.dart:681-742",
+    "lib/data/app_store_identity_users_authentication.dart:451-489",
+    "lib/data/app_store_identity_users.dart:631-639",
+    "lib/core/storage/sqlite/business_sqlite_store_sql_helpers.dart:230-280"
   ],
-  "review": "The candidate inserts a non-system role, injects a SQLite abort on that role's deleted_at update, calls public deleteRole, and observes the throw, absence from the in-memory role projection, a durable row still present by ID, and zero durable pending delete rows. The owner removes the role and records a sync change before _saveRolesAndUsers; the roles settings write is the first awaited persistence step.",
-  "scope_gap": "The candidate does not inspect the in-memory staged delete intent or sync.events, and its durable role assertion checks only that the row with the ID exists, not that deleted_at/isDeleted remains at the preimage. It therefore does not establish the complete cache/intent/row/outbox postimage of this failure. No rollback or recovery outcome is asserted.",
-  "next_evidence_needed": "Keep MISSING/NOT_RUN until the staged intent and exact durable role deletion state are observed, and an owner-approved atomic or recovery outcome is established."
+  "review": "The strengthened candidate inserts a non-system unassigned role, captures the prior durable delete-event count, injects an abort on the typed user_roles deleted_at update, then calls public deleteRole. It observes cache absence, the role row still active (isDeleted false), one in-memory staged delete intent, zero durable pending delete rows, and an unchanged durable role-delete event count. Source removes the role and stages the delete before _saveRolesAndUsers begins; roles persistence is the first awaited operation.",
+  "scope_gap": "This is now a specific negative failure postimage across cache, intent, typed row, pending table, and event count. It does not assert sync_queue or a post-reopen state and does not demonstrate rollback, compensation, intent cleanup, or retry recovery. The staged in-memory intent alongside an unchanged active durable role is divergence, not an acceptable atomicity result.",
+  "next_evidence_needed": "Retain MISSING/NOT_RUN unless an approved failure contract defines the intended outcome and a witness demonstrates rollback or recovery across the role projection, durable soft-delete row, staged intent, event, and queue."
 }
