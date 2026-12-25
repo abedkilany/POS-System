@@ -293,6 +293,24 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-014-FA-01 failed stock policy save leaves cache ahead of SQLite",
       "reason": "Injects rejection of the store_profile_v5 settings insert after updateStoreProfile changes the in-memory negative-stock policy. The durable profile remains unchanged. This is a failure-divergence finding, not proof of atomicity; keep SET-014.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-014.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_settings_permissions_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-014-I-01 malformed persisted stock policy renders disabled",
+      "reason": "Stores a non-boolean string in the persisted allowNegativeStock field, reloads the owner and renders the General Settings switch. The model normalizes the malformed value to false while an independent settings-table query confirms the original malformed value remains durable. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-014.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-014-RI-01 repeated negative-stock setting records two sync effects",
+      "reason": "After repeated public runtime-owner updates, directly queries settings.value for store_profile_v5 and checks allowNegativeStock, then independently queries both newest durable sync_events payloads for the same exact field. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-014.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-014-RI-01 repeated negative-stock setting records two sync effects",
+      "reason": "Directly reads both persisted store_profile update payloads after the public owner writes allowNegativeStock. Each exact payload carries the requested boolean value. This observes local durable sync-event creation only; no remote receiver or ACK is claimed. Candidate execution remains NOT_RUN."
     }
   ]
 }
