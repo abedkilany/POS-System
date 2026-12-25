@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/purchases/purchases_page.dart';
+import 'package:ventio/models/purchase_item.dart';
+import 'package:ventio/models/supplier.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+Widget _wrapPurchasesPage(Widget child) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: child,
+    );
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets(
+    'Purchases dialog edits an existing draft line and saves the new total',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final setup = await tester.runAsync(() async {
+        final store = await support.readyPhase5SqliteStore();
+        const productId = 'm01-w1-purchase-draft-ui-product';
+        await store.catalog.addOrUpdateProduct(
+          support.phase5Product(
+            id: productId,
+            code: 'M01-W1-DRAFT-UI',
+            name: 'M01 W1 UI draft product',
+            stock: 0,
+            price: 9,
+            cost: 4,
+          ),
+        );
+        await store.commerce.addOrUpdateSupplier(
+          const Supplier(
+            id: 'm01-w1-purchase-draft-ui-supplier',
+            name: 'M01 W1 UI draft supplier',
+            phone: '555-0119',
+            address: 'Audit address',
+            notes: '',
+          ),
+        );
+        final draft = await store.commerce.createPurchase(
+          supplierId: 'm01-w1-purchase-draft-ui-supplier',
+          supplierName: 'M01 W1 UI draft supplier',
+          receiveNow: false,
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <PurchaseItem>[
+            PurchaseItem(
+              productId: productId,
+              productName: 'M01 W1 UI draft product',
+              quantity: 2,
+              unitCost: 4,
+            ),
+          ],
+        );
+        return (store: store, draft: draft);
+      });
+      expect(setup, isNotNull);
+      final store = setup!.store;
+      final draft = setup.draft;
+      expect(draft.isDraft, isTrue);
+      expect(draft.subtotal, 8);
+
+      await tester.pumpWidget(_wrapPurchasesPage(PurchasesPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+      await tester.tap(find.text(draft.purchaseNo).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final editPurchase = find.widgetWithText(
+        FilledButton,
+        tr.text('edit_purchase'),
+      );
+      expect(editPurchase, findsOneWidget);
+      await tester.tap(editPurchase);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final editLine = find.byTooltip(tr.text('edit'));
+      expect(editLine, findsOneWidget);
+      await tester.tap(editLine);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final quantity = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('quantity'),
+      ).last;
+      final unitCost = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('unit_cost'),
+      ).last;
+      await tester.enterText(quantity, '3');
+      await tester.enterText(unitCost, '7');
+      await tester.tap(find.text(tr.text('save')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect(find.text(tr.text('edit_purchase_line')), findsNothing);
+      await tester.tap(find.text(tr.text('save')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final saved = store.commerce.purchases.singleWhere(
+        (purchase) => purchase.id == draft.id,
+      );
+      expect(saved.isDraft, isTrue);
+      expect(saved.version, draft.version + 1);
+      expect(saved.items, hasLength(1));
+      expect(saved.items.single.productId, 'm01-w1-purchase-draft-ui-product');
+      expect(saved.items.single.quantity, 3);
+      expect(saved.items.single.unitCost, 7);
+      expect(saved.subtotal, 21);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

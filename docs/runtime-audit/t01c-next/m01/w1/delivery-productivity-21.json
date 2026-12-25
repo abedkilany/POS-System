@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "888261b31663cbdf6c1ee3caf269efce04e7592f",
+  "scope": "One current-ledger-filtered PUR-002 normal result through Purchases dialog",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-002.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+        "selector": "Purchases dialog edits an existing draft line and saves the new total",
+        "line": 28
+      },
+      "source_reference": "lib/features/purchases/purchases_page_methods_02.dart:344-435; lib/features/purchases/purchases_page_dialog_actions_02.dart:466-480",
+      "verification_logic": "Starting with a persisted draft, the test opens its purchase details, selects Edit purchase, changes its line quantity and unit cost in the purchase-line editor, and saves through the Purchases dialog. The AppStore purchase observed afterward has the same ID, remains a draft, increments version, contains the edited product line, and recomputes subtotal to 21.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
