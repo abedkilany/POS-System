@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-011.concurrency",
+      "manager": "M02",
+      "manager_head": "fe6ec0be40d565dac44d3f37d2f3adb7d920a8cc",
+      "witness_revision": "fe6ec0be40d565dac44d3f37d2f3adb7d920a8cc",
+      "test_path": "test/runtime_audit_t01c_m02_w1_owner_recovery_concurrency_test.dart",
+      "line": 10,
+      "end_line": 49,
+      "selector": "AUD-T01C-M02-W1-SEC-011-C-01 overlapping recovery calls retain one local owner",
+      "reason": "Two same-identity owner recovery calls are started together with Future.wait. The witness checks one matching owner in memory and one in SQLite, matching owner IDs, the resulting store/branch identity, and no active session. This covers local duplicate recovery concurrency; it does not claim remote server replay semantics. Execution remains NOT_RUN."
+    }
+  ]
+}

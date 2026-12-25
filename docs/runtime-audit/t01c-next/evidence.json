@@ -45338,6 +45338,51 @@
       "line": 31,
       "end_line": 108,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "fe6ec0be40d565dac44d3f37d2f3adb7d920a8cc",
+      "requirement_id": "SEC-011.concurrency",
+      "witness_ref": "fe6ec0be40d565dac44d3f37d2f3adb7d920a8cc",
+      "test_path": "test/runtime_audit_t01c_m02_w1_owner_recovery_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-011-C-01 overlapping recovery calls retain one local owner",
+      "reason": "Two same-identity owner recovery calls are started together with Future.wait. The witness checks one matching owner in memory and one in SQLite, matching owner IDs, the resulting store/branch identity, and no active session. This covers local duplicate recovery concurrency; it does not claim remote server replay semantics. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 49,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "798ad523af212b33faafe536967c7df6934942a7",
+      "requirement_id": "EXP-004.calculation",
+      "witness_ref": "798ad523af212b33faafe536967c7df6934942a7",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "Expenses page posts a draft to credit with exact accounting rows",
+      "reason": "The posted $23.50 credit expense resolves the office-expense and accounts-payable role IDs and verifies exact journal account IDs, debit/credit sides, and amounts with zero opposite-side values. This fully checks the credit posting calculation. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 31,
+      "end_line": 151,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "798ad523af212b33faafe536967c7df6934942a7",
+      "requirement_id": "EXP-004.cross_module",
+      "witness_ref": "798ad523af212b33faafe536967c7df6934942a7",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "Expenses page posts a draft to credit with exact accounting rows",
+      "reason": "The Expenses UI posts the draft through the credit route; the witness checks the linked posted journal roles, the matching supplier account transaction, no cash operation or cash-ledger row for this credit posting, and unchanged drawer balances. These assertions cover the indexed expense/accounting/cash coordination boundary. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 31,
+      "end_line": 151,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -76660,6 +76705,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 31,
         "end_line": 108,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-011.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two same-identity owner recovery calls are started together with Future.wait. The witness checks one matching owner in memory and one in SQLite, matching owner IDs, the resulting store/branch identity, and no active session. This covers local duplicate recovery concurrency; it does not claim remote server replay semantics. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "fe6ec0be40d565dac44d3f37d2f3adb7d920a8cc",
+        "requirement_id": "SEC-011.concurrency",
+        "witness_ref": "fe6ec0be40d565dac44d3f37d2f3adb7d920a8cc",
+        "test_path": "test/runtime_audit_t01c_m02_w1_owner_recovery_concurrency_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-011-C-01 overlapping recovery calls retain one local owner",
+        "reason": "Two same-identity owner recovery calls are started together with Future.wait. The witness checks one matching owner in memory and one in SQLite, matching owner IDs, the resulting store/branch identity, and no active session. This covers local duplicate recovery concurrency; it does not claim remote server replay semantics. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 49,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-004.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The posted $23.50 credit expense resolves the office-expense and accounts-payable role IDs and verifies exact journal account IDs, debit/credit sides, and amounts with zero opposite-side values. This fully checks the credit posting calculation. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "798ad523af212b33faafe536967c7df6934942a7",
+        "requirement_id": "EXP-004.calculation",
+        "witness_ref": "798ad523af212b33faafe536967c7df6934942a7",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "Expenses page posts a draft to credit with exact accounting rows",
+        "reason": "The posted $23.50 credit expense resolves the office-expense and accounts-payable role IDs and verifies exact journal account IDs, debit/credit sides, and amounts with zero opposite-side values. This fully checks the credit posting calculation. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 31,
+        "end_line": 151,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-004.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Expenses UI posts the draft through the credit route; the witness checks the linked posted journal roles, the matching supplier account transaction, no cash operation or cash-ledger row for this credit posting, and unchanged drawer balances. These assertions cover the indexed expense/accounting/cash coordination boundary. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "798ad523af212b33faafe536967c7df6934942a7",
+        "requirement_id": "EXP-004.cross_module",
+        "witness_ref": "798ad523af212b33faafe536967c7df6934942a7",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "Expenses page posts a draft to credit with exact accounting rows",
+        "reason": "The Expenses UI posts the draft through the credit route; the witness checks the linked posted journal roles, the matching supplier account transaction, no cash operation or cash-ledger row for this credit posting, and unchanged drawer balances. These assertions cover the indexed expense/accounting/cash coordination boundary. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 31,
+        "end_line": 151,
         "execution": "NOT_RUN"
       }
     }
