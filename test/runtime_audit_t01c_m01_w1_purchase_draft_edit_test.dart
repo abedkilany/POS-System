@@ -95,6 +95,13 @@ void main() {
       expect(persistedLines.single.read<String>('product_id'), productId);
       expect(persistedLines.single.read<double>('quantity'), 3);
       expect(persistedLines.single.read<double>('unit_cost'), 7);
+      expect(await store.inventory.totalStockFromSqlite(productId), 0);
+      final draftMovements = await db.customSelect(
+        'SELECT id, movement_type, quantity FROM stock_movements '
+        'WHERE reference_id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).get();
+      expect(draftMovements, isEmpty);
 
       final updateEvents = await db.customSelect(
         "SELECT operation, payload_json FROM sync_events "
