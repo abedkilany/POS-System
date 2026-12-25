@@ -47438,6 +47438,36 @@
       "line": 140,
       "end_line": 184,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "d9efe84d57a35e88b57c717a404bc10bab47f809",
+      "requirement_id": "SEC-006.normal",
+      "witness_ref": "9de410887054ea2d831cb77a4223a47fb37508fb",
+      "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-006 replayed deletion has no duplicate durable effects",
+      "reason": "The first same-ID user deletion completes successfully and produces exactly one durable delete payload; the test independently verifies the resulting cache and SQLite state are absent and subsequent replay leaves the original payload unchanged. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 82,
+      "end_line": 147,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "d9efe84d57a35e88b57c717a404bc10bab47f809",
+      "requirement_id": "SEC-009.normal",
+      "witness_ref": "2b8c54c5502cc9a175ab545ec0aac9952bfbc5e7",
+      "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-009 replayed role deletion has no duplicate durable effects",
+      "reason": "The first same-ID role deletion completes successfully and writes one delete payload; cache and independently read SQLite both show the role absent, and the later rejected replay does not duplicate or mutate the original payload. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 81,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81334,6 +81364,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 140,
         "end_line": 184,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-006.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The first same-ID user deletion completes successfully and produces exactly one durable delete payload; the test independently verifies the resulting cache and SQLite state are absent and subsequent replay leaves the original payload unchanged. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "d9efe84d57a35e88b57c717a404bc10bab47f809",
+        "requirement_id": "SEC-006.normal",
+        "witness_ref": "9de410887054ea2d831cb77a4223a47fb37508fb",
+        "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
+        "selector": "AUD-T01C-M02-W2-SEC-006 replayed deletion has no duplicate durable effects",
+        "reason": "The first same-ID user deletion completes successfully and produces exactly one durable delete payload; the test independently verifies the resulting cache and SQLite state are absent and subsequent replay leaves the original payload unchanged. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 82,
+        "end_line": 147,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-009.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The first same-ID role deletion completes successfully and writes one delete payload; cache and independently read SQLite both show the role absent, and the later rejected replay does not duplicate or mutate the original payload. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "d9efe84d57a35e88b57c717a404bc10bab47f809",
+        "requirement_id": "SEC-009.normal",
+        "witness_ref": "2b8c54c5502cc9a175ab545ec0aac9952bfbc5e7",
+        "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+        "selector": "AUD-T01C-M02-W2-SEC-009 replayed role deletion has no duplicate durable effects",
+        "reason": "The first same-ID role deletion completes successfully and writes one delete payload; cache and independently read SQLite both show the role absent, and the later rejected replay does not duplicate or mutate the original payload. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 81,
         "execution": "NOT_RUN"
       }
     }
