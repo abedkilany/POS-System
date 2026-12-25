@@ -77,3 +77,6 @@ audit/t01c/next/m02/w1,b2f336bc80b29f66f660f8cb53c521478f7b61c8,current-next,M02
 audit/t01c/next/m02-w2,d263df817ff9e84f99be071eaa8eafe53c74c409,current-next,M02-W2 continuation worker,remote verified; INV-016 sync candidate
 audit/t01c/next/m02-w3,c5430c5217ed47d60309fccf6989c1ed0f1d9d54,current-next,M02-W3 continuation worker,remote verified; INV-018 duplicate candidate not integrated
 audit/t01c/next/m02-w2,2d58c64b37142feebfe070fcfd1304a235c1cc20,current-next,M02-W2 continuation worker,remote verified; PRD-025 sync blocker
+audit/t01c/next/m02/w1,64115e635561f6ac80a2eeabce900e44e0949d0a,current-next,M02-W1 continuation worker,remote verified; INV-031 reversal blocker
+audit/t01c/next/m02-w2,2d58c64b37142feebfe070fcfd1304a235c1cc20,current-next,M02-W2 continuation worker,remote verified; PRD-025 sync blocker
+audit/t01c/next/m02-w3,c5430c5217ed47d60309fccf6989c1ed0f1d9d54,current-next,M02-W3 continuation worker,remote verified; duplicate INV-018 candidate not integrated

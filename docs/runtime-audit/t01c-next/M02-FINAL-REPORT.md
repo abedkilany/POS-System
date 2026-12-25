@@ -10,11 +10,11 @@ The central ledger reports 3,428 mandatory pairs, 2,214 statically accepted, 1,2
 
 Three workers are active in parallel on M02-only ownership. Dispatch requests specified `gpt-6-luna` / `high`; no worker runtime receipt was exposed for independent verification, and the architect runtime model/effort cannot be queried independently. Worker output remains `NOT_RUN`; no test was run.
 
-| Worker | Latest published head | Latest reviewed output |
-| --- | --- | --- |
-| M02-W1 | `b2f336bc80b29f66f660f8cb53c521478f7b61c8` on `audit/t01c/next/m02/w1` | SET-003 and SET-006 write-failure candidates, SET-020 map, BAR-004/005 permission boundaries, and cross-lane INV-031/MFG-006 blocker reviews. Both remain BLOCKED because expected duplicate-activation or failure-recovery semantics are unresolved. |
+| Worker | Latest published head | Test files changed in this continuation | Latest reviewed output |
+| --- | --- | ---: | --- |
+| M02-W1 | `64115e635561f6ac80a2eeabce900e44e0949d0a` on `audit/t01c/next/m02/w1` | 2 | SET-003 and SET-006 write-failure candidates, SET-020 map, BAR-004/005 permission boundaries, and cross-lane INV-031/MFG-006 blocker reviews. Both remain BLOCKED because expected duplicate-activation or failure-recovery semantics are unresolved. |
 | M02-W2 | `2d58c64b37142feebfe070fcfd1304a235c1cc20` on `audit/t01c/next/m02-w2` | PRD-019 normal/calculation/physical snapshot evidence, MFG-012 physical output, PRD-020 invalid boundary, and INV-031 normal UI route, INV-027 CSV artifact mapping plus mocked-picker concurrency, SEC-002 remembered-login restart, and PRD-008/014 invalid and permission boundaries. INV-025 remains partial pending indexed print-route evidence. |
-| M02-W3 | `c5430c5217ed47d60309fccf6989c1ed0f1d9d54` on `audit/t01c/next/m02-w3` | MFG-008 linked reversal and PRD-021 durable supplier-price deletion candidates; PRD-014 invalid/permission candidates were accepted. PRD-012 failure candidate remains open because it demonstrates a cache/durable split. Its latest INV-018 invalid-boundary branch candidate duplicates the already accepted decision 181 and was not integrated. |
+| M02-W3 | `c5430c5217ed47d60309fccf6989c1ed0f1d9d54` on `audit/t01c/next/m02-w3` | 6 | MFG-008 linked reversal and PRD-021 durable supplier-price deletion candidates; PRD-014 invalid/permission candidates were accepted. PRD-012 failure candidate remains open because it demonstrates a cache/durable split. Its latest INV-018 invalid-boundary branch candidate duplicates the already accepted decision 181 and was not integrated. |
 
 Workers were dispatched with requested `gpt-6-luna` / `high`; no independent runtime receipt was exposed. The architect runtime model/effort also cannot be queried independently. Worker files and all accepted evidence remain `NOT_RUN`; no tests, analyzer, build, app, or Actions were run.
 

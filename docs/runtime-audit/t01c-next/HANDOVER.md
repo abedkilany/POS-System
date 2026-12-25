@@ -368,3 +368,8 @@ Current ledger totals: M02 418 accepted, 159 partial, 49 missing, 18 blocked (22
 ## M02 continuation — 2026-12-25 19:03 UTC
 
 Decision 198 accepted `INV-016.sync` for exact local durable sync payloads on reversal movement and count events. No remote receiver or delivery ACK is claimed. M02 now has 419 accepted, 158 partial, 49 missing, and 18 blocked; repository totals are 2,214 accepted and 1,214 open. W2’s latest PRD-025 sync review remains PARTIAL because the CSV path only exposes local draft/outbox behavior and the referenced test path is missing from the current checkout. Worker model/effort remains dispatch requested `gpt-6-luna/high`; runtime receipts are unavailable.
+
+
+## M02 continuation — 2026-12-25 19:04 UTC
+
+Productivity since the continuation’s starting worker heads: W1 changed 14 files, including 2 test files; W2 changed 16 files, including 6 test files; W3 changed 8 files, including 6 test files. The remaining files were evidence/manifest/technical blocker notes. None of those tests were executed. W1’s `INV-031.reversal` review confirms only local draft removal after a rejected transfer; no persisted compensating effects are covered. Current M02 status remains 419 accepted, 158 partial, 49 missing, 18 blocked, with no blank technical references in the open inventory.
