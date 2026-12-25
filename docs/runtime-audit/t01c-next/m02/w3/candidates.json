@@ -42,6 +42,13 @@
       "selector": "M02-W3 failed expiry status write leaves the real batch unchanged",
       "reason": "Injects failure at the durable status update for a real batch and checks status, version, and matching in-memory status-envelope count remain unchanged.",
       "status": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SET-018.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_feedback_restart_test.dart",
+      "selector": "AUD-T01C-M02-W3-SET-018-R-01 barcode feedback preferences survive SQLite and AppStore reopen",
+      "reason": "Saves sound/vibration/volume settings through BarcodeFeedbackService, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and checks all three settings through the service loader after reopen.",
+      "status": "NOT_RUN"
     }
   ]
 }

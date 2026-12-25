@@ -11,6 +11,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
       "selector": "M02-W3 edited sale shortcut survives a fresh local store",
       "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load."
+    },
+    {
+      "requirement_id": "SET-018.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_feedback_restart_test.dart",
+      "selector": "AUD-T01C-M02-W3-SET-018-R-01 barcode feedback preferences survive SQLite and AppStore reopen",
+      "reason": "Saves sound/vibration/volume settings through BarcodeFeedbackService, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and checks all three settings through the service loader after reopen."
     }
   ]
 }
