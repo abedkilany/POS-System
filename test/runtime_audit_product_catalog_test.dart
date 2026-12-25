@@ -393,6 +393,7 @@ void main() {
     test(
       'supplier product price rejects missing references and negative costs',
       () async {
+        // AUD-T01C-M02-W2-PRD-020-INVALID: rejected inputs leave no price row.
         await expectLater(
           store.commerce.addOrUpdateSupplierProductPrice(
             SupplierProductPrice(
@@ -415,6 +416,20 @@ void main() {
           ),
           throwsArgumentError,
         );
+        expect(
+          store.commerce.supplierProductPriceFor(
+            productId: 'valid-product-id',
+            supplierId: 'supplier-a',
+          ),
+          isNull,
+        );
+        final persistedRejectedRows = await SqliteMigrationManager.database!
+            .customSelect(
+          "SELECT id, cost FROM supplier_product_prices "
+          "WHERE id IN ('missing-reference', 'negative-cost') "
+          "AND deleted_at = ''",
+        ).get();
+        expect(persistedRejectedRows, isEmpty);
       },
     );
 
