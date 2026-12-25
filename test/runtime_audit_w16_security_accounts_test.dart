@@ -688,6 +688,11 @@ void main() {
       await store.security.addOrUpdateRole(role);
       await _authorize(store, SensitiveAction.rolesManage);
       final database = SqliteMigrationManager.database!;
+      final deleteEventsBefore = await database.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(role.id)],
+      ).getSingle();
       await database.customStatement('''
         CREATE TRIGGER w2_reject_role_soft_delete
         BEFORE UPDATE OF deleted_at ON user_roles
@@ -706,12 +711,29 @@ void main() {
         final persisted = (await BusinessSqliteStore.readRoles(database))
             .singleWhere((item) => item.id == role.id);
         expect(persisted.id, role.id);
+        expect(persisted.isDeleted, isFalse);
+        final stagedDeletes = store.sync.pendingChanges
+            .where((change) =>
+                change.entityType == 'role' &&
+                change.entityId == role.id &&
+                change.operation == 'delete')
+            .toList(growable: false);
+        expect(stagedDeletes, hasLength(1));
         final durableDelete = await database.customSelect(
           "SELECT COUNT(*) AS n FROM pending_sync_changes "
           "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'delete'",
           variables: <Variable<Object>>[Variable<String>(role.id)],
         ).getSingle();
         expect(durableDelete.read<int>('n'), 0);
+        final deleteEventsAfter = await database.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'delete'",
+          variables: <Variable<Object>>[Variable<String>(role.id)],
+        ).getSingle();
+        expect(
+          deleteEventsAfter.read<int>('n'),
+          deleteEventsBefore.read<int>('n'),
+        );
       } finally {
         await database.customStatement(
           'DROP TRIGGER IF EXISTS w2_reject_role_soft_delete',
