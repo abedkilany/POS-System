@@ -322,3 +322,7 @@ audit/t01c/next/architect-m02,f6745d7e,current-next,M02 architect continuation,l
 audit/t01c/next/m02/w1,57b5651019f93870fa21c5a1f6b179711d7dc94d,current-next,M02-W1 continuation worker,SEC-014 retry source review
 audit/t01c/next/m02-w2,f767d9a6d6ebf047baeb18fd4db73172bd8378c0,current-next,M02-W2 continuation worker,PRD-024 concurrency seam blocker
 audit/t01c/next/m02-w3,60e928cbc0d7a4b0c775299e84222ac0914f410f,current-next,M02-W3 continuation worker,PRD-024 independent concurrency review
+audit/t01c/next/architect-m02,019b9774,current-next,M02 architect continuation,local checkpoint pending push
+audit/t01c/next/m02/w1,120a8aa6238e400f0c269be3954b016210410260,current-next,M02-W1 continuation worker,SEC-001 cross-module review
+audit/t01c/next/m02-w2,fe36f4412482637d6ff6064d622c2bc3a84b9dbb,current-next,M02-W2 continuation worker,PRD-020 exact outbox payload candidate
+audit/t01c/next/m02-w3,b971a34ef930135884a911114f38630d2db91253,current-next,M02-W3 continuation worker,PRD-020 failure review
