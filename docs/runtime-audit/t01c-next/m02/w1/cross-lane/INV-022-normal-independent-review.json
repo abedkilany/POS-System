@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "eae2d5b6c502ad04ed8f74732520be26b60753eb",
+  "requirement": "INV-022.normal",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:38-48",
+    "lib/features/inventory/warehouse_transfer_page.dart:630-685",
+    "lib/data/app_store_domains_inventory.dart:495-498",
+    "test/runtime_audit_w12_traceability_test.dart:276-359"
+  ],
+  "review": "The candidate creates one persisted transfer order, checks its exact durable ID/order number/source ID/destination ID/item payload, and then opens the authorized WarehouseTransferPage. That page initializes recentTransferOrders() and its expanded history widget renders the order number and source/destination names; the test asserts those exact values. This covers both persistence and the owning history UI normal path. The test also probes a negative service limit earlier, but the UI assertion uses the page's default history request and the persisted created order. Candidate is semantically adequate for the normal history UI axis, pending execution and architect disposition.",
+  "scope_limit": "No execution or acceptance is claimed; other transfer history axes are not covered by this review."
+}

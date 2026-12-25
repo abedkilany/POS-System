@@ -53,6 +53,12 @@ void main() {
           storeName: 'Retry Registration Shop',
         );
         expect(result.ok, isTrue);
+        final cached = await AccountAuthService.cacheOnlineResult(
+          result,
+          mode: 'registered_local',
+        );
+        expect(cached.accountId, result.accountId);
+        expect(AccountAuthCache.load()?.accountId, result.accountId);
         await store.security.recoverOnlineStoreOwnerIdentity(
           storeId: result.storeId,
           branchId: result.branchId,
@@ -67,6 +73,7 @@ void main() {
       final firstOwner = store.security.users.singleWhere(
         (user) => user.username == 'retry_owner',
       );
+      await Future<void>.delayed(const Duration(milliseconds: 2));
       await submitAndApply();
       expect(registrationCalls, 2);
       expect(registrationBodies, <Map<String, dynamic>>[
@@ -96,6 +103,11 @@ void main() {
             .id,
         firstOwner.id,
       );
+      final secondOwner = store.security.users
+          .singleWhere((user) => user.username == 'retry_owner');
+      expect(secondOwner.passwordHash, isNot(firstOwner.passwordHash));
+      expect(secondOwner.updatedAt.isAfter(firstOwner.updatedAt), isTrue);
+      expect(AccountAuthCache.load()?.accountId, 'account-retry-01');
       final durableOwners = await BusinessSqliteStore.readUsers(database);
       expect(
         durableOwners.where((user) => user.username == 'retry_owner'),
