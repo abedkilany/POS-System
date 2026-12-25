@@ -840,11 +840,17 @@ void main() {
         final deadline = DateTime.now().add(const Duration(seconds: 5));
         while (DateTime.now().isBefore(deadline)) {
           final safeJson = LocalDatabaseService.getString(AccountAuthCache.key);
-          final token =
+          final adminToken =
+              LocalDatabaseService.getSecureString('account_auth_admin_token_v1');
+          final accountToken =
               LocalDatabaseService.getSecureString('account_auth_account_token_v1');
+          final refreshToken =
+              LocalDatabaseService.getSecureString('account_auth_refresh_token_v1');
           if (safeJson != null &&
               !safeJson.contains('main-restart-account-token') &&
-              token == 'main-restart-account-token') {
+              adminToken == 'main-restart-admin-token' &&
+              accountToken == 'main-restart-account-token' &&
+              refreshToken == 'main-restart-refresh-token') {
             return;
           }
           await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -857,8 +863,16 @@ void main() {
       expect(safeJson.containsKey('accountToken'), isFalse);
       expect(safeJson.containsKey('refreshToken'), isFalse);
       expect(
+        LocalDatabaseService.getSecureString('account_auth_admin_token_v1'),
+        'main-restart-admin-token',
+      );
+      expect(
         LocalDatabaseService.getSecureString('account_auth_account_token_v1'),
         'main-restart-account-token',
+      );
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'),
+        'main-restart-refresh-token',
       );
       expect(AccountAuthCache.load()?.accountToken, 'main-restart-account-token');
       await tester.pumpWidget(const SizedBox.shrink());
