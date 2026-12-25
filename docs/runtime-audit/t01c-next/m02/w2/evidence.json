@@ -491,6 +491,12 @@
       "test_path": "",
       "selector": "Source review: quick-product-pages scalar has no deterministic interleaving seam",
       "reason": "The owner performs a staleable read/transform followed by one awaited scalar save, while the static persistence service exposes no injected barrier, revision check, or lock. This is a source-grounded technical blocker only; no overlapping operation was executed and no race outcome is claimed."
+    },
+    {
+      "requirement_id": "PRD-023.retry_idempotency",
+      "test_path": "",
+      "selector": "Source review: price-list print route exposes no replay identity or output receipt",
+      "reason": "The indexed route calls a PDF service that delegates directly to static platform printing. No app-level request identity, dedupe result, injectable output adapter, or completion receipt is available to distinguish and observe a retry. No duplicate-output behavior is claimed; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
