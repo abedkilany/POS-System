@@ -502,5 +502,12 @@
     "test_path": "test/cash_phase6_test_registration_01.dart",
     "selector": "expected cash is opening balance plus current-session Cash Ledger only",
     "reason": "For the exact cash_withdrawal operation ID, the test directly reads its journal lines and asserts the withdrawal debit belongs to acc_owner_capital, the cash credit belongs to acc_cash, and both totals equal USD 5. This checks the accounting-journal outcome of the cash withdrawal; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-014.permissions",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_permissions_test.dart",
+    "selector": "accounting controls stay unavailable to a user without accounting permission",
+    "reason": "The test creates an open accounting period, applies a view-only session, opens Accounting administration and expands the accounting-period section. It asserts the exact open period is visible but has no close action for the restricted actor; create-period controls are also disabled. The source builds period close controls only when canManageAccounting is true; execution remains NOT_RUN."
   }
 ]
