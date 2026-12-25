@@ -143,6 +143,42 @@ void main() {
         variables: [Variable<String>(drawerId)],
       ).getSingle();
       expect(unchangedDrawer.data['current_balance'], 100);
+
+      await database.customStatement('''
+        CREATE TEMP TRIGGER m01_w1_fail_purchase_return_refund
+        BEFORE INSERT ON cash_ledger_transactions
+        WHEN NEW.reference_type = 'purchase_return_refund'
+        BEGIN SELECT RAISE(ABORT, 'injected purchase return refund failure'); END
+      ''');
+      try {
+        await expectLater(
+          collect('injected-failure', 10),
+          throwsA(anything),
+        );
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS m01_w1_fail_purchase_return_refund',
+        );
+      }
+      expect(
+        await store.commerce.refundablePurchaseReturnCashAmount(returned.id),
+        40,
+      );
+      final rolledBackCashRows = await database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM cash_ledger_transactions "
+        "WHERE reference_type = 'purchase_return_refund' AND deleted_at = ''",
+      ).getSingle();
+      expect(rolledBackCashRows.read<int>('row_count'), 0);
+      final rolledBackJournalRows = await database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM journal_entries "
+        "WHERE reference_type = 'purchase_return_refund' AND deleted_at = ''",
+      ).getSingle();
+      expect(rolledBackJournalRows.read<int>('row_count'), 0);
+      final rolledBackDrawer = await database.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: [Variable<String>(drawerId)],
+      ).getSingle();
+      expect(rolledBackDrawer.data['current_balance'], 100);
       // In six-place precision, 12.3456787 rounds to 12.345679.
       expect(await collect('partial', 12.3456787), closeTo(12.345679, 1e-9));
       expect(
