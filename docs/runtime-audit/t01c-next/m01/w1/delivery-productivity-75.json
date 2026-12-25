@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "428d01962296a5bd2fe1f39390cdcbcb66cd7d8e",
+  "scope": "One current-ledger-filtered QUO-004 quotation print concurrency witness",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "QUO-004.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+        "selector": "quotation print sends the persisted quotation to a captured PDF output",
+        "line": 102
+      },
+      "source_reference": "lib/features/sales/quotations_page.dart:print quotation action; lib/core/services/print_service.dart",
+      "verification_logic": "After successful sequential print coverage, invoke the actual quotation print button callback twice before awaiting either output, then assert the shared platform observer records both overlapping PDF layout dispatches with the quotation document name.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

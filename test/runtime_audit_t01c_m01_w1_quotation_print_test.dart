@@ -26,6 +26,7 @@ class _CapturedPrint {
   int calls = 0;
   final bytes = Completer<Uint8List>();
   final secondBytes = Completer<Uint8List>();
+  final fourthBytes = Completer<Uint8List>();
 }
 
 class _PrintOutputObserver extends PrintingPlatform {
@@ -52,6 +53,9 @@ class _PrintOutputObserver extends PrintingPlatform {
     if (!capture.bytes.isCompleted) capture.bytes.complete(bytes);
     if (capture.calls == 2 && !capture.secondBytes.isCompleted) {
       capture.secondBytes.complete(bytes);
+    }
+    if (capture.calls == 4 && !capture.fourthBytes.isCompleted) {
+      capture.fourthBytes.complete(bytes);
     }
     return true;
   }
@@ -196,6 +200,21 @@ void main() {
           '${tr.text('quotations')} ${setup.quotation.quotationNo}');
       expect(String.fromCharCodes(replayedBytes), startsWith('%PDF-'));
       expect(String.fromCharCodes(replayedBytes).trimRight(), endsWith('%%EOF'));
+
+      final printButton = find.ancestor(
+        of: print,
+        matching: find.byType(IconButton),
+      );
+      final printAgain = tester.widget<IconButton>(printButton.first).onPressed!;
+      await tester.runAsync(() async {
+        printAgain();
+        printAgain();
+        await observer.fourthBytes.future.timeout(const Duration(seconds: 10));
+      });
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 4);
+      expect(observer.name,
+          '${tr.text('quotations')} ${setup.quotation.quotationNo}');
 
       await tester.runAsync(() => _setQuotationActor(setup.store, allowed: false));
       await tester.pumpWidget(
