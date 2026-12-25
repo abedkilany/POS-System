@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "5396ba94",
+  "scope": "Expense category consumer form path",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-014.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP014-XMOD category rename appears in expense entry form",
+        "line": 17
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-482; lib/features/expenses/expenses_page_split_03.dart:177-218",
+      "verification_logic": "After renaming an expense category, the test closes the manager, reopens a fresh store, starts the add-expense flow, and asserts the renamed category is offered by that receiving form's category dropdown.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; persistence and consumer form visibility remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

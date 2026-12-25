@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "5396ba94",
+  "scope": "Selected accounting report print permission for view-only actor",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-019.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-RPT019-PERM accounting view user can print the selected report",
+        "line": 145
+      },
+      "source_reference": "lib/features/accounting/accounting_page_financial_statements.dart:25-295; lib/features/accounting/accounting_page_report_navigation.dart:776-866",
+      "verification_logic": "The test applies accounting.view without accounting.manage, opens the financial reports screen, and drives its Print action. A PrintingPlatform observer captures one generated PDF dispatch for the selected report under the view-only session.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the view-only actor and print dispatch remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

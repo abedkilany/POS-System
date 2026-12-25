@@ -142,7 +142,7 @@ void main() {
   );
 
   testWidgets(
-    'selected accounting report print exposes the generated PDF to the print platform',
+    'AUD-T01C-M01-W2-RPT019-PERM accounting view user can print the selected report',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -150,6 +150,22 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final store = await support.readyPhase5SqliteStore();
+      const actorId = 'm01-w2-accounting-view-only-print-user';
+      const grants = <AppPermission>{AppPermission.accountingView};
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: actorId,
+          fullName: 'M01 W2 accounting view only',
+          username: actorId,
+          roleId: 'm01-w2-accounting-view-only-print-role',
+          passwordHash: '',
+        ),
+        currentRole: 'M01 W2 accounting view only',
+        permissions: grants,
+        rememberLogin: false,
+      );
+      expect(store.security.canViewAccounting, isTrue);
+      expect(store.security.canManageAccounting, isFalse);
       final observer = _AccountingReportPrintObserver();
       final previousPlatform = PrintingPlatform.instance;
       PrintingPlatform.instance = observer;
