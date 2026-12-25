@@ -1,0 +1,50 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "2d04e0b52584ca27236e7fda81d5df111152fc71",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": null,
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-037.invalid_boundary",
+      "status_at_source": "MISSING",
+      "reason": "The row add editor has no visible required-field or format contract. New-row fields default to strings, and _coerceValue retains the previous value on parse failure. A test that labels arbitrary blank or malformed data as invalid would assert an invented domain rule."
+    },
+    {
+      "requirement_id": "SYS-038.concurrency",
+      "status_at_source": "MISSING",
+      "reason": "The raw edit route has no visible serialization guard, and directly invoking a selected callback twice would bypass PopupMenu lifecycle. No separate service concurrency seam is exposed."
+    },
+    {
+      "requirement_id": "SYS-038.failure_atomicity",
+      "status_at_source": "MISSING",
+      "reason": "_writeSelectedKey persists the value before audit and refresh. A later audit/refresh failure can leave split state; an earlier settings-write failure alone cannot prove end-to-end atomicity."
+    },
+    {
+      "requirement_id": "SYS-038.reversal",
+      "status_at_source": "MISSING",
+      "reason": "The raw JSON edit route has no visible compensating/reversal operation or attributable original-operation link. A reversal claim requires a separate specified path."
+    },
+    {
+      "requirement_id": "SYS-041.permissions",
+      "status_at_source": "MISSING",
+      "reason": "The credential import method and visible button have no actor permission gate in the reviewed source. A restricted-actor test would expose an unguarded path rather than demonstrate denial; it is a product gap unless a separate intended role contract identifies the authorized actor."
+    },
+    {
+      "requirement_id": "SYS-032.normal",
+      "status_at_source": "MISSING",
+      "reason": "The actual backup action loads Google Drive settings and invokes GoogleDriveBackupService directly with no widget-level injected service seam. A normal-path test would need external Google Drive behavior or app changes, both outside this worker's authorized witness-only scope."
+    },
+    {
+      "requirement_id": "AUX-004.normal",
+      "status_at_source": "MISSING",
+      "reason": "The requirement description identifies conditional cleanup during snapshot application and states that no independent manual button is established; there is no standalone user action to drive as a normal route."
+    },
+    {
+      "requirement_id": "AUX-023.normal",
+      "status_at_source": "MISSING",
+      "reason": "An existing AccountAuthService unit test covers the direct password-reset service success, but the AdminSubscribersPage handler uses a concrete AccountAuthService with no widget injection seam. Exercising the actual UI success path would use external HTTP or require production app edits."
+    }
+  ]
+}
