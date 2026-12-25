@@ -475,3 +475,10 @@ W3 added `SET-002.invalid_boundary` for malformed currency/rate normalization in
 W2 added `INV-022.permissions`: a restricted actor is denied on the history route, while an authorized manager sees the persisted order. It remains PARTIAL/NOT_RUN pending W1 review and is scoped to UI history access. W3 recorded `SET-002.invalid_boundary` for currency/rate fallback during model decoding only; persistence and UI remain unproven. M02 remains 434 accepted / 210 open (143 partial, 49 missing, 18 blocked); repository totals remain 2,229 accepted / 1,199 open.
 
 Latest verified worker heads: W1 `60457c19e5bc812113c492fbda212e1e42d00779`, W2 `00341e082d3f8697625b852c4a6e60dee825d20b`, W3 `5688fff6df3324c8958c244561922917e3a95501`.
+
+
+## M02 continuation — 2026-12-25 18:15 UTC
+
+Decision 214 accepted `INV-022.permissions` for the transfer-history page gate: an unauthorized session sees the denial and not the persisted order; an authorized manager can view the order and endpoints. W1 independently reviewed the page-level boundary. No backend/edit/print/posting authorization is claimed. M02 now has 435 accepted / 209 open (142 partial, 49 missing, 18 blocked); repository totals 2,230 accepted / 1,198 open.
+
+W1 strengthened the SEC-010 failure candidate with cached/durable owner timestamp comparisons; it remains MISSING/NOT_RUN. W3 added `SET-005.concurrency` for shared profile snapshot consistency but does not cover the branding editor or logo asset merge; it remains PARTIAL/NOT_RUN. Latest remote worker heads: W1 `8e2cd1b3dcef66cf8575bd2b5aab5cc9191c9a77`, W2 `00341e082d3f8697625b852c4a6e60dee825d20b`, W3 `75721b5794053fdbe6d32258b4d32c376b9850ab`.

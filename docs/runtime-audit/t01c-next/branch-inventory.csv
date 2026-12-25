@@ -159,3 +159,6 @@ audit/t01c/next/m02-w3,584c82d2a5584340417911781a73929567d7526a,current-next,M02
 audit/t01c/next/m02/w3,5688fff6df3324c8958c244561922917e3a95501,current-next,M02-W3 continuation worker,remote verified; SET-002 profile decode invalid boundary candidate
 
 audit/t01c/next/m02-w2,00341e082d3f8697625b852c4a6e60dee825d20b,current-next,M02-W2 continuation worker,remote verified; INV-022 history permission candidate; review pending
+
+audit/t01c/next/m02/w1,8e2cd1b3dcef66cf8575bd2b5aab5cc9191c9a77,current-next,M02-W1 continuation worker,remote verified; SEC-010 failure split and INV-022 permission review
+audit/t01c/next/m02-w3,75721b5794053fdbe6d32258b4d32c376b9850ab,current-next,M02-W3 continuation worker,remote verified; SET-005 profile concurrency candidate

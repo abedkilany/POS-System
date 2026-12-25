@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-022.permissions",
+      "manager": "M02",
+      "manager_head": "00341e082d3f8697625b852c4a6e60dee825d20b",
+      "witness_revision": "00341e082d3f8697625b852c4a6e60dee825d20b",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 276,
+      "end_line": 378,
+      "selector": "AUD-T01C-W12-015 transfer history displays the persisted order on the inventory route",
+      "reason": "The test creates and persists a transfer, opens the exact history page under a session without warehouse-management permission, observes the denial and absence of the order number, then switches to an authorized manager and observes that order number and its warehouse endpoints in Recent transfer orders. W1 independently reviewed the page-level gate. This accepts viewing transfer history only; backend, edit, print and posting authorization are outside scope. Execution remains NOT_RUN."
+    }
+  ]
+}
