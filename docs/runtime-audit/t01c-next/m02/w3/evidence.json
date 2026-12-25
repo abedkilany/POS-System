@@ -1677,6 +1677,18 @@
         "lib/core/services/print_service.dart:61-115",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-142.md"
       ]
+    },
+    {
+      "requirement_id": "SEC-011.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the candidate repeats the same store/branch/username/password intent and observes one durable owner row with a stable owner ID, matching durable identity, and a usable effective password. This is meaningful cardinality/effective-credential evidence. However each call generates a fresh salted password hash and updatedAt, and the test does not establish an approved replay identity/contract or compare broader durable side effects across attempts. Keep MISSING / NOT_RUN until the owner defines whether those per-call mutations are acceptable retry effects and the full result contract is witnessed.",
+      "source_references": [
+        "lib/data/app_store_access_auth.dart:298-310",
+        "lib/data/app_store_access_auth.dart:336-408",
+        "test/runtime_audit_t01c_m02_w1_owner_recovery_retry_test.dart:12-71",
+        "docs/runtime-audit/t01c-next/m02/w1/SEC-011-013-recovery-registration-delivery.json"
+      ]
     }
   ],
   "candidates": [
