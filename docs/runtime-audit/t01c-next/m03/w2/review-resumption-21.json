@@ -1,0 +1,80 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "25a55a3",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": null,
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-041.retry_idempotency",
+      "status_at_source": "MISSING",
+      "reason": "Credential import is a developer-only Settings subflow exposed only after five long-press taps. The handler saves one settings object and has no stable request identity or distinct side-effect ledger; repeating the file save would only assert last-value overwrite, not the operation's retry contract."
+    },
+    {
+      "requirement_id": "AUX-023.normal",
+      "status_at_source": "MISSING",
+      "reason": "The page handler invokes a concrete AccountAuthService with no widget-level service injection seam. Existing service-level HTTP mock coverage does not prove the exact user-visible subscriber reset path."
+    },
+    {
+      "requirement_id": "AUX-023.permissions",
+      "status_at_source": "MISSING",
+      "reason": "No independently reviewed role/action gate was established for the subscriber reset control, and the exact page HTTP path has no mock seam. A restricted-actor test risks reporting an app gap without a supplied authorized-role contract."
+    },
+    {
+      "requirement_id": "AUX-028.normal",
+      "status_at_source": "MISSING",
+      "reason": "The visible subscriber register is populated by the concrete AccountAuthService page field; there is no page injection seam to return a deterministic service fixture. Service-only tests would not establish the indexed table rendering and visible statuses."
+    },
+    {
+      "requirement_id": "AUX-028.permissions",
+      "status_at_source": "MISSING",
+      "reason": "A relevant restricted role for viewing the platform subscriber register is not specified in the inspected page contract. Inventing one in a test would not establish a supported denial requirement."
+    },
+    {
+      "requirement_id": "AUX-040.permissions",
+      "status_at_source": "MISSING",
+      "reason": "The cleanup handler has no visible permission check and the button is gated only by loading state. A restricted-user test would expose an unguarded destructive action, not demonstrate a supported denial; no authorized role policy is supplied."
+    },
+    {
+      "requirement_id": "AUX-043.permissions",
+      "status_at_source": "MISSING",
+      "reason": "The startup timing report copy control has no visible actor permission guard or indexed role contract in the inspected diagnostics page."
+    },
+    {
+      "requirement_id": "AUX-045.permissions",
+      "status_at_source": "MISSING",
+      "reason": "Starting a new assistant conversation is gated only by the send-in-progress state in the page. No role permission policy for this local conversation action is specified."
+    },
+    {
+      "requirement_id": "AUX-048.permissions",
+      "status_at_source": "MISSING",
+      "reason": "Deleting a saved assistant conversation has no visible role gate in the dialog path. The indexed operation lacks a separate role/ownership rule to use as a supported denial oracle."
+    },
+    {
+      "requirement_id": "AUX-050.permissions",
+      "status_at_source": "MISSING",
+      "reason": "The Excel export action is linked to assistant report data but the source does not establish a distinct export permission contract; data-access checks and the export route are not the same indexed axis."
+    },
+    {
+      "requirement_id": "AUX-067.normal",
+      "status_at_source": "MISSING",
+      "reason": "Listener restart is an automatic recovery trigger after failed/stopped Direct Host startup. No separately injectable listener lifecycle seam was established for a deterministic user-reachable witness without starting network listener infrastructure."
+    },
+    {
+      "requirement_id": "AUX-070.normal",
+      "status_at_source": "MISSING",
+      "reason": "Snapshot publication is an embedded post-backup-import Host/Direct side effect. The indexed operation has no independent button; an isolated witness must drive the whole restore plus pending push/configuration path to prove it."
+    },
+    {
+      "requirement_id": "AUX-077.normal",
+      "status_at_source": "MISSING",
+      "reason": "The requirement combines a one-second expiry timer with Direct status polling intervals and consumed-token transitions. The inspected page uses real timers and a concrete Direct control-plane service without an injected clock/transport seam; a partial timer-only check would not cover the exact axis."
+    },
+    {
+      "requirement_id": "SYS-017.restart",
+      "status_at_source": "MISSING",
+      "reason": "The public auto-sync controller test keeps a single controller alive; it does not recreate a fresh controller against a durable failed queue after restart."
+    }
+  ]
+}
