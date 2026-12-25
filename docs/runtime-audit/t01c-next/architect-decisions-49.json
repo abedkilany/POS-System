@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-018.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "6424535b7df12e80f662eb818d6dac2b38190317",
+      "witness_revision": "6424535b7df12e80f662eb818d6dac2b38190317",
+      "test_path": "test/runtime_audit_t01c_m03_w3_host_transfer_boundary_test.dart",
+      "line": 10,
+      "end_line": 41,
+      "selector": "M03 Host cannot request transfer to become Host",
+      "reason": "The fixture opens with DeviceRole.host and the test mounts the actual Settings Sync route. It verifies the Client-only request-to-become-Host action is absent while the Host approval action is present. This directly covers the indexed role/action boundary. Execution remains NOT_RUN."
+    }
+  ]
+}
