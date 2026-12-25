@@ -1,0 +1,106 @@
+{
+  "lane": "M02-W1",
+  "execution": "NOT_RUN",
+  "items": [
+    {
+      "requirement_id": "SET-021.concurrency",
+      "reason": "The route invokes a process-wide BarcodeFeedbackService with a private static AudioPlayer and a private _activePlayback Future. There is no injected player/clock seam to hold and release playback deterministically; a faithful concurrency witness needs a controlled audioplayers platform-channel harness or an application test seam.",
+      "code_refs": [
+        "lib/features/settings/settings_page_backup_widgets.dart:65-70",
+        "lib/core/services/barcode_feedback_service.dart:49-52",
+        "lib/core/services/barcode_feedback_service.dart:91-116"
+      ]
+    },
+    {
+      "requirement_id": "SEC-003.failure_atomicity",
+      "reason": "Logout performs best-effort remote logout, clears the remote account cache, then changes in-memory session values and writes active-user and remember-login keys separately. The implementation exposes no transaction spanning those remote/local stages; an atomic-success assertion cannot be completed without changing this operation or defining recovery semantics.",
+      "code_refs": [
+        "lib/data/app_store_identity_users_authentication.dart:219-237"
+      ]
+    },
+    {
+      "requirement_id": "SEC-010.retry_idempotency",
+      "reason": "The reset route forwards login name, reset code, and new password to the remote endpoint without a request identity; no client-side replay key or owner-approved remote replay outcome defines whether repeated reset is equivalent or rejected.",
+      "code_refs": [
+        "lib/features/security/login_gate_page_methods_02.dart:118-140",
+        "lib/core/services/account_auth_service.dart:456-470"
+      ]
+    },
+    {
+      "requirement_id": "SEC-010.concurrency",
+      "reason": "Concurrent reset submissions share no local operation lock or stable reset-request identity, while authorization and code-consumption occur at the remote service. Without a remote concurrency contract, a deterministic expected account/code outcome cannot be selected.",
+      "code_refs": [
+        "lib/features/security/login_gate_page_methods_02.dart:118-140",
+        "lib/core/services/account_auth_service.dart:456-470"
+      ]
+    },
+    {
+      "requirement_id": "SEC-010.failure_atomicity",
+      "reason": "The UI awaits remote reset confirmation before changing the local user password. There is no distributed transaction or compensation API between the remote account endpoint and the local SQLite update, so an injected local write failure can leave remote and local credentials split.",
+      "code_refs": [
+        "lib/features/security/login_gate_page_methods_02.dart:118-140",
+        "lib/data/app_store_access_auth.dart:298-421",
+        "lib/core/services/account_auth_service.dart:456-470"
+      ]
+    },
+    {
+      "requirement_id": "SEC-011.retry_idempotency",
+      "reason": "Identity recovery combines remote identity recovery with local identity and owner provisioning but has no stable recovery request ID. Replays can revisit both remote and local state; the response/cardinality and duplicate-sync event policy is not declared.",
+      "code_refs": [
+        "lib/features/settings/settings_page_backup.dart:197-299",
+        "lib/data/app_store_identity_users.dart:90-140"
+      ]
+    },
+    {
+      "requirement_id": "SEC-013.retry_idempotency",
+      "reason": "Registration sends a new request on every submit and accepts no idempotency key. Only after remote success does the route cache the result and provision the local owner; duplicate server registration and local replay outcomes are unspecified.",
+      "code_refs": [
+        "lib/features/security/login_gate_page_methods_02.dart:192-220",
+        "lib/core/services/account_auth_service.dart:395-413"
+      ]
+    },
+    {
+      "requirement_id": "SEC-013.concurrency",
+      "reason": "Multiple registration submissions can independently issue remote requests and then mutate shared local identity/user state. No client request identity or serialized registration contract is exposed to assert one coherent remote/local result.",
+      "code_refs": [
+        "lib/features/security/login_gate_page_methods_02.dart:189-220",
+        "lib/core/services/account_auth_service.dart:395-413",
+        "lib/data/app_store_identity_users.dart:90-140"
+      ]
+    },
+    {
+      "requirement_id": "SEC-013.failure_atomicity",
+      "reason": "The route accepts remote registration first, then writes the auth cache and provisions local identity/owner state. Those remote and local changes are not covered by one transaction or compensating server call, so local failure after remote success can leave a partially provisioned registration.",
+      "code_refs": [
+        "lib/features/security/login_gate_page_methods_02.dart:192-220",
+        "lib/core/services/account_auth_service.dart:395-413",
+        "lib/data/app_store_identity_users.dart:90-140"
+      ]
+    },
+    {
+      "requirement_id": "BAR-003.failure_atomicity",
+      "reason": "Missing barcodes are generated in a loop and each product is persisted by a separate awaited addOrUpdateProduct call. A later product-write failure therefore cannot roll back earlier persisted barcode writes; no batch transaction API exists on this route. An all-or-none passing witness requires application changes.",
+      "code_refs": [
+        "lib/features/barcode/barcode_labels_page.dart:138-159",
+        "lib/data/app_store_catalog_parties_expenses.dart:78-180"
+      ]
+    },
+    {
+      "requirement_id": "BAR-004.concurrency",
+      "reason": "Base-product and extra-unit barcode generation use DateTime.now in independent draft handlers and check only current catalog/draft values; an uncommitted barcode is not reserved globally. The clock and barcode generator are not injectable, so a deterministic race collision witness cannot currently control the overlap without an application test seam.",
+      "code_refs": [
+        "lib/features/products/products_page_methods_03.dart:85-105",
+        "lib/features/products/products_page_components_04.dart:15-32",
+        "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217"
+      ]
+    },
+    {
+      "requirement_id": "AUX-063.reversal",
+      "reason": "The Phase 4 startup cutover persists migrated inventory and a costing lock, but the bounded operation exposes no inverse/compensation operation for an already-applied cutover. Owner Decision 05 requires safe reversal/recovery; the desired compensating rows and lock semantics must be specified before a reversal assertion can be written.",
+      "code_refs": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "docs/runtime-audit/DECISIONS.md#owner-authorization-2026-01-08"
+      ]
+    }
+  ]
+}
