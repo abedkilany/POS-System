@@ -87,4 +87,76 @@ void main() {
       expect(afterSql, beforeSql);
     },
   );
+
+  testWidgets(
+    'removing a quotation draft line stays local until a quotation is saved',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'm01-w2-quotation-remove-replay',
+          code: 'M01-W2-QUOTATION-REMOVE-REPLAY',
+          name: 'M01 W2 quotation remove replay item',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: QuotationsPage(store: store),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(QuotationsPage)));
+      final before = store.commerce.saleQuotations.length;
+      final beforeSql = (await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS count FROM sale_quotations',
+      ).getSingle()).read<int>('count');
+
+      Future<void> openDraftAndAddLine() async {
+        await tester.tap(find.byTooltip(tr.text('new_quotation')).first);
+        await tester.pumpAndSettle();
+        final addProduct = find.byWidgetPredicate(
+          (widget) =>
+              widget is DropdownButtonFormField<String> &&
+              widget.decoration.labelText == tr.text('add_product'),
+        );
+        expect(addProduct, findsOneWidget);
+        await tester.tap(addProduct);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('M01 W2 quotation remove replay item').last);
+        await tester.pumpAndSettle();
+      }
+
+      await openDraftAndAddLine();
+      await tester.tap(find.byIcon(Icons.remove_circle_outline));
+      await tester.pumpAndSettle();
+      expect(find.text('M01 W2 quotation remove replay item'), findsNothing);
+      expect(find.byIcon(Icons.remove_circle_outline), findsNothing);
+      expect(find.text('${tr.text('total')}: 0.00 USD'), findsOneWidget);
+      await tester.tap(find.text(tr.text('cancel')));
+      await tester.pumpAndSettle();
+
+      await openDraftAndAddLine();
+      expect(find.text('M01 W2 quotation remove replay item'), findsOneWidget);
+      expect(find.text('${tr.text('total')}: 10.00 USD'), findsOneWidget);
+      expect(store.commerce.saleQuotations.length, before);
+      final afterSql = (await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS count FROM sale_quotations',
+      ).getSingle()).read<int>('count');
+      expect(afterSql, beforeSql);
+    },
+  );
 }
