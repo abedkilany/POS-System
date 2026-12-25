@@ -569,6 +569,10 @@ void main() {
       await store.security.addOrUpdateUser(user, password: 'StaffPass123');
       await _authorize(store, SensitiveAction.usersManage);
       final database = SqliteMigrationManager.database!;
+      final pendingUserIntentsBefore = store.sync.pendingChanges
+          .where((change) =>
+              change.entityType == 'user' && change.entityId == user.id)
+          .length;
       await database.customStatement('''
         CREATE TRIGGER w2_reject_user_soft_delete
         BEFORE UPDATE OF deleted_at ON app_users
@@ -584,6 +588,20 @@ void main() {
           throwsA(anything),
         );
         expect(store.security.users.any((item) => item.id == user.id), isFalse);
+        final stagedUserDeletes = store.sync.pendingChanges
+            .where((change) =>
+                change.entityType == 'user' &&
+                change.entityId == user.id &&
+                change.operation == 'delete')
+            .toList(growable: false);
+        expect(stagedUserDeletes, hasLength(1));
+        expect(
+          store.sync.pendingChanges
+              .where((change) =>
+                  change.entityType == 'user' && change.entityId == user.id)
+              .length,
+          pendingUserIntentsBefore + 1,
+        );
         final persisted = (await BusinessSqliteStore.readUsers(database))
             .singleWhere((item) => item.id == user.id);
         expect(persisted.isActive, isTrue);
