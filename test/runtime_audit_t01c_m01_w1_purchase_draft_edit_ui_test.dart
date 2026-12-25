@@ -72,8 +72,9 @@ void main() {
         return (store: store, draft: draft);
       });
       expect(setup, isNotNull);
-      final store = setup!.store;
-      final draft = setup.draft;
+      final result = setup!;
+      final store = result.store;
+      final draft = result.draft;
       expect(draft.isDraft, isTrue);
       expect(draft.subtotal, 8);
 
