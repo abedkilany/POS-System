@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "bb21588ff0c90fba061fbc16c1ccd7643a0e3397",
+  "requirement": "SET-014.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart:13-57",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+    "lib/data/app_store_persistence_sync_core_outbox.dart:98-123"
+  ],
+  "review": "The candidate sends the same desired negative-stock profile through updateStoreProfile twice, confirms the final profile value and durable settings JSON, and observes two additional store_profile update events whose payloads both carry the desired value. This directly demonstrates duplicate sync effects for repeated equal payloads.",
+  "scope_limit": "The repeated calls contain no stable request ID and the owner path unconditionally records a new sync change on each invocation. The test demonstrates current duplicate-event behavior, not an owner-approved safe-replay contract; it does not distinguish a retry of one logical request from two intentional equal-value saves.",
+  "recommendation": "Keep MISSING/NOT_RUN until replay identity and the intended treatment of timestamps/outbox events for equal-value repeated saves are defined. Do not label two duplicate events as idempotent success."
+}
