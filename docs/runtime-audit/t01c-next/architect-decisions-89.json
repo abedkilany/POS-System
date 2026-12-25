@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-025.cross_module",
+      "manager": "M03",
+      "manager_head": "1c9c33dd940b9ea2c9900e5f8f8c52a4283ea935",
+      "witness_revision": "1c9c33dd940b9ea2c9900e5f8f8c52a4283ea935",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "line": 269,
+      "end_line": 337,
+      "selector": "M03 permanent delete clears registry and peer state",
+      "reason": "The actual SettingsPage performs both delete confirmations. The witness then checks the device is removed from the LAN host registry and paired devices, its peer-state cursor is cleared, it is absent from wipe-pending state, and its deleted ID/token records are present. This covers the indexed device action across its local registry, peer, and access-state modules. Execution remains NOT_RUN."
+    }
+  ]
+}
