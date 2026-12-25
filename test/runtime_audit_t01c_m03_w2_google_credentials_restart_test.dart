@@ -8,6 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/google_drive_backup_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -38,6 +40,77 @@ class _CredentialsPicker extends FilePicker {
 }
 
 void main() {
+  testWidgets(
+    'SYS-041 backup-export-only actor can import Google credentials',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      await fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm03-backup-export-only',
+          fullName: 'M03 backup export only',
+          username: 'm03-backup-export-only',
+          passwordHash: '',
+          roleId: 'm03-backup-export-only',
+        ),
+        currentRole: 'm03-backup-export-only',
+        permissions: const <String>{AppPermission.backupExport},
+        rememberLogin: false,
+      );
+      final originalPicker = FilePicker.platform;
+      final picker = _CredentialsPicker(
+        FilePickerResult(<PlatformFile>[
+          PlatformFile(
+            name: 'm03-limited-admin.json',
+            size: utf8.encode(
+              '{"installed":{"client_id":"m03-limited-id.apps.googleusercontent.com",'
+              '"client_secret":"m03-limited-secret"}}',
+            ).length,
+            bytes: Uint8List.fromList(utf8.encode(
+              '{"installed":{"client_id":"m03-limited-id.apps.googleusercontent.com",'
+              '"client_secret":"m03-limited-secret"}}',
+            )),
+          ),
+        ]),
+      );
+      FilePicker.platform = picker;
+      addTearDown(() => FilePicker.platform = originalPicker);
+
+      await tester.pumpWidget(m03App(SettingsPage(
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+        store: fixture.store,
+      )));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('settings_backups')));
+      await tester.pumpAndSettle();
+      final driveHeader = find.text(tr.text('google_drive_backup'));
+      await tester.ensureVisible(driveHeader);
+      await tester.tap(driveHeader);
+      await tester.pumpAndSettle();
+      for (var tap = 0; tap < 5; tap += 1) {
+        await tester.longPress(driveHeader);
+        await tester.pumpAndSettle();
+      }
+      expect(fixture.store.security.hasPermission(AppPermission.backupManage),
+          isFalse);
+      final importButton = find.widgetWithText(
+        OutlinedButton,
+        tr.text('import_google_credentials_file'),
+      );
+      expect(importButton, findsOneWidget);
+      expect(tester.widget<OutlinedButton>(importButton).onPressed, isNotNull);
+      await tester.tap(importButton);
+      await tester.pumpAndSettle();
+      expect(picker.requests, 1);
+      final saved = await GoogleDriveBackupService.loadSettings();
+      expect(saved.clientId, 'm03-limited-id.apps.googleusercontent.com');
+      expect(saved.clientSecret, 'm03-limited-secret');
+    },
+  );
+
   testWidgets(
     'M03 replayed Google credential import remains after a fresh fixture reopen',
     (tester) async {
