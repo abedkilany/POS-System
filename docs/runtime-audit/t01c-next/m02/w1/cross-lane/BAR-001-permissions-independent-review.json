@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "BAR-001.permissions",
+  "candidate_status": "PARTIAL_RETAIN_WORKTREE_MISMATCH",
+  "execution": "NOT_RUN",
+  "pinned_architect_head": "9ea66e7629710fc6333456969a341d1b3e662e71",
+  "source_refs": [
+    "test/runtime_audit_w10_barcode_test.dart:227-249",
+    "lib/features/products/products_page_methods_01.dart:226-252"
+  ],
+  "review": "In the W1 checkout, the test applies an actor with no permissions, renders ProductsPage, and verifies the Add Product FilledButton has no onPressed callback. This is a direct denied-entry witness for the product editor action. However, the architect pinned working tree does not contain `test/runtime_audit_w10_barcode_test.dart`; `git cat-file -e HEAD:test/runtime_audit_w10_barcode_test.dart` fails at the pinned head. The candidate cannot be counted against the designated architect snapshot until integrated. Keep PARTIAL/NOT_RUN pending that integration and independent baseline review.",
+  "scope_note": "The test is present in the W1 working tree but absent from architect HEAD; this is a baseline/worktree mismatch. No tests were executed."
+}
