@@ -391,12 +391,6 @@
       "reason": "The test creates a durable transfer order, then applies a session with no warehouse-management permission and opens the exact transfer history page. It asserts the explicit denial message and that the persisted order number is not visible. After switching to an actor with inventoryWarehousesManage, it opens Recent transfer orders and asserts the exact order number and warehouse endpoints. This is scoped to the history page gate; candidate remains PARTIAL / NOT_RUN pending independent review."
     },
     {
-      "requirement_id": "INV-025.physical_reads_writes",
-      "test_path": "test/runtime_audit_w12_printing_test.dart",
-      "selector": "Direct stock row feeds populated PDF artifact while inventory movement state stays unchanged",
-      "reason": "The candidate queries warehouse_inventory by exact store, warehouse and product, requires quantity three, passes that independently observed value to WarehouseInventoryPdfService, and checks the returned bytes have a PDF header while stock movement count stays unchanged. This directly observes physical input plus generated artifact bytes, but not the external Printing plugin/OS dispatch. Remains PARTIAL / NOT_RUN pending independent review."
-    },
-    {
       "requirement_id": "PRD-020.calculation",
       "test_path": "test/runtime_audit_product_catalog_test.dart",
       "selector": "Durable supplier price stores exact 2 to 2.5 to 3 cost-history arithmetic",
@@ -539,6 +533,12 @@
       "test_path": "",
       "selector": "Source review: warehouse print action has no in-flight guard or overlap receipt",
       "reason": "The print icon remains enabled while the awaited platform print call is pending; no local guard, request identity, or completion receipt is available. Source establishes a possible overlap only, not a platform outcome; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-025.physical_reads_writes",
+      "test_path": "test/runtime_audit_w12_printing_test.dart",
+      "selector": "Direct stock row feeds populated PDF artifact while inventory movement state stays unchanged",
+      "reason": "The candidate queries warehouse_inventory by exact store, warehouse and product, requires quantity three, passes that independently observed value to WarehouseInventoryPdfService, and checks the returned bytes have a PDF header while stock movement count stays unchanged. This directly observes physical input plus generated artifact bytes, but not the external Printing plugin/OS dispatch. Remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
