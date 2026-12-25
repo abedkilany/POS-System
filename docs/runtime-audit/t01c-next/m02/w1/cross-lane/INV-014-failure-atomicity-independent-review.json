@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "reviewed_worker_head": "e5d0a58b27c7724d36e96e7c10bcc13447974d83",
+  "requirement": "INV-014.failure_atomicity",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory.dart:113-149",
+    "lib/data/app_store_persistence_sync_core_outbox.dart:50-59",
+    "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:394-447",
+    "test/runtime_audit_w12_counts_transfers_test.dart:224-330"
+  ],
+  "review": "The existing test exercises denied/missing-line guards, repeated concurrent reset success, durable reset state, and restart persistence. It does not inject a SQLite failure. resetInventoryCountLine replaces the in-memory session and stages its dirty business payload before awaiting _saveDirty, with no restore path around the await. On a write failure the live line could be reset while the durable inventory_counts parent and inventory_count_lines remain counted, and the staged dirty row may still exist. Keep PARTIAL/NOT_RUN. A concrete failure witness needs an injected parent update failure and direct live/durable line plus dirty-recovery observations after the exception.",
+  "scope_note": "No app/test changes or test execution."
+}
