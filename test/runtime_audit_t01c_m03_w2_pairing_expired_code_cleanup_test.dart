@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,14 +10,29 @@ import 'package:ventio/features/settings/settings_page.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
-  testWidgets('AUX-077 expired Direct pairing code is cleared on Sync settings mount',
-      (tester) async {
-    final fixture = await m03OpenWidgetFixture(tester);
+  testWidgets(
+    'AUX-077 expired Direct pairing code is cleared after fixture reopen',
+    (tester) async {
+    final directory = Directory.systemTemp.createTempSync(
+      'm03-w2-pairing-expiry-restart-',
+    );
+    final databaseFile = File('${directory.path}/settings.sqlite');
+    var fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    addTearDown(() async {
+      await fixture.close();
+      directory.deleteSync(recursive: true);
+    });
     await LocalDatabaseService.setString('direct_pairing_code_v1', 'M03-EXPIRED');
     await LocalDatabaseService.setString(
       'direct_pairing_expires_at_v1',
       DateTime.now().subtract(const Duration(seconds: 1)).toIso8601String(),
     );
+    await tester.runAsync(fixture.close);
+    fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
     m03UseWideView(tester);
     await tester.pumpWidget(
       m03App(SettingsPage(
