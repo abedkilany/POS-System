@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +33,17 @@ void main() {
   testWidgets('SYS-038 raw JSON write can restore the prior value with audit',
       (tester) async {
     m03UseWideView(tester);
-    final fixture = (await tester.runAsync(() => M03Fixture.open()))!;
+    final directory = Directory.systemTemp.createTempSync(
+      'm03-w2-raw-reversal-restart-',
+    );
+    final databaseFile = File('${directory.path}/database.sqlite');
+    var fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    addTearDown(() async {
+      await fixture.close();
+      directory.deleteSync(recursive: true);
+    });
     const key = 'm03_w2_raw_reversal_v1';
     const before = '{"phase":"before"}';
     const changed = '{"phase":"changed"}';
@@ -94,5 +105,23 @@ void main() {
     expect(auditRows.read<int>('count'), 2);
     expect(jsonDecode(await LocalDatabaseService.getString(key) ?? ''),
         <String, String>{'phase': 'before'});
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.runAsync(fixture.close);
+    fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    expect(jsonDecode(await LocalDatabaseService.getString(key) ?? ''),
+        <String, String>{'phase': 'before'});
+    final reopenedAuditRows = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS count FROM audit_logs '
+      'WHERE entity_type = ? AND entity_id = ? AND action = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('database'),
+        Variable.withString(key),
+        Variable.withString('raw_write'),
+      ],
+    ).getSingle();
+    expect(reopenedAuditRows.read<int>('count'), 2);
   });
 }
