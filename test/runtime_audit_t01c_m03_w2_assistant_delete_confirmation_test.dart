@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/features/assistant/assistant_chat_history_dialog.dart';
 import 'package:ventio/features/assistant/assistant_chat_history_store.dart';
+import 'package:ventio/models/app_user.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -103,6 +104,68 @@ void main() {
         ],
       ).getSingle();
       expect(turns.read<int>('turn_count'), 2);
+    },
+  );
+
+  testWidgets(
+    'M03 other user cannot see or delete a saved conversation',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      final history = AssistantChatHistoryStore();
+      final ownerExchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'Owner scoped deletion fixture.',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: ownerExchange.exchangeId,
+        assistantContent: 'Owner only answer.',
+        reports: const <Map<String, Object?>>[],
+      );
+      await fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm03-w2-non-owner',
+          fullName: 'M03 non owner',
+          username: 'm03-w2-non-owner',
+          passwordHash: '',
+          roleId: 'm03-w2-non-owner',
+        ),
+        currentRole: 'm03-w2-non-owner',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
+
+      m03UseWideView(tester);
+      await tester.pumpWidget(m03App(
+        Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => AssistantChatHistoryDialog.show(
+                context,
+                store: fixture.store,
+                historyStore: history,
+              ),
+              child: const Text('open history'),
+            ),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('open history'));
+      await tester.pumpAndSettle();
+
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AssistantChatHistoryDialog)),
+      );
+      expect(find.text(tr.text('assistant_history_empty')), findsOneWidget);
+      expect(find.text('Owner scoped deletion fixture.'), findsNothing);
+      expect(find.byTooltip(tr.text('assistant_history_options')), findsNothing);
+      final stored = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM assistant_conversations WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(ownerExchange.conversationId),
+        ],
+      ).getSingle();
+      expect(stored.read<int>('row_count'), 1);
     },
   );
 }
