@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -16,6 +18,77 @@ void main() {
   });
 
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test(
+    'sale creation persists one pending sync event with the sale payload',
+    () async {
+      const productId = 'm01-w1-sale-sync-product';
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SALE-SYNC',
+          name: 'W1 Sale Sync Product',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      await store.commerce.createPurchase(
+        supplierId: 'm01-w1-sale-sync-supplier',
+        supplierName: 'W1 Sale Sync Supplier',
+        receiveNow: true,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'W1 Sale Sync Product',
+            quantity: 3,
+            unitCost: 4,
+          ),
+        ],
+      );
+
+      final sale = await store.commerce.createSale(
+        customerId: 'm01-w1-sale-sync-customer',
+        customerName: 'W1 Sale Sync Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'W1 Sale Sync Product',
+            quantity: 2,
+            unitPrice: 10,
+          ),
+        ],
+      );
+
+      final db = SqliteMigrationManager.database!;
+      final persisted = await db.customSelect(
+        'SELECT id, sync_status FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).get();
+      expect(persisted, hasLength(1));
+      expect(persisted.single.read<String>('id'), sale.id);
+      expect(persisted.single.read<String>('sync_status'), 'pending');
+
+      final events = await db.customSelect(
+        "SELECT entity_type, entity_id, operation, payload_json FROM sync_events "
+        "WHERE entity_type = 'sale' AND entity_id = ?",
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).get();
+      expect(events, hasLength(1));
+      expect(events.single.read<String>('entity_type'), 'sale');
+      expect(events.single.read<String>('entity_id'), sale.id);
+      expect(events.single.read<String>('operation'), 'create');
+      final payload = jsonDecode(events.single.read<String>('payload_json'))
+          as Map<String, dynamic>;
+      expect(payload['id'], sale.id);
+      expect(payload['customerId'], 'm01-w1-sale-sync-customer');
+      expect(payload['syncStatus'], 'pending');
+    },
+  );
 
   test(
     'replaying sale creation persists two sales and applies both stock effects',
