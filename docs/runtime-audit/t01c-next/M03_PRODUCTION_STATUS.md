@@ -314,3 +314,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,284 accepted, 705 partial, 397 missing, 43 blocked (1,144 open) globally. M03: 544 accepted, 149 MISSING, 64 PARTIAL, 6 BLOCKED (219 open). Tests remain `NOT_RUN`.
 - Latest remote heads: W1 `92e2b7ad70f26a31ccccb0568d17803e60610787`, W2 `07107fbf41d68fefed64be10776791d88570a4e9`, W3 `db3e3d943837083e9b52a1a1570d47c6baede181`. W1 continues on another MISSING key; W2's AUX-067 witness is accepted and it is moving on; W3's AUX-075.normal service result is supplemental to the already accepted local monitoring route.
 - No tests, analyzer, build, app, or Actions were run. Every new decision remains `NOT_RUN`.
+
+## Active production checkpoint 36
+
+- Decision `257` accepts AUX-033.normal: the real Settings About update card starts a Windows-gated loopback installer transfer, the active Cancel action aborts it, and download/progress/path state clears before Install becomes available again.
+- Current ledger: 2,285 accepted, 705 partial, 396 missing, 43 blocked (1,143 open) globally. M03: 545 accepted and 218 open (148 MISSING, 64 PARTIAL, 6 BLOCKED). Every entry remains `NOT_RUN`.
+- Latest remote heads: W1 `92e2b7ad70f26a31ccccb0568d17803e60610787`, W2 `3856f043da8120ce4ea949dc5c9992a9d9642966`, W3 `db3e3d943837083e9b52a1a1570d47c6baede181`. W1 continues on distinct M03 keys; W2 is continuing after the cancellation witness; W3 moved to an AUX-078 entitlement/cache persistence candidate.
+- No tests, analyzer, build, app, or Actions were run. Worker model configuration remains the requested gpt-6-luna/high by assignment; actual runtime introspection remains unavailable.
