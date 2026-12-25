@@ -581,6 +581,12 @@
       "test_path": "",
       "selector": "Source review: selected print artifact has no app-owned durable reopen path",
       "reason": "The field selection is widget-local and printing delegates to static platform output without a durable artifact or receipt. A fresh AppStore cannot establish external print persistence/delivery; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-025.calculation",
+      "test_path": "test/runtime_audit_w12_printing_test.dart",
+      "selector": "AUD-T01C-W12 warehouse inventory PDF candidate",
+      "reason": "The builder receives an independently read quantity and returns a PDF byte signature, but no content reader asserts the quantity/name/code cell. No formatted output value is claimed; status remains PARTIAL/NOT_RUN pending an artifact-content oracle."
     }
   ]
 }
