@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "MFG-014.permissions",
+      "manager": "M02",
+      "manager_head": "855652e33f0651021895c6c8b2e6df956cdb0ec2",
+      "witness_revision": "855652e33f0651021895c6c8b2e6df956cdb0ec2",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "line": 113,
+      "end_line": 133,
+      "selector": "users without manufacturing permission cannot enter component editing",
+      "reason": "A session with no manufacturing permissions enters the owning Manufacturing route; the page-level `inventoryManufacturingManage` gate yields the no-access scaffold and exposes no BOM data. This denies access to recipe component editing at its entry point; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-012.permissions",
+      "manager": "M02",
+      "manager_head": "855652e33f0651021895c6c8b2e6df956cdb0ec2",
+      "witness_revision": "855652e33f0651021895c6c8b2e6df956cdb0ec2",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "line": 113,
+      "end_line": 133,
+      "selector": "users without manufacturing permission cannot enter component editing",
+      "reason": "The same restricted actor is denied by the owning Manufacturing page gate before the orders list or selected-order print action can render. The test asserts the access-denied state and no exposed BOM data; this covers the print action's route-level permission boundary. Execution remains NOT_RUN."
+    }
+  ]
+}
