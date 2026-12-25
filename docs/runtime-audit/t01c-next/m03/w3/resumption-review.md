@@ -125,6 +125,10 @@ Architect accepted `SYS-023.normal` and `SYS-023.physical_reads_writes` at the c
 
 `AUX-066.sync` and `AUX-066.retry_idempotency` remain open because the indexed Host settlement requires a Direct peer ACK and a positive minimum active-peer acknowledgment floor. A local queue or direct SQL fixture cannot establish the peer response boundary; no isolated peer injection point is present in the reviewed owner route. `SYS-014` pairing cases remain similarly dependent on a configured remote control-plane pairing exchange; no local-only assertion would prove successful pairing or its remote boundary.
 
+`AUX-039.restart` remains open because the indexed Diagnostics operation exports a user-selected JSON file; the result is an external file artifact, not app-owned state whose survival depends on reopening Ventio. A fresh-fixture check would only restate ordinary filesystem persistence and would not establish an indexed restart contract. `AUX-041.reversal` remains open because `SyncDiagnosticsLog.clearSyncTrace` filters a process-local `ValueNotifier` list and provides no inverse/restore operation (`sync_diagnostics_log.dart#L26-L30`). No source-defined reversal behavior exists to assert.
+
+`AUX-047.concurrency` remains open because concurrent rename requests both write title and `updated_at` for the same scoped row (`assistant_chat_history_store.dart#L322-L340`), with no owner-defined collision or ordering contract. A last-writer-wins assertion would be inferred. `AUX-057.retry_idempotency` and `.concurrency` remain open because the indicator refresh performs repeated asynchronous reads, while configured transports can initiate separate status requests; no deduplication, cancellation, or stable request identity contract is present. The accepted local-only invalid-setting case remains scoped to parsing and rendering only.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
