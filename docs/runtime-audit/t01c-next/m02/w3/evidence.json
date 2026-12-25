@@ -1387,6 +1387,18 @@
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:291-304",
         "docs/runtime-audit/t01c-next/m02/w1/PRD-016-failure-atomicity-review.json"
       ]
+    },
+    {
+      "requirement_id": "SET-012.failure_atomicity",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms a failure split across settings, cache, and outbox rather than an atomic/recovery result. The trigger aborts the typed settings insert; in-memory print profile keeps the attempted printer/copies values while settings and local_key_values remain at their preimages. Separately, one durable sync event is appended with the attempted print payload, with matching pending/queue cardinality according to is_synced. This is a meaningful failure postimage but it does not roll back the cache or retract/compensate the event, nor demonstrate restart recovery or an approved delivery policy for an event whose profile row failed. Keep MISSING pending an owner-approved recovery/atomicity contract and a passing witness. Execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:102-228",
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/core/services/local_database_service_impl_03.dart:79-117",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-126.md"
+      ]
     }
   ],
   "candidates": [
