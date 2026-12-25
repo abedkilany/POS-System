@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-022.restart",
+      "manager": "M03",
+      "manager_head": "0d3ed60c73c97771419dc8b74828285e209cc400",
+      "witness_revision": "0d3ed60c73c97771419dc8b74828285e209cc400",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "line": 21,
+      "end_line": 138,
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "Runs the real Direct pairing action against a file-backed SQLite fixture with deterministic mocked HTTP, verifies the server-returned code and expiry, closes the fixture, and reopens the same database file in a fresh fixture before re-reading both persisted keys. The witness covers local persistence across a fresh store reopen, not continued remote validity; execution remains NOT_RUN."
+    }
+  ]
+}

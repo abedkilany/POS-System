@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-033.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "a491d67efecc051e419543a380ed5d694ee4675f",
+      "witness_revision": "a491d67efecc051e419543a380ed5d694ee4675f",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_download_artifact_test.dart",
+      "line": 18,
+      "end_line": 122,
+      "selector": "Google Drive download writes the selected remote backup bytes to the chosen file",
+      "reason": "Drives Settings > Backups > Google Drive download with deterministic folder, file-list, and media responses. It confirms the save picker receives the selected filename and independently reads the chosen output file to compare every byte with the mocked remote media payload. This covers the external read and local artifact write path only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-022.concurrency",
+      "manager": "M03",
+      "manager_head": "01fd16595e53b4cc677c17e06e124e380b29baa9",
+      "witness_revision": "01fd16595e53b4cc677c17e06e124e380b29baa9",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_concurrency_test.dart",
+      "line": 20,
+      "end_line": 105,
+      "selector": "Direct pairing UI suppresses a second create while the first request is pending",
+      "reason": "Holds the real Direct pairing-create POST open, asserts the visible Settings action is disabled while the first request is in flight, taps it again, and observes exactly one POST. After release, it verifies the single returned pairing code is persisted. This covers same-page overlapping UI input, not server-side replay idempotency; execution remains NOT_RUN."
+    }
+  ]
+}
