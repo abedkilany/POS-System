@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "8c689f0a",
+  "scope": "Purchase draft line zero-quantity boundary",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-017.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "line": 261
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart; lib/features/purchases/purchases_page_dialog_actions_02.dart",
+      "verification_logic": "On the owning purchase dialog route, enters a zero-quantity line and asserts no line edit target appears, the visible total remains zero, and no purchase-item row is created. It then starts from a valid 2 × 6 line, attempts an edit with quantity zero, and asserts the original line remains visible with its fixture-derived total of 12.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; widget route behavior and persisted row invariant remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

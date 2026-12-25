@@ -340,6 +340,13 @@ void main() {
 
     await addLine('0', '6');
     expect(find.byTooltip(tr.text('edit')), findsNothing);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(0, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
     await addLine('2', '6');
     expect(find.text('W02 fixture product'), findsOneWidget);
     await tester.tap(find.byTooltip(tr.text('edit')).last);
@@ -360,6 +367,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(tr.text('edit_purchase_line')), findsOneWidget);
     expect(find.text('W02 fixture product'), findsOneWidget);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(12, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
     await tester.enterText(editQty, '3');
     await tester.enterText(editCost, '7');
     await tester.tap(find.text(tr.text('save')).last);
