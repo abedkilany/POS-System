@@ -8,7 +8,7 @@
 - Previous W3 resume head reviewed: `de4a325aaf0c98b538c31b0a8f4cfaf1ede3a419`.
 - Isolated branch: `audit/t01c/next/m03/w3-production`.
 - Worktree: `/workspace/POS-System-M03-W3`.
-- Current worker head before this report refresh: `b3a40f01dc980bae37892e4779e5c00dc104bf9d`.
+- Current worker head before this report refresh: `882840365af9f8635436b84a16dbabf888711727`.
 - Starting W3 ledger: 102 `MISSING`, 25 `PARTIAL`, 4 `BLOCKED`; all execution states are `NOT_RUN`.
 
 ## New behavioral witness candidates
@@ -16,11 +16,11 @@
 | Candidate keys | New or expanded witness | Scope and result asserted |
 | --- | --- | --- |
 | `SYS-039.cross_module` | `test/runtime_audit_t01c_m03_w3_database_delete_behavior_test.dart` | Selected `store_profile_v5` deletion removes its SQLite row, writes the database audit row, and refreshes the runtime profile consumer to defaults. |
+| `SYS-039.invalid_boundary` | same file | A key removed externally while its confirmation is open is confirmed as a stale selection; the page reloads, the key remains absent, and one audit row is recorded. |
 | `SYS-039.failure_atomicity` | same file | Injected audit insert failure after key deletion leaves the durable key absent, no audit row, and stale selected-key UI text. This is a failure split only; it does not establish atomicity. |
 | `SYS-023.invalid_boundary`, `SYS-023.retry_idempotency`, `SYS-023.cross_module`, `SYS-023.concurrency`, `SYS-023.failure_atomicity` | `test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart` | Covers empty-set no-op, sequential replay, Settings confirmation route, overlapping requests, and injected SQLite failure with comparison of memory, pending changes, and queue state. The failure case only establishes a split. |
 | `SYS-023.restart` | same file | Clearing a pending Client identity change, closing SQLite, and reopening the file-backed fixture leaves no event, pending-change, or queue row for that change ID. |
-| `AUX-082.retry_idempotency` | `test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart` | A second whole-store reload preserves one repaired queue row and byte-identical persisted sync state. |
-| `AUX-039.restart` | `test/runtime_audit_t01c_m03_diagnostics_test.dart` | All-diagnostics JSON export containing fixture log/audit rows remains identical after file-backed SQLite close/reopen. |
+| `AUX-082.invalid_boundary`, `AUX-082.retry_idempotency`, `AUX-082.concurrency`, `AUX-082.failure_atomicity` | `test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart` | Covers foreign-device scope, second reload replay, concurrent reloads, and a queue INSERT failure that leaves an in-memory-only reconstructed row. The failure case only establishes a split. |
 | `AUX-041.concurrency` | same file | Overlapping technical-log clear requests remove both technical records while retaining the append-only audit row. |
 | `AUX-046.retry_idempotency` | `test/runtime_audit_t01c_m03_w3_assistant_history_reopen_retry_test.dart` | Reopening one saved conversation twice leaves its conversation/turn rows and timestamps unchanged and does not duplicate visible turns. |
 | `AUX-057.retry_idempotency` | `test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart` | A repeated 10-second local-only indicator refresh returns the same disabled LAN status and preserves malformed raw settings. |
@@ -29,6 +29,8 @@
 | `SYS-043.permissions` | `test/runtime_audit_t01c_m03_w3_sync_trace_permissions_test.dart` | A settings/sync-view actor without sync-manage can invoke the trace clear control; the action removes `[SYNC_TRACE]` lines while retaining a non-sync diagnostic line. |
 
 The selected-key cancellation assertion is retained as an additional invariant but is not claimed as an invalid-boundary candidate. No decision has been made here to accept any candidate. Architect review is required.
+
+The all-diagnostics export/reopen test is supplemental only, not an `AUX-039.restart` candidate: its output is an external file artifact, so app reopen does not exercise an app-owned restart contract. The `AUX-046.retry_idempotency` witness is limited to replaying a completed conversation; pending/interrupted conversation recovery has separate durable behavior and remains outside this witness. `SYS-043.permissions` demonstrates the current sync-view UI behavior only; no actor authorization contract is inferred.
 
 ## Constraints and verification
 
