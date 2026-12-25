@@ -46358,6 +46358,21 @@
       "line": 14,
       "end_line": 75,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "9ab155d68c8e0f371a61a1a5335bdcb0d853c22c",
+      "requirement_id": "AUX-014.permissions",
+      "witness_ref": "9ab155d68c8e0f371a61a1a5335bdcb0d853c22c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_recovery_verify_permissions_test.dart",
+      "selector": "M03 maintenance view-only actor cannot verify the latest backup",
+      "reason": "Drives the actual MaintenancePage latest-backup verification control as an actor with maintenance.view but without maintenance.manage or backup.export. It asserts the control is disabled, the attempted tap opens no dialog, prior persisted verification time/path remain unchanged, and no verification audit is written. This covers only the restricted actor permission boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 83,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78886,6 +78901,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 75,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-014.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the actual MaintenancePage latest-backup verification control as an actor with maintenance.view but without maintenance.manage or backup.export. It asserts the control is disabled, the attempted tap opens no dialog, prior persisted verification time/path remain unchanged, and no verification audit is written. This covers only the restricted actor permission boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9ab155d68c8e0f371a61a1a5335bdcb0d853c22c",
+        "requirement_id": "AUX-014.permissions",
+        "witness_ref": "9ab155d68c8e0f371a61a1a5335bdcb0d853c22c",
+        "test_path": "test/runtime_audit_t01c_m03_w2_recovery_verify_permissions_test.dart",
+        "selector": "M03 maintenance view-only actor cannot verify the latest backup",
+        "reason": "Drives the actual MaintenancePage latest-backup verification control as an actor with maintenance.view but without maintenance.manage or backup.export. It asserts the control is disabled, the attempted tap opens no dialog, prior persisted verification time/path remain unchanged, and no verification audit is written. This covers only the restricted actor permission boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 83,
         "execution": "NOT_RUN"
       }
     }
