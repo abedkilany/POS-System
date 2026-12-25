@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "3939eded",
+  "scope": "DLV-004 repeated and concurrent delivery-note print dispatch",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 2,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "DLV-004.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004-RETRY_IDEMPOTENCY",
+        "line": 72
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart#L72",
+      "verification_logic": "Print the same selected delivery note again after the first PDF completes, assert the second external print dispatch completes, and independently assert the persisted note row is unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004-CONCURRENCY",
+        "line": 73
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart#L73",
+      "verification_logic": "Hold two print layouts for the same selected note behind a barrier, dispatch both concurrently, then assert both outputs complete and the persisted delivery-note row matches its pre-dispatch snapshot.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
