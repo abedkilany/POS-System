@@ -48608,6 +48608,21 @@
       "line": 21,
       "end_line": 95,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "2301f9536382993bfbc2ba736476ba790b4ab92a",
+      "requirement_id": "SET-001.normal",
+      "witness_ref": "9901b2f33e0a6c1a61d62515c61f792cfedae8fe",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state",
+      "reason": "The public same-role setup identity update returns successfully with the requested device name. The witness independently reads and compares the full app_identity_v1 settings row to updated.toJson(), both settings/local_key_values mirrors, and the host-authoritative device-state mirror and selected identity/transport fields. W1 independently reviewed this as the successful normal setup path. This accepts valid same-role local setup identity update only; initial pairing UI, role transitions and remote transport are outside scope. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 803,
+      "end_line": 870,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83888,6 +83903,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 21,
         "end_line": 95,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-001.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The public same-role setup identity update returns successfully with the requested device name. The witness independently reads and compares the full app_identity_v1 settings row to updated.toJson(), both settings/local_key_values mirrors, and the host-authoritative device-state mirror and selected identity/transport fields. W1 independently reviewed this as the successful normal setup path. This accepts valid same-role local setup identity update only; initial pairing UI, role transitions and remote transport are outside scope. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "2301f9536382993bfbc2ba736476ba790b4ab92a",
+        "requirement_id": "SET-001.normal",
+        "witness_ref": "9901b2f33e0a6c1a61d62515c61f792cfedae8fe",
+        "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+        "selector": "AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state",
+        "reason": "The public same-role setup identity update returns successfully with the requested device name. The witness independently reads and compares the full app_identity_v1 settings row to updated.toJson(), both settings/local_key_values mirrors, and the host-authoritative device-state mirror and selected identity/transport fields. W1 independently reviewed this as the successful normal setup path. This accepts valid same-role local setup identity update only; initial pairing UI, role transitions and remote transport are outside scope. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 803,
+        "end_line": 870,
         "execution": "NOT_RUN"
       }
     }
