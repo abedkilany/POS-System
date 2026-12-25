@@ -149,4 +149,57 @@ void main() {
       expect(tester.widget<SwitchListTile>(stockToggle).value, isFalse);
     },
   );
+
+  testWidgets(
+    'AUD-T01C-M02-W2-SET-007-I-01 zero exchange rate leaves profile unchanged',
+    (tester) async {
+      tester.view.physicalSize = const Size(1300, 950);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      final cachedBefore = jsonEncode(store.runtime.profile.toJson());
+      final beforeRow = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final beforeProfile = beforeRow.read<String>('value');
+      final beforeEvents = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update'",
+      ).getSingle();
+
+      await tester.pumpWidget(_settingsPage(store));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(SettingsPage)),
+      );
+      await tester.tap(find.text(tr.text('settings_currency_pricing')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tr.text('add_exchange_rate')));
+      await tester.pumpAndSettle();
+      final rateField = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('exchange_rate'),
+      );
+      await tester.enterText(rateField, '0');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(jsonEncode(store.runtime.profile.toJson()), cachedBefore);
+      final afterRow = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final afterEvents = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update'",
+      ).getSingle();
+      expect(afterRow.read<String>('value'), beforeProfile);
+      expect(afterEvents.read<int>('n'), beforeEvents.read<int>('n'));
+    },
+  );
 }
