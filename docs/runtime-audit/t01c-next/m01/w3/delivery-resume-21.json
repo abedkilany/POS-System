@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "e0a34928dfdbfd0b14933980510b9927b5205665",
+  "scope": "M01-W3 independent draft-purchase calculation across both entry points",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-001.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_draft_calculation_test.dart",
+        "selector": "draft purchase totals use fixture quantity and cost in both entry points",
+        "line": 12,
+        "end_line": 172
+      },
+      "source_reference": "lib/features/purchases/purchase_workstation_page.dart:248-270; lib/features/purchases/purchases_page_dialog_actions_02.dart:456-490; test/runtime_audit_t01c_m01_w3_purchase_draft_calculation_test.dart:12-172",
+      "verification_logic": "The test drives both the PurchaseWorkstationPage and PurchasesPage draft-create paths. It expects the workstation's 3 × USD 6 line to total USD 18 and the dialog's 2 × USD 6 line to total USD 12. For each resulting draft, direct SQLite reads of purchase_items independently assert the quantity and unit cost and recompute the expected subtotal; inventory remains unchanged because both documents are drafts.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Static review confirms both UI entry points reach draft creation and the fixture-derived values are independently checked in memory and SQLite; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
