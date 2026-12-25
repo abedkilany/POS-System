@@ -11,8 +11,8 @@
       "current_status": "MISSING",
       "witness": {
         "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_boundary_test.dart",
-        "selector": "M03 recovery readiness reports a too-short recovery key",
-        "line": 8
+        "selector": "M03 recovery readiness UI reports a too-short recovery key",
+        "line": 25
       },
       "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart#L209-L257; lib/features/maintenance/disaster_recovery_service_io.dart#L47-L80",
       "verification_logic": "Drives the actual MaintenancePage recovery-readiness action with a short key, asserts the UI reports not ready and the recovery-key check, and verifies the invalid key value is not silently rewritten.",
