@@ -1,0 +1,81 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-AUX-072-STARTUP-WITNESS-REVIEW",
+  "checkpoint": "ce598f55d02d775f4864a8597df92ba4d3a95c43",
+  "current_status_counts": {
+    "PARTIAL": 3
+  },
+  "evidence_update": "Reviewed the deterministic W12 legacy-backfill/restart fixture against the native startup call site and the downstream AppStore inventory owner. Existing fixture proves direct backfill persistence and restart cardinality, but not the actual guarded startup entry plus downstream owner read in one witness. No test was added because the current test database override bypasses that startup entry.",
+  "acceptance_claims": 0,
+  "execution": "NOT_RUN",
+  "items": [
+    {
+      "requirement_id": "AUX-072.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "existing_candidate": {
+        "test_path": "test/runtime_audit_w12_migrations_test.dart",
+        "selector": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+        "lines": "53-93"
+      },
+      "source_reference": [
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "lib/core/services/local_database_service_impl_01.dart:56-70",
+        "lib/core/services/local_database_service_impl_01.dart:93-105",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:172-217",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:226-333",
+        "test/runtime_audit_w12_migrations_test.dart:53-93",
+        "test/phase5_manufacturing_transfer_test.dart:84-92"
+      ],
+      "verification_logic": "Existing fixture invokes backfillFromLegacyData directly, checks the product's main warehouse balance is 9, checks one migration adjustment and reconciliation, closes the SQLite file, reopens it, invokes the repository again, and verifies the same persisted result/cardinalities.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The test does not enter LocalDatabaseService.initialize's native startup branch, which calls the backfill and then physically drops legacy products.stock. The deterministic fixture calls the repository directly and does not assert the downstream AppStore inventory owner result. A database fixture that exercises the production startup branch while preserving deterministic file control is not exposed by the current test hook.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-072.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "existing_candidate": {
+        "test_path": "test/runtime_audit_w12_migrations_test.dart",
+        "selector": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+        "lines": "64-90"
+      },
+      "source_reference": [
+        "lib/core/repositories/inventory_reconciliation_repository.dart:197-217",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:237-333",
+        "test/runtime_audit_w12_migrations_test.dart:64-90"
+      ],
+      "verification_logic": "The existing fixture reads the persisted warehouse_inventory identity through WarehouseInventoryRepository after the direct backfill and after a file reopen, and checks inventory_migration_adjustments and inventory_reconciliations row counts.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The independent reads are exact for the direct repository call, but they do not cover the production startup wrapper or the retired-column drop performed by that wrapper. Static acceptance remains for architect review; this note does not claim a new witness or change status.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-072.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "existing_candidate": {
+        "test_path": "test/runtime_audit_w12_migrations_test.dart",
+        "selector": "AUD-T01C-W12-019 legacy inventory backfill is idempotent across restart and concurrent retry",
+        "lines": "64-90"
+      },
+      "source_reference": [
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "lib/core/services/local_database_service_impl_01.dart:56-70",
+        "lib/core/services/local_database_service_impl_01.dart:93-105",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:265-333",
+        "test/phase5_manufacturing_transfer_test.dart:84-92",
+        "lib/data/app_store_domains_inventory.dart:81-90",
+        "lib/data/app_store_core_loading_projections.dart:124-145"
+      ],
+      "verification_logic": "Startup invokes the repository backfill, which writes authoritative warehouse_inventory rows; the downstream AppStore inventory owner exposes warehouseStockFromSqlite/totalStockFromSqlite and independently queries those rows. The existing W12 test stops at WarehouseInventoryRepository and does not drive the AppStore owner API.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "No deterministic test path presently combines the guarded production startup entry, exact durable row observation, and the downstream AppStore inventory owner call. useSqliteDatabaseForTesting sets isSqliteDatabaseForTesting=true, and the production migration branch is explicitly guarded against that mode. Do not treat the direct-repository fixture as cross-module proof.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "related_open_work": "SEC-011.failure_atomicity remains PARTIAL/NOT_RUN; no change was made to its candidate or status.",
+  "central_csv_edited": false,
+  "application_code_changed": false
+}
