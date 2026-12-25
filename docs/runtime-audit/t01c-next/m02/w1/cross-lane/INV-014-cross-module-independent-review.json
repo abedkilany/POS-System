@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4",
+  "requirement": "INV-014.cross_module",
+  "candidate_status": "ACCEPT_READY_NOT_RUN_FOR_COUNT_LINE_TO_WAREHOUSE_STOCK_INVARIANT",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory.dart:113-149",
+    "test/runtime_audit_w12_counts_transfers_test.dart:224-340"
+  ],
+  "review": "The test creates tracked product stock in a warehouse, counts that product in an inventory session, resets its count line through the inventory owner, and independently observes the durable count line as uncounted while the mapped product's warehouse quantity remains 8. After closing and reopening AppStore, it verifies both the reset line and the same warehouse quantity. This directly witnesses the named cross-module relationship: resetting a count line does not mutate the tracked product's warehouse inventory. The row rubric names this product mapping and does not require a UI gesture, so the direct owner route is adequate for this bounded claim. Recommend accept-ready for the reset-line→warehouse-stock invariant only.",
+  "scope_note": "This does not expand to failure atomicity or claim that a widget control was tapped. Execution remains NOT_RUN; no test was run."
+}
