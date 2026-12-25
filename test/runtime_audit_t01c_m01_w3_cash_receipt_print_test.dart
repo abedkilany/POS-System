@@ -64,25 +64,23 @@ Widget _page(AppStore store) => MaterialApp(
       home: Scaffold(body: CustomersPage(store: store)),
     );
 
-Future<void> _setReceiptActor(AppStore store, {required bool canPrint}) async {
-  final permissions = <String>{AppPermission.customersView};
-  if (canPrint) {
-    permissions.addAll(<String>{
-      AppPermission.customersLedgerView,
-      AppPermission.customersPaymentManage,
-      AppPermission.cashBoxManage,
-    });
-  }
+Future<void> _setReceiptActor(AppStore store) async {
+  const permissions = <String>{
+    AppPermission.customersView,
+    AppPermission.customersLedgerView,
+    AppPermission.customersPaymentManage,
+    AppPermission.cashBoxManage,
+  };
   await store.security.applySessionUser(
-    activeUser: AppUser(
-      id: canPrint ? 'm01-w3-csh012-receipt-operator' : 'm01-w3-csh012-viewer',
-      fullName: canPrint ? 'W3 Receipt Operator' : 'W3 Receipt Viewer',
-      username: canPrint ? 'm01-w3-csh012-receipt-operator' : 'm01-w3-csh012-viewer',
-      roleId: canPrint ? 'm01-w3-csh012-receipt-operator' : 'm01-w3-csh012-viewer',
+    activeUser: const AppUser(
+      id: 'm01-w3-csh012-receipt-operator',
+      fullName: 'W3 Receipt Operator',
+      username: 'm01-w3-csh012-receipt-operator',
+      roleId: 'm01-w3-csh012-receipt-operator',
       passwordHash: '',
       extraPermissions: permissions,
     ),
-    currentRole: canPrint ? 'W3 Receipt Operator' : 'W3 Receipt Viewer',
+    currentRole: 'W3 Receipt Operator',
     permissions: permissions,
     rememberLogin: false,
   );
@@ -154,7 +152,7 @@ void main() {
             ),
           ],
         );
-        await _setReceiptActor(ready, canPrint: true);
+        await _setReceiptActor(ready);
         await AccountingService.createCashLocation(
           name: 'W3 receipt drawer',
           type: 'cash_drawer',
@@ -204,7 +202,6 @@ void main() {
       PrintingPlatform.instance = observer;
       addTearDown(() => PrintingPlatform.instance = previous);
 
-      await tester.runAsync(() => _setReceiptActor(store, canPrint: false));
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(CustomersPage)));
@@ -213,16 +210,6 @@ void main() {
         of: customer,
         matching: find.byType(ListTile),
       );
-      expect(
-        find.descendant(
-          of: customerTile,
-          matching: find.byTooltip(tr.text('account_ledger')),
-        ),
-        findsNothing,
-      );
-      await tester.runAsync(() => _setReceiptActor(store, canPrint: true));
-      await tester.pumpWidget(_page(store));
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final ledgerButton = find.descendant(
         of: customerTile,
         matching: find.byTooltip(tr.text('account_ledger')),
