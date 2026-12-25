@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "8408be44",
+  "scope": "All-assets depreciation reversal journal conservation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-019.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC019-REVERSAL all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+        "line": 11
+      },
+      "source_reference": "lib/features/accounting/accounting_page_advanced_assets.dart:4-29; lib/core/services/accounting_service_fixed_assets.dart:282-455; lib/core/services/accounting_service_journal_reversals.dart:296-560",
+      "verification_logic": "The test invokes the all-assets depreciation operation for a fixture fixed asset, selects one persisted depreciation schedule and its journal entry, then reverses that journal reference. It independently reads the original and reversal entries and asserts the same accounts with equal-and-opposite debit/credit values while preserving the depreciation schedule's original amount and journal link.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; reversal linkage, compensated journal values, and preserved schedule state remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_axes_not_claimed": {
+    "ACC-019.sync": "The inspected all-assets posting path writes journal/audit records but no exact sync payload or ACK witness has been authored."
+  }
+}
