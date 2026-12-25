@@ -104,6 +104,12 @@ void main() {
       expect(patchBodies[1]['accountId'], patchBodies[0]['accountId']);
       expect(patchBodies[1]['fullName'], patchBodies[0]['fullName']);
       expect(find.text('M03 subscriber updated'), findsOneWidget);
+
+      await tester.pumpWidget(m03App(const SizedBox.shrink()));
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(m03App(const AdminSubscribersPage()));
+      await tester.pumpAndSettle();
+      expect(find.text('M03 subscriber updated'), findsOneWidget);
     }, () => client);
   });
 
