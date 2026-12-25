@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-034.permissions",
+      "manager": "M03",
+      "manager_head": "d232ce2f052f1e8d122041678f001aa3318ac8fa",
+      "witness_revision": "d232ce2f052f1e8d122041678f001aa3318ac8fa",
+      "test_path": "test/runtime_audit_t01c_m03_w3_database_browse_permissions_test.dart",
+      "line": 36,
+      "end_line": 82,
+      "selector": "M03 database-view actor can browse a selected persisted table row",
+      "reason": "Drives the actual DatabasePage as a database.view-only actor after the documented database unlock, selects a seeded persisted JSON table row, and asserts the row value is rendered while an independent SQLite read still matches the original JSON. It covers the read-only browse permission boundary only, not the adjacent mutation routes; execution remains NOT_RUN."
+    }
+  ]
+}
