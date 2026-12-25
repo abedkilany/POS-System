@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SET-012.concurrency",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w15_device_policy_test.dart:315-334",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:463-479"
+  ],
+  "review": "W15-009 overlaps two updateStoreProfile calls with the same desired print profile, reloads the store, and checks that PrintService resolves the configured invoice format, printer, direct-print setting, and copy count. This supplies a reachable concurrent call pair and a downstream post-reload output assertion.",
+  "technical_limit": "Both operations submit the same profile, so the case cannot reveal a lost update between competing settings. It does not assert durable event/queue cardinality or both operation outcomes. updateStoreProfile stages each update as a sync change and _saveDirty concurrently schedules profile and sync writes; the test's final resolved print selection alone does not certify the overlapping durable invariants.",
+  "recommendation": "Keep PARTIAL / NOT_RUN. A stronger concurrency witness should overlap distinct print-profile payloads at a controllable persistence boundary and assert the specified winner/merge policy, durable profile postimage, and event-linked queue invariants."
+}
