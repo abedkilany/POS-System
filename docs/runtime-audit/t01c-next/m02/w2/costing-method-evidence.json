@@ -4,13 +4,19 @@
       "requirement_id": "INV-003.physical_reads_writes",
       "test_path": "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
       "selector": "M02 costing method transition is independently visible in SQLite",
-      "reason": "Sets FIFO through the inventory costing service and independently queries costing_method_history to verify exactly one active row with the requested method and reason."
+      "reason": "Reads the costing_method_history table directly after the service mutation and checks exact row cardinality, method, reason, transition identity, and open effective_to value. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "INV-003.sync",
       "test_path": "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
       "selector": "M02 costing method transition is independently visible in SQLite",
-      "reason": "After setting FIFO, the test exports a full_store snapshot and verifies the costingMethodHistory payload contains the exact transition ID read independently from SQLite, with the FIFO method, requested reason, and null effectiveTo (active transition)."
+      "reason": "After setting FIFO, the test exports a full_store snapshot and verifies the costingMethodHistory payload contains the exact transition ID read independently from SQLite, with the FIFO method, requested reason, and null effectiveTo (active transition). Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-003.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
+      "selector": "M02 costing method transition is independently visible in SQLite",
+      "reason": "Sets FIFO through the inventory owner and verifies the observable active transition has the requested method and reason in both service state and an independently queried SQLite costing_method_history row. Candidate execution remains NOT_RUN."
     }
   ]
 }
