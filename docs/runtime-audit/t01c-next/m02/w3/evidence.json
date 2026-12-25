@@ -1153,6 +1153,19 @@
         "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
         "test/runtime_audit_w14_store_currency_test.dart:855-960"
       ]
+    },
+    {
+      "requirement_id": "SET-008.cross_module",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-008-X-01 posted sales freeze store configuration used at posting",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test configures documentNumbering.invoicePrefix as FROZEN-, posts a sale, changes the live profile prefix to LATER-, and checks the sale postedSnapshot.frozenStoreProfile retains FROZEN-. This directly witnesses the sales-document consumer retaining the configured numbering policy from posting time. It does not assert the generated invoice number itself or a rendered print/PDF output, so those consumer effects remain open. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/models/posted_document_snapshot.dart:1-58",
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "test/runtime_audit_w14_store_currency_test.dart:643-746"
+      ]
     }
   ]
 }
