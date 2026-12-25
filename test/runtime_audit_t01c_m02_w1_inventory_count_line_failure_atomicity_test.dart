@@ -76,6 +76,16 @@ void main() {
           .singleWhere((line) => line.productId == productId);
       expect(durableLine.isCounted, isFalse);
       expect(durableLine.countedQty, 0);
+      final rawDurableLine = await database.customSelect(
+        '''SELECT counted_qty, note FROM inventory_count_lines
+           WHERE inventory_count_id = ? AND product_id = ?''',
+        variables: <Variable<Object>>[
+          Variable<String>(session.id),
+          const Variable<String>(productId),
+        ],
+      ).getSingle();
+      expect(rawDurableLine.read<double>('counted_qty'), 0);
+      expect(rawDurableLine.read<String>('note'), isEmpty);
     },
   );
 }

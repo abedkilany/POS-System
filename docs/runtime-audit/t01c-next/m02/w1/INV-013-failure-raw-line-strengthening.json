@@ -1,0 +1,15 @@
+{
+  "worker": "M02-W1",
+  "requirement": "INV-013.failure_atomicity",
+  "status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-INV-013-FA-01 count line write failure compares live and durable state",
+  "changed_path": "test/runtime_audit_t01c_m02_w1_inventory_count_line_failure_atomicity_test.dart",
+  "source_refs": [
+    "lib/data/app_store_inventory.dart:67-110",
+    "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:390-437",
+    "test/runtime_audit_t01c_m02_w1_inventory_count_line_failure_atomicity_test.dart:11-94"
+  ],
+  "candidate_update": "The failure witness now queries inventory_count_lines directly for the exact session/product pair after the injected inventory_counts write failure, asserting counted_qty remains zero and note remains empty in the durable row. This complements the existing live/durable session-model comparison.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. The candidate documents cache-versus-row divergence after failure but does not prove atomicity or define recovery; it remains unexecuted."
+}
