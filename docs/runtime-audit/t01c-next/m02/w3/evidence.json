@@ -387,6 +387,66 @@
         "lib/data/app_store_backup_recovery.dart:451-503",
         "test/runtime_audit_t01c_m02_w3_cost_repair_normal_test.dart:29-89"
       ]
+    },
+    {
+      "requirement_id": "INV-008.retry_idempotency",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-STATUS-RACE concurrent batch status writes converge",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The existing candidate applies the same status twice and expects version to advance twice with two status sync events. `setExpiryBatchStatus` has no caller-supplied operation identity; identical writes may be a repeated intent or two deliberate writes. The candidate therefore cannot establish retry equivalence or safe idempotency.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:286-312",
+        "test/runtime_audit_w11_stock_expiry_test.dart:624-664"
+      ]
+    },
+    {
+      "requirement_id": "SEC-001.retry_idempotency",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-001 repeat bootstrap is rejected without writes",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The existing candidate calls setup after an administrator already exists and observes StateError with no further writes. This establishes a one-time setup gate but not the owner-approved outcome of replaying a successful request. The create path derives the admin ID from the current timestamp and accepts no request idempotency key.",
+      "source_references": [
+        "lib/data/app_store_access_auth.dart:212-243",
+        "lib/data/app_store_access_auth.dart:268-280",
+        "test/runtime_audit_w16_security_accounts_test.dart:54-79"
+      ]
+    },
+    {
+      "requirement_id": "SEC-005.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "An explicit user ID is a stable entity key, not a request idempotency key. Reapplying an edit keeps one user row but refreshes updatedAt, appends a new sync envelope and audit entry; resubmitting a password also invokes salted hashing again. Same final identity cardinality therefore does not establish duplicate-side-effect suppression.",
+      "source_references": [
+        "lib/data/app_store_identity_users_credentials_persistence.dart:62-165",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-151",
+        "test/runtime_audit_w16_security_accounts_test.dart:305-330"
+      ]
+    },
+    {
+      "requirement_id": "SEC-007.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "A supplied role ID is a stable entity ID, but no request key is accepted. Repeating create with that ID is treated as an update; the entity stays singular while updatedAt, sync envelope IDs, and audit rows are regenerated. If the ID is omitted, the method creates a timestamp-derived role ID per invocation. No replay-equivalence contract is established.",
+      "source_references": [
+        "lib/data/app_store_identity_users_authentication.dart:392-449",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-151",
+        "test/runtime_audit_t01c_m02_w3_role_create_test.dart:17-54"
+      ]
+    },
+    {
+      "requirement_id": "SEC-008.retry_idempotency",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-007 and SEC-008 role permissions are normalized on create and edit",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate invokes the same role edit twice and checks one final role row plus update payload contents, but does not assert exact event or audit cardinality. The edit path generates a fresh timestamp, sync envelope/mutation identity and audit entry on every call. A repeated same-role update could also be a second deliberate update; no request identity or approved replay rule is present.",
+      "source_references": [
+        "lib/data/app_store_identity_users_authentication.dart:392-449",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-151",
+        "test/runtime_audit_w16_security_accounts_test.dart:418-448"
+      ]
     }
   ]
 }
