@@ -138,5 +138,12 @@
     "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
     "selector": "shift report PDF summary and detail outputs follow requested mode",
     "reason": "The existing fixture creates a closed shift and two cash movements, calls CashShiftReportPdfService.buildShiftPdf for both summary and detail modes, and asserts each result has a PDF header and the detail artifact is larger. This supports the successful report-generation path only; it does not certify rendered field values or platform printing."
+  },
+  {
+    "requirement_id": "CSH-011.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "shift report PDF summary and detail outputs follow requested mode",
+    "reason": "The test also calls the detailed shift report builder with an empty movement list and asserts the resulting bytes have a PDF header. This supports the empty-movement boundary returning a PDF artifact only; it does not verify report text or platform print completion."
   }
 ]
