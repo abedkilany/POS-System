@@ -1205,6 +1205,20 @@
         "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
         "test/runtime_audit_w14_store_currency_test.dart:491-581"
       ]
+    },
+    {
+      "requirement_id": "PRD-001.failure_atomicity",
+      "test_path": "test/runtime_audit_sync_outbox_durability_test.dart",
+      "selector": "a failed product event write is rolled back or recovered by the next dirty save",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test injects an abort for the product sync_events insert during addOrUpdateProduct, independently checks that no event row exists and reads the product row, then performs a later product save and re-reads both artifacts. It asserts either both the product and event stayed rolled back or both are recovered together, including the exact create payload and event sequence. This witnesses product creation durability at the product/outbox failure boundary. It invokes the catalog API directly rather than the Products/Purchases quick-create widgets, so that owning UI route remains open. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_catalog_parties_expenses.dart:78-180",
+        "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-327",
+        "lib/features/products/products_page_methods_02.dart:537-577",
+        "test/runtime_audit_sync_outbox_durability_test.dart:245-315"
+      ]
     }
   ]
 }
