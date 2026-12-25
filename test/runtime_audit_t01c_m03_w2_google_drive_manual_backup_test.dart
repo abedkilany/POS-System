@@ -1,9 +1,12 @@
 import 'dart:convert';
 
+import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/google_drive_backup_service.dart';
+import 'package:ventio/models/product.dart';
+import 'package:ventio/models/sale_item.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -27,6 +30,31 @@ void main() {
         weeklyCount: 4,
         monthlyCount: 3,
       ),
+    );
+    const productId = 'm03-drive-backup-product';
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: productId,
+        name: 'M03 Drive backup product',
+        code: 'M03-DRIVE-BACKUP',
+        price: 17,
+        cost: 8,
+        stock: 2,
+        category: 'M03',
+      ),
+    );
+    await fixture.store.commerce.createSale(
+      customerName: 'M03 Drive backup customer',
+      paymentMethod: 'Cash',
+      paymentStatus: 'paid',
+      items: const <SaleItem>[
+        SaleItem(
+          productId: productId,
+          productName: 'M03 Drive backup product',
+          quantity: 1,
+          unitPrice: 17,
+        ),
+      ],
     );
 
     final requests = <http.Request>[];
@@ -77,6 +105,34 @@ void main() {
     expect(multipart, contains('"parents":["m03-manual-folder"]'));
     expect(multipart, contains('ventio_manual_'));
     expect(multipart, contains('application/zip'));
+    final boundary = uploads.single.headers['content-type']!
+        .split('boundary=')
+        .last;
+    final uploadBytes = uploads.single.bodyBytes;
+    final zipMarker = utf8.encode('Content-Type: application/zip\r\n\r\n');
+    final zipMarkerIndex = _indexOfBytes(uploadBytes, zipMarker);
+    final zipStart = zipMarkerIndex + zipMarker.length;
+    final zipEnd = _indexOfBytes(
+      uploadBytes,
+      utf8.encode('\r\n--$boundary--\r\n'),
+      start: zipStart,
+    );
+    expect(zipMarkerIndex, greaterThanOrEqualTo(0));
+    expect(zipEnd, greaterThan(zipStart));
+    final archive =
+        ZipDecoder().decodeBytes(uploadBytes.sublist(zipStart, zipEnd));
+    final backup = archive.findFile('backup.json');
+    expect(backup, isNotNull);
+    final encryptedBackup = utf8.decode(backup!.content as List<int>);
+    final clearBackup = jsonDecode(
+      fixture.store.recovery.decryptBackupJson(
+        encryptedBackup,
+        fixture.store.runtime.identity.recoveryKey,
+      ),
+    ) as Map<String, dynamic>;
+    expect((clearBackup['products'] as List).length, 1);
+    expect((clearBackup['sales'] as List).length, 1);
+    expect((clearBackup['products'] as List).single['id'], productId);
     expect(GoogleDriveBackupService.lastSuccessAt(), isNotNull);
     expect(GoogleDriveBackupService.status.value.lastError, isNull);
     expect(requests, hasLength(3));
@@ -98,4 +154,18 @@ void main() {
       hasLength(1),
     );
   });
+}
+
+int _indexOfBytes(List<int> bytes, List<int> needle, {int start = 0}) {
+  for (var index = start; index <= bytes.length - needle.length; index += 1) {
+    var matches = true;
+    for (var offset = 0; offset < needle.length; offset += 1) {
+      if (bytes[index + offset] != needle[offset]) {
+        matches = false;
+        break;
+      }
+    }
+    if (matches) return index;
+  }
+  return -1;
 }
