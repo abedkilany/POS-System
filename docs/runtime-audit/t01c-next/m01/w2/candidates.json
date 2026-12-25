@@ -166,5 +166,19 @@
     "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
     "selector": "cash history reports independently summed in, out and net totals",
     "reason": "The test seeds independent cash-in USD 30 and cash-out USD 12 ledger rows for one shift, then checks movementCount 2, cashIn 30, cashOut 12 and net 18 from CashLedgerService.summary. CashHistoryPanel uses this summary method; this candidate covers the underlying history summary calculation without claiming a widget interaction. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-008.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash materialization rerun preserves stable transaction count",
+    "reason": "The test directly queries cash_ledger_transactions for the legacy receipt reference after concurrent materialization and again after reopening the SQLite file and replaying the backfill. Both independent reads require exactly one persisted row, and a separate CashLedgerService.list query requires its identity in history. This maps the durable read/write path; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-008.concurrency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash materialization rerun preserves stable transaction count",
+    "reason": "Two backfillLegacyCashLedger calls are launched concurrently against the same legacy receipt on one SQLite file. The witness awaits both operations, then independently reads one resulting cash_ledger_transactions row for that reference. This directly observes the concurrent materialization outcome; execution remains NOT_RUN."
   }
 ]
