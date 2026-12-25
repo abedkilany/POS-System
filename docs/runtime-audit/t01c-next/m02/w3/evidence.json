@@ -319,6 +319,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_role_replay_test.dart",
       "selector": "AUD-T01C-M02-W3-SEC-008-RI-01 repeated exact role edit records duplicate update effects",
       "reason": "Repeats one addOrUpdateRole edit with identical role name/permissions and checks the final durable role plus two matching update events. This records duplicate local effects; API has no caller replay identity or deduplication contract, so remains MISSING/NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "INV-008.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_retry_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-008-RI-01 same blocked status replay creates distinct status events",
+      "reason": "Repeats the same blocked batch status sequentially, checks durable version increments by two and two status events with identical batch/status. This verifies duplicate effects but not replay identity or approved dedupe semantics; remains MISSING/NOT_RUN pending contract."
     }
   ],
   "candidate_reviews": [
