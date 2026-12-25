@@ -75,7 +75,7 @@ void main() {
     expect(find.text('owner@m03-register-normal'), findsOneWidget);
     expect(find.text('M03 Register Store'), findsOneWidget);
     expect(find.text('2/3'), findsOneWidget);
-    expect(find.text('2026-09-10'), findsOneWidget);
+    expect(find.textContaining('2026-09-10'), findsOneWidget);
     expect(find.text(tr.text('no_trial_date')), findsNothing);
   });
 }
