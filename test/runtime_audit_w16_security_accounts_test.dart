@@ -15,6 +15,7 @@ import 'package:ventio/core/services/store_bootstrap_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/main.dart' as ventio_entry;
 import 'package:ventio/features/account/store_account_dashboard_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -765,6 +766,39 @@ void main() {
         await restarted.runtime.prepareForShutdown();
         restarted.dispose();
       }
+    });
+
+    testWidgets('AUD-T01C-W16-AUX-080 main startup migrates legacy secrets after SQLite reopen', (tester) async {
+      final legacy = <String, Object?>{
+        'mode': 'account',
+        'accountId': 'w16-main-restart-account',
+        'storeId': 'ST-W16MAINRESTART',
+        'branchId': 'BR-W16MAINRESTART',
+        'subscriptionStatus': 'active',
+        'accountType': 'store_owner',
+        'adminToken': 'main-restart-admin-token',
+        'accountToken': 'main-restart-account-token',
+        'refreshToken': 'main-restart-refresh-token',
+      };
+      await LocalDatabaseService.setString(AccountAuthCache.key, jsonEncode(legacy));
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      await ventio_entry.main();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      final safeJson =
+          jsonDecode(LocalDatabaseService.getString(AccountAuthCache.key)!) as Map;
+      expect(safeJson.containsKey('adminToken'), isFalse);
+      expect(safeJson.containsKey('accountToken'), isFalse);
+      expect(safeJson.containsKey('refreshToken'), isFalse);
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_account_token_v1'),
+        'main-restart-account-token',
+      );
+      expect(AccountAuthCache.load()?.accountToken, 'main-restart-account-token');
+      await tester.pumpWidget(const SizedBox.shrink());
     });
 
     test('AUD-T01C-W16-AUX-061 incomplete direct bootstrap clears remembered login on restart', () async {

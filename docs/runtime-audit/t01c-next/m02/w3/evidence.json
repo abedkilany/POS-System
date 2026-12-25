@@ -299,6 +299,12 @@
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
       "selector": "AUD-T01C-W16-SEC-001 repeat bootstrap is rejected without writes",
       "reason": "Rejects a second initial-admin setup, closes and reopens validated SQLite, initializes a fresh AppStore, and verifies the prior identity, full persisted user rows, and successful owner login are unchanged. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-080.restart",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-AUX-080 main startup migrates legacy secrets after SQLite reopen",
+      "reason": "Persists legacy token fields in the validated SQLite store, closes/reopens that store, invokes the production main() entry point under the widget test binding, then asserts startup removed token fields from the local cache and moved the account token into secure storage and AccountAuthCache. Candidate execution remains NOT_RUN."
     }
   ]
 }
