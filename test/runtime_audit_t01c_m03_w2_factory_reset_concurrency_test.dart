@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/product.dart';
@@ -32,6 +33,21 @@ void main() {
     expect(fixture.store.sync.changes, isEmpty);
     expect(fixture.store.sync.queue, isEmpty);
     expect(fixture.store.runtime.identity.deviceRole, DeviceRole.standalone);
+    final productsRow = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('products_v4'),
+      ],
+    ).getSingle();
+    expect(jsonDecode(productsRow.read<String>('value')), isEmpty);
+    final durableQueue = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS count FROM sync_queue',
+    ).getSingle();
+    final durableEvents = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS count FROM sync_events',
+    ).getSingle();
+    expect(durableQueue.read<int>('count'), 0);
+    expect(durableEvents.read<int>('count'), 0);
     final persisted = await fixture.database.customSelect(
       "SELECT value FROM settings WHERE key = 'app_identity_v1'",
     ).getSingle();
