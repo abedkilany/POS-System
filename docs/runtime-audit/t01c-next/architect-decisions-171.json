@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-057.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "e4dfff814bd4f5eb400f95d36c06cb25f4504d4b",
+      "witness_revision": "e4dfff814bd4f5eb400f95d36c06cb25f4504d4b",
+      "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+      "line": 10,
+      "end_line": 57,
+      "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+      "reason": "The actual local-client connection indicator is driven with malformed persisted LAN settings. The witness then directly queries the fixture SQLite local_key_values table, independently of LocalDatabaseService\u2019s mirror, and confirms the raw setting bytes remain unchanged. This covers the exact persisted setting read/unchanged outcome for the invalid-boundary path; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -47033,6 +47033,21 @@
       "line": 10,
       "end_line": 51,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e4dfff814bd4f5eb400f95d36c06cb25f4504d4b",
+      "requirement_id": "AUX-057.physical_reads_writes",
+      "witness_ref": "e4dfff814bd4f5eb400f95d36c06cb25f4504d4b",
+      "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+      "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+      "reason": "The actual local-client connection indicator is driven with malformed persisted LAN settings. The witness then directly queries the fixture SQLite local_key_values table, independently of LocalDatabaseService’s mirror, and confirms the raw setting bytes remain unchanged. This covers the exact persisted setting read/unchanged outcome for the invalid-boundary path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 57,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80321,6 +80336,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 10,
         "end_line": 51,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-057.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual local-client connection indicator is driven with malformed persisted LAN settings. The witness then directly queries the fixture SQLite local_key_values table, independently of LocalDatabaseService’s mirror, and confirms the raw setting bytes remain unchanged. This covers the exact persisted setting read/unchanged outcome for the invalid-boundary path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e4dfff814bd4f5eb400f95d36c06cb25f4504d4b",
+        "requirement_id": "AUX-057.physical_reads_writes",
+        "witness_ref": "e4dfff814bd4f5eb400f95d36c06cb25f4504d4b",
+        "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+        "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+        "reason": "The actual local-client connection indicator is driven with malformed persisted LAN settings. The witness then directly queries the fixture SQLite local_key_values table, independently of LocalDatabaseService’s mirror, and confirms the raw setting bytes remain unchanged. This covers the exact persisted setting read/unchanged outcome for the invalid-boundary path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 57,
         "execution": "NOT_RUN"
       }
     }

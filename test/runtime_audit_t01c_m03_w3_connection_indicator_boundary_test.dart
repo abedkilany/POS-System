@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/app.dart';
@@ -42,10 +43,13 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(
-        LocalDatabaseService.getString('lan_sync_settings_v2'),
-        malformedSettings,
-      );
+      final persistedSettings = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('lan_sync_settings_v2'),
+        ],
+      ).getSingle();
+      expect(persistedSettings.read<String>('value'), malformedSettings);
     },
   );
 }
