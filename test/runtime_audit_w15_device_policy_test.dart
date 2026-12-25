@@ -241,7 +241,7 @@ void main() {
   });
 
   testWidgets(
-    'AUD-T01C-M02-W2-SET-014-INVALID SettingsPage negative-stock switch persists both boolean endpoints',
+    'AUD-T01C-M02-W2-SET-014-PW-01 SettingsPage negative-stock switch writes durable profile values',
     (tester) async {
       tester.view.physicalSize = const Size(1400, 1100);
       tester.view.devicePixelRatio = 1;
