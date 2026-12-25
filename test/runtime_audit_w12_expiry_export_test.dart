@@ -138,6 +138,23 @@ void main() {
     final firstCsv = await outputs[0].readAsString();
     expect(firstCsv, contains('LOT-EXPORT-W12'));
     expect(firstCsv, contains('4.0'));
+    final csvLines = firstCsv.trim().split('\n');
+    expect(csvLines, hasLength(2));
+    List<String> cells(String line) => line
+        .split(',')
+        .map((cell) => cell.startsWith('"') && cell.endsWith('"')
+            ? cell.substring(1, cell.length - 1).replaceAll('""', '"')
+            : cell)
+        .toList(growable: false);
+    final csvValues = Map<String, String>.fromIterables(
+      cells(csvLines.first),
+      cells(csvLines.last),
+    );
+    expect(csvValues['productId'], product.id);
+    expect(csvValues['productName'], product.name);
+    expect(csvValues['warehouseId'], warehouse.id);
+    expect(csvValues['supplierBatchNumber'], 'LOT-EXPORT-W12');
+    expect(csvValues['quantity'], '4.0');
     await SqlResultExportService.exportRows(
       rows: reportRows,
       format: 'csv',
