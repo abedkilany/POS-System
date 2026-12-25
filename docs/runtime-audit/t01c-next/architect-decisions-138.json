@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-038.permissions",
+      "manager": "M03",
+      "manager_head": "446b1863b8e345a4006e78c8d0edc62da8886dd4",
+      "witness_revision": "446b1863b8e345a4006e78c8d0edc62da8886dd4",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_permission_test.dart",
+      "line": 34,
+      "end_line": 100,
+      "selector": "M03 database-view actor cannot open raw JSON editing",
+      "reason": "Drives the actual DatabasePage table menu as a database.view-only actor after the documented database unlock and table selection. It asserts the raw JSON editor item is disabled, tapping it opens no editor, the persisted settings value is unchanged, and no raw_write audit row exists. This covers the raw-edit permission boundary only; execution remains NOT_RUN."
+    }
+  ]
+}
