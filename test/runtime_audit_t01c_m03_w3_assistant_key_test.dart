@@ -7,6 +7,8 @@ import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/assistant/assistant_provider.dart';
 import 'package:ventio/features/assistant/assistant_provider_settings_page.dart';
 import 'package:ventio/features/assistant/assistant_provider_settings_service.dart';
+import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/models/app_user.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -251,6 +253,39 @@ void main() {
       expect(deleteCalls, 1);
       expect(secureStorage.values, isNot(contains(key)));
       expect(find.text(tr.text('assistant_key_removed')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'M03 restricted session cannot open assistant provider key settings',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      await fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm03-no-assistant-settings',
+          fullName: 'M03 restricted assistant settings',
+          username: 'm03-no-assistant-settings',
+          passwordHash: '',
+          roleId: 'm03-no-assistant-settings-role',
+        ),
+        currentRole: 'm03-no-assistant-settings-role',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
+      await tester.pumpWidget(
+        m03App(SettingsPage(
+          onLocaleChanged: (_) {},
+          onThemeModeChanged: (_) {},
+          themeMode: ThemeMode.light,
+          store: fixture.store,
+        )),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+
+      expect(find.byType(AssistantProviderSettingsPage), findsNothing);
+      expect(find.text(tr.text('assistant_settings_title')), findsNothing);
     },
   );
 }
