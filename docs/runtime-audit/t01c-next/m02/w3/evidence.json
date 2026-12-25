@@ -988,6 +988,19 @@
         "lib/data/app_store_inventory.dart:113-149",
         "test/runtime_audit_w12_counts_transfers_test.dart:224-346"
       ]
+    },
+    {
+      "requirement_id": "AUX-064.invalid_boundary",
+      "test_path": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "selector": "AUD-T01C-W12-AUX064-I-01 classification blocks a ledger valuation mismatch",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate establishes posted inventory value, lowers the authoritative batch unit cost so the independently computed physical valuation no longer matches GL, and invokes the classification migration. It expects the source-defined false result, directly reads a blocked marker value, and verifies the journal-entry count is unchanged, so the invalid valuation boundary does not create a balancing reclassification entry. Startup\u2019s caller catches migration errors and leaves the app available for repair; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/accounting_service_inventory_setup.dart:196-284",
+        "lib/data/app_store_startup_migrations.dart:111-135",
+        "test/runtime_audit_w12_accounting_migration_test.dart:62-101"
+      ]
     }
   ]
 }

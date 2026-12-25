@@ -59,6 +59,47 @@ void main() {
     restarted.dispose();
   });
 
+  // AUD-T01C-W12-AUX-064-INVALID_BOUNDARY
+  test('AUD-T01C-W12-AUX064-I-01 classification blocks a ledger valuation mismatch',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _clearMigrationMarker();
+    final product = support.phase5Product(
+      id: 'w12-reclass-mismatch-product',
+      code: 'W12-RM',
+      stock: 0,
+      cost: 2,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W12 reclass mismatch',
+      code: 'W12-RM',
+    );
+    await store.inventory.adjustStock(
+      productId: product.id,
+      warehouseId: warehouse.id,
+      quantityDelta: 5,
+      reason: 'mismatch fixture opening inventory',
+    );
+    final db = SqliteMigrationManager.database!;
+    final batch = await db.customSelect(
+      "SELECT id FROM inventory_batches WHERE product_id = ? AND deleted_at = '' LIMIT 1",
+      variables: <Variable<Object>>[Variable<String>(product.id)],
+    ).getSingle();
+    await db.customStatement(
+      'UPDATE inventory_batches SET unit_cost = 1 WHERE id = ?',
+      <Object?>[batch.read<String>('id')],
+    );
+    final journalCountBeforeMigration = await _count('journal_entries');
+
+    expect(await AccountingService.ensureInventoryAccountClassificationMigration(), isFalse);
+    final marker = await db.customSelect(
+      "SELECT value FROM accounting_settings WHERE key = 'inventory_account_reclass_v13'",
+    ).getSingle();
+    expect(marker.data['value'].toString(), startsWith('blocked:'));
+    expect(await _count('journal_entries'), journalCountBeforeMigration);
+  });
+
   test('AUD-T01C-W12-023 marker write failure is atomic and the migration can retry',
       () async {
     // AUD-T01C-W12-AUX-064-FAILURE_ATOMICITY
