@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "e3a370d0",
+  "scope": "SUP-005 persisted supplier purchase and settlement rows",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP005-PHYSICAL-READS-WRITES",
+        "line": 23
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart#L23",
+      "verification_logic": "Create a credit purchase, independently query its persisted purchase row and purchase_items total, post a 19.00 supplier payment, independently query the posted payment voucher, and open the supplier subledger to assert the displayed 35.00 remainder.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

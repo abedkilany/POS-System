@@ -31,6 +31,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   // AUD-T01C-M01-W3-SUP005-CALCULATION-PARTIAL-SETTLEMENT
+  // AUD-T01C-M01-W3-SUP005-PHYSICAL-READS-WRITES
   // AUD-T01C-M01-W3-SUP005-CROSS-MODULE-PARTIAL-SETTLEMENT
   testWidgets(
     'supplier subledger recomputes the due balance after a partial payment',
@@ -58,7 +59,7 @@ void main() {
           stock: 5,
           category: 'Audit',
         ));
-        await ready.commerce.createPurchase(
+        final purchase = await ready.commerce.createPurchase(
           supplierId: 'm01-w3-sup005-partial-supplier',
           supplierName: 'W3 Partial Supplier',
           paymentStatus: 'credit',
@@ -78,6 +79,26 @@ void main() {
               .abs(),
           54,
         );
+        final persistedPurchase = await SqliteMigrationManager.database!
+            .customSelect(
+          'SELECT supplier_id, payment_status, status FROM purchases '
+          'WHERE id = ? AND deleted_at = \'\'',
+          variables: <Variable<Object>>[Variable<String>(purchase.id)],
+        ).getSingle();
+        expect(persistedPurchase.read<String>('supplier_id'),
+            'm01-w3-sup005-partial-supplier');
+        expect(persistedPurchase.read<String>('payment_status'), 'credit');
+        expect(persistedPurchase.read<String>('status').toLowerCase(),
+            'received');
+        final persistedPurchaseLines = await SqliteMigrationManager.database!
+            .customSelect(
+          'SELECT COUNT(*) AS line_count, '
+          'COALESCE(SUM(quantity * unit_cost), 0) AS total '
+          'FROM purchase_items WHERE purchase_id = ?',
+          variables: <Variable<Object>>[Variable<String>(purchase.id)],
+        ).getSingle();
+        expect(persistedPurchaseLines.read<int>('line_count'), 1);
+        expect(persistedPurchaseLines.read<double>('total'), 54);
         await ready.accounting.settleAccountPayment(
           accountType: 'supplier',
           accountId: 'm01-w3-sup005-partial-supplier',
