@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_branch_head": "a11f436d",
+  "correction_type": "architect_acceptance_reconciliation",
+  "execution": "NOT_RUN",
+  "note": "Architect decisions through the published canonical head accepted these candidates statically. No runtime execution is claimed.",
+  "accepted_not_run": [
+    {
+      "requirement_id": "CUS-006.invalid_boundary",
+      "witness": "test/runtime_audit_t01c_m01_w2_customer_ledger_owner_path_test.dart :: empty customer ledger shows zero balance without transaction rows",
+      "source_delivery": "delivery-run-20-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-014.normal",
+      "witness": "test/runtime_audit_t01c_m01_w2_purchase_print_route_test.dart :: purchase detail print action dispatches its invoice PDF",
+      "source_delivery": "delivery-run-15-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-017.normal",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase dialog adds edits and removes draft lines",
+      "source_delivery": "delivery-run-18-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-017.restart",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: unsaved purchase line operations do not survive AppStore restart",
+      "source_delivery": "delivery-run-17-2026-12-25.json"
+    },
+    {
+      "requirement_id": "CSH-011.physical_reads_writes",
+      "witness": "test/runtime_audit_t01c_m01_w2_cash_shift_report_print_test.dart :: empty cash shift report still dispatches a valid summary PDF",
+      "source_delivery": "delivery-run-14-2026-12-25.json"
+    },
+    {
+      "requirement_id": "ACC-019.cross_module",
+      "witness": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart :: all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+      "source_delivery": "delivery-run-21-2026-12-25.json"
+    },
+    {
+      "requirement_id": "ACC-019.sync",
+      "witness": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart :: all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+      "source_delivery": "delivery-run-19-2026-12-25.json"
+    }
+  ]
+}

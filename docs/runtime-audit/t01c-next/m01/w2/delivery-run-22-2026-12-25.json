@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "da9cd2d6",
+  "scope": "Lower supported trial-balance report date boundary",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-019.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+        "selector": "accounting report custom date range honors the supported lower boundary",
+        "line": 104
+      },
+      "source_reference": "lib/features/accounting/accounting_page_report_navigation.dart:165-184; lib/features/accounting/accounting_page_financial_statements.dart:24-160",
+      "verification_logic": "Opens the custom range picker through the accounting report UI, verifies its supported lower and upper date bounds, selects the minimum supported date for both endpoints, and asserts the report shows the empty-journal boundary. It then uses the report's print action and observes one valid PDF dispatch from the selected boundary report.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; boundary selection, empty report state, and print artifact remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
