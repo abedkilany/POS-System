@@ -4,7 +4,7 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
-import 'package:ventio/data/app_store.dart';
+import 'package:ventio/core/services/permission_service.dart';
 import 'package:ventio/models/sensitive_action.dart';
 import 'package:ventio/models/user_role.dart';
 
