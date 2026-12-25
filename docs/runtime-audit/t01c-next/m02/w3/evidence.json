@@ -1745,6 +1745,19 @@
         "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:102-220",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-145.md"
       ]
+    },
+    {
+      "requirement_id": "SET-007.cross_module",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the fixture configures an active USD base currency and 90,000 LBP/USD rate, posts one USD 10 item as an LBP invoice through the commerce owner, and checks both returned Sale and direct SQLite sales row: LBP 900,000 transaction amount, USD 10 base amount, and exchange_rate_at_invoice 90,000. This is a direct durable receiver witness for rate propagation into sale posting. It does not drive the settings editor or sale UI, nor verify downstream accounting/journal effects; retain PARTIAL / NOT_RUN.",
+      "source_references": [
+        "lib/features/settings/settings_page_financial_actions.dart:247-446",
+        "lib/data/app_store_sales_returns_create_sale.dart:65-185",
+        "lib/data/app_store_sales_returns_create_sale.dart:210-310",
+        "test/runtime_audit_w14_store_currency_test.dart:361-432",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-146.md"
+      ]
     }
   ],
   "candidates": [
