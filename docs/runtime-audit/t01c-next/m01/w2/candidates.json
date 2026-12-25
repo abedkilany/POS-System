@@ -460,5 +460,12 @@
     "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
     "selector": "closed period blocks reversal without changing the original journal",
     "reason": "The witness closes an accounting period that covers a posted manual journal, then attempts the journal reversal and observes StateError. Direct reads confirm the original journal remains posted with no reversed_by link and no reversal entry exists. This checks the downstream accounting-journal effect of the close; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.permissions",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "cash page disables supplier return refund without payment grant",
+    "reason": "The exact CashPage Refund action is enabled for the owner before role restriction. After login as a cash-only actor without canManageSupplierPayments, the ordinary Refund button is disabled, the separate Purchase return refund button is also disabled, and the cash ledger row count is unchanged. Source routes ordinary purchase refund through CashPage's gated Refund action and only adds supplier purchase options for canManageSupplierPayments; execution remains NOT_RUN."
   }
 ]

@@ -633,6 +633,23 @@ void main() {
       ],
       reason: 'W02 return refund permission fixture',
     );
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: CashPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final grantedRefundButton = find.widgetWithText(OutlinedButton, 'Refund');
+    expect(grantedRefundButton, findsOneWidget);
+    expect(tester.widget<OutlinedButton>(grantedRefundButton).onPressed, isNotNull);
+
     expect(
       await store.security.authorizeSensitiveAction(
         action: SensitiveAction.rolesManage,
@@ -687,6 +704,9 @@ void main() {
     );
     expect(refundButton, findsOneWidget);
     expect(tester.widget<OutlinedButton>(refundButton).onPressed, isNull);
+    final ordinaryRefundButton = find.widgetWithText(OutlinedButton, 'Refund');
+    expect(ordinaryRefundButton, findsOneWidget);
+    expect(tester.widget<OutlinedButton>(ordinaryRefundButton).onPressed, isNull);
     expect(
       await _rowCount('cash_ledger_transactions', '1 = 1', const []),
       cashRowsBefore,
