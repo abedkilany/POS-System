@@ -48,6 +48,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(DiagnosticsPage), findsNothing);
+      expect(
+        find.text(tr.text('verify_audit_integrity')),
+        findsNothing,
+      );
       expect(picker.requests, isEmpty);
     },
   );

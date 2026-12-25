@@ -86,6 +86,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `SYS-042.permissions` is covered by the no-backup-grant SettingsPage test as a second exact control. Its fixture now seeds a connected Drive account and nonempty folder ID so the link action would be available inside the section; the restricted actor cannot reach that route or the copy action, and the test confirms the connection and folder state remain unchanged. No clipboard call is made. This candidate is `NOT_RUN`.
 
+`AUX-042.permissions` uses the same restricted Maintenance Diagnostics route witness as `AUX-039.permissions`. The test now explicitly asserts the audit-integrity verification control is absent in addition to the DiagnosticsPage route being inaccessible. The scope is only route denial for the restricted actor; there is no claim about integrity-action authorization after page access. Execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
