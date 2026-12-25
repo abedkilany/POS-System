@@ -509,5 +509,12 @@
     "test_path": "test/runtime_audit_w03_accounting_permissions_test.dart",
     "selector": "accounting controls stay unavailable to a user without accounting permission",
     "reason": "The test creates an open accounting period, applies a view-only session, opens Accounting administration and expands the accounting-period section. It asserts the exact open period is visible but has no close action for the restricted actor; create-period controls are also disabled. The source builds period close controls only when canManageAccounting is true; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-014.retry_idempotency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "period close records the closer and master data rejects unsupported tables",
+    "reason": "The test closes the exact period once, then retries closeAccountingPeriod on the same period ID with a different closer. Direct reads assert the original closed status and closer remain unchanged and accounting_audit_log contains exactly one close_period event for that period. This checks same-operation replay without duplicate close effects; execution remains NOT_RUN."
   }
 ]
