@@ -469,6 +469,12 @@
       "reason": "After the profile update, directly reads sync_events by change ID and checks entity type, store identity, update operation, and the exact durable allowNegativeCashBalance=false payload. This proves the local persisted outbox envelope only; remote receiver application and ACK remain unobserved. Candidate execution remains NOT_RUN and the row stays PARTIAL."
     },
     {
+      "requirement_id": "SET-015.concurrency",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-015-CONCURRENCY preserve both overlapping profile intents and compare final state",
+      "reason": "Overlaps false and true updateStoreProfile calls, then checks exactly two new durable update events with both payload values, plus agreement among reloaded StoreProfile, AccountingService policy, and durable profile row. This characterizes both intents and final coherence; no winner/linearization contract is asserted. Candidate remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
       "requirement_id": "SEC-002.restart",
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
       "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",

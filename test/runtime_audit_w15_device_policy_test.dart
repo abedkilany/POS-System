@@ -246,6 +246,14 @@ void main() {
     expect(AccountingService.allowNegativeCashBalance, isTrue);
     await AccountingService.ensureCashOutflowAllowed(cashLocationId: drawerId, amount: 25);
 
+    // AUD-T01C-M02-W2-SET-015-CONCURRENCY: preserve both overlapping
+    // profile intents and compare the final owner state with SQLite.
+    final concurrentEventCount = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT COUNT(*) AS n FROM sync_events "
+      "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+      "AND operation = 'update'",
+    ).getSingle();
     await Future.wait([
       store.runtime.updateStoreProfile(store.runtime.profile.copyWith(allowNegativeCashBalance: false)),
       store.runtime.updateStoreProfile(store.runtime.profile.copyWith(allowNegativeCashBalance: true)),
@@ -253,6 +261,35 @@ void main() {
     final finalPolicy = store.runtime.profile.allowNegativeCashBalance;
     await store.runtime.reloadAllAfterDatabaseChange();
     expect(store.runtime.profile.allowNegativeCashBalance, finalPolicy);
+    expect(AccountingService.allowNegativeCashBalance, finalPolicy);
+    final concurrentProfileRow = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+    ).getSingle();
+    final concurrentProfile =
+        jsonDecode(concurrentProfileRow.read<String>('value'))
+            as Map<String, dynamic>;
+    expect(concurrentProfile['allowNegativeCashBalance'], finalPolicy);
+    final concurrentEvents = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT payload_json FROM sync_events "
+      "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+      "AND operation = 'update' ORDER BY sequence DESC LIMIT 2",
+    ).get();
+    expect(concurrentEvents, hasLength(2));
+    final concurrentValues = concurrentEvents
+        .map((event) => (jsonDecode(event.read<String>('payload_json'))
+            as Map<String, dynamic>)['allowNegativeCashBalance'])
+        .toSet();
+    expect(concurrentValues, <bool>{false, true});
+    expect(
+      (await SqliteMigrationManager.database!.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update'",
+      ).getSingle()).read<int>('n') - concurrentEventCount.read<int>('n'),
+      2,
+    );
   });
 
   test(
