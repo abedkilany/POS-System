@@ -1240,11 +1240,11 @@ void main() {
     expect(reopenedStock, 1);
   });
 
-  // Candidate for M02-W3 INV-009.retry_idempotency. This records the current
-  // API limitation; it is not evidence that a retry is safe. The public method
-  // has no caller-supplied operation identity and mints a time-derived ID.
+  // Candidate review for M02-W3 INV-009.retry_idempotency. Identical arguments
+  // could be a retry or a second deliberate disposal; this test cannot tell
+  // which. The public method has no caller-supplied operation identity.
   test(
-    'AUD-T01C-M02-W3-INV009-REPLAY-CANDIDATE repeated batch adjustment has no stable replay identity',
+    'AUD-T01C-M02-W3-INV009-REPLAY-CANDIDATE identical batch inputs mint distinct operation identities',
     () async {
       final store = await support.readyPhase5SqliteStore();
       await store.catalog.addOrUpdateProduct(
