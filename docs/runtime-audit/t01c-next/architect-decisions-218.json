@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-020.normal",
+      "manager": "M02",
+      "manager_head": "508de89304f88b33b44ff8a83c7147e0b6a45ab7",
+      "witness_revision": "508de89304f88b33b44ff8a83c7147e0b6a45ab7",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "line": 348,
+      "end_line": 477,
+      "selector": "AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active",
+      "reason": "The test exercises successful supplier-price create, update, preference/history changes, and delete through the public owner for two suppliers of one product. It independently reads the created typed SQLite row and the final durable soft-delete state, while checking normalized update/version/history and preferred-supplier effects in the owner projection. W1 independently reviewed it as a successful normal-path witness. This accepts the supplier-price lifecycle's observable normal owner behavior; update-row physical inspection remains a separate axis. Execution remains NOT_RUN."
+    }
+  ]
+}

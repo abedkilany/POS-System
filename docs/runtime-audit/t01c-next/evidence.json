@@ -48563,6 +48563,21 @@
       "line": 15,
       "end_line": 95,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "508de89304f88b33b44ff8a83c7147e0b6a45ab7",
+      "requirement_id": "PRD-020.normal",
+      "witness_ref": "508de89304f88b33b44ff8a83c7147e0b6a45ab7",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active",
+      "reason": "The test exercises successful supplier-price create, update, preference/history changes, and delete through the public owner for two suppliers of one product. It independently reads the created typed SQLite row and the final durable soft-delete state, while checking normalized update/version/history and preferred-supplier effects in the owner projection. W1 independently reviewed it as a successful normal-path witness. This accepts the supplier-price lifecycle's observable normal owner behavior; update-row physical inspection remains a separate axis. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 348,
+      "end_line": 477,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83786,6 +83801,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 15,
         "end_line": 95,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-020.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test exercises successful supplier-price create, update, preference/history changes, and delete through the public owner for two suppliers of one product. It independently reads the created typed SQLite row and the final durable soft-delete state, while checking normalized update/version/history and preferred-supplier effects in the owner projection. W1 independently reviewed it as a successful normal-path witness. This accepts the supplier-price lifecycle's observable normal owner behavior; update-row physical inspection remains a separate axis. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "508de89304f88b33b44ff8a83c7147e0b6a45ab7",
+        "requirement_id": "PRD-020.normal",
+        "witness_ref": "508de89304f88b33b44ff8a83c7147e0b6a45ab7",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active",
+        "reason": "The test exercises successful supplier-price create, update, preference/history changes, and delete through the public owner for two suppliers of one product. It independently reads the created typed SQLite row and the final durable soft-delete state, while checking normalized update/version/history and preferred-supplier effects in the owner projection. W1 independently reviewed it as a successful normal-path witness. This accepts the supplier-price lifecycle's observable normal owner behavior; update-row physical inspection remains a separate axis. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 348,
+        "end_line": 477,
         "execution": "NOT_RUN"
       }
     }
