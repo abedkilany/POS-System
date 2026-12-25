@@ -4,7 +4,13 @@
       "requirement_id": "MFG-002.cross_module",
       "test_path": "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
       "selector": "M02 recipe edit reads the current catalog cost into the manufacturing recipe",
-      "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 × 11 ÷ 2 = 16.5."
+      "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 \u00d7 11 \u00f7 2 = 16.5."
+    },
+    {
+      "requirement_id": "SET-011.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w2_theme_restart_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-011-R-01 selected theme survives SQLite and AppStore reopen",
+      "reason": "Saves dark theme mode through the AppStore runtime owner, closes the scoped SQLite store, opens the validated database and fresh AppStore, then reloads dark theme mode. Candidate is unexecuted; execution remains NOT_RUN."
     }
   ]
 }
