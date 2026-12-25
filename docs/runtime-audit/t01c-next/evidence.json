@@ -46508,6 +46508,21 @@
       "line": 34,
       "end_line": 100,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "595026c3ce1c7f7a306c1797ba75465914abd94f",
+      "requirement_id": "SYS-026.cross_module",
+      "witness_ref": "595026c3ce1c7f7a306c1797ba75465914abd94f",
+      "test_path": "test/runtime_audit_t01c_m03_w1_device_delete_cross_module_test.dart",
+      "selector": "permanent device delete updates the host registry and Direct control plane",
+      "reason": "Drives the confirmed permanent-delete action for a seeded host registry peer through the Settings Sync route. The witness captures the Direct control-plane DELETE request and device ID, then independently checks local host-registry and paired-device removal plus deleted and wipe-pending markers. It covers the UI-to-local-sync-to-Direct boundary, not remote client completion; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 21,
+      "end_line": 131,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -79188,6 +79203,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 34,
         "end_line": 100,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-026.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the confirmed permanent-delete action for a seeded host registry peer through the Settings Sync route. The witness captures the Direct control-plane DELETE request and device ID, then independently checks local host-registry and paired-device removal plus deleted and wipe-pending markers. It covers the UI-to-local-sync-to-Direct boundary, not remote client completion; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "595026c3ce1c7f7a306c1797ba75465914abd94f",
+        "requirement_id": "SYS-026.cross_module",
+        "witness_ref": "595026c3ce1c7f7a306c1797ba75465914abd94f",
+        "test_path": "test/runtime_audit_t01c_m03_w1_device_delete_cross_module_test.dart",
+        "selector": "permanent device delete updates the host registry and Direct control plane",
+        "reason": "Drives the confirmed permanent-delete action for a seeded host registry peer through the Settings Sync route. The witness captures the Direct control-plane DELETE request and device ID, then independently checks local host-registry and paired-device removal plus deleted and wipe-pending markers. It covers the UI-to-local-sync-to-Direct boundary, not remote client completion; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 21,
+        "end_line": 131,
         "execution": "NOT_RUN"
       }
     }
