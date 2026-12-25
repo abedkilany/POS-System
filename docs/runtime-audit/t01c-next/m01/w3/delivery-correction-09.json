@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile CSH-012 concurrency after decision208",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "CSH-012.concurrency",
+      "source_batch": "delivery-batch-28.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "Decision208 marks this key ACCEPTED_NOT_RUN."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
