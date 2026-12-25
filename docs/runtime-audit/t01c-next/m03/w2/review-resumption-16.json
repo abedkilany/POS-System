@@ -1,0 +1,34 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "dcb5c85",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "blocked_applicability": [
+    {
+      "requirement_id": "SYS-003.normal",
+      "status_at_source": "BLOCKED",
+      "reason_code": "M03-MERGE-ENTRY",
+      "reason": "The indexed contract requires a separate Settings merge action, while the visible import route uses selected-section replacement. A domain merge method exists but no Settings entry point is established. A test cannot choose the product's intended route or change that contract."
+    },
+    {
+      "requirement_id": "SYS-003.permissions",
+      "status_at_source": "BLOCKED",
+      "reason_code": "M03-MERGE-ENTRY",
+      "reason": "Permission behavior depends on the unresolved separate merge entry point or an owner-approved domain-only interpretation. This lane cannot assign that UI contract."
+    },
+    {
+      "requirement_id": "SYS-027.failure_atomicity",
+      "status_at_source": "BLOCKED",
+      "reason_code": "IMPLEMENTATION_BACKUP_SETTINGS_SPLIT_WRITES",
+      "reason": "The backup enabled/path/retention settings are written as separate scalar operations without a transaction across the group. A test can document a split on injected failure, but cannot make the required settings update atomic; fixing it requires application code changes, which are outside this worker's scope."
+    },
+    {
+      "requirement_id": "AUX-065.failure_atomicity",
+      "status_at_source": "BLOCKED",
+      "reason_code": "M03-SYNC-ATOMICITY",
+      "reason": "Sync application state and independently persisted change, queue, and sequence records do not share a rollback boundary in the inspected paths. A test can document a split but cannot establish atomicity; remediation requires application code changes outside this worker's scope."
+    }
+  ],
+  "execution": "NOT_RUN"
+}
