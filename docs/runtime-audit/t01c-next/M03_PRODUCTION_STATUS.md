@@ -37,6 +37,18 @@ The prior heads were checked against the published M03 final report and fetched 
 
 Workers are to author test-only witnesses, keep execution `NOT_RUN`, make structurally checked `[skip ci]` commits, push their isolated branches, and submit candidate keys for independent architect review. Batches must not overlap lane ownership. No tests, analyzer, build, app, or CI have been run.
 
+## Production checkpoint
+
+- Architect branch head: `a83617766d19cff91f927b2a8d50628e59dff6b2`.
+- Ledger: 2,151 `ACCEPTED_NOT_RUN`, 666 `PARTIAL`, 577 `MISSING`, 45 `BLOCKED`; 1,277 open overall.
+- M03: 389 open pairs (318 `MISSING`, 59 `PARTIAL`, 12 `BLOCKED`). W1 has 102/15/4 open by state, W2 has 122/18/4, and W3 has 94/26/4.
+- Nineteen new M03 pairs have been accepted after independent static review: W1 six, W2 six, W3 seven. One additional M03 key (`SYS-023.failure_atomicity`) moved from `MISSING` to `PARTIAL` with a specific observed failure split; it remains open.
+- Current pushed worker heads: W1 `e1921390e00562b295dd9f0754db1cf794fece71`, W2 `10938b0165b2bf116f70b01304c64b4bc1f415e2`, W3 `0f54260eb63def4abac98054736ea07a30ddd0cd`.
+- Test-only branch diff inventory from the resume commit: W1 nine added test files; W2 four added and one modified test file; W3 four added and two modified test files. No application source files were changed. One W2 retention-threshold test was not accepted because its axis (`AUX-040.invalid_boundary`) was already accepted; W2 moved to open keys.
+- New branch candidates still under review include assistant model refresh failure preservation, failed LAN pairing, assistant exchange insert split, W2 assistant history axes, W3 diagnostics/history refresh axes, and W3 local sync refresh replay. All worker tests remain `NOT_RUN`.
+
+The next resume point is the architect branch head above plus the three isolated worker branches and their listed heads. Accepted witness references are recorded in `architect-decisions-175.json` through `architect-decisions-181.json`; the observed partial split is recorded in `architect-status-decisions-004.json`.
+
 ## Blocked/open technical reasons
 
 At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF` 41; `AXIS_NOT_INDEPENDENTLY_CERTIFIED` 7; `M03-RESTORE-SELECTION` 3; `OBSERVED_FAILURE_SPLIT_OPEN` 3; `W20-RETRY-AND-ACK` 3; `M03-TRACE-PERSISTENCE` 3; `M03-SYNC-ATOMICITY` 3; `M03-MERGE-ENTRY` 2; `W22-UPDATE-ENTRY-POINT` 2; and one each for `IMPLEMENTATION_BACKUP_SETTINGS_SPLIT_WRITES`, `W17-PROVIDER-BOUNDARY`, `W19-PEER-SCOPE`, and `CANDIDATE_AXIS_UNPROVEN`. Every open pair retains its specific reason and source-code references in `gaps.csv`.
