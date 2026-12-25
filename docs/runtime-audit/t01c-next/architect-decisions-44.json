@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-002.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "a7f2adb428287ecbc2205fc120cf6a89546aa4e4",
+      "witness_revision": "a7f2adb428287ecbc2205fc120cf6a89546aa4e4",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+      "line": 216,
+      "end_line": 287,
+      "selector": "zero-quantity draft replacement is rejected without writes",
+      "reason": "The direct draft-edit path receives a zero-quantity line and expects ArgumentError. It snapshots and compares the persisted purchase header, purchase line, and sync-event count, then checks the hydrated AppStore version and line values remain unchanged. This establishes the invalid quantity boundary without claiming runtime execution. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-003.permissions",
+      "manager": "M03",
+      "manager_head": "89d84d11e30359839533c85d9eefc7eedca59678",
+      "witness_revision": "89d84d11e30359839533c85d9eefc7eedca59678",
+      "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+      "line": 187,
+      "end_line": 220,
+      "selector": "M03 restricted session cannot run maintenance Quick Recheck",
+      "reason": "A restricted session with an empty permission set mounts the owning MaintenancePage, verifies the Quick Recheck callback is absent, and taps the disabled control. Since this is the route that exposes local business-data integrity verification, the test directly covers the actor access boundary for this maintenance check. Execution remains NOT_RUN."
+    }
+  ]
+}

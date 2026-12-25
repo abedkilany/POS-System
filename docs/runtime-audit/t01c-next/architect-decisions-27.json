@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-013.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "5d05108cc76c0fd1b08a6ec70c08714d50b4dc00",
+      "witness_revision": "5d05108cc76c0fd1b08a6ec70c08714d50b4dc00",
+      "test_path": "test/runtime_audit_t01c_m02_w1_registration_invalid_boundary_test.dart",
+      "line": 15,
+      "end_line": 92,
+      "selector": "AUD-T01C-M02-W1-SEC-013-I-01 reserved store name blocks online registration before local provisioning",
+      "reason": "The LoginGate registration UI submits otherwise valid fields with the reserved `ventio` store name. The test observes the exact validation message and verifies there is still no local administrator and no local user. Static review of the current handler confirms the reserved-name return occurs before AccountAuthService registration, cache changes, or local owner provisioning. This accepts only the reserved-name invalid-boundary axis, not successful remote registration. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-016.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "8ff418d0a5bdd1f060b3229e104646d150f7c429",
+      "witness_revision": "8ff418d0a5bdd1f060b3229e104646d150f7c429",
+      "test_path": "test/runtime_audit_t01c_m03_w1_test_connection_physical_state_test.dart",
+      "line": 16,
+      "end_line": 73,
+      "selector": "LAN test connection reads host health and persists device state",
+      "reason": "A loopback HTTP host captures the actual `/health` request and the client device/token headers, then the unified LAN Test Connection engine succeeds. The test independently reads the SyncDeviceState and its SQLite settings row to confirm persisted LAN transport and last-seen state. The settings route delegates to this same engine operation; UI rendering is outside this persistence axis. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-016.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "8ff418d0a5bdd1f060b3229e104646d150f7c429",
+      "witness_revision": "8ff418d0a5bdd1f060b3229e104646d150f7c429",
+      "test_path": "test/runtime_audit_t01c_m03_w1_test_connection_physical_state_test.dart",
+      "line": 75,
+      "end_line": 123,
+      "selector": "repeated LAN test connection keeps one durable device-state row",
+      "reason": "The same configured LAN Test Connection engine is invoked twice against a successful loopback health endpoint. The witness asserts both calls succeed, observes two requests, independently reads SQLite and confirms exactly one durable per-device state row remains, with its last-seen time advanced. This directly establishes repeated-call idempotency for the persisted device-state record. Execution remains NOT_RUN."
+    }
+  ]
+}

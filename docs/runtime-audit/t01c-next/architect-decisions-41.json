@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-011.restart",
+      "manager": "M02",
+      "manager_head": "d84a72d3668306f71cce659e05357c171153b084",
+      "witness_revision": "d84a72d3668306f71cce659e05357c171153b084",
+      "test_path": "test/runtime_audit_t01c_m02_w1_owner_identity_recovery_restart_test.dart",
+      "line": 12,
+      "end_line": 58,
+      "selector": "AUD-T01C-M02-W1-SEC-011-R-02 recovered owner and identity survive SQLite reopen",
+      "reason": "The witness applies owner identity recovery, verifies recovered store/branch identity and local owner access, then logs out, closes the SQLite/AppStore fixture, reopens validated SQLite and initializes a fresh AppStore. It confirms the identity and local-only mode survive, no session is restored, the owner remains present, and owner login succeeds. This directly covers the restart axis for recovery. Execution remains NOT_RUN."
+    }
+  ]
+}

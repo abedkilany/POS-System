@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-017.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "6d30577d0d6f7e1ce49709085d972f4d3aa517d9",
+      "witness_revision": "6d30577d0d6f7e1ce49709085d972f4d3aa517d9",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+      "line": 136,
+      "end_line": 198,
+      "selector": "a stale sale-line index is ignored after its draft line is removed",
+      "reason": "The test captures the real UI delete callback for the sole cart line, removes the line, then invokes the captured callback again with its index now stale. It asserts the cart remains empty, no widget exception is present, and SQLite sales, sale_items, stock_movements, and sync_events remain unchanged. This matches the specified out-of-range index no-op boundary. Execution remains NOT_RUN."
+    }
+  ]
+}

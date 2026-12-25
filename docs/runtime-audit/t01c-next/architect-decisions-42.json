@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-016.cross_module",
+      "manager": "M01",
+      "manager_head": "5ca8e4c5938176ee0e23dd05cf6ae778d1d5a373",
+      "witness_revision": "5ca8e4c5938176ee0e23dd05cf6ae778d1d5a373",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 32,
+      "end_line": 247,
+      "selector": "Purchases dialog edits an existing draft line and saves the new total",
+      "reason": "After editing and restoring the draft through PurchasesPage, the witness checks the receiving inventory module in memory and SQLite. Product stock remains zero and no stock movement is created before or after the distinct SQLite/AppStore reopen, while the purchase line remains linked to the same product. This covers the indexed draft-edit cross-module effect. Execution remains NOT_RUN."
+    }
+  ]
+}

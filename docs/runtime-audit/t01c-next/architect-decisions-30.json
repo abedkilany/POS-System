@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-001.permissions",
+      "manager": "M01",
+      "manager_head": "2ff508613b4eabed13438f5d6721676f954ee11a",
+      "witness_revision": "2ff508613b4eabed13438f5d6721676f954ee11a",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_create_replay_test.dart",
+      "line": 24,
+      "end_line": 108,
+      "selector": "sales viewer cannot post a sale or create durable sale effects",
+      "reason": "The restricted actor has salesView but not salesCreate and invokes a valid sale creation path. The test requires the permission denial and independently verifies zero sales, sale_items, sale sync events, and sale stock movements. This directly establishes the scoped authorization/no-side-effect result. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "BAR-004.cross_module",
+      "manager": "M02",
+      "manager_head": "ce48b833388b1c3e7cea41072b43a28fd5f87dc8",
+      "witness_revision": "ce48b833388b1c3e7cea41072b43a28fd5f87dc8",
+      "test_path": "test/runtime_audit_t01c_m02_w1_purchase_barcode_cross_module_test.dart",
+      "line": 16,
+      "end_line": 115,
+      "selector": "AUD-T01C-M02-W1-BAR-004-X-01 purchase quick product barcode reaches selected product and SQLite",
+      "reason": "The purchase quick-product UI generates a barcode, saves the product, confirms it is selected in the purchase flow, and independently reads the same barcode from SQLite. Combined with the existing product-editor test that generates and persists a unique valid barcode, this covers both indexed receiver routes. Execution remains NOT_RUN."
+    }
+  ]
+}

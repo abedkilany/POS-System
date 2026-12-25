@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-001.sync",
+      "manager": "M01",
+      "manager_head": "c3f826cffa587ed4d946acf691194faaeed9f7c5",
+      "witness_revision": "c3f826cffa587ed4d946acf691194faaeed9f7c5",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_create_replay_test.dart",
+      "line": 22,
+      "end_line": 91,
+      "selector": "sale creation persists one pending sync event with the sale payload",
+      "reason": "The test creates a sale and independently queries SQLite for its pending sales row and the matching single `sale/create` sync_events row. It decodes payload_json and asserts the exact sale ID, customer ID, and pending state. This satisfies the indexed sync-event payload witness without claiming delivery or remote acknowledgement. Execution remains NOT_RUN."
+    }
+  ]
+}

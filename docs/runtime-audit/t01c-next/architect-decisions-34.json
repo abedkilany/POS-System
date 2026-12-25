@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-002.normal",
+      "manager": "M01",
+      "manager_head": "43c673c6457e9792277c3fb155ada0acbe2fdcc7",
+      "witness_revision": "43c673c6457e9792277c3fb155ada0acbe2fdcc7",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 28,
+      "end_line": 129,
+      "selector": "Purchases dialog edits an existing draft line and saves the new total",
+      "reason": "The test starts with a persisted draft, opens its details through PurchasesPage, enters Edit purchase, changes line quantity and cost, saves the line editor and purchase dialog, and observes the same draft ID with incremented version, edited line values, and recomputed subtotal. It covers the indexed normal path through the owning UI. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-024.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "e0de8d4887e82b52a3ee65e110042612e2bc9aa0",
+      "witness_revision": "e0de8d4887e82b52a3ee65e110042612e2bc9aa0",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "line": 55,
+      "end_line": 127,
+      "selector": "SettingsPage suspend and resume keep the device cursor",
+      "reason": "The actual SettingsPage Suspend and Resume controls run against file-backed SQLite. The test queries the persisted suspended-device set after both transitions and confirms the client's existing acknowledged/applied sequence remains 23. This supplies direct durable-state observation on the owning UI path. Execution remains NOT_RUN."
+    }
+  ]
+}

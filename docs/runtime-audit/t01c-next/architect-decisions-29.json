@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-016.concurrency",
+      "manager": "M03",
+      "manager_head": "f6ce5d1425c6630dcd936fcfccb2bbcb5aa8774c",
+      "witness_revision": "f6ce5d1425c6630dcd936fcfccb2bbcb5aa8774c",
+      "test_path": "test/runtime_audit_t01c_m03_w1_test_connection_physical_state_test.dart",
+      "line": 125,
+      "end_line": 175,
+      "selector": "overlapping LAN test connections preserve one durable state row",
+      "reason": "Two calls to the LAN Test Connection engine are held in overlap until both health requests arrive. Both results must succeed, and an independent SQLite query must show one durable per-device state row with LAN transport and a last-seen timestamp. This matches the concurrency axis and durable invariant. Execution remains NOT_RUN."
+    }
+  ]
+}

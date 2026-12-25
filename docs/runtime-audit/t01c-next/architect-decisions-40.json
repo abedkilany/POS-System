@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-016.restart",
+      "manager": "M01",
+      "manager_head": "15f854a19938320ef009509f21fa6b2fe1520b35",
+      "witness_revision": "15f854a19938320ef009509f21fa6b2fe1520b35",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 31,
+      "end_line": 227,
+      "selector": "Purchases dialog edits an existing draft line and saves the new total",
+      "reason": "After the owning Purchases UI edits the line and restores its initial values, the test closes the widget, shuts down the SQLite fixture, opens a distinct validated database handle, and hydrates a fresh AppStore. It verifies the same draft identity/version, restored quantity and unit cost, subtotal, and direct SQLite line values after reopen. This directly meets the restart criterion. Execution remains NOT_RUN."
+    }
+  ]
+}

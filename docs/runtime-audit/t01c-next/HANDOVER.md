@@ -222,3 +222,9 @@ At the final checkpoint, three workers were active on their existing lanes using
 آخر الرؤوس المنشورة للعاملين: M01-W1 `487e0e70c0ca08ac2c76a8e776c168a812bb2c4b`، M01-W3 `f5090ea38168481268431a81657ba95dad1b66d5`، M02-W1 `ada3147d8398ea4d8a9d763a634dc333a20b8516`، M03-W1 `f042d620ad413454aea665e233eebb228e561c1a`. أوقف العمال الثلاثة بعد إنهاء المهام القائمة فقط؛ لم تُطلق دفعات جديدة. عوائق الإغلاق موثقة في [BLOCKERS.md](BLOCKERS.md)، ولا سيما divergence في `PRD-016.failure_atomicity` وتعارض توقع rollback في اختبارات W14 غير المشغلة مع ترتيب المصدر. تحقق `verify_ledger.py` اجتاز؛ لا اختبارات/Analyzer/Build/تطبيق، لا تعديل للتطبيق، ولا دمج إلى main.
 
 **نقطة استئناف الجولة التالية:** ابدأ من commit هذا الملف على `audit/t01c/next/architect-delivery`. أبقِ `NOT_RUN`، لا تعتبر الوصول إلى حد الوقت إغلاقاً لـT01c، واطلب معالجة العوائق/الشواهد التي ما زالت مفقودة وفق الملكية الموثقة.
+
+## Continuation 22 — active architect checkpoint (2026-12-25 09:06 UTC)
+
+This is an in-progress checkpoint, not final closeout. The team resumed at 1,950 accepted mandatory pairs and now records 1,986 accepted, 732 partial, 665 missing, and 45 blocked (1,442 open; M01=567, M02=385, M03=490). Net gain is 36 accepted pairs in approximately 38 minutes (~57/hour). Accepted in the latest interval: `PUR-002.invalid_boundary`, `AUX-003.permissions`, `PUR-002.reversal`, `PUR-003.failure_atomicity`, and `AUX-013.cross_module`. All evidence remains `NOT_RUN`; the structural ledger verifier passed after reconciliation.
+
+Three workers remain active with `gpt-6-luna` / `high` in their prior M01, M02, and M03 ownership. See the current checkpoint and `summary.json` for reconciled counts. No app code changes or runtime/build/analysis/CI execution occurred. Continue to the scheduled final 10-minute closeout and publish a fresh handover then.

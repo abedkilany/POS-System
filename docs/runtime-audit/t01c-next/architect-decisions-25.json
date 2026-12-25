@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-018.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "60ad33d7db61db171b523c785732acd3c391f2e6",
+      "witness_revision": "60ad33d7db61db171b523c785732acd3c391f2e6",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+      "line": 212,
+      "end_line": 245,
+      "selector": "deleting a stale held-cart identity keeps the empty list unchanged",
+      "reason": "The UI delete callback captures a held-cart ID, removes it once, then the same callback is invoked after that ID is absent. The test asserts the durable SQLite setting remains an empty list and the UI remains in its no-held-carts state, directly covering the specified missing-identity no-op boundary. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-010.restart",
+      "manager": "M02",
+      "manager_head": "7e7a4ecba76f304483f813fc53e333b4c0ed905e",
+      "witness_revision": "7e7a4ecba76f304483f813fc53e333b4c0ed905e",
+      "test_path": "test/runtime_audit_t01c_m02_w1_support_password_reset_restart_test.dart",
+      "line": 13,
+      "end_line": 54,
+      "selector": "AUD-T01C-M02-W1-SEC-010-R-01 support reset credential survives SQLite and AppStore restart",
+      "reason": "After a support reset is applied to the local owner, the witness shuts down the SQLite fixture, reopens the validated database, initializes a fresh AppStore, verifies the old password fails and the new password succeeds, and reads the durable user row. This matches the restart axis criterion for identity/state survival across reopen without claiming the separate remote UI interaction. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-007.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "ca47702280b08190a2f131d80bacedcb83cb555d",
+      "witness_revision": "ca47702280b08190a2f131d80bacedcb83cb555d",
+      "test_path": "test/runtime_audit_t01c_m03_w1_factory_reset_ui_boundary_test.dart",
+      "line": 9,
+      "end_line": 67,
+      "selector": "factory reset UI rejects invalid token and confirmation input",
+      "reason": "The real SettingsPage reset route receives a wrong protection token and wrong first-stage confirmation, keeping Verify disabled; after valid first-stage input, a wrong final confirmation keeps Erase Everything disabled. The isolated store identity is unchanged and the destructive action is never invoked, matching the invalid-boundary safeguard criterion. Execution remains NOT_RUN."
+    }
+  ]
+}

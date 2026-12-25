@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-016.normal",
+      "manager": "M01",
+      "manager_head": "89edf3c6a7d2ba47f77ee66ff034922a452437c2",
+      "witness_revision": "89edf3c6a7d2ba47f77ee66ff034922a452437c2",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 28,
+      "end_line": 152,
+      "selector": "Purchases dialog edits an existing draft line and saves the new total",
+      "reason": "The witness starts with an existing draft, opens its details in PurchasesPage, edits a line in the owning dialog, and saves the purchase. It verifies the same draft ID, incremented version, replacement line, and updated total through the application state. This directly covers the indexed normal UI route. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-016.calculation",
+      "manager": "M01",
+      "manager_head": "89edf3c6a7d2ba47f77ee66ff034922a452437c2",
+      "witness_revision": "89edf3c6a7d2ba47f77ee66ff034922a452437c2",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 28,
+      "end_line": 152,
+      "selector": "Purchases dialog edits an existing draft line and saves the new total",
+      "reason": "The test changes quantity to 3 and unit cost to 7, asserts the calculated subtotal is 21, and independently checks the persisted line values. This supplies fixture-derived expected arithmetic for the indexed calculation axis. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-016.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "89edf3c6a7d2ba47f77ee66ff034922a452437c2",
+      "witness_revision": "89edf3c6a7d2ba47f77ee66ff034922a452437c2",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 28,
+      "end_line": 152,
+      "selector": "Purchases dialog edits an existing draft line and saves the new total",
+      "reason": "After the owning UI save, independent SQLite reads by the original purchase ID verify the draft header, incremented version, pending sync status, and replacement purchase_items product, quantity, and unit cost. This directly meets the physical state axis. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-016.reversal",
+      "manager": "M01",
+      "manager_head": "fa64e55e76c516e4bba800e7f1143800b0751b55",
+      "witness_revision": "fa64e55e76c516e4bba800e7f1143800b0751b55",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 30,
+      "end_line": 189,
+      "selector": "Purchases dialog edits an existing draft line and saves the new total",
+      "reason": "Through the owning Purchases dialog, the same draft line is edited from 2×4 to 3×7 and then edited back to 2×4. The test verifies the same draft advances two versions, the final application state and independently queried SQLite line return to quantity 2/unit cost 4, and the total returns to 8. This covers the indexed edit-back/reversal behavior. Execution remains NOT_RUN."
+    }
+  ]
+}

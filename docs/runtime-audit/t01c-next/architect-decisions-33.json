@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-024.normal",
+      "manager": "M03",
+      "manager_head": "07ab6189cc308efbb0f6a919d4fa8484b659e06c",
+      "witness_revision": "07ab6189cc308efbb0f6a919d4fa8484b659e06c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "line": 53,
+      "end_line": 119,
+      "selector": "SettingsPage suspend and resume keep the device cursor",
+      "reason": "The test drives the actual SettingsPage Sync section Suspend and Resume controls for a seeded host client. It independently reads the SQLite suspension set after both actions and verifies the peer's acknowledged and applied cursor remain 23. This supplies the previously missing observable behavior through the indexed parent UI path. Execution remains NOT_RUN."
+    }
+  ]
+}

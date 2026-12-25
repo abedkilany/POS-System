@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-003.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "e16f9b3ce27ab98962044d743dd64928ddc45d00",
+      "witness_revision": "e16f9b3ce27ab98962044d743dd64928ddc45d00",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_cancel_trace_test.dart",
+      "line": 114,
+      "end_line": 195,
+      "selector": "failed purchase cancellation leaves durable effects and stock unchanged",
+      "reason": "A journal-insert trigger injects a failure during cancellation of a received purchase. The witness removes the trigger in finally, compares full snapshots of purchase, line, stock, inventory, journal, account, and sync tables with the pre-operation state, and checks the in-memory purchase remains received with no reversal and stock unchanged. This is a concrete rollback witness. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-013.cross_module",
+      "manager": "M03",
+      "manager_head": "d07e13929275cc7b85e091e3f7444aa5c3607ee1",
+      "witness_revision": "d07e13929275cc7b85e091e3f7444aa5c3607ee1",
+      "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_ui_consumer_test.dart",
+      "line": 12,
+      "end_line": 69,
+      "selector": "M03 MaintenancePage checkpoint is accepted by recovery verification",
+      "reason": "The actual MaintenancePage creates a nonempty .vtb checkpoint file, and DisasterRecoveryService then verifies that same artifact and reports its path and backup version. This directly links the maintenance producer route to the recovery consumer service. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-002.reversal",
+      "manager": "M01",
+      "manager_head": "0a31083ad1aa09e986b57dd8adc8c0cbf3059f95",
+      "witness_revision": "0a31083ad1aa09e986b57dd8adc8c0cbf3059f95",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+      "line": 306,
+      "end_line": 401,
+      "selector": "editing a draft back preserves both update events and original values",
+      "reason": "The direct service applies a draft edit and then a follow-on edit restoring the original quantity and cost. It verifies the same purchase identity, two version increments, restored in-memory and persisted line/subtotal values, and both ordered sync update payloads with their distinct versions and quantities. This supplies operation history and reversal behavior. Execution remains NOT_RUN."
+    }
+  ]
+}

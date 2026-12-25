@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-025.normal",
+      "manager": "M03",
+      "manager_head": "3fd7d31d75b286e0d2a53c94d0bf6c405b00a821",
+      "witness_revision": "3fd7d31d75b286e0d2a53c94d0bf6c405b00a821",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "line": 129,
+      "end_line": 200,
+      "selector": "SettingsPage delete leaves a durable wipe-pending device",
+      "reason": "The test drives the actual SettingsPage Sync Delete action and confirms its dialog. It then independently observes the durable wipe-pending ID and token in SQLite, verifies the host registry entry remains for acknowledgement handling, confirms the permanent-delete follow-up is shown, and checks the peer ACK is unchanged. This matches the indexed normal delete lifecycle. Execution remains NOT_RUN."
+    }
+  ]
+}

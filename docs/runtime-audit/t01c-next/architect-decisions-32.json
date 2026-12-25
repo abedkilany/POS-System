@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-002.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "888261b31663cbdf6c1ee3caf269efce04e7592f",
+      "witness_revision": "888261b31663cbdf6c1ee3caf269efce04e7592f",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+      "line": 21,
+      "end_line": 114,
+      "selector": "editing a draft purchase persists replacement lines and update sync payload",
+      "reason": "After editing a draft purchase, the witness independently queries SQLite for the same purchase header, incremented version, payment fields, pending sync status, and replacement purchase_items product, quantity, and unit cost. This matches the physical reads/writes axis. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-002.sync",
+      "manager": "M01",
+      "manager_head": "888261b31663cbdf6c1ee3caf269efce04e7592f",
+      "witness_revision": "888261b31663cbdf6c1ee3caf269efce04e7592f",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+      "line": 21,
+      "end_line": 114,
+      "selector": "editing a draft purchase persists replacement lines and update sync payload",
+      "reason": "The witness independently reads the purchase/update sync_events entry and asserts it has the edited purchase ID, incremented version, pending sync status, and replacement line quantity. This matches the indexed sync payload axis. Execution remains NOT_RUN."
+    }
+  ]
+}

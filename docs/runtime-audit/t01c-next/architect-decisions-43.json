@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-001.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "d31f70e8b15e274337ed3def69b042e3f08d3b12",
+      "witness_revision": "d31f70e8b15e274337ed3def69b042e3f08d3b12",
+      "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+      "line": 142,
+      "end_line": 185,
+      "selector": "M03 MaintenancePage recheck reports missing linked rows without changing SQLite",
+      "reason": "The actual MaintenancePage Quick Recheck runs against a persisted supplier-price row with missing product and supplier references. The UI report names both invalid links, giving a defined result for the invalid data boundary. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-001.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "d31f70e8b15e274337ed3def69b042e3f08d3b12",
+      "witness_revision": "d31f70e8b15e274337ed3def69b042e3f08d3b12",
+      "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+      "line": 142,
+      "end_line": 185,
+      "selector": "M03 MaintenancePage recheck reports missing linked rows without changing SQLite",
+      "reason": "The UI action uses a file-backed SQLite fixture. Independent before/after queries compare the persisted supplier-price identity, product ID, supplier ID, and cost and confirm the diagnostic read leaves the source row unchanged. This meets the physical observer criterion. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-001.cross_module",
+      "manager": "M03",
+      "manager_head": "d31f70e8b15e274337ed3def69b042e3f08d3b12",
+      "witness_revision": "d31f70e8b15e274337ed3def69b042e3f08d3b12",
+      "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+      "line": 142,
+      "end_line": 185,
+      "selector": "M03 MaintenancePage recheck reports missing linked rows without changing SQLite",
+      "reason": "The diagnostic action reads a supplier-product-price row and reports that both referenced product and supplier records are absent. It observes the named maintenance-to-catalog/supplier relationship without mutating the source row. This matches the cross-module axis. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-001.permissions",
+      "manager": "M03",
+      "manager_head": "d31f70e8b15e274337ed3def69b042e3f08d3b12",
+      "witness_revision": "d31f70e8b15e274337ed3def69b042e3f08d3b12",
+      "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+      "line": 187,
+      "end_line": 220,
+      "selector": "M03 restricted session cannot run maintenance Quick Recheck",
+      "reason": "A session with no permissions mounts the actual MaintenancePage and observes the Quick Recheck control with a null callback; tapping the disabled control cannot invoke the action. This directly establishes the restricted-actor permission boundary. Execution remains NOT_RUN."
+    }
+  ]
+}
