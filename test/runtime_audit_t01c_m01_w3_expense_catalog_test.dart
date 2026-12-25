@@ -14,6 +14,7 @@ import 'package:ventio/models/user_role.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
 const _categoriesKey = 'expense_categories_master_v1';
+const _typesKey = 'expense_types_master_v1';
 
 Widget _page(AppStore store) => MaterialApp(
       locale: const Locale('en'),
@@ -118,6 +119,87 @@ void main() {
             .singleWhere((item) => item.id == 'm01-w3-exp015-used-category')
             .category,
         'Office',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  // AUD-T01C-M01-W3-EXP018-NORMAL
+  // AUD-T01C-M01-W3-EXP018-INVALID_BOUNDARY
+  // AUD-T01C-M01-W3-EXP018-PHYSICAL_READS_WRITES
+  testWidgets(
+    'type manager removes an unused type and archives a type referenced by a saved expense',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateExpense(Expense(
+          id: 'm01-w3-exp018-used-type',
+          title: 'Water',
+          category: 'Utilities',
+          amount: 8,
+          date: DateTime(2026, 1, 4),
+          notes: 'Expense type archival witness',
+        ));
+        await _setExpenseManager(ready);
+        return ready;
+      }))!;
+
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      await tester.tap(find.text(tr.text('add_expense')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final categoryField = find.byType(DropdownButtonFormField<String>).last;
+      await tester.tap(categoryField);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.textContaining('Utilities').last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byTooltip(tr.text('manage_expense_types')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      Future<void> deleteTypeByEnglishName(String name) async {
+        final typeRow = find.ancestor(
+          of: find.text(name),
+          matching: find.byType(ListTile),
+        );
+        expect(typeRow, findsOneWidget);
+        await tester.tap(
+          find.descendant(
+            of: typeRow,
+            matching: find.byTooltip(tr.text('delete')),
+          ),
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      await deleteTypeByEnglishName('Gas');
+      await deleteTypeByEnglishName('Water');
+      await tester.tap(find.text(tr.text('done')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final raw = LocalDatabaseService.getString(_typesKey);
+      expect(raw, isNotNull);
+      final stored = (jsonDecode(raw!) as Map<String, dynamic>)['Utilities']
+          as List<dynamic>;
+      final types = stored
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .toList(growable: false);
+      expect(types.any((item) => item['en'] == 'Gas'), isFalse);
+      expect(
+        types.singleWhere((item) => item['en'] == 'Water')['archived'],
+        isTrue,
+      );
+      expect(
+        store.commerce.expenses
+            .singleWhere((item) => item.id == 'm01-w3-exp018-used-type')
+            .title,
+        'Water',
       );
       expect(tester.takeException(), isNull);
     },
