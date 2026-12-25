@@ -265,6 +265,35 @@ void main() {
           reason: 'seed cost snapshot',
         );
 
+        // AUD-T01C-M02-W2-PRD-019-PHYSICAL/CALCULATION: derive expected
+        // quantity and carrying value from independent SQLite source rows.
+        final sourceBatchRows = await SqliteMigrationManager.database!
+            .customSelect(
+          'SELECT SUM(bb.quantity) AS quantity, '
+          'SUM(bb.quantity * b.unit_cost) AS carrying_value, '
+          'COUNT(DISTINCT b.id) AS batch_count FROM inventory_batch_balances bb '
+          'JOIN inventory_batches b ON b.id = bb.batch_id '
+          'AND b.store_id = bb.store_id AND b.product_id = bb.product_id '
+          'WHERE bb.store_id = ? AND bb.product_id = ? '
+          'AND bb.warehouse_id = ? AND bb.quantity > 0.000001 '
+          "AND b.source_type <> 'inventory_deficit'",
+          variables: <Variable<Object>>[
+            Variable<String>(store.runtime.identity.storeId),
+            Variable<String>(product.id),
+            Variable<String>(stockedWarehouse.id),
+          ],
+        ).getSingle();
+        final sourceQuantity = (sourceBatchRows.data['quantity'] as num)
+            .toDouble();
+        final sourceCarryingValue =
+            (sourceBatchRows.data['carrying_value'] as num).toDouble();
+        final sourceBatchCount =
+            (sourceBatchRows.data['batch_count'] as num).toInt();
+        expect(sourceQuantity, 4);
+        expect(sourceCarryingValue, closeTo(28, 0.000001));
+        expect(sourceBatchCount, 1);
+        final sourceCarryingUnitCost = sourceCarryingValue / sourceQuantity;
+
         final stockedSnapshot =
             await store.catalog.productCostSnapshotForProduct(
           product,
@@ -272,9 +301,12 @@ void main() {
         );
         expect(stockedSnapshot.productId, product.id);
         expect(stockedSnapshot.warehouseId, stockedWarehouse.id);
-        expect(stockedSnapshot.inventoryQuantity, 4);
-        expect(stockedSnapshot.currentInventoryUnitCost, closeTo(7, 0.000001));
-        expect(stockedSnapshot.batchCount, 1);
+        expect(stockedSnapshot.inventoryQuantity, sourceQuantity);
+        expect(
+          stockedSnapshot.currentInventoryUnitCost,
+          closeTo(sourceCarryingUnitCost, 0.000001),
+        );
+        expect(stockedSnapshot.batchCount, sourceBatchCount);
         expect(stockedSnapshot.referenceUnitCost, closeTo(7, 0.000001));
         expect(stockedSnapshot.hasInventory, isTrue);
 
