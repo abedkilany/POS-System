@@ -1,15 +1,15 @@
 {
-  "reviewer_lane": "M02-W1 independent review",
+  "reviewer_lane": "M02-W1 independent review, corrected after source check",
   "candidate_lane": "M02-W2",
-  "candidate_head": "d9b4dff",
+  "candidate_head": "723c1d7d7310dcb519d1ff6eeef5390bdc82d721",
   "requirement": "AUX-061.failure_atomicity",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/data/app_store_startup_migrations.dart:55-70",
-    "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart:28-97"
+    "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart:182-239"
   ],
-  "review": "The W2 incomplete-bootstrap candidates cover repeated and concurrent successful startup from the same persisted invalid Direct client configuration. They observe cleared active_user_v1/remember_login_v1, retained owner row and stable sync-event count.",
-  "technical_blocker": "The startup branch first clears _activeUser and _rememberLogin in memory, then awaits active_user_v1='' and remember_login_v1='false' as two separate settings writes. Neither write is wrapped in a transaction or rollback. A failure at the first or second settings write can leave different live/durable session combinations. The candidate tests do not inject either failure and therefore do not cover the indexed failure-atomicity axis.",
-  "next_evidence_needed": "Inject failure separately at each session-key write during incomplete-bootstrap startup, then compare in-memory session flags and both durable keys after each failure. Keep MISSING/NOT_RUN until those stage-specific outcomes and recovery policy are established."
+  "review": "The candidate does inject an abort of the second remember_login_v1 clear during incomplete-bootstrap startup. It asserts startup throws, runtime activeUser is null and rememberLogin is false, then directly reads active_user_v1 as empty and remember_login_v1 still true; sync-event and pending-change counts are unchanged. This is a concrete failure-split observation. The earlier W1 note incorrectly described only the successful repeated/concurrent startup cases and missed this appended failure test.",
+  "technical_gap": "The startup branch clears live session fields before sequential persistent key writes. When the second key write aborts, the first key is durably cleared while the second remains true. The witness establishes that failure is not atomic and has no compensation; it does not demonstrate a successful atomicity/recovery behavior. Keep the requirement open pending an approved failure/recovery contract or an application path that restores a consistent live/durable session state.",
+  "next_evidence_needed": "Keep MISSING/NOT_RUN until the failure split has an approved expected outcome and a behavioral witness can establish the required consistent postcondition or supported compensation."
 }
