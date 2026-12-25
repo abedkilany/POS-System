@@ -8,7 +8,7 @@
 - Previous W3 resume head reviewed: `de4a325aaf0c98b538c31b0a8f4cfaf1ede3a419`.
 - Isolated branch: `audit/t01c/next/m03/w3-production`.
 - Worktree: `/workspace/POS-System-M03-W3`.
-- Current worker head before this report refresh: `c895dda3a15e89c006faf5db009d6751f87d5fa9`.
+- Current worker head before this report refresh: `31eeae41d31436a5bd64f5101000d8cf9ff5f127`.
 - Starting W3 ledger: 102 `MISSING`, 25 `PARTIAL`, 4 `BLOCKED`; all execution states are `NOT_RUN`.
 
 ## New behavioral witness candidates
@@ -29,7 +29,7 @@
 | `SYS-042.restart` | `test/runtime_audit_t01c_m03_w3_drive_folder_link_restart_test.dart` | The saved folder ID remains available to the actual copy-link action after reopening the file-backed store, with the same clipboard URL. |
 | `SYS-042.permissions` | `test/runtime_audit_t01c_m03_w3_drive_folder_link_permissions_test.dart` | A backupExport-only actor can access the read-only folder-link action without backupManage; copying yields the saved exact Drive URL and does not change settings. |
 | `SYS-043.permissions` | `test/runtime_audit_t01c_m03_w3_sync_trace_permissions_test.dart` | A settings/sync-view actor without sync-manage can invoke the trace clear control; the action removes `[SYNC_TRACE]` lines while retaining a non-sync diagnostic line. |
-| `SYS-029.restart` | `test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart` | Folder ID and protected credentials saved through the actual Drive backup Settings card reload unchanged from a file-backed fixture after SQLite reopen. |
+| `SYS-029.restart`, `SYS-029.failure_atomicity` | `test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart` | Settings saved through the actual Drive backup card reload after SQLite reopen. A folder-ID failure trigger also exposes earlier client-ID durability while the folder value remains old; this is a split, not an atomicity claim. |
 
 The selected-key cancellation assertion is retained as an additional invariant but is not claimed as an invalid-boundary candidate. No decision has been made here to accept any candidate. Architect review is required.
 
