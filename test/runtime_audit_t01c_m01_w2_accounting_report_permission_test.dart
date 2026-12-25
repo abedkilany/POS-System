@@ -251,4 +251,47 @@ void main() {
       expect(report.netProfit, 44);
     },
   );
+
+  test(
+    'balance sheet includes persisted cash and reconciles its linked revenue',
+    () async {
+      await support.readyPhase5SqliteStore();
+      final cashAccount = await AccountingService.resolveAccountRole('cash');
+      final salesAccount =
+          await AccountingService.resolveAccountRole('sales_revenue');
+      final date = DateTime.utc(2042, 9, 8, 11);
+      await AccountingService.createPostedEntry(JournalEntryDraft(
+        entryDate: date,
+        referenceType: 'm01_w2_balance_sheet_cross_module',
+        referenceId: 'm01-w2-balance-sheet-revenue-row',
+        referenceNo: 'M01-W2-BALANCE-REVENUE-ROW',
+        description: 'M01 W2 balance sheet and revenue fixture',
+        lines: <JournalLineDraft>[
+          JournalLineDraft(accountId: cashAccount, debit: 31, credit: 0),
+          JournalLineDraft(accountId: salesAccount, debit: 0, credit: 31),
+        ],
+      ));
+
+      final persistedLines = await SqliteMigrationManager.database!
+          .customSelect(
+            'SELECT account_id AS accountId, debit, credit '
+            'FROM journal_lines WHERE entry_id IN '
+            '(SELECT id FROM journal_entries WHERE reference_id = ?)',
+            variables: const <Variable<Object>>[
+              Variable<String>('m01-w2-balance-sheet-revenue-row'),
+            ],
+          )
+          .get();
+      final report = await AccountingService.balanceSheetReport(
+        asOf: DateTime.utc(2042, 9, 8, 23, 59, 59, 999),
+      );
+
+      expect(persistedLines, hasLength(2));
+      expect(report.assets, 31);
+      expect(report.liabilities, 0);
+      expect(report.retainedEarnings, 31);
+      expect(report.liabilitiesAndEquity, 31);
+      expect(report.difference, 0);
+    },
+  );
 }
