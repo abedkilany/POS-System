@@ -179,6 +179,12 @@
       "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
       "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
       "reason": "Reads the count session through BusinessSqliteStore and queries stock_movements directly after cancellation to verify the saved cancelled session, preserved count quantity, and absence of posted count-adjustment rows. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-028.physical_reads_writes",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "reason": "Reads the exact stock_movements row and its product, warehouse, quantity, and reason directly from SQLite, then opens movement history with the required permission and checks the same movement is shown. Candidate execution remains NOT_RUN."
     }
   ]
 }
