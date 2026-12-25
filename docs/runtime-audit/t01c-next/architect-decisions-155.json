@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-052.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "5907da96682f0fd7a1a02696537e9d1313da4df4",
+      "witness_revision": "5907da96682f0fd7a1a02696537e9d1313da4df4",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_stored_key_test.dart",
+      "line": 17,
+      "end_line": 89,
+      "selector": "provider model refresh reads the saved key and leaves it unchanged",
+      "reason": "Drives the real provider-model refresh with a saved Gemini key and deterministic response. It asserts the HTTP GET route and x-goog-api-key header contain the stored key, the returned model is rendered, and an independent secure-store read shows the key unchanged. This covers read-only secure storage plus the remote request/result path; execution remains NOT_RUN."
+    }
+  ]
+}

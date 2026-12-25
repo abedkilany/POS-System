@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-004.permissions",
+      "manager": "M03",
+      "manager_head": "23aadba39b50d6b0cbf5baa2720f3db7218c05b1",
+      "witness_revision": "23aadba39b50d6b0cbf5baa2720f3db7218c05b1",
+      "test_path": "test/runtime_audit_t01c_m03_w3_recovery_identity_permissions_test.dart",
+      "line": 11,
+      "end_line": 58,
+      "selector": "M03 backup-export-only actor cannot download the recovery identity file",
+      "reason": "Drives the exact Settings recovery-identity download control as a backup.export-only actor without backup.restore or backup.manage. It asserts the visible control is disabled and the save picker receives no request. This certifies the restricted role gate for recovery-identity export only; execution remains NOT_RUN."
+    }
+  ]
+}

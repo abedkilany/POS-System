@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-052.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "e2321eb6eb7cf278979a4897499fff355b428a56",
+      "witness_revision": "e2321eb6eb7cf278979a4897499fff355b428a56",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_stored_key_test.dart",
+      "line": 17,
+      "end_line": 110,
+      "selector": "provider model refresh reads the saved key and leaves it unchanged",
+      "reason": "Replays the same provider-model GET twice with the same saved key, asserts matching method/URL/key and the same rendered model, then confirms the secure-store value remains unchanged. This covers the read-only replay result and no key mutation; it does not imply any server-side write transaction. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-052.concurrency",
+      "manager": "M03",
+      "manager_head": "69f6e8197aee1fde63a63635a9ea4755906ec2c8",
+      "witness_revision": "69f6e8197aee1fde63a63635a9ea4755906ec2c8",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_concurrency_test.dart",
+      "line": 18,
+      "end_line": 93,
+      "selector": "provider model refresh suppresses overlapping requests while loading",
+      "reason": "Holds the actual provider-model GET pending, verifies the refresh control is disabled, attempts a second tap, and observes exactly one request. After releasing the response it checks the resulting model and unchanged secure-store key. This covers overlapping UI input only; no durable-write transaction is claimed. Execution remains NOT_RUN."
+    }
+  ]
+}
