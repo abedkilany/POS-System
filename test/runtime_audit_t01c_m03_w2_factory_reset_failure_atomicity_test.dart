@@ -36,7 +36,11 @@ void main() {
 
     await expectLater(
       fixture.store.recovery.factoryResetLocalDevice(enforcePermission: false),
-      throwsA(anything),
+      throwsA(predicate<Object>(
+        (error) => error
+            .toString()
+            .contains('M03 injected factory reset products failure'),
+      )),
     );
 
     final productsRow = await fixture.database.customSelect(

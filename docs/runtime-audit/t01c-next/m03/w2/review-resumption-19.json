@@ -20,7 +20,7 @@
       57
     ],
     "source_reference": "lib/data/app_store_persistence_sync_core_maintenance.dart#L12-L27; lib/data/app_store_persistence_sync_core_maintenance.dart#L61-L93; lib/data/app_store_persistence_sync_core.dart#L308-L365",
-    "rationale": "An injected abort at the products_v4 write surfaces the current split: reset identity has already been written and catalog memory cleared, while independent SQL still sees the old product preimage. The source orders audit and identity writes before `_saveAll`, whose independent settings writes are not enclosed by one transaction. The witness documents a failure gap and does not claim success or atomicity.",
+    "rationale": "The test matches the exact injected products_v4 trigger error, then surfaces the split: reset identity has already been written and catalog memory cleared, while independent SQL still sees the old product preimage. The source orders audit and identity writes before `_saveAll`, whose independent settings writes are not enclosed by one transaction. The witness documents a failure gap and does not claim success or atomicity.",
     "execution": "NOT_RUN"
   },
   "unsupported_candidates": [
