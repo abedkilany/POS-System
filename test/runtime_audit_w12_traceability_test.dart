@@ -595,7 +595,16 @@ void main() {
       "deleted_at = ''",
       const <Variable<Object>>[],
     ), 0);
-    expect(await _warehouseQuantity(store, product.id, source.id), 5);
+    final sourceStock = await SqliteMigrationManager.database!.customSelect(
+      '''SELECT COALESCE(SUM(quantity), 0) AS quantity FROM warehouse_inventory
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(source.id),
+        Variable<String>(product.id),
+      ],
+    ).getSingle();
+    expect((sourceStock.data['quantity'] as num).toDouble(), 5);
     await tester.enterText(find.byType(TextField).at(1), '2');
     await tester.pumpAndSettle();
     expect(find.textContaining('Total: 2'), findsOneWidget);

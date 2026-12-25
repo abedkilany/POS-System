@@ -347,6 +347,12 @@
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "Adding product creates a visible transfer draft line without durable order or stock mutation",
       "reason": "Through the rendered warehouse transfer route, the candidate selects a product and observes one draft line and its expected total. Before submission it directly checks there are zero durable warehouse_transfer_orders and the source warehouse still contains five units. This verifies the normal draft-add action and its pre-submit boundary; row remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "INV-031.physical_reads_writes",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "Direct SQLite reads show draft product selection has no durable transfer row or stock change",
+      "reason": "After the rendered transfer page adds one product draft line, the test directly queries warehouse_transfer_orders and warehouse_inventory. It observes no durable transfer order and the source warehouse still has five units before submit. This is physical state evidence for the draft-add boundary only; remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
