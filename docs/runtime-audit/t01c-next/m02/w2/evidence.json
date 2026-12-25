@@ -401,6 +401,12 @@
       "test_path": "test/runtime_audit_product_catalog_test.dart",
       "selector": "Durable supplier price stores exact 2 to 2.5 to 3 cost-history arithmetic",
       "reason": "The test updates the same supplier price from 2 to 2.5 and then 3, with in-memory history checks. It now also directly reads supplier_product_prices and asserts durable cost 3, version 3, and the exact persisted old/new history steps 2→2.5 and 2.5→3. This is a fixture-derived numeric calculation witness; remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "PRD-020.normal",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "Successful supplier-price save persists exact typed row and initial cost",
+      "reason": "The public addOrUpdateSupplierProductPrice owner creates the seeded supplier price, after which the test directly queries supplier_product_prices and asserts the exact product ID, supplier ID, cost 2 and version 1. This is a normal successful persistence witness; remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
