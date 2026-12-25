@@ -243,5 +243,12 @@
     "test_path": "test/cash_phase6_test_registration_02.dart",
     "selector": "supplier cash refund posts cash-in ledger and is idempotent",
     "reason": "The test posts one ordinary purchase cash refund, calls CashReversalService.reverseReference for the exact purchase_refund reference, and checks the drawer balance returns from 130 to 100, the supplier refund entitlement is restored to 30, and the supplier refund reversal compatibility row exists. It then posts the refund again and verifies the new balance and two distinct non-reversal refund rows. This directly exercises reversal and subsequent reapplication of the indexed cash refund; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.sync",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_02.dart",
+    "selector": "supplier cash refund posts cash-in ledger and is idempotent",
+    "reason": "The exact purchase_refund test now independently selects the refund cash ledger row and asserts sync_status is pending alongside direction=in and amount=USD 30. The ledger transaction is appended within the refund transaction, and pending status marks the refund for synchronization. The witness does not claim successful remote delivery; execution remains NOT_RUN."
   }
 ]

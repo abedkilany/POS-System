@@ -211,11 +211,12 @@ void _registerCashPhase6TestsPart2() {
     expect(await _balance(db), 130);
     final ledger = await db
         .customSelect(
-          "SELECT direction, amount FROM cash_ledger_transactions WHERE type = 'supplier_refund' AND reference_id = 'purchase-p6:full'",
+          "SELECT direction, amount, sync_status FROM cash_ledger_transactions WHERE type = 'supplier_refund' AND reference_id = 'purchase-p6:full'",
         )
         .getSingle();
     expect(ledger.read<String>('direction'), 'in');
     expect(ledger.read<double>('amount'), 30);
+    expect(ledger.read<String>('sync_status'), 'pending');
     final journalCount = await db
         .customSelect(
           "SELECT COUNT(*) AS c FROM journal_entries WHERE reference_type = 'purchase_refund' AND reference_id = 'purchase-p6:full'",
