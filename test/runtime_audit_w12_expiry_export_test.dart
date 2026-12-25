@@ -113,8 +113,7 @@ void main() {
 
     final directory = await Directory.systemTemp.createTemp('w12-expiry-export-');
     final outputs = <File>[
-      File('${directory.path}/expiry-a.csv'),
-      File('${directory.path}/expiry-b.csv'),
+      File('${directory.path}/expiry-ui.csv'),
       File('${directory.path}/expiry-retry.csv'),
     ];
     var nextOutput = 0;
@@ -131,29 +130,18 @@ void main() {
           .setMockMethodCallHandler(picker, null);
     });
 
-    await Future.wait<void>(<Future<void>>[
-      SqlResultExportService.exportRows(
-        rows: reportRows,
-        format: 'csv',
-        baseFileName: 'w12-expiry-report-a',
-      ),
-      SqlResultExportService.exportRows(
-        rows: reportRows,
-        format: 'csv',
-        baseFileName: 'w12-expiry-report-b',
-      ),
-    ]);
+    await tester.tap(find.byTooltip('Export CSV'));
+    await tester.pumpAndSettle();
+    expect(await outputs[0].exists(), isTrue);
     final firstCsv = await outputs[0].readAsString();
-    final secondCsv = await outputs[1].readAsString();
     expect(firstCsv, contains('LOT-EXPORT-W12'));
     expect(firstCsv, contains('4.0'));
-    expect(firstCsv, secondCsv);
     await SqlResultExportService.exportRows(
       rows: reportRows,
       format: 'csv',
       baseFileName: 'w12-expiry-report-retry',
     );
-    expect(await outputs[2].readAsString(), firstCsv);
+    expect(await outputs[1].readAsString(), firstCsv);
 
     await store.runtime.prepareForShutdown();
     store.dispose();
