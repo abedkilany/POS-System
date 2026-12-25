@@ -89,5 +89,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
     "selector": "removing a quotation draft item recalculates the displayed total",
     "reason": "Seeds one product at USD 10, opens the owner QuotationsPage draft dialog, selects that item, and asserts the fixture-derived line and total are 1 x 10.00 and 10.00 USD. It taps the exact remove icon and asserts the line disappears, the total becomes 0.00 USD, the Save action is disabled, and no quotation row was added. This tests the calculation consequence of the indexed remove-product operation; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "QUO-006.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
+    "selector": "removing a quotation draft item recalculates the displayed total",
+    "reason": "Uses the QuotationsPage owner draft UI to add one product and activate its exact remove-item control. The test observes the draft line disappear, the total return to zero, and Save become disabled while the persisted quotation count remains unchanged. This is the normal successful result for removing a quotation draft line; execution remains NOT_RUN."
   }
 ]
