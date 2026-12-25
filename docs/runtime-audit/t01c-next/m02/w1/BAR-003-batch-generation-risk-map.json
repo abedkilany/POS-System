@@ -9,7 +9,7 @@
     "current_status_counts": {
       "MISSING": 2
     },
-    "evidence_update": "Static source review clarifies possible overlap after confirmation and sequential partial-save boundary; no observed runtime outcome. Both axes remain MISSING/NOT_RUN.",
+    "evidence_update": "Adds a worker candidate that injects a SQLite failure on the second product update through the missing-barcode UI action and compares both in-memory and durable product rows. The test is unexecuted and no partial-result policy is inferred; both axes remain MISSING/NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -39,19 +39,19 @@
       "axis": "failure_atomicity",
       "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_security_barcode_test.dart",
-        "selector": "missing barcode generation requires permission and confirmation before saving",
-        "line": 422,
-        "line_start": 422,
-        "line_end": 431
+        "test_path": "test/runtime_audit_t01c_m02_w1_batch_barcode_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-BAR-003-FA-01 later batch write failure exposes prior and failed row state",
+        "line_start": 27,
+        "line_end": 103
       },
       "source_reference": [
-        "lib/features/barcode/barcode_labels_page.dart:147-159",
-        "test/runtime_audit_security_barcode_test.dart:422-431"
+        "lib/features/barcode/barcode_labels_page.dart:138-159",
+        "lib/data/app_store_catalog_parties_expenses.dart:78-174",
+        "test/runtime_audit_t01c_m02_w1_batch_barcode_failure_atomicity_test.dart:27-103"
       ],
-      "verification_logic": "The linked test verifies source strings only; it invokes no generation and reads no resulting products. Source iterates products and awaits one addOrUpdateProduct call per eligible row (149-154), with no batch transaction shown in this method. There is no injected later-row failure and no comparison of prior/partial updates.",
+      "verification_logic": "The candidate sets an SQLite trigger to reject the later product barcode write, invokes the confirmed missing-barcode UI batch, captures the injected error, and compares both products in AppStore memory with independent SQLite reads. It is designed to show the first sequential save, failed later save, and resulting cache/durable split. The test is unexecuted; no result is claimed.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No behavioral failure witness. The sequential per-product save loop suggests a later failure could follow earlier completed writes, but this outcome is unverified. Keep MISSING pending an authorized mid-batch failure witness and explicit partial-result contract.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep MISSING pending independent review, execution evidence, and the owner-defined acceptable partial-batch/recovery behavior.",
       "execution": "NOT_RUN"
     }
   ]
