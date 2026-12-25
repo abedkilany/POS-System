@@ -47,6 +47,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
       "reason": "Creates old and replacement units plus a product using the old unit, then uses the catalog owner to replace and delete the old unit. Checks the product reference, old deletion marker, and active replacement in memory and independent SQLite rows. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-028.normal",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "reason": "Creates a real stock adjustment, verifies its product/warehouse/quantity/reason directly in SQLite, then checks authorized movement-history UI exposes that movement and supports filtering. Existing case remains NOT_RUN."
     }
   ]
 }
