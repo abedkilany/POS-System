@@ -475,6 +475,35 @@
         "lib/data/app_store_identity_users_credentials_persistence.dart:4-45",
         "test/runtime_audit_w16_security_accounts_test.dart:1158-1260"
       ]
+    },
+    {
+      "requirement_id": "SEC-001.concurrency",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-001-CANDIDATE user-row abort exposes split bootstrap state",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The setup method has no per-store mutex or deterministic pause between the empty-user check, identity write, salted hash, and transaction. The existing test trigger can fail a single user insert but does not establish outcomes for two overlapping first-setup calls. A Future.wait race without a controlled seam and an agreed winner/single-admin rule would not establish safe concurrency.",
+      "source_references": [
+        "lib/core/services/store_bootstrap_service.dart:32-96",
+        "lib/data/app_store_identity_users.dart:333-346",
+        "lib/core/services/local_database_service_impl_03.dart:232-243",
+        "test/runtime_audit_w16_security_accounts_test.dart:125-180"
+      ]
+    },
+    {
+      "requirement_id": "SEC-001.failure_atomicity",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-001-CANDIDATE user-row abort exposes split bootstrap state",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate injects a SQLite abort on the admin user insert and independently checks persisted/live Host identity and sync transport, durable users and roles, and active session state. Source ordering shows identity/transport are persisted before the roles/users transaction; session application is after it, so the candidate is designed to expose the cross-boundary split. Execution remains NOT_RUN and no acceptance is claimed.",
+      "source_references": [
+        "lib/core/services/store_bootstrap_service.dart:62-133",
+        "lib/data/app_store_identity_users.dart:333-346",
+        "lib/core/services/local_database_service_impl_03.dart:232-243",
+        "lib/data/app_store_identity_users_authentication.dart:273-297",
+        "test/runtime_audit_w16_security_accounts_test.dart:125-180"
+      ]
     }
   ]
 }
