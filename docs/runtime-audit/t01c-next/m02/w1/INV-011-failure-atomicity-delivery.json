@@ -1,0 +1,18 @@
+{
+  "lane": "M02-W1",
+  "requirement": "INV-011.failure_atomicity",
+  "status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "candidate": "test/runtime_audit_t01c_m02_w1_inventory_correction_review_failure_atomicity_test.dart",
+  "selector": "AUD-T01C-M02-W1-INV-011-FA-01 failed correction review write splits cache from durable movement and event",
+  "source_refs": [
+    "lib/data/app_store_inventory_count_reversal_batches.dart:248-278",
+    "lib/core/storage/sqlite/business_sqlite_store_payload_batches.dart:45-55",
+    "lib/core/storage/sqlite/business_sqlite_store_stock_movements.dart:3-16",
+    "lib/core/services/local_database_service_impl_03.dart:15-42",
+    "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:stock movement reader"
+  ],
+  "witness": "reviewAutoCorrection changes the cached movement and queues a sync change before awaiting saveDirty. A typed stock_movements insert trigger fails persistence; the candidate checks the changed cache and in-memory event against unchanged SQLite movement and absence of durable event.",
+  "disposition": "The candidate characterizes a split-state failure; it does not establish required failure atomicity. Keep PARTIAL until failed persistence rolls back application-visible and queued state or an approved recovery contract is verified.",
+  "verification": "Static source and diff review only; candidate was not executed."
+}
