@@ -1,0 +1,34 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-028.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "1528a705847e702ed03c715a65abf5d8c23b32a9",
+      "witness_revision": "1528a705847e702ed03c715a65abf5d8c23b32a9",
+      "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_metadata_failure_split_test.dart",
+      "line": 13,
+      "selector": "M03 local backup metadata failure leaves the written artifact behind",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_ARTIFACT_METADATA_SPLIT_OPEN",
+      "reason": "The unrun widget witness injects an SQLite abort on the last-success metadata write after Backup Now creates a ZIP artifact. It verifies one output file exists with a PK signature, the UI reports failure, and the last-success metadata row is absent. Source order is file creation followed by metadata persistence. This is a concrete artifact/metadata split, not atomic completion; retain PARTIAL and open, execution remains NOT_RUN.",
+      "source_sha256": "b62983f2111b566af333129550a5ce86c7d92426f0ced3ee62cd948afc2b5dbb"
+    },
+    {
+      "requirement_id": "SYS-005.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "09037180aca26eac13f4a6af5cf9d4475dade2ea",
+      "witness_revision": "09037180aca26eac13f4a6af5cf9d4475dade2ea",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_identity_failure_atomicity_test.dart",
+      "line": 14,
+      "selector": "failed recovery identity write leaves memory and SQLite divergent",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_MEMORY_DURABLE_SPLIT_OPEN",
+      "reason": "The unrun witness mocks a successful recovery claim, injects an abort on the subsequent app_identity_v1 SQLite write, and observes the store return failure after in-memory identity/device-token state changed while the persisted identity remains unchanged. Only the claim call occurred; relay did not. Source order sets _appIdentity before the durable write and catches the later exception. This is a concrete memory/durable failure split, not proof of compensation or atomicity; keep PARTIAL and open.",
+      "source_sha256": "f2a571e4457d3f9cd7d936b54c27c69337b8a1de263bae7bace9ed3559bf9b7b"
+    }
+  ]
+}

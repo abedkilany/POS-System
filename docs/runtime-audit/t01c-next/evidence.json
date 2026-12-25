@@ -48203,6 +48203,21 @@
       "line": 16,
       "end_line": 141,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "991570033536d971dc93f983b46752dc39910725",
+      "requirement_id": "AUX-077.retry_idempotency",
+      "witness_ref": "991570033536d971dc93f983b46752dc39910725",
+      "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+      "selector": "AUX-077 expired Direct pairing code is cleared after fixture reopen",
+      "reason": "After the file-backed expiry cleanup removes both keys, the witness disposes and remounts Settings > Sync a second time and independently verifies the code and expiry remain absent. It certifies repeated cleanup observation after the same expired payload has been consumed; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 80,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -82880,6 +82895,25 @@
         "end_line": 141,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-077.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the file-backed expiry cleanup removes both keys, the witness disposes and remounts Settings > Sync a second time and independently verifies the code and expiry remain absent. It certifies repeated cleanup observation after the same expired payload has been consumed; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "991570033536d971dc93f983b46752dc39910725",
+        "requirement_id": "AUX-077.retry_idempotency",
+        "witness_ref": "991570033536d971dc93f983b46752dc39910725",
+        "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+        "selector": "AUX-077 expired Direct pairing code is cleared after fixture reopen",
+        "reason": "After the file-backed expiry cleanup removes both keys, the witness disposes and remounts Settings > Sync a second time and independently verifies the code and expiry remain absent. It certifies repeated cleanup observation after the same expired payload has been consumed; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 80,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -86139,6 +86173,42 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "4b27144363fa36ece9f25499d30c456b20e29a09722614fde8c1a409f9fcc32a"
+      }
+    },
+    {
+      "requirement_id": "SYS-028.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_ARTIFACT_METADATA_SPLIT_OPEN",
+      "reason": "The unrun widget witness injects an SQLite abort on the last-success metadata write after Backup Now creates a ZIP artifact. It verifies one output file exists with a PK signature, the UI reports failure, and the last-success metadata row is absent. Source order is file creation followed by metadata persistence. This is a concrete artifact/metadata split, not atomic completion; retain PARTIAL and open, execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1528a705847e702ed03c715a65abf5d8c23b32a9",
+        "requirement_id": "SYS-028.failure_atomicity",
+        "witness_ref": "1528a705847e702ed03c715a65abf5d8c23b32a9",
+        "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_metadata_failure_split_test.dart",
+        "line": 13,
+        "selector": "M03 local backup metadata failure leaves the written artifact behind",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "b62983f2111b566af333129550a5ce86c7d92426f0ced3ee62cd948afc2b5dbb"
+      }
+    },
+    {
+      "requirement_id": "SYS-005.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_MEMORY_DURABLE_SPLIT_OPEN",
+      "reason": "The unrun witness mocks a successful recovery claim, injects an abort on the subsequent app_identity_v1 SQLite write, and observes the store return failure after in-memory identity/device-token state changed while the persisted identity remains unchanged. Only the claim call occurred; relay did not. Source order sets _appIdentity before the durable write and catches the later exception. This is a concrete memory/durable failure split, not proof of compensation or atomicity; keep PARTIAL and open.",
+      "case": {
+        "manager": "M03",
+        "head": "09037180aca26eac13f4a6af5cf9d4475dade2ea",
+        "requirement_id": "SYS-005.failure_atomicity",
+        "witness_ref": "09037180aca26eac13f4a6af5cf9d4475dade2ea",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_identity_failure_atomicity_test.dart",
+        "line": 14,
+        "selector": "failed recovery identity write leaves memory and SQLite divergent",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "f2a571e4457d3f9cd7d936b54c27c69337b8a1de263bae7bace9ed3559bf9b7b"
       }
     }
   ]

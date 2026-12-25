@@ -102,3 +102,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,199 accepted and 1,229 open globally. M03 has 295 accepted and 341 open. All execution remains `NOT_RUN`.
 - W2 is now working from a branch that includes SYS-017 retry, AUX-077 active/expired code paths, and SYS-041 import concurrency. W1 has added AUX-021 cross-module effects and is exploring SYS-005 failure stages. W3 has extended AUX-011 durability and has reported the ACK persistence split as PARTIAL.
 - Continue independent review of new keys and update the blocker ledger when test seams or observable downstream state are absent. No tests/analyzer/build/app/CI have been run.
+
+## Active production checkpoint 7
+
+- Decision `architect-decisions-190.json` adds AUX-077 repeated expired-code cleanup observation after remount; the code and expiry remain absent on the second Settings > Sync view.
+- Status decision `architect-status-decisions-009.json` records SYS-005 recovery identity write failure and SYS-028 local backup metadata failure. SYS-005 changes MISSING to PARTIAL; SYS-028 remains PARTIAL. The former leaves memory updated while SQLite retains the old identity after an injected write abort; the latter leaves a valid ZIP artifact with failed completion metadata.
+- Current ledger: 2,200 accepted and 1,228 open globally. M03 has 296 accepted and 340 open; all tests remain `NOT_RUN`.
+- Workers have new candidate batches: W1 SYS-005 failure split; W2 AUX-023 UI reset flow; W3 SYS-028 backup artifact split. Continue independent review and keep authorization/failure gaps open where the witness demonstrates an actual defect.

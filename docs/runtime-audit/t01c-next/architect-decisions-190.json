@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-077.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "991570033536d971dc93f983b46752dc39910725",
+      "witness_revision": "991570033536d971dc93f983b46752dc39910725",
+      "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+      "line": 13,
+      "end_line": 80,
+      "selector": "AUX-077 expired Direct pairing code is cleared after fixture reopen",
+      "reason": "After the file-backed expiry cleanup removes both keys, the witness disposes and remounts Settings > Sync a second time and independently verifies the code and expiry remain absent. It certifies repeated cleanup observation after the same expired payload has been consumed; execution remains NOT_RUN."
+    }
+  ]
+}
