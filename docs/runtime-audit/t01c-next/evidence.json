@@ -47378,6 +47378,21 @@
       "line": 21,
       "end_line": 100,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "39508b64013459a0881d5a785101f5df604796d5",
+      "requirement_id": "MFG-007.invalid_boundary",
+      "witness_ref": "39508b64013459a0881d5a785101f5df604796d5",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "open order delete is idempotent and completed order is retained for audit",
+      "reason": "The test requests deletion for a missing order ID and independently verifies unchanged active SQLite order cardinality, unchanged cached IDs, and zero matching sync events. The source guard returns before mutation for absent/deleted IDs. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 944,
+      "end_line": 1082,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81198,6 +81213,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 21,
         "end_line": 100,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-007.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test requests deletion for a missing order ID and independently verifies unchanged active SQLite order cardinality, unchanged cached IDs, and zero matching sync events. The source guard returns before mutation for absent/deleted IDs. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "39508b64013459a0881d5a785101f5df604796d5",
+        "requirement_id": "MFG-007.invalid_boundary",
+        "witness_ref": "39508b64013459a0881d5a785101f5df604796d5",
+        "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+        "selector": "open order delete is idempotent and completed order is retained for audit",
+        "reason": "The test requests deletion for a missing order ID and independently verifies unchanged active SQLite order cardinality, unchanged cached IDs, and zero matching sync events. The source guard returns before mutation for absent/deleted IDs. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 944,
+        "end_line": 1082,
         "execution": "NOT_RUN"
       }
     }
