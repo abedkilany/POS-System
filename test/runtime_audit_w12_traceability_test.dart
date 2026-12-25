@@ -665,6 +665,9 @@ void main() {
       home: Scaffold(body: WarehouseTransferPage(store: restarted)),
     ));
     await tester.pumpAndSettle();
+    // AUD-T01C-W12-INV031-RESTART: the unsubmitted cart is intentionally
+    // page-local and must start empty after reopening the AppStore.
+    expect(find.byIcon(Icons.delete_outline), findsNothing);
     expect(find.textContaining('(0)'), findsOneWidget);
     expect(find.textContaining('Total: 0'), findsOneWidget);
     expect(await _matchingRows(
