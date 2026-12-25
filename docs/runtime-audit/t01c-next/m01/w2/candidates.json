@@ -54,5 +54,26 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
     "selector": "expense category editor rejects blank names and persists a valid rename",
     "reason": "After the UI rename completes, independently queries the SQLite settings table for expense_categories_master_v1, decodes the stored JSON, and asserts the new category name exists and the old name is absent. Source save is LocalDatabaseService.setString; no execution is claimed."
+  },
+  {
+    "requirement_id": "EXP-017.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+    "selector": "expense type editor rejects blank names and persists a valid rename",
+    "reason": "Selects the Office expense category, opens its type manager, submits whitespace for the English type name, and asserts the required validation message while the editor remains open. The category-edit action is not allowed to persist an empty name; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "EXP-017.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+    "selector": "expense type editor rejects blank names and persists a valid rename",
+    "reason": "Renames the existing Rent expense type through the expense dialog type-manager action and asserts the updated name in the owning UI. This is the indexed type edit path; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "EXP-017.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+    "selector": "expense type editor rejects blank names and persists a valid rename",
+    "reason": "After the type rename returns from the owner dialog, independently queries the SQLite settings row for expense_types_master_v1, decodes the stored Office type list, and asserts Rent W2 is present and Rent is absent. Static source shows the dialog saves through LocalDatabaseService.setString; execution remains NOT_RUN."
   }
 ]
