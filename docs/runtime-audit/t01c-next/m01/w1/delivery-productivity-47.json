@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "5ee54ff4be5ab3e4161aaf2f484e7d96432827e7",
+  "scope": "One current-ledger-filtered EXP-016 type-to-expense-form cross-module witness",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-016.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "line": 220
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-570",
+      "verification_logic": "Create a type under a category through the manager, then consume it in the expense form's type dropdown. The test explicitly asserts the created type appears as a selectable option in the receiving expense form.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
