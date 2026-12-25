@@ -1,4 +1,8 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/catalog_item.dart';
 import 'package:ventio/models/purchase_item.dart';
@@ -60,6 +64,36 @@ void main() {
         expect(updated.category, 'Audit Category Updated');
         expect(updated.brand, 'Audit Brand Updated');
         expect(updated.unit, 'Audit Unit Updated');
+        // AUD-T01C-M02-W2-PRD-007-CROSS: brand rename reaches the durable
+        // product owner and both domain events retain the propagated value.
+        final persistedProduct = await SqliteMigrationManager.database!.customSelect(
+          "SELECT brand FROM products WHERE id = ? AND deleted_at = ''",
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).getSingle();
+        expect(persistedProduct.data['brand'], 'Audit Brand Updated');
+        final brandAndProductEvents = await SqliteMigrationManager.database!.customSelect(
+          "SELECT entity_type, entity_id, operation, payload_json "
+          "FROM sync_events WHERE operation = 'update' "
+          "AND ((entity_type = 'brand' AND entity_id = ?) "
+          "OR (entity_type = 'product' AND entity_id = ?))",
+          variables: <Variable<Object>>[
+            Variable<String>(brand.id),
+            Variable<String>(product.id),
+          ],
+        ).get();
+        final brandEvent = brandAndProductEvents.singleWhere(
+          (row) => row.data['entity_type'] == 'brand',
+        );
+        final productEvent = brandAndProductEvents.singleWhere(
+          (row) => row.data['entity_type'] == 'product',
+        );
+        expect(brandEvent.data['operation'], 'update');
+        expect(productEvent.data['operation'], 'update');
+        expect(
+          (jsonDecode(productEvent.data['payload_json'] as String)
+              as Map<String, dynamic>)['brand'],
+          'Audit Brand Updated',
+        );
         expect(
           store.catalog.categories
               .singleWhere((item) => item.id == category.id)
