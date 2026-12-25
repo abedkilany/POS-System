@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,63 @@ import 'package:ventio/models/app_identity.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
+  testWidgets(
+    'M03 overlapping Direct legacy-link repairs preserve both requests',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(
+        tester,
+        role: DeviceRole.host,
+      );
+      final bothRequests = Completer<void>();
+      final bodies = <String>[];
+      final client = MockClient((request) async {
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/sync/devices/repair-host-links');
+        bodies.add(request.body);
+        if (bodies.length == 2) bothRequests.complete();
+        await bothRequests.future;
+        return http.Response(
+          '{"ok":true,"checked":1,"repaired":1}',
+          200,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      final service = DirectControlPlaneService(fixture.store, client: client);
+      const settings = VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'https://m03-direct.example.test',
+      );
+
+      final results = await Future.wait<DirectSyncResult>([
+        service.repairLegacyDirectDeviceLinks(
+          settings,
+          clientDeviceIds: const <String>{'m03-repair-client-a'},
+        ),
+        service.repairLegacyDirectDeviceLinks(
+          settings,
+          clientDeviceIds: const <String>{'m03-repair-client-b'},
+        ),
+      ]);
+
+      expect(results, everyElement(predicate<DirectSyncResult>((r) => r.ok)));
+      expect(bodies, hasLength(2));
+      final payloads = bodies
+          .map((body) => jsonDecode(body) as Map<String, dynamic>)
+          .toList(growable: false);
+      expect(
+        payloads
+            .map((body) => (body['clientDeviceIds'] as List<dynamic>).single)
+            .toSet(),
+        <String>{'m03-repair-client-a', 'm03-repair-client-b'},
+      );
+      expect(
+        payloads.map((body) => body['hostDeviceId']).toSet(),
+        <String>{fixture.store.sync.deviceId},
+      );
+      client.close();
+    },
+  );
+
   testWidgets(
     'M03 replayed Direct legacy-link repair sends the same client IDs',
     (tester) async {
