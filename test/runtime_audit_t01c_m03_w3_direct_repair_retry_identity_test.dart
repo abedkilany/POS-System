@@ -12,6 +12,49 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   testWidgets(
+    'M03 Host repairs selected legacy Direct device links',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(
+        tester,
+        role: DeviceRole.host,
+      );
+      var requests = 0;
+      final client = MockClient((request) async {
+        requests++;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/sync/devices/repair-host-links');
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        expect(body['storeId'], fixture.store.runtime.identity.storeId);
+        expect(body['branchId'], fixture.store.runtime.identity.branchId);
+        expect(body['hostDeviceId'], fixture.store.sync.deviceId);
+        expect(
+          body['clientDeviceIds'],
+          <String>['m03-selected-legacy-client'],
+        );
+        return http.Response(
+          '{"ok":true,"checked":2,"repaired":1}',
+          200,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      final service = DirectControlPlaneService(fixture.store, client: client);
+
+      final result = await service.repairLegacyDirectDeviceLinks(
+        const VpsControlPlaneSettings(
+          enabled: true,
+          apiBaseUrl: 'https://m03-direct.example.test',
+        ),
+        clientDeviceIds: const <String>{'m03-selected-legacy-client'},
+      );
+
+      expect(requests, 1);
+      expect(result.ok, isTrue);
+      expect(result.message, 'Direct device links checked: 2, repaired: 1.');
+      client.close();
+    },
+  );
+
+  testWidgets(
     'M03 failed Direct legacy-link repair leaves local SQLite unchanged',
     (tester) async {
       final fixture = await m03OpenWidgetFixture(
