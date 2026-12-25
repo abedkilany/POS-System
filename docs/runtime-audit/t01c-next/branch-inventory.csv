@@ -67,3 +67,6 @@ audit/t01c/next/architect-m02,4add3dee1011b54ee43c6ef0be36dd0fc9a6a44f,current-n
 audit/t01c/next/m02/w1,fd575ba75f1a6c6950d90ee3e7ad4fdc929e6c8c,current-next,M02-W1 continuation worker,remote head verified; SET-003 candidate
 audit/t01c/next/m02-w2,964a01a4065e25bf5bd662094f63b72840edb655,current-next,M02-W2 continuation worker,remote head verified; PRD-019 candidate
 audit/t01c/next/m02-w3,58a6ab62afd89e1a5fd8551be5bca6d07db1a32a,current-next,M02-W3 continuation worker,remote head verified; PRD-021 candidate
+audit/t01c/next/m02/w1,9d988e96e5c864532e2b51f95db4766d8b95a60a,current-next,M02-W1 continuation worker,remote verified; INV-031 stale-row seam review
+audit/t01c/next/m02-w2,202c23356b3d2c01b39dcf4f37be6aa105c8ab6c,current-next,M02-W2 continuation worker,remote verified; INV-027 concurrency candidate
+audit/t01c/next/m02-w3,da0d2d48544031a00d26fbef2e08f2690a93f090,current-next,M02-W3 continuation worker,remote verified; PRD-008 boundary candidate

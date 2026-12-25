@@ -12,9 +12,9 @@ Three workers are active in parallel on M02-only ownership. Dispatch requests sp
 
 | Worker | Latest published head | Latest reviewed output |
 | --- | --- | --- |
-| M02-W1 | `fd575ba75f1a6c6950d90ee3e7ad4fdc929e6c8c` on `audit/t01c/next/m02/w1` | SET-003 and SET-006 write-failure candidates, SET-020 map, BAR-004/005 permission boundaries; earlier INV/PRD/AUX batches. Candidates stay PARTIAL/NOT_RUN where a failure split or missing authorized action is unresolved. |
-| M02-W2 | `ad9490055a5c41d8d9c981504166622a3b096525` on `audit/t01c/next/m02-w2` | PRD-019 normal/calculation/physical snapshot evidence, MFG-012 physical output, PRD-020 invalid boundary, and INV-031 normal UI route and INV-027 CSV artifact mapping; INV-025 remains partial pending indexed print-route evidence. |
-| M02-W3 | `592e7b6cb8b6f9b35a770b2b80a4b5998ff4978f` on `audit/t01c/next/m02-w3` | MFG-008 linked reversal and PRD-021 durable supplier-price deletion candidates; MFG-008 was independently reviewed and accepted. PRD-012 failure candidate remains open because it demonstrates a cache/durable split. |
+| M02-W1 | `9d988e96e5c864532e2b51f95db4766d8b95a60a` on `audit/t01c/next/m02/w1` | SET-003 and SET-006 write-failure candidates, SET-020 map, BAR-004/005 permission boundaries, and cross-lane INV-031 stale-row review. The INV-031 stale callback is a concrete seam but remains BLOCKED because duplicate-activation semantics lack owner approval. |
+| M02-W2 | `202c23356b3d2c01b39dcf4f37be6aa105c8ab6c` on `audit/t01c/next/m02-w2` | PRD-019 normal/calculation/physical snapshot evidence, MFG-012 physical output, PRD-020 invalid boundary, and INV-031 normal UI route, INV-027 CSV artifact mapping plus mocked-picker concurrency, and PRD-008 normalized duplicate boundary; INV-025 remains partial pending indexed print-route evidence. |
+| M02-W3 | `da0d2d48544031a00d26fbef2e08f2690a93f090` on `audit/t01c/next/m02-w3` | MFG-008 linked reversal and PRD-021 durable supplier-price deletion candidates; MFG-008 was independently reviewed and accepted. PRD-012 failure candidate remains open because it demonstrates a cache/durable split. |
 
 Workers were dispatched with requested `gpt-6-luna` / `high`; no independent runtime receipt was exposed. The architect runtime model/effort also cannot be queried independently. Worker files and all accepted evidence remain `NOT_RUN`; no tests, analyzer, build, app, or Actions were run.
 
@@ -24,12 +24,12 @@ All three workers are still being assigned M02-only follow-up batches. Requested
 
 ## Open technical blockers
 
-The 18 `BLOCKED` items are not test-supply gaps; they need a contract, reachable boundary, or application behavior outside this test-only scope:
+The 18 `BLOCKED` items need a contract, reachable boundary, or application behavior outside this test-only scope:
 
 - `SET-001/002/003/004/005/006/007/008/020/022.retry_idempotency`: profile replay has no request identity and no approved rule for timestamps, versions, and duplicate sync events.
 - `SEC-004.retry_idempotency`: user creation has no stable replay identity; repeating explicit-ID/password creation recomputes salted credentials and produces fresh sync/audit mutations.
 - `INV-006.retry_idempotency`: waste requests mint a new time-derived operation ID; a retry cannot be distinguished from a second intentional waste without an identity contract.
-- `INV-031.invalid_boundary`: the public removal action binds a rendered row rather than exposing the indexed numerical boundary; specify a reachable stale-row case or authoritative applicability.
+- `INV-031.invalid_boundary`: the rendered remove callback captures an index; invoking the stale callback twice before rebuild can remove a second row or throw. A widget seam exists, but the expected duplicate-activation outcome lacks owner approval. See `m02/cross-lane/INV-031-invalid-boundary-review.json` and `warehouse_transfer_page.dart:620-624`.
 - `MFG-001.retry_idempotency`, `MFG-005.retry_idempotency`: identical valid create payloads can be separate intentional operations; request identity/dispatch semantics are unresolved.
 - `MFG-006.failure_atomicity`: live order projection and in-memory queue mutate before durable update; rollback requires application/owner behavior beyond the permitted test-only changes. Source: `lib/data/app_store_manufacturing_order_lifecycle.dart:61-86`.
 - `AUX-064.sync`: the normative sync representation for inventory classification reclassification (snapshot, delta, or other operation) is unspecified.
@@ -40,9 +40,9 @@ Other `PARTIAL` and `MISSING` items remain open because the current record lacks
 ## Branches and verification
 
 - Architect branch: `audit/t01c/next/architect-m02`; latest decisions are 171–192; the current local checkpoint is maintained on this branch.
-- M02-W1: `audit/t01c/next/m02/w1` at `fd575ba75f1a6c6950d90ee3e7ad4fdc929e6c8c`.
-- M02-W2: `audit/t01c/next/m02-w2` at `ad9490055a5c41d8d9c981504166622a3b096525`.
-- M02-W3: `audit/t01c/next/m02-w3` at `592e7b6cb8b6f9b35a770b2b80a4b5998ff4978f`.
+- M02-W1: `audit/t01c/next/m02/w1` at `9d988e96e5c864532e2b51f95db4766d8b95a60a`.
+- M02-W2: `audit/t01c/next/m02-w2` at `202c23356b3d2c01b39dcf4f37be6aa105c8ab6c`.
+- M02-W3: `audit/t01c/next/m02-w3` at `da0d2d48544031a00d26fbef2e08f2690a93f090`.
 
 No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,208 statically accepted, 1,220 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
 
