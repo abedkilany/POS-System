@@ -554,3 +554,6 @@ Counts remain M02 436 accepted / 208 open, repository 2,231 accepted / 1,197 ope
 
 
 W2 documented `SEC-009.failure_atomicity`: an injected role-delete failure leaves the cached role absent while its SQLite row remains, and the durable pending-delete row count remains zero; the staged in-memory sync intent is not inspected, so this remains MISSING/NOT_RUN. Latest local W2 head: `b28557ac61cac58f6c15ba0a4d9ec36db43f8761`. Counts unchanged. GitHub auth is still invalid; no push attempted.
+
+
+W2 documented `SEC-014.permissions`: the suspended-client resume-status action has no role/permission predicate, and the sync handler only checks client identity before using the concrete engine. The actor policy is unresolved; it remains MISSING/NOT_RUN. Latest local W2 head: `7f2bcd7c0c5133fb04562f01bcdb2785ce40ea58`. Counts unchanged; GitHub auth is still unavailable.
