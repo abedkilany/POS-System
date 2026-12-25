@@ -131,5 +131,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
     "selector": "removing a quotation draft item recalculates the displayed total",
     "reason": "Reads sale_quotations count directly from SQLite before and after the owner draft UI removes its unsaved item and asserts unchanged durable cardinality. The in-memory quotation list is also unchanged. This independently observes that the draft-only removal does not create or alter a persisted quotation; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-011.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "shift report PDF summary and detail outputs follow requested mode",
+    "reason": "The existing fixture creates a closed shift and two cash movements, calls CashShiftReportPdfService.buildShiftPdf for both summary and detail modes, and asserts each result has a PDF header and the detail artifact is larger. This supports the successful report-generation path only; it does not certify rendered field values or platform printing."
   }
 ]
