@@ -750,6 +750,72 @@ void main() {
       rememberLogin: false,
     );
 
+    // AUD-T01C-W12-INV016-FAILURE_ATOMICITY: abort the final audit insert,
+    // after reversal writes have entered the enclosing SQLite transaction.
+    final db = SqliteMigrationManager.database!;
+    final syncCountBeforeFailure = await _countRows(
+      'sync_events',
+      "entity_type = 'inventory_count' AND entity_id = ?",
+      <Variable<Object>>[Variable<String>(empty.id)],
+    );
+    await db.customStatement('''
+      CREATE TRIGGER w12_reject_count_reversal_audit
+      BEFORE INSERT ON accounting_audit_log
+      WHEN NEW.action = 'reverse_inventory_count'
+        AND NEW.entity_id = '${empty.id}'
+      BEGIN
+        SELECT RAISE(ABORT, 'injected W12 count reversal audit failure');
+      END
+    ''');
+    try {
+      await expectLater(
+        store.inventory.reverseInventoryCount(
+          empty.id,
+          reason: 'failure atomicity injection',
+        ),
+        throwsA(anything),
+      );
+      expect(
+        store.inventory.inventoryCountSessions
+            .singleWhere((session) => session.id == empty.id)
+            .status,
+        'approved',
+      );
+      final persistedCount = (await BusinessSqliteStore.readInventoryCounts(db))
+          .singleWhere((session) => session.id == empty.id);
+      expect(persistedCount.status, 'approved');
+      expect(persistedCount.reversalJournalEntryId, isEmpty);
+      expect(await _warehouseQuantity(store, 'w12-reverse-product', warehouse.id), 5);
+      expect(
+        await _countRows(
+          'stock_movements',
+          "reference_id = ? AND reversal_of_movement_id <> '' AND deleted_at = ''",
+          <Variable<Object>>[Variable<String>(empty.id)],
+        ),
+        0,
+      );
+      expect(
+        await _countRows(
+          'sync_events',
+          "entity_type = 'inventory_count' AND entity_id = ?",
+          <Variable<Object>>[Variable<String>(empty.id)],
+        ),
+        syncCountBeforeFailure,
+      );
+      expect(
+        await _countRows(
+          'accounting_audit_log',
+          "action = 'reverse_inventory_count' AND entity_id = ?",
+          <Variable<Object>>[Variable<String>(empty.id)],
+        ),
+        0,
+      );
+    } finally {
+      await db.customStatement(
+        'DROP TRIGGER IF EXISTS w12_reject_count_reversal_audit',
+      );
+    }
+
     final concurrentReversals = await Future.wait<bool>(<Future<bool>>[
       _completes(store.inventory.reverseInventoryCount(
         empty.id,
