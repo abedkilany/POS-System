@@ -51,6 +51,9 @@ void main() {
   // AUD-T01C-M01-W3-EXP015-NORMAL
   // AUD-T01C-M01-W3-EXP015-INVALID_BOUNDARY
   // AUD-T01C-M01-W3-EXP015-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-EXP012-NORMAL
+  // AUD-T01C-M01-W3-EXP012-INVALID_BOUNDARY
+  // AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES
   testWidgets(
     'category manager deletes unused entries and archives a category referenced by a saved expense',
     (tester) async {
@@ -81,6 +84,18 @@ void main() {
       await tester.tap(find.byTooltip(tr.text('manage_expense_categories')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
+      await tester.tap(find.text(tr.text('add')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('required')), findsOneWidget);
+      final nameFields = find.byType(TextFormField);
+      await tester.enterText(nameFields.first, 'W3 Audit Category');
+      await tester.enterText(nameFields.last, 'فئة الاختبار');
+      await tester.tap(find.text(tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('W3 Audit Category'), findsOneWidget);
+
       Future<void> deleteCategoryByEnglishName(String name) async {
         final categoryRow = find.ancestor(
           of: find.text(name),
@@ -110,6 +125,10 @@ void main() {
           .map((item) => Map<String, dynamic>.from(item))
           .toList(growable: false);
       expect(stored.any((item) => item['en'] == 'Other'), isFalse);
+      expect(
+        stored.any((item) => item['en'] == 'W3 Audit Category'),
+        isTrue,
+      );
       expect(
         stored.singleWhere((item) => item['en'] == 'Office')['archived'],
         isTrue,
