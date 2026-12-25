@@ -509,6 +509,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_concurrency_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-020-C-01 concurrent supplier cost edits expose stale history postimage",
       "reason": "Two overlapping updates start from the same caller snapshot; the candidate checks final cache and SQLite coherence, row version, one retained latest history step, and two durable update events. This exposes the stale history input boundary and is not a safety claim; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-020.invalid_boundary",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier product price rejects missing references and negative costs",
+      "reason": "The candidate brackets both rejected public-owner calls with direct sync_events/pending_sync_changes counts and queries the exact typed table for rejected IDs. It asserts validation occurs without row or outbox side effects; status remains PARTIAL/NOT_RUN pending independent review."
     }
   ]
 }
