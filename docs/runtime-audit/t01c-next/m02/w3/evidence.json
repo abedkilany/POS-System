@@ -1115,6 +1115,19 @@
         "lib/features/purchases/purchases_page_dialog_actions_02.dart:176-258",
         "lib/core/services/barcode_feedback_service.dart:38-105"
       ]
+    },
+    {
+      "requirement_id": "SEC-012.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The existing owner-password UI test covers successful remote password change, local owner credential persistence, and restart. It does not inject a local write failure after the remote service returns ok. The source has no cross-boundary transaction: changePassword returns the remote result first; the UI then calls applyStoreOwnerCredentials and only afterward caches the online result. The local method assigns the updated owner into _users before awaiting _saveRolesAndUsers, and this path has no rollback branch around that await. A local persistence failure can therefore expose remote/local/cache divergence or in-memory/durable divergence. Keep the axis open for a deterministic injected SQLite failure witness that checks remote request count, local memory, durable user hash, and cache state.",
+      "source_references": [
+        "lib/features/account/store_account_dashboard_page.dart:90-128",
+        "lib/core/services/account_auth_service.dart:487-510",
+        "lib/core/services/account_auth_service.dart:705-735",
+        "lib/data/app_store_identity_users_credentials_persistence.dart:4-59",
+        "test/runtime_audit_w16_security_accounts_test.dart:1115-1220"
+      ]
     }
   ],
   "candidates": [
