@@ -117,3 +117,8 @@ Decision 210 accepted `INV-030.reversal` for local, unposted transfer-draft inve
 W3 added `SEC-001.normal` for first-admin setup, durable owner/identity state, and fresh SQLite/AppStore reopen; it remains PARTIAL/NOT_RUN pending independent review. W2 added `INV-031.cross_module`: the rendered transfer draft reads catalog availability and adds a local line, while direct SQL confirms the pre-submit order/stock boundary; it remains PARTIAL/NOT_RUN pending review. W1 is assigned independent reviews for W2's `INV-031.permissions` and `INV-031.cross_module` candidates. Counts remain M02 431 accepted / 213 open and repository 2,226 accepted / 1,202 open.
 
 Latest worker heads verified: W1 `bff8e45aec4c52e134e859a9771690137850fb4f`, W2 `4b517cddb21fe5af6cdec6452281f4ed630ff154`, W3 `f9ffbcaa1587bd7b4f0da3bea8e297b4b417310c`.
+
+
+## M02 continuation — 2026-12-25 17:56 UTC
+
+W3 added `SEC-001.cross_module` for the first-bootstrap path spanning runtime Host identity and local owner/user credential state, with durable observations before and after reopen. It remains PARTIAL/NOT_RUN pending review and does not claim sync or failure atomicity. Latest W3 remote head verified: `8fb31277856e45a5ce6858f735a402c4d83494c4`. Counts remain 431 accepted / 213 open in M02 and 2,226 accepted / 1,202 open repository-wide.
