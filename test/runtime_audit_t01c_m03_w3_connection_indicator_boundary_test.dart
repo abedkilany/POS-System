@@ -43,6 +43,14 @@ void main() {
         ),
         findsOneWidget,
       );
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          '${tr.text('connection_lan')}: ${tr.text('connection_state_disabled')}',
+        ),
+        findsOneWidget,
+      );
       final persistedSettings = await fixture.database.customSelect(
         'SELECT value FROM local_key_values WHERE key = ?',
         variables: const <Variable<Object>>[
