@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-008-invalid-confirmation-01",
+  "worker": "M03-W2",
+  "source_architect_head": "1a23844d528838fa068273cf3e91a57c2129caa5",
+  "execution": "NOT_RUN",
+  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "requirements": [
+    {
+      "requirement_id": "SYS-008.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_invalid_confirmation_test.dart",
+        "selector": "M03 local factory reset rejects an incorrect confirmation word",
+        "line": 14
+      },
+      "source_reference": "lib/features/settings/settings_page_data_actions.dart#L20-L22; lib/features/settings/settings_page_backup.dart#L437-L517",
+      "verification_logic": "Calls the actual SettingsBackupActions.clearLocalData flow with a client fixture. Enters `CONFIRMX` instead of the required `CONFIRM`, verifies clear-this-device remains disabled and the flow remains on the same confirmation dialog, then cancels. Independently verifies unchanged device identity, active user, sentinel SQLite setting, and no factory_reset_started audit row.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
