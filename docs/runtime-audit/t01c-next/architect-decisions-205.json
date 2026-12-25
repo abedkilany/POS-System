@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-012.failure_atomicity",
+      "manager": "M03",
+      "manager_head": "1c66afe3a4c0ebd709d121db8d3712a9f443cef9",
+      "witness_revision": "1c66afe3a4c0ebd709d121db8d3712a9f443cef9",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_failure_test.dart",
+      "line": 11,
+      "end_line": 41,
+      "selector": "invalid backup root leaves no artifact or success checkpoint",
+      "reason": "The service is given a regular file where its output directory should be. The call throws FileSystemException, the blocker content remains unchanged, no Daily artifact directory appears, and lastSuccessAt remains unchanged. Source review shows directory creation fails before archive write and checkpoint persistence. It certifies this deterministic early backup failure boundary; execution remains NOT_RUN."
+    }
+  ]
+}

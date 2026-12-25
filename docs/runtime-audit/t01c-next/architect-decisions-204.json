@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-012.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "793f494227a6c560a2361bdf1f502f3bd2b69713",
+      "witness_revision": "793f494227a6c560a2361bdf1f502f3bd2b69713",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_retry_test.dart",
+      "line": 11,
+      "end_line": 38,
+      "selector": "due local backup replay reuses today\u2019s daily artifact",
+      "reason": "The witness creates today\u2019s daily automatic backup artifact, captures the success timestamp, then replays runDueBackup. It verifies the directory still contains one artifact and the stored success timestamp is unchanged. It certifies scheduler replay idempotency for the same daily slot; execution remains NOT_RUN."
+    }
+  ]
+}

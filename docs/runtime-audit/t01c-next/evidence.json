@@ -48548,6 +48548,81 @@
       "line": 23,
       "end_line": 57,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "requirement_id": "AUX-009.normal",
+      "witness_ref": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "selector": "M03 admin subscriber list fetch decodes the selected endpoint response",
+      "reason": "The AccountAuthService witness performs the expected admin subscribers GET with a trimmed Bearer token, then decodes controlled summary/account/store/device fields from the response. It certifies the bounded successful service read and decode path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 60,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "requirement_id": "AUX-009.invalid_boundary",
+      "witness_ref": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "selector": "M03 admin subscriber list rejects a blank token before HTTP",
+      "reason": "The service receives a whitespace-only admin token, returns the defined sign-in error, and the injected HTTP client observes zero requests. It certifies the invalid authentication-input boundary before transport; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 61,
+      "end_line": 78,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "requirement_id": "AUX-009.concurrency",
+      "witness_ref": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "selector": "M03 overlapping admin subscriber list reads retain both responses",
+      "reason": "Two list GETs are held until both reach a gated MockClient, then receive distinct response ordinals. Both service results preserve their own summary values, certifying overlapping read behavior at the AccountAuthService boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 79,
+      "end_line": 113,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "793f494227a6c560a2361bdf1f502f3bd2b69713",
+      "requirement_id": "AUX-012.retry_idempotency",
+      "witness_ref": "793f494227a6c560a2361bdf1f502f3bd2b69713",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_retry_test.dart",
+      "selector": "due local backup replay reuses today’s daily artifact",
+      "reason": "The witness creates today’s daily automatic backup artifact, captures the success timestamp, then replays runDueBackup. It verifies the directory still contains one artifact and the stored success timestamp is unchanged. It certifies scheduler replay idempotency for the same daily slot; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 38,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "1c66afe3a4c0ebd709d121db8d3712a9f443cef9",
+      "requirement_id": "AUX-012.failure_atomicity",
+      "witness_ref": "1c66afe3a4c0ebd709d121db8d3712a9f443cef9",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_failure_test.dart",
+      "selector": "invalid backup root leaves no artifact or success checkpoint",
+      "reason": "The service is given a regular file where its output directory should be. The call throws FileSystemException, the blocker content remains unchanged, no Daily artifact directory appears, and lastSuccessAt remains unchanged. Source review shows directory creation fails before archive write and checkpoint persistence. It certifies this deterministic early backup failure boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 41,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83660,6 +83735,101 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 23,
         "end_line": 57,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-009.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The AccountAuthService witness performs the expected admin subscribers GET with a trimmed Bearer token, then decodes controlled summary/account/store/device fields from the response. It certifies the bounded successful service read and decode path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+        "requirement_id": "AUX-009.normal",
+        "witness_ref": "f4e20c015a27be9a1d683ce3825b094412eae933",
+        "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+        "selector": "M03 admin subscriber list fetch decodes the selected endpoint response",
+        "reason": "The AccountAuthService witness performs the expected admin subscribers GET with a trimmed Bearer token, then decodes controlled summary/account/store/device fields from the response. It certifies the bounded successful service read and decode path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 60,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-009.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The service receives a whitespace-only admin token, returns the defined sign-in error, and the injected HTTP client observes zero requests. It certifies the invalid authentication-input boundary before transport; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+        "requirement_id": "AUX-009.invalid_boundary",
+        "witness_ref": "f4e20c015a27be9a1d683ce3825b094412eae933",
+        "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+        "selector": "M03 admin subscriber list rejects a blank token before HTTP",
+        "reason": "The service receives a whitespace-only admin token, returns the defined sign-in error, and the injected HTTP client observes zero requests. It certifies the invalid authentication-input boundary before transport; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 61,
+        "end_line": 78,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-009.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two list GETs are held until both reach a gated MockClient, then receive distinct response ordinals. Both service results preserve their own summary values, certifying overlapping read behavior at the AccountAuthService boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+        "requirement_id": "AUX-009.concurrency",
+        "witness_ref": "f4e20c015a27be9a1d683ce3825b094412eae933",
+        "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+        "selector": "M03 overlapping admin subscriber list reads retain both responses",
+        "reason": "Two list GETs are held until both reach a gated MockClient, then receive distinct response ordinals. Both service results preserve their own summary values, certifying overlapping read behavior at the AccountAuthService boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 79,
+        "end_line": 113,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-012.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates today’s daily automatic backup artifact, captures the success timestamp, then replays runDueBackup. It verifies the directory still contains one artifact and the stored success timestamp is unchanged. It certifies scheduler replay idempotency for the same daily slot; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "793f494227a6c560a2361bdf1f502f3bd2b69713",
+        "requirement_id": "AUX-012.retry_idempotency",
+        "witness_ref": "793f494227a6c560a2361bdf1f502f3bd2b69713",
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_retry_test.dart",
+        "selector": "due local backup replay reuses today’s daily artifact",
+        "reason": "The witness creates today’s daily automatic backup artifact, captures the success timestamp, then replays runDueBackup. It verifies the directory still contains one artifact and the stored success timestamp is unchanged. It certifies scheduler replay idempotency for the same daily slot; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 38,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-012.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The service is given a regular file where its output directory should be. The call throws FileSystemException, the blocker content remains unchanged, no Daily artifact directory appears, and lastSuccessAt remains unchanged. Source review shows directory creation fails before archive write and checkpoint persistence. It certifies this deterministic early backup failure boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1c66afe3a4c0ebd709d121db8d3712a9f443cef9",
+        "requirement_id": "AUX-012.failure_atomicity",
+        "witness_ref": "1c66afe3a4c0ebd709d121db8d3712a9f443cef9",
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_failure_test.dart",
+        "selector": "invalid backup root leaves no artifact or success checkpoint",
+        "reason": "The service is given a regular file where its output directory should be. The call throws FileSystemException, the blocker content remains unchanged, no Daily artifact directory appears, and lastSuccessAt remains unchanged. Source review shows directory creation fails before archive write and checkpoint persistence. It certifies this deterministic early backup failure boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 41,
         "execution": "NOT_RUN"
       }
     }

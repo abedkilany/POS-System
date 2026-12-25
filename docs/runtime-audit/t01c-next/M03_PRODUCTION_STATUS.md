@@ -154,3 +154,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Latest ledger at this point: 2,222 accepted and 1,206 open globally; M03 has 318 accepted and 318 open (235 missing, 71 partial, 12 blocked). Every test remains `NOT_RUN`.
 - After credit renewal, all three workers resumed on their existing separate branches. Latest reported heads are W1 `bad5468976b3fa18044997adc88f2c30ea11e722`, W2 `0ee3351f65d56ed85d2f0978f8a371d76f33fdd7`, W3 `657e2ed11283a2456e916464c42169d6d2ba66ee`; refresh these before the next checkpoint.
 - No tests, analyzer, build, app, or CI were run. Production changes remain test-only and `[skip ci]`; no M01/M02 work was merged into M03.
+
+## Active production checkpoint 14
+
+- Decision `architect-decisions-203.json` adds AUX-009 normal/invalid/concurrent service-boundary witnesses; decision `architect-decisions-204.json` adds AUX-012 automatic backup replay; decision `architect-decisions-205.json` adds the invalid output-root failure-preservation witness.
+- Latest ledger: 2,227 accepted and 1,201 open globally. M03 has 323 accepted and 313 open. Tests remain `NOT_RUN`.
+- W1 continued through AUX-012 retry/failure; W2 is looking at SYS-021 and feasible Direct/update axes; W3 has been restarted after saving its AUX-009 blockers and continues on a distinct M03 key. Current fetched heads follow.
+- No test/analyzer/build/app/CI was run. Worker configuration stays gpt-6-luna/high by dispatch and confirmation; architect runtime itself is not inspectable.

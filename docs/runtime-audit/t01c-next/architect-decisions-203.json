@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-009.normal",
+      "manager": "M03",
+      "manager_head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "witness_revision": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "line": 10,
+      "end_line": 60,
+      "selector": "M03 admin subscriber list fetch decodes the selected endpoint response",
+      "reason": "The AccountAuthService witness performs the expected admin subscribers GET with a trimmed Bearer token, then decodes controlled summary/account/store/device fields from the response. It certifies the bounded successful service read and decode path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-009.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "witness_revision": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "line": 61,
+      "end_line": 78,
+      "selector": "M03 admin subscriber list rejects a blank token before HTTP",
+      "reason": "The service receives a whitespace-only admin token, returns the defined sign-in error, and the injected HTTP client observes zero requests. It certifies the invalid authentication-input boundary before transport; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-009.concurrency",
+      "manager": "M03",
+      "manager_head": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "witness_revision": "f4e20c015a27be9a1d683ce3825b094412eae933",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "line": 79,
+      "end_line": 113,
+      "selector": "M03 overlapping admin subscriber list reads retain both responses",
+      "reason": "Two list GETs are held until both reach a gated MockClient, then receive distinct response ordinals. Both service results preserve their own summary values, certifying overlapping read behavior at the AccountAuthService boundary; execution remains NOT_RUN."
+    }
+  ]
+}
