@@ -48,3 +48,29 @@ void main() {
         reason: 'Cleanup writes sync state only; the business key remains stale.');
   });
 }
+
+  test('AUX-004 overlapping cleanup calls remove a tombstone once', () async {
+    final fixture = await M03Fixture.open();
+    const expiredId = 'm03-concurrent-expired-tombstone';
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: expiredId,
+        name: expiredId,
+        code: expiredId,
+        price: 12,
+        cost: 5,
+        stock: 0,
+        category: 'M03',
+        deletedAt: DateTime.now().subtract(const Duration(days: 31)),
+      ),
+    );
+    await fixture.store.sync.markAllChangesSynced();
+
+    final results = await Future.wait(<Future<int>>[
+      fixture.store.sync.cleanupSoftDeletedRecords(),
+      fixture.store.sync.cleanupSoftDeletedRecords(),
+    ]);
+    expect(results.reduce((total, removed) => total + removed), 1);
+    expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
+        isNot(contains(expiredId)));
+  });
