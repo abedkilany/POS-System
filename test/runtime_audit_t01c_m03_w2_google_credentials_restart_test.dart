@@ -39,7 +39,91 @@ class _CredentialsPicker extends FilePicker {
   }
 }
 
+
+class _DelayedCredentialsPicker extends FilePicker {
+  final requests = <Completer<FilePickerResult?>>[
+    Completer<FilePickerResult?>(),
+    Completer<FilePickerResult?>(),
+  ];
+  var requestCount = 0;
+
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    bool allowCompression = true,
+    int compressionQuality = 30,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+  }) {
+    final index = requestCount++;
+    return requests[index].future;
+  }
+}
+
 void main() {
+  testWidgets(
+    'SYS-041 overlapping Google credential imports remain separate actions',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      final originalPicker = FilePicker.platform;
+      final picker = _DelayedCredentialsPicker();
+      FilePicker.platform = picker;
+      addTearDown(() => FilePicker.platform = originalPicker);
+      await tester.pumpWidget(m03App(SettingsPage(
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+        store: fixture.store,
+      )));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('settings_backups')));
+      await tester.pumpAndSettle();
+      final driveHeader = find.text(tr.text('google_drive_backup'));
+      await tester.ensureVisible(driveHeader);
+      await tester.tap(driveHeader);
+      await tester.pumpAndSettle();
+      for (var tap = 0; tap < 5; tap += 1) {
+        await tester.longPress(driveHeader);
+        await tester.pumpAndSettle();
+      }
+      final importButton = find.widgetWithText(
+        OutlinedButton,
+        tr.text('import_google_credentials_file'),
+      );
+      await tester.tap(importButton);
+      await tester.pump();
+      await tester.tap(importButton);
+      await tester.pump();
+      expect(picker.requestCount, 2);
+
+      const contents =
+          '{"installed":{"client_id":"m03-concurrent-id.apps.googleusercontent.com",'
+          '"client_secret":"m03-concurrent-secret"}}';
+      final result = FilePickerResult(<PlatformFile>[
+        PlatformFile(
+          name: 'm03-concurrent-client.json',
+          size: utf8.encode(contents).length,
+          bytes: Uint8List.fromList(utf8.encode(contents)),
+        ),
+      ]);
+      picker.requests[0].complete(result);
+      picker.requests[1].complete(result);
+      await tester.pumpAndSettle();
+      final saved = await GoogleDriveBackupService.loadSettings();
+      expect(saved.clientId, 'm03-concurrent-id.apps.googleusercontent.com');
+      expect(saved.clientSecret, 'm03-concurrent-secret');
+    },
+  );
+
   testWidgets(
     'SYS-041 backup-export-only actor can import Google credentials',
     (tester) async {
