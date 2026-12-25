@@ -1,10 +1,31 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+Future<Map<String, List<Map<String, Object?>>>> _localRows(
+  M03Fixture fixture,
+) async {
+  final result = <String, List<Map<String, Object?>>{};
+  for (final table in <String>['settings', 'local_key_values']) {
+    final rows = await fixture.database
+        .customSelect('SELECT key, value FROM $table ORDER BY key')
+        .get();
+    result[table] = rows
+        .map((row) => <String, Object?>{
+              'key': row.read<String>('key'),
+              'value': row.read<String>('value'),
+            })
+        .toList(growable: false);
+  }
+  return result;
+}
 
 void main() {
   test('M03 admin subscriber list fetch decodes the selected endpoint response',
@@ -111,4 +132,54 @@ void main() {
     );
     client.close();
   });
+
+  testWidgets(
+    'M03 subscriber list HTTP read leaves local SQLite settings unchanged',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      final before = await _localRows(fixture);
+      var requests = 0;
+      final client = MockClient((request) async {
+        requests++;
+        expect(request.method, 'GET');
+        expect(request.url.path, '/api/admin/subscribers');
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': true,
+            'summary': <String, Object?>{'total': 1},
+            'subscribers': <Object?>[
+              <String, Object?>{
+                'account_id': 'm03-read-only-account',
+                'store_id': 'm03-read-only-store',
+                'subscription_id': 'm03-read-only-subscription',
+                'username': 'm03-read-only-user',
+                'full_name': 'M03 Read Only User',
+                'store_slug': 'm03-read-only-store',
+                'store_name': 'M03 Read Only Store',
+                'plan': 'standard',
+                'subscription_status': 'active',
+                'account_status': 'active',
+                'devices_limit': 2,
+                'device_count': 1,
+                'direct_sync_enabled': false,
+              },
+            ],
+          }),
+          200,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      final service = AccountAuthService(client: client);
+      addTearDown(client.close);
+
+      final result = await service.fetchAdminSubscribers(
+        adminToken: 'm03-read-only-token',
+      );
+
+      expect(requests, 1);
+      expect(result.ok, isTrue);
+      expect(result.subscribers.single.accountId, 'm03-read-only-account');
+      expect(await _localRows(fixture), before);
+    },
+  );
 }
