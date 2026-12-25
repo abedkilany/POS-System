@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
@@ -294,6 +295,43 @@ void main() {
             ),
         isTrue,
       );
+
+      final originalDatabase = SqliteMigrationManager.database!;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedStore = await tester.runAsync(() async {
+        await support.shutdownPhase5SqliteStoreForTesting();
+        final foundation =
+            await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+        expect(foundation.sqliteFoundationReady, isTrue);
+        final reopenedDatabase = SqliteMigrationManager.database!;
+        expect(identical(reopenedDatabase, originalDatabase), isFalse);
+        await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+        await LocalDatabaseService.initialize();
+        final reopened = AppStore();
+        addTearDown(() async {
+          await reopened.runtime.prepareForShutdown();
+          reopened.dispose();
+        });
+        await reopened.runtime.initialize();
+        await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
+        return reopened;
+      });
+      await tester.pumpWidget(
+        _wrapExpensesPage(ExpensesPage(store: reopenedStore!)),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('add_expense')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedCategoryField = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration?.labelText == tr.text('expense_category'),
+      );
+      expect(reopenedCategoryField, findsOneWidget);
+      await tester.tap(reopenedCategoryField);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('M01 W1 Audit Category'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
