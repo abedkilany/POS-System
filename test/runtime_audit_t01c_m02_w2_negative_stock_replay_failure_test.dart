@@ -35,6 +35,13 @@ void main() {
       final persisted =
           jsonDecode(row.read<String>('value')) as Map<String, dynamic>;
       expect(persisted['allowNegativeStock'], desired.allowNegativeStock);
+      final mirrorRow = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      expect(
+        jsonDecode(mirrorRow.read<String>('value')),
+        persisted,
+      );
       final eventsAfter = await db.customSelect(
         "SELECT COUNT(*) AS n FROM sync_events "
         "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
@@ -42,7 +49,7 @@ void main() {
       ).getSingle();
       expect(eventsAfter.read<int>('n') - eventsBefore.read<int>('n'), 2);
       final events = await db.customSelect(
-        "SELECT payload_json FROM sync_events "
+        "SELECT id, payload_json, is_synced FROM sync_events "
         "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
         "AND operation = 'update' ORDER BY sequence DESC LIMIT 2",
       ).get();
@@ -51,7 +58,20 @@ void main() {
         final payload = jsonDecode(event.read<String>('payload_json'))
             as Map<String, dynamic>;
         expect(payload['allowNegativeStock'], desired.allowNegativeStock);
+        final eventId = event.read<String>('id');
+        final pendingRows = await db.customSelect(
+          'SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = ?',
+          variables: <Variable<Object>>[Variable<String>(eventId)],
+        ).getSingle();
+        final queueRows = await db.customSelect(
+          'SELECT COUNT(*) AS n FROM sync_queue WHERE change_id = ?',
+          variables: <Variable<Object>>[Variable<String>(eventId)],
+        ).getSingle();
+        final expectedPending = event.read<int>('is_synced') == 0 ? 1 : 0;
+        expect(pendingRows.read<int>('n'), expectedPending);
+        expect(queueRows.read<int>('n'), expectedPending);
       }
+      expect(events.map((event) => event.read<String>('id')).toSet(), hasLength(2));
     },
   );
 
