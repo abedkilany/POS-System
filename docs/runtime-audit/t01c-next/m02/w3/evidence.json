@@ -1312,6 +1312,19 @@
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:291-304",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-122.md"
       ]
+    },
+    {
+      "requirement_id": "SEC-014.normal",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports the missing successful-resume witness. The LoginGate action awaits UnifiedSyncFactory.activeEngine(store).syncNow() and only shows resumed when the transport result is ok and the local suspension projection clears. activeEngine chooses concrete LAN/Direct implementations from runtime identity; directEngine\u2019s optional settings/client parameters are not forwarded into the cached DirectSyncTransportAdapter, and UnifiedSyncEngine simply delegates syncNow to its adapter. No controlled fake response seam is exposed to drive the UI action to success without live transport. Keep MISSING until a deterministic response seam or controlled transport fixture proves the successful resume postcondition. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/security/login_gate_page_methods_01.dart:67-92",
+        "lib/core/sync_unified/unified_auto_sync_controller.dart:83-132",
+        "lib/core/sync_unified/unified_sync_engine.dart:13-16,64-67",
+        "lib/core/sync_unified/direct_sync_transport_adapter.dart:19-30",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-123.md"
+      ]
     }
   ],
   "candidates": [
