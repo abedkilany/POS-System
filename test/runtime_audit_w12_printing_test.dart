@@ -99,8 +99,21 @@ void main() {
     );
     expect(_hasPdfHeader(emptyReport), isTrue);
     expect(await _rows('stock_movements'), beforeMovements);
+    // AUD-T01C-W12-INV025-PHYSICAL_READS_WRITES: build from an independent
+    // physical warehouse row rather than the in-memory fixture value.
+    final persistedStock = await SqliteMigrationManager.database!.customSelect(
+      '''SELECT COALESCE(SUM(quantity), 0) AS quantity FROM warehouse_inventory
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(warehouse.id),
+        Variable<String>(product.id),
+      ],
+    ).getSingle();
+    final stock = (persistedStock.data['quantity'] as num).toDouble();
+    expect(stock, 3);
     final populatedRows = <WarehouseInventoryPdfRow>[
-      WarehouseInventoryPdfRow(product: product, stock: 3),
+      WarehouseInventoryPdfRow(product: product, stock: stock),
     ];
     final generated = await Future.wait<List<int>>(<Future<List<int>>>[
       WarehouseInventoryPdfService.buildWarehouseInventoryPdf(
