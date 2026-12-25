@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-011.cross_module",
+      "manager": "M03",
+      "manager_head": "e6aa8c91462cdb907ef4d88f42bae96dc26e54e9",
+      "witness_revision": "e6aa8c91462cdb907ef4d88f42bae96dc26e54e9",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "line": 16,
+      "end_line": 125,
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "Updating the device name creates a persisted app_identity sync event whose payload is independently queried and contains the exact new value. The automatic LAN sync controller then pushes the pending identity change to a loopback Host and receives the ACK. This proves the identity change to persisted sync event to background transport cross-module path; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-034.permissions",
+      "manager": "M03",
+      "manager_head": "69d879966ef6f822f4d6a5429376022fff5056a7",
+      "witness_revision": "58c5e0e598dffb160dc63b7a1bc1d5ef4a9ff309",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_permissions_test.dart",
+      "line": 17,
+      "end_line": 103,
+      "selector": "M03 settings-view actor can start an installer download",
+      "reason": "A real SettingsPage is mounted for a settings.view-only actor without settings.manage. The Install action remains enabled, the actor completes the loopback download, and the exact installer path/file is registered. This documents the observed view-only access behavior; execution remains NOT_RUN."
+    }
+  ]
+}

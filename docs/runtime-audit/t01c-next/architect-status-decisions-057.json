@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-078.concurrency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "9e78cab5dd479d7e7765a30a4eaa3968c2663d85",
+      "witness_revision": "9e78cab5dd479d7e7765a30a4eaa3968c2663d85",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+      "line": 13,
+      "selector": "M03 simultaneous Direct entitlement refreshes keep one cache row",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_OVERLAP_WRITES_SINGLE_LOCAL_CACHE_ROW",
+      "reason": "Two overlapping Direct entitlement refreshes send the same service request, receive the controlled token/entitlement response, and concurrently write the cache. An independent SQLite query confirms one persisted account_auth_cache_v1 row with Direct enabled and the refreshed token. The Settings-page overlapping route and remote token-rotation behavior remain unobserved; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "9dac3ddb2711da2d4029d2335e943604ceda1c1366e2e037eff3cce33dc0b33a"
+    }
+  ]
+}

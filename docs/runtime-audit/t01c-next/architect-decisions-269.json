@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-067.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "afc47049afe51148b95bf74ebd94cb62edce2992",
+      "witness_revision": "afc47049afe51148b95bf74ebd94cb62edce2992",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_stop_boundary_test.dart",
+      "line": 14,
+      "end_line": 68,
+      "selector": "M03 stopped Direct Host does not retry a failed listener start",
+      "reason": "The first Host ICE-config request returns HTTP 500, which schedules a retry. Before the retry fires, the test calls the real stopHostIfSupported path and waits past the retry interval; exactly one ICE request and zero signaling sockets are observed while the device remains Host. This proves an explicit stop suppresses the scheduled restart boundary; execution remains NOT_RUN."
+    }
+  ]
+}

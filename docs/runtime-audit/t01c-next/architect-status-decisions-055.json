@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-034.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "85c5fae8c20637abe2e5449ce516bd21589e52d8",
+      "witness_revision": "85c5fae8c20637abe2e5449ce516bd21589e52d8",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_failure_atomicity_test.dart",
+      "line": 15,
+      "selector": "M03 rejected installer response leaves no registered download",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "UPDATE_503_LEAVES_UNREGISTERED_ZERO_BYTE_ARTIFACT",
+      "reason": "The real Settings download receives a loopback 503, displays the failure, and leaves downloadedInstallerPath null; the pre-opened destination file remains as a zero-byte artifact. The operation exposes a cleanup split rather than a full rollback, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "bed8916130a11145bc5faa95a6d6f0acedea8ecfdcfb8d4068177c1fc55f41e1"
+    }
+  ]
+}

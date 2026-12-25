@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-078.permissions",
+      "manager": "M03",
+      "manager_head": "769e9a548090fcc2e39ec78465d01ad9d7060065",
+      "witness_revision": "769e9a548090fcc2e39ec78465d01ad9d7060065",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_permissions_test.dart",
+      "line": 11,
+      "end_line": 47,
+      "selector": "M03 settings actor without sync view cannot enter entitlement refresh route",
+      "reason": "The actual SettingsPage is mounted for a settingsView-only actor with neither syncView nor syncManage. The Sync navigation entry is absent, so the actor cannot enter the entitlement refresh route where the account-session refresh is triggered. This proves the local route permission boundary; it does not assert remote entitlement policy. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-030.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "witness_revision": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_authorization_persistence_test.dart",
+      "line": 15,
+      "end_line": 102,
+      "selector": "Drive authorization stores OAuth tokens securely across reopen",
+      "reason": "The actual Google Drive authorization service exchanges a device code with an injected token endpoint and stores the returned access/refresh tokens only through secure storage; plain local settings keys remain empty. This independently observes the token write boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-030.restart",
+      "manager": "M03",
+      "manager_head": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "witness_revision": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_authorization_persistence_test.dart",
+      "line": 15,
+      "end_line": 102,
+      "selector": "Drive authorization stores OAuth tokens securely across reopen",
+      "reason": "After successful Drive device authorization writes secure access/refresh tokens and ordinary settings, the file-backed fixture is closed and reopened with secure storage preserved. A fresh GoogleDriveBackupService.loadSettings returns the enabled configuration and both exact tokens. This proves durable restart recovery; execution remains NOT_RUN."
+    }
+  ]
+}

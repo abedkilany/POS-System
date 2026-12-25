@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-078.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "9e78cab5dd479d7e7765a30a4eaa3968c2663d85",
+      "witness_revision": "9e03e91839315af48ad1a4006e2338f38f9f2515",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+      "line": 73,
+      "selector": "M03 failed Direct entitlement refresh preserves cached session state",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_503_PRESERVES_LOCAL_CACHE_PREIMAGE",
+      "reason": "A Direct entitlement refresh receives a mocked 503 and returns failure; the guarded cacheOnlineResult branch does not run, and an independent read shows byte-identical account_auth_cache_v1 JSON plus unchanged loaded account token and entitlement. This proves local cache preservation only; remote endpoint atomicity and the Settings fallback path remain unknown, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "810af289033d4dde9505a32aadc26193a50dcf19acc7492ba2dc4b2142f5f582"
+    }
+  ]
+}

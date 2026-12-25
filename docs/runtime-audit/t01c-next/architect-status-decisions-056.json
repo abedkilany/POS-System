@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-078.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "76ca8eea02c43fcc58fae421f38c060946394e9c",
+      "witness_revision": "76ca8eea02c43fcc58fae421f38c060946394e9c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+      "line": 133,
+      "selector": "M03 successful Direct entitlement refresh persists account cache result",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_REPLAY_SENDS_DUPLICATE_REFRESH",
+      "reason": "The same stable refresh token is sent in two identical /api/auth/session POSTs; both controlled success results are decoded and cached, leaving the same account token and Direct entitlement. Server-side token rotation/dedupe and the Settings-page retry are unobserved, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "9903adcefc9d9de619f79f913ca529a5de4598f6b3f20ea1a148dec2a149b0ee"
+    }
+  ]
+}

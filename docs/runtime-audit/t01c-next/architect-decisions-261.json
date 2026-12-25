@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-034.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+      "witness_revision": "67464d6e94db2333f467c244479a5bf25bcc82a2",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+      "line": 76,
+      "end_line": 95,
+      "selector": "M03 Settings download registers a completed local installer",
+      "reason": "The real Settings download writes an eight-byte loopback payload to the registered installer path. The test independently reads exact file bytes from disk, verifies completed status, and clears the static notifier before a fresh service recovers the same persisted path and existing file. This directly observes the physical artifact and persisted pointer; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-034.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+      "witness_revision": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_hash_boundary_test.dart",
+      "line": 15,
+      "end_line": 79,
+      "selector": "M03 updater rejects a completed installer with the wrong digest",
+      "reason": "The real Settings update action receives a complete loopback installer payload whose declared SHA-256 is deliberately wrong. It reports the integrity error, leaves no registered installer path, and deletes the candidate file. This proves the supported checksum rejection boundary; execution remains NOT_RUN."
+    }
+  ]
+}

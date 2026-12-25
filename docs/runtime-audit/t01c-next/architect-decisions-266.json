@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-067.concurrency",
+      "manager": "M03",
+      "manager_head": "febe90779cd6bcdf18044f9d15d7c09ef32783e9",
+      "witness_revision": "febe90779cd6bcdf18044f9d15d7c09ef32783e9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+      "line": 94,
+      "end_line": 144,
+      "selector": "M03 concurrent Direct Host starts share one listener",
+      "reason": "Two concurrent Host syncNow calls are awaited together against an observable loopback listener. Both calls return success while the server receives exactly one ICE request and one signaling WebSocket, proving duplicate Host-listener startup is coalesced at the local boundary; execution remains NOT_RUN."
+    }
+  ]
+}

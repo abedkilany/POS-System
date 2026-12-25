@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-034.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "59025674efac4b50d22a27ecd94553b6b374ec20",
+      "witness_revision": "59025674efac4b50d22a27ecd94553b6b374ec20",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_retry_test.dart",
+      "line": 15,
+      "end_line": 109,
+      "selector": "M03 retrying one release replaces its failed partial installer",
+      "reason": "The actual Settings download retries the same release URL/file after a first 503 leaves no registered path. The second attempt succeeds with the exact eight-byte payload, registers one path, and a fresh updater service recovers that same persisted path. This proves stable-release retry recovery and final artifact cardinality; execution remains NOT_RUN."
+    }
+  ]
+}

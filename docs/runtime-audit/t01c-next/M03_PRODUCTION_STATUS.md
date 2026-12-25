@@ -321,3 +321,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,285 accepted, 705 partial, 396 missing, 43 blocked (1,143 open) globally. M03: 545 accepted and 218 open (148 MISSING, 64 PARTIAL, 6 BLOCKED). Every entry remains `NOT_RUN`.
 - Latest remote heads: W1 `92e2b7ad70f26a31ccccb0568d17803e60610787`, W2 `3856f043da8120ce4ea949dc5c9992a9d9642966`, W3 `db3e3d943837083e9b52a1a1570d47c6baede181`. W1 continues on distinct M03 keys; W2 is continuing after the cancellation witness; W3 moved to an AUX-078 entitlement/cache persistence candidate.
 - No tests, analyzer, build, app, or Actions were run. Worker model configuration remains the requested gpt-6-luna/high by assignment; actual runtime introspection remains unavailable.
+
+## Active production checkpoint 37
+
+- Decisions `258`–`275` add reviewed update, OAuth, entitlement, sync-event, and Host-listener evidence. Recent accepted axes include AUX-034 download/reopen/retry, SYS-030 secure OAuth writes/reopen/replay/concurrency, AUX-067 listener start/overlap/restart/I/O, AUX-078 entitlement route/consumer/reopen/invalid-base, and AUX-011 persisted identity sync-event delivery.
+- Status decisions `054`–`059` preserve specific partial boundaries for entitlement 503/replay/overlap, updater failure residue, and Drive disconnect/Host-listener retry state.
+- Ledger: 2,305 accepted, 713 partial, 367 missing, 43 blocked (1,123 open) globally. M03: 565 accepted and 198 open (120 MISSING, 72 PARTIAL, 6 BLOCKED). All remain `NOT_RUN`.
+- Latest remote heads: W1 `3e432b211f0ff2b0a666b823c8b64a0c4bbc9f80`, W2 `59025674efac4b50d22a27ecd94553b6b374ec20`, W3 `e6aa8c91462cdb907ef4d88f42bae96dc26e54e9`. W1's latest malformed-profile case is supplemental to already accepted AUX-055 invalid-boundary evidence; W2 continues a local update-cancel readback; W3 has moved to a diagnostics delete failure-preservation boundary.
+- No tests, analyzer, build, app, or Actions were run. Model assignments remain gpt-6-luna/high by request; runtime introspection remains unavailable.

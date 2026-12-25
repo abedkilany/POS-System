@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-030.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "95503113199e432bc897bbf96182277d32f2639b",
+      "witness_revision": "007cc048c68078d4df61cfb0fee06fef301b3ba7",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_oauth_retry_test.dart",
+      "line": 14,
+      "end_line": 81,
+      "selector": "failed replay of consumed Drive device code keeps saved tokens",
+      "reason": "A successful device-code token exchange stores access and refresh tokens; replaying the same consumed code returns invalid_grant. The prior successful tokens remain in service reads and secure storage, proving failed replay does not overwrite or erase the established credential state; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-030.concurrency",
+      "manager": "M03",
+      "manager_head": "95503113199e432bc897bbf96182277d32f2639b",
+      "witness_revision": "95503113199e432bc897bbf96182277d32f2639b",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_oauth_concurrency_test.dart",
+      "line": 14,
+      "end_line": 79,
+      "selector": "overlapping Drive token exchanges keep the successful token state",
+      "reason": "Two token exchanges for the same device code overlap and are held until both requests arrive. One succeeds and persists access/refresh tokens; the other receives invalid_grant, while the established token state remains exact. This proves the bounded concurrent exchange outcome; execution remains NOT_RUN."
+    }
+  ]
+}

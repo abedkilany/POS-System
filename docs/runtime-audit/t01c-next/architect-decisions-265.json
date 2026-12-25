@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-078.restart",
+      "manager": "M03",
+      "manager_head": "5183e33c4c81ca2b7de33923506aede7c65e06e2",
+      "witness_revision": "5183e33c4c81ca2b7de33923506aede7c65e06e2",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+      "line": 14,
+      "end_line": 84,
+      "selector": "M03 refreshed Direct entitlement cache survives SQLite reopen",
+      "reason": "A successful Direct entitlement refresh is cached, then the same file-backed SQLite fixture is closed and reopened with its secure-token store. A fresh AccountAuthCache load and independent settings-row read preserve the refreshed account/refresh tokens, Direct entitlement, and token separation from local JSON. This proves durable entitlement/cache state across reopen; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-078.cross_module",
+      "manager": "M03",
+      "manager_head": "515c9fae01832fb352400db4ac76f390cc128e89",
+      "witness_revision": "515c9fae01832fb352400db4ac76f390cc128e89",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+      "line": 280,
+      "end_line": 358,
+      "selector": "M03 successful Direct entitlement refresh persists account cache result",
+      "reason": "A successful account-session refresh is cached with directSyncEnabled=true, then the receiving DirectControlPlaneService.directSyncAllowedByPlatform consumer reads true from the refreshed account cache. The exact persisted cache row and secure token state are independently checked. This proves the account-auth cache to Direct-service entitlement consumer boundary; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-067.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+      "witness_revision": "dd2633336c7976c30257ee6d3c5b0349b6a530fb",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+      "line": 14,
+      "end_line": 84,
+      "selector": "M03 Direct Host sync starts a loopback signaling listener",
+      "reason": "The actual Host adapter starts its loopback Direct listener and automatically reconnects after disconnect. An independent loopback observer records exactly two /api/sync/ice-config requests and two realtime WebSocket handshakes, with Host headers on both ICE requests. This directly observes the physical I/O for start and restart; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-067.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+      "witness_revision": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+      "line": 14,
+      "end_line": 84,
+      "selector": "M03 Direct Host sync starts a loopback signaling listener",
+      "reason": "After the Host listener is already connected, replaying syncNow succeeds while the loopback observer still sees exactly one WebSocket and no additional ICE request. The existing host manager is reused, proving duplicate start-intent idempotence at the local listener boundary; execution remains NOT_RUN."
+    }
+  ]
+}

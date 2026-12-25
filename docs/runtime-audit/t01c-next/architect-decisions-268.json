@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-078.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "bbddcc59782d3416a8649be08d8499fdd5659676",
+      "witness_revision": "bbddcc59782d3416a8649be08d8499fdd5659676",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_invalid_boundary_test.dart",
+      "line": 7,
+      "end_line": 30,
+      "selector": "M03 Direct entitlement check with blank API base returns unknown locally",
+      "reason": "The Direct plan-access helper receives a whitespace API base, returns its defined null/unknown result before constructing an HTTP client, and an independent SQLite query confirms exact local key/value rows remain unchanged. This proves the blank-base transport boundary; execution remains NOT_RUN."
+    }
+  ]
+}

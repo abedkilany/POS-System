@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-078.physical_reads_writes",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "f59a71861af22ec894e6fb8e7eaf3d2b5161ce3a",
+      "witness_revision": "f59a71861af22ec894e6fb8e7eaf3d2b5161ce3a",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+      "line": 70,
+      "selector": "M03 successful Direct entitlement refresh persists account cache result",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_CACHE_INDEPENDENT_SQLITE_AND_SECURE_READBACK",
+      "reason": "The service refresh/cache flow writes directSyncEnabled to the local account cache; the test independently queries the SQLite row, verifies account tokens are absent from its JSON, and reads refreshed account/refresh tokens from secure cache while preserving admin token. The Settings page entry and full policy flow remain unobserved; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "de7606197034d2626c8381990f99e637cfd9e0569fe62237ad9e5580ba09dc3f"
+    }
+  ]
+}

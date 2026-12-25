@@ -49508,6 +49508,306 @@
       "line": 15,
       "end_line": 83,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5824d08caae7a3a25828a3b4eb3cd79d046e5c55",
+      "requirement_id": "AUX-034.normal",
+      "witness_ref": "5824d08caae7a3a25828a3b4eb3cd79d046e5c55",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+      "selector": "M03 Settings download registers a completed local installer",
+      "reason": "The real Settings About update card downloads eight bytes from a loopback server to a unique installer path. The test waits for completed status, verifies the file exists, downloading is false, and the Update now action is available. This proves the successful Windows-gated local installer download result; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 84,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "769e9a548090fcc2e39ec78465d01ad9d7060065",
+      "requirement_id": "AUX-078.permissions",
+      "witness_ref": "769e9a548090fcc2e39ec78465d01ad9d7060065",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_permissions_test.dart",
+      "selector": "M03 settings actor without sync view cannot enter entitlement refresh route",
+      "reason": "The actual SettingsPage is mounted for a settingsView-only actor with neither syncView nor syncManage. The Sync navigation entry is absent, so the actor cannot enter the entitlement refresh route where the account-session refresh is triggered. This proves the local route permission boundary; it does not assert remote entitlement policy. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 47,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "cc73b39d8a80c139dded2071c8893cbdeae9907c",
+      "requirement_id": "AUX-034.restart",
+      "witness_ref": "cc73b39d8a80c139dded2071c8893cbdeae9907c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+      "selector": "M03 Settings download registers a completed local installer",
+      "reason": "After the actual Settings download completes and registers the local installer path, the test clears the static updater notifier, constructs a fresh AppUpdateService, and recovers the same persisted path while the file still exists. This proves the completed installer record survives a fresh service instance; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 88,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+      "requirement_id": "AUX-034.physical_reads_writes",
+      "witness_ref": "67464d6e94db2333f467c244479a5bf25bcc82a2",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+      "selector": "M03 Settings download registers a completed local installer",
+      "reason": "The real Settings download writes an eight-byte loopback payload to the registered installer path. The test independently reads exact file bytes from disk, verifies completed status, and clears the static notifier before a fresh service recovers the same persisted path and existing file. This directly observes the physical artifact and persisted pointer; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 76,
+      "end_line": 95,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+      "requirement_id": "AUX-034.invalid_boundary",
+      "witness_ref": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_hash_boundary_test.dart",
+      "selector": "M03 updater rejects a completed installer with the wrong digest",
+      "reason": "The real Settings update action receives a complete loopback installer payload whose declared SHA-256 is deliberately wrong. It reports the integrity error, leaves no registered installer path, and deletes the candidate file. This proves the supported checksum rejection boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 79,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+      "requirement_id": "AUX-067.physical_reads_writes",
+      "witness_ref": "dd2633336c7976c30257ee6d3c5b0349b6a530fb",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+      "selector": "M03 Direct Host sync starts a loopback signaling listener",
+      "reason": "The actual Host adapter starts its loopback Direct listener and automatically reconnects after disconnect. An independent loopback observer records exactly two /api/sync/ice-config requests and two realtime WebSocket handshakes, with Host headers on both ICE requests. This directly observes the physical I/O for start and restart; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 84,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+      "requirement_id": "AUX-067.retry_idempotency",
+      "witness_ref": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+      "selector": "M03 Direct Host sync starts a loopback signaling listener",
+      "reason": "After the Host listener is already connected, replaying syncNow succeeds while the loopback observer still sees exactly one WebSocket and no additional ICE request. The existing host manager is reused, proving duplicate start-intent idempotence at the local listener boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 84,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5183e33c4c81ca2b7de33923506aede7c65e06e2",
+      "requirement_id": "AUX-078.restart",
+      "witness_ref": "5183e33c4c81ca2b7de33923506aede7c65e06e2",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+      "selector": "M03 refreshed Direct entitlement cache survives SQLite reopen",
+      "reason": "A successful Direct entitlement refresh is cached, then the same file-backed SQLite fixture is closed and reopened with its secure-token store. A fresh AccountAuthCache load and independent settings-row read preserve the refreshed account/refresh tokens, Direct entitlement, and token separation from local JSON. This proves durable entitlement/cache state across reopen; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 84,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "febe90779cd6bcdf18044f9d15d7c09ef32783e9",
+      "requirement_id": "AUX-067.concurrency",
+      "witness_ref": "febe90779cd6bcdf18044f9d15d7c09ef32783e9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+      "selector": "M03 concurrent Direct Host starts share one listener",
+      "reason": "Two concurrent Host syncNow calls are awaited together against an observable loopback listener. Both calls return success while the server receives exactly one ICE request and one signaling WebSocket, proving duplicate Host-listener startup is coalesced at the local boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 94,
+      "end_line": 144,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "515c9fae01832fb352400db4ac76f390cc128e89",
+      "requirement_id": "AUX-078.cross_module",
+      "witness_ref": "515c9fae01832fb352400db4ac76f390cc128e89",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+      "selector": "M03 successful Direct entitlement refresh persists account cache result",
+      "reason": "A successful account-session refresh is cached with directSyncEnabled=true, then the receiving DirectControlPlaneService.directSyncAllowedByPlatform consumer reads true from the refreshed account cache. The exact persisted cache row and secure token state are independently checked. This proves the account-auth cache to Direct-service entitlement consumer boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 280,
+      "end_line": 358,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "bbddcc59782d3416a8649be08d8499fdd5659676",
+      "requirement_id": "AUX-078.invalid_boundary",
+      "witness_ref": "bbddcc59782d3416a8649be08d8499fdd5659676",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_invalid_boundary_test.dart",
+      "selector": "M03 Direct entitlement check with blank API base returns unknown locally",
+      "reason": "The Direct plan-access helper receives a whitespace API base, returns its defined null/unknown result before constructing an HTTP client, and an independent SQLite query confirms exact local key/value rows remain unchanged. This proves the blank-base transport boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 7,
+      "end_line": 30,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "afc47049afe51148b95bf74ebd94cb62edce2992",
+      "requirement_id": "AUX-067.invalid_boundary",
+      "witness_ref": "afc47049afe51148b95bf74ebd94cb62edce2992",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_stop_boundary_test.dart",
+      "selector": "M03 stopped Direct Host does not retry a failed listener start",
+      "reason": "The first Host ICE-config request returns HTTP 500, which schedules a retry. Before the retry fires, the test calls the real stopHostIfSupported path and waits past the retry interval; exactly one ICE request and zero signaling sockets are observed while the device remains Host. This proves an explicit stop suppresses the scheduled restart boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 68,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "requirement_id": "SYS-030.physical_reads_writes",
+      "witness_ref": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_authorization_persistence_test.dart",
+      "selector": "Drive authorization stores OAuth tokens securely across reopen",
+      "reason": "The actual Google Drive authorization service exchanges a device code with an injected token endpoint and stores the returned access/refresh tokens only through secure storage; plain local settings keys remain empty. This independently observes the token write boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 102,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "requirement_id": "SYS-030.restart",
+      "witness_ref": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_authorization_persistence_test.dart",
+      "selector": "Drive authorization stores OAuth tokens securely across reopen",
+      "reason": "After successful Drive device authorization writes secure access/refresh tokens and ordinary settings, the file-backed fixture is closed and reopened with secure storage preserved. A fresh GoogleDriveBackupService.loadSettings returns the enabled configuration and both exact tokens. This proves durable restart recovery; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 102,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "69d879966ef6f822f4d6a5429376022fff5056a7",
+      "requirement_id": "AUX-034.permissions",
+      "witness_ref": "58c5e0e598dffb160dc63b7a1bc1d5ef4a9ff309",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_permissions_test.dart",
+      "selector": "M03 settings-view actor can start an installer download",
+      "reason": "A real SettingsPage is mounted for a settings.view-only actor without settings.manage. The Install action remains enabled, the actor completes the loopback download, and the exact installer path/file is registered. This documents the observed view-only access behavior; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 103,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "95503113199e432bc897bbf96182277d32f2639b",
+      "requirement_id": "SYS-030.retry_idempotency",
+      "witness_ref": "007cc048c68078d4df61cfb0fee06fef301b3ba7",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_oauth_retry_test.dart",
+      "selector": "failed replay of consumed Drive device code keeps saved tokens",
+      "reason": "A successful device-code token exchange stores access and refresh tokens; replaying the same consumed code returns invalid_grant. The prior successful tokens remain in service reads and secure storage, proving failed replay does not overwrite or erase the established credential state; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 81,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "95503113199e432bc897bbf96182277d32f2639b",
+      "requirement_id": "SYS-030.concurrency",
+      "witness_ref": "95503113199e432bc897bbf96182277d32f2639b",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_oauth_concurrency_test.dart",
+      "selector": "overlapping Drive token exchanges keep the successful token state",
+      "reason": "Two token exchanges for the same device code overlap and are held until both requests arrive. One succeeds and persists access/refresh tokens; the other receives invalid_grant, while the established token state remains exact. This proves the bounded concurrent exchange outcome; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 79,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e6aa8c91462cdb907ef4d88f42bae96dc26e54e9",
+      "requirement_id": "AUX-011.cross_module",
+      "witness_ref": "e6aa8c91462cdb907ef4d88f42bae96dc26e54e9",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "Updating the device name creates a persisted app_identity sync event whose payload is independently queried and contains the exact new value. The automatic LAN sync controller then pushes the pending identity change to a loopback Host and receives the ACK. This proves the identity change to persisted sync event to background transport cross-module path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 125,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "69d879966ef6f822f4d6a5429376022fff5056a7",
+      "requirement_id": "AUX-034.concurrency",
+      "witness_ref": "69d879966ef6f822f4d6a5429376022fff5056a7",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_concurrency_test.dart",
+      "selector": "M03 concurrent installer download taps create one transfer",
+      "reason": "The actual Settings install callback is invoked twice before the first frame settles while the loopback response is held open. The service guard admits exactly one HTTP transfer, then completes one registered installer. This proves the overlapping download route coalesces duplicate taps; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 92,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "59025674efac4b50d22a27ecd94553b6b374ec20",
+      "requirement_id": "AUX-034.retry_idempotency",
+      "witness_ref": "59025674efac4b50d22a27ecd94553b6b374ec20",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_retry_test.dart",
+      "selector": "M03 retrying one release replaces its failed partial installer",
+      "reason": "The actual Settings download retries the same release URL/file after a first 503 leaves no registered path. The second attempt succeeds with the exact eight-byte payload, registers one path, and a fresh updater service recovers that same persisted path. This proves stable-release retry recovery and final artifact cardinality; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 109,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85838,6 +86138,386 @@
         "end_line": 83,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-034.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real Settings About update card downloads eight bytes from a loopback server to a unique installer path. The test waits for completed status, verifies the file exists, downloading is false, and the Update now action is available. This proves the successful Windows-gated local installer download result; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5824d08caae7a3a25828a3b4eb3cd79d046e5c55",
+        "requirement_id": "AUX-034.normal",
+        "witness_ref": "5824d08caae7a3a25828a3b4eb3cd79d046e5c55",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+        "selector": "M03 Settings download registers a completed local installer",
+        "reason": "The real Settings About update card downloads eight bytes from a loopback server to a unique installer path. The test waits for completed status, verifies the file exists, downloading is false, and the Update now action is available. This proves the successful Windows-gated local installer download result; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 84,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-078.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual SettingsPage is mounted for a settingsView-only actor with neither syncView nor syncManage. The Sync navigation entry is absent, so the actor cannot enter the entitlement refresh route where the account-session refresh is triggered. This proves the local route permission boundary; it does not assert remote entitlement policy. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "769e9a548090fcc2e39ec78465d01ad9d7060065",
+        "requirement_id": "AUX-078.permissions",
+        "witness_ref": "769e9a548090fcc2e39ec78465d01ad9d7060065",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_permissions_test.dart",
+        "selector": "M03 settings actor without sync view cannot enter entitlement refresh route",
+        "reason": "The actual SettingsPage is mounted for a settingsView-only actor with neither syncView nor syncManage. The Sync navigation entry is absent, so the actor cannot enter the entitlement refresh route where the account-session refresh is triggered. This proves the local route permission boundary; it does not assert remote entitlement policy. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 47,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-034.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the actual Settings download completes and registers the local installer path, the test clears the static updater notifier, constructs a fresh AppUpdateService, and recovers the same persisted path while the file still exists. This proves the completed installer record survives a fresh service instance; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "cc73b39d8a80c139dded2071c8893cbdeae9907c",
+        "requirement_id": "AUX-034.restart",
+        "witness_ref": "cc73b39d8a80c139dded2071c8893cbdeae9907c",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+        "selector": "M03 Settings download registers a completed local installer",
+        "reason": "After the actual Settings download completes and registers the local installer path, the test clears the static updater notifier, constructs a fresh AppUpdateService, and recovers the same persisted path while the file still exists. This proves the completed installer record survives a fresh service instance; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-034.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real Settings download writes an eight-byte loopback payload to the registered installer path. The test independently reads exact file bytes from disk, verifies completed status, and clears the static notifier before a fresh service recovers the same persisted path and existing file. This directly observes the physical artifact and persisted pointer; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+        "requirement_id": "AUX-034.physical_reads_writes",
+        "witness_ref": "67464d6e94db2333f467c244479a5bf25bcc82a2",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+        "selector": "M03 Settings download registers a completed local installer",
+        "reason": "The real Settings download writes an eight-byte loopback payload to the registered installer path. The test independently reads exact file bytes from disk, verifies completed status, and clears the static notifier before a fresh service recovers the same persisted path and existing file. This directly observes the physical artifact and persisted pointer; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 76,
+        "end_line": 95,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-034.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real Settings update action receives a complete loopback installer payload whose declared SHA-256 is deliberately wrong. It reports the integrity error, leaves no registered installer path, and deletes the candidate file. This proves the supported checksum rejection boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+        "requirement_id": "AUX-034.invalid_boundary",
+        "witness_ref": "cac50a334965c5dbeb10849d3b4eb35fd443c8fa",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_hash_boundary_test.dart",
+        "selector": "M03 updater rejects a completed installer with the wrong digest",
+        "reason": "The real Settings update action receives a complete loopback installer payload whose declared SHA-256 is deliberately wrong. It reports the integrity error, leaves no registered installer path, and deletes the candidate file. This proves the supported checksum rejection boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 79,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-067.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Host adapter starts its loopback Direct listener and automatically reconnects after disconnect. An independent loopback observer records exactly two /api/sync/ice-config requests and two realtime WebSocket handshakes, with Host headers on both ICE requests. This directly observes the physical I/O for start and restart; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+        "requirement_id": "AUX-067.physical_reads_writes",
+        "witness_ref": "dd2633336c7976c30257ee6d3c5b0349b6a530fb",
+        "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+        "selector": "M03 Direct Host sync starts a loopback signaling listener",
+        "reason": "The actual Host adapter starts its loopback Direct listener and automatically reconnects after disconnect. An independent loopback observer records exactly two /api/sync/ice-config requests and two realtime WebSocket handshakes, with Host headers on both ICE requests. This directly observes the physical I/O for start and restart; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 84,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-067.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the Host listener is already connected, replaying syncNow succeeds while the loopback observer still sees exactly one WebSocket and no additional ICE request. The existing host manager is reused, proving duplicate start-intent idempotence at the local listener boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+        "requirement_id": "AUX-067.retry_idempotency",
+        "witness_ref": "d1683ef2e9fa57779b3e6f6a50d441542f194892",
+        "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+        "selector": "M03 Direct Host sync starts a loopback signaling listener",
+        "reason": "After the Host listener is already connected, replaying syncNow succeeds while the loopback observer still sees exactly one WebSocket and no additional ICE request. The existing host manager is reused, proving duplicate start-intent idempotence at the local listener boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 84,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-078.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A successful Direct entitlement refresh is cached, then the same file-backed SQLite fixture is closed and reopened with its secure-token store. A fresh AccountAuthCache load and independent settings-row read preserve the refreshed account/refresh tokens, Direct entitlement, and token separation from local JSON. This proves durable entitlement/cache state across reopen; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5183e33c4c81ca2b7de33923506aede7c65e06e2",
+        "requirement_id": "AUX-078.restart",
+        "witness_ref": "5183e33c4c81ca2b7de33923506aede7c65e06e2",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+        "selector": "M03 refreshed Direct entitlement cache survives SQLite reopen",
+        "reason": "A successful Direct entitlement refresh is cached, then the same file-backed SQLite fixture is closed and reopened with its secure-token store. A fresh AccountAuthCache load and independent settings-row read preserve the refreshed account/refresh tokens, Direct entitlement, and token separation from local JSON. This proves durable entitlement/cache state across reopen; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 84,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-067.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two concurrent Host syncNow calls are awaited together against an observable loopback listener. Both calls return success while the server receives exactly one ICE request and one signaling WebSocket, proving duplicate Host-listener startup is coalesced at the local boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "febe90779cd6bcdf18044f9d15d7c09ef32783e9",
+        "requirement_id": "AUX-067.concurrency",
+        "witness_ref": "febe90779cd6bcdf18044f9d15d7c09ef32783e9",
+        "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+        "selector": "M03 concurrent Direct Host starts share one listener",
+        "reason": "Two concurrent Host syncNow calls are awaited together against an observable loopback listener. Both calls return success while the server receives exactly one ICE request and one signaling WebSocket, proving duplicate Host-listener startup is coalesced at the local boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 94,
+        "end_line": 144,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-078.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A successful account-session refresh is cached with directSyncEnabled=true, then the receiving DirectControlPlaneService.directSyncAllowedByPlatform consumer reads true from the refreshed account cache. The exact persisted cache row and secure token state are independently checked. This proves the account-auth cache to Direct-service entitlement consumer boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "515c9fae01832fb352400db4ac76f390cc128e89",
+        "requirement_id": "AUX-078.cross_module",
+        "witness_ref": "515c9fae01832fb352400db4ac76f390cc128e89",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+        "selector": "M03 successful Direct entitlement refresh persists account cache result",
+        "reason": "A successful account-session refresh is cached with directSyncEnabled=true, then the receiving DirectControlPlaneService.directSyncAllowedByPlatform consumer reads true from the refreshed account cache. The exact persisted cache row and secure token state are independently checked. This proves the account-auth cache to Direct-service entitlement consumer boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 280,
+        "end_line": 358,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-078.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Direct plan-access helper receives a whitespace API base, returns its defined null/unknown result before constructing an HTTP client, and an independent SQLite query confirms exact local key/value rows remain unchanged. This proves the blank-base transport boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "bbddcc59782d3416a8649be08d8499fdd5659676",
+        "requirement_id": "AUX-078.invalid_boundary",
+        "witness_ref": "bbddcc59782d3416a8649be08d8499fdd5659676",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_invalid_boundary_test.dart",
+        "selector": "M03 Direct entitlement check with blank API base returns unknown locally",
+        "reason": "The Direct plan-access helper receives a whitespace API base, returns its defined null/unknown result before constructing an HTTP client, and an independent SQLite query confirms exact local key/value rows remain unchanged. This proves the blank-base transport boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 7,
+        "end_line": 30,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-067.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The first Host ICE-config request returns HTTP 500, which schedules a retry. Before the retry fires, the test calls the real stopHostIfSupported path and waits past the retry interval; exactly one ICE request and zero signaling sockets are observed while the device remains Host. This proves an explicit stop suppresses the scheduled restart boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "afc47049afe51148b95bf74ebd94cb62edce2992",
+        "requirement_id": "AUX-067.invalid_boundary",
+        "witness_ref": "afc47049afe51148b95bf74ebd94cb62edce2992",
+        "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_stop_boundary_test.dart",
+        "selector": "M03 stopped Direct Host does not retry a failed listener start",
+        "reason": "The first Host ICE-config request returns HTTP 500, which schedules a retry. Before the retry fires, the test calls the real stopHostIfSupported path and waits past the retry interval; exactly one ICE request and zero signaling sockets are observed while the device remains Host. This proves an explicit stop suppresses the scheduled restart boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 68,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-030.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Google Drive authorization service exchanges a device code with an injected token endpoint and stores the returned access/refresh tokens only through secure storage; plain local settings keys remain empty. This independently observes the token write boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "857f879319c80345cf6a57dda67bd51d77a55a05",
+        "requirement_id": "SYS-030.physical_reads_writes",
+        "witness_ref": "857f879319c80345cf6a57dda67bd51d77a55a05",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_authorization_persistence_test.dart",
+        "selector": "Drive authorization stores OAuth tokens securely across reopen",
+        "reason": "The actual Google Drive authorization service exchanges a device code with an injected token endpoint and stores the returned access/refresh tokens only through secure storage; plain local settings keys remain empty. This independently observes the token write boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 102,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-030.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After successful Drive device authorization writes secure access/refresh tokens and ordinary settings, the file-backed fixture is closed and reopened with secure storage preserved. A fresh GoogleDriveBackupService.loadSettings returns the enabled configuration and both exact tokens. This proves durable restart recovery; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "857f879319c80345cf6a57dda67bd51d77a55a05",
+        "requirement_id": "SYS-030.restart",
+        "witness_ref": "857f879319c80345cf6a57dda67bd51d77a55a05",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_authorization_persistence_test.dart",
+        "selector": "Drive authorization stores OAuth tokens securely across reopen",
+        "reason": "After successful Drive device authorization writes secure access/refresh tokens and ordinary settings, the file-backed fixture is closed and reopened with secure storage preserved. A fresh GoogleDriveBackupService.loadSettings returns the enabled configuration and both exact tokens. This proves durable restart recovery; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 102,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-034.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A real SettingsPage is mounted for a settings.view-only actor without settings.manage. The Install action remains enabled, the actor completes the loopback download, and the exact installer path/file is registered. This documents the observed view-only access behavior; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "69d879966ef6f822f4d6a5429376022fff5056a7",
+        "requirement_id": "AUX-034.permissions",
+        "witness_ref": "58c5e0e598dffb160dc63b7a1bc1d5ef4a9ff309",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_permissions_test.dart",
+        "selector": "M03 settings-view actor can start an installer download",
+        "reason": "A real SettingsPage is mounted for a settings.view-only actor without settings.manage. The Install action remains enabled, the actor completes the loopback download, and the exact installer path/file is registered. This documents the observed view-only access behavior; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 103,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-030.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A successful device-code token exchange stores access and refresh tokens; replaying the same consumed code returns invalid_grant. The prior successful tokens remain in service reads and secure storage, proving failed replay does not overwrite or erase the established credential state; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "95503113199e432bc897bbf96182277d32f2639b",
+        "requirement_id": "SYS-030.retry_idempotency",
+        "witness_ref": "007cc048c68078d4df61cfb0fee06fef301b3ba7",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_oauth_retry_test.dart",
+        "selector": "failed replay of consumed Drive device code keeps saved tokens",
+        "reason": "A successful device-code token exchange stores access and refresh tokens; replaying the same consumed code returns invalid_grant. The prior successful tokens remain in service reads and secure storage, proving failed replay does not overwrite or erase the established credential state; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 81,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-030.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two token exchanges for the same device code overlap and are held until both requests arrive. One succeeds and persists access/refresh tokens; the other receives invalid_grant, while the established token state remains exact. This proves the bounded concurrent exchange outcome; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "95503113199e432bc897bbf96182277d32f2639b",
+        "requirement_id": "SYS-030.concurrency",
+        "witness_ref": "95503113199e432bc897bbf96182277d32f2639b",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_oauth_concurrency_test.dart",
+        "selector": "overlapping Drive token exchanges keep the successful token state",
+        "reason": "Two token exchanges for the same device code overlap and are held until both requests arrive. One succeeds and persists access/refresh tokens; the other receives invalid_grant, while the established token state remains exact. This proves the bounded concurrent exchange outcome; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 79,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-011.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Updating the device name creates a persisted app_identity sync event whose payload is independently queried and contains the exact new value. The automatic LAN sync controller then pushes the pending identity change to a loopback Host and receives the ACK. This proves the identity change to persisted sync event to background transport cross-module path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e6aa8c91462cdb907ef4d88f42bae96dc26e54e9",
+        "requirement_id": "AUX-011.cross_module",
+        "witness_ref": "e6aa8c91462cdb907ef4d88f42bae96dc26e54e9",
+        "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+        "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+        "reason": "Updating the device name creates a persisted app_identity sync event whose payload is independently queried and contains the exact new value. The automatic LAN sync controller then pushes the pending identity change to a loopback Host and receives the ACK. This proves the identity change to persisted sync event to background transport cross-module path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 125,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-034.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Settings install callback is invoked twice before the first frame settles while the loopback response is held open. The service guard admits exactly one HTTP transfer, then completes one registered installer. This proves the overlapping download route coalesces duplicate taps; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "69d879966ef6f822f4d6a5429376022fff5056a7",
+        "requirement_id": "AUX-034.concurrency",
+        "witness_ref": "69d879966ef6f822f4d6a5429376022fff5056a7",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_concurrency_test.dart",
+        "selector": "M03 concurrent installer download taps create one transfer",
+        "reason": "The actual Settings install callback is invoked twice before the first frame settles while the loopback response is held open. The service guard admits exactly one HTTP transfer, then completes one registered installer. This proves the overlapping download route coalesces duplicate taps; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 92,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-034.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Settings download retries the same release URL/file after a first 503 leaves no registered path. The second attempt succeeds with the exact eight-byte payload, registers one path, and a fresh updater service recovers that same persisted path. This proves stable-release retry recovery and final artifact cardinality; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "59025674efac4b50d22a27ecd94553b6b374ec20",
+        "requirement_id": "AUX-034.retry_idempotency",
+        "witness_ref": "59025674efac4b50d22a27ecd94553b6b374ec20",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_retry_test.dart",
+        "selector": "M03 retrying one release replaces its failed partial installer",
+        "reason": "The actual Settings download retries the same release URL/file after a first 503 leaves no registered path. The second attempt succeeds with the exact eight-byte payload, registers one path, and a fresh updater service recovers that same persisted path. This proves stable-release retry recovery and final artifact cardinality; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 109,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -89374,6 +90054,24 @@
       }
     },
     {
+      "requirement_id": "AUX-034.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "UPDATE_503_LEAVES_UNREGISTERED_ZERO_BYTE_ARTIFACT",
+      "reason": "The real Settings download receives a loopback 503, displays the failure, and leaves downloadedInstallerPath null; the pre-opened destination file remains as a zero-byte artifact. The operation exposes a cleanup split rather than a full rollback, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "85c5fae8c20637abe2e5449ce516bd21589e52d8",
+        "requirement_id": "AUX-034.failure_atomicity",
+        "witness_ref": "85c5fae8c20637abe2e5449ce516bd21589e52d8",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_failure_atomicity_test.dart",
+        "line": 15,
+        "selector": "M03 rejected installer response leaves no registered download",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "bed8916130a11145bc5faa95a6d6f0acedea8ecfdcfb8d4068177c1fc55f41e1"
+      }
+    },
+    {
       "requirement_id": "AUX-040.permissions",
       "status": "PARTIAL",
       "reason_code": "OBSERVED_UNAUTHORIZED_SIDE_EFFECT",
@@ -89443,6 +90141,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "624e16b4ce0467a40146f3cbed5d75ca9ac6d1748479344b61cb1c5d335c9620"
+      }
+    },
+    {
+      "requirement_id": "AUX-067.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "HOST_ICE_500_RETRIES_WITH_LOCAL_STATE_UNCHANGED",
+      "reason": "The first ICE-config request returns 500, then the adapter scheduled retry gets the optional 404 response and establishes one listener. Exact durable products, queue count, Host identity, and Host role match the preimage after recovery. The test does not capture state immediately between failure and retry or remote peer state; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "afc47049afe51148b95bf74ebd94cb62edce2992",
+        "requirement_id": "AUX-067.failure_atomicity",
+        "witness_ref": "9bd517ea7c95ddd24baca8f6ab269bb2cc1ab9dc",
+        "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_failure_atomicity_test.dart",
+        "line": 15,
+        "selector": "M03 failed Host listener start retries without changing business state",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "346ca061ca1bbf68aac9c88b07ad7eb02ed7ceda6fe271ad0db11a782f76d82e"
       }
     },
     {
@@ -89551,6 +90267,96 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "8880309cfd998d0fdb4699d96ab07263080d3cd1a5e7b2371eba5172d101c6f2"
+      }
+    },
+    {
+      "requirement_id": "AUX-078.concurrency",
+      "status": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_OVERLAP_WRITES_SINGLE_LOCAL_CACHE_ROW",
+      "reason": "Two overlapping Direct entitlement refreshes send the same service request, receive the controlled token/entitlement response, and concurrently write the cache. An independent SQLite query confirms one persisted account_auth_cache_v1 row with Direct enabled and the refreshed token. The Settings-page overlapping route and remote token-rotation behavior remain unobserved; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9e78cab5dd479d7e7765a30a4eaa3968c2663d85",
+        "requirement_id": "AUX-078.concurrency",
+        "witness_ref": "9e78cab5dd479d7e7765a30a4eaa3968c2663d85",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+        "line": 13,
+        "selector": "M03 simultaneous Direct entitlement refreshes keep one cache row",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "9dac3ddb2711da2d4029d2335e943604ceda1c1366e2e037eff3cce33dc0b33a"
+      }
+    },
+    {
+      "requirement_id": "AUX-078.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_503_PRESERVES_LOCAL_CACHE_PREIMAGE",
+      "reason": "A Direct entitlement refresh receives a mocked 503 and returns failure; the guarded cacheOnlineResult branch does not run, and an independent read shows byte-identical account_auth_cache_v1 JSON plus unchanged loaded account token and entitlement. This proves local cache preservation only; remote endpoint atomicity and the Settings fallback path remain unknown, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9e78cab5dd479d7e7765a30a4eaa3968c2663d85",
+        "requirement_id": "AUX-078.failure_atomicity",
+        "witness_ref": "9e03e91839315af48ad1a4006e2338f38f9f2515",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+        "line": 73,
+        "selector": "M03 failed Direct entitlement refresh preserves cached session state",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "810af289033d4dde9505a32aadc26193a50dcf19acc7492ba2dc4b2142f5f582"
+      }
+    },
+    {
+      "requirement_id": "AUX-078.normal",
+      "status": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_SERVICE_REFRESH_WITHOUT_SETTINGS_ENTRY",
+      "reason": "AccountAuthService.refreshSession receives and decodes a positive Direct entitlement response, then cacheOnlineResult updates the entitlement and tokens while preserving the admin token. The exact cache row and secure token store are checked, but the Settings sync-entry trigger and fallback entitlement path are not exercised; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f59a71861af22ec894e6fb8e7eaf3d2b5161ce3a",
+        "requirement_id": "AUX-078.normal",
+        "witness_ref": "f59a71861af22ec894e6fb8e7eaf3d2b5161ce3a",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+        "line": 12,
+        "selector": "M03 successful Direct entitlement refresh persists account cache result",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "de7606197034d2626c8381990f99e637cfd9e0569fe62237ad9e5580ba09dc3f"
+      }
+    },
+    {
+      "requirement_id": "AUX-078.physical_reads_writes",
+      "status": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_CACHE_INDEPENDENT_SQLITE_AND_SECURE_READBACK",
+      "reason": "The service refresh/cache flow writes directSyncEnabled to the local account cache; the test independently queries the SQLite row, verifies account tokens are absent from its JSON, and reads refreshed account/refresh tokens from secure cache while preserving admin token. The Settings page entry and full policy flow remain unobserved; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f59a71861af22ec894e6fb8e7eaf3d2b5161ce3a",
+        "requirement_id": "AUX-078.physical_reads_writes",
+        "witness_ref": "f59a71861af22ec894e6fb8e7eaf3d2b5161ce3a",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+        "line": 70,
+        "selector": "M03 successful Direct entitlement refresh persists account cache result",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "de7606197034d2626c8381990f99e637cfd9e0569fe62237ad9e5580ba09dc3f"
+      }
+    },
+    {
+      "requirement_id": "AUX-078.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "DIRECT_ENTITLEMENT_REPLAY_SENDS_DUPLICATE_REFRESH",
+      "reason": "The same stable refresh token is sent in two identical /api/auth/session POSTs; both controlled success results are decoded and cached, leaving the same account token and Direct entitlement. Server-side token rotation/dedupe and the Settings-page retry are unobserved, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "76ca8eea02c43fcc58fae421f38c060946394e9c",
+        "requirement_id": "AUX-078.retry_idempotency",
+        "witness_ref": "76ca8eea02c43fcc58fae421f38c060946394e9c",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart",
+        "line": 133,
+        "selector": "M03 successful Direct entitlement refresh persists account cache result",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "9903adcefc9d9de619f79f913ca529a5de4598f6b3f20ea1a148dec2a149b0ee"
       }
     },
     {
@@ -90010,6 +90816,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "234f6e7ff6abb0f2a558b9a4f1cb171c1523af79d8192d3cae2f2dc1f3984f17"
+      }
+    },
+    {
+      "requirement_id": "SYS-031.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "DRIVE_DISCONNECT_LATE_WRITE_LEAVES_PARTIAL_SETTINGS",
+      "reason": "A SQLite abort on the final monthly-count write makes GoogleDriveBackupService.disconnect throw after earlier sequential settings writes have already cleared enabled and access/refresh tokens. Client ID and monthly count remain at their preimage. This exposes a split Drive settings state rather than an atomic disconnect; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "857f879319c80345cf6a57dda67bd51d77a55a05",
+        "requirement_id": "SYS-031.failure_atomicity",
+        "witness_ref": "b4401dd8a4ed75b506362c0cae5f79f25e0c910b",
+        "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_failure_atomicity_test.dart",
+        "line": 9,
+        "selector": "late disconnect write failure exposes partial Drive settings update",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "578f7c9ea7471901fffb3ecb108631be4a0ba674c3f5d4cc118d0bb8d676314a"
       }
     },
     {

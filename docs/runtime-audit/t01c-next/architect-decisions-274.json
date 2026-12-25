@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-034.concurrency",
+      "manager": "M03",
+      "manager_head": "69d879966ef6f822f4d6a5429376022fff5056a7",
+      "witness_revision": "69d879966ef6f822f4d6a5429376022fff5056a7",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_concurrency_test.dart",
+      "line": 15,
+      "end_line": 92,
+      "selector": "M03 concurrent installer download taps create one transfer",
+      "reason": "The actual Settings install callback is invoked twice before the first frame settles while the loopback response is held open. The service guard admits exactly one HTTP transfer, then completes one registered installer. This proves the overlapping download route coalesces duplicate taps; execution remains NOT_RUN."
+    }
+  ]
+}

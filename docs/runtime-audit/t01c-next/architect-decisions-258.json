@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-034.normal",
+      "manager": "M03",
+      "manager_head": "5824d08caae7a3a25828a3b4eb3cd79d046e5c55",
+      "witness_revision": "5824d08caae7a3a25828a3b4eb3cd79d046e5c55",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+      "line": 15,
+      "end_line": 84,
+      "selector": "M03 Settings download registers a completed local installer",
+      "reason": "The real Settings About update card downloads eight bytes from a loopback server to a unique installer path. The test waits for completed status, verifies the file exists, downloading is false, and the Update now action is available. This proves the successful Windows-gated local installer download result; execution remains NOT_RUN."
+    }
+  ]
+}

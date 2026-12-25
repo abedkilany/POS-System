@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-034.restart",
+      "manager": "M03",
+      "manager_head": "cc73b39d8a80c139dded2071c8893cbdeae9907c",
+      "witness_revision": "cc73b39d8a80c139dded2071c8893cbdeae9907c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+      "line": 15,
+      "end_line": 88,
+      "selector": "M03 Settings download registers a completed local installer",
+      "reason": "After the actual Settings download completes and registers the local installer path, the test clears the static updater notifier, constructs a fresh AppUpdateService, and recovers the same persisted path while the file still exists. This proves the completed installer record survives a fresh service instance; execution remains NOT_RUN."
+    }
+  ]
+}

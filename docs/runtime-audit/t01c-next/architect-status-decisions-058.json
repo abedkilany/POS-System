@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-031.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "857f879319c80345cf6a57dda67bd51d77a55a05",
+      "witness_revision": "b4401dd8a4ed75b506362c0cae5f79f25e0c910b",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_disconnect_failure_atomicity_test.dart",
+      "line": 9,
+      "selector": "late disconnect write failure exposes partial Drive settings update",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DRIVE_DISCONNECT_LATE_WRITE_LEAVES_PARTIAL_SETTINGS",
+      "reason": "A SQLite abort on the final monthly-count write makes GoogleDriveBackupService.disconnect throw after earlier sequential settings writes have already cleared enabled and access/refresh tokens. Client ID and monthly count remain at their preimage. This exposes a split Drive settings state rather than an atomic disconnect; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "578f7c9ea7471901fffb3ecb108631be4a0ba674c3f5d4cc118d0bb8d676314a"
+    }
+  ]
+}
