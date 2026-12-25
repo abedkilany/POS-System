@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-023.cross_module",
+      "manager": "M03",
+      "manager_head": "77b642115bb1f3344d4001034cd701c6aae32ded",
+      "witness_revision": "77b642115bb1f3344d4001034cd701c6aae32ded",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart",
+      "line": 51,
+      "end_line": 97,
+      "selector": "M03 Settings clear action updates persisted sync changes and queue",
+      "reason": "The witness drives the Settings > Sync clear action and confirmation, observes the user-facing count of one removed change, verifies the in-memory change and queue are empty, and independently decodes the persisted SQLite change and queue rows. Static review traces the button handler to clearLocalOnlyPendingSyncChanges and its local persistence call. This certifies the Settings-to-sync-store cross-module behavior; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-023.concurrency",
+      "manager": "M03",
+      "manager_head": "10e5520c8741022899ba417c22f7bf5a7b168ac9",
+      "witness_revision": "10e5520c8741022899ba417c22f7bf5a7b168ac9",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart",
+      "line": 148,
+      "end_line": 174,
+      "selector": "M03 overlapping pending-change clears remove one eligible change once",
+      "reason": "The witness starts two clear operations together with one eligible pending identity update and asserts their results are one removal and one no-op. It verifies both in-memory collections and persisted change/queue rows are empty. Static review confirms the method removes the candidate from memory before its first awaited persistence, so the overlapping invocation sees no eligible change. This certifies only the overlapping clear operation; execution remains NOT_RUN."
+    }
+  ]
+}
