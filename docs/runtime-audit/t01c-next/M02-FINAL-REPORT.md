@@ -185,3 +185,6 @@ Counts remain M02 435 accepted / 209 open and repository 2,230 accepted / 1,198 
 Decision 215 accepted `PRD-020.calculation` for supplier price history arithmetic: two public updates from 2 to 2.5 and 3 produce persisted cost 3, version 3, and the exact two old/new transitions. W1 independently reviewed the durable values. M02 now has 436 accepted / 208 open (141 partial, 49 missing, 18 blocked); repository totals 2,231 accepted / 1,197 open.
 
 W3 added `SET-008.concurrency`, keeping it PARTIAL/NOT_RUN because concurrent full profile snapshots do not cover the numbering editor or generated document IDs. W3 also documented `SET-018.cross_module` as a remaining consumer-coverage gap for barcode feedback. Latest verified worker heads: W1 `3d6e2086bb9dca696b0be128133e21e407ab9ae2`, W2 `78903cd7f736b7d137a0904b879995cf002bc02c`, W3 `d25db9a7bd7ecc95629d13ef17f1454a1843933a`.
+
+
+W1 reviewed `SET-006.failure_atomicity` after its durable-row assertions were strengthened. The candidate still uses the shared `updateStoreProfile` route rather than the exact Settings UI action and reads cached sync changes rather than durable queue rows, so it remains PARTIAL/NOT_RUN. Latest W1 head verified: `a9ab642316b814ecce72f8ebec0b6c14c7057bfe`. Counts unchanged.

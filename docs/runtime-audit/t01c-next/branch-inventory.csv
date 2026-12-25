@@ -173,3 +173,5 @@ audit/t01c/next/m02-w3,0e243210fcf2f3d773aa838a6506ab39a41ec3ea,current-next,M02
 
 audit/t01c/next/m02/w1,3d6e2086bb9dca696b0be128133e21e407ab9ae2,current-next,M02-W1 continuation worker,remote verified; SET-003 profile durable-read candidate
 audit/t01c/next/m02-w3,d25db9a7bd7ecc95629d13ef17f1454a1843933a,current-next,M02-W3 continuation worker,remote verified; SET-018 barcode feedback consumer gap review
+
+audit/t01c/next/m02/w1,a9ab642316b814ecce72f8ebec0b6c14c7057bfe,current-next,M02-W1 continuation worker,remote verified; SET-006 durable failure candidate retained PARTIAL
