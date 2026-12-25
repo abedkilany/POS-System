@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "73bdd34b",
+  "scope": "AUX-068 load-time backfill permissions for a sales viewer",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-068.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "AUX-068.permissions read-only sales access permits load-time snapshot backfill"
+      },
+      "proposed_status": "REVIEW_CANDIDATE",
+      "verification_logic": "The owning SalesPage is opened with salesView but without salesCreate permission after a posted sale's persisted snapshot is cleared. The candidate verifies the restricted actor can access the page and directly reads SQLite to confirm the load-time snapshot backfill restores the exact sale ID, legacyBackfill marker, and fixture-derived total.",
+      "blocker": "This extends the previously saved no-access denial case with a distinct read-only allowed actor. It assumes read permission authorizes the indexed page-load repair; execution remains NOT_RUN and no acceptance is claimed.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

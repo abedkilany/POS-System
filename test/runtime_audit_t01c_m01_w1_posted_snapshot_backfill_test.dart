@@ -888,4 +888,97 @@ void main() {
       expect(persisted.read<String>('posted_snapshot_json'), isEmpty);
     },
   );
+
+  testWidgets(
+    'AUX-068.permissions read-only sales access permits load-time snapshot backfill',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      const customerId = 'm01-w1-snapshot-viewer-customer';
+      const productId = 'm01-w1-snapshot-viewer-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Viewer Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-VIEWER',
+          name: 'M01 W1 Snapshot Viewer Product',
+          stock: 0,
+          price: 8,
+          cost: 2,
+        ),
+      );
+      final sale = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Viewer Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Viewer Product',
+            quantity: 1,
+            unitPrice: 8,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      await db.customUpdate(
+        "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      );
+      const viewerId = 'm01-w1-snapshot-viewer';
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: viewerId,
+          fullName: 'M01 W1 Snapshot Viewer',
+          username: viewerId,
+          passwordHash: '',
+          roleId: 'm01-w1-snapshot-viewer-role',
+          extraPermissions: <String>{AppPermission.salesView},
+        ),
+        currentRole: 'M01 W1 Snapshot Viewer',
+        permissions: const <String>{AppPermission.salesView},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: SalesPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await store.commerce.ensureSalesPageDataLoaded();
+
+      final persisted = await db.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final snapshot = jsonDecode(
+        persisted.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      expect(store.security.canViewSales, isTrue);
+      expect(store.security.hasPermission(AppPermission.salesCreate), isFalse);
+      expect(find.text(AppLocalizations.of(
+        tester.element(find.byType(SalesPage)),
+      ).text('no_access_sales_data')), findsNothing);
+      expect(snapshot['documentId'], sale.id);
+      expect(snapshot['legacyBackfill'], isTrue);
+      expect((snapshot['totals'] as Map)['grandTotal'], 8);
+    },
+  );
 }
