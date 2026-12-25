@@ -39,7 +39,7 @@ class _CredentialsPicker extends FilePicker {
 
 void main() {
   testWidgets(
-    'M03 imported Google credentials remain after a fresh app fixture reopen',
+    'M03 replayed Google credential import remains after a fresh fixture reopen',
     (tester) async {
       m03UseWideView(tester);
       final directory = Directory.systemTemp.createTempSync(
@@ -101,6 +101,17 @@ void main() {
       await tester.tap(importButton);
       await tester.pumpAndSettle();
       expect(picker.requests, 1);
+
+      for (var tap = 0; tap < 5; tap += 1) {
+        await tester.longPress(driveHeader);
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.widgetWithText(
+        OutlinedButton,
+        tr.text('import_google_credentials_file'),
+      ));
+      await tester.pumpAndSettle();
+      expect(picker.requests, 2);
 
       final beforeReopen = await GoogleDriveBackupService.loadSettings();
       expect(beforeReopen.clientId, 'm03-client-id.apps.googleusercontent.com');
