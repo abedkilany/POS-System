@@ -1219,6 +1219,19 @@
         "lib/features/products/products_page_methods_02.dart:537-577",
         "test/runtime_audit_sync_outbox_durability_test.dart:245-315"
       ]
+    },
+    {
+      "requirement_id": "INV-002.concurrency",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-002-C-01 concurrent warehouse preference writes feed the durable sale route",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate concurrently writes two valid warehouse IDs to the branch-scoped sale warehouse preference, reads the setting directly from SQLite, and asserts it is exactly one submitted warehouse. It then posts a sale and checks both the returned sale warehouse and an independent stock_movements row use that same persisted winner, with the expected -1 movement and total remaining quantity 3. This witnesses the preference concurrency outcome and its sale consumer; which concurrent call wins is intentionally unspecified. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_core_loading.dart:552-560",
+        "lib/core/services/local_database_service_impl_03.dart:79-116",
+        "test/runtime_audit_w11_stock_expiry_test.dart:852-927"
+      ]
     }
   ]
 }
