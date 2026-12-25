@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-017.concurrency",
+      "manager": "M03",
+      "manager_head": "73f47822503338eb3fb60ac5583e13fca12ebd01",
+      "witness_revision": "73f47822503338eb3fb60ac5583e13fca12ebd01",
+      "test_path": "test/runtime_audit_t01c_m03_w2_auto_sync_concurrency_test.dart",
+      "line": 14,
+      "end_line": 73,
+      "selector": "M03 automatic LAN sync skips timer overlap while a pull runs",
+      "reason": "Drives the public automatic LAN controller start path against a local Host that holds the first pull open. Advancing the configured periodic interval during that in-flight request leaves the independent pull request log at one; after releasing the first response and completing the run, it remains one. The candidate observes the controller overlap guard without double-invoking an internal callback. Execution remains NOT_RUN."
+    }
+  ]
+}
