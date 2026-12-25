@@ -182,4 +182,60 @@ void main() {
       expect(await _localRows(fixture), before);
     },
   );
+
+  testWidgets(
+    'M03 replaying subscriber list GET preserves the same local read result',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      final before = await _localRows(fixture);
+      var requests = 0;
+      final client = MockClient((request) async {
+        requests++;
+        expect(request.method, 'GET');
+        expect(request.url.path, '/api/admin/subscribers');
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': true,
+            'summary': <String, Object?>{'total': 1, 'active': 1},
+            'subscribers': <Object?>[
+              <String, Object?>{
+                'account_id': 'm03-replay-read-account',
+                'store_id': 'm03-replay-read-store',
+                'subscription_id': 'm03-replay-read-subscription',
+                'username': 'm03-replay-read-user',
+                'full_name': 'M03 Replay Read User',
+                'store_slug': 'm03-replay-read-store',
+                'store_name': 'M03 Replay Read Store',
+                'plan': 'standard',
+                'subscription_status': 'active',
+                'account_status': 'active',
+                'devices_limit': 2,
+                'device_count': 1,
+                'direct_sync_enabled': false,
+              },
+            ],
+          }),
+          200,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      final service = AccountAuthService(client: client);
+      addTearDown(client.close);
+
+      final first = await service.fetchAdminSubscribers(
+        adminToken: 'm03-replay-read-token',
+      );
+      final replay = await service.fetchAdminSubscribers(
+        adminToken: 'm03-replay-read-token',
+      );
+
+      expect(requests, 2);
+      expect(first.ok, isTrue);
+      expect(replay.ok, isTrue);
+      expect(replay.summary, first.summary);
+      expect(replay.subscribers.single.accountId,
+          first.subscribers.single.accountId);
+      expect(await _localRows(fixture), before);
+    },
+  );
 }
