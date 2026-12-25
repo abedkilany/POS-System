@@ -53,9 +53,16 @@ The exact checkpoint has **155 open M03-W3 pairs**: `MISSING` 121, `PARTIAL` 30,
 ## First W3 candidate batch
 
 - `AUX-005.invalid_boundary`: a new UI test submits whitespace through `AssistantChatPage`. Source review confirms `_sendQuestion` trims the input and returns before provider settings or history creation. Assertions inspect the durable conversation count and verify the chat remains mounted with no settings page; execution stays `NOT_RUN`.
-- `AUX-047.retry_idempotency`: a new UI test repeats the same rename intent for one stable conversation ID. Source review confirms the dialog passes that ID to an update scoped by ID and user scope. Assertions check one conversation row, the same ID/title, and unchanged turn-row cardinality; execution stays `NOT_RUN`.
 - `AUX-042.invalid_boundary`: the existing invalid-chain UI case is added to the W3 worker claim manifest as a candidate, with its selector and exact assertions above. No ledger status is changed.
+
+Architect decisions after the exact checkpoint accepted `AUX-042.invalid_boundary` (decision 127) and `AUX-005.invalid_boundary` (decision 128), both as static evidence with execution still `NOT_RUN`. These decisions are reflected in the architect ledger; this worker branch does not rewrite it.
+
+`AUX-047.retry_idempotency` was rejected as a candidate and remains open. `renameConversation` writes `updated_at` on every replay, while the proposed witness checked only the title, ID and turn count. Those assertions omitted a changed durable side effect. The proposed test and worker claim were removed; no idempotency is inferred without an owner contract.
+
+## Next W3 candidate
+
+- `AUX-039.permissions`: a new restricted-session test gives the actor `maintenanceView` without `maintenanceManage`, attempts the Maintenance Diagnostics route, checks that route action is disabled and `DiagnosticsPage` does not mount, and verifies the save picker receives no request. Source review confirms the all-data export action is only reachable inside `DiagnosticsPage`, which the Maintenance route gates on `canManageMaintenance`. The candidate remains `NOT_RUN`.
 
 ## Resume point
 
-Continue on `audit/t01c/next/m03/w3-resume` from the follow-up commit containing this report and candidate tests. Keep all central statuses open pending independent Architect review. Preserve every execution state as `NOT_RUN`.
+Continue on `audit/t01c/next/m03/w3-resume` from the follow-up commit containing this report and candidate tests. Keep unresolved central statuses open pending independent Architect review. Preserve every execution state as `NOT_RUN`.
