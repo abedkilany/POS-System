@@ -1,0 +1,16 @@
+{
+  "worker": "M02-W1",
+  "requirement": "SEC-014.normal",
+  "status": "MISSING_RETAIN_NOT_RUN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/sync_unified/unified_auto_sync_controller.dart:83-132",
+    "lib/core/sync_unified/unified_sync_engine.dart:13-16,64-67",
+    "lib/core/sync_unified/direct_sync_transport_adapter.dart:19-32",
+    "test/runtime_audit_security_barcode_test.dart:378-392"
+  ],
+  "continuation_finding": "The LoginGate Check resume status callback calls UnifiedSyncFactory.activeEngine(widget.store).syncNow() for a client and displays resume only when the returned result is ok and the local host-suspension projection is clear. The current factory chooses cached concrete LAN or Direct adapters. `directEngine` accepts a client parameter but does not pass it into DirectSyncTransportAdapter; the adapter constructor also has no transport-response injection. The existing indexed test reads source text only and does not invoke the route.",
+  "technical_blocker": "No deterministic fixture in the pinned test tree controls a successful host-resume response at this LoginGate action. A test that seeds the local suspension projection or directly drives an adapter would not establish the indexed button-to-sync result path. Under the no-application-code-change constraint, the concrete factory path exposes no seam to inject the engine/service and assert cleared suspension plus the visible resumed outcome.",
+  "next_evidence_needed": "Keep MISSING / NOT_RUN pending an existing deterministic route fixture or an authorized injectable transport seam. Do not infer normal success from source-string checks or adapter-only outcomes."
+}
