@@ -498,3 +498,10 @@ W1 also documented `AUX-063.reversal` as MISSING because retry after failed star
 Decision 212 accepted `INV-031.cross_module` for the catalog and warehouse-availability consumer into the local transfer draft. The rendered row shows the seeded available quantity, selection creates the expected draft total, and direct SQLite reads show no order or stock change before submission. W1 independently reviewed the exact boundary. M02 now has 433 accepted / 211 open (144 partial, 49 missing, 18 blocked); repository totals 2,228 accepted / 1,200 open.
 
 W1 separately reviewed `BAR-003.failure_atomicity`: the unrun second-row failure candidate observes cached/durable divergence and lacks approved compensation, so the row remains MISSING/NOT_RUN. Latest worker heads observed: W1 `49f1509eb3fe374e86334d7f50e4c9654831caf4`, W2 `4b517cddb21fe5af6cdec6452281f4ed630ff154`, W3 `584c82d2a5584340417911781a73929567d7526a`.
+
+
+## M02 continuation — 2026-12-25 18:06 UTC
+
+W2 added `INV-031.restart`: a fresh AppStore/page discards an unsubmitted draft while durable orders remain absent and stock is unchanged. It remains PARTIAL/NOT_RUN, scoped to ephemeral draft state. W3 added `INV-017.failure_atomicity`: injected cancel-write failure leaves SQLite open while AppStore memory says cancelled; it remains PARTIAL/NOT_RUN and documents divergence rather than atomic success. W1 strengthened the SEC-011 local replay witness but kept it MISSING because stable replay identity and remote semantics are unresolved. Counts remain M02 433 accepted / 211 open and repository 2,228 accepted / 1,200 open.
+
+Latest verified worker heads: W1 `7ddfd93184b491f692199fce61273cbfb6973a6d`, W2 `3b1db041d32c96eb955441a80e76aa366cc4b652`, W3 `584c82d2a5584340417911781a73929567d7526a`.
