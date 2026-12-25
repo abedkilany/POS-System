@@ -31,9 +31,10 @@ class M03Fixture {
     File? file,
     DeviceRole role = DeviceRole.host,
     SyncMode syncMode = SyncMode.localOnly,
+    Map<String, String>? secureStorageValues,
   }) async {
     SharedPreferences.setMockInitialValues(const <String, Object>{});
-    final secureValues = <String, String>{};
+    final secureValues = secureStorageValues ?? <String, String>{};
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(_storage, (call) async {
       switch (call.method) {
