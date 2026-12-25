@@ -48578,6 +48578,21 @@
       "line": 348,
       "end_line": 477,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "9901b2f33e0a6c1a61d62515c61f792cfedae8fe",
+      "requirement_id": "SET-001.physical_reads_writes",
+      "witness_ref": "9901b2f33e0a6c1a61d62515c61f792cfedae8fe",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state",
+      "reason": "After a valid same-role setup identity update, the test independently queries both settings and local_key_values rows for app_identity_v1 and host_authoritative_sync_device_state_v1. It compares the full identity JSON to updated.toJson(), checks both mirrors match, asserts device/store/branch/host identity and active transport, and checks global/Direct/LAN cursor and sequence fields remain at their captured preimage. W1 independently reviewed the key ownership and persisted fields. This accepts the bounded local SQLite setup identity/device-state writes; it does not claim role-transition or remote transport behavior. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 803,
+      "end_line": 870,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83820,6 +83835,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 348,
         "end_line": 477,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-001.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After a valid same-role setup identity update, the test independently queries both settings and local_key_values rows for app_identity_v1 and host_authoritative_sync_device_state_v1. It compares the full identity JSON to updated.toJson(), checks both mirrors match, asserts device/store/branch/host identity and active transport, and checks global/Direct/LAN cursor and sequence fields remain at their captured preimage. W1 independently reviewed the key ownership and persisted fields. This accepts the bounded local SQLite setup identity/device-state writes; it does not claim role-transition or remote transport behavior. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "9901b2f33e0a6c1a61d62515c61f792cfedae8fe",
+        "requirement_id": "SET-001.physical_reads_writes",
+        "witness_ref": "9901b2f33e0a6c1a61d62515c61f792cfedae8fe",
+        "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+        "selector": "AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state",
+        "reason": "After a valid same-role setup identity update, the test independently queries both settings and local_key_values rows for app_identity_v1 and host_authoritative_sync_device_state_v1. It compares the full identity JSON to updated.toJson(), checks both mirrors match, asserts device/store/branch/host identity and active transport, and checks global/Direct/LAN cursor and sequence fields remain at their captured preimage. W1 independently reviewed the key ownership and persisted fields. This accepts the bounded local SQLite setup identity/device-state writes; it does not claim role-transition or remote transport behavior. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 803,
+        "end_line": 870,
         "execution": "NOT_RUN"
       }
     }
