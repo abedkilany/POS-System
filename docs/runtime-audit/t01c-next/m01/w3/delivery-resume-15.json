@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "3aeb823ce9b3475f7511e934e58a09136b9f3864",
+  "scope": "M01-W3 purchase draft line permission gate across both entry points",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-015.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_draft_line_permission_test.dart",
+        "selector": "purchase draft line entry is disabled for view-only actor",
+        "line": 15
+      },
+      "source_reference": "lib/features/purchases/purchases_page.dart:220-229; lib/features/purchases/purchase_workstation_page.dart:330-334; test/runtime_audit_t01c_m01_w3_purchase_draft_line_permission_test.dart:15-78",
+      "verification_logic": "A purchasesView-only actor can open PurchasesPage but cannot manage purchases. The test checks the New Purchase callback is null and no draft dialog opens. It then opens PurchaseWorkstationPage directly and requires the route's no-access view and no product entry. This covers both entry points named by the indexed draft-line operation for the restricted actor.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Static source review confirms the exact New Purchase callback and workstation page management gate; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
