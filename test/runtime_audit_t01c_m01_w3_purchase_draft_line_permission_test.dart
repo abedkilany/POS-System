@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/features/purchases/purchase_workstation_page.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
@@ -59,6 +60,21 @@ void main() {
       expect(newPurchase, findsOneWidget);
       expect(tester.widget<FilledButton>(newPurchase).onPressed, isNull);
       expect(find.byType(AlertDialog), findsNothing);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: PurchaseWorkstationPage(store: store),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('no_access_purchase_records')), findsOneWidget);
+      expect(find.text('W02 fixture product'), findsNothing);
     },
   );
 }
