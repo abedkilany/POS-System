@@ -326,3 +326,7 @@ audit/t01c/next/architect-m02,019b9774,current-next,M02 architect continuation,l
 audit/t01c/next/m02/w1,120a8aa6238e400f0c269be3954b016210410260,current-next,M02-W1 continuation worker,SEC-001 cross-module review
 audit/t01c/next/m02-w2,fe36f4412482637d6ff6064d622c2bc3a84b9dbb,current-next,M02-W2 continuation worker,PRD-020 exact outbox payload candidate
 audit/t01c/next/m02-w3,b971a34ef930135884a911114f38630d2db91253,current-next,M02-W3 continuation worker,PRD-020 failure review
+audit/t01c/next/architect-m02,c3ca8537,current-next,M02 architect continuation,local checkpoint pending publication
+audit/t01c/next/m02/w1,20cd3e5c03ee9c26ab29398beb6472000d3a46bc,current-next,M02-W1 continuation worker,PRD-021 handoff review
+audit/t01c/next/m02-w2,c0c3336c0195bc3b52086d5010e6d61c311a1cb5,current-next,M02-W2 continuation worker,INV-025 overlap seam blocker
+audit/t01c/next/m02-w3,73446cbbc704e79dd61d8ffc922827876ab489f5,current-next,M02-W3 continuation worker,INV-025 concurrency review
