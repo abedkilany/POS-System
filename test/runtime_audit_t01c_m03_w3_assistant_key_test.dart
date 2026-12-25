@@ -454,4 +454,60 @@ void main() {
       expect(secureStorage.values, [key]);
     },
   );
+
+  testWidgets(
+    'M03 assistant provider save failure exposes no stored credential',
+    (tester) async {
+      final secureStorage = <String, String>{};
+      final fixture = (await tester.runAsync(
+        () => M03Fixture.open(secureStorageValues: secureStorage),
+      ))!;
+      const provider = AssistantProvider.gemini;
+      await AssistantProviderSettingsService.savePreferredProvider(
+        store: fixture.store,
+        provider: provider,
+      );
+      const channel = MethodChannel(
+        'plugins.it_nomads.com/flutter_secure_storage',
+      );
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'write') {
+          throw PlatformException(code: 'simulated_secure_write_failure');
+        }
+        if (call.method == 'read') {
+          return secureStorage[call.arguments['key'] as String];
+        }
+        throw MissingPluginException(call.method);
+      });
+
+      await tester.pumpWidget(
+        m03App(AssistantProviderSettingsPage(store: fixture.store)),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AssistantProviderSettingsPage)),
+      );
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), 'gemini-2.0-flash');
+      await tester.enterText(fields.at(1), 'M03-failed-provider-key');
+      await tester.tap(find.widgetWithText(
+        FilledButton,
+        tr.text('assistant_save_provider'),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(secureStorage, isEmpty);
+      expect(
+        await AssistantProviderSettingsService.hasApiKey(
+          store: fixture.store,
+          provider: provider,
+        ),
+        isFalse,
+      );
+      expect(find.text(tr.text('assistant_saved')), findsNothing);
+      expect(find.widgetWithText(OutlinedButton, tr.text('assistant_remove_key')),
+          findsNothing);
+    },
+  );
 }

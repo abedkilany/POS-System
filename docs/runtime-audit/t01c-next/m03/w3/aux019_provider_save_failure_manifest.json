@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W3-AUX-019-provider-save-failure-01",
+  "worker": "M03-W3",
+  "scope": "Assistant provider save when platform secure storage rejects the credential write.",
+  "bundle_size": 1,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-019.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+        "selector": "M03 assistant provider save failure exposes no stored credential",
+        "line": 459
+      },
+      "source_reference": "lib/features/assistant/assistant_provider_settings_page.dart#L155-L195; lib/features/assistant/assistant_provider_settings_service.dart#L25-L44",
+      "verification_logic": "Injects platform secure-storage write failure through the actual Save Provider action and checks no credential is stored/readable, no removal affordance appears, and the UI does not report save success.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
