@@ -221,6 +221,18 @@
       "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
       "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
       "reason": "After cancelling an existing open count, the test invokes cancel again while it is no longer open. It confirms the persisted status and updatedAt remain unchanged, covering the defined no-op for a non-open session. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-001.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-001-N-01 product creation persists normalized catalog data",
+      "reason": "After creating the product, directly reads its pending_sync_changes row and checks entity ID, create operation, and serialized product ID/code/name in the sync payload. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-003.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "After product deletion, directly reads the product and supplier-product-price pending sync rows and verifies delete operation, exact entity/product IDs, and serialized deletedAt values. Candidate execution remains NOT_RUN."
     }
   ]
 }

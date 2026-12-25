@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -68,6 +70,31 @@ void main() {
             .isDeleted,
         isTrue,
       );
+      final productSync = await db.customSelect(
+        "SELECT entity_id, operation, payload_json FROM pending_sync_changes "
+        "WHERE entity_type = 'product' AND entity_id = ?",
+        variables: <Variable<Object>>[Variable<String>(productId)],
+      ).getSingle();
+      expect(productSync.read<String>('entity_id'), productId);
+      expect(productSync.read<String>('operation'), 'delete');
+      final productSyncPayload =
+          jsonDecode(productSync.read<String>('payload_json')) as Map;
+      expect(productSyncPayload['id'], productId);
+      expect(productSyncPayload['deletedAt'], isNotNull);
+      final supplierPriceSync = await db.customSelect(
+        "SELECT entity_id, operation, payload_json FROM pending_sync_changes "
+        "WHERE entity_type = 'supplier_product_price' AND entity_id = ?",
+        variables: <Variable<Object>>[
+          Variable<String>(supplierPrice.id),
+        ],
+      ).getSingle();
+      expect(supplierPriceSync.read<String>('entity_id'), supplierPrice.id);
+      expect(supplierPriceSync.read<String>('operation'), 'delete');
+      final supplierPriceSyncPayload =
+          jsonDecode(supplierPriceSync.read<String>('payload_json')) as Map;
+      expect(supplierPriceSyncPayload['productId'], productId);
+      expect(supplierPriceSyncPayload['id'], supplierPrice.id);
+      expect(supplierPriceSyncPayload['deletedAt'], isNotNull);
       final deleteEvent = await db.customSelect(
         "SELECT entity_id, operation FROM sync_events "
         "WHERE entity_type = 'product' AND entity_id = ? "
