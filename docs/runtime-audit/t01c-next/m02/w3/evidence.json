@@ -65,6 +65,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-012-I-01 used unit cannot be deleted without replacement",
       "reason": "Attempts to delete a unit still referenced by a product without a replacement, checks the expected rejection, and verifies the linked product and active unit remain unchanged in memory and SQLite. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-003.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "Creates an unreferenced product, deletes it through the catalog owner, and checks absence from the active in-memory catalog, the durable product deletion marker, and the matching product delete sync event. Candidate execution remains NOT_RUN."
     }
   ]
 }
