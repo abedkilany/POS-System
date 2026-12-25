@@ -153,6 +153,7 @@ void main() {
       expect(addExpense, findsOneWidget);
       expect(tester.widget<FilledButton>(addExpense).onPressed, isNull);
       expect(find.byTooltip(tr.text('manage_expense_types')), findsNothing);
+      expect(find.byTooltip(tr.text('manage_expense_categories')), findsNothing);
     },
   );
 }
