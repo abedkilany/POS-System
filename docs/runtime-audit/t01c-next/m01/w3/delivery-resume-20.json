@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "f23d73e94c83ea4edcc014d2d89d934370d8710e",
+  "scope": "M01-W3 received purchase edit reversal and history verification",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-020.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "received purchase edit retains payment and blocks underfunded reduction",
+        "line": 2553,
+        "end_line": 2675
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:159-160, 177-254, 357-420; test/runtime_audit_w02_purchase_gap_cases_test.dart:2553-2675",
+      "verification_logic": "The witness changes a received 4 × USD 6 purchase to 5 × USD 6, rejects an underfunded reduction, and then restores the original 4 × USD 6 state. It checks the stable purchase identity, original paid amount, restored balance due, and stock quantity. New direct SQLite assertions verify the final status/version, line quantity/cost, and two `edit_repost` sync events for the same purchase, preserving attributable edit history.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Static source review confirms received edits reverse and repost inside a transaction and record `edit_repost` after commit; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
