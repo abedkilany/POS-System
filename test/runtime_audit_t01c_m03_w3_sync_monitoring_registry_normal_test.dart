@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
@@ -33,6 +34,12 @@ void main() {
           ),
         },
       ).save();
+      final registryBefore = await fixture.database.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>(LanSyncSettings.storageKey),
+        ],
+      ).getSingle();
 
       await tester.pumpWidget(
         m03App(SettingsPage(
@@ -52,6 +59,14 @@ void main() {
       expect(find.text('M03 registered monitoring client'), findsOneWidget);
       expect(find.text(tr.text('delete')), findsOneWidget);
       expect(find.text(tr.text('suspend')), findsOneWidget);
+      final registryAfter = await fixture.database.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>(LanSyncSettings.storageKey),
+        ],
+      ).getSingle();
+      expect(registryAfter.read<String>('value'),
+          registryBefore.read<String>('value'));
     },
   );
 
