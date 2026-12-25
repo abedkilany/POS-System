@@ -858,6 +858,60 @@ void main() {
     expect(edited.totalUnits, 5);
     expect(await _warehouseQuantity(store, 'w12-edit-product', source.id), 7);
     expect(await _warehouseQuantity(store, 'w12-edit-product', destination.id), 5);
+    final db = SqliteMigrationManager.database!;
+    final movementRowsBeforeFailure = await _countRows(
+      'stock_movements',
+      'reference_id = ? AND deleted_at = ?',
+      <Variable<Object>>[Variable<String>(order.id), const Variable<String>('')],
+    );
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w12_reject_transfer_order_edit
+      BEFORE UPDATE ON warehouse_transfer_orders
+      BEGIN SELECT RAISE(ABORT, 'W12 injected transfer order write failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.editWarehouseTransferOrder(
+          orderId: order.id,
+          expectedVersion: edited.version,
+          fromWarehouseId: source.id,
+          toWarehouseId: destination.id,
+          items: const <WarehouseTransferOrderItem>[
+            WarehouseTransferOrderItem(
+              productId: 'w12-edit-product',
+              productName: 'Edit product',
+              quantity: 6,
+            ),
+          ],
+        ),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W12 injected transfer order write failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w12_reject_transfer_order_edit');
+    }
+    final persistedAfterFailure = (await BusinessSqliteStore.readWarehouseTransferOrders(db))
+        .singleWhere((item) => item.id == order.id);
+    expect(persistedAfterFailure.version, edited.version);
+    expect(persistedAfterFailure.items.single.baseQuantity, 5);
+    expect(await _warehouseQuantity(store, 'w12-edit-product', source.id), 7);
+    expect(await _warehouseQuantity(store, 'w12-edit-product', destination.id), 5);
+    expect(
+      await _countRows(
+        'stock_movements',
+        'reference_id = ? AND deleted_at = ?',
+        <Variable<Object>>[Variable<String>(order.id), const Variable<String>('')],
+      ),
+      movementRowsBeforeFailure,
+    );
+    expect(
+      await _countRows(
+        'sync_events',
+        "entity_type = 'warehouse_transfer_order' AND entity_id = ? AND operation = 'posted_edit'",
+        <Variable<Object>>[Variable<String>(order.id)],
+      ),
+      1,
+    );
     await expectLater(
       store.inventory.editWarehouseTransferOrder(
         orderId: order.id,

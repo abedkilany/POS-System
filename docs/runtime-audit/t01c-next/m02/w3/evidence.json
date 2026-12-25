@@ -963,6 +963,19 @@
         "lib/data/app_store_warehouse_cash_transfers_refunds.dart:4-31",
         "test/runtime_audit_w12_counts_transfers_test.dart:1260-1328"
       ]
+    },
+    {
+      "requirement_id": "INV-020.failure_atomicity",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "After a successful transfer-order edit establishes a durable baseline, the candidate injects a SQLite trigger that aborts the next warehouse_transfer_orders update late in the edit pipeline. It expects the database error and then independently checks the original edited order version/items, both warehouse totals, stock-movement row count, and posted-edit sync-event count are unchanged. This tests rollback across reversal/rebuild effects and order persistence; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_warehouse_cash_transfer_edit.dart:123-147",
+        "lib/data/app_store_warehouse_cash_transfer_edit.dart:340-370",
+        "test/runtime_audit_w12_counts_transfers_test.dart:861-914"
+      ]
     }
   ]
 }
