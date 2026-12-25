@@ -83,6 +83,8 @@ void main() {
       var requestCount = 0;
       final client = MockClient((request) async {
         requestCount += 1;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/auth/register');
         if (!requestStarted.isCompleted) requestStarted.complete();
         await responseGate.future;
         return http.Response(
