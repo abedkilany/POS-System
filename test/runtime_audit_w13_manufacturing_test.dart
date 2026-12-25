@@ -954,7 +954,36 @@ void main() {
       quantityDelta: 5,
       reason: 'W13 completed-order retention fixture',
     );
-    await store.inventory.deleteManufacturingOrder('w13-missing-order-id');
+    final db = SqliteMigrationManager.database!;
+    const missingOrderId = 'w13-missing-order-id';
+    final ordersBeforeMissingDelete = await _rowCount(
+      'manufacturing_orders',
+      'deleted_at = ?',
+      <Variable<Object>>[const Variable<String>('')],
+    );
+    final cachedOrdersBeforeMissingDelete =
+        store.inventory.manufacturingOrders.map((item) => item.id).toList();
+    await store.inventory.deleteManufacturingOrder(missingOrderId);
+    expect(
+      await _rowCount(
+        'manufacturing_orders',
+        'deleted_at = ?',
+        <Variable<Object>>[const Variable<String>('')],
+      ),
+      ordersBeforeMissingDelete,
+    );
+    expect(
+      store.inventory.manufacturingOrders.map((item) => item.id).toList(),
+      cachedOrdersBeforeMissingDelete,
+    );
+    expect(
+      await _rowCount(
+        'sync_events',
+        "entity_type = 'manufacturing_order' AND entity_id = ?",
+        <Variable<Object>>[const Variable<String>(missingOrderId)],
+      ),
+      0,
+    );
     final open = await store.inventory.startManufacturingOrder(
       bomId: bom.id,
       quantity: 1,
@@ -987,7 +1016,6 @@ void main() {
       permissions: Set<String>.from(AppPermission.all),
       rememberLogin: false,
     );
-    final db = SqliteMigrationManager.database!;
     await db.customStatement('''
       CREATE TEMP TRIGGER w13_reject_order_delete
       BEFORE INSERT ON manufacturing_orders
