@@ -11,6 +11,55 @@ import 'package:ventio/models/app_user.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
+  test(
+    'M03 failed conversation delete preserves the conversation and its turns',
+    () async {
+      final fixture = await M03Fixture.open();
+      final history = AssistantChatHistoryStore();
+      final exchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'Preserve this conversation when delete fails.',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: exchange.exchangeId,
+        assistantContent: 'Preserve this turn when delete fails.',
+        reports: const <Map<String, Object?>>[],
+      );
+      await fixture.database.customStatement('''
+        CREATE TRIGGER m03_w2_reject_assistant_conversation_delete
+        BEFORE DELETE ON assistant_conversations
+        BEGIN
+          SELECT RAISE(ABORT, 'M03 injected assistant history delete failure');
+        END;
+      ''');
+
+      await expectLater(
+        history.deleteConversation(
+          fixture.store,
+          conversationId: exchange.conversationId,
+        ),
+        throwsA(predicate<Object>(
+          (error) => error
+              .toString()
+              .contains('M03 injected assistant history delete failure'),
+        )),
+      );
+      final conversations = await history.listConversations(fixture.store);
+      final turns = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS turn_count FROM assistant_chat_turns '
+        'WHERE conversation_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(exchange.conversationId),
+        ],
+      ).getSingle();
+
+      expect(conversations, hasLength(1));
+      expect(conversations.single.id, exchange.conversationId);
+      expect(turns.read<int>('turn_count'), 1);
+    },
+  );
+
   testWidgets(
     'M03 deleted assistant conversation remains absent after file reopen',
     (tester) async {
