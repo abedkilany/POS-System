@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
@@ -113,6 +114,18 @@ void main() {
     expect(
       registry[existingClientDeviceId]?.lastSeenAt,
       isNot(previousSeenAt),
+    );
+    final tr = AppLocalizations.of(
+      tester.element(find.byType(SyncMonitoringSection)),
+    );
+    await tester.tap(find.text(tr.text('sync_monitoring_diagnostics')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(tr.text('refresh')).first);
+    await tester.pumpAndSettle();
+    expect(deviceListRequests, greaterThan(1));
+    expect(
+      LanSyncSettings.load().hostRegistry.keys.toSet(),
+      <String>{clientDeviceId, existingClientDeviceId},
     );
     final rawSettings = LocalDatabaseService.getString(LanSyncSettings.storageKey);
     expect(rawSettings, isNotNull);
