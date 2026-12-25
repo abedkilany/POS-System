@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1",
+  "requirement": "SET-006.failure_atomicity",
+  "status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-W14-SET-006-FA-01 injected store-profile persistence failure leaves profile unchanged",
+  "related_candidate_head": "3d6e2086bb9dca696b0be128133e21e407ab9ae2",
+  "source_refs": [
+    "lib/features/settings/settings_page_financial_actions.dart:22-239",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-476",
+    "test/runtime_audit_w14_store_currency_test.dart:855-923"
+  ],
+  "review": "The shared injected store_profile_v5 failure witness has since been strengthened with direct SQLite reads of the durable profile value before the attempted change and after failure/reload, in addition to its cached field and sync-change assertions. The fixture includes a base-currency transition and several related profile values, so the persisted profile row is independently observed for this failure boundary.",
+  "remaining_scope_gap": "The shared selector maps multiple SET requirements and calls updateStoreProfile directly rather than driving the exact indexed financial-settings UI action. It also checks the in-memory sync-change collection rather than directly comparing durable sync queue/event rows. Keep PARTIAL/NOT_RUN pending route-specific evidence and execution."
+}
