@@ -232,8 +232,46 @@ void main() {
     final refusal = results.singleWhere((result) => result.$2 != null);
     expect(refusal.$2!.message,
         'Allocation exceeds remaining balance of ${first.invoiceNo}.');
-    await _expectReceipt(customerId, success.$1, 6, [(first.id, 6)]);
-    final invoiceState = await SqliteMigrationManager.database!.customSelect(
+    final db = SqliteMigrationManager.database!;
+    final receiptId = await _expectReceipt(
+      customerId,
+      success.$1,
+      6,
+      [(first.id, 6)],
+    );
+    final requestRows = await db.customSelect(
+      '''SELECT idempotency_key FROM receipt_vouchers
+         WHERE idempotency_key IN (?, ?) AND deleted_at = ''
+         ORDER BY idempotency_key''',
+      variables: [Variable<String>(success.$1), Variable<String>(refusal.$1)],
+    ).get();
+    expect(requestRows.map((row) => row.read<String>('idempotency_key')),
+        [success.$1]);
+    final durablePosting = await db.customSelect(
+      '''
+      SELECT
+        (SELECT COUNT(*) FROM journal_entries
+         WHERE reference_type = 'receipt_voucher' AND reference_id = ?
+           AND status = 'posted' AND deleted_at = '') AS journals,
+        (SELECT COUNT(*) FROM payment_allocations
+         WHERE voucher_type = 'receipt' AND voucher_id = ?
+           AND deleted_at = '') AS allocations,
+        (SELECT COUNT(*) FROM account_transactions
+         WHERE account_id = ? AND reference_id = ?
+           AND transaction_type = 'paymentReceived' AND deleted_at = '') AS movements
+      ''',
+      variables: [
+        Variable<String>(receiptId),
+        Variable<String>(receiptId),
+        Variable<String>(customerId),
+        Variable<String>(receiptId),
+      ],
+    ).getSingle();
+    expect(
+      durablePosting.data,
+      {'journals': 1, 'allocations': 1, 'movements': 1},
+    );
+    final invoiceState = await db.customSelect(
       'SELECT id, paid_amount, payment_status FROM sales WHERE id IN (?, ?)',
       variables: [Variable<String>(first.id), Variable<String>(second.id)],
     ).get();

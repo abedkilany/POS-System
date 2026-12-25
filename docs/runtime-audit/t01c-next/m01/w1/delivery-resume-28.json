@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "14b5069c",
+  "scope": "M01-W1 allocated customer receipt concurrency witness",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_gap_characterizations": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-005.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "candidate_status": "OPEN_REVIEW_CANDIDATE",
+      "witness": {
+        "path": "test/runtime_audit_t01c_customer_invoice_receipt_durability_test.dart",
+        "selector": "two overlapping allocated receipts cannot consume one invoice balance twice"
+      },
+      "verification_logic": "Two calls use distinct stable receipt keys against the same remaining invoice balance. The test requires one caller to be refused, one durable receipt row for the winner key, no durable row for the losing key, exactly one linked posted journal/allocation/account movement, and the persisted invoice balance to reflect only the winner.",
+      "execution": "NOT_RUN",
+      "canonical_ledger_modified": false
+    }
+  ]
+}
