@@ -671,8 +671,12 @@ void main() {
     ), 0);
     expect(await _warehouseQuantity(restarted, product.id, source.id), 5);
 
+    // AUD-T01C-W12-INV031-NORMAL: remove the rendered draft line and prove
+    // its delete affordance is gone while the catalog product remains.
+    expect(find.byIcon(Icons.delete_outline), findsOneWidget);
     await tester.tap(find.byIcon(Icons.delete_outline).first);
     await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.delete_outline), findsNothing);
     expect(find.textContaining('(0)'), findsOneWidget);
     expect(find.textContaining('Total: 0'), findsOneWidget);
     expect(find.text(product.name), findsOneWidget);
