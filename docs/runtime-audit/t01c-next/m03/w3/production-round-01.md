@@ -8,7 +8,7 @@
 - Previous W3 resume head reviewed: `de4a325aaf0c98b538c31b0a8f4cfaf1ede3a419`.
 - Isolated branch: `audit/t01c/next/m03/w3-production`.
 - Worktree: `/workspace/POS-System-M03-W3`.
-- Current worker head before this report refresh: `bb1367562576c10e858d88790663ae3c6f8a3cb4`.
+- Current worker head before this report refresh: `03ea2101522e87d581032014377dd440a8d25982`.
 - Starting W3 ledger: 102 `MISSING`, 25 `PARTIAL`, 4 `BLOCKED`; all execution states are `NOT_RUN`.
 
 ## New behavioral witness candidates
@@ -27,6 +27,7 @@
 | `AUX-057.retry_idempotency` | `test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart` | A repeated 10-second local-only indicator refresh returns the same disabled LAN status and preserves malformed raw settings. |
 | `SYS-034.invalid_boundary` | `test/runtime_audit_t01c_m03_w3_database_browse_invalid_boundary_test.dart` | Malformed JSON renders as a scalar row and its stored bytes remain unchanged. |
 | `SYS-042.restart` | `test/runtime_audit_t01c_m03_w3_drive_folder_link_restart_test.dart` | The saved folder ID remains available to the actual copy-link action after reopening the file-backed store, with the same clipboard URL. |
+| `SYS-042.permissions` | `test/runtime_audit_t01c_m03_w3_drive_folder_link_permissions_test.dart` | A backupExport-only actor can access the read-only folder-link action without backupManage; copying yields the saved exact Drive URL and does not change settings. |
 | `SYS-043.permissions` | `test/runtime_audit_t01c_m03_w3_sync_trace_permissions_test.dart` | A settings/sync-view actor without sync-manage can invoke the trace clear control; the action removes `[SYNC_TRACE]` lines while retaining a non-sync diagnostic line. |
 
 The selected-key cancellation assertion is retained as an additional invariant but is not claimed as an invalid-boundary candidate. No decision has been made here to accept any candidate. Architect review is required.
