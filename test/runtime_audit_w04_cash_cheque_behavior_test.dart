@@ -1366,11 +1366,44 @@ void main() {
       final location = await db.customSelect(
         "SELECT current_balance FROM cash_locations WHERE id='w04-migration-drawer'").getSingle();
       expect(first.legacyReceiptsFound, 1);
+      expect(migrations.every((report) => !report.hasErrors), isTrue);
+      expect(
+        migrations.fold<int>(0, (sum, report) => sum + report.vouchersCreated),
+        1,
+      );
+      expect(
+        migrations.fold<int>(0, (sum, report) => sum + report.ledgerRowsCreated),
+        1,
+      );
       expect(voucherCount.read<int>('n'), 1);
       expect(ledgerCount.read<int>('n'), 1);
       expect(second.vouchersCreated, 0);
       expect(second.ledgerRowsCreated, 0);
       expect(location.read<double>('current_balance'), 321);
+      final migratedReceipt = await db.customSelect('''
+        SELECT id, customer_id, amount, unallocated_amount, status
+        FROM receipt_vouchers
+        WHERE id = 'legacy_receipt_w04-legacy-receipt'
+      ''').getSingle();
+      expect(migratedReceipt.read<String>('customer_id'), 'w04-customer');
+      expect(migratedReceipt.read<double>('amount'), 50);
+      expect(migratedReceipt.read<double>('unallocated_amount'), 50);
+      expect(migratedReceipt.read<String>('status'), 'posted');
+      final migratedLedger = await db.customSelect('''
+        SELECT id, type, direction, amount, reference_type, reference_id,
+               cash_location_id
+        FROM cash_ledger_transactions
+        WHERE reference_type = 'receipt_voucher'
+          AND reference_id = 'legacy_receipt_w04-legacy-receipt'
+          AND deleted_at = ''
+      ''').getSingle();
+      expect(migratedLedger.read<String>('type'), 'receipt');
+      expect(migratedLedger.read<String>('direction'), 'in');
+      expect(migratedLedger.read<double>('amount'), 50);
+      expect(migratedLedger.read<String>('reference_id'),
+          migratedReceipt.read<String>('id'));
+      expect(migratedLedger.read<String>('cash_location_id'),
+          'w04-migration-drawer');
       final reversed = await CashReversalService(db).reverseReference(
         referenceType: 'receipt_voucher',
         referenceId: 'legacy_receipt_w04-legacy-receipt',

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-068.restart",
+      "manager": "M01",
+      "manager_head": "5e5b6f5153f04b9ff5e96b3b06e3406985265893",
+      "witness_revision": "5e5b6f5153f04b9ff5e96b3b06e3406985265893",
+      "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+      "line": 355,
+      "end_line": 488,
+      "selector": "posted document snapshots backfill after SQLite reopen",
+      "reason": "The test clears snapshots on one sale and one received purchase, shuts down the store, reopens the validated SQLite file into a distinct database instance, then drives both owner load methods. Direct SQLite reads check document identity/type, legacyBackfill, independently derived USD 22 and USD 12 totals, and one persisted row for each document. Execution remains NOT_RUN."
+    }
+  ]
+}

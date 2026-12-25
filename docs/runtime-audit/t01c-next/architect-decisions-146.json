@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-019.calculation",
+      "manager": "M01",
+      "manager_head": "9c6d285309a396fbe8dab88c953e01c51cb2273c",
+      "witness_revision": "5321942a3141656ece82654462d17ef249317696",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 419,
+      "end_line": 490,
+      "selector": "duplicate purchase creates a separate editable draft",
+      "reason": "The source and duplicated draft are both independently fixed at quantity 2 and unit cost USD 6, yielding USD 12. The witness checks those values in memory and reads the saved duplicate line from SQLite, multiplying persisted quantity and cost to confirm the same USD 12 total. Execution remains NOT_RUN."
+    }
+  ]
+}

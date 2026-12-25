@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-030.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "witness_revision": "97aa29a83fd775dc536ce770aa930615d86f5ade",
+      "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+      "line": 58,
+      "end_line": 183,
+      "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+      "reason": "The widget witness intercepts Clipboard.setData at the platform channel and asserts the exact fresh Direct trace text copied after create and edit. It checks no extra clipboard artifact for local transport. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-030.cross_module",
+      "manager": "M01",
+      "manager_head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "witness_revision": "97aa29a83fd775dc536ce770aa930615d86f5ade",
+      "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+      "line": 58,
+      "end_line": 183,
+      "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+      "reason": "Supplier saves through the CommerceDomainPort fixture emit Direct diagnostics consumed by the SuppliersPage trace dialog and clipboard action. The witness observes the exact create/edit trace and verifies local transport does not show/copy one; scope is limited to this UI-to-diagnostics projection. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-030.permissions",
+      "manager": "M01",
+      "manager_head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "witness_revision": "97aa29a83fd775dc536ce770aa930615d86f5ade",
+      "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+      "line": 58,
+      "end_line": 183,
+      "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+      "reason": "After the authorized save and trace cases, the witness removes supplier-management permission and checks the add button callback is null, save-call count does not increase and clipboard remains unchanged. This verifies the denied add-supplier action against its page permission gate. Execution remains NOT_RUN."
+    }
+  ]
+}

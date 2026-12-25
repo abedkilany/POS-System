@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-004.normal",
+      "manager": "M01",
+      "manager_head": "c49ad6c176bb4566452dbf3900824d9e9c10ffb5",
+      "witness_revision": "c49ad6c176bb4566452dbf3900824d9e9c10ffb5",
+      "test_path": "test/cash_phase6_test_registration_01.dart",
+      "line": 4,
+      "end_line": 34,
+      "selector": "expected cash is opening balance plus current-session Cash Ledger only",
+      "reason": "The owning cash operation fixture successfully deposits USD 20 and withdraws USD 5. It asserts expected cash is USD 115 and directly reads the withdrawal's persisted ledger row as an outgoing USD 5 movement. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-004.calculation",
+      "manager": "M01",
+      "manager_head": "c49ad6c176bb4566452dbf3900824d9e9c10ffb5",
+      "witness_revision": "c49ad6c176bb4566452dbf3900824d9e9c10ffb5",
+      "test_path": "test/cash_phase6_test_registration_01.dart",
+      "line": 4,
+      "end_line": 34,
+      "selector": "expected cash is opening balance plus current-session Cash Ledger only",
+      "reason": "The fixture's USD 100 opening balance plus USD 20 deposit minus USD 5 withdrawal yields the independently asserted USD 115 expected cash; the persisted withdrawal amount is separately checked as USD 5. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-004.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "c49ad6c176bb4566452dbf3900824d9e9c10ffb5",
+      "witness_revision": "c49ad6c176bb4566452dbf3900824d9e9c10ffb5",
+      "test_path": "test/cash_phase6_test_registration_01.dart",
+      "line": 4,
+      "end_line": 34,
+      "selector": "expected cash is opening balance plus current-session Cash Ledger only",
+      "reason": "After withdrawal, the test queries cash_ledger_transactions by the returned operation ID and checks the durable direction is out and amount is USD 5. Execution remains NOT_RUN."
+    }
+  ]
+}

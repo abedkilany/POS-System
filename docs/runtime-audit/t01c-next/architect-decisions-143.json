@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-011.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "6d4b370974a26c1dcb6062130988e477a46cceb9",
+      "witness_revision": "f92bedff898be0baf6ef4a08836cd94f2f6aeb0f",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 2882,
+      "end_line": 2939,
+      "selector": "zero ordinary purchase cash refund is rejected without durable effects",
+      "reason": "After creating and cancelling a received purchase with USD 6 paid, the test requests a zero ordinary cash refund and expects ArgumentError. Direct SQLite queries require no keyed refund ledger row or journal, and a SQLite reload confirms the purchase remains cancelled. The source validates the positive amount before entering the refund transaction; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-011.reversal",
+      "manager": "M01",
+      "manager_head": "6d4b370974a26c1dcb6062130988e477a46cceb9",
+      "witness_revision": "6d4b370974a26c1dcb6062130988e477a46cceb9",
+      "test_path": "test/cash_phase6_test_registration_02.dart",
+      "line": 143,
+      "end_line": 281,
+      "selector": "supplier cash refund posts cash-in ledger and is idempotent",
+      "reason": "The witness posts the full USD 30 purchase cash refund, reverses that exact purchase_refund reference, and checks the drawer balance returns from USD 130 to USD 100 and the refundable entitlement returns to USD 30. It then reapplies the refund and verifies USD 130 and two distinct non-reversal refund rows. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-011.sync",
+      "manager": "M01",
+      "manager_head": "6d4b370974a26c1dcb6062130988e477a46cceb9",
+      "witness_revision": "6d4b370974a26c1dcb6062130988e477a46cceb9",
+      "test_path": "test/cash_phase6_test_registration_02.dart",
+      "line": 143,
+      "end_line": 281,
+      "selector": "supplier cash refund posts cash-in ledger and is idempotent",
+      "reason": "The exact refund ledger row is read from SQLite and asserted to contain direction=in, amount USD 30 and sync_status=pending. This certifies local queue-ready state only; it does not claim remote delivery. Execution remains NOT_RUN."
+    }
+  ]
+}

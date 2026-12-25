@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-014.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "25679f4cb0af41729eaa688c00eff96e2f75e2ce",
+      "witness_revision": "25679f4cb0af41729eaa688c00eff96e2f75e2ce",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 857,
+      "end_line": 896,
+      "selector": "period close records the closer and master data rejects unsupported tables",
+      "reason": "After closeAccountingPeriod, the witness queries accounting_periods directly by the period ID and asserts persisted status=closed and closed_by=W03-reviewer. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-014.cross_module",
+      "manager": "M01",
+      "manager_head": "25679f4cb0af41729eaa688c00eff96e2f75e2ce",
+      "witness_revision": "25679f4cb0af41729eaa688c00eff96e2f75e2ce",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 999,
+      "end_line": 1049,
+      "selector": "closed period blocks reversal without changing the original journal",
+      "reason": "The test closes a period covering a posted manual journal, then requires reversal to throw StateError. Direct SQLite reads assert the original remains posted with no reversed_by link and no posted reversal journal exists. This scopes the period-close effect to the downstream journal action. Execution remains NOT_RUN."
+    }
+  ]
+}

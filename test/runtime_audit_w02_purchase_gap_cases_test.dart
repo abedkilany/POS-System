@@ -7,6 +7,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/purchase_pdf_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchase_workstation_page.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
@@ -390,11 +391,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('W02 fixture product'), findsNothing);
     expect(find.text('W02 other product'), findsOneWidget);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(4, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await store.inventory.totalStockFromSqlite('audit-w02-other-product'),
+      0,
+    );
+    await addLine('2', '6');
+    expect(find.text('W02 fixture product'), findsOneWidget);
+    expect(find.text('W02 other product'), findsOneWidget);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(16, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.byIcon(Icons.delete_outline).last);
+    await tester.pumpAndSettle();
+    expect(find.text('W02 fixture product'), findsNothing);
+    expect(find.text('W02 other product'), findsOneWidget);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(4, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
     // AUD-T01C-W02-100.
     await tester.tap(find.byIcon(Icons.delete_outline).last);
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.delete_outline), findsNothing);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(0, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await store.inventory.totalStockFromSqlite('audit-w02-other-product'),
+      0,
+    );
 
     await addLine('2', '6');
     await tester.tap(find.text(tr.text('save')).last);
@@ -429,6 +471,9 @@ void main() {
       ),
     );
     final source = await _draft(store);
+    expect(source.items.single.quantity, 2);
+    expect(source.items.single.unitCost, 6);
+    expect(source.subtotal, 12);
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -465,11 +510,23 @@ void main() {
     expect(duplicate.warehouseId, source.warehouseId);
     expect(duplicate.items.single.productId, source.items.single.productId);
     expect(duplicate.items.single.quantity, source.items.single.quantity);
-    expect(duplicate.subtotal, source.subtotal);
+    expect(duplicate.items.single.unitCost, 6);
+    expect(duplicate.subtotal, 12);
     expect(await _rowCount('purchases', '1 = 1', const []), 2);
     expect(
       await _rowCount('purchase_items', 'purchase_id = ?', <Object>[duplicate.id]),
       1,
+    );
+    final persistedLine = await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(duplicate.id)],
+    ).getSingle();
+    expect(persistedLine.read<double>('quantity'), 2);
+    expect(persistedLine.read<double>('unit_cost'), 6);
+    expect(
+      persistedLine.read<double>('quantity') *
+          persistedLine.read<double>('unit_cost'),
+      12,
     );
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
@@ -2635,6 +2692,28 @@ void main() {
     expect(restoredQuantity.paidAmount, 10);
     expect(restoredQuantity.balanceDue, 14);
     expect(await store.inventory.totalStockFromSqlite(_productId), 4);
+    final restoredOnDisk = await SqliteMigrationManager.database!.customSelect(
+      'SELECT id, status, version, paid_amount FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    final restoredLineOnDisk =
+        await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    final editHistory = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS n FROM sync_events "
+      "WHERE entity_type = 'purchase' AND entity_id = ? "
+      "AND operation = 'edit_repost'",
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    expect(restoredOnDisk.read<String>('id'), purchase.id);
+    expect(restoredOnDisk.read<String>('status'), 'Received');
+    expect(restoredOnDisk.read<int>('version'), restoredQuantity.version);
+    expect(restoredOnDisk.read<double>('paid_amount'), 10);
+    expect(restoredLineOnDisk.read<double>('quantity'), 4);
+    expect(restoredLineOnDisk.read<double>('unit_cost'), 6);
+    expect(editHistory.read<int>('n'), 2);
   });
 
   // AUD-T01C-W02-094.
@@ -2877,5 +2956,115 @@ void main() {
       ),
       1,
     );
+  });
+
+  test('zero ordinary purchase cash refund is rejected without durable effects',
+      () async {
+    final store = await _readyStore();
+    await _openW02RefundDrawer(store);
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'partial',
+      paymentMethod: 'Cash',
+      paidAmount: 6,
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.commerce.cancelPurchase(
+      purchase.id,
+      reason: 'Zero refund boundary fixture',
+    );
+
+    const key = 'w02-zero-purchase-refund-boundary';
+    await expectLater(
+      store.commerce.refundPurchaseCash(
+        purchaseId: purchase.id,
+        amount: 0,
+        idempotencyKey: key,
+      ),
+      throwsArgumentError,
+    );
+
+    final db = SqliteMigrationManager.database!;
+    final refundRows = await db.customSelect(
+      'SELECT COUNT(*) AS row_count FROM cash_ledger_transactions '
+      'WHERE idempotency_key = ? AND deleted_at = ?',
+      variables: <Variable<Object>>[
+        Variable<String>('purchase_refund:${purchase.id}:$key'),
+        const Variable<String>(''),
+      ],
+    ).getSingle();
+    final refundJournals = await db.customSelect(
+      'SELECT COUNT(*) AS row_count FROM journal_entries '
+      'WHERE reference_type = ? AND reference_id = ? AND deleted_at = ?',
+      variables: <Variable<Object>>[
+        const Variable<String>('purchase_refund'),
+        Variable<String>('${purchase.id}:$key'),
+        const Variable<String>(''),
+      ],
+    ).getSingle();
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(refundRows.read<int>('row_count'), 0);
+    expect(refundJournals.read<int>('row_count'), 0);
+    expect(persisted!.isCancelled, isTrue);
+  });
+
+  testWidgets(
+      'restricted purchase actor cannot open draft line controls',
+      (tester) async {
+    final store = await _readyStore();
+    await store.security.addOrUpdateRole(
+      const UserRole(
+        id: 'audit-w02-line-read-only-role',
+        name: 'W02 line read only',
+        permissions: <String>{AppPermission.purchasesView},
+      ),
+    );
+    await store.security.addOrUpdateUser(
+      const AppUser(
+        id: 'audit-w02-line-reader',
+        fullName: 'W02 line reader',
+        username: 'audit_w02_line_reader',
+        passwordHash: '',
+        roleId: 'audit-w02-line-read-only-role',
+      ),
+      password: 'AuditW02LineRead123',
+    );
+    expect(
+      await store.security.login(
+        'audit_w02_line_reader',
+        'AuditW02LineRead123',
+      ),
+      isTrue,
+    );
+    expect(store.security.canManagePurchases, isFalse);
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    final newPurchase = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, tr.text('new_purchase')),
+    );
+    expect(newPurchase.onPressed, isNull);
+    expect(find.byIcon(Icons.delete_outline), findsNothing);
+    expect(store.commerce.purchases, isEmpty);
   });
 }

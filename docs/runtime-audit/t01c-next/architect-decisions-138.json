@@ -1,0 +1,70 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-008.normal",
+      "manager": "M01",
+      "manager_head": "9b6a4ef92a191e7a8e0b0724374ac57a6f80ec2d",
+      "witness_revision": "516f57f975705356831a2a6c1aab386bf5205403",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1252,
+      "end_line": 1293,
+      "selector": "cash materialization rerun preserves stable transaction count",
+      "reason": "The test materializes a legacy cash receipt and uses CashLedgerService.list, the same history-read service consumed by CashHistoryPanel, to retrieve the exact resulting ledger identity for the selected drawer. This certifies the underlying history data result, without claiming a widget interaction; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-008.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "9b6a4ef92a191e7a8e0b0724374ac57a6f80ec2d",
+      "witness_revision": "516f57f975705356831a2a6c1aab386bf5205403",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 488,
+      "end_line": 504,
+      "selector": "cash history clamps zero page size and returns one matching movement",
+      "reason": "The owner history service receives the threshold input limit=0. Source clamps the SQL limit to at least one, and the test asserts exactly the matching movement and count are returned. This certifies the zero-page-size boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-008.calculation",
+      "manager": "M01",
+      "manager_head": "9b6a4ef92a191e7a8e0b0724374ac57a6f80ec2d",
+      "witness_revision": "516f57f975705356831a2a6c1aab386bf5205403",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 506,
+      "end_line": 526,
+      "selector": "cash history reports independently summed in, out and net totals",
+      "reason": "The fixture independently seeds cash-in USD 30 and cash-out USD 12. CashLedgerService.summary, which CashHistoryPanel consumes, is required to report two movements, USD 30 in, USD 12 out and USD 18 net; the service list is also checked for the exact incoming identity. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-008.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "9b6a4ef92a191e7a8e0b0724374ac57a6f80ec2d",
+      "witness_revision": "516f57f975705356831a2a6c1aab386bf5205403",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1252,
+      "end_line": 1293,
+      "selector": "cash materialization rerun preserves stable transaction count",
+      "reason": "Direct SQLite queries count the exact cash_ledger_transactions row by reference after concurrent materialization and again after reopening the file and replaying. A separate CashLedgerService.list query verifies that identity appears in the history result. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-008.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "9b6a4ef92a191e7a8e0b0724374ac57a6f80ec2d",
+      "witness_revision": "516f57f975705356831a2a6c1aab386bf5205403",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1252,
+      "end_line": 1293,
+      "selector": "cash materialization rerun preserves stable transaction count",
+      "reason": "The same legacy receipt materialization is run concurrently twice, then once more after SQLite reopen. Independent row counts remain one and the history list returns the stable materialized identity, directly covering repeat idempotency; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-008.concurrency",
+      "manager": "M01",
+      "manager_head": "9b6a4ef92a191e7a8e0b0724374ac57a6f80ec2d",
+      "witness_revision": "516f57f975705356831a2a6c1aab386bf5205403",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1252,
+      "end_line": 1293,
+      "selector": "cash materialization rerun preserves stable transaction count",
+      "reason": "Two backfillLegacyCashLedger calls are launched concurrently against the same legacy receipt on one SQLite database. The awaited result is independently observed as one persisted ledger row and its expected identity in history. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-020.permissions",
+      "manager": "M01",
+      "manager_head": "01ce78d8cc0fd0ca2c169ff7371d59a801baa107",
+      "witness_revision": "01ce78d8cc0fd0ca2c169ff7371d59a801baa107",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 163,
+      "end_line": 189,
+      "selector": "dashboard page is hidden without dashboard view permission",
+      "reason": "The MainShell owner route is first rendered with dashboardView removed and DashboardPage must be absent with no framework exception. The same user is then remounted with dashboardView restored and DashboardPage must appear. This pairs denied and granted outcomes for the exact dashboard gate; execution remains NOT_RUN."
+    }
+  ]
+}

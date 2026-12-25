@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-029.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "c224ded9db9798d20ee5ef5adf4dd7bd22cff1b5",
+      "witness_revision": "d5e48d982f361220dad36c30629f2f05e9f79e07",
+      "test_path": "test/cash_phase8_integration_contract_test.dart",
+      "line": 231,
+      "end_line": 348,
+      "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+      "reason": "The fixture seeds cash-location rows older than, exactly at, and newer than the durable cursor. The emitted payload ID set contains the exact-boundary and newer rows and excludes the older row, matching the inspected inclusive cursor predicate. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-029.restart",
+      "manager": "M01",
+      "manager_head": "c224ded9db9798d20ee5ef5adf4dd7bd22cff1b5",
+      "witness_revision": "d062b1e74ac08f553e99882428c341a26fe97ce5",
+      "test_path": "test/cash_phase8_integration_contract_test.dart",
+      "line": 231,
+      "end_line": 375,
+      "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+      "reason": "The witness uses file-backed SQLite, disposes the first store, resets the database service, opens the same file with a fresh database and AppStore, and recovers again. It checks the same delta ID and exactly one directly queried pending queue row after reopen. Execution remains NOT_RUN."
+    }
+  ]
+}

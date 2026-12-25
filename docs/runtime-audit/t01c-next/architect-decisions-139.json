@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-071.normal",
+      "manager": "M01",
+      "manager_head": "b22a4211da4f5814c531e883c1007023aa254bfd",
+      "witness_revision": "af99f55f78515bc8736255cb8cdeb393f57d6d68",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+      "line": 231,
+      "end_line": 353,
+      "selector": "customer ledger permission gates receipt lookup backfill and printing",
+      "reason": "The customer ledger route is opened through the CustomersPage, its receipt action invokes the observed PrintingPlatform, and the test confirms the legacy transaction is materialized into one matching durable cash-ledger row. This exercises the owner UI path and artifact request; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-071.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "b22a4211da4f5814c531e883c1007023aa254bfd",
+      "witness_revision": "af99f55f78515bc8736255cb8cdeb393f57d6d68",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+      "line": 140,
+      "end_line": 227,
+      "selector": "cash history access gate prevents legacy ledger materialization for a denied actor",
+      "reason": "After the authorized MainShell-to-CashPage path materializes the row, a direct SQLite query joins cash_ledger_transactions to cash_locations and checks amount USD 9.99, direction in, exact source reference, and unchanged drawer balance USD 40. A separate denied actor leaves zero derived rows. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-071.restart",
+      "manager": "M01",
+      "manager_head": "b22a4211da4f5814c531e883c1007023aa254bfd",
+      "witness_revision": "af99f55f78515bc8736255cb8cdeb393f57d6d68",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+      "line": 356,
+      "end_line": 482,
+      "selector": "cash history materialization remains stable after SQLite reopen",
+      "reason": "The Cash Box owner path materializes a seeded legacy receipt, then the test shuts down and reopens the validated SQLite database into a fresh AppStore and opens Cash Box again. Independent reads require one identical ledger row with USD 14.25/in/source reference and unchanged drawer balance USD 40 after reopen. Execution remains NOT_RUN."
+    }
+  ]
+}

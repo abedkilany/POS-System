@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-001.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "a1017d64d641e79805305cb3d76a121fc6255594",
+      "witness_revision": "7e8ec41ff1f45298f74664d185d81d2f2f4c2c4a",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_creation_atomicity_test.dart",
+      "line": 13,
+      "end_line": 96,
+      "selector": "draft purchase creation rolls back header and side effects when line insert fails",
+      "reason": "A trigger aborts the draft purchase item insert after the purchase header upsert begins. Source inspection confirms the header and item writes share createPurchase's SQLite transaction. The test compares purchase/item/sync row counts, in-memory purchase count and stock before and after the injected failure. Execution remains NOT_RUN."
+    }
+  ]
+}

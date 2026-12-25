@@ -1,0 +1,70 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-020.normal",
+      "manager": "M01",
+      "manager_head": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "witness_revision": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 1086,
+      "end_line": 1100,
+      "selector": "AUD-T01C-W07-AUX079-CALC dashboard reconciles sale revenue and margin",
+      "reason": "DashboardSnapshotService.buildState, the data builder used by DashboardPage, is exercised with a posted sale fixture. It produces the exact expected sales, profit and invoice count; the fixture values are independently derived from two units at USD 10 with USD 4 unit cost. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-020.calculation",
+      "manager": "M01",
+      "manager_head": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "witness_revision": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 1086,
+      "end_line": 1100,
+      "selector": "AUD-T01C-W07-AUX079-CALC dashboard reconciles sale revenue and margin",
+      "reason": "The test independently derives USD 20 sales from two USD 10 units and USD 12 profit after two USD 4 unit costs, then asserts sales, profit and invoice count from the dashboard state. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-020.cross_module",
+      "manager": "M01",
+      "manager_head": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "witness_revision": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 1183,
+      "end_line": 1198,
+      "selector": "AUD-T01C-W07-AUX079-CROSS dashboard margin agrees with posted accounting result",
+      "reason": "From the same posted sale fixture, the witness compares dashboard profit USD 12 with the accounting income statement net profit USD 12, while also checking dashboard sales USD 20. This is a direct receiving-report reconciliation; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-020.concurrency",
+      "manager": "M01",
+      "manager_head": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "witness_revision": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 1103,
+      "end_line": 1121,
+      "selector": "AUD-T01C-W07-AUX079-CONCURRENT overlapping dashboard builds share one stable total",
+      "reason": "Three overlapping dashboard builds are awaited against one posted sale. Each independently returned state must have sales USD 20 and profit USD 12, and the resulting cached summary must retain one invoice. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-020.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "witness_revision": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 993,
+      "end_line": 1013,
+      "selector": "AUD-T01C-W07-RPT020-RETRY repeated dashboard builds preserve the persisted summary",
+      "reason": "After the first build, the witness reads the persisted dashboard_snapshot_summary_v2 payload through LocalDatabaseService, repeats the build and reads it again. It compares the exact summary and dashboard revision fields, tracing the cache read/write path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-020.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "witness_revision": "3a77b3a568f2841923e89f622682fff49faf2e75",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 1070,
+      "end_line": 1083,
+      "selector": "AUD-T01C-W07-AUX079-EMPTY empty dashboard builds zero totals safely",
+      "reason": "The dashboard service is built against a database with no sales, purchases or expenses. The witness requires zero sales, zero profit and zero invoice count, certifying the empty-activity boundary; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-017.permissions",
+      "manager": "M01",
+      "manager_head": "21c9626194b7ba2106b7a05e5b16ce8963f6ef49",
+      "witness_revision": "eabac18fde10d8fd43045befb27daaf4e4a3ccfa",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 2964,
+      "end_line": 3013,
+      "selector": "restricted purchase actor cannot open draft line controls",
+      "reason": "A purchasesView-only actor has canManagePurchases false. The PurchasesPage new-purchase callback is null, draft delete controls are absent and no purchase is created, blocking access to the indexed draft-line removal action. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-017.cross_module",
+      "manager": "M01",
+      "manager_head": "21c9626194b7ba2106b7a05e5b16ce8963f6ef49",
+      "witness_revision": "eabac18fde10d8fd43045befb27daaf4e4a3ccfa",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 261,
+      "end_line": 435,
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "After removing each unsaved draft line, the witness checks the expected remaining total, confirms no purchase row was persisted, and independently reads SQLite-backed inventory for both products to verify stock remains zero. This establishes the draft-line removal boundary against inventory. Execution remains NOT_RUN."
+    }
+  ]
+}

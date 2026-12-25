@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-071.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "b22a4211da4f5814c531e883c1007023aa254bfd",
+      "witness_revision": "b22a4211da4f5814c531e883c1007023aa254bfd",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+      "line": 484,
+      "end_line": 562,
+      "selector": "zero-value legacy account transaction is not materialized as cash history",
+      "reason": "Through MainShell and the Cash Box, the witness seeds a real customer payment account_transaction with both debit and credit zero. It confirms that source row remains present while no derived legacy_account_transaction row appears in cash history. This matches the source filter requiring debit or credit greater than zero; execution remains NOT_RUN."
+    }
+  ]
+}

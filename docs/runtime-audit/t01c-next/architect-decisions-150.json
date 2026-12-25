@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-018.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "c224ded9db9798d20ee5ef5adf4dd7bd22cff1b5",
+      "witness_revision": "34a818cb7400665ec714619afd4bca54b173525d",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1325,
+      "end_line": 1415,
+      "selector": "cash phase seven migration replays legacy cash once",
+      "reason": "Alongside a valid positive receipt, the fixture seeds a zero-value active receipt and a positive soft-deleted receipt. Migration reports one eligible legacy receipt and direct SQL confirms neither invalid source created a voucher or live ledger row; the valid peer still produces exactly one voucher and ledger row. Execution remains NOT_RUN."
+    }
+  ]
+}

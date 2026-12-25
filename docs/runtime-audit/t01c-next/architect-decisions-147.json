@@ -1,0 +1,169 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-018.normal",
+      "manager": "M01",
+      "manager_head": "d94ee64a072018818ae79ad516a68729de29df38",
+      "witness_revision": "d94ee64a072018818ae79ad516a68729de29df38",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1325,
+      "end_line": 1421,
+      "selector": "cash phase seven migration replays legacy cash once",
+      "reason": "The fixture seeds one eligible legacy customer receipt, overlaps two Phase 7 migrations, then reopens SQLite and replays migration. Reports are error-free and aggregate to one voucher plus one ledger row; the persisted receipt and incoming USD 50 ledger row retain customer, status, reference and drawer values. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-018.calculation",
+      "manager": "M01",
+      "manager_head": "d94ee64a072018818ae79ad516a68729de29df38",
+      "witness_revision": "d94ee64a072018818ae79ad516a68729de29df38",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1325,
+      "end_line": 1421,
+      "selector": "cash phase seven migration replays legacy cash once",
+      "reason": "For a seeded USD 50 receipt, persisted receipt amount and unallocated amount are each 50, status is posted, and the linked ledger row is amount 50 with incoming direction. The concurrent reports aggregate exactly one created voucher and ledger row. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-018.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "d94ee64a072018818ae79ad516a68729de29df38",
+      "witness_revision": "d94ee64a072018818ae79ad516a68729de29df38",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1325,
+      "end_line": 1421,
+      "selector": "cash phase seven migration replays legacy cash once",
+      "reason": "After closing and reopening the SQLite file, direct SQL queries confirm one durable receipt_vouchers row and one linked cash_ledger_transactions row with the expected customer, amount, status, type, direction, reference and cash location. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-018.cross_module",
+      "manager": "M01",
+      "manager_head": "d94ee64a072018818ae79ad516a68729de29df38",
+      "witness_revision": "d94ee64a072018818ae79ad516a68729de29df38",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1325,
+      "end_line": 1421,
+      "selector": "cash phase seven migration replays legacy cash once",
+      "reason": "The legacy account transaction is materialized into a receipt voucher and linked incoming cash ledger row with matching reference and customer. Reversal changes the voucher status and adds a reversal movement linked to the original. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-018.concurrency",
+      "manager": "M01",
+      "manager_head": "d94ee64a072018818ae79ad516a68729de29df38",
+      "witness_revision": "d94ee64a072018818ae79ad516a68729de29df38",
+      "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+      "line": 1325,
+      "end_line": 1421,
+      "selector": "cash phase seven migration replays legacy cash once",
+      "reason": "Two migration calls are invoked together with Future.wait against one SQLite database. Both reports must have no errors and aggregate to exactly one created voucher and ledger row; after reopen a further run creates none. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-029.normal",
+      "manager": "M01",
+      "manager_head": "d062b1e7869d9200a2208f4c8b69fdd43aaa6ecf",
+      "witness_revision": "b69a9ef0c2c80818603fe61ca970627e41d7167d",
+      "test_path": "test/cash_phase8_integration_contract_test.dart",
+      "line": 231,
+      "end_line": 324,
+      "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+      "reason": "The test seeds a cash-location row newer than the durable recovery cursor, initializes a fresh AppStore and invokes the startup recovery operation. It observes one cash_accounting_delta carrying the drawer and one pending queue entry. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-029.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "d062b1e7869d9200a2208f4c8b69fdd43aaa6ecf",
+      "witness_revision": "b69a9ef0c2c80818603fe61ca970627e41d7167d",
+      "test_path": "test/cash_phase8_integration_contract_test.dart",
+      "line": 231,
+      "end_line": 324,
+      "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+      "reason": "The witness reads the advanced cursor directly from SQLite settings and queries sync_queue directly, requiring exactly one pending row whose change_id matches the emitted accounting delta. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-029.sync",
+      "manager": "M01",
+      "manager_head": "d062b1e7869d9200a2208f4c8b69fdd43aaa6ecf",
+      "witness_revision": "b69a9ef0c2c80818603fe61ca970627e41d7167d",
+      "test_path": "test/cash_phase8_integration_contract_test.dart",
+      "line": 231,
+      "end_line": 324,
+      "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+      "reason": "Recovery emits the drawer-containing accounting delta, persists a pending sync_queue row linked by the exact change ID, and advances the cursor in SQLite. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-029.cross_module",
+      "manager": "M01",
+      "manager_head": "d062b1e7869d9200a2208f4c8b69fdd43aaa6ecf",
+      "witness_revision": "a2241e334bd9ff8e9ececee5cebdc3844059de2d",
+      "test_path": "test/cash_phase8_integration_contract_test.dart",
+      "line": 231,
+      "end_line": 324,
+      "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+      "reason": "The persisted cash_locations drawer appears in the accounting sync delta payload and its durable queue row references that exact delta ID, showing the storage-to-sync handoff. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-029.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "d062b1e7869d9200a2208f4c8b69fdd43aaa6ecf",
+      "witness_revision": "a2241e334bd9ff8e9ececee5cebdc3844059de2d",
+      "test_path": "test/cash_phase8_integration_contract_test.dart",
+      "line": 231,
+      "end_line": 324,
+      "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+      "reason": "A second recovery invocation leaves exactly one accounting delta in memory and exactly one direct-SQL pending queue row linked to its change ID after the first call advanced the cursor. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-074.normal",
+      "manager": "M01",
+      "manager_head": "205df83043ed11f83bf3d3cb814b238f1f8b106f",
+      "witness_revision": "205df83043ed11f83bf3d3cb814b238f1f8b106f",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 1286,
+      "end_line": 1305,
+      "selector": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+      "reason": "The witness observes nonempty seeded accounts and roles, repeats foundation initialization, and checks unchanged account count, role map and valid role configuration. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-074.concurrency",
+      "manager": "M01",
+      "manager_head": "205df83043ed11f83bf3d3cb814b238f1f8b106f",
+      "witness_revision": "205df83043ed11f83bf3d3cb814b238f1f8b106f",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 1286,
+      "end_line": 1305,
+      "selector": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+      "reason": "Two initializeFoundation calls are overlapped with Future.wait, then exact account cardinality, account-role map and role validity are checked. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-074.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "205df83043ed11f83bf3d3cb814b238f1f8b106f",
+      "witness_revision": "205df83043ed11f83bf3d3cb814b238f1f8b106f",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 1286,
+      "end_line": 1305,
+      "selector": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+      "reason": "Sequential and overlapping repeated initialization preserve the seeded account count and role map, with no invalid role configuration. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-074.restart",
+      "manager": "M01",
+      "manager_head": "205df83043ed11f83bf3d3cb814b238f1f8b106f",
+      "witness_revision": "205df83043ed11f83bf3d3cb814b238f1f8b106f",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "line": 1412,
+      "end_line": 1498,
+      "selector": "accounting records survive a real SQLite close and reopen",
+      "reason": "The test closes a file-backed SQLite database and creates a fresh database instance, then confirms seeded accounting records and the sales_revenue role binding remain available after reopen. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-020.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "15f71a2d03bbdf5dda01df77f5676cf82e70d376",
+      "witness_revision": "d103af15cebb88439b1cc5a7f0c29a98efdb672d",
+      "test_path": "test/runtime_audit_t01c_m01_w3_received_purchase_edit_atomicity_test.dart",
+      "line": 10,
+      "end_line": 149,
+      "selector": "received purchase edit rolls back when replacement receipt insert fails",
+      "reason": "A SQLite trigger aborts the replacement purchase receipt movement after a received 4 × USD 6 purchase is edited to 5 × USD 6. The witness compares purchase/version/line, movements, journal, supplier transactions, sync events, stock and in-memory version to pre-edit state. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -313,3 +313,25 @@ Current ledger counts: 2,089 accepted, 669 partial, 625 missing, 45 blocked, and
 آخر رؤوس العمال المنشورة وقت هذا checkpoint: W1 `71d0ead4fb54bc683094efd8ca4d8fd171feac11`، W2 `98e4ab7b8495129c0a7a05afd9e0f66586fadac1`، W3 `7ed687876ff9a8ad270fe73c2b3b6bb19608d059`. أصبحت `gpt-6-luna` مع `high` متاحة وتم تعيين جلسات العمال التالية صراحة عليها؛ لا يمكن تأكيد نموذج الجلسات التي أنشأت الدفعات السابقة من metadata المتاحة.
 
 **نقطة الاستئناف الدقيقة:** فرع المعماري `audit/t01c/next/m01/architect-resume`، آخر أصل منشور قبل تسوية هذه الدفعة `b9fab885523b063f8ab577b0970c69f0cd449a2f`. راجع `summary.json` للأعداد و`requirements.csv` للحالة/الملكية و`gaps.csv` للأسباب و`BLOCKERS.md` للعوائق. كل الملفات الجديدة محفوظة على هذا الفرع فقط.
+
+## M01 resumption 02 — static review checkpoint
+
+بعد مراجعة دفعات W1/W2/W3 المستقلة، أضيفت 55 حالة `ACCEPTED_NOT_RUN` إلى المعماري منذ checkpoint المعماري السابق. بقيت كل حالات التنفيذ `NOT_RUN` ولم يتغير كود التطبيق. تم اعتماد شواهد AUX-018 للترحيل (normal, invalid_boundary, calculation, physical, cross_module, concurrency)، وAUX-029 لاستعادة مزامنة المحاسبة (normal, invalid_boundary, physical, cross_module, retry, restart, sync)، وAUX-030 لواجهة أثر المزامنة (physical, cross_module, permissions)، وAUX-074 لتهيئة الحسابات (normal, retry, concurrency, restart)، وACC-014.physical_reads_writes/cross_module، وCSH-004 (normal, calculation, physical_reads_writes)، إضافةً إلى PUR-001.calculation/failure_atomicity، PUR-017.permissions/cross_module/reversal، وPUR-020.failure_atomicity/reversal.
+
+| القياس | checkpoint 4942e1c3 | الآن |
+| --- | ---: | ---: |
+| الأزواج الإلزامية | 3,428 | 3,428 |
+| ACCEPTED_NOT_RUN | 2,076 | 2,162 |
+| PARTIAL | 677 | 620 |
+| MISSING | 630 | 601 |
+| BLOCKED | 45 | 45 |
+| الأزواج المفتوحة | 1,352 | 1,266 |
+| المتبقي ضمن M01 | 525 | 439 |
+| روابط التخطيط التاريخي المفتوحة | — | 377 |
+| الخانات التاريخية | 298 | 298، دون إغلاق |
+
+تفصيل M01 الحالي: 280 جزئياً، 144 مفقوداً، 15 محجوباً. المتبقي في W1=40 (16 جزئياً،18 مفقوداً،6 محجوباً)، W2=205 (152،47،6)، W3=193 (112،79،2)، ومعها `ACC-020.failure_atomicity` المحجوبة خارج lanes. تتصدر أسباب الجزئي 169 زوجاً تاريخياً دون توقيع مستقل و112 محوراً يحتاج تصديقاً مستقلاً؛ أسباب المفقود تتضمن 132 بلا ادعاء عامل و11 بوابة صلاحية تحتاج شاهداً. لا تزال محجوبات M01: 8 تدقيق متأخر خارج المعاملة، 3 مزامنة بيانات رئيسية غير مطبقة، حالتا cutoff للـaging، ربط quotation بعد commit البيع، وسياسة تاريخ الفترة المحاسبية.
+
+كل الشواهد قُرئت ساكناً قبل القبول. تم رفض أو ترك غير مقبول ما لا يثبت المحور كاملاً، بما في ذلك physical reads/writes لـAUX-074 بسبب cache role-map، وشاهد طباعة CSH-011 الذي يبني PDF فقط، ومحاور AUX-029 concurrency/failure_atomicity التي لا يثبتها الاسترداد الحالي. تعمل جولات W1/W2 التالية على بقية المفتوح؛ W3 أفاد بعد crosswalk بأن كل المفتوح لديه تسليم سابق ولا توجد دفعة جديدة صالحة بلا شاهد سلوكي أو fault injection. الفروع المستقلة المنشورة: W1 `34a818cb7400665ec714619afd4bca54b173525d`، W2 `15b726f4d2f574a20bc5913ab852aefaf9217bf9`، W3 `a1017d64d641e79805305cb3d76a121fc6255594`. العمال الحاليون عُيّنوا صراحة على `gpt-6-luna` مع `high`؛ metadata لا تثبت إعداد الدفعات الأقدم.
+
+لم تُشغّل اختبارات أو Analyzer أو Build أو التطبيق أو Actions. لم يُدمج شيء إلى `main` أو الفرع المركزي. نقطة الاستئناف للمعماري هي فرع `audit/t01c/next/m01/architect-resume`؛ راجع آخر HEAD في Git وسجلات المتطلبات والفجوات وقرارات 137–157.

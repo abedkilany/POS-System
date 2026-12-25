@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-020.reversal",
+      "manager": "M01",
+      "manager_head": "b1a482144fecc484012e11baaafed8a4205a4aaa",
+      "witness_revision": "f23d73e94c83ea4edcc014d2d89d934370d8710e",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 2553,
+      "end_line": 2675,
+      "selector": "received purchase edit retains payment and blocks underfunded reduction",
+      "reason": "The test edits a received 4 × USD 6 purchase to 5 × USD 6, rejects an underfunded reduction without changing the saved state, then restores the original quantity. Direct SQLite reads confirm the same purchase ID, Received status, version, paid amount and line values; two edit_repost events preserve the edit history. Execution remains NOT_RUN."
+    }
+  ]
+}

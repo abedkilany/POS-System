@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-071.cross_module",
+      "manager": "M01",
+      "manager_head": "6a0b4691aa481e5a335d5f28d2251192551c8018",
+      "witness_revision": "b22a4211da4f5814c531e883c1007023aa254bfd",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+      "line": 140,
+      "end_line": 227,
+      "selector": "cash history access gate prevents legacy ledger materialization for a denied actor",
+      "reason": "The Cash Box path starts with a customer account_transactions row and materializes the corresponding cash_ledger_transactions entry. Direct SQL checks the same source reference, incoming direction, USD 9.99 amount and unchanged drawer balance, demonstrating the accounting-to-cash-history linkage; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-071.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "6a0b4691aa481e5a335d5f28d2251192551c8018",
+      "witness_revision": "b22a4211da4f5814c531e883c1007023aa254bfd",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+      "line": 356,
+      "end_line": 482,
+      "selector": "cash history materialization remains stable after SQLite reopen",
+      "reason": "Opening Cash Box materializes the legacy customer transaction, then a fresh AppStore reopens the same SQLite file and opens Cash Box again. Direct reads require one row after replay with the same row identity, amount, direction and reference, showing stable idempotent materialization across restart; execution remains NOT_RUN."
+    }
+  ]
+}

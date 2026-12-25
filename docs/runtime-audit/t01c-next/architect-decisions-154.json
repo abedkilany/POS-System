@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-017.reversal",
+      "manager": "M01",
+      "manager_head": "c7de30f8192f105bcc9686ba568bf2a88728077c",
+      "witness_revision": "c7de30f8192f105bcc9686ba568bf2a88728077c",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 261,
+      "end_line": 455,
+      "selector": "purchase dialog adds edits and removes draft lines",
+      "reason": "The widget witness removes a USD 12 unsaved line, observes the USD 4 remaining total, restores the same product at quantity 2 and unit cost USD 6 to recover USD 16, then removes it again and returns to USD 4 before removing the final line. This scoped reversal covers restoration of a transient draft-line action; execution remains NOT_RUN."
+    }
+  ]
+}
