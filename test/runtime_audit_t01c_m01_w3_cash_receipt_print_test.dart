@@ -64,23 +64,25 @@ Widget _page(AppStore store) => MaterialApp(
       home: Scaffold(body: CustomersPage(store: store)),
     );
 
-Future<void> _setReceiptActor(AppStore store) async {
-  const permissions = <String>{
-    AppPermission.customersView,
-    AppPermission.customersLedgerView,
-    AppPermission.customersPaymentManage,
-    AppPermission.cashBoxManage,
-  };
+Future<void> _setReceiptActor(AppStore store, {required bool canPrint}) async {
+  final permissions = <String>{AppPermission.customersView};
+  if (canPrint) {
+    permissions.addAll(<String>{
+      AppPermission.customersLedgerView,
+      AppPermission.customersPaymentManage,
+      AppPermission.cashBoxManage,
+    });
+  }
   await store.security.applySessionUser(
-    activeUser: const AppUser(
-      id: 'm01-w3-csh012-receipt-operator',
-      fullName: 'W3 Receipt Operator',
-      username: 'm01-w3-csh012-receipt-operator',
-      roleId: 'm01-w3-csh012-receipt-operator',
+    activeUser: AppUser(
+      id: canPrint ? 'm01-w3-csh012-receipt-operator' : 'm01-w3-csh012-viewer',
+      fullName: canPrint ? 'W3 Receipt Operator' : 'W3 Receipt Viewer',
+      username: canPrint ? 'm01-w3-csh012-receipt-operator' : 'm01-w3-csh012-viewer',
+      roleId: canPrint ? 'm01-w3-csh012-receipt-operator' : 'm01-w3-csh012-viewer',
       passwordHash: '',
       extraPermissions: permissions,
     ),
-    currentRole: 'W3 Receipt Operator',
+    currentRole: canPrint ? 'W3 Receipt Operator' : 'W3 Receipt Viewer',
     permissions: permissions,
     rememberLogin: false,
   );
@@ -93,6 +95,15 @@ Future<int> _cashReceiptsForCustomer(String customerId) async {
     variables: <Variable<Object>>[Variable<String>(customerId)],
   ).getSingle();
   return row.read<int>('n');
+}
+
+Future<double> _cashReceiptAmountForCustomer(String customerId) async {
+  final row = await SqliteMigrationManager.database!.customSelect(
+    "SELECT COALESCE(SUM(amount), 0) AS amount FROM receipt_vouchers "
+    "WHERE customer_id = ? AND deleted_at = '' AND status = 'posted'",
+    variables: <Variable<Object>>[Variable<String>(customerId)],
+  ).getSingle();
+  return row.read<double>('amount');
 }
 
 void main() {
@@ -143,7 +154,7 @@ void main() {
             ),
           ],
         );
-        await _setReceiptActor(ready);
+        await _setReceiptActor(ready, canPrint: true);
         await AccountingService.createCashLocation(
           name: 'W3 receipt drawer',
           type: 'cash_drawer',
@@ -193,6 +204,7 @@ void main() {
       PrintingPlatform.instance = observer;
       addTearDown(() => PrintingPlatform.instance = previous);
 
+      await tester.runAsync(() => _setReceiptActor(store, canPrint: false));
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(CustomersPage)));
@@ -201,6 +213,16 @@ void main() {
         of: customer,
         matching: find.byType(ListTile),
       );
+      expect(
+        find.descendant(
+          of: customerTile,
+          matching: find.byTooltip(tr.text('account_ledger')),
+        ),
+        findsNothing,
+      );
+      await tester.runAsync(() => _setReceiptActor(store, canPrint: true));
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final ledgerButton = find.descendant(
         of: customerTile,
         matching: find.byTooltip(tr.text('account_ledger')),
@@ -212,6 +234,8 @@ void main() {
       expect(receiptButton, findsOneWidget);
       expect(await tester.runAsync(
           () => _cashReceiptsForCustomer('m01-w3-csh012-customer')), 1);
+      expect(await tester.runAsync(
+          () => _cashReceiptAmountForCustomer('m01-w3-csh012-customer')), 7.5);
 
       await tester.tap(receiptButton);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -236,6 +260,8 @@ void main() {
       expect(observer.outputs, hasLength(4));
       expect(await tester.runAsync(
           () => _cashReceiptsForCustomer('m01-w3-csh012-customer')), 1);
+      expect(await tester.runAsync(
+          () => _cashReceiptAmountForCustomer('m01-w3-csh012-customer')), 7.5);
       expect(tester.takeException(), isNull);
     },
   );
