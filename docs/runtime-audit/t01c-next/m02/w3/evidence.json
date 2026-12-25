@@ -1565,6 +1565,18 @@
         "test/runtime_audit_w12_printing_test.dart:104-132",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-140.md"
       ]
+    },
+    {
+      "requirement_id": "INV-025.retry_idempotency",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the warehouse row action delegates to the PDF service and then to PrintService's static platform directPrintPdf/layoutPdf calls. The app path has no replay/request identity, dedupe result, artifact ID, or retained completion receipt; the platform return value is not used to identify a completed artifact. A repeated tap may be a deliberate reprint or a retry, and the builder-only test does not drive/count output jobs. Retain PARTIAL / NOT_RUN pending a deterministic output adapter/result contract; no retry safety is established.",
+      "source_references": [
+        "lib/features/inventory/inventory_page_split_03.dart:125-143",
+        "lib/core/services/warehouse_inventory_pdf_service.dart:74-104",
+        "lib/core/services/print_service.dart:61-115",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-141.md"
+      ]
     }
   ],
   "candidates": [
