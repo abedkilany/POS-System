@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "b1c52e7",
+  "requirement": "PRD-020.failure_atomicity",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_supplier_price_failure_atomicity_test.dart:12-85",
+    "lib/data/app_store_supplier_insights.dart:240-285",
+    "lib/data/app_store_supplier_insights.dart:305-332",
+    "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:373-400"
+  ],
+  "review": "The test seeds a durable supplier price at cost 2/version 1, injects a SQLite abort for its supplier_product_prices write, calls the public update operation with cost 2.5, and observes the exception. It then compares the in-memory row (2.5) with the SQLite row (2, version 1, empty history) and verifies one additional durable update event. This is a requirement-specific failure divergence witness over cache, row and outbox state.",
+  "scope_limit": "The candidate demonstrates the observed split rather than atomic rollback or an owner-approved recovery rule. It does not test recovery/reload after the split or a successful retry. Keep PARTIAL/NOT_RUN until required failure behavior is defined and evidence establishes the accepted outcome.",
+  "recommendation": "Accept as scoped evidence of the injected failure state only; do not treat it as proof of failure atomicity."
+}
