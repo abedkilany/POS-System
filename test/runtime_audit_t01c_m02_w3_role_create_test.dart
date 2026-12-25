@@ -46,6 +46,24 @@ void main() {
       ).getSingle();
       expect(sync.read<String>('entity_id'), role.id);
       expect(sync.read<String>('operation'), 'create');
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      const staff = AppUser(
+        id: 'm02-w3-role-linked-user',
+        fullName: 'M02 Role Linked User',
+        username: 'm02-w3-role-linked',
+        passwordHash: '',
+        roleId: 'm02-w3-role-create-normal',
+      );
+      await store.security.addOrUpdateUser(staff, password: 'StaffPass123');
+      final linkedUser = (await BusinessSqliteStore.readUsers(db))
+          .singleWhere((user) => user.id == staff.id);
+      expect(linkedUser.roleId, role.id);
     },
   );
 
