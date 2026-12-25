@@ -75,5 +75,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
     "selector": "expense type editor rejects blank names and persists a valid rename",
     "reason": "After the type rename returns from the owner dialog, independently queries the SQLite settings row for expense_types_master_v1, decodes the stored Office type list, and asserts Rent W2 is present and Rent is absent. Static source shows the dialog saves through LocalDatabaseService.setString; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "EXP-017.permissions",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+    "selector": "expense type manager is unreachable without expense management permission",
+    "reason": "Applies only expensesView to a restricted actor and verifies canViewExpenses=true and canManageExpenses=false. The owner ExpensesPage exposes the Add Expense action with a null callback for this actor; the expense type manager is only rendered inside the expense form, so its tooltip is absent. This checks the permission boundary immediately above the indexed type-edit action. Static source: ExpensesPage disables the owner form action without expensesManage and _openExpenseForm returns early without that grant. Execution remains NOT_RUN."
   }
 ]
