@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 3
     },
-    "evidence_update": "After central acceptance of normal and physical-read/write axes, exact remaining retry witness confirms duplicate-open rejection; retry/concurrency/failure remain PARTIAL/NOT_RUN.",
+    "evidence_update": "Added an unexecuted failure-injection candidate comparing in-memory count state with SQLite after a rejected insert. No disposition change; retry/concurrency/failure remain PARTIAL/NOT_RUN pending Architect review.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -58,20 +58,27 @@
       "axis": "failure_atomicity",
       "current_status": "PARTIAL",
       "witness": {
-        "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
-        "selector": "AUD-T01C-W12-001 count session snapshots only persisted warehouse stock",
-        "lines": [
-          79,
-          123
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-012-FA-01 count session write failure leaves exact memory and SQLite evidence",
+        "line": 11,
+        "line_start": 11,
+        "line_end": 65,
+        "assertion_lines": [
+          33,
+          42,
+          46,
+          54,
+          62
         ]
       },
       "source_reference": [
+        "test/runtime_audit_t01c_m02_w1_inventory_count_failure_atomicity_test.dart:11-62",
         "lib/data/app_store_inventory.dart:49-64",
         "lib/data/app_store_persistence_sync_core_dirty_writes.dart:43-71"
       ],
-      "verification_logic": "Existing permission-refusal and successful-persistence witnesses cover only those outcomes. Static ordering shows `_inventoryCounts.add(session)` and dirty-row registration at lines 59-61 before awaited `_saveDirty` at 62; no witness injects persistence failure and compares in-memory session state, durable rows, and sync/dirty queues.",
+      "verification_logic": "The candidate installs a SQLite abort trigger for inventory-count inserts, calls createInventoryCountSession, records the rejected-write exception, then compares the in-memory active session with independent SQLite reads that show no persisted row. The test is unexecuted; Architect must review whether the observed split supports the exact atomicity contract and remaining queue scope.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "No persistence-failure injection. The source mutates the in-memory list before awaiting durable save; whether failure leaves a split state is unverified. Keep PARTIAL; no application change or test execution.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep PARTIAL pending independent Architect review and any owner-defined recovery or compensation behavior for the in-memory/durable split.",
       "execution": "NOT_RUN"
     }
   ]
