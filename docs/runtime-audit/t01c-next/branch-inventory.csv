@@ -140,3 +140,6 @@ audit/t01c/next/m02/w1,bff8e45aec4c52e134e859a9771690137850fb4f,current-next,M02
 audit/t01c/next/m02-w3,98b4241b7a4a5d12c821d4f0d8baf33c3508a042,current-next,M02-W3 continuation worker,remote verified; INV-030 restart candidate; follow-up active
 
 audit/t01c/next/m02-w2,d95711a10608e9a6f6b62f9cec253949420aff38,current-next,M02-W2 continuation worker,remote verified; INV-030 local draft reversal review and INV-031 permission candidate
+
+audit/t01c/next/m02-w2,4b517cddb21fe5af6cdec6452281f4ed630ff154,current-next,M02-W2 continuation worker,remote verified; INV-031 cross-module candidate; review assigned
+audit/t01c/next/m02-w3,f9ffbcaa1587bd7b4f0da3bea8e297b4b417310c,current-next,M02-W3 continuation worker,remote verified; SEC-001 bootstrap candidate; review pending
