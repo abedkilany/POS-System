@@ -1,0 +1,18 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "BAR-004.permissions",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/barcode/barcode_labels_page.dart:138-159",
+    "lib/features/products/products_page_methods_01.dart:226-247",
+    "lib/features/products/products_page_methods_02.dart:571-578",
+    "lib/features/products/products_page_components_02.dart:232",
+    "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_test.dart:31-87"
+  ],
+  "candidate_review": "The permission candidate uses a products.view-only actor and verifies the missing-barcode generation button is disabled, the cached product barcode remains empty, and an independent SQLite product read remains empty. A separate candidate also checks that the existing product editor entry is disabled for this actor.",
+  "technical_limit": "Both candidates cover denial for the restricted actor. No authorized actor invokes the indexed barcode generation action and checks the generated result or its durable product row, so the allowed permission path and end-to-end behavior remain unobserved.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN pending execution and an authorized actor witness for the relevant generation route. No broader permission or successful-generation claim is made.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
