@@ -51,6 +51,13 @@ void main() {
             widget.decoration.labelText == tr.text('add_product'),
       );
       expect(addProduct, findsOneWidget);
+      expect(find.byIcon(Icons.remove_circle_outline), findsNothing);
+      final emptyDraftSave = find.widgetWithText(
+        FilledButton,
+        tr.text('save'),
+      );
+      expect(emptyDraftSave, findsOneWidget);
+      expect(tester.widget<FilledButton>(emptyDraftSave).onPressed, isNull);
       await tester.tap(addProduct);
       await tester.pumpAndSettle();
       await tester.tap(find.text('M01 W2 quotation total item').last);

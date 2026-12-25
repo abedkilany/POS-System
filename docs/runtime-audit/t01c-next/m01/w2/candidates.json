@@ -96,5 +96,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
     "selector": "removing a quotation draft item recalculates the displayed total",
     "reason": "Uses the QuotationsPage owner draft UI to add one product and activate its exact remove-item control. The test observes the draft line disappear, the total return to zero, and Save become disabled while the persisted quotation count remains unchanged. This is the normal successful result for removing a quotation draft line; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "QUO-006.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
+    "selector": "removing a quotation draft item recalculates the displayed total",
+    "reason": "Before any item is added, the owner quotation draft has no remove-item control and Save is disabled. This checks the empty-draft boundary for the indexed remove-product operation; after a product is selected the test drives the normal removal path. Execution remains NOT_RUN."
   }
 ]
