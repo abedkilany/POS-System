@@ -1,0 +1,28 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "47c9c8a",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-017.concurrency",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_auto_sync_concurrency_test.dart",
+    "selector": "M03 automatic LAN sync skips timer overlap while a pull runs",
+    "test_line": 14,
+    "assertions": [
+      64,
+      70
+    ],
+    "source_reference": "lib/core/sync_unified/unified_auto_sync_controller.dart#L189-L227; lib/core/sync_unified/unified_auto_sync_controller.dart#L307-L329; lib/core/sync_unified/unified_auto_sync_controller.dart#L373-L400",
+    "rationale": "The public controller start path triggers the first client sync and installs its periodic timer. A controlled local Host holds the exact pull boundary open while test fake-time advances through one configured interval; request count remains one before and after the first operation is released. The controller's `_running` guard is the inspected overlap boundary. This test does not double-invoke a private callback.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-017.restart",
+      "reason": "The candidate test keeps one controller instance alive and does not reopen a fresh controller over a durable failed queue after process restart."
+    }
+  ]
+}

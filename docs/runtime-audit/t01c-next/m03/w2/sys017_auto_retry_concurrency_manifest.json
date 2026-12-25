@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-017-auto-sync-concurrency-01",
+  "worker": "M03-W2",
+  "source_architect_head": "47c9c8a",
+  "execution": "NOT_RUN",
+  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "requirements": [
+    {
+      "requirement_id": "SYS-017.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_auto_sync_concurrency_test.dart",
+        "selector": "M03 automatic LAN sync skips timer overlap while a pull runs",
+        "line": 14
+      },
+      "source_reference": "lib/core/sync_unified/unified_auto_sync_controller.dart#L189-L227; lib/core/sync_unified/unified_auto_sync_controller.dart#L307-L329; lib/core/sync_unified/unified_auto_sync_controller.dart#L373-L400",
+      "verification_logic": "Starts the real automatic LAN controller against an isolated local Host that holds the first pull open. The fake-time periodic interval is advanced while that attempt is still in flight; the independent request log remains one pull. After release and completion it remains one pull. This exercises timer-triggered overlap through the controller's public start path and its `_running` guard; it does not invoke the private callback twice.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
