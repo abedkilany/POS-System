@@ -276,6 +276,24 @@ void main() {
         Variable<String>(committedAt.toIso8601String()),
       ],
     );
+    await db.customInsert(
+      '''
+      INSERT INTO cash_locations
+        (id, code, name, type, account_id, current_balance, created_at, updated_at,
+         store_id, branch_id, device_id)
+      VALUES
+        ('drawer-at-cursor', 'DRAW-AT', 'At Cursor Drawer', 'cash_drawer',
+         'acc_cash', 10, ?, ?, 'store-1', 'main', 'dev-p8-client'),
+        ('drawer-before-cursor', 'DRAW-BEFORE', 'Before Cursor Drawer',
+         'cash_drawer', 'acc_cash', 11, ?, ?, 'store-1', 'main', 'dev-p8-client')
+      ''',
+      variables: <Variable<Object>>[
+        Variable<String>(cursor.toIso8601String()),
+        Variable<String>(cursor.toIso8601String()),
+        Variable<String>(cursor.subtract(const Duration(seconds: 1)).toIso8601String()),
+        Variable<String>(cursor.subtract(const Duration(seconds: 1)).toIso8601String()),
+      ],
+    );
 
     final store = AppStore();
     await store.runtime.initialize(hydrateHeavyData: false);
@@ -294,6 +312,10 @@ void main() {
     expect(
       cashLocations.any((row) => row['id'] == 'drawer-recovery'),
       isTrue,
+    );
+    expect(
+      cashLocations.map((row) => row['id']).toSet(),
+      <String>{'drawer-at-cursor', 'drawer-recovery'},
     );
     expect(store.sync.queue.any((item) => item.status == 'pending'), isTrue);
 

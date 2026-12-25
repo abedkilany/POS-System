@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "a2241e334bd9ff8e9ececee5cebdc3844059de2d",
+  "scope": "M01-W1 AUX-029 exact cursor boundary evidence",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/core/services/local_database_service_impl_02.dart:187-208; test/cash_phase8_integration_contract_test.dart:241-345",
+      "verification_logic": "The fixture has one cash location updated exactly at the durable cursor, one earlier, and one later. The emitted delta must contain the exact-boundary and later rows and must exclude the earlier row, matching the source query lower bound `updated_at >= cursor` and proving the boundary selection precisely.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
