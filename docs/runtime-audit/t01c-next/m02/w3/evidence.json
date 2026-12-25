@@ -1462,6 +1462,33 @@
         "lib/core/services/local_database_service_impl_03.dart:108-117",
         "docs/runtime-audit/t01c-next/m02/w1/cross-lane/SEC-014-physical-read-review.json"
       ]
+    },
+    {
+      "requirement_id": "SEC-014.cross_module",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms source-visible transport/receiver paths but no action-to-receiver witness. LoginGate calls syncNow and reads only the local suspension projection. Direct transport may apply a Host access response and clear/set local suspension; LAN may apply pulled changes, acknowledge pushed IDs to the Host and clear suspension. These are separate transport paths, and the local projection is not a Host-side receiving result or ACK. No test drives the LoginGate action and asserts the transport-specific Host handoff/ACK plus local consequence. Keep MISSING pending a controlled transport-specific receiver fixture; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/security/login_gate_page_methods_01.dart:67-93",
+        "lib/core/services/direct_control_plane_service_methods_03.dart:194-203",
+        "lib/core/services/lan_sync_service_io_methods_03.dart:199-206",
+        "lib/core/services/lan_sync_service_io_methods_03.dart:304-314",
+        "docs/runtime-audit/t01c-next/m02/w1/cross-lane/SEC-014-cross-module-review.json"
+      ]
+    },
+    {
+      "requirement_id": "SEC-014.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports the missing replay contract. Each LoginGate tap calls general syncNow; the transport interface exposes no request/retry identity, and concrete transports perform push/pull while mutating sync state. The page-local checking flag only suppresses this button during an in-flight call; it does not define retry behavior after a lost/ambiguous response or deduplicate calls from another sync initiator. No controlled replay compares event/queue/cursor/suspension effects. Keep MISSING pending an approved retry boundary and transport-driven replay witness; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/security/login_gate_page_methods_01.dart:67-93",
+        "lib/core/sync_unified/unified_sync_engine.dart:64-67",
+        "lib/core/sync_unified/sync_transport_adapter.dart:251-259",
+        "lib/core/sync_unified/direct_sync_transport_adapter.dart:511-533",
+        "lib/core/sync_unified/lan_sync_transport_adapter.dart:387-409",
+        "docs/runtime-audit/t01c-next/m02/w1/cross-lane/SEC-014-retry-source-review.json"
+      ]
     }
   ],
   "candidates": [
