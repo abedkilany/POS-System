@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-030.normal",
+      "manager": "M02",
+      "manager_head": "aaf764299c83450a0f902d3055cdc8042e86952c",
+      "witness_revision": "aaf764299c83450a0f902d3055cdc8042e86952c",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 462,
+      "end_line": 558,
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "The authorized transfer form selects the seeded catalog product and creates a visible draft line with its derived available total; a later quantity edit updates the displayed draft total. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-030.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "aaf764299c83450a0f902d3055cdc8042e86952c",
+      "witness_revision": "aaf764299c83450a0f902d3055cdc8042e86952c",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 594,
+      "end_line": 615,
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "After reopening a fresh AppStore, the test directly queries transfer-order rows and source warehouse quantity; after an over-stock submit attempt it independently confirms no active transfer order exists and stock remains unchanged. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-030.cross_module",
+      "manager": "M02",
+      "manager_head": "aaf764299c83450a0f902d3055cdc8042e86952c",
+      "witness_revision": "aaf764299c83450a0f902d3055cdc8042e86952c",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 482,
+      "end_line": 555,
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "The transfer UI selects the product created in catalog and displays its available quantity derived from the seeded source-warehouse stock, establishing the catalog-to-transfer consumer link. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

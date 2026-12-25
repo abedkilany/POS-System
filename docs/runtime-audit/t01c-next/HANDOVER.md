@@ -295,3 +295,17 @@ Central counts are now 2,113 accepted, 642 partial, 628 missing, and 45 blocked;
 ### M02 reviewed batch 135
 
 `INV-017.invalid_boundary` was accepted after confirming the source's explicit return for non-open count sessions and the test's durable status/`updatedAt` equality across a second cancel attempt. Central counts: 2,115 accepted, 641 partial, 627 missing, 45 blocked; 1,313 open. M02: 324 open (235 partial, 71 missing, 18 blocked). Historical cells: 298; open planning links: 375. Execution remains `NOT_RUN`; decision 135 pins the witness.
+
+### M02 reviewed batches 136–137
+
+Decision 136 accepted `PRD-001.sync` and `PRD-003.sync` after direct SQLite reads of `pending_sync_changes` checked the local create/delete operations and serialized entity IDs and payload fields. Decision 137 accepted `INV-030.normal`, `INV-030.physical_reads_writes`, and `INV-030.cross_module`: the transfer form shows a catalog product backed by source-warehouse stock, and direct SQLite reads check that an over-stock submit does not create an active transfer order or change stock. The proposed `INV-030.reversal` claim was rejected and removed because removing an uncommitted draft line does not prove durable compensation or history preservation.
+
+Central counts are 2,120 accepted, 636 partial, 627 missing, and 45 blocked; 1,308 mandatory pairs remain open. M02 has 319 open pairs (230 partial, 71 missing, 18 blocked), down from 363 at the freeze. There are 298 unresolved historical cells and 372 open historical planning links. All execution remains `NOT_RUN`. Decision files 136–137 pin the evidence; `verify_ledger.py` and `git diff --check` passed structurally.
+
+Published worker lane heads: W1 `3264cc3fda345fd3b961c52671f20847f200c02d`, W2 `afaf6f8ecb20960efc09f7692168d8fc3f68159c`, and W3 `299481f30d423c6caed15eebde8b540e1094ec08`. W1's latest scoped scan found no further claim that could be accepted without repeating completed work, inferring an unrun outcome, or requiring an unavailable contract/seam. W2's INV-027 export action review and W3's next W3-only scan are in progress. No operational application code or runtime checks were used.
+
+### M02 reviewed batch 138
+
+Accepted `SEC-002.normal`, `SEC-002.physical_reads_writes`, and the three `INV-027.normal`, `.physical_reads_writes`, and `.permissions` axes after reviewing the login's normalized session/durable user assertions and the actual UI Export CSV click, resulting CSV, and permission-disabled/enabled states. Central counts: 2,125 accepted, 631 partial, 627 missing, 45 blocked; 1,303 open. M02 has 314 open pairs (225 partial, 71 missing, 18 blocked), down from the original 363. Historical cells: 298; open historical planning links: 367. Decision 138 pins the witnesses. No tests or runtime checks were run; all execution remains `NOT_RUN`.
+
+W2 is now published at `b9991e5190baddc6373bd7c86fd1080bfafc48cd`. Architect branch includes reviewed worker material through batch 138; latest W1 is `3264cc3fda345fd3b961c52671f20847f200c02d` and W3 is `299481f30d423c6caed15eebde8b540e1094ec08`. W1 has reported no additional accept-ready evidence; W3 is scanning another owned batch. Remaining blockers are listed in `BLOCKERS.md`, including profile replay identity, user/waste/manufacturing request identity, a hidden index boundary, pre-write cache/outbox atomicity, reclassification sync semantics, and post-commit backfill compensation.

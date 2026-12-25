@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-002.normal",
+      "manager": "M02",
+      "manager_head": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "witness_revision": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 78,
+      "end_line": 91,
+      "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",
+      "reason": "The witness performs a successful remembered login using a whitespace-padded username, checks the active session contains the normalized username, then logs out and confirms the session is cleared. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-002.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "witness_revision": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 82,
+      "end_line": 88,
+      "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",
+      "reason": "After successful login, the test independently reloads the matching user through BusinessSqliteStore.readUsers and checks persisted lastLoginAt and that passwordHash is not plaintext. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-027.normal",
+      "manager": "M02",
+      "manager_head": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "witness_revision": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "line": 91,
+      "end_line": 140,
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "With reportsExport enabled, the witness taps the visible Export CSV button and checks the selected output file exists and contains the expected supplier batch ID and quantity. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-027.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "witness_revision": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "line": 48,
+      "end_line": 140,
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "The test reads report values from the local SQLite-backed service, checks the exact product, supplier batch, quantity and warehouse fields, then activates the UI export path and reads the resulting CSV artifact for batch and quantity. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-027.permissions",
+      "manager": "M02",
+      "manager_head": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "witness_revision": "b9991e5190baddc6373bd7c86fd1080bfafc48cd",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "line": 75,
+      "end_line": 114,
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "The report UI is first rendered with inventoryView only and the Export CSV action is asserted disabled; after reportsExport is added, the same action is asserted enabled and then invoked. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

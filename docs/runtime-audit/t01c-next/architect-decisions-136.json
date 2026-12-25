@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-001.sync",
+      "manager": "M02",
+      "manager_head": "1c95c2715ae759e04840e6a3c00c7979336639be",
+      "witness_revision": "1c95c2715ae759e04840e6a3c00c7979336639be",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "line": 15,
+      "end_line": 56,
+      "selector": "AUD-T01C-M02-W3-PRD-001-N-01 product creation persists normalized catalog data",
+      "reason": "After product creation the test independently reads the pending sync row and checks entity ID, create operation, and serialized product ID, code, and name. This proves the exact local product create payload persisted; it does not claim remote receipt or acknowledgement. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-003.sync",
+      "manager": "M02",
+      "manager_head": "1c95c2715ae759e04840e6a3c00c7979336639be",
+      "witness_revision": "1c95c2715ae759e04840e6a3c00c7979336639be",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "line": 16,
+      "end_line": 105,
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "After deleting a product with an associated supplier price, the test independently reads both pending sync rows and checks delete operations, exact entity/product IDs, and serialized deletedAt fields. It proves local durable delete payloads for both entities; it does not claim remote receipt or acknowledgement. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
