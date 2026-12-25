@@ -235,6 +235,12 @@
       "reason": "Replays the same negative-cash profile through the runtime owner twice and checks the exact durable profile and latest sync payload. The sync_events delta is two, showing the current owner writes another update for an unchanged retry; this characterizes non-idempotent event effects and does not establish safe retry acceptance. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "SET-014.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-014 repeated negative-stock setting records both updates",
+      "reason": "Replays the same negative-stock profile through the runtime owner twice and checks the exact durable profile and latest sync payload. The sync_events delta is two, showing the current owner writes another update for an unchanged retry; this characterizes non-idempotent event effects and does not establish safe retry acceptance. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "AUX-061.concurrency",
       "test_path": "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-AUX-061 concurrent incomplete-bootstrap startups clear one session",
