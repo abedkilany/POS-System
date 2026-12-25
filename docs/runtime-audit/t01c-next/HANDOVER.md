@@ -403,3 +403,8 @@ No additional acceptance since decision 201. W1 added exact retry/permission/phy
 ## M02 continuation — 2026-12-25 19:17 UTC
 
 W1 mapped AUX-063.invalid_boundary; the service-level negative-stock guard is tested as a candidate, but startup policy wiring and UI recovery remain uncovered. W2 mapped the INV-003 production guard seam; tests enable a test-only cost override, so production rejection is not directly observed. W3 documented PRD-001’s missing stable replay identity. No additional acceptance since decision 201. M02 remains 422 accepted, 155 partial, 49 missing, 18 blocked; repository totals are 2,217 accepted and 1,211 open.
+
+
+## M02 continuation — 2026-12-25 19:19 UTC
+
+Decision 202 accepted `PRD-001.restart` after independent review of a fresh-AppStore/validated-SQLite reopen witness. M02 now has 423 accepted, 154 partial, 49 missing, and 18 blocked; the open CSV has 221 rows and every row has technical references. W1’s latest SEC-010 failure candidate remains unexecuted and scoped to local persistence; W2 maps INV-003’s missing calculation/cross-module witnesses; W3 added the PRD-001 restart witness.

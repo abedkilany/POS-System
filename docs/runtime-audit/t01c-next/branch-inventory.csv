@@ -98,3 +98,6 @@ audit/t01c/next/m02-w3,de82ba08f2781d67ad82fad67c8e8a23ed485bec,current-next,M02
 audit/t01c/next/m02/w1,7b3275eab701d1c076a70f74c92cc5b247856600,current-next,M02-W1 continuation worker,remote verified; AUX-063 invalid boundary
 audit/t01c/next/m02-w2,40ddac427d6373adb9287022a6c4e602f4ab1df1,current-next,M02-W2 continuation worker,remote verified; INV-003 production guard
 audit/t01c/next/m02-w3,ac395ada07d6b4b54e68b6b8bfefdde7dbf652e1,current-next,M02-W3 continuation worker,remote verified; PRD-001 replay contract
+audit/t01c/next/m02/w1,dfa9fc1631618b00a8c3ce1b67250471c51dc31e,current-next,M02-W1 continuation worker,remote verified; SEC-010 failure boundary
+audit/t01c/next/m02-w2,3d64b36dd12916cef568c24bbeae9d1471c162b9,current-next,M02-W2 continuation worker,remote verified; INV-003 cross-module gap
+audit/t01c/next/m02-w3,99095dc0d1f4a191dbce2c513e398ae2a5bf5ea3,current-next,M02-W3 continuation worker,remote verified; PRD-001 restart witness

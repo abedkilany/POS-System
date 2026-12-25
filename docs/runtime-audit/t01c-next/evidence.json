@@ -48323,6 +48323,21 @@
       "line": 293,
       "end_line": 330,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "99095dc0d1f4a191dbce2c513e398ae2a5bf5ea3",
+      "requirement_id": "PRD-001.restart",
+      "witness_ref": "99095dc0d1f4a191dbce2c513e398ae2a5bf5ea3",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-001-R-01 created product survives closing and reopening SQLite",
+      "reason": "The test creates a product through the catalog owner, shuts down the fixture store/SQLite connection, reopens the validated existing database, and initializes a fresh AppStore. It verifies exact product ID, code, name, price, cost, and active state through both the rehydrated catalog and a direct SQLite read. This certifies restart persistence for the indexed product create; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 122,
+      "end_line": 155,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83291,6 +83306,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 293,
         "end_line": 330,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-001.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test creates a product through the catalog owner, shuts down the fixture store/SQLite connection, reopens the validated existing database, and initializes a fresh AppStore. It verifies exact product ID, code, name, price, cost, and active state through both the rehydrated catalog and a direct SQLite read. This certifies restart persistence for the indexed product create; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "99095dc0d1f4a191dbce2c513e398ae2a5bf5ea3",
+        "requirement_id": "PRD-001.restart",
+        "witness_ref": "99095dc0d1f4a191dbce2c513e398ae2a5bf5ea3",
+        "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+        "selector": "AUD-T01C-M02-W3-PRD-001-R-01 created product survives closing and reopening SQLite",
+        "reason": "The test creates a product through the catalog owner, shuts down the fixture store/SQLite connection, reopens the validated existing database, and initializes a fresh AppStore. It verifies exact product ID, code, name, price, cost, and active state through both the rehydrated catalog and a direct SQLite read. This certifies restart persistence for the indexed product create; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 122,
+        "end_line": 155,
         "execution": "NOT_RUN"
       }
     }
