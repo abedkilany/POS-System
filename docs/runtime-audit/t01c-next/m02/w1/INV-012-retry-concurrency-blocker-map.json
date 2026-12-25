@@ -1,0 +1,17 @@
+{
+  "lane": "M02-W1",
+  "requirements": [
+    "INV-012.retry_idempotency",
+    "INV-012.concurrency"
+  ],
+  "status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory.dart:22-63",
+    "lib/data/app_store_core_loading.dart:494-505"
+  ],
+  "retry_blocker": "createInventoryCountSession accepts notes and optional warehouse selection but no request identity. Each accepted call constructs a new microsecond-derived session ID and count number. A repeated call may represent either a retry or an intentionally separate count, so one-session replay semantics need an owner-defined request identity/contract.",
+  "concurrency_blocker": "The active-session check happens before an awaited warehouse-stock read loop; session insertion into _inventoryCounts happens only after that loop. There is no reservation or lock spanning check through insert. Two overlapping calls can both pass the initial check before either appends, but the call surface has no deterministic reservation seam to control that interleaving under the no-runtime constraint.",
+  "disposition": "Keep both axes PARTIAL pending an approved replay identity and a serialized/reserved session-creation boundary with a deterministic behavioral witness. No test was added because safe retry cardinality and controlled race scheduling are not established.",
+  "verification": "Static source review only; no candidate execution."
+}
