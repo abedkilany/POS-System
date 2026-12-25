@@ -147,6 +147,43 @@ void main() {
       );
       expect(persistedLines.single.read<double>('quantity'), 3);
       expect(persistedLines.single.read<double>('unit_cost'), 7);
+
+      await tester.tap(find.text(draft.purchaseNo).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(editPurchase);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(editLine);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final revertQuantity = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('quantity'),
+      ).last;
+      final revertUnitCost = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('unit_cost'),
+      ).last;
+      await tester.enterText(revertQuantity, '2');
+      await tester.enterText(revertUnitCost, '4');
+      await tester.tap(find.text(tr.text('save')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('save')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final reverted = store.commerce.purchases.singleWhere(
+        (purchase) => purchase.id == draft.id,
+      );
+      expect(reverted.version, draft.version + 2);
+      expect(reverted.items.single.quantity, 2);
+      expect(reverted.items.single.unitCost, 4);
+      expect(reverted.subtotal, 8);
+      final revertedLine = await SqliteMigrationManager.database!.customSelect(
+        'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).getSingle();
+      expect(revertedLine.read<double>('quantity'), 2);
+      expect(revertedLine.read<double>('unit_cost'), 4);
       expect(tester.takeException(), isNull);
     },
   );
