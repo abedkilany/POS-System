@@ -18,9 +18,9 @@
       "witness": {
         "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_capture_concurrency_test.dart",
         "selector": "AUD-T01C-M01-W3-AUX060-CONCURRENCY",
-        "line": 14
+        "line": 16
       },
-      "source_reference": "test/runtime_audit_t01c_m01_w3_accounting_mutation_capture_concurrency_test.dart#L14",
+      "source_reference": "test/runtime_audit_t01c_m01_w3_accounting_mutation_capture_concurrency_test.dart#L16",
       "verification_logic": "Create two cash locations concurrently with the accounting mutation listener connected to recordPhase8AccountingMutationForSync. Independently read both durable SQLite cash_location rows, then read the sync_changes_v1 setting directly from SQLite, decode its persisted cash_accounting_delta collections, and verify both location IDs are present.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
