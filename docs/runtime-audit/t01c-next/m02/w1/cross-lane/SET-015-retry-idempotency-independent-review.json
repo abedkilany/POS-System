@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "02aca0ab66ef3e6692a11624c9f71b1e0a9d59b3",
+  "requirement": "SET-015.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart:13-57",
+    "lib/features/settings/settings_page_sections.dart:196-212",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+    "lib/data/app_store_persistence_sync_core_outbox.dart:98-123"
+  ],
+  "review": "The candidate repeats the same desired allowNegativeCashBalance profile update twice, confirms the final profile and durable settings JSON, and counts two additional durable store_profile update events with matching policy payloads. The Settings switch delegates to updateStoreProfile; the owner path records a new sync envelope on each invocation.",
+  "scope_limit": "The test demonstrates duplicate outbox effects for equal values, not idempotent replay. The two calls carry no stable request identity, so the witness cannot distinguish retry of one logical request from two intentional equal-value saves or define timestamp/event semantics.",
+  "recommendation": "Keep MISSING/NOT_RUN until the replay boundary and expected duplicate-event treatment are owner-defined. Do not call the final matching profile value idempotent when the event count increases twice."
+}
