@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-044.permissions",
+      "manager": "M03",
+      "manager_head": "b3b3d20115ca9075b02c295c628f1c0124b5c1d4",
+      "witness_revision": "b3b3d20115ca9075b02c295c628f1c0124b5c1d4",
+      "test_path": "test/runtime_audit_t01c_m03_w1_revocation_permission_scope_test.dart",
+      "line": 15,
+      "end_line": 78,
+      "selector": "remote Host revocation resets a restricted local client and ACKs its prior identity",
+      "reason": "The witness establishes a local client session with settings.view and sync.view but no sync.manage permission, then drives the distinct LAN Host-revocation response carrying wipeRequired through LanSyncService.pullChangesOnly. It verifies the local reset and checks the acknowledgement contains only the pre-reset store, branch, device, and token identity. Static review confirms this remote trigger calls factoryResetLocalDevice with enforcePermission false by design. The decision certifies this Host-revocation permission and identity-scope behavior only; execution remains NOT_RUN."
+    }
+  ]
+}
