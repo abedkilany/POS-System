@@ -72,5 +72,7 @@ void main() {
     expect(results.reduce((total, removed) => total + removed), 1);
     expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
         isNot(contains(expiredId)));
+    expect(await fixture.store.sync.cleanupSoftDeletedRecords(), 0,
+        reason: 'Replaying cleanup cannot remove the same in-memory tombstone twice.');
   });
 }
