@@ -145,6 +145,12 @@ void main() {
       final fixture =
           (await tester.runAsync(_pendingIdentityFixture))!;
       addTearDown(fixture.close);
+      final identityBefore = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('app_identity_v1'),
+        ],
+      ).getSingle();
       await tester.pumpWidget(
         m03App(SettingsPage(
           store: fixture.store,
@@ -183,6 +189,21 @@ void main() {
         jsonDecode(durable[SyncSqliteStore.syncQueueKey]! as String),
         isEmpty,
       );
+      final identityAfter = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('app_identity_v1'),
+        ],
+      ).getSingle();
+      expect(
+        identityAfter.read<String>('value'),
+        identityBefore.read<String>('value'),
+      );
+      final remainingEvents = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM sync_events '
+        "WHERE entity_type = 'app_identity'",
+      ).getSingle();
+      expect(remainingEvents.read<int>('row_count'), 0);
     },
   );
 
