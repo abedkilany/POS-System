@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -239,6 +240,63 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(changeId)],
       ).getSingle();
       expect(durableQueue.read<int>('row_count'), 1);
+    },
+  );
+
+  test(
+    'M03 Client reopen restores one durable queue row for an unsynced change',
+    () async {
+      final root = Directory.systemTemp.createTempSync('m03-sync-reopen-');
+      final file = File('${root.path}/store.sqlite');
+      final secureValues = <String, String>{};
+      addTearDown(() => root.deleteSync(recursive: true));
+      var fixture = await M03Fixture.open(
+        file: file,
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+        secureStorageValues: secureValues,
+      );
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'M03-reopen-reconcile-secret',
+      ).save();
+      await fixture.store.sync.updateAppIdentityLocalOnly(
+        fixture.store.runtime.identity.copyWith(activeSyncTransport: 'lan'),
+      );
+      await fixture.store.runtime.updateDeviceName('M03 reopen reconcile');
+      final changeId = fixture.store.sync.pendingChanges.single.id;
+      await LocalDatabaseService.setString(SyncSqliteStore.syncQueueKey, '[]');
+      await fixture.close();
+
+      fixture = await M03Fixture.open(
+        file: file,
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+        secureStorageValues: secureValues,
+      );
+
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.sync.pendingChanges.single.id, changeId);
+      expect(fixture.store.sync.pendingQueue, hasLength(1));
+      expect(fixture.store.sync.pendingQueue.single.changeId, changeId);
+      expect(fixture.store.sync.pendingQueue.single.target, 'host');
+      expect(fixture.store.sync.pendingQueue.single.status, 'pending');
+      final durable = await fixture.database.customSelect(
+        'SELECT c.id AS change_id, q.change_id AS queue_change_id, '
+        'q.target AS queue_target, q.status AS queue_status '
+        'FROM sync_events c LEFT JOIN sync_queue q ON q.change_id = c.id '
+        'WHERE c.id = ?',
+        variables: <Variable<Object>>[Variable<String>(changeId)],
+      ).getSingle();
+      expect(durable.read<String>('change_id'), changeId);
+      expect(durable.read<String>('queue_change_id'), changeId);
+      expect(durable.read<String>('queue_target'), 'host');
+      expect(durable.read<String>('queue_status'), 'pending');
     },
   );
 }
