@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-012.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "c99bcd4cd2b05c4e941475fab3070374a9bd5fe8",
+      "witness_revision": "c99bcd4cd2b05c4e941475fab3070374a9bd5fe8",
+      "test_path": "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
+      "line": 14,
+      "end_line": 143,
+      "selector": "purchase-return cash collection rounds a partial request and caps the last receipt",
+      "reason": "Before valid refund collection, the owning service receives a zero amount and the case expects ArgumentError. It checks the refundable balance remains $40, no refund cash or journal entry is present, and the drawer balance is unchanged. This covers the invalid amount boundary and its observable side effects. Execution remains NOT_RUN."
+    }
+  ]
+}
