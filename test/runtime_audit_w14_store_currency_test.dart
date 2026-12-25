@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/sync_unified/sync_device_state.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
@@ -806,6 +807,8 @@ void main() {
       final updated = store.runtime.identity.copyWith(
         deviceName: 'W14 physical identity witness',
       );
+      final deviceStateBefore =
+          SyncDeviceStateStore.load(store.runtime.identity).toJson();
       await store.runtime.updateIdentityDuringSetup(updated);
 
       final db = SqliteMigrationManager.database!;
@@ -821,6 +824,7 @@ void main() {
       final mirroredIdentity =
           jsonDecode(identityMirror.read<String>('value'))
               as Map<String, dynamic>;
+      expect(persistedIdentity, updated.toJson());
       expect(persistedIdentity['deviceName'], updated.deviceName);
       expect(mirroredIdentity, persistedIdentity);
 
@@ -842,10 +846,27 @@ void main() {
       expect(persistedDeviceState['deviceId'], updated.deviceId);
       expect(persistedDeviceState['storeId'], updated.storeId);
       expect(persistedDeviceState['branchId'], updated.branchId);
+      expect(persistedDeviceState['hostDeviceId'], updated.hostDeviceId);
       expect(
         persistedDeviceState['activeTransport'],
         updated.activeSyncTransportNormalized,
       );
+      for (final cursorKey in <String>[
+        'lastAppliedHostCursor',
+        'lastAckCursor',
+        'lastAppliedSequence',
+        'lastAckSequence',
+        'directLastAppliedHostCursor',
+        'directLastAckCursor',
+        'directLastAppliedSequence',
+        'directLastAckSequence',
+        'lanLastAppliedHostCursor',
+        'lanLastAckCursor',
+        'lanLastAppliedSequence',
+        'lanLastAckSequence',
+      ]) {
+        expect(persistedDeviceState[cursorKey], deviceStateBefore[cursorKey]);
+      }
     },
   );
 

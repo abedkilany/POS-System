@@ -292,7 +292,7 @@
       "requirement_id": "SET-001.physical_reads_writes",
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state",
-      "reason": "After a valid setup identity update, the candidate directly reads the typed settings and local_key_values mirror for app_identity_v1, then independently reads both settings and mirror for host_authoritative_sync_device_state_v1. It compares complete JSON copies and asserts device/store/branch identity plus active transport. This covers the owner’s physical persistence outputs; remains PARTIAL / NOT_RUN pending independent review."
+      "reason": "After a valid same-role setup identity update, the candidate directly reads settings and local_key_values for app_identity_v1 and asserts the complete persisted identity equals the requested JSON, plus exact mirror equality. It directly reads both settings and mirror for host_authoritative_sync_device_state_v1, asserts device/store/branch/hostDeviceId and active transport, and compares all global/Direct/LAN cursor and sequence fields to the pre-call state. Remains PARTIAL / NOT_RUN pending independent review."
     },
     {
       "requirement_id": "SET-014.failure_atomicity",
