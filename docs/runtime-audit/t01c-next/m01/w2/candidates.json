@@ -103,5 +103,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
     "selector": "removing a quotation draft item recalculates the displayed total",
     "reason": "Before any item is added, the owner quotation draft has no remove-item control and Save is disabled. This checks the empty-draft boundary for the indexed remove-product operation; after a product is selected the test drives the normal removal path. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "QUO-005.calculation",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+    "selector": "reselecting a quotation product increments quantity and total",
+    "reason": "Seeds a single product with fixture USD price 10, opens the owner quotation draft, and selects the same product twice. It asserts one aggregated draft line of quantity 2 at unit price 10.00, a total of 20.00 USD, and no saved quotation row. Expected values are independently derived from the fixture; execution remains NOT_RUN."
   }
 ]
