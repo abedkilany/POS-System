@@ -14,6 +14,7 @@ void main() {
       InventoryCostingMethod.fifo,
       reason: 'M02-W2 storage witness',
     );
+    expect(store.inventory.inventoryCostingMethod, InventoryCostingMethod.fifo);
 
     final rows = await SqliteMigrationManager.database!.customSelect(
       '''SELECT id, method, reason, effective_to
