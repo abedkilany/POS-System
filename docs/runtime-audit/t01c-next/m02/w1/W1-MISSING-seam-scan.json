@@ -1,0 +1,74 @@
+{
+  "worker": "M02-W1",
+  "checkpoint": "cf3d283d3af88d94f95cf9873791cd2c191789ea",
+  "scope": "Static cross-index of the remaining M02-W1 MISSING rows after the source-reference maps. No central ledger edits or runtime claims.",
+  "result": "No uncovered W1 MISSING row has a deterministic existing seam that can establish the required accepted behavior without an owner/server contract or an application seam change. Existing candidates document their current failure states; all remain NOT_RUN.",
+  "items": {
+    "SEC-003.failure_atomicity": {
+      "related_notes": [
+        "SEC-003-logout-failure-atomicity-blocker-map.json",
+        "SEC-003-010-boundary-review.json"
+      ],
+      "reason": "The combined remote-failure/local-write-abort candidate asserts a split cache/session state; it does not establish a passing atomic recovery contract."
+    },
+    "SEC-010.retry_idempotency": {
+      "related_notes": [
+        "SEC-010-delivery.json",
+        "SEC-003-010-boundary-review.json"
+      ],
+      "reason": "The UI seam proves only in-flight duplicate-submit suppression. Server replay identity and reset-code retry semantics remain unspecified."
+    },
+    "SEC-010.failure_atomicity": {
+      "related_notes": [
+        "SEC-010-failure-atomicity-delivery.json"
+      ],
+      "reason": "The SQLite trigger candidate asserts the specialized local reset's cache/durable split; it is NOT_RUN and no approved atomic failure outcome exists."
+    },
+    "SEC-011.retry_idempotency": {
+      "related_notes": [
+        "SEC-011-recovery-open-axes-blocker-map.json",
+        "SEC-011-013-recovery-registration-delivery.json"
+      ],
+      "reason": "Existing recovery replay candidate includes owner, identity, profile and active-user reads. Fresh salted hash and timestamp fields still require an owner-approved replay equivalence rule; no duplicate candidate was added."
+    },
+    "SEC-013.retry_idempotency": {
+      "related_notes": [
+        "SEC-013-delivery.json",
+        "SEC-011-013-recovery-registration-delivery.json"
+      ],
+      "reason": "The register request has no request identity; server duplicate-registration semantics after an ambiguous response are unavailable."
+    },
+    "SEC-013.failure_atomicity": {
+      "related_notes": [
+        "SEC-013-delivery.json",
+        "SEC-011-013-recovery-registration-delivery.json"
+      ],
+      "reason": "The candidate injects local identity persistence failure after mocked remote registration and expects split state. It remains NOT_RUN and does not prove compensation or an approved failure outcome."
+    },
+    "BAR-003.failure_atomicity": {
+      "related_notes": [
+        "BAR-003-batch-generation-risk-map.json",
+        "BAR-003-AUX-063-delivery.json"
+      ],
+      "reason": "The UI-path candidate asserts earlier-row commit plus later cache/durable split; the operation's incremental batch-failure contract is unresolved and execution remains NOT_RUN."
+    },
+    "BAR-004.concurrency": {
+      "related_notes": [
+        "BAR-004-concurrency-blocker-map.json",
+        "BAR-003-AUX-063-delivery.json"
+      ],
+      "reason": "Generator output depends on wall-clock microseconds and has no shared reservation or deterministic clock seam for same-candidate overlap."
+    },
+    "AUX-063.reversal": {
+      "related_notes": [
+        "AUX-063-cutover-reversal-blocker-map.json",
+        "BAR-003-AUX-063-delivery.json"
+      ],
+      "reason": "The Phase 4 closure service has no inverse/post-commit compensation API and source labels first closure as a permanent safety boundary."
+    }
+  },
+  "execution": "NOT_RUN",
+  "application_code_changed": false,
+  "tests_changed": false,
+  "central_ledger_edited": false
+}
