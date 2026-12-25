@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "6c0cd7c30c8e25c7d1f7a5838d7e0cd00425a86e",
+  "scope": "M01-W3 review of the existing duplicate purchase permission witness",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-019.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase print and duplicate actions require grants",
+        "line": 479
+      },
+      "source_reference": "lib/features/purchases/purchases_page_methods_01.dart:602-610; lib/features/purchases/purchases_page.dart:793-811",
+      "verification_logic": "The witness creates a role with purchasesView only, logs in as that user, opens a persisted purchase and taps the exact Duplicate menu action. The save action never appears, the in-memory purchases list remains at one, and a direct SQLite count confirms no duplicate purchases row was written.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness is NOT_RUN. It verifies denial for the restricted view-only actor on this saved-draft duplicate route only.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
