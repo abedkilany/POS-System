@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "0db7bf8b",
+  "scope": "Received purchase rows survive SQLite AppStore reopen",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-004.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase writes survive closing and reopening the SQLite app store",
+        "line": 1469
+      },
+      "source_reference": "lib/data/app_store_purchases_create.dart:4-140; test/runtime_audit_w02_purchase_gap_cases_test.dart::_restartW02StoreFromExistingSqlite",
+      "verification_logic": "The test creates, receives, settles, and edits a purchase, shuts down its AppStore, and restores a fresh store from the validated SQLite database. It reloads the received purchase, checks received status and 18.00 subtotal, then independently queries its persisted fixture product row with quantity 3 and unit cost 6.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; fresh-store invoice and item-row persistence remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

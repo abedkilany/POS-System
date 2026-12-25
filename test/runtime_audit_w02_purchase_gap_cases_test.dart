@@ -1691,7 +1691,18 @@ void main() {
     final restoredReceivedEdit =
         await reopened.commerce.reloadPurchaseFromSqlite(editedReceived.id);
     expect(restoredReceivedEdit!.items.single.quantity, 3);
+    expect(restoredReceivedEdit.isReceived, isTrue);
     expect(restoredReceivedEdit.paidAmount, 3);
+    expect(restoredReceivedEdit.subtotal, 18);
+    final restoredReceivedLine =
+        await SqliteMigrationManager.database!.customSelect(
+      'SELECT product_id, quantity, unit_cost FROM purchase_items '
+      'WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(editedReceived.id)],
+    ).getSingle();
+    expect(restoredReceivedLine.read<String>('product_id'), _productId);
+    expect(restoredReceivedLine.read<double>('quantity'), 3);
+    expect(restoredReceivedLine.read<double>('unit_cost'), 6);
     final restoredReturn =
         await reopened.commerce.reloadPurchaseFromSqlite(editedReturn.id);
     expect(restoredReturn!.items.single.quantity, 2);

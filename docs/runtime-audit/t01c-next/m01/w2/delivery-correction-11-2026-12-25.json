@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "architect_decisions": [218],
+  "correction_type": "architect_acceptance_reconciliation",
+  "execution": "NOT_RUN",
+  "note": "Architect decision 218 accepted the purchase journal reversal candidate statically; no runtime execution is claimed.",
+  "accepted_not_run": [
+    {
+      "requirement_id": "PUR-004.reversal",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: full purchase return reverses payable, stock, and replay once",
+      "source_delivery": "delivery-run-27-2026-12-25.json"
+    }
+  ]
+}
