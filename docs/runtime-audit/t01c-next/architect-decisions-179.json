@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-023.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "8b811d5608e27a6d962520a7cd782fa40b5813b6",
+      "witness_revision": "8b811d5608e27a6d962520a7cd782fa40b5813b6",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart",
+      "line": 48,
+      "end_line": 66,
+      "selector": "M03 clearing with no eligible pending identity updates is a no-op",
+      "reason": "The witness invokes the actual pending-change clear operation with an empty eligible identity-update set and asserts zero removals, unchanged SQLite sync rows, and unchanged in-memory changes, queue, and count. Static review confirms the service's empty-set early return precedes mutation and persistence. This certifies the empty-set boundary for SYS-023; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-023.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "8b811d5608e27a6d962520a7cd782fa40b5813b6",
+      "witness_revision": "8b811d5608e27a6d962520a7cd782fa40b5813b6",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart",
+      "line": 68,
+      "end_line": 95,
+      "selector": "M03 replaying a completed pending-change clear leaves its durable state stable",
+      "reason": "The witness enqueues one local identity update, calls the exact clear operation twice, and verifies the first call removes one queue row while the replay removes zero. It compares durable rows after the first call with the replay result and independently confirms persisted and in-memory change and queue collections remain empty. The operation's applicable replay contract is state idempotence; execution remains NOT_RUN."
+    }
+  ]
+}
