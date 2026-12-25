@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "8929ac2d391e34be95d4473e3a9fac4979d64f50",
+  "requirement": "SET-015.invalid_boundary",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w15_device_policy_test.dart:243-300",
+    "lib/models/store_profile_split_02.dart:709-714",
+    "lib/data/app_store_startup_migrations.dart:32-35",
+    "lib/core/services/cash_balance_policy_service.dart:17-23",
+    "lib/core/services/cash_balance_policy_service.dart:24-56"
+  ],
+  "review": "The candidate first creates a cash location with balance 10 and sets the policy true, then corrupts persisted store_profile_v5 JSON by storing the string 'true' instead of a boolean. Reload decodes the policy using `json['allowNegativeCashBalance'] == true`, so the runtime value becomes false; startup/reload configures AccountingService from that StoreProfile. The test asserts both runtime and AccountingService policy are false, directly rereads SQLite to confirm the malformed string remains, and verifies a $25 outflow is denied. This directly covers a malformed persisted policy's safe fallback and consumer enforcement. Keep PARTIAL for the narrow persisted scalar-type corruption scope; this does not test malformed whole-profile JSON or interactive UI invalid input. No test was run."
+}
