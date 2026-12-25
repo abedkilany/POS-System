@@ -556,6 +556,19 @@
         "lib/models/posted_document_snapshot.dart:1-58",
         "test/runtime_audit_w14_store_currency_test.dart:643-699"
       ]
+    },
+    {
+      "requirement_id": "AUX-064.reversal",
+      "test_path": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "selector": "AUD-T01C-W12-027 reclassification journal can be reversed without changing physical inventory",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test creates a controlled inventory-account reclassification entry, reverses it, and reads the source and reversing journal rows directly from SQLite. Added assertions verify the source entry remains attributable and each compensating row preserves account identity while swapping debit and credit; the reversal is linked by reversed_entry_id and physical warehouse quantity remains unchanged. Execution is NOT_RUN.",
+      "source_references": [
+        "lib/core/services/accounting_service_inventory_setup.dart:196-230",
+        "lib/core/services/accounting_service_journal_reversals.dart:296-365",
+        "test/runtime_audit_w12_accounting_migration_test.dart:93-200"
+      ]
     }
   ]
 }

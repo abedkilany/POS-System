@@ -157,6 +157,11 @@ void main() {
       "SELECT id FROM journal_entries WHERE reference_type = 'inventory_account_reclass' AND reference_id = 'inventory_account_reclass_v13' AND deleted_at = ''",
     ).getSingle();
     final migrationEntryId = migration.data['id'] as String;
+    final originalLines = await db.customSelect(
+      'SELECT account_id AS accountId, debit, credit FROM journal_lines WHERE entry_id = ? ORDER BY account_id',
+      variables: <Variable<Object>>[Variable<String>(migrationEntryId)],
+    ).get();
+    expect(originalLines, isNotEmpty);
     await AccountingService.reverseEntryForReference(
       referenceType: 'inventory_account_reclass',
       referenceId: 'inventory_account_reclass_v13',
@@ -168,6 +173,24 @@ void main() {
       variables: <Variable<Object>>[Variable<String>(migrationEntryId)],
     ).getSingle();
     expect(reversal.data['id'], isNotEmpty);
+    final sourceEntry = await db.customSelect(
+      'SELECT id, deleted_at FROM journal_entries WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(migrationEntryId)],
+    ).getSingle();
+    expect(sourceEntry.data['id'], migrationEntryId);
+    expect(sourceEntry.data['deleted_at'], '');
+    final reversalLines = await db.customSelect(
+      'SELECT account_id AS accountId, debit, credit FROM journal_lines WHERE entry_id = ? ORDER BY account_id',
+      variables: <Variable<Object>>[Variable<String>(reversal.data['id'] as String)],
+    ).get();
+    expect(reversalLines, hasLength(originalLines.length));
+    for (var index = 0; index < originalLines.length; index += 1) {
+      final original = originalLines[index].data;
+      final compensating = reversalLines[index].data;
+      expect(compensating['accountId'], original['accountId']);
+      expect(compensating['debit'], original['credit']);
+      expect(compensating['credit'], original['debit']);
+    }
     final sourceQuantity = await support.sqliteWarehouseQuantity(
       productId: product.id,
       warehouseId: warehouse.id,
