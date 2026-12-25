@@ -95,4 +95,79 @@ void main() {
       expect(find.text('M03 subscriber updated'), findsOneWidget);
     }, () => client);
   });
+
+  testWidgets('negative subscriber device limit is rejected before a PATCH',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    await AccountAuthCache.save(const AccountAuthCache(
+      mode: 'admin',
+      accountId: 'm03-admin-account',
+      storeId: 'ST-M03-ADMIN',
+      branchId: 'BR-M03-ADMIN',
+      subscriptionStatus: 'active',
+      adminToken: 'm03-admin-subscriber-edit-token',
+    ));
+    var patchCount = 0;
+    final client = MockClient((request) async {
+      if (request.method == 'GET' &&
+          request.url.path == '/api/admin/subscribers') {
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': true,
+            'summary': <String, Object?>{'total': 1},
+            'subscribers': <Object?>[
+              <String, Object?>{
+                'account_id': 'm03-subscriber-account-02',
+                'store_id': 'ST-M03-SUB-02',
+                'subscription_id': 'm03-subscription-02',
+                'username': 'm03subscriber2',
+                'full_name': 'M03 subscriber boundary',
+                'store_slug': 'm03-store-2',
+                'store_name': 'M03 Store 2',
+                'plan': 'pro',
+                'subscription_status': 'active',
+                'account_status': 'active',
+                'devices_limit': 5,
+                'device_count': 1,
+                'direct_sync_enabled': false,
+              },
+            ],
+          }),
+          200,
+        );
+      }
+      if (request.method == 'PATCH' &&
+          request.url.path == '/api/admin/subscribers') {
+        patchCount += 1;
+        return http.Response('{"ok":true}', 200);
+      }
+      return http.Response('{"ok":false}', 404);
+    });
+
+    m03UseWideView(tester);
+    await http.runWithClient(() async {
+      await tester.pumpWidget(m03App(const AdminSubscribersPage()));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AdminSubscribersPage)),
+      );
+      await tester.tap(find.byTooltip(tr.text('edit_subscriber')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is TextField &&
+              widget.decoration?.labelText == tr.text('device_limit'),
+        ),
+        '-1',
+      );
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle();
+
+      expect(find.text(tr.text('device_limit_cannot_be_negative')), findsOneWidget);
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(patchCount, 0);
+      expect(find.text('M03 subscriber boundary'), findsOneWidget);
+    }, () => client);
+  });
 }
