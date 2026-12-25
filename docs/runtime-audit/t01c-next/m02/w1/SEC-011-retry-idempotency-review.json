@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "SEC-011.retry_idempotency",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-SEC-011-R-03 replay keeps one owner but rewrites credential state",
+  "source_refs": [
+    "lib/data/app_store_access_auth.dart:298-413",
+    "test/runtime_audit_t01c_m02_w1_owner_recovery_retry_idempotency_test.dart:12-93"
+  ],
+  "candidate_review": "The candidate calls recoverOnlineStoreOwnerIdentity twice with identical local arguments and checks there is still one owner with a stable ID. It also observes that the password hash, owner updatedAt, and identity updatedAt are rewritten, while store profile and local sync/pending counts remain stable.",
+  "source_observation": "The recovery API accepts no request identity or replay token. Every call computes a fresh `now`, rewrites app identity, rehashes the supplied password, and updates owner timestamps. The candidate calls the local recovery helper directly and does not exercise the remote control-plane recovery response or define its replay behavior.",
+  "review_disposition": "Keep MISSING/NOT_RUN. The witness is useful for describing local repeated-call effects but cannot distinguish a retry from an intentional owner recovery or establish remote replay semantics. No idempotency acceptance is claimed.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
