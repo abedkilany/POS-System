@@ -9,6 +9,7 @@ import 'package:printing/src/interface.dart';
 import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
@@ -176,6 +177,33 @@ void main() {
       expect(observer.calls, 1);
       expect(observer.name, tr.text('trial_balance'));
       expect(String.fromCharCodes(observer.document!), startsWith('%PDF-'));
+    },
+  );
+
+  test(
+    'income statement reversed date range returns no activity',
+    () async {
+      await support.readyPhase5SqliteStore();
+      final from = DateTime.utc(2039, 6, 2);
+      final to = DateTime.utc(2039, 6, 1);
+
+      final report = await AccountingService.incomeStatementReport(
+        from: from,
+        to: to,
+      );
+
+      expect(report.grossSales, 0);
+      expect(report.salesReturns, 0);
+      expect(report.salesDiscounts, 0);
+      expect(report.netSales, 0);
+      expect(report.costOfGoodsSold, 0);
+      expect(report.grossProfit, 0);
+      expect(report.expenses, 0);
+      expect(report.otherRevenue, 0);
+      expect(report.netProfit, 0);
+      expect(report.costOfSalesLines, isEmpty);
+      expect(report.expenseLines, isEmpty);
+      expect(report.otherRevenueLines, isEmpty);
     },
   );
 }
