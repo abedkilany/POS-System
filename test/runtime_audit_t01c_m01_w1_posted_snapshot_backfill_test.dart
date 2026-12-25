@@ -716,7 +716,7 @@ void main() {
   );
 
   test(
-    'AUX-068.failure_atomicity snapshot backfill failure keeps SQLite and loaded sales consistent',
+    'AUX-068.failure_atomicity failed snapshot backfill rolls back SQLite but leaves the first model changed',
     () async {
       const customerId = 'm01-w1-snapshot-failure-customer';
       const productId = 'm01-w1-snapshot-failure-product';
@@ -799,6 +799,9 @@ void main() {
       );
       expect(loaded, hasLength(2));
       expect(loadedFirst.postedSnapshot, isNotNull);
+      expect(loadedFirst.postedSnapshot!.documentId, first.id);
+      expect(loadedFirst.postedSnapshot!.legacyBackfill, isTrue);
+      expect(loadedFirst.postedSnapshot!.totals.grandTotal, 9);
       expect(loadedSecond.postedSnapshot, isNull);
     },
   );

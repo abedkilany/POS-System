@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "473564f2",
+  "scope": "AUX-068 backfill failure cache/durable split-state witness",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "open_gap_characterizations": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-068.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "AUX-068.failure_atomicity failed snapshot backfill rolls back SQLite but leaves the first model changed"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Inject failure on the second posted snapshot write inside the backfill transaction. Direct SQLite reads show both snapshots rolled back to empty, while the loaded first sale retains a snapshot with the exact sale ID, legacyBackfill marker, and fixture-derived total; the second loaded sale remains without a snapshot.",
+      "blocker": "The injected second write failure rolls durable rows back but does not roll back the first in-memory sales model assignment. Cache and SQLite diverge, so the case documents a failure-atomicity gap rather than proving atomic behavior. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
