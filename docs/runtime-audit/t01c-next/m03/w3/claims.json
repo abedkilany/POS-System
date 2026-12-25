@@ -202,5 +202,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_drive_link_boundary_test.dart",
     "selector": "M03 connected Drive settings omit folder-link copy when folder ID is blank",
     "reason": "Seeds local settings with recognized Drive tokens but a blank folder ID, opens the backup settings as a backup manager, confirms the connected route, and asserts the copy-link action is absent while the folder ID remains empty."
+  },
+  {
+    "requirement_id": "SYS-042.permissions",
+    "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_permissions_test.dart",
+    "selector": "M03 actor without backup grants cannot open automatic Drive backup settings",
+    "reason": "Seeds an authorized Drive account and nonempty folder ID, applies a session with no backup grants, verifies the exact copy-folder-link action is not reachable, and confirms the authorized settings remain unchanged."
   }
 ]

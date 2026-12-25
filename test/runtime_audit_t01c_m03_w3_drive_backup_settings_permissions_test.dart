@@ -19,8 +19,8 @@ void main() {
         clientId: 'm03-drive-client',
         clientSecret: 'm03-drive-secret',
         folderId: 'm03-drive-folder',
-        refreshToken: '',
-        accessToken: '',
+        refreshToken: 'M03-refresh-token',
+        accessToken: 'M03-access-token',
         accessTokenExpiresAt: null,
         dailyCount: 7,
         weeklyCount: 4,
@@ -57,6 +57,7 @@ void main() {
       expect(fixture.store.security.hasPermission(AppPermission.backupManage), isFalse);
       expect(find.text(tr.text('settings_backups')), findsNothing);
       expect(find.text(tr.text('google_drive_backup')), findsNothing);
+      expect(find.text(tr.text('copy_drive_folder_link')), findsNothing);
       expect(find.widgetWithText(OutlinedButton, tr.text('save_backup_settings')),
           findsNothing);
 
@@ -65,6 +66,7 @@ void main() {
       expect(after.clientId, before.clientId);
       expect(after.clientSecret, before.clientSecret);
       expect(after.folderId, before.folderId);
+      expect(after.isAuthorized, isTrue);
       expect(after.refreshToken, before.refreshToken);
       expect(after.accessToken, before.accessToken);
       expect(after.accessTokenExpiresAt, before.accessTokenExpiresAt);

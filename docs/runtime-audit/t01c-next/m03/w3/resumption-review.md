@@ -84,6 +84,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `SYS-042.invalid_boundary` is a further candidate. A backup manager opens automatic Drive settings seeded as authorized with an empty folder ID. The test confirms connected status, verifies the copy-folder-link action is absent, and reloads settings to confirm the folder remains empty. Source review of `settings_page_backup_widgets.dart#L576-L585` and `#L875-L881` confirms the empty-ID return and the UI’s nonempty-folder condition; the fixture avoids an external Drive call. Execution remains `NOT_RUN`.
 
+`SYS-042.permissions` is covered by the no-backup-grant SettingsPage test as a second exact control. Its fixture now seeds a connected Drive account and nonempty folder ID so the link action would be available inside the section; the restricted actor cannot reach that route or the copy action, and the test confirms the connection and folder state remain unchanged. No clipboard call is made. This candidate is `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
