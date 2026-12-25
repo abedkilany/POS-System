@@ -445,6 +445,8 @@ void main() {
       ),
       findsOneWidget,
     );
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
     expect(
       await store.inventory.totalStockFromSqlite('audit-w02-other-product'),

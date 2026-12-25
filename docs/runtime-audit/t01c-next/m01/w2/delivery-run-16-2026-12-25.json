@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "a837b48d",
+  "scope": "Purchase draft line persistence boundary",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-017.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "line": 261
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart; lib/features/purchases/purchases_page_dialog_actions_02.dart",
+      "verification_logic": "After the dialog adds, edits, and removes its unsaved lines, the test directly queries SQLite and asserts no purchase or purchase-item rows exist. It then saves a valid 2 × 6 line and independently queries the exact persisted item quantity and unit cost, confirming the dialog's write boundary.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the pre-save database boundary and post-save row remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
