@@ -33,6 +33,7 @@
 | `AUX-082.restart` | `test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart` | A file-backed Client fixture reopens with one durable unsynced local change and its queue row deliberately absent; startup reload reconstructs exactly one pending Host queue row for that same change, verified in memory and by SQLite join. |
 | `AUX-047.concurrency` | `test/runtime_audit_t01c_m03_w3_assistant_history_reopen_retry_test.dart` | Two simultaneous rename calls for one saved conversation both complete; SQLite retains one conversation row with one of the submitted titles, and its saved turn rows are unchanged. No winner ordering is claimed. |
 | `AUX-042.concurrency` | `test/runtime_audit_t01c_m03_w3_integrity_test.dart` | Two overlapping audit-chain verification reads return the same valid checked-row count; the ordered audit IDs and chain hashes are unchanged. This is scoped to reads after the audit queue is flushed. |
+| `AUX-005.concurrency` | `test/runtime_audit_t01c_m03_w3_assistant_concurrency_test.dart` | Two simultaneous assistant service questions use a gated mock OpenAI transport; both requests reach the mock and each receives its own matching answer. No provider network is used and the ephemeral service creates no saved conversation. This does not exercise the page send-button guard. |
 
 The selected-key cancellation assertion is retained as an additional invariant but is not claimed as an invalid-boundary candidate. No decision has been made here to accept any candidate. Architect review is required.
 
