@@ -72,3 +72,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Status decision `architect-status-decisions-006.json` moves AUX-040.permissions and SYS-038.failure_atomicity from MISSING to PARTIAL. AUX-040 demonstrates that a view-only session can delete an eligible log because the route lacks a manage gate. SYS-038 demonstrates settings.value persisted while its compatibility mirror write failed. Both remain open with these source-backed splits.
 - Latest fetched worker heads: W1 `7c65d03dd45495fb9b36a86dc5e03a6bc5732903`; W2 `92693f27639d08157af427002969104f2086e756`; W3 `b92b21d382fe2b72114032c9a59c4cd0d1c0100f`. W1 adds AUX-021 edit behavior and validation/permission/replay candidates; W2 adds AUX-023 and AUX-028 behavior; W3 adds positive auto-sync and retry candidates. These new witnesses await review.
 - Worker requested settings remain `gpt-6-luna` / `high` by their confirmation. Architect runtime configuration is not inspectable. Tests remain `NOT_RUN`; no test, analyzer, build, app, or CI command was run.
+
+
+## Active production checkpoint 3
+
+- Architect branch before this checkpoint was `6af1ff4b773ee4c230080cb969e6f76eef7fcde7`. Decision `architect-decisions-185.json` adds three independently reviewed AUX-011 local auto-sync witnesses: normal push, ACK/sync settlement, and retry with stable change identity.
+- Current ledger after these reviews: 2,187 accepted and 1,241 open globally; tests remain `NOT_RUN`. W2 has a new SYS-041.permissions witness that appears to permit credential import for a backup.export-only actor; this is under review as a possible authorization gap, not accepted as correct behavior. W1 has additional AUX-021 candidates, including an overlap that may remain partial because the service accepts duplicate PATCH requests.
+- Latest worker reports: W1 AUX-021 has edit, validation, permission, replay, concurrency and failed-request candidates; W2 has AUX-023/028 and SYS-041 additional candidates; W3 is producing AUX-011 failure-stage evidence. Update exact refs at the next fetch.
+- No tests, analyzer, build, app, or CI were run. Only structural ledger validation and diff checks were used.

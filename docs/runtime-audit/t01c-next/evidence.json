@@ -47978,6 +47978,51 @@
       "line": 10,
       "end_line": 55,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "b92b21d382fe2b72114032c9a59c4cd0d1c0100f",
+      "requirement_id": "AUX-011.normal",
+      "witness_ref": "5b232bd8ada7dea8a2bb64f7ec6e18d02bb6192c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "The file-backed Client witness starts the actual auto-sync controller against a local loopback Host. It observes the pending identity-change push, exact serialized change identity, Host ACK, subsequent pull, and cleared pending Host queue. It certifies the successful automatic LAN sync route against a deterministic local peer; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 108,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "b92b21d382fe2b72114032c9a59c4cd0d1c0100f",
+      "requirement_id": "AUX-011.sync",
+      "witness_ref": "5b232bd8ada7dea8a2bb64f7ec6e18d02bb6192c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "The actual controller sends the pending identity change to a local loopback Host, validates the returned change IDs, performs the follow-up pull, and clears the corresponding pending queue row. The independent durable/memory queue assertions certify this bounded local push/ACK sync lifecycle without a real remote peer; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 108,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "b92b21d382fe2b72114032c9a59c4cd0d1c0100f",
+      "requirement_id": "AUX-011.retry_idempotency",
+      "witness_ref": "b92b21d382fe2b72114032c9a59c4cd0d1c0100f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_retry_identity_test.dart",
+      "selector": "M03 automatic LAN retry replays the same change identity after failed push",
+      "reason": "The first local loopback push returns a failure and the durable Host queue records the failed state. A fresh controller retry sends the same change ID set, receives the local Host ACK, and settles the queue. This certifies stable identity and eventual acknowledgement across retry, without claiming remote duplicate suppression; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 112,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -82368,6 +82413,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 10,
         "end_line": 55,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-011.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The file-backed Client witness starts the actual auto-sync controller against a local loopback Host. It observes the pending identity-change push, exact serialized change identity, Host ACK, subsequent pull, and cleared pending Host queue. It certifies the successful automatic LAN sync route against a deterministic local peer; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "b92b21d382fe2b72114032c9a59c4cd0d1c0100f",
+        "requirement_id": "AUX-011.normal",
+        "witness_ref": "5b232bd8ada7dea8a2bb64f7ec6e18d02bb6192c",
+        "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+        "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+        "reason": "The file-backed Client witness starts the actual auto-sync controller against a local loopback Host. It observes the pending identity-change push, exact serialized change identity, Host ACK, subsequent pull, and cleared pending Host queue. It certifies the successful automatic LAN sync route against a deterministic local peer; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 108,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-011.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual controller sends the pending identity change to a local loopback Host, validates the returned change IDs, performs the follow-up pull, and clears the corresponding pending queue row. The independent durable/memory queue assertions certify this bounded local push/ACK sync lifecycle without a real remote peer; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "b92b21d382fe2b72114032c9a59c4cd0d1c0100f",
+        "requirement_id": "AUX-011.sync",
+        "witness_ref": "5b232bd8ada7dea8a2bb64f7ec6e18d02bb6192c",
+        "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+        "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+        "reason": "The actual controller sends the pending identity change to a local loopback Host, validates the returned change IDs, performs the follow-up pull, and clears the corresponding pending queue row. The independent durable/memory queue assertions certify this bounded local push/ACK sync lifecycle without a real remote peer; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 108,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-011.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The first local loopback push returns a failure and the durable Host queue records the failed state. A fresh controller retry sends the same change ID set, receives the local Host ACK, and settles the queue. This certifies stable identity and eventual acknowledgement across retry, without claiming remote duplicate suppression; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "b92b21d382fe2b72114032c9a59c4cd0d1c0100f",
+        "requirement_id": "AUX-011.retry_idempotency",
+        "witness_ref": "b92b21d382fe2b72114032c9a59c4cd0d1c0100f",
+        "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_retry_identity_test.dart",
+        "selector": "M03 automatic LAN retry replays the same change identity after failed push",
+        "reason": "The first local loopback push returns a failure and the durable Host queue records the failed state. A fresh controller retry sends the same change ID set, receives the local Host ACK, and settles the queue. This certifies stable identity and eventual acknowledgement across retry, without claiming remote duplicate suppression; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 112,
         "execution": "NOT_RUN"
       }
     }
