@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Narrow DLV-004 retry claim after review",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "DLV-004.retry_idempotency",
+      "source_batch": "delivery-batch-23.json",
+      "action": "WITHDRAW_CANDIDATE",
+      "reason": "The witness shows that repeating a print action starts a second external print. It does not establish an accepted idempotency contract that requires or defines deduplication, so it is gap characterization rather than a retry-idempotency witness."
+    }
+  ],
+  "remaining_candidate_keys": [
+    "DLV-004.concurrency"
+  ]
+}

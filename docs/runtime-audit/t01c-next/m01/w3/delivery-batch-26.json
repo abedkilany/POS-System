@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "a0b748a5",
+  "scope": "SUP-004 unallocated payment, durable rows, calculation, and stable-key replay",
+  "bundle_summary": {
+    "keys": 4,
+    "review_candidates": 4,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-004.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_payment_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP004-NORMAL",
+        "line": 12
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_payment_test.dart#L12",
+      "verification_logic": "Perform an unallocated supplier settlement and independently assert the saved voucher is posted for the selected supplier and the linked journal is posted.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-004.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_payment_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP004-CALCULATION",
+        "line": 13
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_payment_test.dart#L13",
+      "verification_logic": "Assert the fixture amount 14.60, discount 1.25, unallocated amount 14.60, and posted journal debit and credit totals of 15.85 each.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-004.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_payment_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP004-PHYSICAL_READS_WRITES",
+        "line": 14
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_payment_test.dart#L14",
+      "verification_logic": "After the payment operation, query SQLite directly for the single active payment voucher, its linked posted journal entry, and the durable journal line totals.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-004.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_payment_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP004-RETRY_IDEMPOTENCY",
+        "line": 16
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_payment_test.dart#L16",
+      "verification_logic": "Submit the same supplier payment intent twice using the same idempotency key, then query SQLite and assert one active voucher and one posted journal entry for it.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
