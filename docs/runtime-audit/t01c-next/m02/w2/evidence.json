@@ -13,6 +13,12 @@
       "reason": "After a fresh-store replay of the same recipe edit, the test checks one durable BOM identity and the exact latest serialized recipe payload. It also observes two update sync events for the initial edit plus identical replay, so current sync side effects are not idempotent and this evidence does not accept safe retry behavior. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "MFG-003.cross_module",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "recipe deletion records its deferred inventory-account reconciliation",
+      "reason": "Creates a deliberate inventory-ledger versus physical-valuation mismatch, deletes a BOM through the inventory owner, then independently queries accounting_settings and verifies the exact deferred reconciliation reference for the tombstoned BOM. This proves the manufacturing-to-accounting handoff. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "SET-011.restart",
       "test_path": "test/runtime_audit_t01c_m02_w2_theme_restart_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-011-R-01 selected theme survives SQLite and AppStore reopen",
