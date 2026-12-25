@@ -1884,6 +1884,18 @@
         "test/runtime_audit_t01c_m02_w2_user_edit_retry_test.dart:15-75",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-153.md"
       ]
+    },
+    {
+      "requirement_id": "SEC-003.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent static review of W1 commit f0deaf2c confirms the added local_key_values.active_user_v1 before/after assertions align with BusinessSqliteStore.saveKeyJson: the settings INSERT runs first, and the compatibility mirror is written only after that succeeds. The trigger aborts the active_user_v1 empty settings insert, so both settings and mirror remain at the old user ID while logout has already cleared the in-memory active user and remember-login state. The second candidate separately proves the active-user durable clear can succeed before remember-login persistence fails. This is concrete split-failure evidence but not a rollback or approved recovery contract; recommend PARTIAL / NOT_RUN, not acceptance.",
+      "source_references": [
+        "lib/data/app_store_identity_users_authentication.dart:219-237",
+        "lib/core/services/local_database_service_impl_03.dart:108-117",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:822-835",
+        "test/runtime_audit_t01c_m02_w1_logout_failure_atomicity_test.dart:12-118"
+      ]
     }
   ],
   "candidates": [
