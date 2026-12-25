@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/snapshot/unified_snapshot.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 
@@ -70,6 +71,23 @@ void main() {
             entry.currencyCode == 'USD'),
         isTrue,
       );
+      final snapshotChunks = await store.sync.exportSnapshotChunks(
+        sectionIds: <String>{
+          UnifiedSnapshotCatalog.productsCustomersSuppliers.id,
+        },
+      );
+      final snapshot = store.sync.snapshotPayloadFromChunks(snapshotChunks);
+      final snapshotPrices = (snapshot['productPrices'] as List<dynamic>)
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .where((item) => item['id'] == price.id)
+          .toList(growable: false);
+      expect(snapshotPrices, hasLength(1));
+      expect(snapshotPrices.single['productId'], productId);
+      expect(snapshotPrices.single['priceListId'], 'wholesale');
+      expect(snapshotPrices.single['unitId'], 'base');
+      expect(snapshotPrices.single['baseCurrencyCode'], 'USD');
+      expect(snapshotPrices.single['baseAmount'], 8.5);
     },
   );
 }
