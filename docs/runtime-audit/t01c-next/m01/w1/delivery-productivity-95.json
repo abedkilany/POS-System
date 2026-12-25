@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "b69a9ef0c2c80818603fe61ca970627e41d7167d",
+  "scope": "M01-W1 Cash Phase 7 legacy receipt migration: reviewed report, persistence, cross-module and overlapping-run assertions",
+  "bundle_summary": {
+    "keys": 5,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 5,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-018.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash phase seven migration replays legacy cash once",
+        "line": 1325
+      },
+      "source_reference": "lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; test/runtime_audit_w04_cash_cheque_behavior_test.dart:1325-1420",
+      "verification_logic": "The witness seeds one eligible legacy customer receipt, starts two concurrent Cash Phase 7 migrations, reopens the same SQLite file, and runs migration again. It asserts successful reports, one aggregate voucher/ledger creation, and zero creations on replay.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash phase seven migration replays legacy cash once",
+        "line": 1325
+      },
+      "source_reference": "lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; test/runtime_audit_w04_cash_cheque_behavior_test.dart:1325-1420",
+      "verification_logic": "For the fixture receipt amount 50 USD, the witness asserts exactly one created voucher and ledger row across concurrent reports, voucher amount and unallocated amount 50, posted status, ledger amount 50 and incoming direction; the later replay creates zero.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash phase seven migration replays legacy cash once",
+        "line": 1325
+      },
+      "source_reference": "lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; test/runtime_audit_w04_cash_cheque_behavior_test.dart:1325-1420",
+      "verification_logic": "After concurrent migration calls and SQLite reopen, independent SQL reads assert one receipt_vouchers row and one cash_ledger_transactions row with the expected persisted customer, amount, status, type, direction, reference and cash location. The existing drawer balance remains 321.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash phase seven migration replays legacy cash once",
+        "line": 1325
+      },
+      "source_reference": "lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; test/runtime_audit_w04_cash_cheque_behavior_test.dart:1325-1420",
+      "verification_logic": "The seeded legacy account_transaction receipt is materialized into a receipt_vouchers record and linked cash_ledger_transactions record with shared reference identity, customer, amount 50 and incoming direction; the test also reverses the migrated reference and checks both movement rows.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-018.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash phase seven migration replays legacy cash once",
+        "line": 1325
+      },
+      "source_reference": "lib/features/maintenance/maintenance_service.dart:115-121; lib/core/services/cash_phase7_migration_service_methods_01.dart:8-167,169-205; test/runtime_audit_w04_cash_cheque_behavior_test.dart:1325-1420",
+      "verification_logic": "Two CashPhase7MigrationService.run calls are overlapped with Future.wait against the same SQLite database. The reports must contain no errors and aggregate to exactly one voucher and one ledger row; after file reopen, a third run must create zero additional rows and the persisted counts remain one.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
