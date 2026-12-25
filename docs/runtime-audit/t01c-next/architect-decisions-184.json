@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-010.reversal",
+      "manager": "M02",
+      "manager_head": "889709508d060bb5120b7f36a28d1c933600def2",
+      "witness_revision": "889709508d060bb5120b7f36a28d1c933600def2",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 387,
+      "end_line": 613,
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "reason": "The test creates an expiry-batch adjustment, races two reversal requests, and checks exactly one succeeds with stock restored and one linked reversal event. Direct SQLite reads verify the reversal movement preserves product, warehouse and batch identity, has positive compensating quantity, links to the original, and leaves the source movement active and unchanged. This is a concrete reversal witness; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-010.restart",
+      "manager": "M02",
+      "manager_head": "889709508d060bb5120b7f36a28d1c933600def2",
+      "witness_revision": "889709508d060bb5120b7f36a28d1c933600def2",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 387,
+      "end_line": 613,
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "reason": "After the compensating movement is committed, the witness opens a fresh AppStore on the SQLite database and directly reads the restored warehouse quantity and active batch status. The post-reopen state is tied to the same batch and reversal operation. Execution remains NOT_RUN."
+    }
+  ]
+}

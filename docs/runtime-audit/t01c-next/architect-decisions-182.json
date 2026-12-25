@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-016.concurrency",
+      "manager": "M02",
+      "manager_head": "e7632f994084a7b1cbe9efc178ae9229566d2256",
+      "witness_revision": "e7632f994084a7b1cbe9efc178ae9229566d2256",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "line": 162,
+      "end_line": 185,
+      "selector": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
+      "reason": "The test starts two cash-drawer assignment calls concurrently for one device, then queries the durable cash_locations table and requires exactly one row to retain that device ID. Source review confirms each assignment transaction unlinks the prior row and sets the target row atomically, preserving the one-device/one-drawer invariant regardless of winner. Execution remains NOT_RUN."
+    }
+  ]
+}

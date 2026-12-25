@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-024.normal",
+      "manager": "M02",
+      "manager_head": "1e9e89579465d180f0af1a31b4a52acc506feb97",
+      "witness_revision": "1e9e89579465d180f0af1a31b4a52acc506feb97",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 136,
+      "end_line": 212,
+      "selector": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "reason": "Before injecting corruption, the positive phase creates a real persisted transfer and invokes the public inventory integrity audit. It asserts healthy=true, zero issues, and persisted movement/warehouse coverage. This is a direct baseline normal result on the indexed audit path; execution remains NOT_RUN."
+    }
+  ]
+}

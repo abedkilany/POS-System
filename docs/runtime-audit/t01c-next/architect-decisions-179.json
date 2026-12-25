@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-064.concurrency",
+      "manager": "M02",
+      "manager_head": "2b1998139c3513397aed3789caef64babfc05066",
+      "witness_revision": "2b1998139c3513397aed3789caef64babfc05066",
+      "test_path": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "line": 26,
+      "end_line": 53,
+      "selector": "AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart",
+      "reason": "The test starts two calls to the same marker-guarded migration concurrently, requires both to complete, and checks the persisted completed marker and unchanged journal-entry count. It then reopens a fresh AppStore, repeats the operation, and independently verifies the same marker and count. Source review confirms a completed marker short-circuits work and the zero-balance path only writes the single migration marker. This establishes the concurrent duplicate invariant for this bounded migration; execution remains NOT_RUN."
+    }
+  ]
+}

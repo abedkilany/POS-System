@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-016.normal",
+      "manager": "M02",
+      "manager_head": "0e20178e64927a02966a2ec77dea2aee3579a97b",
+      "witness_revision": "0e20178e64927a02966a2ec77dea2aee3579a97b",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "line": 162,
+      "end_line": 180,
+      "selector": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
+      "reason": "The test exercises the successful normalized cash-drawer assignment route: it links a device to one drawer, replaces the link with another drawer using whitespace-padded identifiers, and independently reads SQLite to verify the old row is cleared and the new device/branch values are normalized. After AppStore reload, the selected drawer remains linked. This is the normal durable route for the indexed setting; execution remains NOT_RUN."
+    }
+  ]
+}

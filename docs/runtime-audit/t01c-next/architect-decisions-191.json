@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-002.sync",
+      "manager": "M02",
+      "manager_head": "7c858334d8245bc7af434bebebb19603173172c6",
+      "witness_revision": "7c858334d8245bc7af434bebebb19603173172c6",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "line": 461,
+      "end_line": 520,
+      "selector": "AUD-T01C-W14-SET-002-S-01 AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads",
+      "reason": "The test performs a store-profile update and checks the in-memory sync change, then independently reads the latest durable store_profile sync_events row. It verifies the update operation and exact serialized branch, legal-name, logo, and default-sale-invoice-currency fields. This certifies local event serialization for the indexed settings update only; no remote delivery or ACK is claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-002.permissions",
+      "manager": "M02",
+      "manager_head": "7c858334d8245bc7af434bebebb19603173172c6",
+      "witness_revision": "7c858334d8245bc7af434bebebb19603173172c6",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "line": 232,
+      "end_line": 271,
+      "selector": "AUD-T01C-W14-SET-002-P-01 AUD-T01C-W14-SET-022-P-01 settings permission denies currency/default changes",
+      "reason": "With a session user lacking settings permission, the test attempts the indexed currency/default-profile change and expects denial. It verifies the relevant live fields remain unchanged, the persisted store_profile_v5 JSON is byte-identical, and no store_profile sync change is queued. Source review confirms permission is checked before profile mutation. Execution remains NOT_RUN."
+    }
+  ]
+}

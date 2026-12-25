@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-002.concurrency",
+      "manager": "M02",
+      "manager_head": "92d0eebd390b85cda0a9e2d6d4b85628edcc02be",
+      "witness_revision": "92d0eebd390b85cda0a9e2d6d4b85628edcc02be",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "line": 424,
+      "end_line": 457,
+      "selector": "AUD-T01C-W14-SET-002-C-01 AUD-T01C-W14-SET-006-C-01 concurrent profile writes do not persist a hybrid profile",
+      "reason": "The test overlaps two full profile snapshots differing in distinct fields, independently reads and decodes the SQLite store_profile_v5 value, and requires it to match one complete snapshot, never a hybrid. After reload it checks the same invariant on the runtime projection. All other profile fields are equal across the two submitted snapshots, so the distinguishing fields determine the whole submitted state. Execution remains NOT_RUN."
+    }
+  ]
+}

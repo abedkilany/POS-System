@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-072.normal",
+      "manager": "M02",
+      "manager_head": "324465a583961a3364179f13165a54472cb28410",
+      "witness_revision": "324465a583961a3364179f13165a54472cb28410",
+      "test_path": "test/runtime_audit_t01c_m02_w1_startup_inventory_backfill_owner_test.dart",
+      "line": 21,
+      "end_line": 135,
+      "selector": "AUD-T01C-M02-W1-AUX-072-N-01 native startup backfill persists inventory and retires legacy stock",
+      "reason": "The fixture creates a validated legacy SQLite database using the default file connection, then initializes a fresh AppStore without attaching the test database override. Source review confirms this reaches the guarded native startup migration. The witness checks successful retirement of products.stock and the resulting quantity through the owning inventory API. This covers the indexed normal startup path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-072.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "324465a583961a3364179f13165a54472cb28410",
+      "witness_revision": "324465a583961a3364179f13165a54472cb28410",
+      "test_path": "test/runtime_audit_t01c_m02_w1_startup_inventory_backfill_owner_test.dart",
+      "line": 21,
+      "end_line": 135,
+      "selector": "AUD-T01C-M02-W1-AUX-072-N-01 native startup backfill persists inventory and retires legacy stock",
+      "reason": "After production startup, the witness directly inspects PRAGMA table_info to confirm the legacy products.stock column is gone and directly queries warehouse_inventory for the exact product, store, warehouse and quantity. It also reads the owning stock APIs. The test connection uses the per-isolate Flutter-test file path and no SQLite test override. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-072.cross_module",
+      "manager": "M02",
+      "manager_head": "324465a583961a3364179f13165a54472cb28410",
+      "witness_revision": "324465a583961a3364179f13165a54472cb28410",
+      "test_path": "test/runtime_audit_t01c_m02_w1_startup_inventory_backfill_owner_test.dart",
+      "line": 21,
+      "end_line": 135,
+      "selector": "AUD-T01C-M02-W1-AUX-072-N-01 native startup backfill persists inventory and retires legacy stock",
+      "reason": "The test seeds the legacy products.stock field, starts the production AppStore migration, then checks the migrated warehouse_inventory row and the downstream AppStore warehouse/total-stock projections. This explicitly covers startup migration into inventory persistence and consumption; execution remains NOT_RUN."
+    }
+  ]
+}

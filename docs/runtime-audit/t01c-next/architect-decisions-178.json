@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-064.reversal",
+      "manager": "M02",
+      "manager_head": "1e798ba60caaf84001022323c818f122b93e98dd",
+      "witness_revision": "1e798ba60caaf84001022323c818f122b93e98dd",
+      "test_path": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "line": 93,
+      "end_line": 200,
+      "selector": "AUD-T01C-W12-027 reclassification journal can be reversed without changing physical inventory",
+      "reason": "The witness creates a controlled inventory account reclassification journal, captures its persisted lines, reverses it through AccountingService, and directly reads both journal entries and reversal lines from SQLite. It verifies source history remains undeleted, the reversing entry links to the source, each account ID is preserved with debit/credit swapped, and warehouse quantity remains five. This is a concrete compensation and attribution witness for the indexed reversal path; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-009.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "ffcef991a414e4c33b2f16a5e84ebfa06c897061",
+      "witness_revision": "ffcef991a414e4c33b2f16a5e84ebfa06c897061",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "line": 89,
+      "end_line": 211,
+      "selector": "used categories and units require a valid replacement before deletion",
+      "reason": "For a used category, the test supplies no replacement, the same category, and an unknown replacement ID; each call must throw and the linked product must retain its original category. It also rejects an unsupported brand type. Source review confirms the owner validates supported type, replacement identity, and active target before mutating product references. This is a direct invalid-input witness; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-015.cross_module",
+      "manager": "M02",
+      "manager_head": "689a4516b408802546241ebbf21824d39f38af42",
+      "witness_revision": "689a4516b408802546241ebbf21824d39f38af42",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 1341,
+      "end_line": 1428,
+      "selector": "AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost",
+      "reason": "The test creates a purchase-backed inventory batch, changes its persisted unit cost, and runs the repair service. It independently reads the corrected inventory batch and product_costs row, then checks the repaired product projection after restart. This directly demonstrates purchase/inventory batch data flowing into the catalog's product-cost consumer and refreshed state. Execution remains NOT_RUN."
+    }
+  ]
+}

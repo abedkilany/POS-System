@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-007.cross_module",
+      "manager": "M02",
+      "manager_head": "311f91a7438241f5fbc933a825f7454e9c763a0a",
+      "witness_revision": "311f91a7438241f5fbc933a825f7454e9c763a0a",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "line": 27,
+      "end_line": 96,
+      "selector": "editing category, brand, and unit renames matching product references",
+      "reason": "The test changes a catalog brand through the AppStore owner and checks the linked product's in-memory and SQLite brand value. It also independently reads the persisted brand update event and product update event, then verifies the propagated product payload contains the renamed brand. This proves the catalog-to-product consumer path and local event serialization; execution remains NOT_RUN."
+    }
+  ]
+}
