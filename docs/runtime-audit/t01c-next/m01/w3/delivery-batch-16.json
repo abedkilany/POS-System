@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "654cd7ba",
+  "scope": "M01-W3 cheque settlement permission and durable result",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-012.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cheque_settlement_permission_test.dart",
+        "selector": "AUD-T01C-M01-W3-ACC012-PERMISSIONS",
+        "line": 60
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cheque_settlement_permission_test.dart#L60",
+      "verification_logic": "Seed one pending 18.75 cheque. Under accounting.view without accounting.manage, open the cheque section and verify no Clear action is exposed. Unmount and remount under accounting.manage, settle the same cheque through the visible action, then independently read the persisted status and amount from SQLite.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

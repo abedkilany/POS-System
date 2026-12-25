@@ -4,27 +4,11 @@
   "base_commit": "e7e6cfa9",
   "scope": "M01-W3 manufacturing order cost report permission gate",
   "bundle_summary": {
-    "keys": 1,
-    "review_candidates": 1,
+    "keys": 0,
+    "review_candidates": 0,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
-  "requirements": [
-    {
-      "requirement_id": "RPT-014.permissions",
-      "axis": "permissions",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
-        "selector": "AUD-T01C-M01-W3-RPT014-PERMISSIONS",
-        "line": 54
-      },
-      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart#L54",
-      "verification_logic": "After showing an unprivileged actor the accounting access denial and remounting as accounting.view, open the Financial reports inventory/manufacturing page, expand Manufacturing order cost, and observe the report's No data result for the empty fixture.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    }
-  ]
+  "requirements": []
 }
