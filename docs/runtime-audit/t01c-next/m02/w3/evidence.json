@@ -1896,6 +1896,19 @@
         "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:822-835",
         "test/runtime_audit_t01c_m02_w1_logout_failure_atomicity_test.dart:12-118"
       ]
+    },
+    {
+      "requirement_id": "SEC-001.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent static review confirms StoreBootstrapService persists the normalized Host identity through updateIdentityDuringSetup before hashing and entering the later SQLite transaction that writes roles/users. The candidate injects an app_users insert failure and asserts the durable Host identity remains while the user list and active session are empty. This is a real cross-phase failure split, not rollback or approved recovery. The test reads the authoritative settings row but not the app_identity_v1 compatibility mirror or transport-state mirror; retain PARTIAL / NOT_RUN, do not accept atomicity.",
+      "source_references": [
+        "lib/core/services/store_bootstrap_service.dart:62-127",
+        "lib/data/app_store_identity_users.dart:333-346",
+        "lib/core/services/local_database_service_impl_03.dart:79-117",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:822-835",
+        "test/runtime_audit_t01c_m02_w2_initial_bootstrap_failure_atomicity_test.dart:12-62"
+      ]
     }
   ],
   "candidates": [
