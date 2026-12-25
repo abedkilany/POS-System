@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "MFG-015.permissions",
+      "manager": "M02",
+      "manager_head": "e1772c0ed9fe302b671eb63ae82d0ed946558515",
+      "witness_revision": "e1772c0ed9fe302b671eb63ae82d0ed946558515",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "line": 113,
+      "end_line": 133,
+      "selector": "users without manufacturing permission cannot enter component editing",
+      "reason": "The witness installs a session with no manufacturing permissions, opens ManufacturingPage, and checks the explicit access-denied state. Source review confirms the page returns that denial before the recipe list or component-edit action is built. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

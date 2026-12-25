@@ -46988,6 +46988,21 @@
       "line": 926,
       "end_line": 934,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "e1772c0ed9fe302b671eb63ae82d0ed946558515",
+      "requirement_id": "MFG-015.permissions",
+      "witness_ref": "e1772c0ed9fe302b671eb63ae82d0ed946558515",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "selector": "users without manufacturing permission cannot enter component editing",
+      "reason": "The witness installs a session with no manufacturing permissions, opens ManufacturingPage, and checks the explicit access-denied state. Source review confirms the page returns that denial before the recipe list or component-edit action is built. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 113,
+      "end_line": 133,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80314,6 +80329,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 926,
         "end_line": 934,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-015.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness installs a session with no manufacturing permissions, opens ManufacturingPage, and checks the explicit access-denied state. Source review confirms the page returns that denial before the recipe list or component-edit action is built. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "e1772c0ed9fe302b671eb63ae82d0ed946558515",
+        "requirement_id": "MFG-015.permissions",
+        "witness_ref": "e1772c0ed9fe302b671eb63ae82d0ed946558515",
+        "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+        "selector": "users without manufacturing permission cannot enter component editing",
+        "reason": "The witness installs a session with no manufacturing permissions, opens ManufacturingPage, and checks the explicit access-denied state. Source review confirms the page returns that denial before the recipe list or component-edit action is built. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 113,
+        "end_line": 133,
         "execution": "NOT_RUN"
       }
     }
