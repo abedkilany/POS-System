@@ -54,6 +54,7 @@ void main() {
   // AUD-T01C-M01-W3-EXP012-NORMAL
   // AUD-T01C-M01-W3-EXP012-INVALID_BOUNDARY
   // AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-EXP012-RETRY_IDEMPOTENCY
   testWidgets(
     'category manager deletes unused entries and archives a category referenced by a saved expense',
     (tester) async {
@@ -96,6 +97,15 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('W3 Audit Category'), findsOneWidget);
 
+      await tester.tap(find.text(tr.text('add')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final duplicateFields = find.byType(TextFormField);
+      await tester.enterText(duplicateFields.first, 'Office');
+      await tester.enterText(duplicateFields.last, 'مكتب مكرر');
+      await tester.tap(find.text(tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('Office'), findsOneWidget);
+
       Future<void> deleteCategoryByEnglishName(String name) async {
         final categoryRow = find.ancestor(
           of: find.text(name),
@@ -133,6 +143,7 @@ void main() {
         stored.singleWhere((item) => item['en'] == 'Office')['archived'],
         isTrue,
       );
+      expect(stored.where((item) => item['en'] == 'Office'), hasLength(1));
       expect(
         store.commerce.expenses
             .singleWhere((item) => item.id == 'm01-w3-exp015-used-category')
@@ -146,6 +157,7 @@ void main() {
   // AUD-T01C-M01-W3-EXP018-NORMAL
   // AUD-T01C-M01-W3-EXP018-INVALID_BOUNDARY
   // AUD-T01C-M01-W3-EXP018-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-EXP018-RETRY_IDEMPOTENCY
   testWidgets(
     'type manager removes an unused type and archives a type referenced by a saved expense',
     (tester) async {
@@ -181,6 +193,14 @@ void main() {
       await tester.tap(find.byTooltip(tr.text('manage_expense_types')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
+      await tester.tap(find.text(tr.text('add')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final duplicateFields = find.byType(TextFormField);
+      await tester.enterText(duplicateFields.first, 'Water');
+      await tester.enterText(duplicateFields.last, 'مياه مكررة');
+      await tester.tap(find.text(tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
       Future<void> deleteTypeByEnglishName(String name) async {
         final typeRow = find.ancestor(
           of: find.text(name),
@@ -214,6 +234,7 @@ void main() {
         types.singleWhere((item) => item['en'] == 'Water')['archived'],
         isTrue,
       );
+      expect(types.where((item) => item['en'] == 'Water'), hasLength(1));
       expect(
         store.commerce.expenses
             .singleWhere((item) => item.id == 'm01-w3-exp018-used-type')
