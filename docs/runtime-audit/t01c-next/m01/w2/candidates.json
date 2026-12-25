@@ -133,25 +133,32 @@
     "reason": "Reads sale_quotations count directly from SQLite before and after the owner draft UI removes its unsaved item and asserts unchanged durable cardinality. The in-memory quotation list is also unchanged. This independently observes that the draft-only removal does not create or alter a persisted quotation; execution remains NOT_RUN."
   },
   {
-    "requirement_id": "CSH-011.normal",
+    "requirement_id": "CSH-008.calculation",
     "status": "NOT_RUN",
     "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
-    "selector": "shift report PDF summary and detail outputs follow requested mode",
-    "reason": "The existing fixture creates a closed shift and two cash movements, calls CashShiftReportPdfService.buildShiftPdf for both summary and detail modes, and asserts each result has a PDF header and the detail artifact is larger. This supports the successful report-generation path only; it does not certify rendered field values or platform printing."
-  },
-  {
-    "requirement_id": "CSH-011.invalid_boundary",
-    "status": "NOT_RUN",
-    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
-    "selector": "shift report PDF summary and detail outputs follow requested mode",
-    "reason": "The test also calls the detailed shift report builder with an empty movement list and asserts the resulting bytes have a PDF header. This supports the empty-movement boundary returning a PDF artifact only; it does not verify report text or platform print completion."
+    "selector": "cash history reports independently summed in, out and net totals",
+    "reason": "The test seeds independent cash-in USD 30 and cash-out USD 12 ledger rows for one shift, then checks movementCount 2, cashIn 30, cashOut 12 and net 18 from CashLedgerService.summary. CashHistoryPanel uses this summary method; this candidate covers the underlying history summary calculation without claiming a widget interaction. Execution remains NOT_RUN."
   },
   {
     "requirement_id": "CSH-008.normal",
     "status": "NOT_RUN",
     "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash materialization rerun preserves stable transaction count",
+    "reason": "The cash history read path first backfills one legacy account movement into Cash Ledger, then reads the matching reference through CashLedgerService.list. The test checks the stable persisted movement count and that the expected materialized ledger identity appears in history. This supports the underlying history data result, without claiming a widget interaction or transaction-detail action. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-008.retry_idempotency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash materialization rerun preserves stable transaction count",
+    "reason": "The witness calls PaymentVoucherService.backfillLegacyCashLedger twice against the same legacy transaction, reads the ledger row count after each call, and requires one row both times. It then confirms the corresponding history identity is listed. This is an explicit repeated-intent idempotency check for the history materialization path; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-008.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
     "selector": "cash history clamps zero page size and returns one matching movement",
-    "reason": "The test seeds a cash ledger movement for the selected drawer, then exercises CashLedgerService.list and count with that drawer filter (including the zero-limit clamp used by paged history). It asserts the exact returned movement identity and count. CashHistoryPanel uses these same service methods; this candidate covers the underlying history-read result, without claiming a widget interaction or transaction-detail action. Execution remains NOT_RUN."
+    "reason": "The owner history service is called with limit zero; source clamps the query limit to at least one. The test seeds one matching drawer movement and asserts the boundary input returns exactly that item and a count of one. This covers the zero-page-size threshold; execution remains NOT_RUN."
   },
   {
     "requirement_id": "CSH-008.calculation",
