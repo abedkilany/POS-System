@@ -1063,6 +1063,19 @@
         "lib/core/services/store_bootstrap_service.dart:16-96",
         "test/runtime_audit_w16_security_accounts_test.dart:82-123"
       ]
+    },
+    {
+      "requirement_id": "SEC-001.cross_module",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate starts with no local users, runs completeInitialAdminSetup, and observes the resulting runtime Host identity together with the newly created Store Owner username and durable user row. After a fresh SQLite/AppStore reopen it checks identity equality, owner identity/name, and successful authentication with the new credential. This specifically traces bootstrap across the runtime identity and local security/user domains; it does not assert sync transport or failure atomicity. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/store_bootstrap_service.dart:62-96",
+        "lib/core/services/store_bootstrap_service.dart:96-121",
+        "test/runtime_audit_w16_security_accounts_test.dart:82-123"
+      ]
     }
   ]
 }
