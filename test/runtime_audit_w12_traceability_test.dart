@@ -273,8 +273,9 @@ void main() {
     expect(find.text('Create warehouse'), findsNothing);
   });
 
-  test('AUD-T01C-W12-015 transfer history is bounded and reads persisted order rows',
-      () async {
+  testWidgets(
+      'AUD-T01C-W12-015 transfer history displays the persisted order on the inventory route',
+      (tester) async {
     // AUD-T01C-W12-INV022-NORMAL: the history route returns the created order.
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
@@ -323,6 +324,39 @@ void main() {
     expect(persistedItems, hasLength(1));
     expect(persistedItems.single['productId'], 'w12-history-product');
     expect(persistedItems.single['baseQuantity'], 1);
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w12-history-manager',
+        fullName: 'W12 History Manager',
+        username: 'w12-history-manager',
+        passwordHash: '',
+        roleId: 'w12-history-manager',
+        extraPermissions: <String>{AppPermission.inventoryWarehousesManage},
+      ),
+      currentRole: 'W12 History Manager',
+      permissions: <String>{AppPermission.inventoryWarehousesManage},
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: WarehouseTransferPage(store: store)),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Recent transfer orders'));
+    await tester.pumpAndSettle();
+    expect(find.text(order.orderNo), findsOneWidget);
+    expect(
+      find.textContaining('${source.name} → ${destination.name}'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('AUD-T01C-W12-017 movement history denies access and filters persisted adjustments',
