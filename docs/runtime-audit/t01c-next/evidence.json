@@ -45443,6 +45443,21 @@
       "line": 13,
       "end_line": 132,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e8bdf2ef3dbf557bdcf7b50b20508dc7c3e14312",
+      "requirement_id": "SYS-025.retry_idempotency",
+      "witness_ref": "e8bdf2ef3dbf557bdcf7b50b20508dc7c3e14312",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "selector": "M03 replaying device delete keeps one wipe-pending identity",
+      "reason": "The actual SettingsPage host-device Delete action is confirmed, then the exact same device/token intent is replayed through the durable `markWipePending` operation. The test verifies one wipe-pending ID and token remain while the host registry and peer ACK cursor are unchanged. This covers repeated delete-intent idempotency at the durable operation boundary. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 202,
+      "end_line": 257,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -76898,6 +76913,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 132,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-025.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual SettingsPage host-device Delete action is confirmed, then the exact same device/token intent is replayed through the durable `markWipePending` operation. The test verifies one wipe-pending ID and token remain while the host registry and peer ACK cursor are unchanged. This covers repeated delete-intent idempotency at the durable operation boundary. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e8bdf2ef3dbf557bdcf7b50b20508dc7c3e14312",
+        "requirement_id": "SYS-025.retry_idempotency",
+        "witness_ref": "e8bdf2ef3dbf557bdcf7b50b20508dc7c3e14312",
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "M03 replaying device delete keeps one wipe-pending identity",
+        "reason": "The actual SettingsPage host-device Delete action is confirmed, then the exact same device/token intent is replayed through the durable `markWipePending` operation. The test verifies one wipe-pending ID and token remain while the host registry and peer ACK cursor are unchanged. This covers repeated delete-intent idempotency at the durable operation boundary. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 202,
+        "end_line": 257,
         "execution": "NOT_RUN"
       }
     }
