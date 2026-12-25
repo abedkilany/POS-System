@@ -779,6 +779,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart",
       "selector": "AUD-T01C-M02-W1-SEC-013-P-01 denied online registration does not provision a local owner",
       "reason": "Drives LoginGatePage registration with an empty local store and a mocked control-plane 403. It checks the exact normalized request and confirms no owner, auth cache, or identity change is applied. The route returns on a rejected remote result before cache or local-owner provisioning; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-010.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_ui_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-010-N-01 accepted support reset updates the local owner",
+      "reason": "Drives the actual LoginGate support-reset dialog through a successful mocked remote confirmation, checks normalized login/code request values, and verifies the old local owner password fails while the new password succeeds. A separate BusinessSqliteStore read checks the persisted non-plaintext hash matches the owner row. Execution remains NOT_RUN."
     }
   ],
   "historical": [
