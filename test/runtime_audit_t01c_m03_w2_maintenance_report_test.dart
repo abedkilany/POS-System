@@ -84,9 +84,12 @@ void main() {
 
   testWidgets('M03 exported report remains available after a fresh app instance',
       (tester) async {
-    final fixture = await m03OpenWidgetFixture(tester);
     final directory = Directory.systemTemp.createTempSync('m03-report-restart-');
     addTearDown(() => directory.delete(recursive: true));
+    final databaseFile = File('${directory.path}/app.sqlite');
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
     final output = File('${directory.path}/restart-technical-report.json');
     final picker = M03SavePicker(output.path);
     m03UsePicker(picker);
@@ -108,7 +111,10 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
     await fixture.close();
-    final reopened = (await tester.runAsync(M03Fixture.open))!;
+    final reopened = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    expect(reopened.store.runtime.identity.storeId, 'ST-M03AUDIT');
     await tester.pumpWidget(m03App(MaintenancePage(store: reopened.store)));
     await tester.pumpAndSettle();
     final reportAfterRestart = jsonDecode(output.readAsStringSync());
