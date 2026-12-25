@@ -4,57 +4,11 @@
   "base_commit": "00a829b4",
   "scope": "M01-W3 category and expense type catalog persistence across database reopen",
   "bundle_summary": {
-    "keys": 3,
-    "review_candidates": 3,
+    "keys": 0,
+    "review_candidates": 0,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
-  "requirements": [
-    {
-      "requirement_id": "EXP-012.restart",
-      "axis": "restart",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP012-RESTART",
-        "line": 67
-      },
-      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L67",
-      "verification_logic": "After archiving a category referenced by a posted expense, shut down the store and database, reopen through the fixture helper, then read the persisted category catalog and expense row to verify the archived catalog item and category reference survive.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-015.restart",
-      "axis": "restart",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP015-RESTART",
-        "line": 68
-      },
-      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L68",
-      "verification_logic": "After archiving the used Office category in the expense manager, close and reopen SQLite through a fresh AppStore initialization; independently read the catalog preference and saved expense row and verify both remain consistent.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "EXP-018.restart",
-      "axis": "restart",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
-        "selector": "AUD-T01C-M01-W3-EXP018-RESTART",
-        "line": 216
-      },
-      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart#L216",
-      "verification_logic": "After archiving the used Water type, close and reopen SQLite through a fresh AppStore initialization; independently read the expense type catalog and expense row and verify the archived type and historical reference survive.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    }
-  ]
+  "requirements": []
 }

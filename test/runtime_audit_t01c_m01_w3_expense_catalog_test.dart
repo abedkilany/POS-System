@@ -125,6 +125,22 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('Office'), findsOneWidget);
 
+      await tester.tap(find.text(tr.text('done')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final afterDuplicateCategory =
+          (jsonDecode(LocalDatabaseService.getString(_categoriesKey)!)
+                  as List<dynamic>)
+              .whereType<Map>()
+              .map((item) => Map<String, dynamic>.from(item))
+              .toList(growable: false);
+      expect(
+        afterDuplicateCategory.where((item) =>
+            item['en'] == 'Office' && item['archived'] != true),
+        hasLength(1),
+      );
+      await tester.tap(find.byTooltip(tr.text('manage_expense_categories')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
       Future<void> deleteCategoryByEnglishName(String name) async {
         final categoryRow = find.ancestor(
           of: find.text(name),
@@ -263,6 +279,23 @@ void main() {
       await tester.enterText(duplicateFields.first, 'Water');
       await tester.enterText(duplicateFields.last, 'مياه مكررة');
       await tester.tap(find.text(tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      await tester.tap(find.text(tr.text('done')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final afterDuplicateType = jsonDecode(
+        LocalDatabaseService.getString(_typesKey)!,
+      ) as Map<String, dynamic>;
+      final persistedWaterTypes = (afterDuplicateType['Utilities'] as List<dynamic>)
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .toList(growable: false);
+      expect(
+        persistedWaterTypes.where((item) =>
+            item['en'] == 'Water' && item['archived'] != true),
+        hasLength(1),
+      );
+      await tester.tap(find.byTooltip(tr.text('manage_expense_types')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       Future<void> deleteTypeByEnglishName(String name) async {

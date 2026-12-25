@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "reconciled_after_architect_review": true,
+  "execution": "NOT_RUN",
+  "note": "The architect statically accepted these earlier candidates. They are removed from candidate arrays and listed only to document reconciliation; no new acceptance is claimed here.",
+  "reconciliations": [
+    {
+      "manifest": "delivery-batch-16.json",
+      "requirement_id": "ACC-012.permissions",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    },
+    {
+      "manifest": "delivery-batch-17.json",
+      "requirement_id": "EXP-012.restart",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    },
+    {
+      "manifest": "delivery-batch-17.json",
+      "requirement_id": "EXP-015.restart",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    },
+    {
+      "manifest": "delivery-batch-17.json",
+      "requirement_id": "EXP-018.restart",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    }
+  ]
+}
