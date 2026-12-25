@@ -45383,6 +45383,21 @@
       "line": 31,
       "end_line": 151,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "3e640972883683abcc08158d8d08fefa1389c678",
+      "requirement_id": "EXP-004.failure_atomicity",
+      "witness_ref": "3e640972883683abcc08158d8d08fefa1389c678",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "failed expense posting leaves draft and financial ledgers unchanged",
+      "reason": "A temporary SQLite journal-insert trigger injects failure during the actual credit Post route and is removed in finally. The test verifies the AppStore and persisted expense remain Draft and the linked journal, journal lines, account transactions, cash operations, and cash-ledger rows are absent. This is an observable rollback witness across the posting boundary. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 227,
+      "end_line": 320,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -76762,6 +76777,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 31,
         "end_line": 151,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-004.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A temporary SQLite journal-insert trigger injects failure during the actual credit Post route and is removed in finally. The test verifies the AppStore and persisted expense remain Draft and the linked journal, journal lines, account transactions, cash operations, and cash-ledger rows are absent. This is an observable rollback witness across the posting boundary. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "3e640972883683abcc08158d8d08fefa1389c678",
+        "requirement_id": "EXP-004.failure_atomicity",
+        "witness_ref": "3e640972883683abcc08158d8d08fefa1389c678",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "failed expense posting leaves draft and financial ledgers unchanged",
+        "reason": "A temporary SQLite journal-insert trigger injects failure during the actual credit Post route and is removed in finally. The test verifies the AppStore and persisted expense remain Draft and the linked journal, journal lines, account transactions, cash operations, and cash-ledger rows are absent. This is an observable rollback witness across the posting boundary. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 227,
+        "end_line": 320,
         "execution": "NOT_RUN"
       }
     }
