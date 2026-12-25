@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/sync_unified/unified_sync_engine.dart:64-67",
+    "lib/core/sync_unified/sync_transport_adapter.dart:251-259",
+    "lib/core/sync_unified/direct_sync_transport_adapter.dart:511-533",
+    "lib/core/sync_unified/lan_sync_transport_adapter.dart:387-409"
+  ],
+  "review": "Each tap invokes the general syncNow path. Its engine/transport API exposes only an optional progress callback and has no request or retry identity; the concrete transports perform push/pull and mutate sync state as part of that call.",
+  "technical_limit": "The LoginGate action has no injected transport fixture, so repeated taps cannot be driven through deterministic responses to compare exact event, queue, cursor, or suspension effects. The page-local _checkingSuspension flag only disables this button during its own request; it is not a replay/deduplication contract for retry after an error or another sync initiator. No stable replay result can be inferred from a second syncNow invocation.",
+  "recommendation": "Retain MISSING / NOT_RUN pending an approved retry boundary and a controlled transport witness that compares relevant durable and receiving-side effects across replay."
+}
