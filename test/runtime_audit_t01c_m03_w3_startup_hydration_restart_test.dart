@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/models/product.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -62,6 +63,9 @@ void main() {
       );
       expect(hydrated.name, 'M03 startup persisted product');
       expect(hydrated.code, 'M03-STARTUP-001');
+      await tester.pumpWidget(m03App(ProductsPage(store: fixture.store)));
+      await tester.pumpAndSettle();
+      expect(find.text('M03 startup persisted product'), findsWidgets);
       final storedAfterOpen = await fixture.database.customSelect(
         'SELECT value FROM local_key_values WHERE key = ?',
         variables: const <Variable<Object>>[
