@@ -772,6 +772,52 @@ void main() {
     );
   });
 
+  testWidgets('purchase creation stays unavailable without manage permission',
+      (tester) async {
+    final store = await _readyStore();
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'audit-w02-no-purchase-manage-user',
+        fullName: 'W02 purchase viewer',
+        username: 'audit_w02_no_purchase_manage',
+        roleId: 'audit-w02-no-purchase-manage-role',
+        passwordHash: '',
+      ),
+      currentRole: 'W02 purchase viewer',
+      permissions: const <AppPermission>{AppPermission.purchasesView},
+      rememberLogin: false,
+    );
+    tester.view.physicalSize = const Size(1400, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    final createButton = find.widgetWithText(
+      FilledButton,
+      tr.text('new_purchase'),
+    );
+    expect(createButton, findsOneWidget);
+    expect(tester.widget<FilledButton>(createButton).onPressed, isNull);
+    await tester.tap(createButton);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
+  });
+
   // AUD-T01C-W02-067.
   testWidgets('cash page disables supplier return refund without payment grant',
       (tester) async {

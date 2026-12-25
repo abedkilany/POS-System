@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "ec98383a",
+  "scope": "Purchase creation permission denial",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-004.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase creation stays unavailable without manage permission",
+        "line": 775
+      },
+      "source_reference": "lib/features/purchases/purchases_page.dart:220-231; lib/data/app_store_purchases_create.dart:4-18",
+      "verification_logic": "Applies a purchasesView-only session, opens PurchasesPage, and taps the disabled new-purchase control. It asserts the creation dialog remains closed and independently checks no purchase or purchase-item rows were written.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; disabled route and no-write database state remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
