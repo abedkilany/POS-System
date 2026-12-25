@@ -107,8 +107,14 @@ void main() {
       final beforeRow = await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle();
+      final beforeMirrorRow = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle();
       final beforeProfile =
           jsonDecode(beforeRow.read<String>('value')) as Map<String, dynamic>;
+      final beforeMirror =
+          jsonDecode(beforeMirrorRow.read<String>('value'))
+              as Map<String, dynamic>;
       final desired = store.runtime.profile.copyWith(
         printSettings: store.runtime.profile.printSettings.copyWith(
           documents: <String, PrintDocumentSettings>{
@@ -154,6 +160,13 @@ void main() {
         final afterProfile =
             jsonDecode(afterRow.read<String>('value')) as Map<String, dynamic>;
         expect(afterProfile, beforeProfile);
+        final afterMirrorRow = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+        ).getSingle();
+        expect(
+          jsonDecode(afterMirrorRow.read<String>('value')),
+          beforeMirror,
+        );
         final eventsAfter = await db.customSelect(
           "SELECT COUNT(*) AS n FROM sync_events "
           "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
