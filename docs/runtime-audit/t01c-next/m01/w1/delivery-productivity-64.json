@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "66cf7dc4fa33e8a62960ca848eb3dec204f0d753",
+  "scope": "One current-ledger-filtered EXP-006 exact recalculation witness for posted credit expense edit",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-006.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+        "line": 356
+      },
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:4-270; lib/core/services/accounting_service_expense_posting.dart:240-280",
+      "verification_logic": "Edit the posted credit expense from $23.50 to $31.25, resolve the office-expense and accounts-payable role IDs, and independently assert the rebuilt journal debits and credits those exact roles by $31.25.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

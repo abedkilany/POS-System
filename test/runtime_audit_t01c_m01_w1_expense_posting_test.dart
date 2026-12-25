@@ -351,4 +351,102 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  test(
+    'posted credit expense edit rebuilds the payable journal at new amount',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const expenseId = 'm01-w1-posted-expense-edit';
+      await store.commerce.addOrUpdateExpense(
+        Expense(
+          id: expenseId,
+          title: 'M01 W1 posted expense edit',
+          category: 'Office',
+          amount: 23.5,
+          date: DateTime.utc(2026, 6, 15),
+          notes: 'M01 W1 posted edit witness',
+          status: 'Draft',
+        ),
+      );
+      await store.commerce.postExpense(expenseId, paidInCash: false);
+      final before = store.commerce.expenses.singleWhere(
+        (expense) => expense.id == expenseId,
+      );
+      expect(before.isPosted, isTrue);
+      final edited = await store.commerce.editPostedExpense(
+        expenseId: expenseId,
+        expectedVersion: before.version,
+        amount: 31.25,
+        notes: 'M01 W1 posted edit witness, revised',
+      );
+      expect(edited.id, expenseId);
+      expect(edited.isPosted, isTrue);
+      expect(edited.version, before.version + 1);
+      expect(edited.amount, 31.25);
+
+      final db = SqliteMigrationManager.database!;
+      final persisted = await db.customSelect(
+        'SELECT expense_status, version, amount FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(persisted.read<String>('expense_status'), 'Posted');
+      expect(persisted.read<int>('version'), before.version + 1);
+      expect(persisted.read<double>('amount'), 31.25);
+      final originalJournal = await db.customSelect(
+        "SELECT id, status FROM journal_entries "
+        "WHERE reference_type = 'expense' AND reference_id = ? "
+        "AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      final revisedReference = '$expenseId:expense_edit:v${edited.version}';
+      final revisedJournal = await db.customSelect(
+        "SELECT id, status FROM journal_entries "
+        "WHERE reference_type = 'expense' AND reference_id = ? "
+        "AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(revisedReference)],
+      ).getSingle();
+      expect(revisedJournal.read<String>('status'), 'posted');
+      final reversal = await db.customSelect(
+        'SELECT id, reversed_entry_id FROM journal_entries '
+        "WHERE reversed_entry_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[
+          Variable<String>(originalJournal.read<String>('id')),
+        ],
+      ).getSingle();
+      expect(
+        reversal.read<String>('reversed_entry_id'),
+        originalJournal.read<String>('id'),
+      );
+
+      final expenseAccount =
+          await AccountingService.resolveAccountRole('office_expense');
+      final payableAccount =
+          await AccountingService.resolveAccountRole('accounts_payable');
+      final revisedLines = await db.customSelect(
+        'SELECT account_id, debit, credit FROM journal_lines '
+        'WHERE entry_id = ? ORDER BY line_no',
+        variables: <Variable<Object>>[
+          Variable<String>(revisedJournal.read<String>('id')),
+        ],
+      ).get();
+      expect(revisedLines, hasLength(2));
+      expect(revisedLines.first.read<String>('account_id'), expenseAccount);
+      expect(revisedLines.first.read<double>('debit'), 31.25);
+      expect(revisedLines.first.read<double>('credit'), 0);
+      expect(revisedLines.last.read<String>('account_id'), payableAccount);
+      expect(revisedLines.last.read<double>('debit'), 0);
+      expect(revisedLines.last.read<double>('credit'), 31.25);
+      final accountTransactions = await db.customSelect(
+        'SELECT reference_id, debit, credit FROM account_transactions '
+        "WHERE reference_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).get();
+      expect(
+        accountTransactions.any(
+          (row) => (row.data['debit'] as num).toDouble() == 31.25,
+        ),
+        isTrue,
+      );
+    },
+  );
 }
