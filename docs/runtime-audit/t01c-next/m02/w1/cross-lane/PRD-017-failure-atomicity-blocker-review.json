@@ -1,15 +1,18 @@
 {
   "reviewer_lane": "M02-W1 independent review",
   "candidate_lane": "M02-W2",
+  "candidate_head": "da8ffb54b1f4a583e90f4425c1546d1b2968c1f1",
   "requirement": "PRD-017.failure_atomicity",
   "candidate_status": "PARTIAL_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
     "test/runtime_audit_w10_pricing_test.dart:199-240",
+    "test/runtime_audit_pricing_test.dart:101-146",
     "lib/data/app_store_pricing_costing.dart:520-559",
-    "lib/data/app_store_pricing_costing.dart:562-580"
+    "lib/data/app_store_pricing_costing.dart:562-580",
+    "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:291-304"
   ],
-  "review": "The cited W10 witness covers successful currency-override updates, concurrent successful removals, missing-target no-op behavior and direct SQLite postimages. It does not inject a persistence failure into the indexed removeProductPriceOverride operation.",
-  "technical_blocker": "removeProductPriceOverride first replaces the matching in-memory override with isActive=false, then awaits _upsertSqliteBusinessRows. No rollback is visible in this path. If that write fails, the in-memory active flag may diverge from the durable row; the current witness does not observe that failure boundary or establish a recovery policy.",
-  "next_evidence_needed": "Inject a typed SQLite override-row write failure through the public removal operation and compare the in-memory active flag, durable amount/is_active row, and any sync effects. Keep PARTIAL/NOT_RUN until the failure outcome and recovery rule are resolved."
+  "review": "The W10 witness covers successful override updates/removals, concurrent successful removals, a missing-target no-op, and durable postimages. The newer W2 candidate injects an abort on INSERT to product_price_overrides while calling setProductPriceOverride; it observes an active override in the cache and no matching durable LBP row through BusinessSqliteStore.readProductPriceOverrides. This is a valid failure-state witness for the set/create route.",
+  "technical_blocker": "The indexed PRD-017 operation is removeProductPriceOverride, but the new failure candidate calls setProductPriceOverride and its trigger targets INSERT. The removal path instead changes the cached row to isActive=false and awaits a typed-row upsert (UPDATE for an existing override). This distinct failure stage is not exercised. No _recordSyncChange call appears in the bounded set/remove methods, so no sync-event effect is asserted by this local override persistence witness; snapshot sync behavior is a separate axis.",
+  "next_evidence_needed": "Keep PARTIAL/NOT_RUN for PRD-017 until a write failure is injected through removeProductPriceOverride on an existing row and the cached inactive flag is compared with the exact durable row. Establish the accepted recovery outcome before claiming failure atomicity."
 }
