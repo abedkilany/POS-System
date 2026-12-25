@@ -56,7 +56,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'EXP-014.failure_atomicity failed category rename remains visible but is not durable',
+    'EXP-014.failure_atomicity category rename stays visible after durable write fails',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -107,16 +107,24 @@ void main() {
           Variable<String>('expense_categories_master_v1'),
         ],
       ).getSingleOrNull();
+      final persistedCategoryValue = persisted?.read<String>('value');
+      final persistedCategoryNames = persistedCategoryValue == null
+          ? const <String>{}
+          : (jsonDecode(persistedCategoryValue) as List)
+              .whereType<Map>()
+              .map((item) => item['en']?.toString() ?? '')
+              .toSet();
       await tester.tap(find.byType(DropdownButtonFormField<String>).first);
       await tester.pumpAndSettle();
       expect(error, isNotNull);
       expect(persisted?.read<String>('value'), before?.read<String>('value'));
+      expect(persistedCategoryNames, isNot(contains('Utilities W1 Failed Edit')));
       expect(find.text('Utilities W1 Failed Edit'), findsOneWidget);
     },
   );
 
   testWidgets(
-    'EXP-017.failure_atomicity failed type rename remains visible but is not durable',
+    'EXP-017.failure_atomicity type rename stays visible after durable write fails',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -176,10 +184,20 @@ void main() {
           Variable<String>('expense_types_master_v1'),
         ],
       ).getSingleOrNull();
+      final persistedTypeValue = persisted?.read<String>('value');
+      final persistedTypes = persistedTypeValue == null
+          ? const <String, dynamic>{}
+          : jsonDecode(persistedTypeValue) as Map<String, dynamic>;
+      final persistedOfficeNames =
+          (persistedTypes['Office'] as List<dynamic>? ?? const <dynamic>[])
+              .whereType<Map>()
+              .map((item) => item['en']?.toString() ?? '')
+              .toSet();
       await tester.tap(find.byType(DropdownButtonFormField<String>).last);
       await tester.pumpAndSettle();
       expect(error, isNotNull);
       expect(persisted?.read<String>('value'), before?.read<String>('value'));
+      expect(persistedOfficeNames, isNot(contains('Rent W1 Failed Edit')));
       expect(find.text('Rent W1 Failed Edit'), findsOneWidget);
     },
   );

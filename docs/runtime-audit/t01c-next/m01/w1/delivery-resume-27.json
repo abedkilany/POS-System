@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "4d3c170c",
+  "scope": "EXP-014/017 failed catalog rename durable and visible state",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "open_gap_characterizations": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-014.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_edit_lifecycle_test.dart",
+        "selector": "EXP-014.failure_atomicity category rename stays visible after durable write fails"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Inject a settings write failure through the category editor. Direct SQLite reads show the persisted setting unchanged and exclude the failed rename; the still-live expense form exposes the renamed category in its dropdown.",
+      "blocker": "The failed write leaves application-visible category state ahead of durable settings. This is a failure-atomicity gap, not acceptance evidence. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-017.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_edit_lifecycle_test.dart",
+        "selector": "EXP-017.failure_atomicity type rename stays visible after durable write fails"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Inject a settings write failure through the expense type editor. Direct SQLite reads show the persisted Office type catalog unchanged and exclude the failed rename; the still-live expense form exposes the renamed type in its dropdown.",
+      "blocker": "The failed write leaves application-visible type state ahead of durable settings. This is a failure-atomicity gap, not acceptance evidence. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
