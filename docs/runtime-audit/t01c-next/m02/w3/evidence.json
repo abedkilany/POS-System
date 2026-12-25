@@ -581,6 +581,18 @@
         "lib/core/services/accounting_service_inventory_setup.dart:196-299",
         "test/runtime_audit_w12_accounting_migration_test.dart:26-60"
       ]
+    },
+    {
+      "requirement_id": "AUX-015.cross_module",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-AUX015-COST-REPAIR: repair restores purchase-backed cost",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test creates a purchase-backed inventory batch, deliberately changes that persisted batch unit cost, and invokes ProductCostRepairService twice concurrently. It independently reads the repaired batch unit cost and product_costs.average_cost, and confirms the repair result reports the batch and revaluation. This directly witnesses inventory-batch purchase data feeding catalog/product-cost state; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/maintenance/product_cost_repair_service.dart:47-159",
+        "test/runtime_audit_w11_stock_expiry_test.dart:1341-1428"
+      ]
     }
   ]
 }
