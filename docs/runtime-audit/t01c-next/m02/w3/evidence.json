@@ -937,6 +937,20 @@
         "lib/data/app_store_inventory_count_reversal_batches.dart:225-246",
         "test/runtime_audit_w12_counts_transfers_test.dart:1089-1136"
       ]
+    },
+    {
+      "requirement_id": "SEC-012.physical_reads_writes",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The widget candidate makes the mocked remote password-change request only after local current-password authorization, verifies the remote request body and exactly one request, then checks the old/new local password behavior. It closes the SQLite store, reopens a validated database in a fresh AppStore, independently reads the durable owner row and checks authentication with both credentials; the password hash is stored rather than plaintext. This establishes physical remote and durable local read/write observations for the exact account password path; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/account_auth_service.dart:487-510",
+        "lib/features/account/store_account_dashboard_page.dart:76-127",
+        "lib/data/app_store_identity_users_credentials_persistence.dart:4-59",
+        "test/runtime_audit_w16_security_accounts_test.dart:1103-1212"
+      ]
     }
   ]
 }
