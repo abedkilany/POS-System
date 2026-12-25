@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-001.concurrency",
+  "candidate_commit": "3842553ca787b5263894bec264ee4a5b0f4842a6",
+  "candidate_status": "PARTIAL_CANDIDATE_NOT_RUN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
+    "lib/core/services/store_bootstrap_service.dart:16-115",
+    "lib/data/app_store_identity_users.dart:333-346",
+    "lib/core/services/local_database_service_impl_03.dart:232-243"
+  ],
+  "review": "The candidate overlaps two first-admin setup calls after clearing the loaded users and observes call outcomes, the SQLite user rows, the in-memory user list, its selected username, and Host role. The source checks the preexisting user list before awaiting identity persistence and password hashing; therefore both calls can observe the empty preimage. The later user transaction is serialized, but the service builds each transaction's replacement list from the then-current AppStore user cache, so source alone cannot establish a single winner or exclude two completed calls.",
+  "scope_limit": "The candidate is unrun and cannot establish whether the expected one-winner invariant passes. It only checks durable users and a live Host role; it does not read the durable identity row, verify exactly one active session, or trace role/catalog side effects. No approved concurrent first-admin policy is cited.",
+  "recommendation": "Retain MISSING / NOT_RUN pending execution authorization and the intended concurrent-bootstrap contract. Treat this as a useful candidate for the indexed path, not a verified concurrency result or acceptance."
+}
