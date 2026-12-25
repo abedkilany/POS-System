@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "3575699c",
+  "scope": "Empty customer account ledger boundary",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-006.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_customer_ledger_owner_path_test.dart",
+        "selector": "empty customer ledger shows zero balance without transaction rows",
+        "line": 213
+      },
+      "source_reference": "lib/features/customers/customers_page.dart; lib/features/accounts/account_ledger_widgets.dart:182-203",
+      "verification_logic": "Creates a customer with no accounting transactions, opens the customer ledger as an actor with ledger-view permission, and asserts the visible balance is zero and the empty-ledger state appears. An independent SQLite query confirms no active customer account-transaction rows exist for the selected customer.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; empty-state display and persisted row absence remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
