@@ -1285,6 +1285,47 @@
         "lib/data/app_store_persistence_sync_core_outbox.dart:92-165",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-121.md"
       ]
+    },
+    {
+      "requirement_id": "AUX-072.normal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the existing test directly calls InventoryReconciliationRepository.backfillFromLegacyData twice, closes/reopens the file, and confirms retained quantity/cardinality. It does not enter LocalDatabaseService.initialize\u2019s native startup wrapper, which invokes backfill and then drops the legacy products.stock column. The fixture also does not read the resulting state through the downstream AppStore inventory owner. Keep PARTIAL for the indexed startup operation until the native wrapper and owner postimage are exercised together; execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_w12_migrations_test.dart:53-93",
+        "test/phase5_manufacturing_transfer_test.dart:84-92",
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "lib/data/app_store_domains_inventory.dart:81-90",
+        "docs/runtime-audit/t01c-next/m02/w1/AUX-072-startup-witness-review.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-072.physical_reads_writes",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test independently reads warehouse_inventory and migration/reconciliation row counts after the direct repository call and after file reopen. Those are exact physical reads for the repository path, but the fixture does not cover the production startup wrapper\u2019s subsequent legacy stock column drop. Keep PARTIAL for the full indexed startup write boundary until the retired-column postimage is included; execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_w12_migrations_test.dart:64-90",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:197-217",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:237-333",
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "docs/runtime-audit/t01c-next/m02/w1/AUX-072-startup-witness-review.json"
+      ]
+    },
+    {
+      "requirement_id": "AUX-072.cross_module",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports the cross-module gap. The test observes repository rows via WarehouseInventoryRepository after directly invoking backfill; it does not read the post-migration quantity through AppStore inventory owner APIs, nor execute the production startup wrapper that calls the repository and drops the retired column. The test helper enables the SQLite testing override, so it does not enter that guarded native startup branch. Keep PARTIAL pending one deterministic startup-to-owner witness; execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_w12_migrations_test.dart:64-90",
+        "test/phase5_manufacturing_transfer_test.dart:84-92",
+        "lib/core/services/local_database_service_impl_01.dart:56-70",
+        "lib/core/services/local_database_service_impl_01.dart:203-216",
+        "lib/data/app_store_domains_inventory.dart:81-90",
+        "lib/data/app_store_core_loading_projections.dart:124-145",
+        "docs/runtime-audit/t01c-next/m02/w1/AUX-072-startup-witness-review.json"
+      ]
     }
   ],
   "candidates": [
