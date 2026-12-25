@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.normal",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/sync_unified/unified_sync_engine.dart:13-16,64-67",
+    "lib/core/sync_unified/unified_auto_sync_controller.dart:83-132"
+  ],
+  "review": "The LoginGate resume action is source-visible: for a client identity it awaits activeEngine(store).syncNow(), then only reports resume when the result is ok and the local runtime suspension projection is clear. The engine delegates directly to its selected transport. The factory selects a concrete LAN service or cached DirectSyncTransportAdapter; activeEngine exposes no client/transport seam, and directEngine's optional client parameter is not passed to the adapter constructor.",
+  "technical_blocker": "A deterministic success witness needs a controlled transport response that clears the suspension projection and yields an ok result through this UI action. The current factory path selects concrete adapters, so the test cannot supply the status result at the indexed action boundary. No matching test for the LoginGate resume action is present in the pinned architect test tree. A state-store test or a direct adapter-unit test would not prove the button's successful normal outcome.",
+  "recommendation": "Retain MISSING / NOT_RUN pending a supported injectable transport seam or an existing deterministic route fixture that drives the action and observes the resumed client state."
+}
