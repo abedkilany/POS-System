@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.sync",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/services/direct_control_plane_service_methods_03.dart:194-203",
+    "lib/core/services/lan_sync_service_io_methods_03.dart:199-206,304-314",
+    "lib/core/services/lan_sync_service_io_methods_04.dart:140-160"
+  ],
+  "review": "The UI action only observes UnifiedSyncResult.ok plus the local runtime suspension flag. Direct transport maps suspended=true to markSuspendedByHost and an error result; its successful access check clears local suspension. LAN maps a suspended response to the local projection and returns failure, while its successful path applies changes, saves cursor metadata, sends a Host ACK, then clears the local suspension projection.",
+  "technical_limit": "These are source-level transport branches, not a behavior witness for the LoginGate action. There is no test that supplies exact Direct/LAN response fields through the selected active engine and asserts local durable suspension keys, applied changes/cursor, and LAN ACK together. Direct response handling and LAN sync/ACK are distinct transport paths; one should not be inferred from the other.",
+  "recommendation": "Retain MISSING / NOT_RUN until a requirement-specific fixture drives the relevant transport response through LoginGate and asserts the exact local state and remote ACK/apply effects applicable to the selected transport."
+}
