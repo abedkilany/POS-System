@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile batch21 against current architect ledger",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "SUP-004.concurrency",
+      "source_batch": "delivery-batch-21.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current M01 ledger already marks this key ACCEPTED_NOT_RUN from an existing witness. Batch21 is a duplicate and must not be counted as new evidence."
+    }
+  ],
+  "remaining_candidate_keys": []
+}

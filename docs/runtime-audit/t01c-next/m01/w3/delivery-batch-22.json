@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "ff22992e",
+  "scope": "SUP-004 payment voucher and journal survive SQLite reopen",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-004.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_payment_restart_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP004-RESTART",
+        "line": 13
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_payment_restart_test.dart#L13",
+      "verification_logic": "Create a supplier payment in a file-backed SQLite database, close and reopen that database, then assert the same voucher's supplier, amount, discount, and posted status, its linked posted journal, and balanced debit and credit lines.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
