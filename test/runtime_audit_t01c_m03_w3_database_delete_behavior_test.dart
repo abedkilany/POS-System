@@ -79,6 +79,53 @@ void main() {
   );
 
   testWidgets(
+    'M03 stale selected key removal completes and refreshes the database browser',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      const key = 'm03-sys039-stale-selected-key';
+      await LocalDatabaseService.setString(key, 'removed-before-confirm');
+
+      await tester.pumpWidget(_databaseApp(fixture));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(DatabasePage)),
+      );
+      await _unlockDatabase(tester, tr);
+      expect(
+        await tester.runAsync(() => fixture.store.security
+            .authorizeSensitiveAction(
+              action: SensitiveAction.databaseDestructive,
+              password: M03Fixture.ownerPassword,
+            )),
+        isTrue,
+      );
+
+      await tester.tap(find.text(key));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(tr.text('delete_selected_table_key')));
+      await tester.pumpAndSettle();
+      await LocalDatabaseService.deleteString(key);
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('delete_key')));
+      await tester.pumpAndSettle();
+
+      expect(find.text(key), findsNothing);
+      final persisted = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM local_key_values WHERE key = ?',
+        variables: <Variable<Object>>[Variable<String>(key)],
+      ).getSingle();
+      final auditRows = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM audit_logs "
+        "WHERE entity_type = 'database' AND entity_id = ? "
+        "AND action = 'delete_key'",
+        variables: <Variable<Object>>[Variable<String>(key)],
+      ).getSingle();
+      expect(persisted.read<int>('row_count'), 0);
+      expect(auditRows.read<int>('row_count'), 1);
+    },
+  );
+
+  testWidgets(
     'M03 deleting the selected store-profile key refreshes the runtime consumer',
     (tester) async {
       m03UseWideView(tester);
