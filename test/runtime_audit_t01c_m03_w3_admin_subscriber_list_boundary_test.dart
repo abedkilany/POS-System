@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -72,6 +73,42 @@ void main() {
     expect(result.message, 'Please sign in again as admin@ventio.');
     expect(result.subscribers, isEmpty);
     expect(requests, 0);
+    client.close();
+  });
+
+  test('M03 overlapping admin subscriber list reads retain both responses',
+      () async {
+    final bothRequestsReceived = Completer<void>();
+    var requests = 0;
+    final client = MockClient((request) async {
+      final ordinal = ++requests;
+      expect(request.method, 'GET');
+      expect(request.url.path, '/api/admin/subscribers');
+      expect(request.headers['authorization'], 'Bearer m03-admin-list-token');
+      if (requests == 2) bothRequestsReceived.complete();
+      await bothRequestsReceived.future;
+      return http.Response(
+        jsonEncode(<String, Object?>{
+          'ok': true,
+          'summary': <String, Object?>{'requestOrdinal': ordinal},
+          'subscribers': <Object?>[],
+        }),
+        200,
+      );
+    });
+    final service = AccountAuthService(client: client);
+
+    final results = await Future.wait<AdminSubscribersResult>([
+      service.fetchAdminSubscribers(adminToken: 'm03-admin-list-token'),
+      service.fetchAdminSubscribers(adminToken: 'm03-admin-list-token'),
+    ]);
+
+    expect(requests, 2);
+    expect(results, everyElement(predicate<AdminSubscribersResult>((result) => result.ok)));
+    expect(
+      results.map((result) => result.summary['requestOrdinal']).toSet(),
+      <int>{1, 2},
+    );
     client.close();
   });
 }
