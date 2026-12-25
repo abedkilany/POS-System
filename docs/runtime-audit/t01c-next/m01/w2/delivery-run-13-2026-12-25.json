@@ -16,12 +16,12 @@
       "axis": "invalid_boundary",
       "current_status": "PARTIAL",
       "witness": {
-        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
-        "selector": "shift report PDF summary and detail outputs follow requested mode",
-        "line": 327
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_shift_report_print_test.dart",
+        "selector": "empty cash shift report still dispatches a valid summary PDF",
+        "line": 100
       },
       "source_reference": "lib/core/services/cash_shift_report_pdf_service.dart; lib/features/cash/cash_history_panel.dart:70-83",
-      "verification_logic": "Builds both detailed and summary shift reports from a valid session with an empty movement list. Independently checks each result has a PDF signature and a nontrivial output length; no report content semantics are inferred from opaque PDF bytes.",
+      "verification_logic": "Drives the shift report print dispatch with a valid closed session and an empty movement list. The printing observer captures the generated document and asserts one dispatch with the expected shift name, a PDF signature, and a nontrivial output length; no report content semantics are inferred from opaque PDF bytes.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "Not executed; empty movement report output remains unobserved runtime evidence.",
       "execution": "NOT_RUN"

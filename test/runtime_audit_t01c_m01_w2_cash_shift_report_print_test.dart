@@ -96,4 +96,41 @@ void main() {
     expect(observer.name, 'shift-M01-W2-DRAWER-01');
     expect(String.fromCharCodes(observer.document!), startsWith('%PDF-'));
   });
+
+  test('empty cash shift report still dispatches a valid summary PDF',
+      () async {
+    final observer = _ShiftReportPrintObserver();
+    final previousPlatform = PrintingPlatform.instance;
+    PrintingPlatform.instance = observer;
+    addTearDown(() => PrintingPlatform.instance = previousPlatform);
+    final session = CashShiftReportSession(
+      id: 'm01-w2-empty-shift-session',
+      drawerNo: 'M01-W2-EMPTY-01',
+      cashLocationId: 'm01-w2-empty-location',
+      cashLocationName: 'M01 W2 Empty Drawer',
+      openedAt: DateTime(2025, 5, 1),
+      closedAt: DateTime(2025, 5, 2),
+      openingBalance: 40,
+      expectedCash: 40,
+      countedCash: 40,
+      difference: 0,
+      notes: '',
+      openedBy: 'M01 W2 opener',
+      closedBy: 'M01 W2 closer',
+      branchId: 'm01-w2-branch',
+    );
+
+    await CashShiftReportPdfService.printShift(
+      session: session,
+      movements: const <CashLedgerTransaction>[],
+      detailed: false,
+      profile: StoreProfile.defaults.copyWith(name: 'M01 W2 Store'),
+      locale: const Locale('en'),
+    );
+
+    expect(observer.calls, 1);
+    expect(observer.name, 'shift-M01-W2-EMPTY-01');
+    expect(String.fromCharCodes(observer.document!), startsWith('%PDF-'));
+    expect(observer.document!.length, greaterThan(1000));
+  });
 }
