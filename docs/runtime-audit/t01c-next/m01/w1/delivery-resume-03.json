@@ -5,8 +5,8 @@
   "scope": "EXP-013/016 category and type preference write outcomes",
   "bundle_summary": {
     "keys": 4,
-    "review_candidates": 2,
-    "open_no_exact_witness": 2,
+    "gap_characterizations": 2,
+    "open_no_exact_witness": 4,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
@@ -20,9 +20,9 @@
         "selector": "EXP-013.failure_atomicity category persistence failure preserves both durable catalogs",
         "line": 16
       },
-      "verification_logic": "The category editor reaches its normal save path. SQLite rejects the actual category setting insert/update; the test reads both settings rows independently and verifies the failed category is absent and both serialized catalogs equal their original durable values.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "This witness was not executed. Assertions and the injected persistence boundary are offered for static review only.",
+      "verification_logic": "The category editor reaches its normal save path. SQLite rejects the actual category setting insert/update. The test reads both settings rows and verifies they retain their original values, then opens the still-live category dropdown and verifies the failed category remains visible in the dialog's mutated in-memory list.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The failed write leaves application-visible in-memory state divergent from durable settings. This does not establish failure atomicity. The witness was not executed.",
       "execution": "NOT_RUN"
     },
     {
@@ -34,9 +34,9 @@
         "selector": "EXP-016.failure_atomicity type persistence failure keeps the durable type catalog",
         "line": 123
       },
-      "verification_logic": "The type editor reaches its normal save path. SQLite rejects the type setting insert/update; the test independently reads the persisted setting and verifies that the failed type is absent and the serialized type catalog equals its original value.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "This witness was not executed. Assertions and the injected persistence boundary are offered for static review only.",
+      "verification_logic": "The type editor reaches its normal save path. SQLite rejects the type setting insert/update. The test reads the persisted setting and verifies it retains its original value, then opens the still-live type dropdown and verifies the failed type remains visible in the dialog's mutated in-memory list.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The failed write leaves application-visible in-memory state divergent from durable settings. This does not establish failure atomicity. The witness was not executed.",
       "execution": "NOT_RUN"
     },
     {

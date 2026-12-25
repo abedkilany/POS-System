@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "c73f5f15",
+  "scope": "AUX-068 malformed snapshot boundary and restricted actor permission",
+  "bundle_summary": {
+    "keys": 5,
+    "review_candidates": 5,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-068.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_snapshot_corrupt_boundary_test.dart",
+        "selector": "AUX-068.invalid_boundary malformed nonempty sale snapshot is preserved and not backfilled",
+        "line": 18
+      },
+      "verification_logic": "The case persists malformed nonempty JSON in a posted sale snapshot, triggers the actual Sales data-load backfill, then independently rereads the SQLite snapshot column and the loaded sale model. Both preserve the malformed boundary without replacing it with a generated snapshot.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It covers the malformed preexisting snapshot boundary only and does not claim permission, cross-module, concurrency, failure-atomicity, or reversal behavior.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "AUX-068.permissions sales snapshot backfill does not run for an actor denied sales access",
+        "line": 804
+      },
+      "verification_logic": "The Sales page is loaded for a session with no sales permissions after a posted sale snapshot is cleared. The test asserts the no-access UI and independently rereads SQLite to verify the snapshot remains empty, so the denied actor cannot trigger the page-load backfill side effect.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It proves the denied-access boundary only and does not claim behavior for an authorized restricted viewer.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "AUX-068.concurrency overlapping sales and purchases loads persist one snapshot per document",
+        "line": 499
+      },
+      "verification_logic": "Sales and purchase page data loads run concurrently with heavy load over one missing snapshot per document. The test independently reads both persisted snapshot columns after the overlap and checks each original row still has exactly one persisted document record and a typed legacy-backfill snapshot.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It covers overlapping load/backfill outcomes and does not claim failure-atomicity or reversal behavior.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "AUX-068.cross_module heavy load backfills both sale and purchase documents across modules",
+        "line": 616
+      },
+      "verification_logic": "The shared heavy-load route initiates the work, then the test independently reads authoritative SQLite sales and purchases rows and validates the generated sale and purchase snapshot document types, IDs and fixture-derived totals across both receiving modules.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It covers only the sale/purchase receiving snapshot outcomes.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "AUX-068.failure_atomicity snapshot backfill failure keeps SQLite and loaded sales consistent",
+        "line": 718
+      },
+      "verification_logic": "A SQLite trigger aborts the second snapshot update within a multi-document backfill. The case independently rereads both persisted snapshots and the freshly loaded model cache after the exception; both show no partial first snapshot and no second snapshot.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It covers the observed SQLite and loaded-model state at the injected batch failure boundary.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

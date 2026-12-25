@@ -110,9 +110,13 @@ void main() {
           ? const <Object?>[]
           : jsonDecode(afterCategories) as List;
 
+      await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+      await tester.pumpAndSettle();
+
       expect(saveError, isNotNull);
       expect(afterCategories, originalCategories);
       expect(afterTypeValue, originalTypes);
+      expect(find.text('M01 W1 Atomicity Category'), findsOneWidget);
       expect(
         categories.whereType<Map>().map((item) => item['en']),
         isNot(contains('M01 W1 Atomicity Category')),
@@ -213,8 +217,12 @@ void main() {
           : jsonDecode(afterTypes) as Map<String, dynamic>;
       final officeTypes = decodedTypes['Office'] as List<dynamic>? ?? const [];
 
+      await tester.tap(find.byType(DropdownButtonFormField<String>).last);
+      await tester.pumpAndSettle();
+
       expect(saveError, isNotNull);
       expect(afterTypes, originalTypes);
+      expect(find.text('M01 W1 Atomicity Type'), findsOneWidget);
       expect(
         officeTypes.whereType<Map>().map((item) => item['en']),
         isNot(contains('M01 W1 Atomicity Type')),

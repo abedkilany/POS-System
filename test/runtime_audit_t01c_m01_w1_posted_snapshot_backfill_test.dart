@@ -496,7 +496,7 @@ void main() {
   );
 
   test(
-    'overlapping sales and purchases loads persist one snapshot per document',
+    'AUX-068.concurrency overlapping sales and purchases loads persist one snapshot per document',
     () async {
       const customerId = 'm01-w1-snapshot-concurrent-customer';
       const supplierId = 'm01-w1-snapshot-concurrent-supplier';
@@ -613,7 +613,7 @@ void main() {
   );
 
   test(
-    'heavy load backfills both sale and purchase documents across modules',
+    'AUX-068.cross_module heavy load backfills both sale and purchase documents across modules',
     () async {
       const customerId = 'm01-w1-snapshot-cross-module-customer';
       const supplierId = 'm01-w1-snapshot-cross-module-supplier';
@@ -716,7 +716,7 @@ void main() {
   );
 
   test(
-    'snapshot backfill failure keeps SQLite and loaded sales consistent',
+    'AUX-068.failure_atomicity snapshot backfill failure keeps SQLite and loaded sales consistent',
     () async {
       const customerId = 'm01-w1-snapshot-failure-customer';
       const productId = 'm01-w1-snapshot-failure-product';
@@ -801,7 +801,7 @@ void main() {
   );
 
   testWidgets(
-    'sales snapshot backfill does not run for an actor denied sales access',
+    'AUX-068.permissions sales snapshot backfill does not run for an actor denied sales access',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;

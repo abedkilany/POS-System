@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "c73f5f15",
+  "scope": "AUX-029 startup accounting sync recovery queue behavior",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 1,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_accounting_sync_recovery_concurrency_test.dart",
+        "selector": "AUX-029.concurrency overlapping startup recovery captures one accounting delta",
+        "line": 15
+      },
+      "verification_logic": "The case concurrently invokes four startup recovery calls around one accounting mutation. It checks one event and its account payload in the application queue, then independently reads the persisted sync_changes_v1 setting and asserts the same event cardinality and account identity.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. The exact queue and persisted JSON assertions are offered for static review only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-029.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The saved cursor-failure case retries recovery after the queue event is persisted but cursor persistence fails. Static control flow indicates a retry can recapture the same rows while the cursor remains old; it does not establish that durable, application-visible, and queue outcomes remain atomic or non-duplicating. It remains NOT_RUN and is not offered as an acceptance witness.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

@@ -17,7 +17,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'AUX-068 malformed nonempty sale snapshot is preserved and not backfilled',
+    'AUX-068.invalid_boundary malformed nonempty sale snapshot is preserved and not backfilled',
     () async {
       const customerId = 'm01-w1-snapshot-malformed-customer';
       const productId = 'm01-w1-snapshot-malformed-product';
