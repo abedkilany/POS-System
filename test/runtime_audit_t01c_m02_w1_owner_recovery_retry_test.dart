@@ -49,6 +49,21 @@ void main() {
       final durableIdentity = jsonDecode(
         durableIdentityRow.read<String>('value'),
       ) as Map<String, dynamic>;
+      final durableActiveUserRow = await database.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('active_user_v1'),
+        ],
+      ).getSingle();
+      final durableProfileRow = await database.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('store_profile_v5'),
+        ],
+      ).getSingle();
+      final durableProfile = jsonDecode(
+        durableProfileRow.read<String>('value'),
+      ) as Map<String, dynamic>;
 
       expect(durableOwners, hasLength(1));
       expect(durableOwners.single.id, firstOwner.id);
@@ -58,6 +73,8 @@ void main() {
           .passwordHash);
       expect(durableIdentity['storeId'], storeId);
       expect(durableIdentity['branchId'], branchId);
+      expect(durableActiveUserRow.read<String>('value'), isEmpty);
+      expect(durableProfile['name'], 'Recovery Retry Shop');
       expect(store.runtime.identity.storeId, storeId);
       expect(store.runtime.identity.branchId, branchId);
       expect(store.security.activeUser, isNull);
