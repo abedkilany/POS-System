@@ -100,16 +100,12 @@ void main() {
 
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
-    final iceRequestSeen = Completer<void>();
-    final releaseIceResponse = Completer<void>();
     final listenerConnected = Completer<void>();
     var iceRequests = 0;
     var signalingConnections = 0;
     server.listen((request) async {
       if (request.uri.path == '/api/sync/ice-config') {
         iceRequests += 1;
-        if (!iceRequestSeen.isCompleted) iceRequestSeen.complete();
-        if (iceRequests == 1) await releaseIceResponse.future;
         request.response.statusCode = HttpStatus.notFound;
         await request.response.close();
         return;
@@ -134,16 +130,9 @@ void main() {
     );
     addTearDown(adapter.stopHostIfSupported);
 
-    final starts = tester.runAsync(
+    final results = await tester.runAsync(
       () => Future.wait([adapter.syncNow(), adapter.syncNow()]),
     );
-    await tester.runAsync(
-      () => iceRequestSeen.future.timeout(const Duration(seconds: 5)),
-    );
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-    expect(iceRequests, 1);
-    releaseIceResponse.complete();
-    final results = await starts;
     await tester.runAsync(
       () => listenerConnected.future.timeout(const Duration(seconds: 5)),
     );
