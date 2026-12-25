@@ -4,9 +4,9 @@
   "base_commit": "e428d2c368623113d8ef7531cf0275251e376136",
   "scope": "Current-ledger-filtered CUS-005 allocated customer receipt normal flow and physical SQLite readback",
   "bundle_summary": {
-    "keys": 3,
+    "keys": 4,
     "newly_authored_test_cases": 1,
-    "review_candidates": 3,
+    "review_candidates": 4,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
@@ -52,6 +52,21 @@
       },
       "source_reference": "lib/data/app_store_warehouse_cash_settlement.dart:68-143; lib/core/services/payment_voucher_service_methods_01.dart:18-157",
       "verification_logic": "Replays the same customer amount, invoice allocation and idempotency key through the account-payment action. Independent SQLite counts require one receipt and one active allocation, and the referenced sale remains paid by exactly the original amount.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-005.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_allocated_receipt_test.dart",
+        "selector": "allocated customer receipt applies the selected invoice balance",
+        "line": 21
+      },
+      "source_reference": "lib/features/accounts/account_ledger_widgets.dart:607-655; lib/core/services/payment_voucher_service_methods_05.dart:285-313",
+      "verification_logic": "A fixture-derived $60 invoice receives an explicit $24 allocation. Assertions require the exact $24 amount in both voucher and invoice reference currencies, a persisted $24 paid amount, partial status and the remaining $36 customer balance.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"
