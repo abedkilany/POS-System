@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-021.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "72d038e0f83664699c7560fd8f67d7d31ca5da7f",
+      "witness_revision": "72d038e0f83664699c7560fd8f67d7d31ca5da7f",
+      "test_path": "test/runtime_audit_t01c_m03_w2_lan_pairing_retry_test.dart",
+      "line": 32,
+      "end_line": 107,
+      "selector": "M03 LAN pairing-code regeneration keeps one persisted active code",
+      "reason": "The witness drives Generate and Regenerate through SettingsPage and waits for a newly persisted expiry after each action. It asserts the regenerated secret differs from the first, confirms the persisted LAN settings JSON contains exactly the current secret, and checks the regenerated expiry matches the active setting and remains in the future for the configured host and port. This proves replacement and single current persisted pairing state for the retry operation. Execution remains NOT_RUN."
+    }
+  ]
+}

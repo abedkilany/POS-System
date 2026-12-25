@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-016.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "b3b7bf46f1357597965af98a80758f0f8c7c0f78",
+      "witness_revision": "b3b7bf46f1357597965af98a80758f0f8c7c0f78",
+      "test_path": "test/runtime_audit_t01c_m03_w1_recovery_readiness_boundary_test.dart",
+      "line": 25,
+      "end_line": 50,
+      "selector": "M03 recovery readiness UI reports a too-short recovery key",
+      "reason": "The witness exercises the MaintenancePage recovery-readiness action with a below-minimum recovery key, observes the not-ready UI and the specific recovery-key check, and confirms the invalid key remains unchanged. The pre-existing direct-service readiness assertions are retained in the same test file. This covers the invalid input through the actual UI path and its observable result. Execution remains NOT_RUN."
+    }
+  ]
+}

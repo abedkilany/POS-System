@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-007.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "7d1ff199d320cf1a506a4a11a8d5c5e9400d3ecd",
+      "witness_revision": "7d1ff199d320cf1a506a4a11a8d5c5e9400d3ecd",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_invalid_boundary_test.dart",
+      "line": 14,
+      "end_line": 52,
+      "selector": "AUD-T01C-M02-W3-SEC-007-I-01 blank role name is rejected before state or sync mutation",
+      "reason": "After authorizing role management, the witness submits a whitespace-only role name and expects the domain validation error. It then asserts the in-memory role set is unchanged, the invalid role is absent from SQLite role payloads, and no pending sync change was created for that role. The implementation has an explicit trimmed-empty name rejection. These are direct boundary and side-effect assertions. Execution remains NOT_RUN."
+    }
+  ]
+}

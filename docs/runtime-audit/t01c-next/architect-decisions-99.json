@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-016.normal",
+      "manager": "M03",
+      "manager_head": "d136ac58d063bd89a11eeed6cf1a007d5980f02a",
+      "witness_revision": "d136ac58d063bd89a11eeed6cf1a007d5980f02a",
+      "test_path": "test/runtime_audit_t01c_m03_w1_test_connection_ui_test.dart",
+      "line": 13,
+      "end_line": 63,
+      "selector": "M03 SettingsPage LAN test connection reports host health",
+      "reason": "The witness mounts the actual SettingsPage in LAN client mode, activates the visible Test connection control, serves a local successful HTTP health endpoint, verifies the request reached /health, and observes the connection_ok result in the UI. This exercises the indexed parent route and successful response path. Execution remains NOT_RUN."
+    }
+  ]
+}

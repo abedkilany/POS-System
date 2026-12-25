@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-016.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "2f730ea6a5a89ccf1f2cda1b79a2ae5dede2e988",
+      "witness_revision": "2f730ea6a5a89ccf1f2cda1b79a2ae5dede2e988",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 114,
+      "end_line": 150,
+      "selector": "Purchases dialog edits an existing draft line and saves the new total",
+      "reason": "The widget witness enters zero quantity in the actual Purchases dialog, observes that the editor remains open and the draft model/version/line are unchanged, directly compares SQLite purchase-line values, and now proves the full purchase sync-event snapshot is unchanged across rejection. It then proceeds through a valid edit in the same workflow. The assertions are specific to invalid quantity handling and downstream effects. Execution remains NOT_RUN."
+    }
+  ]
+}

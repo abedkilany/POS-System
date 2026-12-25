@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-011.restart",
+      "manager": "M02",
+      "manager_head": "fd8624cab3a0c9ee46bf876c3e6b6c62c733ee81",
+      "witness_revision": "fd8624cab3a0c9ee46bf876c3e6b6c62c733ee81",
+      "test_path": "test/runtime_audit_t01c_m02_w2_theme_restart_test.dart",
+      "line": 12,
+      "end_line": 36,
+      "selector": "AUD-T01C-M02-W2-SET-011-R-01 selected theme survives SQLite and AppStore reopen",
+      "reason": "The witness saves a non-default dark theme, verifies the value before shutdown, closes the SQLite-backed store, initializes from the existing validated SQLite database, constructs and initializes a fresh AppStore, and reads the same theme setting. This directly covers persistence across process-like store/database reopen. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-018.restart",
+      "manager": "M02",
+      "manager_head": "01b23c62ed2cc033c2ce6ac6e737a880834c2ee2",
+      "witness_revision": "01b23c62ed2cc033c2ce6ac6e737a880834c2ee2",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_feedback_restart_test.dart",
+      "line": 12,
+      "end_line": 46,
+      "selector": "AUD-T01C-M02-W3-SET-018-R-01 barcode feedback preferences survive SQLite and AppStore reopen",
+      "reason": "The witness persists a distinct sound/vibration/volume configuration, reads it before shutdown, closes the SQLite-backed store, reopens the existing validated database, initializes a fresh AppStore, and checks all three values again. The assertions cover the preference values after a durable restart. Execution remains NOT_RUN."
+    }
+  ]
+}

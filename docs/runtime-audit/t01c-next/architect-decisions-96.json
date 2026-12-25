@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-012.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "12f4d43941b8e6e3d83ade4db058a911b3448c23",
+      "witness_revision": "12f4d43941b8e6e3d83ade4db058a911b3448c23",
+      "test_path": "test/runtime_audit_t01c_m02_w2_document_numbering_invalid_boundary_test.dart",
+      "line": 37,
+      "end_line": 96,
+      "selector": "AUD-T01C-M02-W2-SET-012-I-01 blank document prefixes restore exact defaults",
+      "reason": "The Settings dialog drives all five document prefixes to blank input. The witness checks each resulting in-memory prefix against DocumentNumberingSettings defaults, then decodes the durable store_profile_v5 settings value and checks all five persisted prefixes against those same exact defaults. This covers the invalid boundary and durable side effects for the complete settings group. Execution remains NOT_RUN."
+    }
+  ]
+}

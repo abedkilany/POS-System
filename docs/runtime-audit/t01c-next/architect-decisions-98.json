@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-007.normal",
+      "manager": "M02",
+      "manager_head": "fd3dcb996b1ca6c9f2d70c8511957ae440fe7e24",
+      "witness_revision": "fd3dcb996b1ca6c9f2d70c8511957ae440fe7e24",
+      "test_path": "test/runtime_audit_t01c_m02_w2_brand_create_normal_test.dart",
+      "line": 14,
+      "end_line": 50,
+      "selector": "AUD-T01C-M02-W2-PRD-007-N-01 creating a brand persists its catalog row",
+      "reason": "The AppStore catalog owner creates a brand, and the witness checks both localized names in the in-memory catalog, the typed durable catalog_brands columns, and a separately persisted sync event payload. It also checks the durable identity, entity type, and sync state. This establishes the normal creation result and its persisted catalog/sync effects. Execution remains NOT_RUN."
+    }
+  ]
+}
