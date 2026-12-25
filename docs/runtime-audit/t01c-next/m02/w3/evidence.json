@@ -976,6 +976,18 @@
         "lib/data/app_store_warehouse_cash_transfer_edit.dart:340-370",
         "test/runtime_audit_w12_counts_transfers_test.dart:861-914"
       ]
+    },
+    {
+      "requirement_id": "INV-014.normal",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate creates an open count session, records a counted quantity of 5 for a tracked product, and successfully resets that line under the manager permission. It independently reads the SQLite inventory-count row and verifies the line is no longer counted while the session stays open and warehouse stock stays at 8; a fresh AppStore after reopen confirms the reset state and stock persisted. This is the successful baseline path for the indexed reset operation; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory.dart:113-149",
+        "test/runtime_audit_w12_counts_transfers_test.dart:224-346"
+      ]
     }
   ]
 }
