@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "SEC-010.retry_idempotency",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_02.dart:113-145",
+    "lib/core/services/account_auth_service.dart:456-474",
+    "lib/data/app_store_identity_users_authentication.dart:332-351",
+    "test/runtime_audit_t01c_m02_w1_support_password_reset_login_gate_test.dart:20-105"
+  ],
+  "source_observation": "The remote password-reset request accepts loginName, resetCode, and newPassword but no request identity. After a successful response, the UI applies the new password locally; that operation computes a password hash, stamps a fresh updatedAt, replaces the cached user, and then saves users. A repeated reset request therefore has no client-visible replay key, while a repeated local application can produce a new salted credential representation and timestamp.",
+  "existing_witness_limit": "The normal LoginGate candidate verifies one accepted reset response updates the local owner. No reviewed candidate establishes retry behavior after a lost response or after the reset code has been consumed; remote one-time-code semantics are not represented by the local method.",
+  "blocker": "Keep MISSING/NOT_RUN pending a defined reset replay contract and request identity or explicit consumed-code behavior. Matching username/password fields cannot determine whether the second request is a retry, and no idempotent outcome is established by the current source.",
+  "scope": "Independent source/test review only; no application or test code changed."
+}
