@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "cbba0fc4",
+  "scope": "M01-W3 cleared purchase workstation cart restart review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-018.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "cleared workstation cart remains empty after AppStore restart",
+        "line": 760
+      },
+      "source_reference": "lib/features/purchases/purchase_workstation_page.dart:227-245; test/runtime_audit_w02_purchase_gap_cases_test.dart:760-818",
+      "verification_logic": "The widget witness adds an unsaved line, invokes Clear Cart and confirms no purchase row exists. It tears down the page and store, reopens the existing SQLite database into a new AppStore, then checks the workstation has no purchase record and inventory remains zero. This covers the cleared transient cart across a fresh service instance and durable file reopen.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. The restart helper, clear action and direct SQLite assertions are offered for independent review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
