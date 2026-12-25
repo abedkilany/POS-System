@@ -98,4 +98,60 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-M02-W2-AUX-061 concurrent incomplete-bootstrap startups clear one session',
+    () async {
+      final setup = await support.readyPhase5SqliteStore();
+      final ownerId = setup.security.storeOwnerUser!.id;
+      await LocalDatabaseService.setString('active_user_v1', ownerId);
+      await LocalDatabaseService.setString('remember_login_v1', 'true');
+      final eventsBeforeRestart = await _syncEventCount();
+      final clientIdentity = setup.runtime.identity.copyWith(
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        hostDeviceId: 'm02-w2-bootstrap-host',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(clientIdentity.toJson()),
+      );
+      await const DirectSyncSettings(
+        apiBaseUrl: 'https://m02-w2-bootstrap.invalid',
+        peerDeviceId: 'm02-w2-bootstrap-host',
+        setupComplete: false,
+      ).save();
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      final firstStartup = AppStore();
+      final secondStartup = AppStore();
+      try {
+        await Future.wait<void>(<Future<void>>[
+          firstStartup.runtime.initialize(),
+          secondStartup.runtime.initialize(),
+        ]);
+        for (final store in <AppStore>[firstStartup, secondStartup]) {
+          expect(store.runtime.identity.isClient, isTrue);
+          expect(store.security.activeUser, isNull);
+          expect(store.security.rememberLogin, isFalse);
+        }
+        expect(LocalDatabaseService.getString('active_user_v1'), '');
+        expect(LocalDatabaseService.getString('remember_login_v1'), 'false');
+        expect(await _syncEventCount(), eventsBeforeRestart);
+        expect(
+          (await BusinessSqliteStore.readUsers(
+            SqliteMigrationManager.database!,
+          )).where((user) => user.id == ownerId),
+          hasLength(1),
+        );
+      } finally {
+        await firstStartup.runtime.prepareForShutdown();
+        await secondStartup.runtime.prepareForShutdown();
+        firstStartup.dispose();
+        secondStartup.dispose();
+      }
+    },
+  );
 }
