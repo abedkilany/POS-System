@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -91,9 +92,12 @@ void main() {
       service.repairFromHostSnapshot('127.0.0.1', port: server.port),
     ]);
 
-    expect(results.any((result) => result.ok), isTrue);
-    expect(paths.where((path) => path == '/snapshot/manifest'), isNotEmpty);
-    expect(paths.where((path) => path == '/snapshot/chunk'), isNotEmpty);
+    expect(results.map((result) => result.ok), <bool>[true, true]);
+    expect(paths.where((path) => path == '/snapshot/manifest'), hasLength(2));
+    expect(
+      paths.where((path) => path == '/snapshot/chunk'),
+      hasLength(chunks.length * 2),
+    );
     expect(
       fixture.store.catalog.allProductsForDiagnostics
           .singleWhere((product) => product.id == productId)
@@ -102,5 +106,10 @@ void main() {
     );
     expect(fixture.store.runtime.identity.deviceRole, DeviceRole.client);
     expect(fixture.store.runtime.identity.deviceId, clientDeviceId);
+    final durableProduct = await fixture.database.customSelect(
+      'SELECT name FROM products WHERE id = ?',
+      variables: <Variable<Object>>[Variable.withString(productId)],
+    ).getSingle();
+    expect(durableProduct.read<String>('name'), 'Authoritative Host product');
   });
 }
