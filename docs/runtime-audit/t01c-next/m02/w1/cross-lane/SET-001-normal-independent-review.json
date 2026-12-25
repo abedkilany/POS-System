@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "reviewed_worker_head": "2301f9536382993bfbc2ba736476ba790b4ab92a",
+  "requirement": "SET-001.normal",
+  "candidate_status": "ACCEPT_READY_NOT_RUN_FOR_SAME_ROLE_SETUP_UPDATE",
+  "execution": "NOT_RUN",
+  "physical_axis_context": "Decision 219 already accepted SET-001.physical_reads_writes for this same witness's bounded local SQLite identity/device-state writes.",
+  "source_refs": [
+    "lib/data/app_store_domains_runtime.dart:68-69",
+    "lib/data/app_store_identity_users.dart:333-347",
+    "test/runtime_audit_w14_store_currency_test.dart:826-900"
+  ],
+  "review": "The candidate calls the public runtime owner with a valid same-role identity update, then asserts the complete stored identity JSON equals the requested identity, both settings and local_key_values mirrors agree, and device sync state reflects the requested device/store/branch/host and active transport. These assertions are already accepted for the distinct physical_reads_writes axis by Decision 219. A separate normal axis is still warranted: it asserts that this indexed same-role setup operation returns successfully and produces the requested identity result. That result is not subsumed by the physical-write claim, even though both axes share one witness. The successful owner operation and exact outcome are adequately covered for this narrow scope; it does not cover initial pairing UI, role transitions, or remote transport behavior. Recommend accept-ready for same-role setup update only, with execution NOT_RUN.",
+  "scope_note": "This review does not change the existing acceptance of the physical axis or expand the normal claim to pairing UX/role transition. No test was executed."
+}
