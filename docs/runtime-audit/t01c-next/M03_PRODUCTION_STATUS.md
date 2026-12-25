@@ -278,3 +278,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Counts remain 2,281 accepted and 1,147 open globally; M03 remains 541 accepted and 222 open (157 MISSING, 59 PARTIAL, 6 BLOCKED). Execution remains `NOT_RUN`.
 - Current remote heads: W1 `b9cec3a062116a9305e37425a0dced5b93301094`, W2 `9574f21d5e7eee038cf8aa2b91b04228645bb995`, W3 `1a57b4571f648f11297c4ae2275e1af1397954b7`. W1 is on Direct pairing rollback, W2 moved to a sales-summary calculation over imported backup data, and W3 is producing a SYS-039 delete concurrency witness.
 - No tests, analyzer, build, app, or Actions were run. The AUX-031 permission candidate remains unaccepted because the update check is a read-style action and no role gate or denial was established.
+
+## Active production checkpoint 31
+
+- Decision `253` accepts SYS-003.calculation: a Host sale is exported, merged into a fresh Client, and produces the exact USD 39 sales-summary result from imported rows. Status decision `046` classifies the failed post-claim Direct snapshot path as AUX-069.failure_atomicity PARTIAL; the prior local identity and Direct settings return, while remote claim compensation and an independent durable identity read remain open. AUX-069.normal remains MISSING.
+- Current ledger: 2,282 accepted, 700 partial, 409 missing, 43 blocked (1,146 open) globally. M03: 542 accepted and 221 open (155 MISSING, 60 PARTIAL, 6 BLOCKED). All remain `NOT_RUN`.
+- Latest remote heads: W1 `44d1bccdbeb6959f7a92279ab913fe0e8bb895d8`, W2 `9c4c4531696cb2d8b20d8feba82e3932eabaa7ec`, W3 `1a57b4571f648f11297c4ae2275e1af1397954b7`. W1 moved to foreign-Host Direct adoption boundary; W2 continues distinct M03 data/recovery work; W3 continues DatabasePage concurrency.
+- No tests, analyzer, build, app, or Actions were run. Accepted W2 and W1 evidence is under independent static review only, and worker lanes remain active.

@@ -49448,6 +49448,21 @@
       "line": 17,
       "end_line": 96,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "9c4c4531696cb2d8b20d8feba82e3932eabaa7ec",
+      "requirement_id": "SYS-003.calculation",
+      "witness_ref": "9c4c4531696cb2d8b20d8feba82e3932eabaa7ec",
+      "test_path": "test/runtime_audit_t01c_m03_w2_backup_merge_calculation_test.dart",
+      "selector": "SYS-003 merged Host backup preserves sales summary calculation",
+      "reason": "A real Host product and paid sale are exported to the backup, merged into a fresh Client, and consumed by the downstream sales_summary tool for the same day. The exact imported calculation reports one invoice, USD, and gross amount 39. This proves a computed business result over merged backup data; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 72,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85702,6 +85717,25 @@
         "end_line": 96,
         "execution": "NOT_RUN"
       }
+    },
+    "SYS-003.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A real Host product and paid sale are exported to the backup, merged into a fresh Client, and consumed by the downstream sales_summary tool for the same day. The exact imported calculation reports one invoice, USD, and gross amount 39. This proves a computed business result over merged backup data; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9c4c4531696cb2d8b20d8feba82e3932eabaa7ec",
+        "requirement_id": "SYS-003.calculation",
+        "witness_ref": "9c4c4531696cb2d8b20d8feba82e3932eabaa7ec",
+        "test_path": "test/runtime_audit_t01c_m03_w2_backup_merge_calculation_test.dart",
+        "selector": "SYS-003 merged Host backup preserves sales summary calculation",
+        "reason": "A real Host product and paid sale are exported to the backup, merged into a fresh Client, and consumed by the downstream sales_summary tool for the same day. The exact imported calculation reports one invoice, USD, and gross amount 39. This proves a computed business result over merged backup data; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 72,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -89289,6 +89323,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "624e16b4ce0467a40146f3cbed5d75ca9ac6d1748479344b61cb1c5d335c9620"
+      }
+    },
+    {
+      "requirement_id": "AUX-069.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "DIRECT_PAIRING_ROLLBACK_RESTORES_LOCAL_PREIMAGE_AFTER_REBUILD_FAILURE",
+      "reason": "The actual SyncSetupPage Direct claim succeeds and a first unified snapshot succeeds, then an injected later snapshot-manifest failure triggers rollback. The test confirms the full in-memory pre-claim identity and prior Direct peer/setup settings return, but does not independently read durable identity or compensate the already successful remote claim; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "44d1bccdbeb6959f7a92279ab913fe0e8bb895d8",
+        "requirement_id": "AUX-069.failure_atomicity",
+        "witness_ref": "44d1bccdbeb6959f7a92279ab913fe0e8bb895d8",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_provisional_rollback_test.dart",
+        "line": 17,
+        "selector": "failed post-claim Direct snapshot restores provisional identity and settings",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "7b7e2c468d6112f53769630a0a96c46288442a76eae7b7b9bae8cf5cf3e9de32"
       }
     },
     {
