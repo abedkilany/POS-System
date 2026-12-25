@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "b17f0dba",
+  "scope": "M01-W3 purchase dialog line restart review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-015.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "unsaved purchase line operations do not survive AppStore restart",
+        "line": 655
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:667-676; test/runtime_audit_w02_purchase_gap_cases_test.dart:655-757",
+      "verification_logic": "The widget witness adds a purchase line, edits its quantity and unit cost, removes it, and confirms no purchase row exists. It then tears down the store, reopens the existing SQLite database in a fresh AppStore, and asserts no purchase row and zero inventory remain. The sequence covers the unsaved purchase-dialog line workflow through the restart boundary.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. UI actions, fresh-store reopen and direct SQLite/inventory assertions are offered for independent review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
