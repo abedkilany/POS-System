@@ -751,6 +751,25 @@ void main() {
       expect(frozen.defaultSaleInvoiceCurrency, 'LBP');
       expect(store.runtime.profile.legalName, 'Later Legal Name');
       expect(store.runtime.profile.branches, isEmpty);
+      final persistedPostedSnapshot =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final persistedSnapshot =
+          jsonDecode(persistedPostedSnapshot.read<String>('posted_snapshot_json'))
+              as Map<String, dynamic>;
+      final persistedFrozenProfile =
+          persistedSnapshot['storeProfile'] as Map<String, dynamic>;
+      expect(persistedFrozenProfile['legalName'], 'Snapshot Legal Name');
+      expect(persistedFrozenProfile['tradeName'], 'Snapshot Trade Name');
+      expect(persistedFrozenProfile['logoFileName'], 'snapshot.png');
+      expect(
+        (persistedFrozenProfile['documentNumbering']
+            as Map<String, dynamic>)['invoicePrefix'],
+        'FROZEN-',
+      );
+      expect(persistedFrozenProfile['defaultSaleInvoiceCurrency'], 'LBP');
     },
   );
 

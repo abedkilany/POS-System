@@ -629,6 +629,12 @@
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "AUD-T01C-W14-SET-002-C-01 AUD-T01C-W14-SET-006-C-01 AUD-T01C-W14-SET-007-C-01 concurrent exchange-rate profile writes do not persist a hybrid profile",
       "reason": "The overlap test uses distinct exchange rates and invoice currencies, and compares the final profile cache with a direct SQLite profile read, requiring one complete A or B snapshot. Status remains PARTIAL/NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "SET-004.cross_module",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting",
+      "reason": "After live profile values are changed, the candidate directly reads sales.posted_snapshot_json and asserts frozen legal name, trade name, logo filename, invoice prefix, and currency. This is a durable sale consumer observation; status remains PARTIAL/NOT_RUN pending independent review."
     }
   ]
 }
