@@ -3,7 +3,7 @@
   "worker": "M03-W2",
   "source_architect_head": "df3ed0a",
   "execution": "NOT_RUN",
-  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "status": "INCOMPLETE_SCOPED_WITNESS_KEEP_OPEN",
   "requirements": [
     {
       "requirement_id": "SYS-006.failure_atomicity",
@@ -15,7 +15,7 @@
         "line": 155
       },
       "source_reference": "lib/data/app_store_recovery_import.dart#L481-L501; lib/data/app_store_recovery_reset.dart#L33-L75; lib/core/sync_unified/lan_sync_transport_adapter.dart#L351-L373",
-      "verification_logic": "A real client fixture begins with a persisted product preimage. An isolated SQLite trigger injects an abort at the later customers settings write while a host snapshot replacement is being imported. The adapter returns failure and an independent SQLite read confirms the earlier products write rolled back to the exact preimage. The adapter records device sync state after the import failure, so this only demonstrates rollback of the business-row import transaction and does not certify all rebuild bookkeeping as atomic.",
+      "verification_logic": "A real client fixture begins with a persisted product preimage. An isolated SQLite trigger injects an abort at the later customers settings write while a host snapshot replacement is being imported. The adapter returns failure and an independent SQLite read confirms the earlier products write rolled back to the exact preimage. The adapter records device sync state after the import failure; this demonstrates rollback of the business-row import transaction only and remains incomplete evidence for whole-operation failure atomicity.",
       "execution": "NOT_RUN"
     }
   ]

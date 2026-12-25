@@ -7,7 +7,7 @@
   "candidate": {
     "requirement_id": "SYS-006.failure_atomicity",
     "status_at_source": "MISSING",
-    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "disposition": "INCOMPLETE_SCOPED_WITNESS_KEEP_OPEN",
     "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
     "selector": "LAN snapshot row failure rolls back earlier business rows",
     "test_line": 155,
