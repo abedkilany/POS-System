@@ -1,0 +1,70 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-062.normal",
+      "manager": "M01",
+      "manager_head": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "witness_revision": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+      "line": 55,
+      "end_line": 156,
+      "selector": "startup compacts snapshot logo bytes and preserves the historical asset transactionally",
+      "reason": "A real persisted sale snapshot containing an inline historical logo is compacted on fresh AppStore startup into a schema-versioned asset reference, while the original bytes are retained in the persisted store profile. The test inspects both durable records. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-062.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "witness_revision": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+      "line": 117,
+      "end_line": 126,
+      "selector": "startup compacts snapshot logo bytes and preserves the historical asset transactionally",
+      "reason": "The test supplies malformed nonempty snapshot JSON containing the migration marker, invokes fresh startup, and independently asserts the exact malformed persisted bytes are preserved. This exercises the source's safe no-rewrite boundary. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-062.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "witness_revision": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+      "line": 86,
+      "end_line": 115,
+      "selector": "startup compacts snapshot logo bytes and preserves the historical asset transactionally",
+      "reason": "After startup migration, direct SQLite reads verify the sales posted_snapshot_json schema and asset reference plus the settings store_profile_v5 historical asset bytes. This independently observes both migration writes. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-062.cross_module",
+      "manager": "M01",
+      "manager_head": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "witness_revision": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+      "line": 86,
+      "end_line": 115,
+      "selector": "startup compacts snapshot logo bytes and preserves the historical asset transactionally",
+      "reason": "The startup migration rewrites the persisted sales document snapshot and transfers its logo payload into the persisted store-profile historical asset map. The test independently queries both receiving records and verifies their shared asset identity. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-062.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "witness_revision": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+      "line": 105,
+      "end_line": 115,
+      "selector": "startup compacts snapshot logo bytes and preserves the historical asset transactionally",
+      "reason": "The exact startup migration is replayed through a second fresh AppStore and the test asserts the compacted snapshot is byte-for-byte unchanged and its historical asset remains present. This verifies idempotent retry of the migration. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-062.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "witness_revision": "e49666c3bcb2daea2814983c1c61ed74fbe20955",
+      "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+      "line": 135,
+      "end_line": 156,
+      "selector": "startup compacts snapshot logo bytes and preserves the historical asset transactionally",
+      "reason": "A SQLite trigger aborts the snapshot update inside the migration transaction. The test then independently asserts the original snapshot JSON and store-profile settings value are both unchanged. Execution remains NOT_RUN."
+    }
+  ]
+}

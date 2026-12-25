@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SUP-003.cross_module",
+      "manager": "M01",
+      "manager_head": "26280c9f27b753529719d32c348a08f564074e8f",
+      "witness_revision": "26280c9f27b753529719d32c348a08f564074e8f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_delete_cross_module_test.dart",
+      "line": 11,
+      "end_line": 90,
+      "selector": "supplier deletion tombstones its supplier price once when the request is replayed",
+      "reason": "Deleting the supplier also tombstones its supplier-product-price record and creates delete sync events for both linked entities. The test independently queries both tables and the event stream, then checks the in-memory projections. This verifies the supplier-to-price/sync cross-module effect. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SUP-003.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "26280c9f27b753529719d32c348a08f564074e8f",
+      "witness_revision": "26280c9f27b753529719d32c348a08f564074e8f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_delete_cross_module_test.dart",
+      "line": 38,
+      "end_line": 90,
+      "selector": "supplier deletion tombstones its supplier price once when the request is replayed",
+      "reason": "The exact deleteSupplier intent is replayed twice. Independent SQLite queries assert both supplier and linked price are tombstoned and the event stream contains exactly one delete for each entity, with no duplicate logical delete effect. Execution remains NOT_RUN."
+    }
+  ]
+}

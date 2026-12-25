@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "QUO-006.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "1f787394da459b846385bf28325779a6084217a2",
+      "witness_revision": "1f787394da459b846385bf28325779a6084217a2",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
+      "line": 163,
+      "end_line": 227,
+      "selector": "replaying the same stale quotation remove callback leaves the line absent",
+      "reason": "The test captures the exact draft-line remove callback and invokes it twice. It checks the line and remove action are absent, the draft total is zero, no quotation appears in the in-memory collection, and SQLite still contains zero quotation rows. The remove action uses identity removal, so the stale replay leaves the single intended draft state unchanged. Execution remains NOT_RUN."
+    }
+  ]
+}

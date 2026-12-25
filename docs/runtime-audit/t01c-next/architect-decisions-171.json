@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-008.concurrency",
+      "manager": "M01",
+      "manager_head": "f428c916ae16d3e3014f945227304edc42f7051a",
+      "witness_revision": "f428c916ae16d3e3014f945227304edc42f7051a",
+      "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+      "line": 141,
+      "end_line": 173,
+      "selector": "AUD-T01C-M01-W3-CUS008: ledger permission gates receivable report dispatch and prints a PDF from the customer ledger",
+      "reason": "The print platform observer holds the first receivables PDF request in flight. The test taps the print action again before releasing the first request and asserts the dispatch count remains one. This directly verifies the indexed action's overlapping-request guard. Execution remains NOT_RUN."
+    }
+  ]
+}

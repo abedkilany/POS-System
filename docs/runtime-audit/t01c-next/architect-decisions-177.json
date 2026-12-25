@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-012.normal",
+      "manager": "M01",
+      "manager_head": "e0fd6c996c47f3f3bd3ad928fe892f4d94c5ea1c",
+      "witness_revision": "e0fd6c996c47f3f3bd3ad928fe892f4d94c5ea1c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+      "line": 98,
+      "end_line": 219,
+      "selector": "customer ledger receipt prints the selected cash voucher without changing the persisted cash ledger",
+      "reason": "The customer-ledger receipt action is invoked for a settled cash payment and the platform observer captures one generated PDF. The test also confirms the matching cash-ledger receipt exists before and after printing. This covers the indexed normal receipt-print path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-012.permissions",
+      "manager": "M01",
+      "manager_head": "e0fd6c996c47f3f3bd3ad928fe892f4d94c5ea1c",
+      "witness_revision": "e0fd6c996c47f3f3bd3ad928fe892f4d94c5ea1c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+      "line": 64,
+      "end_line": 83,
+      "selector": "customer ledger receipt prints the selected cash voucher without changing the persisted cash ledger",
+      "reason": "The test establishes the receipt operator session with customer view, customer ledger view, customer payment management, and cash-box management permissions, then reaches and invokes the exact print-receipt action. This verifies authorized access for the indexed action. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-012.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "e0fd6c996c47f3f3bd3ad928fe892f4d94c5ea1c",
+      "witness_revision": "e0fd6c996c47f3f3bd3ad928fe892f4d94c5ea1c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+      "line": 86,
+      "end_line": 92,
+      "selector": "customer ledger receipt prints the selected cash voucher without changing the persisted cash ledger",
+      "reason": "The test independently queries cash_ledger_transactions for the exact customer receipt before and after print dispatch and asserts the row count stays one while the PDF callback is observed. This verifies the receipt operation's persisted-state boundary. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-012.cross_module",
+      "manager": "M01",
+      "manager_head": "e0fd6c996c47f3f3bd3ad928fe892f4d94c5ea1c",
+      "witness_revision": "e0fd6c996c47f3f3bd3ad928fe892f4d94c5ea1c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+      "line": 127,
+      "end_line": 219,
+      "selector": "customer ledger receipt prints the selected cash voucher without changing the persisted cash ledger",
+      "reason": "The test settles a customer account payment through the accounting/cash operation, observes its cash-ledger receipt row, opens the customer ledger, and dispatches the selected receipt to the PDF print platform. This verifies the accounting-to-cash-ledger-to-receipt-print path. Execution remains NOT_RUN."
+    }
+  ]
+}

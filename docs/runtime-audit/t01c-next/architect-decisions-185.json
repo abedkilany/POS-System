@@ -1,0 +1,70 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-002.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "f0673aaec389db48fe528cd3777f108998b9c1e3",
+      "witness_revision": "ecfe5fe63cf100e9b10b5618fbde1ac61eecbee3",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 215,
+      "end_line": 255,
+      "selector": "income statement reflects posted SQLite revenue visible through independent query",
+      "reason": "The test creates and posts a revenue journal entry, independently queries its durable posted journal row by reference, then asserts income-statement totals derived from that fixture. This verifies the report's persisted accounting input/output path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-003.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "f0673aaec389db48fe528cd3777f108998b9c1e3",
+      "witness_revision": "9b271c7c7ee65a03cfe60129f0da78175c594f48",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 257,
+      "end_line": 298,
+      "selector": "balance sheet includes persisted cash and reconciles its linked revenue",
+      "reason": "The test writes a posted journal entry, independently reads both persisted journal lines, and checks the resulting balance-sheet amounts and zero difference. This establishes the exact durable accounting input and report result. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-003.cross_module",
+      "manager": "M01",
+      "manager_head": "f0673aaec389db48fe528cd3777f108998b9c1e3",
+      "witness_revision": "9b271c7c7ee65a03cfe60129f0da78175c594f48",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 257,
+      "end_line": 299,
+      "selector": "balance sheet includes persisted cash and reconciles its linked revenue",
+      "reason": "A posted journal entry with cash and sales-revenue account lines is consumed by the balance-sheet report. The test independently reads the source journal lines and asserts assets, retained earnings, liabilities/equity and balance reconciliation. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-015.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "f0673aaec389db48fe528cd3777f108998b9c1e3",
+      "witness_revision": "f0673aaec389db48fe528cd3777f108998b9c1e3",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 300,
+      "end_line": 382,
+      "selector": "manufacturing waste report reads the completed order waste record",
+      "reason": "The test completes a manufacturing order with an explicit waste quantity and reason, independently queries the persisted order waste amount, and asserts the report's product, quantity, unit cost, value and reason. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-015.cross_module",
+      "manager": "M01",
+      "manager_head": "f0673aaec389db48fe528cd3777f108998b9c1e3",
+      "witness_revision": "f0673aaec389db48fe528cd3777f108998b9c1e3",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 300,
+      "end_line": 382,
+      "selector": "manufacturing waste report reads the completed order waste record",
+      "reason": "The test drives manufacturing completion with waste through the inventory workflow and then observes that waste in the accounting manufacturing-waste report, including its exact durable order and report fields. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "QUO-005.cross_module",
+      "manager": "M01",
+      "manager_head": "f0673aaec389db48fe528cd3777f108998b9c1e3",
+      "witness_revision": "97322f8fd31b56683c152509cc344ae35413c61a",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+      "line": 135,
+      "end_line": 212,
+      "selector": "saved repeated quotation line persists without posting inventory movement",
+      "reason": "The test adds one catalog product twice to a quotation, saves it, and independently checks the persisted quotation line quantity and amount. It also asserts no stock movement was posted for this draft quotation, verifying its inventory boundary. Execution remains NOT_RUN."
+    }
+  ]
+}

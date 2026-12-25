@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-068.cross_module",
+      "manager": "M01",
+      "manager_head": "ea18eab3ec73eee6f60dbb0b876336e224c9a2da",
+      "witness_revision": "ea18eab3ec73eee6f60dbb0b876336e224c9a2da",
+      "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+      "line": 610,
+      "end_line": 710,
+      "selector": "heavy load backfills both sale and purchase documents across modules",
+      "reason": "A single heavy-data load backfills a sale and a received purchase, and independent SQLite reads verify each exact document ID/type, customer or supplier party, product line, and fixture-derived total. This covers the indexed backfill's cross-domain result for both Sales and Purchases. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CUS-007.permissions",
+      "manager": "M01",
+      "manager_head": "3a5f6347abc44146bbacf225cb8c888e4ec39a33",
+      "witness_revision": "3a5f6347abc44146bbacf225cb8c888e4ec39a33",
+      "test_path": "test/runtime_audit_t01c_m01_w2_customer_ledger_owner_path_test.dart",
+      "line": 161,
+      "end_line": 209,
+      "selector": "customer ledger opens the persisted account rows and computed balance",
+      "reason": "A customersView-only actor sees the exact customer-row print-statement action but its callback is null. The same test invokes that action as a customersLedgerView actor and observes the statement print flow. This verifies the indexed print permission boundary on the owning CustomersPage path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-015.permissions",
+      "manager": "M01",
+      "manager_head": "0e9162ed0af287f6d284318b794a8650be03531a",
+      "witness_revision": "302b153a769de9e647413f4a366c2009d3d44be9",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 83,
+      "end_line": 99,
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "An expensesView-only actor has the Add Expense control disabled, preventing access to the category-manager action nested within that flow. The test then grants expensesManage and executes the exact category archive/delete behavior. This verifies the indexed action's parent permission boundary. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-018.permissions",
+      "manager": "M01",
+      "manager_head": "0e9162ed0af287f6d284318b794a8650be03531a",
+      "witness_revision": "302b153a769de9e647413f4a366c2009d3d44be9",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 177,
+      "end_line": 194,
+      "selector": "type manager removes an unused type and archives a type referenced by a saved expense",
+      "reason": "An expensesView-only actor has the Add Expense control disabled, which makes the nested type-manager action unreachable; after granting expensesManage, the test opens the type manager and exercises its action. This verifies the indexed action's parent permission boundary. Execution remains NOT_RUN."
+    }
+  ]
+}

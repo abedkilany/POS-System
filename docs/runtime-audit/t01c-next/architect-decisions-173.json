@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-007.permissions",
+      "manager": "M01",
+      "manager_head": "3a5f6347abc44146bbacf225cb8c888e4ec39a33",
+      "witness_revision": "3a5f6347abc44146bbacf225cb8c888e4ec39a33",
+      "test_path": "test/runtime_audit_t01c_m01_w2_customer_ledger_owner_path_test.dart",
+      "line": 161,
+      "end_line": 209,
+      "selector": "customer ledger opens the persisted account rows and computed balance",
+      "reason": "A customersView-only actor sees both customer-row actions but their exact IconButton callbacks are null: the account ledger and print-account-statement actions cannot be invoked. The test first demonstrates these actions for the authorized customersLedgerView actor. This verifies the indexed statement permission boundary on its owning CustomersPage path. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-002.permissions",
+      "manager": "M01",
+      "manager_head": "ecfe5fe63cf100e9b10b5618fbde1ac61eecbee3",
+      "witness_revision": "e5826f92ed1fa60852296e94b65d7fc8d4f7c0c1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 50,
+      "end_line": 95,
+      "selector": "accounting report and journal routes are denied without accounting view permission",
+      "reason": "The test applies a concrete actor with no accounting permissions and opens AccountingPage. It asserts the denial state and that the indexed income-statement route is unavailable. This is the exact parent gate for viewing the income statement. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-007.permissions",
+      "manager": "M01",
+      "manager_head": "ecfe5fe63cf100e9b10b5618fbde1ac61eecbee3",
+      "witness_revision": "e5826f92ed1fa60852296e94b65d7fc8d4f7c0c1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 50,
+      "end_line": 95,
+      "selector": "accounting report and journal routes are denied without accounting view permission",
+      "reason": "The test applies a concrete actor with no accounting permissions and asserts both the page denial and absence of the journal-entry route. This verifies the indexed accounting-view gate for journal access. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-015.permissions",
+      "manager": "M01",
+      "manager_head": "ecfe5fe63cf100e9b10b5618fbde1ac61eecbee3",
+      "witness_revision": "e5826f92ed1fa60852296e94b65d7fc8d4f7c0c1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 50,
+      "end_line": 95,
+      "selector": "accounting report and journal routes are denied without accounting view permission",
+      "reason": "The restricted actor cannot enter the accounting page and the test asserts the indexed manufacturing-waste route is absent. The parent accounting permission is the route gate for this report. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-002.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "ecfe5fe63cf100e9b10b5618fbde1ac61eecbee3",
+      "witness_revision": "d48b0861e0834f90a06919c4a0fd6c7739261e5d",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 183,
+      "end_line": 207,
+      "selector": "income statement reversed date range returns no activity",
+      "reason": "The service is called with a reversed date interval and the test asserts every income-statement amount is zero and all report breakdowns are empty. This drives the invalid date boundary through the indexed income-statement service. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-019.normal",
+      "manager": "M01",
+      "manager_head": "ecfe5fe63cf100e9b10b5618fbde1ac61eecbee3",
+      "witness_revision": "ec4499239e971c4bbe8a7e7d0c078d7d30e37fe9",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 140,
+      "end_line": 180,
+      "selector": "selected accounting report print exposes the generated PDF to the print platform",
+      "reason": "The test selects Financial reports, invokes the visible print action, and observes exactly one platform dispatch for the selected trial-balance report with a generated PDF signature. This establishes the indexed report print path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-019.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "ecfe5fe63cf100e9b10b5618fbde1ac61eecbee3",
+      "witness_revision": "ec4499239e971c4bbe8a7e7d0c078d7d30e37fe9",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+      "line": 140,
+      "end_line": 180,
+      "selector": "selected accounting report print exposes the generated PDF to the print platform",
+      "reason": "A PrintingPlatform observer independently captures the generated PDF bytes and report name after the selected report print action. The test confirms one external artifact dispatch and a PDF signature. It makes no calculation claim. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-062.concurrency",
+      "manager": "M01",
+      "manager_head": "88c9f73725a3944adc1f3f22c532167e90583721",
+      "witness_revision": "6607c4d6d5baa9d7fc674f4a2eeba1e151b4d3e0",
+      "test_path": "test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart",
+      "line": 76,
+      "end_line": 129,
+      "selector": "startup compacts snapshot logo bytes and preserves the historical asset transactionally",
+      "reason": "The test concurrently initializes two distinct AppStore instances against the same SQLite store after seeding a legacy snapshot. Both startup futures must complete, and independent reads assert one valid compacted snapshot and the corresponding persisted logo asset. This exercises overlapping startup migration requests. Execution remains NOT_RUN."
+    }
+  ]
+}

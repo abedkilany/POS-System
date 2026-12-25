@@ -335,20 +335,32 @@ Current counts are 2,089 accepted, 669 partial, 625 missing, 45 blocked, and 1,3
 
 استؤنف التنفيذ من الرأس المنشور `c4df51b6a1d176e19158f3fcf198467c2a21c1e2`، بعد التحقق من رأس المعماري وفروع الاستئناف السابقة. شُغّل ثلاثة عمال مستقلين بإعداد `gpt-6-luna` / `high` على الملكيات M01-W1 وM01-W2 وM01-W3، مع فروع جديدة مبنية من checkpoint المعماري. يعمل كل عامل على دفعات جديدة متتابعة، والأولوية للمفقود ثم الجزئي.
 
-حتى هذه المراجعة، قبل المعماري أحد عشر شاهداً سلوكياً جديداً. تغطي `QUO-005.physical_reads_writes` بقراءة مستقلة لصفوف `sale_quotations` قبل/بعد تعديل مسودة، و`AUX-068.concurrency` بتداخل تحميل المبيعات والمشتريات والتحميل الثقيل والتحقق من اللقطات الدائمة، و`CUS-007.normal/invalid_boundary/physical_reads_writes/cross_module` لمسار كشف الحساب من SQLite عبر إسقاط الحسابات إلى الطباعة ونافذة التاريخ الفعلية، و`QUO-006.permissions` لمنع حذف سطر المسودة عند غياب صلاحية الإدارة، و`DLV-004.normal/permissions/physical_reads_writes` لطلب طباعة إشعار تسليم مع مقارنة صف SQLite قبل/بعد وفحص منع وصول الدور المقيّد، و`CUS-008.permissions` لبوابة طباعة أرصدة العملاء. لم تُعتمد ادعاءات محتوى PDF أو حساب كشف الحساب لأن الاختبارات لا تستخرج محتوى التقرير الفعلي.
+حتى هذه المراجعة، قبل المعماري 22 شاهداً سلوكياً جديداً. تغطي `QUO-005.physical_reads_writes` بقراءة مستقلة لصفوف `sale_quotations` قبل/بعد تعديل مسودة، و`AUX-068.concurrency` بتداخل تحميل المبيعات والمشتريات والتحميل الثقيل والتحقق من اللقطات الدائمة، و`CUS-007.normal/invalid_boundary/physical_reads_writes/cross_module` لمسار كشف الحساب من SQLite عبر إسقاط الحسابات إلى الطباعة ونافذة التاريخ الفعلية، و`QUO-006.permissions` لمنع حذف سطر المسودة عند غياب صلاحية الإدارة، و`DLV-004.normal/permissions/physical_reads_writes` لطلب طباعة إشعار تسليم مع مقارنة صف SQLite قبل/بعد وفحص منع وصول الدور المقيّد، و`CUS-008.permissions/concurrency` لبوابة الطباعة وكبت طلب طباعة متداخل، و`EXP-015` و`EXP-018` لمحاور normal/invalid_boundary/physical_reads_writes/cross_module في إزالة/أرشفة فئة أو نوع بحسب وجود سجل مصروف مرتبط، و`CSH-008.permissions` و`CSH-011.permissions` لمنع الوصول إلى سجل النقد وتقارير الوردية دون صلاحية العرض. لم تُعتمد ادعاءات محتوى PDF أو حساب كشف الحساب لأن الاختبارات لا تستخرج محتوى التقرير الفعلي.
 
-ملفات الاختبارات المقبولة/المعدّلة هي `test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart`، و`test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart`، و`test/runtime_audit_t01c_m01_w2_account_statement_date_bounds_test.dart`، و`test/runtime_audit_t01c_m01_w2_account_statement_print_test.dart`، و`test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart`، و`test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart`. كل ما قُبل يبقى `ACCEPTED_NOT_RUN`.
+ملفات الاختبارات المقبولة/المعدّلة هي `test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart`، `test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart`، `test/runtime_audit_t01c_m01_w2_account_statement_date_bounds_test.dart`، `test/runtime_audit_t01c_m01_w2_account_statement_print_test.dart`، `test/runtime_audit_t01c_m01_w2_cash_reports_permission_test.dart`، `test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart`، `test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart`، و`test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart`. كل ما قُبل يبقى `ACCEPTED_NOT_RUN`.
 
 | القياس | عند الاستئناف من c4df51b | بعد القبولين المراجَعين |
 | --- | ---: | ---: |
-| `ACCEPTED_NOT_RUN` | 2,175 | 2,186 |
+| `ACCEPTED_NOT_RUN` | 2,175 | 2,197 |
 | `PARTIAL` | 607 | 606 |
-| `MISSING` | 601 | 591 |
+| `MISSING` | 601 | 580 |
 | `BLOCKED` | 45 | 45 |
-| الأزواج المفتوحة | 1,253 | 1,242 |
-| المتبقي ضمن M01 | 426 | 415 |
-| M01-W1 / W2 / W3 المفتوح | 39 / 193 / 193 | 38 / 187 / 189 |
+| الأزواج المفتوحة | 1,253 | 1,231 |
+| المتبقي ضمن M01 | 426 | 404 |
+| M01-W1 / W2 / W3 المفتوح | 39 / 193 / 193 | 38 / 185 / 180 |
 
-رؤوس العمال المنشورة المتحققة: W1 `97722286be9417f645c01b884223740748322386`، W2 `a5884fc147f3aa3fc2454a84d92184b445e2a32c`، W3 `b50efb161e573b36d7a4a69cbeab2a66a1c60cf3`. سلّم W2 مرشحين إضافيين لم يُعتمدا لأن إعادة فتح مسودة ليست إعادة تشغيل/إعادة طلب، ولأن شاهد الإجمالي لا يستخرج المبلغ الفعلي من PDF؛ تبقى المحاور غير المثبتة مفتوحة. عيّن المعماري لكل عامل الدفعات التالية فور وصول تسليماته.
+رؤوس العمال المنشورة المتحققة: W1 `55df0b4e86c50d754f42f143fce0231343a8c810`، W2 `abb3060095a8235f3058140408a7701debfb02d4`، W3 `d99995fc0cb91771af5db79148e671d8270922cc`. أثبت W3 أن تكرار طلب الطباعة بعد اكتمال الأول ينتج طباعتين، لذلك تبقى محاور retry/idempotency مفتوحة إلى أن يوجد عقد مالك أو مفتاح إعادة مناسب. أبقى W1/W2 توقعات الفشل الذري غير المعتمدة مفتوحة لأن ترتيب المصدر يكتب مفاتيح/ذاكرة متعددة قبل اكتمال التخزين. عيّن المعماري لكل عامل الدفعات التالية فور وصول تسليماته.
 
 التحقق البنيوي أعاد احتساب 3,428 زوجاً إلزامياً و298 خانة تاريخية، وظلت كل حالات التنفيذ `NOT_RUN`. نجح `git diff --check`. لم تُشغّل Tests أو Analyzer أو Build أو التطبيق أو Actions، ولم يتغير أي ملف تطبيق. لا دمج إلى `main` أو الفرع المركزي. يبقى العمل جارياً.
+
+### M01 active test production — استمرار الدفعات
+
+اعتمدت المراجعة الساكنة منذ نقطة c4df51b6 ما مجموعه 64 متطلباً جديداً: 4 من W1 و31 من W2 و29 من W3. أصبحت الأعداد العامة 2,239 `ACCEPTED_NOT_RUN` و581 `PARTIAL` و563 `MISSING` و45 `BLOCKED`، أي 1,189 مفتوحاً. ضمن ملكية M01 بقي 362 مفتوحاً: 241 جزئياً و106 مفقوداً و15 محجوباً. التوزيع بحسب `tracking_lane`: W1 لديه 35 (13 جزئياً، 16 مفقوداً، 6 محجوباً)، W2 لديه 162 (123 جزئياً، 33 مفقوداً، 6 محجوباً)، وW3 لديه 164 (105 جزئياً، 57 مفقوداً، 2 محجوباً)، إضافة إلى `ACC-020.failure_atomicity` المحجوب خارج lanes.
+
+أضيفت/عُدلت في هذه الدفعة ملفات الاختبار التالية: `test/runtime_audit_t01c_m01_w1_bulk_expense_invalid_boundary_test.dart` (رفض مدخلات عنوان/فئة فارغة ومبالغ غير صالحة مع فحص الذاكرة وSQLite وsync)، `test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart` (تعطيل طباعة الفاتورة لمستخدم salesView بلا salesPrint)، `test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart` (إعادة callback إزالة سطر المسودة وفحص عدم وجود أثر durable)، و`test/runtime_audit_t01c_m01_w3_snapshot_logo_compaction_test.dart` (تعديل snapshot والـprofile، حد JSON التالف، التكرار، rollback، واستئناف التشغيل). القرارات التفصيلية موجودة في `architect-decisions-180.json` إلى `architect-decisions-183.json`. لا يُقبل محور concurrent لـAUX-062 لأن الشاهد لا يتداخل فيه تشغيلان.
+
+نقاط فنية بقيت مفتوحة: `SAL-017.permissions` كشف أن callback حذف سطر السلة غير مشروط بالصلاحية في `lib/features/sales/sales_page_cart_panel.dart:99`؛ لذلك لم يُعتمد الاختبار الذي يتوقع المنع، ولا يمكن إصلاح السلوك ضمن حظر تعديل التطبيق. `QUO-006.restart` لا يملك حذفاً durable؛ إزالة السطر تغير `_items` فقط في `lib/features/sales/quotations_page.dart:514-522`. `AUX-062.restart` لم يُعتمد لأن إنشاء AppStore جديداً مع بقاء اتصال قاعدة البيانات مفتوحاً في العملية نفسها لا يثبت إعادة فتح التخزين durable. محاور PDF الحسابية تبقى مفتوحة لغياب واجهة قراءة المحتوى الدلالي من الناتج المبهم في خدمات الطباعة. تفاصيل بقية العوائق ومراجع المصدر في `BLOCKERS.md` وحقول السبب في `requirements.csv` و`gaps.csv`.
+
+رؤوس العمال المنشورة التي تحقق منها `git ls-remote`: W1 وW2 وW3 تُحدّث في `branch-inventory.csv` لكل checkpoint دوري. المعماري يواصل مراجعة كل دفعة بينما العمال يعملون؛ لا تغيير لكود التطبيق أو ملكيات M02/M03.
+
+أُعيد تشغيل فحوص السجل البنيوية المسموحة: `verify_ledger.py` أعاد 3,428 زوجاً إلزامياً و298 خانة تاريخية، و`git diff --check` نجح. كل حالات التنفيذ بقيت `NOT_RUN`. لم تُشغّل الاختبارات أو Analyzer أو Build أو التطبيق أو Actions. نقطة الاستئناف الحالية على `audit/t01c/next/m01/architect-resume` هي HEAD المحلي المسجل بـ`git log -1`; آخر نشر معماري قبل هذه التسوية هو `91e881ba023bc0ebf378a685b55b5b72e2eb9f6e`.

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-005.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "1eedb8acb73492d118f445d509e0a4b2717f623e",
+      "witness_revision": "1eedb8acb73492d118f445d509e0a4b2717f623e",
+      "test_path": "test/runtime_audit_t01c_m01_w1_bulk_expense_invalid_boundary_test.dart",
+      "line": 11,
+      "end_line": 84,
+      "selector": "bulk expense posting rejects each invalid boundary before any durable effect",
+      "reason": "The test calls createAndPostExpensesBulk with blank title/category, non-finite, zero, and negative amounts. For each case it asserts ArgumentError and independently checks in-memory expenses, SQLite expenses and journal entries, and sync changes remain absent. The implementation validates these fields before its accounting batch call. Execution remains NOT_RUN."
+    }
+  ]
+}

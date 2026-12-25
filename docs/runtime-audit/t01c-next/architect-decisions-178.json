@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-004.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "9ef4797c03d58ad5a08365329580937a3a51c3b0",
+      "witness_revision": "9ef4797c03d58ad5a08365329580937a3a51c3b0",
+      "test_path": "test/runtime_audit_expense_posting_test.dart",
+      "line": 168,
+      "end_line": 201,
+      "selector": "replaying one posted cash expense keeps one financial effect",
+      "reason": "The same posted cash expense intent is submitted twice with the same expense identity. Independent SQLite queries assert exactly one posted journal, one idempotency-keyed cash operation, one cash-ledger movement, and an unchanged drawer balance after replay. This directly establishes the indexed posting operation's retry idempotency. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-013.permissions",
+      "manager": "M01",
+      "manager_head": "b2116d43f278fb340ad2093a0c83b8118880f4be",
+      "witness_revision": "b2116d43f278fb340ad2093a0c83b8118880f4be",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "line": 13,
+      "end_line": 105,
+      "selector": "sales viewer without print permission cannot print the selected invoice",
+      "reason": "The test creates and persists a sale, then opens its exact invoice under an actor granted salesView but not salesPrint. It asserts the invoice is present and its print callback is null. The matching UI action is explicitly guarded by salesPrint. Execution remains NOT_RUN."
+    }
+  ]
+}

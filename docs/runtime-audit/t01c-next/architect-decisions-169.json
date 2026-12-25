@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-015.normal",
+      "manager": "M01",
+      "manager_head": "3d3a99b4cc00e12d4a17009af8363ca6f703d073",
+      "witness_revision": "3d3a99b4cc00e12d4a17009af8363ca6f703d073",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 50,
+      "end_line": 124,
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "Through ExpensesPage's category manager, the test deletes an unused category and archives a category referenced by a saved expense. It asserts the unused entry is removed, the used entry is marked archived, and the existing expense retains its category. This covers the indexed normal behavior for both variants. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-015.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "3d3a99b4cc00e12d4a17009af8363ca6f703d073",
+      "witness_revision": "3d3a99b4cc00e12d4a17009af8363ca6f703d073",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 83,
+      "end_line": 121,
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "The test exercises the reference-count boundary: an unused category is deleted, while a category used by a persisted expense is archived instead of removed. It independently checks the resulting catalog JSON and the expense's unchanged category. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-015.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "3d3a99b4cc00e12d4a17009af8363ca6f703d073",
+      "witness_revision": "3d3a99b4cc00e12d4a17009af8363ca6f703d073",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 105,
+      "end_line": 121,
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "After UI actions, the test independently reads the persisted expense_categories_master_v1 JSON and asserts the unused category is absent and the referenced category is archived, then verifies the saved expense still references that category. This observes the indexed persistent writes and consumer state. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-015.cross_module",
+      "manager": "M01",
+      "manager_head": "3d3a99b4cc00e12d4a17009af8363ca6f703d073",
+      "witness_revision": "3d3a99b4cc00e12d4a17009af8363ca6f703d073",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 63,
+      "end_line": 121,
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "The test creates a saved expense in the Expenses domain using category Office, then performs the category-manager archive and asserts the persisted category is archived while the existing expense still resolves to Office. This directly exercises the catalog-to-expense consumer relationship. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-011.normal",
+      "manager": "M01",
+      "manager_head": "0e9162ed0af287f6d284318b794a8650be03531a",
+      "witness_revision": "0e9162ed0af287f6d284318b794a8650be03531a",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+      "line": 82,
+      "end_line": 146,
+      "selector": "expense card print emits a PDF for the selected persisted expense and leaves its amount unchanged",
+      "reason": "The ExpensesPage card print action is invoked for a persisted expense and the platform observer records one generated PDF artifact. This covers the indexed individual-expense print normal path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-011.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "0e9162ed0af287f6d284318b794a8650be03531a",
+      "witness_revision": "0e9162ed0af287f6d284318b794a8650be03531a",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+      "line": 130,
+      "end_line": 161,
+      "selector": "expense card print emits a PDF for the selected persisted expense and leaves its amount unchanged",
+      "reason": "The test independently reads title, category, amount, and original_amount from SQLite before printing, then reads the same row again and compares the complete persisted state. This observes the indexed print operation's persisted-data boundary. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-011.cross_module",
+      "manager": "M01",
+      "manager_head": "0e9162ed0af287f6d284318b794a8650be03531a",
+      "witness_revision": "0e9162ed0af287f6d284318b794a8650be03531a",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+      "line": 94,
+      "end_line": 146,
+      "selector": "expense card print emits a PDF for the selected persisted expense and leaves its amount unchanged",
+      "reason": "The test loads a persisted expense into ExpensesPage, verifies the card projection, invokes its print action, and observes a PDF dispatch through the platform observer. This establishes the expense-to-print-service handoff. It does not claim the PDF's monetary text was decoded. Execution remains NOT_RUN."
+    }
+  ]
+}

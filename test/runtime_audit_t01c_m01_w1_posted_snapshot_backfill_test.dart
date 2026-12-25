@@ -605,4 +605,107 @@ void main() {
       expect(purchaseRows.read<int>('row_count'), 1);
     },
   );
+
+  test(
+    'heavy load backfills both sale and purchase documents across modules',
+    () async {
+      const customerId = 'm01-w1-snapshot-cross-module-customer';
+      const supplierId = 'm01-w1-snapshot-cross-module-supplier';
+      const productId = 'm01-w1-snapshot-cross-module-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Cross Module Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.commerce.addOrUpdateSupplier(
+        const Supplier(
+          id: supplierId,
+          name: 'M01 W1 Snapshot Cross Module Supplier',
+          phone: '',
+          address: '',
+          notes: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-CROSS-MODULE',
+          name: 'M01 W1 Snapshot Cross Module Product',
+          stock: 0,
+          price: 12,
+          cost: 5,
+        ),
+      );
+      final sale = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Cross Module Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Cross Module Product',
+            quantity: 2,
+            unitPrice: 12,
+          ),
+        ],
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: supplierId,
+        supplierName: 'M01 W1 Snapshot Cross Module Supplier',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Cross Module Product',
+            quantity: 3,
+            unitCost: 5,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      await db.customUpdate(
+        "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      );
+      await db.customUpdate(
+        "UPDATE purchases SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      );
+
+      final heavyLoadStore = AppStore();
+      addTearDown(heavyLoadStore.dispose);
+      await heavyLoadStore.runtime.ensureHeavyDataLoaded(failOnError: true);
+
+      final saleAfter = await db.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final purchaseAfter = await db.customSelect(
+        'SELECT posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      final saleSnapshot = jsonDecode(
+        saleAfter.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      final purchaseSnapshot = jsonDecode(
+        purchaseAfter.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+
+      expect(saleSnapshot['documentId'], sale.id);
+      expect(saleSnapshot['documentType'], 'sale');
+      expect(saleSnapshot['party']['id'], customerId);
+      expect(saleSnapshot['lines'].single['productId'], productId);
+      expect(saleSnapshot['totals']['grandTotal'], 24);
+      expect(purchaseSnapshot['documentId'], purchase.id);
+      expect(purchaseSnapshot['documentType'], 'purchase_invoice');
+      expect(purchaseSnapshot['party']['id'], supplierId);
+      expect(purchaseSnapshot['lines'].single['productId'], productId);
+      expect(purchaseSnapshot['totals']['grandTotal'], 15);
+    },
+  );
 }

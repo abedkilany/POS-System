@@ -1,0 +1,70 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-018.normal",
+      "manager": "M01",
+      "manager_head": "1a4cd7566b2a0c84aa34dd582c84afcb9a977f34",
+      "witness_revision": "1a4cd7566b2a0c84aa34dd582c84afcb9a977f34",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 123,
+      "end_line": 208,
+      "selector": "type manager removes an unused type and archives a type referenced by a saved expense",
+      "reason": "Through the ExpensesPage type manager, the test removes an unused type and archives the type referenced by a saved expense. It asserts the persisted type catalog outcomes and preserves the existing expense title. This covers the indexed normal behavior for both type variants. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-018.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "1a4cd7566b2a0c84aa34dd582c84afcb9a977f34",
+      "witness_revision": "1a4cd7566b2a0c84aa34dd582c84afcb9a977f34",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 177,
+      "end_line": 205,
+      "selector": "type manager removes an unused type and archives a type referenced by a saved expense",
+      "reason": "The test exercises the used/unused reference boundary: Gas is removed when unused, while Water remains archived because a saved Utilities expense uses it. It independently reads the stored expense_types_master_v1 JSON and checks the existing expense. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-018.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "1a4cd7566b2a0c84aa34dd582c84afcb9a977f34",
+      "witness_revision": "1a4cd7566b2a0c84aa34dd582c84afcb9a977f34",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 184,
+      "end_line": 204,
+      "selector": "type manager removes an unused type and archives a type referenced by a saved expense",
+      "reason": "After UI actions, the test independently reads expense_types_master_v1 JSON and asserts the unused type is absent and the referenced type is marked archived, then verifies the saved expense still references the type. This observes the indexed persistent writes and consumer state. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-018.cross_module",
+      "manager": "M01",
+      "manager_head": "1a4cd7566b2a0c84aa34dd582c84afcb9a977f34",
+      "witness_revision": "1a4cd7566b2a0c84aa34dd582c84afcb9a977f34",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 138,
+      "end_line": 205,
+      "selector": "type manager removes an unused type and archives a type referenced by a saved expense",
+      "reason": "The test creates a saved Utilities expense with title/type Water, then archives Water through the expense type manager and verifies the existing expense still refers to Water. This directly exercises the type-catalog-to-expense consumer relationship. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-008.permissions",
+      "manager": "M01",
+      "manager_head": "7de7dc0744cb2fb0061d0bb2c632d2549703421f",
+      "witness_revision": "7de7dc0744cb2fb0061d0bb2c632d2549703421f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_reports_permission_test.dart",
+      "line": 16,
+      "end_line": 57,
+      "selector": "cash history and closed shift reports are unavailable without cash view permission",
+      "reason": "A session without cashBoxView cannot render CashPage through MainShell; the test asserts CashPage and the cash history entry are absent. This directly checks the access boundary for the indexed cash-history action. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-011.permissions",
+      "manager": "M01",
+      "manager_head": "7de7dc0744cb2fb0061d0bb2c632d2549703421f",
+      "witness_revision": "7de7dc0744cb2fb0061d0bb2c632d2549703421f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_reports_permission_test.dart",
+      "line": 16,
+      "end_line": 57,
+      "selector": "cash history and closed shift reports are unavailable without cash view permission",
+      "reason": "A session without cashBoxView cannot render CashPage, where the Reports entry opens closed-shift reports. The test asserts CashPage and Reports are absent, so the indexed shift-report print action cannot be reached by the restricted actor. Execution remains NOT_RUN."
+    }
+  ]
+}
