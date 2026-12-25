@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "SET-003.failure_atomicity",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-473",
+    "test/runtime_audit_t01c_m02_w1_branch_edit_failure_atomicity_test.dart:11-88"
+  ],
+  "source_observation": "updateStoreProfile assigns `_storeProfile` and records an in-memory store_profile sync change before awaiting `_saveDirty`. A settings-row insert failure therefore occurs after those in-memory changes unless an unseen rollback layer restores them.",
+  "candidate_review": "The branch-edit candidate injects failure at store_profile_v5 and then expects the cached branch and in-memory sync count to remain at their prior values, as well as the durable profile and sync_events count. Those cache/queue assertions conflict with the source mutation order if the save failure propagates without rollback.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. Do not treat the candidate's asserted rollback as proven; execution is forbidden and the source/test contradiction still needs implementation or recovery semantics review. The note makes no claim about the actual runtime outcome.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
