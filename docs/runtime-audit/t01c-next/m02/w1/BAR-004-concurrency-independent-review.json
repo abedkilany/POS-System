@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1",
+  "requirement": "BAR-004.concurrency",
+  "status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_methods_03.dart:85-105",
+    "lib/features/products/products_page_components_04.dart:15-32",
+    "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-216",
+    "test/runtime_audit_security_barcode_test.dart:434-455"
+  ],
+  "review": "The three inspected barcode generators derive a candidate from DateTime.now().microsecondsSinceEpoch and increment only while the candidate collides with the currently observed used-value set. Product and quick-purchase drafts keep the generated value locally; the unit editor updates its draft locally. No shared reservation, mutex, or durable uniqueness claim is visible in these routes. The cited existing test checks source text rather than overlapping actions and resulting drafts or durable state. Concurrent requests can therefore observe the same initial used set; timing may often make seeds differ but does not prove unique reservation.",
+  "next_witness_boundary": "A behavior witness needs a deterministic shared clock/seed seam or controlled overlapping generation and must assert distinct values at the owning product, unit, and purchase-draft routes. No deterministic seam is present in the inspected APIs, so this review adds no test and keeps the row open."
+}
