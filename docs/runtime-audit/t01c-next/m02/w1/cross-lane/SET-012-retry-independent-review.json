@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SET-012.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:14-100",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:463-479"
+  ],
+  "review": "The candidate calls updateStoreProfile twice with the identical desired print profile, verifies the resulting invoice fields in the durable local_key_values profile, then reads the two newest store_profile update events and checks their exact invoice print payload fields. The durable sync_events count increases by two, so the witness directly establishes that identical repeated saves append duplicate effects under the current implementation.",
+  "technical_limit": "This is evidence against idempotent replay, not a successful safe-retry contract: updateStoreProfile has no replay key and records a fresh update intent for each invocation. The case does not model transport uncertainty or an approved retry identity, and does not inspect event-linked pending_sync_changes/sync_queue cardinality. Its observed two events cannot support accepting retry idempotency.",
+  "recommendation": "Retain MISSING / NOT_RUN. Keep this as a negative behavior witness unless an owner-defined replay identity and expected duplicate-event/outbox semantics are specified and tested."
+}
