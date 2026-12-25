@@ -9,73 +9,66 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'AUD-T01C-M02-W1-INV-013-FA-01 count line write failure compares live and durable state',
+    'AUD-T01C-M02-W1-INV-012-FA-01 failed count-session write leaves cached counted quantity ahead of SQLite',
     () async {
       final store = await support.readyPhase5SqliteStore();
-      const productId = 'm02-w1-count-line-failure-product';
-      await store.catalog.addOrUpdateProduct(
-        support.phase5Product(id: productId, code: 'M02-COUNT-FAILURE'),
-      );
-      final session = await store.inventory.createInventoryCountSession(
-        notes: 'count line failure fixture',
-      );
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-count-line-failure',
+        code: 'AUD-COUNT-LINE-FAILURE',
+        stock: 0,
+        price: 12,
+        cost: 7,
+      ));
+      final session = await store.inventory.createInventoryCountSession();
       final database = SqliteMigrationManager.database!;
+      final durableBefore =
+          (await BusinessSqliteStore.readInventoryCounts(database))
+              .singleWhere((row) => row.id == session.id);
+      expect(
+        durableBefore.lines
+            .singleWhere((line) => line.productId == 'audit-count-line-failure')
+            .isCounted,
+        isFalse,
+      );
+
+      const trigger = 'audit_m02_w1_reject_count_session_update';
       await database.customStatement('''
-        CREATE TRIGGER w1_reject_inventory_count_line_insert
+        CREATE TRIGGER $trigger
         BEFORE INSERT ON inventory_counts
         WHEN NEW.id = '${session.id}'
         BEGIN
-          SELECT RAISE(ABORT, 'injected M02-W1 count line failure');
-        END
+          SELECT RAISE(ABORT, 'injected inventory count persistence failure');
+        END;
       ''');
-      await database.customStatement('''
-        CREATE TRIGGER w1_reject_inventory_count_line_update
-        BEFORE UPDATE ON inventory_counts
-        WHEN NEW.id = '${session.id}'
-        BEGIN
-          SELECT RAISE(ABORT, 'injected M02-W1 count line failure');
-        END
-      ''');
-      addTearDown(() async {
-        await database.customStatement(
-          'DROP TRIGGER IF EXISTS w1_reject_inventory_count_line_insert',
+
+      try {
+        await expectLater(
+          store.inventory.countInventoryLine(
+            sessionId: session.id,
+            productId: 'audit-count-line-failure',
+            countedQty: 4,
+            note: 'attempted count',
+          ),
+          throwsA(anything),
         );
-        await database.customStatement(
-          'DROP TRIGGER IF EXISTS w1_reject_inventory_count_line_update',
-        );
-      });
 
-      await expectLater(
-        store.inventory.countInventoryLine(
-          sessionId: session.id,
-          productId: productId,
-          countedQty: 3,
-          note: 'failed durable count write',
-        ),
-        throwsA(isNotNull),
-      );
-      await database.customStatement(
-        'DROP TRIGGER IF EXISTS w1_reject_inventory_count_line_insert',
-      );
-      await database.customStatement(
-        'DROP TRIGGER IF EXISTS w1_reject_inventory_count_line_update',
-      );
-
-      final liveSession = store.inventory.inventoryCountSessions
-          .singleWhere((item) => item.id == session.id);
-      final liveLine =
-          liveSession.lines.singleWhere((line) => line.productId == productId);
-      expect(liveLine.isCounted, isTrue);
-      expect(liveLine.countedQty, 3);
-      expect(liveLine.note, 'failed durable count write');
-
-      final durableSession = (await BusinessSqliteStore.readInventoryCounts(
-        database,
-      )).singleWhere((item) => item.id == session.id);
-      final durableLine = durableSession.lines
-          .singleWhere((line) => line.productId == productId);
-      expect(durableLine.isCounted, isFalse);
-      expect(durableLine.countedQty, 0);
+        final cachedAfter = store.inventory.inventoryCountSessions
+            .singleWhere((row) => row.id == session.id);
+        final durableAfter =
+            (await BusinessSqliteStore.readInventoryCounts(database))
+                .singleWhere((row) => row.id == session.id);
+        final cachedLine = cachedAfter.lines
+            .singleWhere((line) => line.productId == 'audit-count-line-failure');
+        final durableLine = durableAfter.lines
+            .singleWhere((line) => line.productId == 'audit-count-line-failure');
+        expect(cachedLine.isCounted, isTrue);
+        expect(cachedLine.countedQty, 4);
+        expect(cachedLine.note, 'attempted count');
+        expect(durableLine.isCounted, isFalse);
+        expect(durableLine.countedQty, isNull);
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
     },
   );
 }
