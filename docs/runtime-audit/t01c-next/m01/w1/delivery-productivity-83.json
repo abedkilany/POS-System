@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "91a7a048f826c4ea6f27a10580fc94c1ad68ce9d",
+  "scope": "Current-ledger-filtered CUS-004 unallocated customer receipt SQLite reopen witness",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-004.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_restart_test.dart",
+        "selector": "unallocated customer receipt and ledger credit survive SQLite reopen",
+        "line": 23
+      },
+      "source_reference": "lib/data/app_store_warehouse_cash_settlement.dart:68-165; lib/core/services/payment_voucher_service_methods_01.dart:18-157",
+      "verification_logic": "Posts one customer receipt in account mode with a stable idempotency key and captures the receipt identity and unallocated amount. The test shuts down and reopens the validated SQLite store, initializes a fresh AppStore, then independently queries the receipt and customer ledger transaction to require the same ID, customer, amount, unallocated balance, posted status and ledger credit.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
