@@ -21,6 +21,8 @@ void main() {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
     final listenerConnected = Completer<void>();
+    final listenerRestarted = Completer<void>();
+    final signalingSockets = <WebSocket>[];
     var signalingConnections = 0;
     server.listen((request) async {
       if (request.uri.path == '/api/sync/ice-config') {
@@ -30,8 +32,12 @@ void main() {
       }
       if (request.uri.path == '/api/sync/realtime') {
         final socket = await WebSocketTransformer.upgrade(request);
+        signalingSockets.add(socket);
         signalingConnections += 1;
         if (!listenerConnected.isCompleted) listenerConnected.complete();
+        if (signalingConnections == 2 && !listenerRestarted.isCompleted) {
+          listenerRestarted.complete();
+        }
         socket.listen((_) {}, onDone: () {});
         return;
       }
@@ -54,6 +60,13 @@ void main() {
       () => listenerConnected.future.timeout(const Duration(seconds: 5)),
     );
     expect(signalingConnections, 1);
+    expect(fixture.store.runtime.identity.isHost, isTrue);
+
+    await tester.runAsync(() => signalingSockets.first.close());
+    await tester.runAsync(
+      () => listenerRestarted.future.timeout(const Duration(seconds: 6)),
+    );
+    expect(signalingConnections, 2);
     expect(fixture.store.runtime.identity.isHost, isTrue);
 
     await tester.runAsync(adapter.stopHostIfSupported);
