@@ -860,6 +860,19 @@
         "test/runtime_audit_product_catalog_test.dart:502-517",
         "test/runtime_audit_sales_documents_test.dart:209-233"
       ]
+    },
+    {
+      "requirement_id": "PRD-001.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The product dialog derives a new product ID from DateTime.now().microsecondsSinceEpoch when the dialog is initialized for a create. Reopening after an ambiguous save can therefore create a different entity ID, while editing an existing product reuses the entity ID but updateStoreProfile-style request identity is absent: addOrUpdateProduct marks an update with a fresh timestamp and records a new sync change. The public mutation accepts no stable operation/request ID that distinguishes retry from a deliberate second edit. The source supports neither an idempotency nor a duplication claim; a normative replay contract or stable caller identity is needed.",
+      "source_references": [
+        "lib/features/products/products_page_components_02.dart:40-50",
+        "lib/features/products/products_page_methods_02.dart:575-596",
+        "lib/data/app_store_catalog_parties_expenses.dart:78-91",
+        "lib/data/app_store_catalog_parties_expenses.dart:128-176",
+        "test/runtime_audit_t01c_m02_w3_product_create_test.dart:15-48"
+      ]
     }
   ]
 }
