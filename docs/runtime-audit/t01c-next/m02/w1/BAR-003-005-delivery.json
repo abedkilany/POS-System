@@ -39,26 +39,19 @@
       "axis": "permissions",
       "current_status": "PARTIAL",
       "witness": {
-        "test_path": "test/runtime_audit_w10_barcode_test.dart",
-        "selector": "product editor entry is disabled without product management permission",
-        "line_start": 230,
-        "line_end": 249,
-        "source_commit": "620119fe8537f593e0114be9d721182b243aec1d",
-        "source_branch": "audit/t01c/m02/w10",
-        "line": 230,
-        "assertion_lines": [
-          230,
-          249
-        ]
+        "test_path": "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-BAR-004-P-01 products viewer cannot enter existing product editor",
+        "line_start": 27,
+        "line_end": 70
       },
       "source_reference": [
-        "lib/features/products/products_page_methods_03.dart:75-82",
-        "lib/features/products/products_page_methods_01.dart:178-248",
-        "test/runtime_audit_w10_barcode_test.dart:230-249"
+        "lib/features/products/products_page_methods_01.dart:387-395",
+        "lib/features/products/products_page_components_02.dart:207-228",
+        "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_test.dart:27-70"
       ],
-      "verification_logic": "With a session carrying no permissions, the test renders ProductsPage and asserts the Add FilledButton has no handler. This is an observable parent editor-entry denial. It does not open an existing product editor or directly exercise the base barcode, sale-unit barcode, or purchase quick-form barcode action.",
+      "verification_logic": "The candidate applies only products.view and asserts that the existing-product edit action and Add product entry are disabled, so the actor cannot reach the editor UI that contains the copy-barcode action. It does not invoke Clipboard.setData or assert clipboard contents. The test is unexecuted.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Keep PARTIAL: the witness proves the parent Add entry is disabled for this actor, but not the permission behavior at each individual documented barcode generator route or alternate edit entry.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep PARTIAL because it establishes parent editor-entry denial only; no direct restricted-actor copy attempt, clipboard invariant, or alternate editor route is exercised.",
       "execution": "NOT_RUN"
     }
   ]
