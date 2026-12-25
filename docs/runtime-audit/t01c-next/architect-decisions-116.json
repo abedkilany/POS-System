@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-012.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "b86bf97133e92e419b2099464885acc6c6d7df41",
+      "witness_revision": "b86bf97133e92e419b2099464885acc6c6d7df41",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "line": 69,
+      "end_line": 109,
+      "selector": "AUD-T01C-M02-W3-PRD-012-I-01 used unit cannot be deleted without replacement",
+      "reason": "The witness calls the catalog owner to delete an in-use unit without a replacement and expects the defined StateError. It verifies the product reference and active unit remain unchanged in memory, then independently checks the SQLite product reference, unit identity/name, and empty deletion marker. Source review confirms the replacement requirement is validated before product or unit mutation. This directly covers the invalid boundary and state invariants. Execution remains NOT_RUN."
+    }
+  ]
+}
