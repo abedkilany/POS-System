@@ -8,7 +8,7 @@
 
 ## SET-004 injected profile persistence failure
 
-The shared Settings profile candidate already injects a rejection of the `store_profile_v5` settings insert and checks unchanged AppStore profile fields plus no in-memory StoreProfile sync change. It now also directly snapshots and compares both `settings.store_profile_v5` and `local_key_values.store_profile_v5`, and checks the durable store-profile event count is unchanged (`test/runtime_audit_w14_store_currency_test.dart:983-1060`). This gives a durable no-write postimage for the legal profile edit fixture; it does not claim behavior for every individual profile section without independent review.
+This first note incorrectly described the in-memory cache and event as unchanged. The owner mutates `_storeProfile` and stages a StoreProfile SyncChange before awaiting persistence. The corrected failure postimage is recorded in continuation 147: cache and outbox contain the attempted profile while both durable profile rows remain at their preimages.
 
 ## Structural checks
 
