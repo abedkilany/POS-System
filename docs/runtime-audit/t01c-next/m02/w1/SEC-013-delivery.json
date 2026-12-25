@@ -10,7 +10,7 @@
       "PARTIAL": 1,
       "MISSING": 6
     },
-    "evidence_added": "Adds unexecuted owner recovery restart, identity persistence failure and repeated-registration local-cardinality candidates. These do not establish remote idempotency or failure compensation; all original dispositions remain unchanged and NOT_RUN.",
+    "evidence_added": "Adds an unexecuted LoginGate registration-flow candidate through a zone-scoped MockClient, alongside prior direct service and restart witnesses. It asserts normalized request, durable owner, recovered identity and no active session; all statuses remain unchanged/NOT_RUN because remote policy is mocked.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -32,22 +32,10 @@
       "axis": "normal",
       "current_status": "PARTIAL",
       "witness": {
-        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
-        "selector": "M02-W1 online registration result provisions a local owner without session",
-        "lines": [
-          18,
-          89
-        ],
-        "assertion_lines": [
-          56,
-          63,
-          73,
-          76,
-          77,
-          78,
-          84,
-          89
-        ]
+        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_login_gate_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-013-N-02 LoginGate registration provisions a durable owner without session",
+        "line_start": 21,
+        "line_end": 149
       },
       "source_reference": [
         "lib/features/security/login_gate_page_methods_02.dart:154-234",
@@ -56,9 +44,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "Mocked AccountAuthService registration asserts the normalized request (48-61); its response is passed to recoverOnlineStoreOwnerIdentity with activateUser=false (63-70). The test reads the resulting identity/localOnly/no-active-session state, then logs in and independently reads the SQLite owner row/hash (71-87). This is direct service-to-AppStore composition, not the LoginGate form/handler or real remote policy.",
+      "verification_logic": "The candidate clears local admins in the validated fixture, drives the LoginGate registration form through a zone-scoped MockClient, and asserts normalized registration request, recovered store/branch identity, local-only mode, no active session, owner login and durable owner hash. This exercises the UI-to-local flow; server policy and response are mocked. The test is unexecuted.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Keep PARTIAL: exact successful service/local provisioning transition is covered, while user-facing LoginGate interaction, cache transition, and live remote service policy are not.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep PARTIAL pending independent review and permitted execution evidence; the registration response and control-plane policy remain mocked, and real remote/local transitions are not established.",
       "execution": "NOT_RUN"
     },
     {
