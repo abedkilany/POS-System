@@ -425,6 +425,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_purchase_consumer_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-020-X-01 saved supplier price becomes purchase workstation suggested cost",
       "reason": "The candidate seeds two supplier-specific prices for the same product through the public owner (selected supplier USD 4.50, competing supplier USD 2.25), selects the 4.50 supplier in the purchase workstation, opens the exact product purchase dialog and asserts the initial cost field is 4.50 rather than the competing price or product fallback cost 6. This exercises supplier-specific selection on the receiving route; remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "SET-015.physical_reads_writes",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
+      "reason": "After updateStoreProfile disables negative cash, the candidate directly queries settings.value for store_profile_v5 and asserts the persisted allowNegativeCashBalance false before reload, then confirms the AccountingService policy denies an overdrawn cash outflow. This adds physical row evidence for the setting-to-consumer path; remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }

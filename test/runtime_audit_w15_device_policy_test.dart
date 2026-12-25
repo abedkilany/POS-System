@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -214,6 +216,12 @@ void main() {
     await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(allowNegativeCashBalance: false));
     final firstSync = store.sync.changes.lastWhere((c) => c.entityType == 'store_profile');
     expect(firstSync.payload['allowNegativeCashBalance'], isFalse);
+    final durablePolicyRow = await SqliteMigrationManager.database!.customSelect(
+      "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+    ).getSingle();
+    final durablePolicy =
+        jsonDecode(durablePolicyRow.read<String>('value')) as Map<String, dynamic>;
+    expect(durablePolicy['allowNegativeCashBalance'], isFalse);
     await store.runtime.reloadAllAfterDatabaseChange();
     expect(AccountingService.allowNegativeCashBalance, isFalse);
     await expectLater(AccountingService.ensureCashOutflowAllowed(cashLocationId: drawerId, amount: 25), throwsStateError);
