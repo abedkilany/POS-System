@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "7ce1617c",
+  "scope": "AUX-079 posted-sale dashboard snapshot result",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-079.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_dashboard_snapshot_test.dart",
+        "selector": "AUD-T01C-M01-W3-AUX079-NORMAL",
+        "line": 12
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_dashboard_snapshot_test.dart#L12",
+      "verification_logic": "Post a 20.00 sale, build the dashboard snapshot for that sale date, assert a 20.00 today-sales total and one invoice, and independently query SQLite for the paid sale and persisted snapshot summary with those same values.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
