@@ -460,6 +460,15 @@ void main() {
       'supplier product price rejects missing references and negative costs',
       () async {
         // AUD-T01C-M02-W2-PRD-020-INVALID: rejected inputs leave no price row.
+        final db = SqliteMigrationManager.database!;
+        final eventsBefore = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'supplier_product_price'",
+        ).getSingle();
+        final pendingBefore = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes "
+          "WHERE entity_type = 'supplier_product_price'",
+        ).getSingle();
         await expectLater(
           store.commerce.addOrUpdateSupplierProductPrice(
             SupplierProductPrice(
@@ -489,13 +498,22 @@ void main() {
           ),
           isNull,
         );
-        final persistedRejectedRows = await SqliteMigrationManager.database!
-            .customSelect(
+        final persistedRejectedRows = await db.customSelect(
           "SELECT id, cost FROM supplier_product_prices "
           "WHERE id IN ('missing-reference', 'negative-cost') "
           "AND deleted_at = ''",
         ).get();
         expect(persistedRejectedRows, isEmpty);
+        final eventsAfter = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'supplier_product_price'",
+        ).getSingle();
+        final pendingAfter = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes "
+          "WHERE entity_type = 'supplier_product_price'",
+        ).getSingle();
+        expect(eventsAfter.read<int>('n'), eventsBefore.read<int>('n'));
+        expect(pendingAfter.read<int>('n'), pendingBefore.read<int>('n'));
       },
     );
 
