@@ -516,5 +516,40 @@
     "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
     "selector": "period close records the closer and master data rejects unsupported tables",
     "reason": "The test closes the exact period once, then retries closeAccountingPeriod on the same period ID with a different closer. Direct reads assert the original closed status and closer remain unchanged and accounting_audit_log contains exactly one close_period event for that period. This checks same-operation replay without duplicate close effects; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-004.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "account activation persists and posted-history deletion is refused",
+    "reason": "The witness creates an unused ledger account, deletes it through AccountingService.deleteAccount, and directly verifies the account is soft-deleted. This is the successful delete path for an eligible account; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-004.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "account activation persists and posted-history deletion is refused",
+    "reason": "After creating a posted journal that uses the account, the test attempts deletion and expects StateError; it then verifies the account remains active and its SQLite row remains undeleted. This is the referenced-account deletion boundary; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-004.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "account activation persists and posted-history deletion is refused",
+    "reason": "The test directly selects SQLite accounts rows after both refused deletion of an account used by posted history and successful soft deletion of an unused account, asserting undeleted and deleted_at states respectively. This independently observes the deletion boundary and durable write; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-004.cross_module",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "account activation persists and posted-history deletion is refused",
+    "reason": "The test posts a journal entry using the target ledger account, then attempts account deletion and verifies the account remains active and present. This checks the downstream journal consumer's protection against deleting a referenced chart account; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "ACC-004.retry_idempotency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "account activation persists and posted-history deletion is refused",
+    "reason": "The witness deletes an unused account, retries deleteAccount with the same account ID and expects rejection, then directly checks exactly one soft-deleted account row remains. This guards against duplicate side effects on replay of the delete intent; execution remains NOT_RUN."
   }
 ]
