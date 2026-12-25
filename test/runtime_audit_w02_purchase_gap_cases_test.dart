@@ -467,6 +467,13 @@ void main() {
     expect(persistedLines, hasLength(1));
     expect(persistedLines.single.read<double>('quantity'), 2);
     expect(persistedLines.single.read<double>('unit_cost'), 6);
+    final persistedSubtotal = persistedLines.fold<double>(
+      0,
+      (subtotal, line) => subtotal +
+          line.read<double>('quantity') * line.read<double>('unit_cost'),
+    );
+    expect(persistedSubtotal, 12);
+    expect(saved.subtotal, persistedSubtotal);
   });
 
   // AUD-T01C-W02-041 through AUD-T01C-W02-043, AUD-T01C-W02-112,

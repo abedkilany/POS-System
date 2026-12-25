@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "352cb6ee",
+  "scope": "Purchase draft removal calculation reconciliation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-017.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "line": 261
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart; lib/features/purchases/purchases_page_dialog_actions_02.dart",
+      "verification_logic": "The purchase dialog fixture changes a valid line to 2 units at unit cost 6, removes and re-adds draft lines, then saves. The test reads the persisted purchase-item quantity and unit cost from SQLite, computes their fixture-derived subtotal (2 × 6 = 12), and asserts the saved purchase subtotal matches the persisted calculation.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; widget calculation and persisted row reconciliation remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
