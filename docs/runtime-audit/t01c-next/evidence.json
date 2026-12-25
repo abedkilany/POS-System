@@ -48668,6 +48668,66 @@
       "line": 170,
       "end_line": 214,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+      "requirement_id": "AUX-060.concurrency",
+      "witness_ref": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_capture_concurrency_test.dart",
+      "selector": "overlapping accounting mutations both reach the persisted sync delta",
+      "reason": "Two cash-location mutations run concurrently with the accounting sync mutation listener connected. The witness independently reads both SQLite rows, awaits captured sync operations, decodes the persisted sync_changes_v1 setting, and verifies both location IDs are present in the persisted cash_accounting_delta payload. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 74,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+      "requirement_id": "SUP-005.permissions",
+      "witness_ref": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_test.dart",
+      "selector": "AUD-T01C-M01-W3-SUP005: accounting permission gates supplier subledger and the rendered supplier balance matches a credit purchase",
+      "reason": "The owning AccountingPage denies an actor with customer-only permission, then admits an accounting viewer to the supplier subledger and ledger route. This directly covers the supplier balance permission gate. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 53,
+      "end_line": 130,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+      "requirement_id": "SUP-005.calculation",
+      "witness_ref": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart",
+      "selector": "supplier subledger recomputes the due balance after a partial payment",
+      "reason": "A fixture-derived 54.00 credit purchase and 19.00 posted payment leave a 35.00 supplier balance. The test independently reads the posted payment voucher and asserts that the owning supplier page renders the formatted 35.00 balance. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 35,
+      "end_line": 139,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+      "requirement_id": "SUP-005.cross_module",
+      "witness_ref": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart",
+      "selector": "supplier subledger recomputes the due balance after a partial payment",
+      "reason": "The witness creates a posted credit purchase, applies a bank-transfer settlement through the accounting payment workflow, independently reads the linked persisted payment voucher, then verifies the resulting supplier balance on the accounting subledger route. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 61,
+      "end_line": 139,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84031,6 +84091,82 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 170,
         "end_line": 214,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-060.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two cash-location mutations run concurrently with the accounting sync mutation listener connected. The witness independently reads both SQLite rows, awaits captured sync operations, decodes the persisted sync_changes_v1 setting, and verifies both location IDs are present in the persisted cash_accounting_delta payload. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+        "requirement_id": "AUX-060.concurrency",
+        "witness_ref": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_capture_concurrency_test.dart",
+        "selector": "overlapping accounting mutations both reach the persisted sync delta",
+        "reason": "Two cash-location mutations run concurrently with the accounting sync mutation listener connected. The witness independently reads both SQLite rows, awaits captured sync operations, decodes the persisted sync_changes_v1 setting, and verifies both location IDs are present in the persisted cash_accounting_delta payload. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 74,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-005.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owning AccountingPage denies an actor with customer-only permission, then admits an accounting viewer to the supplier subledger and ledger route. This directly covers the supplier balance permission gate. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+        "requirement_id": "SUP-005.permissions",
+        "witness_ref": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP005: accounting permission gates supplier subledger and the rendered supplier balance matches a credit purchase",
+        "reason": "The owning AccountingPage denies an actor with customer-only permission, then admits an accounting viewer to the supplier subledger and ledger route. This directly covers the supplier balance permission gate. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 53,
+        "end_line": 130,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-005.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A fixture-derived 54.00 credit purchase and 19.00 posted payment leave a 35.00 supplier balance. The test independently reads the posted payment voucher and asserts that the owning supplier page renders the formatted 35.00 balance. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+        "requirement_id": "SUP-005.calculation",
+        "witness_ref": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart",
+        "selector": "supplier subledger recomputes the due balance after a partial payment",
+        "reason": "A fixture-derived 54.00 credit purchase and 19.00 posted payment leave a 35.00 supplier balance. The test independently reads the posted payment voucher and asserts that the owning supplier page renders the formatted 35.00 balance. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 35,
+        "end_line": 139,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-005.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates a posted credit purchase, applies a bank-transfer settlement through the accounting payment workflow, independently reads the linked persisted payment voucher, then verifies the resulting supplier balance on the accounting subledger route. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+        "requirement_id": "SUP-005.cross_module",
+        "witness_ref": "57c9ed03767603d6528a7e90f2af6e966d1eaacd",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart",
+        "selector": "supplier subledger recomputes the due balance after a partial payment",
+        "reason": "The witness creates a posted credit purchase, applies a bank-transfer settlement through the accounting payment workflow, independently reads the linked persisted payment voucher, then verifies the resulting supplier balance on the accounting subledger route. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 61,
+        "end_line": 139,
         "execution": "NOT_RUN"
       }
     }

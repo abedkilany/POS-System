@@ -47,6 +47,8 @@ Future<void> _setAccountingActor(AppStore store, {required bool allowed}) async 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-M01-W3-SUP005-PERMISSIONS
+  // AUD-T01C-M01-W3-SUP005-CALCULATION
   testWidgets(
     'AUD-T01C-M01-W3-SUP005: accounting permission gates supplier subledger and the rendered supplier balance matches a credit purchase',
     (tester) async {
