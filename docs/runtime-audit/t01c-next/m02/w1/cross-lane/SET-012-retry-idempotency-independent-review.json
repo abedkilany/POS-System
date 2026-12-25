@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "d9b4dff",
+  "requirement": "SET-012.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:12-95"
+  ],
+  "review": "The candidate calls updateStoreProfile twice with the same print-settings object. It checks the final persisted print settings and that both latest sync-event payload and saved profile contain the configured format, printer ID, directPrint flag, and copy count. It also observes two additional store_profile/update sync_events for two same-value saves, so it captures the replay side effect as well as the retained effective value.",
+  "technical_limit": "The API has no request/replay identity and the test calls the persistence method directly. It cannot determine whether a repeated save is a transport retry or a second intentional save, nor establish an owner-approved policy for duplicate sync events. Keep MISSING/NOT_RUN; no idempotency acceptance is claimed."
+}
