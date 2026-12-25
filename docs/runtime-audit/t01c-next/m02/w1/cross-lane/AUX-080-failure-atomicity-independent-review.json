@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "d944c6802977501620b7ff19cf3664c2db1fbcec",
+  "requirement": "AUX-080.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/account_auth_service.dart:244-275",
+    "lib/core/services/local_database_service_impl_01.dart:329-339",
+    "test/runtime_audit_w16_security_accounts_test.dart:818-895"
+  ],
+  "review": "The current W3 branch has an injected secure-storage write failure case at test lines 818-895; the M02-remaining locator ending at line 838 is stale and only points into setup of this candidate. The failure candidate preserves all three legacy JSON token values in the SQLite settings row and verifies the failing secure key is absent, but it asserts only that the fake secure store is nonempty rather than which of the other two keys succeeded. AccountAuthCache.migrateLegacySecrets runs three secure writes concurrently, sanitizes the JSON only after Future.wait succeeds, and catches errors without rolling back already completed platform writes. LocalDatabaseService also updates its secure-string mirror before awaiting platform write. Thus the witness exposes legacy JSON plus partial secure-store state, not atomicity or compensation, and leaves exact postimages incomplete. Keep MISSING/NOT_RUN. A future witness should assert each secure key and local mirror, legacy cache bytes, load/read precedence, and retry/recovery behavior against an approved failure contract.",
+  "scope_note": "No tests were run."
+}
