@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-014.normal",
+      "manager": "M02",
+      "manager_head": "95e6c4efa12fa4be0f23ed3e6cc5b2178e1dedc1",
+      "witness_revision": "95e6c4efa12fa4be0f23ed3e6cc5b2178e1dedc1",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "line": 11,
+      "end_line": 71,
+      "selector": "AUD-T01C-M02-W3-PRD-014-N-01 set product price persists selected list and history",
+      "reason": "The AppStore catalog owner sets a wholesale price using a padded currency input and the witness checks normalized in-memory price/currency, the independent durable product_prices row, and an independent product_price_history SQLite row with exact product/list, USD currency, old amount 0, and new amount 8.5. It also checks the catalog history API. This provides a direct normal-path result with durable price and history effects. Execution remains NOT_RUN."
+    }
+  ]
+}
