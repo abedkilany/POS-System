@@ -82,6 +82,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `AUX-019.permissions` is another candidate. A `settingsView`-only actor with no provider configuration submits a question in AssistantChatPage; the exact `_sendQuestion` branch opens AssistantProviderSettingsPage before the report-access check. The test asserts that route appears and no conversation was persisted. This follows the existing SettingsPage route contract, where `settingsView` grants access to assistant settings. Static review covers `assistant_chat_page_split_02.dart#L249-L264` and `#L291-L303`, and `settings_page.dart#L102-L135`. Execution remains `NOT_RUN`.
 
+`SYS-042.invalid_boundary` is a further candidate. A backup manager opens automatic Drive settings seeded as authorized with an empty folder ID. The test confirms connected status, verifies the copy-folder-link action is absent, and reloads settings to confirm the folder remains empty. Source review of `settings_page_backup_widgets.dart#L576-L585` and `#L875-L881` confirms the empty-ID return and the UI’s nonempty-folder condition; the fixture avoids an external Drive call. Execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
