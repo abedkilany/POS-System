@@ -419,6 +419,17 @@ void main() {
       expect(sale.total, 900000);
       expect(sale.baseCurrency, 'USD');
       expect(sale.baseAmount, 10);
+      final persistedSale = await SqliteMigrationManager.database!.customSelect(
+        '''SELECT invoice_currency, transaction_amount, base_currency,
+                  base_amount, exchange_rate_at_invoice
+           FROM sales WHERE id = ? AND deleted_at = '' ''',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      expect(persistedSale.read<String>('invoice_currency'), 'LBP');
+      expect(persistedSale.read<double>('transaction_amount'), 900000);
+      expect(persistedSale.read<String>('base_currency'), 'USD');
+      expect(persistedSale.read<double>('base_amount'), 10);
+      expect(persistedSale.read<double>('exchange_rate_at_invoice'), 90000);
     },
   );
 
