@@ -569,4 +569,79 @@ void main() {
       );
     },
   );
+
+  test(
+    'credit expense cancellation retains the linked accounting reversal',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const expenseId = 'm01-w1-credit-expense-reversal';
+      await store.commerce.addOrUpdateExpense(
+        Expense(
+          id: expenseId,
+          title: 'M01 W1 credit expense reversal',
+          category: 'Office',
+          amount: 18.75,
+          date: DateTime.utc(2026, 6, 15),
+          notes: 'M01 W1 reversal witness',
+          status: 'Draft',
+        ),
+      );
+      await store.commerce.postExpense(expenseId, paidInCash: false);
+      final db = SqliteMigrationManager.database!;
+      final originalJournal = await db.customSelect(
+        "SELECT id FROM journal_entries WHERE reference_type = 'expense' "
+        "AND reference_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      await store.commerce.cancelExpense(
+        expenseId,
+        reason: 'M01 W1 credit expense reversal witness',
+      );
+      final inMemory = store.commerce.expenses.singleWhere(
+        (expense) => expense.id == expenseId,
+      );
+      expect(inMemory.isCancelled, isTrue);
+      final persisted = await db.customSelect(
+        'SELECT expense_status FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(persisted.read<String>('expense_status'), 'Cancelled');
+      final reversal = await db.customSelect(
+        "SELECT id, reversed_entry_id, status FROM journal_entries "
+        "WHERE reversed_entry_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[
+          Variable<String>(originalJournal.read<String>('id')),
+        ],
+      ).getSingle();
+      expect(reversal.read<String>('reversed_entry_id'),
+          originalJournal.read<String>('id'));
+      expect(reversal.read<String>('status'), 'posted');
+      final reversalLines = await db.customSelect(
+        'SELECT account_id, debit, credit FROM journal_lines '
+        'WHERE entry_id = ? ORDER BY line_no',
+        variables: <Variable<Object>>[
+          Variable<String>(reversal.read<String>('id')),
+        ],
+      ).get();
+      expect(reversalLines, hasLength(2));
+      final expenseAccount =
+          await AccountingService.resolveAccountRole('office_expense');
+      final payableAccount =
+          await AccountingService.resolveAccountRole('accounts_payable');
+      expect(reversalLines.first.read<String>('account_id'), expenseAccount);
+      expect(reversalLines.first.read<double>('debit'), 0);
+      expect(reversalLines.first.read<double>('credit'), 18.75);
+      expect(reversalLines.last.read<String>('account_id'), payableAccount);
+      expect(reversalLines.last.read<double>('debit'), 18.75);
+      expect(reversalLines.last.read<double>('credit'), 0);
+      final cashRows = await db.customSelect(
+        "SELECT COUNT(*) AS row_count FROM cash_operations "
+        "WHERE idempotency_key = ?",
+        variables: <Variable<Object>>[
+          Variable<String>('expense:$expenseId'),
+        ],
+      ).getSingle();
+      expect(cashRows.read<int>('row_count'), 0);
+    },
+  );
 }

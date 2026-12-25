@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "5338e7c307d7f5684252e81723ce32f116240733",
+  "scope": "One current-ledger-filtered EXP-004 credit posting cancellation reversal witness",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-004.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "credit expense cancellation retains the linked accounting reversal",
+        "line": 574
+      },
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:680-730; lib/core/services/cash_reversal_service.dart:29-150",
+      "verification_logic": "Post an expense to credit, then cancel it. Assert the expense reaches Cancelled, a posted journal reversal links to the original entry via reversed_entry_id, reversal lines compensate the exact office-expense/accounts-payable values, and no cash operation exists for this no-cash posting.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
