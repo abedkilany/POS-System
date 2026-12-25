@@ -117,6 +117,13 @@ void main() {
           isTrue,
         );
       }, () => client);
+
+      await tester.pumpWidget(m03App(const SizedBox.shrink()));
+      await tester.pumpAndSettle();
+      await fixture.close();
+      final reopened = await M03Fixture.open();
+      addTearDown(reopened.close);
+      expect(await output.readAsBytes(), expectedBytes);
     },
   );
 }
