@@ -545,6 +545,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_quick_product_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-024-FA-01 quick-grid mirror failure leaves scalar stores split",
       "reason": "The unrun public Products form candidate injects failure at the compatibility mirror after the settings scalar succeeds, then compares settings, local_key_values, and LocalDatabaseService mirror postimages. This is split-failure evidence, not passing atomicity; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-020.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-020-FA failed supplier price update exposes cache and outbox divergence",
+      "reason": "The updated failure witness compares cache to unchanged typed row and directly asserts the durable update event's exact price/product/supplier identity and attempted cost payload. This is split-failure evidence only; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
