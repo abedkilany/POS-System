@@ -669,6 +669,19 @@
         "lib/core/services/inventory_traceability_service.dart:543-572",
         "test/runtime_audit_w12_traceability_test.dart:161-199"
       ]
+    },
+    {
+      "requirement_id": "SET-002.failure_atomicity",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test injects an SQLite trigger failure for the store_profile_v5 write, then checks the live profile fields remain at their original values, no store-profile sync change is queued, and an independent SELECT of settings.value returns byte-for-byte the pre-attempt profile JSON. After a reload, the original profile remains. This is the exact persisted/cache/sync failure boundary for store-profile edit; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
+        "test/runtime_audit_w14_store_currency_test.dart:855-917"
+      ]
     }
   ]
 }

@@ -864,6 +864,10 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'W14 injected store profile failure'); END;
       ''');
       final before = store.runtime.profile;
+      final persistedBefore = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final persistedProfileBefore = persistedBefore.read<String>('value');
 
       await expectLater(
         store.runtime.updateStoreProfile(before.copyWith(
@@ -904,6 +908,10 @@ void main() {
           before.defaultSaleInvoiceCurrency);
       expect(store.sync.changes.where((item) => item.entityType == 'store_profile'),
           isEmpty);
+      final persistedAfterFailure = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      expect(persistedAfterFailure.read<String>('value'), persistedProfileBefore);
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.name, before.name);
     },
