@@ -52,6 +52,7 @@ void main() {
       // AUD-T01C-W16-SEC-001-INVALID: reject a repeated setup attempt.
       // AUD-T01C-W16-SEC-001-PHYSICAL: durable user rows remain unchanged.
       // AUD-T01C-W16-SEC-001-ATOMIC: invalid repeated setup cannot alter identity.
+      // AUD-T01C-W16-SEC-001-RESTART: rejected setup leaves the durable completed setup intact.
       final identityBefore = store.runtime.identity;
       final usersBefore = await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!);
       await expectLater(
@@ -65,6 +66,20 @@ void main() {
       );
       expect(store.runtime.identity, identityBefore);
       expect(await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!), usersBefore);
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      final restarted = AppStore();
+      try {
+        await restarted.runtime.initialize();
+        expect(restarted.runtime.identity, identityBefore);
+        expect(await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!), usersBefore);
+        expect(await restarted.security.login('owner', 'OwnerPass123'), isTrue);
+        expect(restarted.security.activeUser?.username, 'owner');
+      } finally {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      }
     });
 
     test('AUD-T01C-W16-SEC-002 invalid login boundaries preserve session', () async {

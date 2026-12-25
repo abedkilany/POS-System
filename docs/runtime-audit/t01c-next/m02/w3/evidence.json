@@ -295,10 +295,10 @@
       "reason": "After closing the authoritative SQLite fixture, asserts the database/authority preconditions are absent, the repair service throws StateError, and the cached product cost, update time, and version remain unchanged. This exercises the source's explicit null-database boundary. Candidate execution remains NOT_RUN."
     },
     {
-      "requirement_id": "AUX-080.restart",
+      "requirement_id": "SEC-001.restart",
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
-      "selector": "AUD-T01C-W16-AUX-080 legacy secret migration survives SQLite reopen",
-      "reason": "Writes legacy account tokens to SQLite, closes and reopens the validated database, runs the exact migration, checks token fields were removed from the local JSON and moved into secure storage, then initializes a fresh AppStore and checks the token remains available. Candidate execution remains NOT_RUN."
+      "selector": "AUD-T01C-W16-SEC-001 repeat bootstrap is rejected without writes",
+      "reason": "Rejects a second initial-admin setup, closes and reopens validated SQLite, initializes a fresh AppStore, and verifies the prior identity, full persisted user rows, and successful owner login are unchanged. Candidate execution remains NOT_RUN."
     }
   ]
 }
