@@ -1026,7 +1026,7 @@ void main() {
   );
 
   test(
-    'AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged',
+    'AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves cache ahead of durable profile',
     () async {
       final store = await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
@@ -1041,60 +1041,64 @@ void main() {
         "SELECT COUNT(*) AS n FROM sync_events "
         "WHERE entity_type = 'store_profile' AND entity_id = 'store'",
       ).getSingle();
+      final pendingProfileEventsBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM pending_sync_changes "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store'",
+      ).getSingle();
       await db.customStatement('''
         CREATE TRIGGER $trigger BEFORE INSERT ON settings
         WHEN NEW.key = 'store_profile_v5'
         BEGIN SELECT RAISE(ABORT, 'W14 injected store profile failure'); END;
       ''');
       final before = store.runtime.profile;
-      final durableBefore = await db.customSelect(
-        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
-      ).getSingle();
-      final persistedProfileBefore = durableBefore.read<String>('value');
+      final syncChangesBefore = store.sync.changes
+          .where((item) => item.entityType == 'store_profile')
+          .length;
+      final attempted = before.copyWith(
+        name: 'Must Roll Back',
+        legalName: 'Must Roll Back Legal',
+        logoFileName: 'must-rollback.png',
+        baseCurrency: 'LBP',
+        currencies: before.currencies
+            .map((item) => item.copyWith(isBase: item.code == 'LBP'))
+            .toList(growable: false),
+        exchangeRates: <CurrencyExchangeRate>[
+          CurrencyExchangeRate(
+            id: 'w14-failing-rate', fromCurrency: 'USD', toCurrency: 'LBP',
+            rate: 93000, effectiveAt: DateTime.utc(2026, 1, 1)),
+        ],
+        branches: const <OrganizationBranch>[
+          OrganizationBranch(id: 'must-rollback', name: 'Must roll back'),
+        ],
+        documentNumbering: const DocumentNumberingSettings(
+          invoicePrefix: 'ROLLBACK-',
+        ),
+        defaultSaleInvoiceCurrency: 'LBP',
+      );
 
       await expectLater(
-        store.runtime.updateStoreProfile(before.copyWith(
-          name: 'Must Roll Back',
-          legalName: 'Must Roll Back Legal',
-          logoFileName: 'must-rollback.png',
-          baseCurrency: 'LBP',
-          currencies: before.currencies
-              .map((item) => item.copyWith(isBase: item.code == 'LBP'))
-              .toList(growable: false),
-          exchangeRates: <CurrencyExchangeRate>[
-            CurrencyExchangeRate(
-              id: 'w14-failing-rate', fromCurrency: 'USD', toCurrency: 'LBP',
-              rate: 93000, effectiveAt: DateTime.utc(2026, 1, 1)),
-          ],
-          branches: const <OrganizationBranch>[
-            OrganizationBranch(id: 'must-rollback', name: 'Must roll back'),
-          ],
-          documentNumbering: const DocumentNumberingSettings(
-            invoicePrefix: 'ROLLBACK-',
-          ),
-          defaultSaleInvoiceCurrency: 'LBP',
-        )),
+        store.runtime.updateStoreProfile(attempted),
         throwsA(anything),
       );
       await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
 
-      expect(store.runtime.profile.name, before.name);
-      expect(store.runtime.profile.legalName, before.legalName);
-      expect(store.runtime.profile.logoFileName, before.logoFileName);
-      expect(store.runtime.profile.baseCurrency, before.baseCurrency);
-      expect(store.runtime.profile.currencies, before.currencies);
-      expect(store.runtime.profile.exchangeRates, before.exchangeRates);
-      expect(store.runtime.profile.branches, before.branches);
+      expect(store.runtime.profile.name, attempted.name);
+      expect(store.runtime.profile.legalName, attempted.legalName);
+      expect(store.runtime.profile.logoFileName, attempted.logoFileName);
+      expect(store.runtime.profile.baseCurrency, attempted.baseCurrency);
+      expect(store.runtime.profile.currencies, attempted.currencies);
+      expect(store.runtime.profile.exchangeRates, attempted.exchangeRates);
+      expect(store.runtime.profile.branches, attempted.branches);
       expect(store.runtime.profile.documentNumbering.invoicePrefix,
-          before.documentNumbering.invoicePrefix);
+          attempted.documentNumbering.invoicePrefix);
       expect(store.runtime.profile.defaultSaleInvoiceCurrency,
-          before.defaultSaleInvoiceCurrency);
-      expect(store.sync.changes.where((item) => item.entityType == 'store_profile'),
-          isEmpty);
-      final persistedAfterFailure = await db.customSelect(
-        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
-      ).getSingle();
-      expect(persistedAfterFailure.read<String>('value'), persistedProfileBefore);
+          attempted.defaultSaleInvoiceCurrency);
+      expect(
+        store.sync.changes
+            .where((item) => item.entityType == 'store_profile')
+            .length,
+        syncChangesBefore + 1,
+      );
       final profileSettingsAfter = await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle();
@@ -1105,6 +1109,10 @@ void main() {
         "SELECT COUNT(*) AS n FROM sync_events "
         "WHERE entity_type = 'store_profile' AND entity_id = 'store'",
       ).getSingle();
+      final pendingProfileEventsAfter = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM pending_sync_changes "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store'",
+      ).getSingle();
       expect(
         profileSettingsAfter.read<String>('value'),
         profileSettingsBefore.read<String>('value'),
@@ -1113,16 +1121,49 @@ void main() {
         profileMirrorAfter.read<String>('value'),
         profileMirrorBefore.read<String>('value'),
       );
-      expect(profileEventsAfter.read<int>('n'), profileEventsBefore.read<int>('n'));
+      expect(
+        profileEventsAfter.read<int>('n'),
+        profileEventsBefore.read<int>('n') + 1,
+      );
+      expect(
+        pendingProfileEventsAfter.read<int>('n'),
+        pendingProfileEventsBefore.read<int>('n') + 1,
+      );
+      final durableProfileEvent = await db.customSelect(
+        "SELECT payload_json FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "ORDER BY sequence DESC LIMIT 1",
+      ).getSingle();
+      final durableProfilePayload =
+          jsonDecode(durableProfileEvent.read<String>('payload_json'))
+              as Map<String, dynamic>;
+      expect(durableProfilePayload['name'], attempted.name);
+      expect(durableProfilePayload['legalName'], attempted.legalName);
+      expect(durableProfilePayload['defaultSaleInvoiceCurrency'], 'LBP');
+      final durableRates =
+          durableProfilePayload['exchangeRates'] as List<dynamic>;
+      expect(durableRates, hasLength(1));
+      expect(
+        (durableRates.single as Map<String, dynamic>)['rate'],
+        93000,
+      );
+      final durablePendingProfile = await db.customSelect(
+        "SELECT payload_json FROM pending_sync_changes "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "ORDER BY sequence DESC LIMIT 1",
+      ).getSingle();
+      final durablePendingPayload =
+          jsonDecode(durablePendingProfile.read<String>('payload_json'))
+              as Map<String, dynamic>;
+      expect(durablePendingPayload['name'], attempted.name);
+      expect(durablePendingPayload['legalName'], attempted.legalName);
+      expect(durablePendingPayload['defaultSaleInvoiceCurrency'], 'LBP');
+      final pendingRates =
+          durablePendingPayload['exchangeRates'] as List<dynamic>;
+      expect(pendingRates, hasLength(1));
+      expect((pendingRates.single as Map<String, dynamic>)['rate'], 93000);
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.name, before.name);
-      final durableAfter = await db.customSelect(
-        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
-      ).getSingle();
-      expect(
-        durableAfter.read<String>('value'),
-        durableBefore.read<String>('value'),
-      );
     },
   );
 

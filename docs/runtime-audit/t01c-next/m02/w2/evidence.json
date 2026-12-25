@@ -4,7 +4,7 @@
       "requirement_id": "MFG-002.cross_module",
       "test_path": "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
       "selector": "M02 recipe edit reads the current catalog cost into the manufacturing recipe",
-      "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 \u00d7 11 \u00f7 2 = 16.5."
+      "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 × 11 ÷ 2 = 16.5."
     },
     {
       "requirement_id": "SET-011.restart",
@@ -334,13 +334,13 @@
       "requirement_id": "INV-007.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_waste_reversal_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-INV-007-ATOMICITY injected journal failure rolls back waste reversal",
-      "reason": "Injects failure on insertion of the reversal journal, which occurs within reverseWasteLossGroup\u2019s SQLite transaction after batch restore and reversal movement insertion. The candidate checks direct durable stock, absence of reversal movement/journal, continued active original journal, and absence of the owner\u2019s post-transaction reverse_waste sync event. Candidate remains PARTIAL and NOT_RUN pending independent review; this does not certify the successful reversal axis."
+      "reason": "Injects failure on insertion of the reversal journal, which occurs within reverseWasteLossGroup’s SQLite transaction after batch restore and reversal movement insertion. The candidate checks direct durable stock, absence of reversal movement/journal, continued active original journal, and absence of the owner’s post-transaction reverse_waste sync event. Candidate remains PARTIAL and NOT_RUN pending independent review; this does not certify the successful reversal axis."
     },
     {
       "requirement_id": "INV-005.cross_module",
       "test_path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
       "selector": "Posted adjustment edit reverses original journal and posts balanced v2 journal lines for edited amount",
-      "reason": "After the public posted-adjustment edit, the test directly queries the original journal, its posted reversal link, the v2 replacement journal and each journal\u2019s durable debit/credit lines. For the seeded five units at unit cost four edited to two units, it expects reversal totals of 20/20 and replacement totals of 8/8. This is a cross-module accounting observation; candidate remains PARTIAL and NOT_RUN pending independent review."
+      "reason": "After the public posted-adjustment edit, the test directly queries the original journal, its posted reversal link, the v2 replacement journal and each journal’s durable debit/credit lines. For the seeded five units at unit cost four edited to two units, it expects reversal totals of 20/20 and replacement totals of 8/8. This is a cross-module accounting observation; candidate remains PARTIAL and NOT_RUN pending independent review."
     },
     {
       "requirement_id": "INV-031.normal",
@@ -394,7 +394,7 @@
       "requirement_id": "PRD-020.calculation",
       "test_path": "test/runtime_audit_product_catalog_test.dart",
       "selector": "Durable supplier price stores exact 2 to 2.5 to 3 cost-history arithmetic",
-      "reason": "The test updates the same supplier price from 2 to 2.5 and then 3, with in-memory history checks. It now also directly reads supplier_product_prices and asserts durable cost 3, version 3, and the exact persisted old/new history steps 2\u21922.5 and 2.5\u21923. This is a fixture-derived numeric calculation witness; remains PARTIAL / NOT_RUN pending independent review."
+      "reason": "The test updates the same supplier price from 2 to 2.5 and then 3, with in-memory history checks. It now also directly reads supplier_product_prices and asserts durable cost 3, version 3, and the exact persisted old/new history steps 2→2.5 and 2.5→3. This is a fixture-derived numeric calculation witness; remains PARTIAL / NOT_RUN pending independent review."
     },
     {
       "requirement_id": "PRD-020.normal",
@@ -549,14 +549,20 @@
     {
       "requirement_id": "SET-004.failure_atomicity",
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
-      "selector": "injected store-profile persistence failure leaves profile unchanged",
-      "reason": "Candidate remains NOT_RUN. Its durable settings/local_key_values preimage and unchanged sync-event count are useful, but it expects unchanged runtime profile and no in-memory sync changes despite updateStoreProfile assigning _storeProfile and recording a sync change before _saveDirty. Source/test postimage conflict must be corrected or explained before this can be independently certified."
+      "selector": "injected store-profile persistence failure leaves cache and outbox ahead of durable profile",
+      "reason": "Corrected witness observes unchanged durable settings and mirror preimages, the attempted profile in cache, one new durable sync event and pending payload containing attempted values, then reload to the prior durable profile. This is a split-failure postimage, not an atomic rollback."
     },
     {
       "requirement_id": "SET-007.cross_module",
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "AUD-T01C-W14-SET-006-X-01 AUD-T01C-W14-SET-007-X-01 configured currency rate changes sale posting",
       "reason": "The configured exchange rate is observed in exact persisted sales receiver fields (invoice currency, transaction amount, base currency/amount, and invoice exchange rate), not only the returned Sale object. Status remains PARTIAL/NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "SET-022.failure_atomicity",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "injected store-profile persistence failure leaves cache and outbox ahead of durable profile",
+      "reason": "For the default sale currency field, injected durable profile-write failure leaves both profile rows unchanged while cache, the durable sync event and pending payload retain the attempted LBP value; reload returns the prior durable profile. Split failure only; PARTIAL/NOT_RUN."
     }
   ]
 }
