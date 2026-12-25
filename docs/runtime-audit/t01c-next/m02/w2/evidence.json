@@ -512,9 +512,9 @@
     },
     {
       "requirement_id": "PRD-024.concurrency",
-      "test_path": "",
-      "selector": "Source review: quick-product-pages scalar has no deterministic interleaving seam",
-      "reason": "The owner performs a staleable read/transform followed by one awaited scalar save, while the static persistence service exposes no injected barrier, revision check, or lock. This is a source-grounded technical blocker only; no overlapping operation was executed and no race outcome is claimed."
+      "test_path": "test/runtime_audit_t01c_m02_w2_quick_product_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-024-C-01 overlapping product forms keep both quick-grid slots",
+      "reason": "Opens two independent ProductsPage forms and submits both quick-grid additions without awaiting either form's post-save handler, then checks both product IDs in the durable settings value and compatibility mirror. The candidate has no injected interleaving barrier; schedule and result remain unverified. Execution remains NOT_RUN and independent review is pending."
     },
     {
       "requirement_id": "PRD-023.retry_idempotency",
