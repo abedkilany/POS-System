@@ -951,6 +951,18 @@
         "lib/data/app_store_identity_users_credentials_persistence.dart:4-59",
         "test/runtime_audit_w16_security_accounts_test.dart:1103-1212"
       ]
+    },
+    {
+      "requirement_id": "INV-019.invalid_boundary",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "After establishing three units in the source warehouse and zero in the destination, the candidate uses an authorized manager session to call transferStock with quantity -0.01 and expects ArgumentError. Independent reads confirm both warehouse quantities remain unchanged and no active transfer_in/transfer_out stock movement exists for the product. The source rejects nonpositive quantities before entering the transfer transaction; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_warehouse_cash_transfers_refunds.dart:4-31",
+        "test/runtime_audit_w12_counts_transfers_test.dart:1260-1328"
+      ]
     }
   ]
 }
