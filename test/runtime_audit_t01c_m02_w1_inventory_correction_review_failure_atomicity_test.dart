@@ -75,12 +75,19 @@ void main() {
           "SELECT id FROM sync_events WHERE entity_type = 'stock_movement' AND entity_id = ? AND operation = 'review'",
           variables: <Variable<Object>>[Variable<String>(movement.id)],
         ).get();
+        final durablePendingChanges = await database.customSelect(
+          '''SELECT event_id FROM pending_sync_changes
+             WHERE entity_type = 'stock_movement' AND entity_id = ?
+               AND operation = 'review' ''',
+          variables: <Variable<Object>>[Variable<String>(movement.id)],
+        ).get();
         expect(cached.isReviewed, isTrue);
         expect(cached.reviewNote, 'verified after failure');
         expect((durable.data['reviewed_at']?.toString() ?? '').trim(), isEmpty);
         expect(durable.read<String>('review_note'), isEmpty);
         expect(durable.read<int>('version'), 1);
         expect(durableEvents, isEmpty);
+        expect(durablePendingChanges, isEmpty);
         expect(
           store.sync.changes.any((change) =>
               change.entityType == 'stock_movement' &&

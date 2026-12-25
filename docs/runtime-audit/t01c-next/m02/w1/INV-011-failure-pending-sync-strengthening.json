@@ -1,0 +1,15 @@
+{
+  "worker": "M02-W1",
+  "requirement": "INV-011.failure_atomicity",
+  "status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-INV-011-FA-01 failed correction review write splits cache from durable movement and event",
+  "changed_path": "test/runtime_audit_t01c_m02_w1_inventory_correction_review_failure_atomicity_test.dart",
+  "source_refs": [
+    "lib/data/app_store_inventory_count_reversal_batches.dart:248-278",
+    "lib/core/storage/sqlite/sync_sqlite_store.dart:90-145",
+    "test/runtime_audit_t01c_m02_w1_inventory_correction_review_failure_atomicity_test.dart:54-101"
+  ],
+  "candidate_update": "The failure witness now queries pending_sync_changes for the exact stock_movement/review entity after the injected reviewed_at write failure, in addition to the movement columns and sync_events. It expects no durable outbox row while the cached review mutation and in-memory sync change remain visible.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. This adds a direct durable outbox assertion to the existing unexecuted cache-versus-SQLite failure witness; it does not claim atomicity or recovery."
+}
