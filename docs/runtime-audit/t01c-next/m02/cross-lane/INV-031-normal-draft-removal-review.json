@@ -1,0 +1,19 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W2",
+  "requirements": [
+    "INV-031.normal",
+    "INV-031.physical_reads_writes",
+    "INV-031.cross_module"
+  ],
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:106-148",
+    "lib/features/inventory/warehouse_transfer_page.dart:620-624",
+    "test/runtime_audit_w12_traceability_test.dart:462-629"
+  ],
+  "existing_witness": "The existing widget test creates a transfer draft line, observes its unit quantity/total, then activates the rendered remove control and verifies the draft total returns to zero. It independently checks the source warehouse quantity remains 5, no durable transfer order was created, and the product remains available in the catalog UI.",
+  "review_disposition": "This is a normal remove-path witness with exact downstream inventory and durable-table invariants. Keep PARTIAL pending independent review of exact removal identity and the separate stale-callback invalid-boundary contract; no new W2 test is needed for these mapped assertions.",
+  "scope": "Audit note only; no W2 test or application code was changed."
+}
