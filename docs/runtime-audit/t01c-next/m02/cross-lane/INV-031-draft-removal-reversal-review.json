@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W2",
+  "requirement": "INV-031.reversal",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:106-148",
+    "lib/features/inventory/warehouse_transfer_page.dart:620-624",
+    "test/runtime_audit_w12_traceability_test.dart:522-629"
+  ],
+  "existing_witness": "The W12 widget candidate adds a product to the local transfer draft and edits its quantity, attempts an insufficient transfer without creating an order, then removes the draft row. It verifies the displayed total returns to zero, source stock remains 5, the product remains in the catalog, and there are no durable transfer orders.",
+  "technical_limit": "The failed transfer is rejected before a durable transfer order is created. Removing the draft row reverses only local UI draft state; it does not compensate an already-persisted transfer or downstream inventory effect. The test therefore cannot establish durable reversal/compensation semantics for this axis.",
+  "review_disposition": "Keep PARTIAL. The available candidate overlaps the existing normal draft-removal witness and adds no distinct durable reversal evidence. Independent review and an owner-defined durable reversal contract are still needed; the candidate was not executed.",
+  "scope": "Audit note only; no W2 test or application code was changed."
+}
