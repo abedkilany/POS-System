@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-009.calculation",
+      "manager": "M02",
+      "manager_head": "339b9b6602c5fe75515b50b374fc9b1116aeadbc",
+      "witness_revision": "339b9b6602c5fe75515b50b374fc9b1116aeadbc",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 1727,
+      "end_line": 1810,
+      "selector": "AUD-T01C-M02-W3-INV009-CALCULATION positive batch adjustment values stock and journal at batch cost",
+      "reason": "For a positive batch adjustment of two units at the seeded batch cost of four, the witness independently reads the durable resulting batch balance (seven), movement quantity and unit cost, and posted adjustment journal debit/credit totals (eight each). W2 independently reviewed the candidate and found no axis-specific gap. This accepts the measured positive adjustment calculation for this witnessed batch; execution remains NOT_RUN."
+    }
+  ]
+}
