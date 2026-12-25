@@ -1591,6 +1591,19 @@
         "test/runtime_audit_t01c_m02_w1_barcode_batch_failure_atomicity_test.dart:12-90",
         "docs/runtime-audit/t01c-next/m02/w1/BAR-003-AUX-063-delivery.json"
       ]
+    },
+    {
+      "requirement_id": "PRD-019.calculation",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms two direct SQLite cost layers: 4 units at 7 and 2 units at 13. The fixture independently derives carrying value 54, quantity 6, and weighted unit cost 9; the product reference cost is 13, so the owner snapshot's asserted 9 distinguishes weighted aggregation from either source cost. The exact owner method is exercised. The indexed Products editor route is not pumped, and the same snapshot method also computes latest purchase cost, which this fixture does not seed/assert. Retain PARTIAL / NOT_RUN for those remaining scope boundaries.",
+      "source_references": [
+        "lib/data/app_store_pricing_costing_policy.dart:52-83",
+        "lib/data/app_store_pricing_costing_policy.dart:146-160",
+        "lib/features/products/products_page_components_02.dart:353-385",
+        "test/runtime_audit_product_catalog_test.dart:248-342",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-137.md"
+      ]
     }
   ],
   "candidates": [
