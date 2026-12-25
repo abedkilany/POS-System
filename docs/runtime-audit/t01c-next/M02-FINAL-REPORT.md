@@ -239,3 +239,6 @@ W2 documented `SEC-009.failure_atomicity`: an injected role-delete failure leave
 
 
 W2 documented `SEC-014.permissions`: the suspended-client resume-status action has no role/permission predicate, and the sync handler only checks client identity before using the concrete engine. The actor policy is unresolved; it remains MISSING/NOT_RUN. Latest local W2 head: `7f2bcd7c0c5133fb04562f01bcdb2785ce40ea58`. Counts unchanged; GitHub auth is still unavailable.
+
+
+W2 documented `SEC-014.physical_reads_writes`: the resume-status button reads suspension state through the runtime projection, while durable state is stored in three scalar keys; the selected sync engine lacks an injectable response seam for a deterministic before/after physical-state observation. The row remains MISSING/NOT_RUN. Latest local W2 head: `c5dc284f772262cd8a7c7ad0e915efd1231e9754`; counts unchanged and GitHub auth remains unavailable.
