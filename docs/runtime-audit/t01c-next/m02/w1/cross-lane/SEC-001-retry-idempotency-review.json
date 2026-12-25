@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SEC-001.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/store_bootstrap_service.dart:16-54,62-96",
+    "test/runtime_audit_w16_security_accounts_test.dart:82-123"
+  ],
+  "review": "The current normal witness calls completeInitialAdminSetup once and proves the created owner/Host identity survive reopen. Source rejects a second call when an active non-legacy administrator exists, before it creates a new timestamp-derived admin ID or updates Host identity. The sole legacy-admin migration is a separate allowed path that updates the existing admin ID.",
+  "technical_limit": "There is no repeated-call witness showing the intended response to an identical completed-bootstrap replay, durable admin cardinality, unchanged identity/transport, or event/queue effects. Source behavior suggests a repeat call is rejected after completion, but it does not establish whether the caller should receive an idempotent success or a failure. The baseline success/restart test is not retry evidence.",
+  "recommendation": "Retain MISSING / NOT_RUN pending an approved completed-bootstrap replay contract and direct assertions for result, owner cardinality, identity/transport, and durable side effects."
+}
