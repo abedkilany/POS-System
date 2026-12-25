@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -285,7 +287,7 @@ void main() {
       'in_progress',
     );
 
-    await Future.wait(<Future<ManufacturingOrder>>[
+    final completedOrders = await Future.wait(<Future<ManufacturingOrder>>[
       store.inventory.finishManufacturingOrder(
         orderId: order.id,
         actualQuantity: 1,
@@ -295,6 +297,11 @@ void main() {
         actualQuantity: 1,
       ),
     ]);
+    expect(completedOrders, hasLength(2));
+    expect(
+      completedOrders.every((item) => item.status == 'completed'),
+      isTrue,
+    );
     final repaired = await db.customSelect(
       'SELECT unit_cost FROM inventory_batches WHERE id = ?',
       variables: const <Variable<Object>>[Variable<String>(batchId)],
@@ -315,6 +322,16 @@ void main() {
         <Variable<Object>>[Variable<String>(order.id)],
       ),
       1,
+    );
+    final completionEvent = await db.customSelect(
+      "SELECT payload_json FROM sync_events "
+      "WHERE entity_type = 'manufacturing_order' AND entity_id = ? "
+      "AND operation = 'complete'",
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    expect(
+      jsonDecode(completionEvent.read<String>('payload_json')),
+      completedOrders.first.toJson(),
     );
     final replay = await store.inventory.finishManufacturingOrder(
       orderId: order.id,
