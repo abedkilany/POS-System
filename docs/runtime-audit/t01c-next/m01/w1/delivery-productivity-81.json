@@ -21,7 +21,7 @@
         "line": 21
       },
       "source_reference": "lib/features/accounting/accounting_page_subledgers.dart:343-367; lib/features/accounts/account_ledger_widgets.dart:606-650; lib/data/app_store_warehouse_cash_settlement.dart:68-143",
-      "verification_logic": "Creates a credit sale for a named customer, then calls the accounting account-payment action with one explicit allocation to that sale. It requires the resulting receipt to be posted and fully allocated, the linked sale's paid amount and partial-payment status to reflect the allocation, and the customer's remaining ledger balance to match the invoice remainder.",
+      "verification_logic": "The indexed customer subledger action opens showAccountPaymentDialog, whose submit path delegates amount, method and built invoice allocations to store.accounting.settleAccountPayment. This focused test uses the existing phase5 SQLite AppStore fixture and drives that public destination boundary with explicit allocation values, rather than claiming UI interaction. It requires a posted, fully allocated receipt, the linked sale's paid amount and partial-payment status, and the customer's remaining ledger balance to match the invoice remainder.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"

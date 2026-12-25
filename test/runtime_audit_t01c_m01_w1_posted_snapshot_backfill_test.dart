@@ -57,8 +57,52 @@ void main() {
           ),
         ],
       );
+      final saleWithExistingSnapshot = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Backfill Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Backfill Product',
+            quantity: 1,
+            unitPrice: 13,
+          ),
+        ],
+      );
+      final deletedSale = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Backfill Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Backfill Product',
+            quantity: 1,
+            unitPrice: 13,
+          ),
+        ],
+      );
 
       final db = SqliteMigrationManager.database!;
+      final existingSaleSnapshotBefore = await db.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(saleWithExistingSnapshot.id),
+        ],
+      ).getSingle();
+      final existingSaleSnapshot =
+          existingSaleSnapshotBefore.read<String>('posted_snapshot_json');
+      await db.customUpdate(
+        'UPDATE sales SET deleted_at = ?, posted_snapshot_json = ? WHERE id = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>('2026-01-01T00:00:00.000Z'),
+          const Variable<String>(''),
+          Variable<String>(deletedSale.id),
+        ],
+      );
       await db.customUpdate(
         "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
         variables: <Variable<Object>>[Variable<String>(sale.id)],
@@ -106,6 +150,27 @@ void main() {
       expect(line['lineTotal'], 26);
       expect(totals['subtotal'], 26);
       expect(totals['grandTotal'], 26);
+      final saleSkipRows = await db.customSelect(
+        'SELECT id, deleted_at, posted_snapshot_json FROM sales '
+        'WHERE id IN (?, ?) ORDER BY id',
+        variables: <Variable<Object>>[
+          Variable<String>(saleWithExistingSnapshot.id),
+          Variable<String>(deletedSale.id),
+        ],
+      ).get();
+      expect(saleSkipRows, hasLength(2));
+      final existingSaleAfter = saleSkipRows.singleWhere(
+        (row) => row.read<String>('id') == saleWithExistingSnapshot.id,
+      );
+      final deletedSaleAfter = saleSkipRows.singleWhere(
+        (row) => row.read<String>('id') == deletedSale.id,
+      );
+      expect(
+        existingSaleAfter.read<String>('posted_snapshot_json'),
+        existingSaleSnapshot,
+      );
+      expect(deletedSaleAfter.read<String>('deleted_at'), isNotEmpty);
+      expect(deletedSaleAfter.read<String>('posted_snapshot_json'), isEmpty);
 
       final persistedSnapshot = after.read<String>('posted_snapshot_json');
       final retryStore = AppStore();
@@ -147,6 +212,51 @@ void main() {
             quantity: 2,
             unitCost: 5,
           ),
+        ],
+      );
+      final purchaseWithExistingSnapshot = await store.commerce.createPurchase(
+        supplierId: supplierId,
+        supplierName: 'M01 W1 Snapshot Backfill Supplier',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Backfill Product',
+            quantity: 1,
+            unitCost: 5,
+          ),
+        ],
+      );
+      final deletedPurchase = await store.commerce.createPurchase(
+        supplierId: supplierId,
+        supplierName: 'M01 W1 Snapshot Backfill Supplier',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Backfill Product',
+            quantity: 1,
+            unitCost: 5,
+          ),
+        ],
+      );
+      final existingPurchaseSnapshotBefore = await db.customSelect(
+        'SELECT posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(purchaseWithExistingSnapshot.id),
+        ],
+      ).getSingle();
+      final existingPurchaseSnapshot =
+          existingPurchaseSnapshotBefore.read<String>('posted_snapshot_json');
+      await db.customUpdate(
+        'UPDATE purchases SET deleted_at = ?, posted_snapshot_json = ? '
+        'WHERE id = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>('2026-01-01T00:00:00.000Z'),
+          const Variable<String>(''),
+          Variable<String>(deletedPurchase.id),
         ],
       );
       await db.customUpdate(
@@ -196,6 +306,28 @@ void main() {
       expect(purchaseLine['lineTotal'], 10);
       expect(purchaseTotals['subtotal'], 10);
       expect(purchaseTotals['grandTotal'], 10);
+      final purchaseSkipRows = await db.customSelect(
+        'SELECT id, deleted_at, posted_snapshot_json FROM purchases '
+        'WHERE id IN (?, ?) ORDER BY id',
+        variables: <Variable<Object>>[
+          Variable<String>(purchaseWithExistingSnapshot.id),
+          Variable<String>(deletedPurchase.id),
+        ],
+      ).get();
+      expect(purchaseSkipRows, hasLength(2));
+      final existingPurchaseAfter = purchaseSkipRows.singleWhere(
+        (row) => row.read<String>('id') == purchaseWithExistingSnapshot.id,
+      );
+      final deletedPurchaseAfter = purchaseSkipRows.singleWhere(
+        (row) => row.read<String>('id') == deletedPurchase.id,
+      );
+      expect(
+        existingPurchaseAfter.read<String>('posted_snapshot_json'),
+        existingPurchaseSnapshot,
+      );
+      expect(deletedPurchaseAfter.read<String>('deleted_at'), isNotEmpty);
+      expect(deletedPurchaseAfter.read<String>('posted_snapshot_json'),
+          isEmpty);
 
       final persistedPurchaseSnapshot =
           purchaseAfter.read<String>('posted_snapshot_json');

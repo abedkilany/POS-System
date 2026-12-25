@@ -21,7 +21,7 @@
         "line": 22
       },
       "source_reference": "lib/features/sales/sales_page.dart:246; lib/data/app_store_domains_commerce.dart:76-77; lib/data/app_store_core_loading.dart:147-167; lib/data/app_store_startup_migrations.dart:518-553",
-      "verification_logic": "The test posts a credit sale and a received credit purchase, clears only each snapshot field to model legacy rows, then drives both ensureSalesLoaded and ensurePurchasesLoaded, the entry points used by SalesPage and PurchasesPage. It requires both loaded paths to backfill snapshots with matching document, party, item and totals, and verifies each document identity and business status remain consistent.",
+      "verification_logic": "The test posts credit sales and received credit purchases, clears only the target rows' snapshot fields to model legacy data, then drives both ensureSalesLoaded and ensurePurchasesLoaded, the entry points used by SalesPage and PurchasesPage. It requires the active missing-snapshot rows to backfill with matching document, party, item and totals; active rows with an existing snapshot retain identical bytes, and deleted rows with empty snapshots remain empty. Document identities and statuses are also checked.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"
@@ -36,7 +36,7 @@
         "line": 22
       },
       "source_reference": "lib/data/app_store_startup_migrations.dart:518-553",
-      "verification_logic": "Before each load, an independent SQLite SELECT confirms the sales or purchases posted_snapshot_json column is empty. Afterward, direct SQLite SELECTs read the exact rows and decode persisted snapshot JSON, checking document/party identifiers, product line quantities/prices and stored totals.",
+      "verification_logic": "Before each load, independent SQLite SELECTs confirm the target sales and purchases posted_snapshot_json fields are empty and capture populated snapshots on separate rows. Afterward, direct SQLite SELECTs decode the written snapshots and compare existing snapshot bytes while requiring deleted rows remain empty.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"
