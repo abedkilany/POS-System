@@ -605,6 +605,12 @@
       "test_path": "test/runtime_audit_w12_printing_test.dart",
       "selector": "Direct stock row feeds populated PDF artifact while inventory movement state stays unchanged",
       "reason": "The exact SQLite warehouse/product quantity feeds repeated PDF builds, then the same direct query verifies the quantity is unchanged and stock_movement count is stable. Platform dispatch remains unobserved; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-012.physical_reads_writes",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-009 persisted invoice print settings select configured output",
+      "reason": "After selecting the configured print settings, the candidate independently reads the local_key_values profile mirror and asserts exact format, printer, direct-print flag, and copies. Platform output is not claimed; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
