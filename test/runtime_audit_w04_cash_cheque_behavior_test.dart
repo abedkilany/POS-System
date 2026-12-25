@@ -353,7 +353,13 @@ void main() {
       final emptyDetail = await CashShiftReportPdfService.buildShiftPdf(
         session: session, movements: const <CashLedgerTransaction>[], detailed: true,
         profile: StoreProfile.defaults);
+      final emptySummary = await CashShiftReportPdfService.buildShiftPdf(
+        session: session, movements: const <CashLedgerTransaction>[], detailed: false,
+        profile: StoreProfile.defaults);
       expect(emptyDetail.take(4).toList(), <int>[37, 80, 68, 70]);
+      expect(emptyDetail.length, greaterThan(1000));
+      expect(emptySummary.take(4).toList(), <int>[37, 80, 68, 70]);
+      expect(emptySummary.length, greaterThan(1000));
     });
 
     test('cash receipt PDF is produced for the selected ledger transaction', () async {

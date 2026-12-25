@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_branch_head": "b2c4fd0b",
+  "correction_type": "architect_acceptance_reconciliation",
+  "execution": "NOT_RUN",
+  "note": "The delivery-run records retain the status observed when each candidate was authored. Architect review later accepted the following axes statically; no runtime execution is claimed.",
+  "accepted_not_run": [
+    {
+      "requirement_id": "PUR-014.permissions",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: received purchase invoice print stays hidden for view-only role",
+      "source_delivery": "delivery-run-10-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-014.physical_reads_writes",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase PDF retries and overlapping builds leave business rows intact",
+      "source_delivery": "delivery-run-10-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-017.invalid_boundary",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase dialog adds edits and removes draft lines",
+      "source_delivery": "delivery-run-11-2026-12-25.json"
+    },
+    {
+      "requirement_id": "PUR-017.calculation",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase dialog adds edits and removes draft lines",
+      "source_delivery": "delivery-run-12-2026-12-25.json"
+    }
+  ]
+}
