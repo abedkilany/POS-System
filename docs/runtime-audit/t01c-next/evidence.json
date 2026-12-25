@@ -47168,6 +47168,21 @@
       "line": 13,
       "end_line": 40,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "c266c89e6d9b3eb8a797a706d4ba4bc529a7abf3",
+      "requirement_id": "AUX-023.permissions",
+      "witness_ref": "c266c89e6d9b3eb8a797a706d4ba4bc529a7abf3",
+      "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+      "selector": "M03 subscriber password reset rejects a missing admin token before HTTP",
+      "reason": "The witness calls the actual createAdminPasswordReset service boundary used by the admin subscriber action with a whitespace-only admin token. It checks the exact failed result/message and zero HTTP requests. Static review of AccountAuthService confirms the guard returns before constructing or sending the password-reset POST. This certifies the missing-admin-session denial for this permission axis; it does not claim UI authorization behavior or successful reset. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 7,
+      "end_line": 42,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80589,6 +80604,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 40,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-023.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness calls the actual createAdminPasswordReset service boundary used by the admin subscriber action with a whitespace-only admin token. It checks the exact failed result/message and zero HTTP requests. Static review of AccountAuthService confirms the guard returns before constructing or sending the password-reset POST. This certifies the missing-admin-session denial for this permission axis; it does not claim UI authorization behavior or successful reset. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c266c89e6d9b3eb8a797a706d4ba4bc529a7abf3",
+        "requirement_id": "AUX-023.permissions",
+        "witness_ref": "c266c89e6d9b3eb8a797a706d4ba4bc529a7abf3",
+        "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+        "selector": "M03 subscriber password reset rejects a missing admin token before HTTP",
+        "reason": "The witness calls the actual createAdminPasswordReset service boundary used by the admin subscriber action with a whitespace-only admin token. It checks the exact failed result/message and zero HTTP requests. Static review of AccountAuthService confirms the guard returns before constructing or sending the password-reset POST. This certifies the missing-admin-session denial for this permission axis; it does not claim UI authorization behavior or successful reset. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 7,
+        "end_line": 42,
         "execution": "NOT_RUN"
       }
     }
