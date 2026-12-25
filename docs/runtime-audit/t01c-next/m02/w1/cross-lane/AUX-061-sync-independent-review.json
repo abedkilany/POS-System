@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "AUX-061.sync",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_startup_migrations.dart:55-70",
+    "lib/core/services/local_database_service_impl_03.dart:108-117",
+    "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart:45-119"
+  ],
+  "review": "The startup candidate seeds client identity with incomplete Direct bootstrap and a remembered session, reopens the same SQLite database, then initializes twice. Each pass asserts active_user_v1 and remember_login_v1 are cleared in memory and directly in settings, the existing owner row remains, and sync_events/pending_sync_changes counts are unchanged from before startup. Source branch writes only the two session scalars, then resumes startup; it does not call _recordSyncChange, a sync queue writer, UnifiedSyncFactory, or a peer receiver.",
+  "technical_limit": "This is direct evidence for the tested local session invalidation and unchanged event/pending counts, not an expected sync contract. The test does not inspect a serialized payload, sync_queue row, receiving Host/device state, or ACK, and source provides no receiving path for these two local scalar changes. There is no remote result or peer seam at this startup branch. The owner must specify whether startup session invalidation is local-only or should synchronize before either absence or presence of events can satisfy the indexed axis. The candidate remains unexecuted.",
+  "recommendation": "Retain MISSING / NOT_RUN pending the sync contract. If local-only is intended, reconcile that contract explicitly before accepting no-event behavior; if synchronization is required, the source needs a defined event/section and receiving state/ACK outcome."
+}
