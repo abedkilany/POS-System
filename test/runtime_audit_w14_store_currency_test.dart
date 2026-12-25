@@ -771,11 +771,15 @@ void main() {
               values['deviceToken'] == 'audit-w14-token-b');
 
       expect(isOneCompleteWriterTuple(identity.toJson()), isTrue);
-      final persistedJson = LocalDatabaseService.getString('app_identity_v1');
-      expect(persistedJson, isNotNull);
+      final persistedRow = await SqliteMigrationManager.database!
+          .customSelect(
+            "SELECT value FROM local_key_values "
+            "WHERE key = 'app_identity_v1'",
+          )
+          .getSingle();
       expect(
         isOneCompleteWriterTuple(
-          jsonDecode(persistedJson!) as Map<String, dynamic>,
+          jsonDecode(persistedRow.read<String>('value')) as Map<String, dynamic>,
         ),
         isTrue,
         reason: 'the durable identity must match one complete concurrent writer',

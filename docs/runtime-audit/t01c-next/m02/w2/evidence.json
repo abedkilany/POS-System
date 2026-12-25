@@ -232,7 +232,7 @@
       "requirement_id": "SET-001.concurrency",
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "AUD-T01C-W14-SET-001-C-01 concurrent setup identities persist one complete identity",
-      "reason": "Overlaps two setup identity writes, reloads the runtime identity, and independently reads app_identity_v1 through LocalDatabaseService. Both the reloaded model and raw persisted JSON must match one complete store/branch/token tuple from writer A or writer B; a mixed tuple fails. Candidate execution remains NOT_RUN."
+      "reason": "Overlaps two setup identity writes, reloads the runtime identity, and independently queries app_identity_v1 from SQLite local_key_values. Both the reloaded model and queried JSON must match one complete store/branch/token tuple from writer A or writer B; a mixed tuple fails. Candidate execution remains NOT_RUN."
     }
   ]
 }
