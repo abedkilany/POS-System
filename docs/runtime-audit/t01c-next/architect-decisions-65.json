@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-016.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "6be17990a865b50ae1500cb3735f0a6533c1f41c",
+      "witness_revision": "6be17990a865b50ae1500cb3735f0a6533c1f41c",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 220,
+      "end_line": 370,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The actual Expense Type editor submits an empty name, expects required-field validation, and compares the SQLite type-master setting before and after the rejected save. It then continues with the valid type flow. This proves the invalid boundary leaves the durable type catalog unchanged. Execution remains NOT_RUN."
+    }
+  ]
+}
