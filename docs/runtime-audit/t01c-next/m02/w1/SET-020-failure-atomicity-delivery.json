@@ -1,0 +1,17 @@
+{
+  "lane": "M02-W1",
+  "requirement": "SET-020.failure_atomicity",
+  "status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "candidate": "test/runtime_audit_w14_store_currency_test.dart",
+  "selector": "AUD-T01C-W14-SET-020-FA-01 injected store-profile persistence failure leaves profile unchanged",
+  "source_refs": [
+    "lib/features/settings/settings_page_organization_actions.dart:92-100",
+    "lib/features/settings/settings_page_organization_actions.dart:461-469",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "test/runtime_audit_w14_store_currency_test.dart:856-909"
+  ],
+  "witness": "The existing test injects failure at the store_profile_v5 settings write while attempting a profile update whose branches field contains a new branch. It checks the in-memory profile fields, including branches, and absence of a store_profile sync event, then reloads from persistence and checks the prior profile name.",
+  "disposition": "This is an existing shared-profile write-path witness relevant to branch creation. It remains PARTIAL: the test calls updateStoreProfile directly instead of driving the organization-branch dialog route, and its post-reload assertion checks the profile name but not the durable branches collection. No broader durable/cross-module credit is claimed.",
+  "verification": "Static source review only; candidate was not executed."
+}
