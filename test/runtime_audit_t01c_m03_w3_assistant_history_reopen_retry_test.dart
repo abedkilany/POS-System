@@ -41,6 +41,46 @@ Future<void> _openSavedConversation(
 
 void main() {
   testWidgets(
+    'M03 repeated pending-turn retry reuses the saved exchange identity',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      final history = AssistantChatHistoryStore();
+      final pending = await history.beginExchange(
+        fixture.store,
+        userContent: 'M03 retry identity question',
+      );
+      await history.failExchange(
+        fixture.store,
+        exchangeId: pending.exchangeId,
+        friendlyMessage: 'M03 prior attempt failed',
+      );
+
+      final firstRetry = await history.retryExchange(
+        fixture.store,
+        exchangeId: pending.exchangeId,
+      );
+      final replayedRetry = await history.retryExchange(
+        fixture.store,
+        exchangeId: pending.exchangeId,
+      );
+
+      expect(firstRetry?.exchangeId, pending.exchangeId);
+      expect(replayedRetry?.exchangeId, pending.exchangeId);
+      final turns = await fixture.database.customSelect(
+        'SELECT id, assistant_content, assistant_status '
+        'FROM assistant_chat_turns WHERE conversation_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(pending.conversationId),
+        ],
+      ).get();
+      expect(turns, hasLength(1));
+      expect(turns.single.read<String>('id'), pending.exchangeId);
+      expect(turns.single.read<String>('assistant_content'), isEmpty);
+      expect(turns.single.read<String>('assistant_status'), 'pending');
+    },
+  );
+
+  testWidgets(
     'M03 reopening the same saved assistant conversation does not duplicate history',
     (tester) async {
       m03UseWideView(tester);
