@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/models/product.dart';
@@ -46,6 +47,40 @@ void main() {
         (jsonDecode(stored.read<String>('value')) as List).cast<Map>();
     expect(durableProducts.any((row) => row['id'] == expiredId), isTrue,
         reason: 'Cleanup writes sync state only; the business key remains stale.');
+  });
+
+  test('AUX-004 cleanup state is reconstructed from durable tombstones', () async {
+    final directory = Directory.systemTemp.createTempSync(
+      'm03-w2-cleanup-restart-',
+    );
+    final databaseFile = File('${directory.path}/cleanup.sqlite');
+    var fixture = await M03Fixture.open(file: databaseFile);
+    addTearDown(() async {
+      await fixture.close();
+      directory.deleteSync(recursive: true);
+    });
+    const expiredId = 'm03-reopened-expired-tombstone';
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: expiredId,
+        name: expiredId,
+        code: expiredId,
+        price: 12,
+        cost: 5,
+        stock: 0,
+        category: 'M03',
+        deletedAt: DateTime.now().subtract(const Duration(days: 31)),
+      ),
+    );
+    await fixture.store.sync.markAllChangesSynced();
+    expect(await fixture.store.sync.cleanupSoftDeletedRecords(), 1);
+    expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
+        isNot(contains(expiredId)));
+
+    await fixture.close();
+    fixture = await M03Fixture.open(file: databaseFile);
+    expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
+        contains(expiredId));
   });
 
   test('AUX-004 cleanup honors the retention cutoff on both sides', () async {
