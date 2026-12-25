@@ -48758,6 +48758,36 @@
       "line": 13,
       "end_line": 58,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "b0e6481a941f48f528c390496584002639111964",
+      "requirement_id": "AUX-012.concurrency",
+      "witness_ref": "b0e6481a941f48f528c390496584002639111964",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_concurrency_test.dart",
+      "selector": "overlapping local automatic backups reject the second writer",
+      "reason": "The witness starts one real local automatic archive and immediately attempts a second overlapping createBackupNow call. It verifies the second call is rejected by the running-state guard and the first call produces exactly one artifact. It certifies the service-level overlap boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 42,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5f7930dca5bd13e5954f8369bff70fee9371f60e",
+      "requirement_id": "AUX-050.calculation",
+      "witness_ref": "5f7930dca5bd13e5954f8369bff70fee9371f60e",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_excel_calculation_test.dart",
+      "selector": "AUX-050 Excel preserves a fixture-derived sales total",
+      "reason": "The witness creates a real two-unit sale at USD 12, runs the assistant sales_summary tool for today, independently verifies one invoice and USD 24 gross, exports that report to XLSX, then reads worksheet XML and verifies the calculated 24 is present. It certifies the calculation through assistant report and spreadsheet export; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 117,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84136,6 +84166,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 58,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-012.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness starts one real local automatic archive and immediately attempts a second overlapping createBackupNow call. It verifies the second call is rejected by the running-state guard and the first call produces exactly one artifact. It certifies the service-level overlap boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "b0e6481a941f48f528c390496584002639111964",
+        "requirement_id": "AUX-012.concurrency",
+        "witness_ref": "b0e6481a941f48f528c390496584002639111964",
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_concurrency_test.dart",
+        "selector": "overlapping local automatic backups reject the second writer",
+        "reason": "The witness starts one real local automatic archive and immediately attempts a second overlapping createBackupNow call. It verifies the second call is rejected by the running-state guard and the first call produces exactly one artifact. It certifies the service-level overlap boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 42,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-050.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates a real two-unit sale at USD 12, runs the assistant sales_summary tool for today, independently verifies one invoice and USD 24 gross, exports that report to XLSX, then reads worksheet XML and verifies the calculated 24 is present. It certifies the calculation through assistant report and spreadsheet export; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5f7930dca5bd13e5954f8369bff70fee9371f60e",
+        "requirement_id": "AUX-050.calculation",
+        "witness_ref": "5f7930dca5bd13e5954f8369bff70fee9371f60e",
+        "test_path": "test/runtime_audit_t01c_m03_w2_assistant_excel_calculation_test.dart",
+        "selector": "AUX-050 Excel preserves a fixture-derived sales total",
+        "reason": "The witness creates a real two-unit sale at USD 12, runs the assistant sales_summary tool for today, independently verifies one invoice and USD 24 gross, exports that report to XLSX, then reads worksheet XML and verifies the calculated 24 is present. It certifies the calculation through assistant report and spreadsheet export; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 117,
         "execution": "NOT_RUN"
       }
     }

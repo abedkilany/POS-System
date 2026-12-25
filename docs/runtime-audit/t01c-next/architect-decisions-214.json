@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-050.calculation",
+      "manager": "M03",
+      "manager_head": "5f7930dca5bd13e5954f8369bff70fee9371f60e",
+      "witness_revision": "5f7930dca5bd13e5954f8369bff70fee9371f60e",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_excel_calculation_test.dart",
+      "line": 36,
+      "end_line": 117,
+      "selector": "AUX-050 Excel preserves a fixture-derived sales total",
+      "reason": "The witness creates a real two-unit sale at USD 12, runs the assistant sales_summary tool for today, independently verifies one invoice and USD 24 gross, exports that report to XLSX, then reads worksheet XML and verifies the calculated 24 is present. It certifies the calculation through assistant report and spreadsheet export; execution remains NOT_RUN."
+    }
+  ]
+}

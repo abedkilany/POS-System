@@ -184,3 +184,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current totals: 2,236 accepted, 682 partial, 466 missing, 44 blocked globally (1,192 open). M03 has 336 accepted and 300 open (215 missing, 74 partial, 11 blocked).
 - W1 is producing automatic-backup/recovery and LAN-revocation cases; W2 is working direct pairing, backup merge and SYS-027 save cases; W3 is working monitoring and AUX-075 remaining axes. All are still on their isolated M03 branches.
 - Latest fetched branch heads are recorded below. No test, analyzer, build, app, or CI was run; execution remains NOT_RUN.
+
+## Active production checkpoint 18
+
+- Decision `architect-decisions-213.json` accepts AUX-012 overlapping backup write rejection; `214.json` accepts the assistant sales-summary-to-XLSX calculation witness.
+- Current ledger: 2,238 accepted and 1,190 open globally. M03 has 334 accepted and 302 open. Tests remain `NOT_RUN`.
+- W1 added AUX-012 concurrency and continues on unique keys; W2 added AUX-050 calculation and is continuing; W3 is producing further Sync Monitoring or distinct M03 witnesses. Current remote heads follow.
+- Status-specific failure splits already recorded remain PARTIAL, including backup preference writes, local reset state, LAN revocation/reset, and sync queue persistence. No prohibited execution was performed.
