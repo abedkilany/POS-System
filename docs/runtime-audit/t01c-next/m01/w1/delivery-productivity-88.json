@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "af99f55f78515bc8736255cb8cdeb393f57d6d68",
+  "scope": "M01-W1 AUX-029 startup recovery normal, storage and sync observations",
+  "bundle_summary": {
+    "keys": 3,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 3,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/app_split_01.dart:125-137; lib/data/app_store_persistence_sync_core_outbox.dart:184-193; test/cash_phase8_integration_contract_test.dart:231-304",
+      "verification_logic": "The witness seeds an accounting synchronization cursor and a cash-location row committed after that cursor, initializes a fresh AppStore and invokes recoverPhase8AccountingSyncAfterStartup. It requires one accounting delta containing the expected drawer and a pending queue item.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-029.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/data/app_store_persistence_sync_core_outbox.dart:196-232; test/cash_phase8_integration_contract_test.dart:241-303",
+      "verification_logic": "The test seeds the SQLite cash_locations source row and a persisted cursor setting, then independently inspects the emitted collection payload and reads back the advanced cursor setting after recovery. It proves a source-storage read and a durable cursor write; the queue item is inspected as a separate application-visible sync artifact.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-029.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/app_split_01.dart:125-137; lib/data/app_store_persistence_sync_core_outbox.dart:184-232; test/cash_phase8_integration_contract_test.dart:284-303",
+      "verification_logic": "The exact recovery operation must produce one cash_accounting_delta change, include the post-cursor drawer in its collections payload, and leave a pending queue item. The test also verifies the durable cursor advances only after capture.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
