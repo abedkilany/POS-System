@@ -383,5 +383,12 @@
     "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
     "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
     "reason": "The owner supplier save updates the supplier through CommerceDomainPort; the Direct-mode fixture publishes diagnostic lines to SyncDiagnosticsLog, which the trace dialog consumes and clipboard copies. The test asserts the receiving trace and copied artifact for create/edit and that local transport does not open a trace; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-030.permissions",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+    "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+    "reason": "The same owner-path witness exercises the authorized Direct save and trace path, then removes supplier-management permission and asserts the add-supplier FilledButton has no action, save-call count stays unchanged, and no clipboard artifact is produced. The production SuppliersPage gates the add action on canManageSuppliers; this checks the denied outcome against that exact gate. Execution remains NOT_RUN."
   }
 ]

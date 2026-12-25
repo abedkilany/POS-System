@@ -15,6 +15,7 @@ class _SupplierTraceSession extends ChangeNotifier
   final saveCalls = <Supplier>[];
   final _suppliers = <String, Supplier>{};
   String transport = 'direct';
+  bool canManage = true;
 
   @override
   AppRuntimeDomainPort get runtime => this;
@@ -27,7 +28,7 @@ class _SupplierTraceSession extends ChangeNotifier
   @override
   bool get canViewSuppliers => true;
   @override
-  bool get canManageSuppliers => true;
+  bool get canManageSuppliers => canManage;
   @override
   bool hasAnyPermission(Iterable<String> permissions) => false;
   @override
@@ -169,6 +170,16 @@ void main() {
       expect(session.saveCalls, hasLength(3));
       expect(session.saveCalls.last.id, session.saveCalls.first.id);
       expect(session.suppliers.single.name, 'M01 local edit');
+      expect(clipboard, hasLength(2));
+
+      session.canManage = false;
+      session.notifyListeners();
+      await tester.pumpAndSettle();
+      final addSupplier = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, tr.text('add_supplier')),
+      );
+      expect(addSupplier.onPressed, isNull);
+      expect(session.saveCalls, hasLength(3));
       expect(clipboard, hasLength(2));
     },
   );
