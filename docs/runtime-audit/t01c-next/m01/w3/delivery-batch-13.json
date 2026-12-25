@@ -21,7 +21,7 @@
         "line": 50
       },
       "source_reference": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart#L50",
-      "verification_logic": "Seed a cash location and open drawer, then verify an accounting reader can reach the cash monitoring report section while a user without accounting access receives the no-access state.",
+      "verification_logic": "Mount AccountingPage as a user without accounting.view and observe the denied state. Unmount, switch to an accounting reader, remount, open the Accounting administration tab, expand the cash monitoring report section, and verify the seeded 45.00 cash location appears there.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
       "execution": "NOT_RUN"
@@ -36,7 +36,7 @@
         "line": 51
       },
       "source_reference": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart#L51",
-      "verification_logic": "Seed an open cash drawer and verify the accounting reader can view the open cash drawers report section while a user without accounting access cannot view the accounting report page.",
+      "verification_logic": "Mount AccountingPage as a user without accounting.view and observe the denied state. Unmount, switch to an accounting reader, remount, open Accounting administration, expand the open cash drawers report section, and verify the seeded active drawer appears there.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
       "execution": "NOT_RUN"

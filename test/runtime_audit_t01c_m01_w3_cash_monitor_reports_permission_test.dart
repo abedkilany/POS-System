@@ -83,7 +83,17 @@ void main() {
         deviceId: store.sync.deviceId,
       );
 
-      await _setActor(store, canViewAccounting: true);
+      await _setActor(store, canViewAccounting: false);
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final deniedTr = AppLocalizations.of(
+        tester.element(find.byType(AccountingPage)),
+      );
+      expect(find.text(deniedTr.text('no_access_accounting_data')), findsOneWidget);
+      expect(find.text(deniedTr.text('cash_monitoring')), findsNothing);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(() => _setActor(store, canViewAccounting: true));
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       await tester.tap(find.text('Accounting operations'));
@@ -94,14 +104,39 @@ void main() {
       final tr = AppLocalizations.of(
         tester.element(find.byType(AccountingPage)),
       );
-      expect(find.text(tr.text('cash_monitoring')), findsOneWidget);
-      expect(find.text(tr.text('open_cash_drawers_report')), findsOneWidget);
-      expect(find.text('M01 W3 report permission drawer'), findsWidgets);
-
-      await tester.runAsync(() => _setActor(store, canViewAccounting: false));
+      final monitorHeading = find.text(tr.text('cash_monitoring'));
+      expect(monitorHeading, findsOneWidget);
+      final monitorSection = find.ancestor(
+        of: monitorHeading,
+        matching: find.byType(ExpansionTile),
+      );
+      await tester.ensureVisible(monitorHeading);
+      await tester.tap(monitorHeading);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      expect(find.text(tr.text('no_access_accounting_data')), findsOneWidget);
-      expect(find.text(tr.text('open_cash_drawers_report')), findsNothing);
+      expect(
+        find.descendant(
+          of: monitorSection,
+          matching: find.text('M01 W3 report permission drawer'),
+        ),
+        findsOneWidget,
+      );
+
+      final drawersHeading = find.text(tr.text('open_cash_drawers_report'));
+      expect(drawersHeading, findsOneWidget);
+      final drawersSection = find.ancestor(
+        of: drawersHeading,
+        matching: find.byType(ExpansionTile),
+      );
+      await tester.ensureVisible(drawersHeading);
+      await tester.tap(drawersHeading);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(
+        find.descendant(
+          of: drawersSection,
+          matching: find.text('M01 W3 report permission drawer'),
+        ),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );
