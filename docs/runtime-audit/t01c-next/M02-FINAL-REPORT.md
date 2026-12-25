@@ -212,3 +212,10 @@ W1's BAR-004 concurrency review found that product, unit and quick-purchase gene
 W2 mapped `PRD-024.failure_atomicity`: a failed compatibility-mirror insert may leave the primary settings value updated while the mirror and LocalDatabaseService cache remain old; this is source-derived, not behaviorally demonstrated, and stays PARTIAL/NOT_RUN. W1 strengthened `PRD-016.failure_atomicity` with a direct durable override-row read after injected write failure; it remains PARTIAL/NOT_RUN. These two worker commits are local and unpushed because GitHub authentication is unavailable (`GH_TOKEN` invalid).
 
 Current counts remain M02 436 accepted / 208 open (141 partial, 49 missing, 18 blocked); repository 2,231 accepted / 1,197 open. Local worker heads: W1 `c7e2ac3c3c41747a9e967e74d57c17cc100a24a7` (unpublished), W2 `bef678504ab8326a4cb681614931b0424f2127ce` (unpublished), W3 last known `d944c6802977501620b7ff19cf3664c2db1fbcec`. Architect local HEAD is `56fdcc18a4280aa64518e37cb2a61c2a13bfe8b4`; last confirmed published architect HEAD is `f0bc9eb`. Worker model/effort requests remain `gpt-6-luna` / `high`; no independent runtime receipts are available.
+
+
+## M02 continuation — 2026-12-25 18:44 UTC
+
+W1 strengthened `INV-001.failure_atomicity` and `INV-011.failure_atomicity` with direct `pending_sync_changes` reads after injected write failures. Both remain PARTIAL/NOT_RUN because the candidates show failure-split state, not a supported atomicity/recovery outcome. W2 documented `SET-015.retry_idempotency`: repeated identical negative-cash profile updates append two durable update events, so it remains MISSING/NOT_RUN with no replay identity. These worker commits are local, not pushed, while GitHub credentials remain invalid.
+
+Counts remain M02 436 accepted / 208 open and repository 2,231 accepted / 1,197 open. Local worker heads: W1 `fad9ed00ff27b752205b8b4b99f613bd434e66b8`, W2 `b461f0b2e5092b4e781df94b925cd6e5b241e625`, W3 `d944c6802977501620b7ff19cf3664c2db1fbcec`. Architect local HEAD: `2c185fc`; last confirmed remote HEAD remains `f0bc9eb`.
