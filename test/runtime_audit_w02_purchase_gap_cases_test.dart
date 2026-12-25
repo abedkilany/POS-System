@@ -429,6 +429,9 @@ void main() {
       ),
     );
     final source = await _draft(store);
+    expect(source.items.single.quantity, 2);
+    expect(source.items.single.unitCost, 6);
+    expect(source.subtotal, 12);
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -465,11 +468,23 @@ void main() {
     expect(duplicate.warehouseId, source.warehouseId);
     expect(duplicate.items.single.productId, source.items.single.productId);
     expect(duplicate.items.single.quantity, source.items.single.quantity);
-    expect(duplicate.subtotal, source.subtotal);
+    expect(duplicate.items.single.unitCost, 6);
+    expect(duplicate.subtotal, 12);
     expect(await _rowCount('purchases', '1 = 1', const []), 2);
     expect(
       await _rowCount('purchase_items', 'purchase_id = ?', <Object>[duplicate.id]),
       1,
+    );
+    final persistedLine = await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(duplicate.id)],
+    ).getSingle();
+    expect(persistedLine.read<double>('quantity'), 2);
+    expect(persistedLine.read<double>('unit_cost'), 6);
+    expect(
+      persistedLine.read<double>('quantity') *
+          persistedLine.read<double>('unit_cost'),
+      12,
     );
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
