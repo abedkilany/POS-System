@@ -891,10 +891,10 @@ void main() {
         BEGIN SELECT RAISE(ABORT, 'W14 injected store profile failure'); END;
       ''');
       final before = store.runtime.profile;
-      final persistedBefore = await db.customSelect(
+      final durableBefore = await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle();
-      final persistedProfileBefore = persistedBefore.read<String>('value');
+      final persistedProfileBefore = durableBefore.read<String>('value');
 
       await expectLater(
         store.runtime.updateStoreProfile(before.copyWith(
@@ -941,6 +941,13 @@ void main() {
       expect(persistedAfterFailure.read<String>('value'), persistedProfileBefore);
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.name, before.name);
+      final durableAfter = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      expect(
+        durableAfter.read<String>('value'),
+        durableBefore.read<String>('value'),
+      );
     },
   );
 
