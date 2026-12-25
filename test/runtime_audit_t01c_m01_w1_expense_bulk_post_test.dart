@@ -167,6 +167,73 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(drawerId)],
       ).getSingle();
       expect(balanceAfterRejectedBatch.read<double>('current_balance'), 80);
+
+      final failedBatch = <Expense>[
+        Expense(
+          id: 'm01-w1-bulk-expense-failure-first',
+          title: 'M01 W1 first failed bulk expense',
+          category: 'Office',
+          amount: 6,
+          date: DateTime.utc(2026, 6, 15),
+          notes: 'M01 W1 failure atomicity',
+          status: 'Draft',
+        ),
+        Expense(
+          id: 'm01-w1-bulk-expense-failure-second',
+          title: 'M01 W1 second failed bulk expense',
+          category: 'Office',
+          amount: 8,
+          date: DateTime.utc(2026, 6, 15),
+          notes: 'M01 W1 failure atomicity',
+          status: 'Draft',
+        ),
+      ];
+      await db.customStatement('''
+        CREATE TEMP TRIGGER m01_w1_fail_second_bulk_expense
+        BEFORE INSERT ON journal_entries
+        WHEN NEW.reference_id = 'm01-w1-bulk-expense-failure-second'
+        BEGIN SELECT RAISE(ABORT, 'injected second bulk expense failure'); END
+      ''');
+      try {
+        await expectLater(
+          store.commerce.createAndPostExpensesBulk(failedBatch),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS m01_w1_fail_second_bulk_expense',
+        );
+      }
+      for (final expense in failedBatch) {
+        expect(
+          store.commerce.expenses.any((item) => item.id == expense.id),
+          isFalse,
+        );
+        final persisted = await db.customSelect(
+          'SELECT COUNT(*) AS row_count FROM expenses WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(expense.id)],
+        ).getSingle();
+        expect(persisted.read<int>('row_count'), 0);
+        final journalCount = await db.customSelect(
+          "SELECT COUNT(*) AS row_count FROM journal_entries "
+          "WHERE reference_type = 'expense' AND reference_id = ?",
+          variables: <Variable<Object>>[Variable<String>(expense.id)],
+        ).getSingle();
+        expect(journalCount.read<int>('row_count'), 0);
+        final operationCount = await db.customSelect(
+          'SELECT COUNT(*) AS row_count FROM cash_operations '
+          'WHERE idempotency_key = ?',
+          variables: <Variable<Object>>[
+            Variable<String>('expense:${expense.id}'),
+          ],
+        ).getSingle();
+        expect(operationCount.read<int>('row_count'), 0);
+      }
+      final balanceAfterFailedBatch = await db.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(drawerId)],
+      ).getSingle();
+      expect(balanceAfterFailedBatch.read<double>('current_balance'), 80);
     },
   );
 }
