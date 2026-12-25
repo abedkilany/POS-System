@@ -1,0 +1,40 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "1a23844d528838fa068273cf3e91a57c2129caa5",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "AUX-014.permissions",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_recovery_verify_permissions_test.dart",
+    "selector": "M03 maintenance view-only actor cannot verify the latest backup",
+    "test_line": 13,
+    "assertions": [
+      38,
+      39,
+      40,
+      51,
+      52,
+      53,
+      55,
+      57,
+      73,
+      82
+    ],
+    "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart#L62-L99; lib/features/maintenance/maintenance_page_split_02.dart#L764-L772; lib/features/maintenance/disaster_recovery_service_io.dart#L118-L143",
+    "rationale": "A maintenance.view-only session without maintenance.manage or backup.export sees the real verify_latest_backup control disabled. A restricted tap leaves the result dialog absent; independent SQLite reads preserve the prior verification timestamp/path and show no recovery verification audit for the store. The control is the exact indexed operation route.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-012.concurrency",
+      "reason": "Two direct calls to the menu callback would bypass the PopupMenu route lifecycle. The current UI closes the menu after the selected action, so a direct double-callback test would not establish a supported user-driven overlap. No separate service concurrency seam is exposed for selected-row deletion."
+    },
+    {
+      "requirement_id": "SYS-008.retry_idempotency",
+      "reason": "Factory reset clears business/session state and rotates device identity; the workflow has no stable request identity or retry contract. A repeated reset cannot be meaningfully asserted as replaying the same intent from the current source contract."
+    }
+  ]
+}
