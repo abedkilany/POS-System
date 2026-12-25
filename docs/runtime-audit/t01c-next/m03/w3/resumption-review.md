@@ -63,7 +63,16 @@ Architect subsequently accepted the `AUX-039.permissions` Diagnostics route witn
 
 ## Next W3 candidate
 
-- `SYS-039.permissions`: a new DatabasePage test unlocks the view, switches to a database-view-only actor, attempts selected-key deletion, and checks that no confirmation opens and the exact `local_key_values` row remains unchanged. Source review confirms `_confirmDeleteKey` returns before the destructive dialog unless `canManageDatabase` is true. The candidate remains `NOT_RUN`.
+- `SYS-039.permissions`: a new DatabasePage test unlocks the view, switches to a database-view-only actor, attempts selected-key deletion, and checks that no confirmation opens and the exact `local_key_values` row remains unchanged. Source review at `database_page_methods_03.dart#L256-L260` confirms `_confirmDeleteKey` returns before the destructive dialog unless `canManageDatabase` is true. The architect accepted this candidate; execution remains `NOT_RUN`.
+
+## Follow-up route scan (architect-resume `1a23844d528838fa068273cf3e91a57c2129caa5`)
+
+- `SYS-034.invalid_boundary` was inspected at `database_page.dart#L77-L103` and `database_page_methods_01.dart#L269-L278`. An unmatched table-search query only filters sidebar keys; it does not define or produce an empty data-view outcome for the still-selected table. A test asserting empty rows would therefore overstate the source contract.
+- `SYS-034.permissions` was inspected at `database_page.dart#L69-L75` and `database_page_methods_01.dart#L543-L591`. `databaseView` gates route access, while mutation menu items require `canManageDatabase`; however, the page also has a database unlock flow. The reviewed existing read-only SQL test proves a different operation. No exact table-browse witness was added without settling the unlock actor path and visible row contract.
+- `AUX-046.retry_idempotency` was rejected as a safe new candidate after reviewing `_loadSavedConversation` and `AssistantChatHistoryStore.loadConversation` (`assistant_chat_page_split_02.dart#L128-L189`, `assistant_chat_history_store.dart#L96-L124`). Opening a saved conversation executes an UPDATE that converts pending turns to interrupted and changes their timestamps. Reopening can therefore have a durable effect, and a completed-conversation-only replay would not establish the broader indexed retry contract.
+- `SYS-043.permissions` was inspected at `sync_monitoring_section_split_01.dart#L663-L690`. The clear-trace button has no actor permission check in the indexed widget callback; the exact allowed/restricted actor contract is not defined by this source slice, so no denial assertion was inferred.
+
+These routes remain open. No test or central ledger status was changed in this scan.
 
 ## Resume point
 
