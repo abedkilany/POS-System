@@ -63,4 +63,89 @@ void main() {
     expect((cache['summary'] as Map)['todaySalesTotal'], 20);
     expect((cache['summary'] as Map)['todayInvoiceCount'], 1);
   });
+
+  // AUD-T01C-M01-W3-AUX079-FAILURE-ATOMICITY
+  test('failed dashboard cache refresh preserves the prior snapshot and sales',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    const productId = 'm01-w3-aux079-atomic-product';
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: productId,
+        code: 'M01-W3-AUX079-ATOMIC',
+        name: 'M01 W3 atomic dashboard product',
+        stock: 5,
+        price: 20,
+        cost: 8,
+      ),
+    );
+    final firstSale = await store.commerce.createSale(
+      customerName: 'M01 W3 atomic dashboard customer',
+      paymentMethod: 'Cash',
+      paymentStatus: 'paid',
+      items: const <SaleItem>[
+        SaleItem(
+          productId: productId,
+          productName: 'M01 W3 atomic dashboard product',
+          unitPrice: 20,
+          quantity: 1,
+        ),
+      ],
+    );
+    const dashboard = DashboardSnapshotService();
+    await dashboard.buildState(store, now: firstSale.date);
+
+    final db = SqliteMigrationManager.database!;
+    final beforeCache = await db.customSelect(
+      "SELECT value FROM settings "
+      "WHERE key = 'dashboard_snapshot_summary_v2'",
+    ).getSingle();
+    final beforeCacheValue = beforeCache.read<String>('value');
+    final secondSale = await store.commerce.createSale(
+      customerName: 'M01 W3 atomic dashboard customer',
+      paymentMethod: 'Cash',
+      paymentStatus: 'paid',
+      items: const <SaleItem>[
+        SaleItem(
+          productId: productId,
+          productName: 'M01 W3 atomic dashboard product',
+          unitPrice: 20,
+          quantity: 1,
+        ),
+      ],
+    );
+    await db.customStatement('''
+      CREATE TRIGGER m01_w3_reject_dashboard_cache_update
+      BEFORE INSERT ON settings
+      WHEN NEW.key = 'dashboard_snapshot_summary_v2'
+      BEGIN
+        SELECT RAISE(ABORT, 'M01 W3 injected dashboard cache failure');
+      END
+    ''');
+
+    await expectLater(
+      dashboard.buildState(store, now: secondSale.date),
+      throwsA(
+        predicate<Object>(
+          (error) =>
+              error.toString().contains('M01 W3 injected dashboard cache failure'),
+        ),
+      ),
+    );
+
+    final persistedSales = await db.customSelect(
+      "SELECT COUNT(*) AS count, COALESCE(SUM(total), 0) AS total FROM sales "
+      "WHERE customer_name = 'M01 W3 atomic dashboard customer' "
+      "AND deleted_at = ''",
+    ).getSingle();
+    expect(persistedSales.read<int>('count'), 2);
+    expect(persistedSales.read<double>('total'), 40);
+    final afterCache = await db.customSelect(
+      "SELECT value FROM settings "
+      "WHERE key = 'dashboard_snapshot_summary_v2'",
+    ).getSingle();
+    expect(afterCache.read<String>('value'), beforeCacheValue);
+    final savedPriorCache = jsonDecode(beforeCacheValue) as Map;
+    expect((savedPriorCache['summary'] as Map)['todaySalesTotal'], 20);
+  });
 }

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "b5e24a42",
+  "scope": "AUX-079 dashboard snapshot cache write failure atomicity",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-079.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_dashboard_snapshot_test.dart",
+        "selector": "AUD-T01C-M01-W3-AUX079-FAILURE-ATOMICITY",
+        "line": 67
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_dashboard_snapshot_test.dart#L67",
+      "verification_logic": "Persist a baseline dashboard cache, post a second sale, inject an aborting trigger on replacement of the dashboard cache row, assert the refresh surfaces the failure, and independently read both paid sale rows and the unchanged prior cache value.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
