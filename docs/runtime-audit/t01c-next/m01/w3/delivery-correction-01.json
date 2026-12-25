@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "reconciled_against_commit": "dd7b6d89",
+  "execution": "NOT_RUN",
+  "note": "These prior worker candidates were accepted in the refreshed architect ledger and are removed from candidate arrays. They are listed here only to document reconciliation; no acceptance is newly claimed by this worker.",
+  "reconciliations": [
+    {
+      "manifest": "delivery-batch-02.json",
+      "requirement_id": "SUP-005.calculation",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    },
+    {
+      "manifest": "delivery-batch-03.json",
+      "requirement_id": "SUP-005.cross_module",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    },
+    {
+      "manifest": "delivery-batch-09.json",
+      "requirement_id": "AUX-060.concurrency",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    },
+    {
+      "manifest": "delivery-batch-10.json",
+      "requirement_id": "SUP-005.permissions",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    }
+  ]
+}

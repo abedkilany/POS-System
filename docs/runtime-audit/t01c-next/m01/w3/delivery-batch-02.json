@@ -4,28 +4,12 @@
   "base_commit": "c81e98754d2c2de53994746c813b7f02a06514b2",
   "scope": "M01-W3 supplier subledger calculation after partial settlement",
   "bundle_summary": {
-    "keys": 1,
-    "review_candidates": 1,
+    "keys": 0,
+    "review_candidates": 0,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
-  "requirements": [
-    {
-      "requirement_id": "SUP-005.calculation",
-      "axis": "calculation",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart",
-        "selector": "AUD-T01C-M01-W3-SUP005-CALCULATION-PARTIAL-SETTLEMENT",
-        "line": 32
-      },
-      "verification_logic": "Create a 54.00 supplier credit purchase, persist a 19.00 bank-transfer settlement, independently read the posted supplier payment voucher, and assert the supplier account balance is 35.00 before and after navigating to the supplier subledger. This distinct partial-settlement scenario extends beyond the existing open-balance-only fixture.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN",
-      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_subledger_partial_settlement_test.dart#L32"
-    }
-  ],
+  "requirements": [],
   "open_requirements": []
 }
