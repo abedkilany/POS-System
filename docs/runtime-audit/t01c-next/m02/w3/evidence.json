@@ -799,6 +799,20 @@
         "lib/data/app_store_inventory_count_reversal_batches.dart:366-389",
         "test/runtime_audit_t01c_m02_w3_expiry_batch_boundary_test.dart:9-64"
       ]
+    },
+    {
+      "requirement_id": "SET-016.cross_module",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-019 AUD-T01C-W15-SET-016-X-01 drawer link and unlink reach the accounting sync delta",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate performs drawer link and unlink operations through AccountingService, awaits the AppStore mutation-listener capture, and asserts each accounting sync delta contains the exact linked/unlinked cash-location state. Direct SQLite reads independently confirm both physical states. The settings callback and application listener source establish the UI-to-accounting-to-sync wiring, though the widget interaction itself is not exercised here; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/settings/settings_page_cash_widgets.dart:141-168",
+        "lib/app_split_01.dart:52-55",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:196-220",
+        "test/runtime_audit_w15_device_policy_test.dart:522-557"
+      ]
     }
   ]
 }
