@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-008.concurrency",
+      "manager": "M03",
+      "manager_head": "1455859eb119347c7fa58cdf24fbf1582acbad30",
+      "witness_revision": "9915cdc1a71f51dc0e8fe8e51958b0d709438ffb",
+      "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_concurrency_test.dart",
+      "line": 11,
+      "end_line": 61,
+      "selector": "SYS-008 overlapping factory resets leave a coherent empty device",
+      "reason": "Two factory reset operations are awaited concurrently after seeding a product. The actual in-memory state and independent durable product, queue, event, and identity rows agree on a coherent empty standalone device afterward. This is a bounded concurrency invariant for overlapping resets; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-008.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "1455859eb119347c7fa58cdf24fbf1582acbad30",
+      "witness_revision": "1455859eb119347c7fa58cdf24fbf1582acbad30",
+      "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_replay_test.dart",
+      "line": 11,
+      "end_line": 79,
+      "selector": "SYS-008 replayed factory reset rotates the cleared device identity",
+      "reason": "Replaying the actual reset action after its successful completion leaves business state empty but rotates device identity again and writes a second durable factory_reset_started audit row. This exposes the destructive replay non-idempotent repeated effects, which are asserted against persisted state; execution remains NOT_RUN."
+    }
+  ]
+}

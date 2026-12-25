@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-076.cross_module",
+      "manager": "M03",
+      "manager_head": "b9cec3a062116a9305e37425a0dced5b93301094",
+      "witness_revision": "7cf85f91f763fe974d690bbf0aa8f1d9695c466c",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_registry_adoption_test.dart",
+      "line": 17,
+      "end_line": 151,
+      "selector": "Host monitoring adopts a linked Direct client into registry",
+      "reason": "The actual SyncMonitoringSection Direct-device response is adopted into the Host registry with the exact hostDeviceId, direct_pairing_claim source, paired/last-seen times, and persisted record fields. Existing entry refresh and new client adoption prove the Direct control-plane to local Host-registry cross-module boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-076.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "b9cec3a062116a9305e37425a0dced5b93301094",
+      "witness_revision": "c29c1ad61092c6fb1c56abcea76fe07e5e637f06",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_registry_adoption_test.dart",
+      "line": 131,
+      "end_line": 139,
+      "selector": "Host monitoring adopts a linked Direct client into registry",
+      "reason": "The monitoring route reads the actual Direct device list and the test independently selects raw SQLite settings.value for lan_sync_settings_v1, asserting it matches the decoded settings service registry containing the adopted and refreshed clients. This is direct remote-read and durable local-write evidence; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-076.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "b9cec3a062116a9305e37425a0dced5b93301094",
+      "witness_revision": "0ac72abae81afc2282f8681f5a5d7b50a0425ba1",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_registry_adoption_test.dart",
+      "line": 115,
+      "end_line": 127,
+      "selector": "Host monitoring adopts a linked Direct client into registry",
+      "reason": "After the first adoption, the real Monitoring Refresh action requests the same Direct device set again; the persisted registry still has exactly one row for each expected client and the same pair set. This characterizes local repeated-refresh cardinality, while remote claim idempotency remains outside this axis; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-076.concurrency",
+      "manager": "M03",
+      "manager_head": "b9cec3a062116a9305e37425a0dced5b93301094",
+      "witness_revision": "b9cec3a062116a9305e37425a0dced5b93301094",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_concurrency_test.dart",
+      "line": 17,
+      "end_line": 96,
+      "selector": "overlapping monitoring refreshes keep one registry entry",
+      "reason": "The initial monitoring request is held, the real Refresh action starts a second request, both responses return the same linked Direct client, and the persisted Host registry contains exactly one entry with the expected name. This proves a bounded overlapping-refresh duplicate suppression invariant; execution remains NOT_RUN."
+    }
+  ]
+}

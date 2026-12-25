@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-037.cross_module",
+      "manager": "M03",
+      "manager_head": "1455859eb119347c7fa58cdf24fbf1582acbad30",
+      "witness_revision": "950cd1ae3b704788f800bc0103cb9a7ebdee6dbc",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_add_catalog_cross_module_test.dart",
+      "line": 14,
+      "end_line": 167,
+      "selector": "SYS-037 database add refreshes the catalog domain",
+      "reason": "The real DatabasePage add action writes the category, updates the receiving Catalog domain with the exact English/Arabic names and code, and records one durable raw_write audit. This proves the database UI to catalog service cross-module result and its durable row; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-037.restart",
+      "manager": "M03",
+      "manager_head": "1455859eb119347c7fa58cdf24fbf1582acbad30",
+      "witness_revision": "950cd1ae3b704788f800bc0103cb9a7ebdee6dbc",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_add_catalog_cross_module_test.dart",
+      "line": 14,
+      "end_line": 167,
+      "selector": "SYS-037 database add refreshes the catalog domain",
+      "reason": "After the actual add action, the file-backed SQLite fixture is closed and reopened; the fresh Catalog domain, raw settings row, and audit count all retain the exact added category. This directly proves the add record durable restart boundary; execution remains NOT_RUN."
+    }
+  ]
+}
