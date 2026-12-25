@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_auto_backup_service.dart';
 
@@ -44,5 +45,34 @@ void main() {
       isTrue,
       reason: 'Concurrent saves must not combine fields from separate intents.',
     );
+    final rows = await fixture.database.customSelect(
+      'SELECT key, value FROM settings WHERE key IN (?, ?, ?, ?, ?)',
+      variables: const <Variable<Object>>[
+        Variable.withString('local_auto_backup_enabled_v1'),
+        Variable.withString('local_auto_backup_location_v1'),
+        Variable.withString('local_auto_backup_daily_count_v1'),
+        Variable.withString('local_auto_backup_weekly_count_v1'),
+        Variable.withString('local_auto_backup_monthly_count_v1'),
+      ],
+    ).get();
+    final durable = <String, String>{
+      for (final row in rows)
+        row.read<String>('key'): row.read<String>('value'),
+    };
+    final durableSettings = LocalAutoBackupSettings(
+      enabled: durable['local_auto_backup_enabled_v1'] == 'true',
+      locationPath: durable['local_auto_backup_location_v1'] ?? '',
+      dailyCount: int.parse(durable['local_auto_backup_daily_count_v1']!),
+      weeklyCount: int.parse(durable['local_auto_backup_weekly_count_v1']!),
+      monthlyCount: int.parse(durable['local_auto_backup_monthly_count_v1']!),
+    );
+    expect(rows, hasLength(5));
+    expect(
+      _sameSettings(durableSettings, first) ||
+          _sameSettings(durableSettings, second),
+      isTrue,
+      reason: 'Durable SQLite rows must form one complete save intent.',
+    );
+    expect(_sameSettings(stored, durableSettings), isTrue);
   });
 }
