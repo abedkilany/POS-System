@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-005.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "acf62cb1b1fd880ab5dfacbe51c7cc5f13225e44",
+      "witness_revision": "acf62cb1b1fd880ab5dfacbe51c7cc5f13225e44",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "line": 102,
+      "end_line": 162,
+      "selector": "AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert",
+      "reason": "The witness creates an active category and attempts a duplicate name differing by case, outer whitespace, and repeated internal whitespace. It expects ArgumentError, verifies the rejected ID is absent from the in-memory catalog, directly counts zero SQLite rows for the rejected ID, confirms the normalized existing-name cardinality is unchanged, and checks there is no sync event for the rejected ID. These independent checks cover the invalid duplicate boundary and prevent an unobserved inserted row. Execution remains NOT_RUN."
+    }
+  ]
+}

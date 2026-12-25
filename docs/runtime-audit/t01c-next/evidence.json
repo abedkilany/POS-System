@@ -46133,6 +46133,21 @@
       "line": 18,
       "end_line": 103,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "acf62cb1b1fd880ab5dfacbe51c7cc5f13225e44",
+      "requirement_id": "PRD-005.invalid_boundary",
+      "witness_ref": "acf62cb1b1fd880ab5dfacbe51c7cc5f13225e44",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert",
+      "reason": "The witness creates an active category and attempts a duplicate name differing by case, outer whitespace, and repeated internal whitespace. It expects ArgumentError, verifies the rejected ID is absent from the in-memory catalog, directly counts zero SQLite rows for the rejected ID, confirms the normalized existing-name cardinality is unchanged, and checks there is no sync event for the rejected ID. These independent checks cover the invalid duplicate boundary and prevent an unobserved inserted row. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 102,
+      "end_line": 162,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78376,6 +78391,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 18,
         "end_line": 103,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-005.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates an active category and attempts a duplicate name differing by case, outer whitespace, and repeated internal whitespace. It expects ArgumentError, verifies the rejected ID is absent from the in-memory catalog, directly counts zero SQLite rows for the rejected ID, confirms the normalized existing-name cardinality is unchanged, and checks there is no sync event for the rejected ID. These independent checks cover the invalid duplicate boundary and prevent an unobserved inserted row. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "acf62cb1b1fd880ab5dfacbe51c7cc5f13225e44",
+        "requirement_id": "PRD-005.invalid_boundary",
+        "witness_ref": "acf62cb1b1fd880ab5dfacbe51c7cc5f13225e44",
+        "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+        "selector": "AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert",
+        "reason": "The witness creates an active category and attempts a duplicate name differing by case, outer whitespace, and repeated internal whitespace. It expects ArgumentError, verifies the rejected ID is absent from the in-memory catalog, directly counts zero SQLite rows for the rejected ID, confirms the normalized existing-name cardinality is unchanged, and checks there is no sync event for the rejected ID. These independent checks cover the invalid duplicate boundary and prevent an unobserved inserted row. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 102,
+        "end_line": 162,
         "execution": "NOT_RUN"
       }
     }
