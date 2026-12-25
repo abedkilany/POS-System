@@ -106,6 +106,8 @@ void main() {
     expect(deviceListRequests, greaterThanOrEqualTo(1));
     expect(registry, contains(clientDeviceId));
     expect(registry[clientDeviceId]?.deviceName, 'M03 linked Direct client');
+    expect(registry[clientDeviceId]?.hostDeviceId, hostDeviceId);
+    expect(registry[clientDeviceId]?.source, 'direct_pairing_claim');
     expect(
       registry[existingClientDeviceId]?.deviceName,
       'Refreshed Direct client name',
@@ -132,7 +134,17 @@ void main() {
     final persisted = jsonDecode(rawSettings!) as Map<String, dynamic>;
     final persistedRegistry =
         persisted['hostRegistry'] as Map<String, dynamic>;
-    expect(persistedRegistry[clientDeviceId], isNotNull);
+    expect(persistedRegistry[clientDeviceId], <String, Object?>{
+      'clientDeviceId': clientDeviceId,
+      'deviceToken': '',
+      'hostDeviceId': hostDeviceId,
+      'deviceName': 'M03 linked Direct client',
+      'status': 'active',
+      'source': 'direct_pairing_claim',
+      'pairedAt': reportedSeenAt.toIso8601String(),
+      'lastSeenAt': reportedSeenAt.toIso8601String(),
+      'lastSyncAt': null,
+    });
 
     await tester.pumpWidget(m03App(const SizedBox.shrink()));
     await tester.pumpAndSettle();
