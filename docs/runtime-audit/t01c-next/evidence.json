@@ -89378,6 +89378,24 @@
       }
     },
     {
+      "requirement_id": "AUX-075.concurrency",
+      "status": "PARTIAL",
+      "reason_code": "DIRECT_REPAIR_CONCURRENT_CALLS_REACH_RECEIVER",
+      "reason": "Two Host-side repair calls are gated until both POST requests reach the MockClient. Both distinct client IDs and the same Host ID are present in the request bodies and both mocked responses return success. Receiver-side concurrent semantics and durable registry effects are not observed; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a8238629e7dee88ea9ffe0dabb82df91b2114ca6",
+        "requirement_id": "AUX-075.concurrency",
+        "witness_ref": "a8238629e7dee88ea9ffe0dabb82df91b2114ca6",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart",
+        "line": 13,
+        "selector": "M03 overlapping Direct legacy-link repairs preserve both requests",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "10106f66d9524633e4bebd6e2025718f39e3aaf33e7008a7af218f30926a00a8"
+      }
+    },
+    {
       "requirement_id": "AUX-075.retry_idempotency",
       "status": "PARTIAL",
       "reason_code": "DIRECT_REPAIR_REPLAY_DISPATCHES_DUPLICATE_POST",
@@ -89576,6 +89594,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "e8b1bc516da31c194d2dbdb78102e6a58959751092b44110bb5dccafe127d3a5"
+      }
+    },
+    {
+      "requirement_id": "SYS-013.invalid_boundary",
+      "status": "PARTIAL",
+      "reason_code": "BLANK_PAIRING_CODE_FORWARDED_AS_EMPTY_AND_REJECTED",
+      "reason": "The actual LAN pairing service trims whitespace to an empty code, forwards one request, surfaces the mocked 401, and preserves in-memory identity, durable identity bytes, and LAN settings. The blank input crosses the transport boundary instead of being rejected locally; no server-side code state is observed, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f54ca3ef677e678c81f8a01dde02084435bebd0d",
+        "requirement_id": "SYS-013.invalid_boundary",
+        "witness_ref": "f54ca3ef677e678c81f8a01dde02084435bebd0d",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_empty_code_boundary_test.dart",
+        "line": 14,
+        "selector": "blank LAN pairing code is sent empty and rejected without local pairing",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "7555714621c775ee4e2b412e769f653a694d38c6848b8b419ff347e7be235575"
       }
     },
     {

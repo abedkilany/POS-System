@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-075.concurrency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "a8238629e7dee88ea9ffe0dabb82df91b2114ca6",
+      "witness_revision": "a8238629e7dee88ea9ffe0dabb82df91b2114ca6",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart",
+      "line": 13,
+      "selector": "M03 overlapping Direct legacy-link repairs preserve both requests",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_REPAIR_CONCURRENT_CALLS_REACH_RECEIVER",
+      "reason": "Two Host-side repair calls are gated until both POST requests reach the MockClient. Both distinct client IDs and the same Host ID are present in the request bodies and both mocked responses return success. Receiver-side concurrent semantics and durable registry effects are not observed; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "10106f66d9524633e4bebd6e2025718f39e3aaf33e7008a7af218f30926a00a8"
+    }
+  ]
+}

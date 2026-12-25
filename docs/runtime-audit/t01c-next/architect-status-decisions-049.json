@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-013.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "f54ca3ef677e678c81f8a01dde02084435bebd0d",
+      "witness_revision": "f54ca3ef677e678c81f8a01dde02084435bebd0d",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_empty_code_boundary_test.dart",
+      "line": 14,
+      "selector": "blank LAN pairing code is sent empty and rejected without local pairing",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "BLANK_PAIRING_CODE_FORWARDED_AS_EMPTY_AND_REJECTED",
+      "reason": "The actual LAN pairing service trims whitespace to an empty code, forwards one request, surfaces the mocked 401, and preserves in-memory identity, durable identity bytes, and LAN settings. The blank input crosses the transport boundary instead of being rejected locally; no server-side code state is observed, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "7555714621c775ee4e2b412e769f653a694d38c6848b8b419ff347e7be235575"
+    }
+  ]
+}

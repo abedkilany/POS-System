@@ -299,3 +299,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,283 accepted, 702 partial, 400 missing, 43 blocked (1,145 open) globally. M03: 543 accepted and 220 open (153 MISSING, 61 PARTIAL, 6 BLOCKED). All execution remains `NOT_RUN`.
 - Latest remote heads: W1 `7182d5468e8d044c928340b0403a9adc34afadb8`, W2 `232c0d211bfc316bc7f026857ce2b9f5dd0e4b0f`, W3 `86691f365df7ad3b6a801bdcab0279c7263af32d`. W1 and W2 are continuing on distinct open M03 keys; W3 was assigned a fresh MISSING key after the bounded Direct retry witness.
 - No tests, analyzer, build, app, or Actions were run. The architect branch remains isolated from main/central.
+
+## Active production checkpoint 34
+
+- Status decisions `048` and `049` record two bounded observations: AUX-075.concurrency shows overlapping Direct repair POSTs with distinct client IDs and the same Host ID (receiver/durable outcome remains unobserved); SYS-013.invalid_boundary shows whitespace pairing input is trimmed to empty, forwarded, and rejected with 401 while local identity/settings remain unchanged.
+- Current ledger: 2,283 accepted, 703 partial, 399 missing, and 43 blocked (1,145 open) globally. M03: 543 accepted and 220 open (152 MISSING, 62 PARTIAL, 6 BLOCKED). All remain `NOT_RUN`.
+- Latest remote heads: W1 `f54ca3ef677e678c81f8a01dde02084435bebd0d`, W2 `f5997e9affba15b28d684fd013c25dada37d6574`, W3 `255cd8146f758f3bbbdffabc7040e90996f09048`. W1 continues from the LAN blank-code boundary, W2's Host listener witness does not cover the indexed automatic restart trigger and remains uncredited, and W3's empty-repair boundary duplicates an already accepted AUX-075.invalid_boundary key.
+- Workers have been asked to continue to distinct MISSING keys. No tests, analyzer, build, app, or Actions were run.
