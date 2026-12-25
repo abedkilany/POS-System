@@ -325,6 +325,26 @@ void main() {
     expect(persistedItems.single['productId'], 'w12-history-product');
     expect(persistedItems.single['baseQuantity'], 1);
 
+    // AUD-T01C-W12-INV022-PERMISSIONS
+    await _denyMovementRead(store);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: WarehouseTransferPage(store: store)),
+    ));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('This section is not available for your current role.'),
+      findsOneWidget,
+    );
+    expect(find.text(order.orderNo), findsNothing);
+
     await store.security.applySessionUser(
       activeUser: const AppUser(
         id: 'w12-history-manager',
