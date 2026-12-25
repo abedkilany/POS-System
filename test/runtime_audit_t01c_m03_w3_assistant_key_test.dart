@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/assistant/assistant_provider.dart';
@@ -136,6 +137,61 @@ void main() {
         isFalse,
       );
       expect(secureStorage.values, isNot(contains(key)));
+    },
+  );
+
+  testWidgets(
+    'M03 secure-storage delete failure retains assistant key and UI state',
+    (tester) async {
+      final secureStorage = <String, String>{};
+      final fixture = (await tester.runAsync(
+        () => M03Fixture.open(secureStorageValues: secureStorage),
+      ))!;
+      const provider = AssistantProvider.gemini;
+      const key = 'M03-delete-failure-key';
+      await AssistantProviderSettingsService.saveApiKey(
+        store: fixture.store,
+        provider: provider,
+        apiKey: key,
+      );
+      const channel = MethodChannel(
+        'plugins.it_nomads.com/flutter_secure_storage',
+      );
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'delete') {
+          throw PlatformException(code: 'simulated_secure_delete_failure');
+        }
+        if (call.method == 'read') {
+          return secureStorage[call.arguments['key'] as String];
+        }
+        throw MissingPluginException(call.method);
+      });
+
+      await tester.pumpWidget(
+        m03App(AssistantProviderSettingsPage(store: fixture.store)),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AssistantProviderSettingsPage)),
+      );
+      final remove = find.widgetWithText(
+        OutlinedButton,
+        tr.text('assistant_remove_key'),
+      );
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+
+      expect(secureStorage.values, contains(key));
+      expect(
+        await AssistantProviderSettingsService.hasApiKey(
+          store: fixture.store,
+          provider: provider,
+        ),
+        isTrue,
+      );
+      expect(remove, findsOneWidget);
+      expect(find.text(tr.text('assistant_key_removed')), findsNothing);
     },
   );
 }
