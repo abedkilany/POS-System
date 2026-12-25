@@ -384,6 +384,7 @@ void main() {
 // Assigned case IDs: AUD-T01C-W11-INV-008-CROSS_MODULE
 // Assigned case IDs: AUD-T01C-W11-INV-008-RESTART
 // Assigned case IDs: AUD-T01C-W11-INV-010-RESTART
+  // AUD-T01C-M02-W3-INV008-REVERSAL
   test('AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal',
       () async {
     final store = await support.readyPhase5SqliteStore();
