@@ -202,4 +202,43 @@ void main() {
       expect(durableQueue.read<int>('row_count'), 0);
     },
   );
+
+  test(
+    'M03 concurrent reloads create one queue row for one local Client change',
+    () async {
+      final fixture = await M03Fixture.open(
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+      );
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'M03-concurrent-reconcile-secret',
+      ).save();
+      await fixture.store.sync.updateAppIdentityLocalOnly(
+        fixture.store.runtime.identity.copyWith(activeSyncTransport: 'lan'),
+      );
+      await fixture.store.runtime.updateDeviceName('M03 concurrent reconcile');
+      final changeId = fixture.store.sync.pendingChanges.single.id;
+      await LocalDatabaseService.setString(SyncSqliteStore.syncQueueKey, '[]');
+
+      await Future.wait<void>([
+        fixture.store.runtime.reloadAllAfterDatabaseChange(),
+        fixture.store.runtime.reloadAllAfterDatabaseChange(),
+      ]);
+
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.sync.pendingQueue, hasLength(1));
+      expect(fixture.store.sync.pendingQueue.single.changeId, changeId);
+      final durableQueue = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(changeId)],
+      ).getSingle();
+      expect(durableQueue.read<int>('row_count'), 1);
+    },
+  );
 }
