@@ -4,13 +4,13 @@
   "status": "PARTIAL",
   "execution": "NOT_RUN",
   "candidate": "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_test.dart",
-  "selector": "AUD-T01C-M02-W1-BAR-004-P-01 view-only actor cannot enter product barcode editor",
+  "selector": "AUD-T01C-M02-W1-BAR-004-P-01 products viewer cannot enter existing product editor",
   "source_refs": [
     "lib/features/products/products_page_methods_01.dart:226-247",
     "lib/features/products/products_page_methods_02.dart:571-578",
     "lib/features/products/products_page_methods_03.dart:85-105"
   ],
-  "witness": "The widget candidate drives ProductsPage as an actor with products.view only, verifies product viewing remains available while canManageProducts is false, and checks the Add product entry point is disabled with no product set change. This is the parent route gate for the indexed product barcode generator in the editor.",
+  "witness": "The existing widget candidate drives ProductsPage as an actor with products.view only and checks that an existing product edit entry and the Add product entry are disabled. The indexed base/unit barcode generator is reachable only inside the gated product editor.",
   "disposition": "Candidate covers the restricted actor's editor-entry gate, pending independent review. Keep PARTIAL because it does not open the form as an authorized actor and invoke barcode generation itself.",
   "verification": "Static source and diff review only; candidate was not executed."
 }
