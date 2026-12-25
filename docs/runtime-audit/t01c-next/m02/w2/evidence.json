@@ -19,6 +19,18 @@
       "reason": "Creates a deliberate inventory-ledger versus physical-valuation mismatch, deletes a BOM through the inventory owner, then independently queries accounting_settings and verifies the exact deferred reconciliation reference for the tombstoned BOM. This proves the manufacturing-to-accounting handoff. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "MFG-014.permissions",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "selector": "users without manufacturing permission cannot enter component editing",
+      "reason": "Applies a session with no manufacturing permissions, renders the Manufacturing route, and asserts the no-access state is shown while no BOM data is exposed. This denies access to the recipe component editing action at its owning route. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-012.permissions",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "selector": "users without manufacturing permission cannot enter component editing",
+      "reason": "Applies a session with no manufacturing permissions and verifies the Manufacturing route blocks entry before the selected-order printing action is available. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "SET-011.restart",
       "test_path": "test/runtime_audit_t01c_m02_w2_theme_restart_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-011-R-01 selected theme survives SQLite and AppStore reopen",
