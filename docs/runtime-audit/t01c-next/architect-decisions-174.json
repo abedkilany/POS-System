@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-014.calculation",
+      "manager": "M03",
+      "manager_head": "4f901b542276d1e24329dce38e87d14f363ee2ea",
+      "witness_revision": "4f901b542276d1e24329dce38e87d14f363ee2ea",
+      "test_path": "test/runtime_audit_t01c_m03_w2_backup_verification_calculation_test.dart",
+      "line": 13,
+      "end_line": 65,
+      "selector": "M03 backup verification reports the file-derived version and time",
+      "reason": "Creates a controlled local checkpoint containing one fixture product, extracts and decrypts the written archive, and derives the expected BackupSummary from the serialized backup JSON. It asserts the fixture product count is one, then compares the real verifyLatestBackup result to the exact file-derived version, generatedAt timestamp, and created path. This is scoped to the calculation outputs; execution remains NOT_RUN."
+    }
+  ]
+}
