@@ -25,9 +25,11 @@ Reviewed the 23 other W1 lane evidence claims that still overlap `MISSING` or `P
 - `SYS-007.retry_idempotency`: clearing business data and retaining profile state does not replay the same reset intent or establish replay cardinality.
 - `AUX-021.failure_atomicity`: `test/runtime_audit_control_plane_subscriber_atomicity_test.mjs` injects a store-update failure after an `app_accounts` update. Its stub appends `app_accounts` to `committedStatements`, then throws on `app_stores`, but the assertion expects the array to be empty. That assertion contradicts the stub's own call sequence and measures attempted queries rather than durable rows or a transaction rollback. The declaration is not suitable evidence without repair and an independent durable-state oracle; it was not run.
 
-## First-batch test decision
+## First-batch test candidate
 
-No new test was added in this batch. The service tests that can deterministically mock a response already cover only the downstream `AccountAuthService` contract; the owned UI handlers construct that service internally and have no injection seam. The remaining high-priority candidates need a real pairing/restore/update operation or a durable failure oracle. Adding a direct helper call or source-fragment assertion would repeat existing coverage or claim a different route/axis. Keep those keys open until an exact test seam or scoped fixture is available.
+`AUX-052.normal` remains a worker review candidate and its central status is unchanged. `test/runtime_audit_t01c_m03_w1_assistant_model_refresh_success_test.dart:16` now pumps the owning `AssistantProviderSettingsPage`, enters a key, taps **Refresh models**, and runs the refresh under a deterministic `MockClient`. Assertions at lines 68–71 check `GET`, the Gemini models endpoint, and the exact API-key header. Lines 79–85 check the default selected model, the second supported model in the dropdown, and exclusion of a non-text embedding model. Static source review traced the UI action through `_refreshModels` to `AssistantProviderTransport.listModels`, including the same model filtering. The previous transport-only test did not pump the settings UI; this candidate does. It is unrun and requires independent architect review before any ledger disposition.
+
+No application code changed. No test, analyzer, build, app, or Actions command was run.
 
 ## Remaining status categories
 

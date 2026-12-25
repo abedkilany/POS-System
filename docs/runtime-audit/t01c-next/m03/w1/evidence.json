@@ -362,9 +362,9 @@
     },
     {
       "requirement_id": "AUX-052.normal",
-      "test_path": "test/assistant_provider_transport_test.dart",
-      "selector": "lists only supported Gemini text models in stable order",
-      "reason": "Behavioral declaration checks the models endpoint, API key header, and exact stable supported model list. Supports a provider model-list result; does not establish settings UI refresh/persistence. Review candidate only; proposed status remains PARTIAL and execution remains NOT_RUN."
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_success_test.dart",
+      "selector": "provider settings refresh displays the supported Gemini models from the selected provider",
+      "reason": "Pumps the owning provider-settings page, enters an API key, taps Refresh models, and uses a deterministic MockClient response. It asserts the exact Gemini models request and API-key header, the selected first model, the second supported model in the dropdown, and exclusion of a non-text embedding model. This adds the settings UI route missing from the prior transport-only candidate. Architect review candidate only; execution remains NOT_RUN."
     },
     {
       "requirement_id": "AUX-007.calculation",
