@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "5ce66eef5cc6f1647e703b4ea7f9c3abfe4a0774",
+  "requirement": "SET-015.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart:61-107",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
+    "lib/core/services/accounting_service_inventory_setup.dart:27-35"
+  ],
+  "review": "The test injects an abort on the store_profile_v5 settings insert, invokes updateStoreProfile with the negative-cash flag toggled, then observes the exception, the changed AppStore flag, the changed AccountingService policy, and the unchanged durable profile JSON. This is a precise cross-module cache/policy versus durable-profile failure split.",
+  "scope_gap": "The candidate does not inspect in-memory sync intent, durable sync_events, pending_sync_changes, or sync_queue after failure. The owner calls _recordSyncChange before _saveDirty; the dirty-write path independently queues profile and sync writes. Therefore the test does not characterize the outbox side of this injected failure or establish compensation/rollback for the accounting policy.",
+  "next_evidence_needed": "Keep MISSING/NOT_RUN pending an approved failure outcome and a complete postimage across live profile, AccountingService policy, durable profile row, and sync/outbox effects. Do not infer unobserved outbox state from the unchanged profile row."
+}
