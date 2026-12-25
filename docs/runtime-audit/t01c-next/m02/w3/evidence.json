@@ -1221,16 +1221,15 @@
       ]
     },
     {
-      "requirement_id": "INV-002.concurrency",
-      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
-      "selector": "AUD-T01C-M02-W3-INV-002-C-01 concurrent warehouse preference writes feed the durable sale route",
+      "requirement_id": "PRD-012.retry_idempotency",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-012-R-01 repeating a completed catalog replacement delete is a durable no-op",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "The candidate concurrently writes two valid warehouse IDs to the branch-scoped sale warehouse preference, reads the setting directly from SQLite, and asserts it is exactly one submitted warehouse. It then posts a sale and checks both the returned sale warehouse and an independent stock_movements row use that same persisted winner, with the expected -1 movement and total remaining quantity 3. This witnesses the preference concurrency outcome and its sale consumer; which concurrent call wins is intentionally unspecified. Execution remains NOT_RUN.",
+      "reason": "The test performs a category replacement/delete for a product that uses the old category, then repeats the exact operation with the same catalog item ID and replacement. It directly reads catalog_categories and products and checks the old category remains soft-deleted while the product still references the replacement. It also reads pending_sync_changes and the in-memory sync list to verify the repeated completed call does not add a second category delete or product update event. This witnesses retry behavior after a successful completion only; retry after partial failure remains open. Execution remains NOT_RUN.",
       "source_references": [
-        "lib/data/app_store_core_loading.dart:552-560",
-        "lib/core/services/local_database_service_impl_03.dart:79-116",
-        "test/runtime_audit_w11_stock_expiry_test.dart:852-927"
+        "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:379-456",
+        "test/runtime_audit_product_catalog_test.dart:187-295"
       ]
     }
   ]
