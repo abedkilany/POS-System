@@ -388,6 +388,20 @@ void main() {
         );
         await store.commerce.addOrUpdateSupplierProductPrice(preferred);
         await store.commerce.addOrUpdateSupplierProductPrice(other);
+        // AUD-T01C-M02-W2-PRD-020-NORMAL: verify successful public-owner
+        // supplier-price writes directly in their typed SQLite row.
+        final persistedInitialPrice = await SqliteMigrationManager.database!
+            .customSelect(
+          '''SELECT product_id, supplier_id, cost, version
+             FROM supplier_product_prices WHERE id = ? AND deleted_at = '' ''',
+          variables: const <Variable<Object>>[
+            Variable<String>('supplier-price-a'),
+          ],
+        ).getSingle();
+        expect(persistedInitialPrice.read<String>('product_id'), product.id);
+        expect(persistedInitialPrice.read<String>('supplier_id'), 'supplier-a');
+        expect(persistedInitialPrice.read<double>('cost'), 2);
+        expect(persistedInitialPrice.read<int>('version'), 1);
 
         await store.commerce.addOrUpdateSupplierProductPrice(
           preferred.copyWith(
