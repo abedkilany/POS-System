@@ -488,4 +488,121 @@ void main() {
       expect(purchaseCount.read<int>('row_count'), 1);
     },
   );
+
+  test(
+    'overlapping sales and purchases loads persist one snapshot per document',
+    () async {
+      const customerId = 'm01-w1-snapshot-concurrent-customer';
+      const supplierId = 'm01-w1-snapshot-concurrent-supplier';
+      const productId = 'm01-w1-snapshot-concurrent-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Concurrent Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.commerce.addOrUpdateSupplier(
+        const Supplier(
+          id: supplierId,
+          name: 'M01 W1 Snapshot Concurrent Supplier',
+          phone: '',
+          address: '',
+          notes: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-CONCURRENT',
+          name: 'M01 W1 Snapshot Concurrent Product',
+          stock: 0,
+          price: 17,
+          cost: 6,
+        ),
+      );
+      final sale = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Concurrent Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Concurrent Product',
+            quantity: 2,
+            unitPrice: 17,
+          ),
+        ],
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: supplierId,
+        supplierName: 'M01 W1 Snapshot Concurrent Supplier',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Concurrent Product',
+            quantity: 3,
+            unitCost: 6,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      await db.customUpdate(
+        "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      );
+      await db.customUpdate(
+        "UPDATE purchases SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      );
+
+      final pageLoadStore = AppStore();
+      addTearDown(pageLoadStore.dispose);
+      await Future.wait<void>(<Future<void>>[
+        pageLoadStore.commerce.ensureSalesLoaded(),
+        pageLoadStore.commerce.ensurePurchasesLoaded(),
+        pageLoadStore.runtime.ensureHeavyDataLoaded(failOnError: true),
+      ]);
+
+      final saleAfter = await db.customSelect(
+        'SELECT id, posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final purchaseAfter = await db.customSelect(
+        'SELECT id, posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      final saleSnapshot = jsonDecode(
+        saleAfter.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      final purchaseSnapshot = jsonDecode(
+        purchaseAfter.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      final saleRows = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final purchaseRows = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+
+      expect(saleAfter.read<String>('id'), sale.id);
+      expect(saleSnapshot['documentId'], sale.id);
+      expect(saleSnapshot['documentType'], 'sale');
+      expect(saleSnapshot['legacyBackfill'], isTrue);
+      expect(saleSnapshot['totals']['grandTotal'], 34);
+      expect(purchaseAfter.read<String>('id'), purchase.id);
+      expect(purchaseSnapshot['documentId'], purchase.id);
+      expect(purchaseSnapshot['documentType'], 'purchase_invoice');
+      expect(purchaseSnapshot['legacyBackfill'], isTrue);
+      expect(purchaseSnapshot['totals']['grandTotal'], 18);
+      expect(saleRows.read<int>('row_count'), 1);
+      expect(purchaseRows.read<int>('row_count'), 1);
+    },
+  );
 }
