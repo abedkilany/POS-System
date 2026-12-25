@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "INV-013.failure_atomicity",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory.dart:67-110",
+    "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:390-437",
+    "test/runtime_audit_t01c_m02_w1_inventory_count_line_failure_atomicity_test.dart:11-79"
+  ],
+  "source_observation": "countInventoryLine replaces the session and line in `_inventoryCounts`, remembers the dirty row, and only then awaits `_saveDirty`. The method has no catch/rollback that restores the previous line if the durable write fails.",
+  "candidate_review": "The unexecuted candidate creates a durable open count session, rejects both insert and update for that session ID, invokes countInventoryLine, then reads the live session and the durable inventory_counts row independently. It checks the live counted quantity/note against the still-uncounted durable line.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. This is a source-aligned failure-split witness, not proof of atomic behavior; the candidate must be executed and the required recovery/consistency behavior resolved before acceptance.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
