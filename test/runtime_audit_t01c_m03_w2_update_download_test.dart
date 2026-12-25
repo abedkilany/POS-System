@@ -28,6 +28,9 @@ void main() {
       });
 
       final fileName = 'm03-local-update-${DateTime.now().microsecondsSinceEpoch}.exe';
+      final installerArtifact = File(
+        '${Directory.systemTemp.path}${Platform.pathSeparator}$fileName',
+      );
       final update = AppUpdateInfo(
         version: '99.0.0',
         build: 9901,
@@ -36,8 +39,7 @@ void main() {
       );
       AppUpdateService.status.value = AppUpdateUiState(latest: update);
       addTearDown(() {
-        final path = AppUpdateService.status.value.downloadedInstallerPath;
-        if (path != null) File(path).deleteSync();
+        if (installerArtifact.existsSync()) installerArtifact.deleteSync();
         AppUpdateService.status.value = const AppUpdateUiState();
       });
 
@@ -79,6 +81,13 @@ void main() {
         find.widgetWithText(FilledButton, tr.text('update_now')),
         findsOneWidget,
       );
+
+      AppUpdateService.status.value = const AppUpdateUiState();
+      final reopenedPath = await tester.runAsync(
+        () => AppUpdateService().getDownloadedInstallerPath(update),
+      );
+      expect(reopenedPath, installerPath);
+      expect(File(reopenedPath!).existsSync(), isTrue);
     },
     skip: !Platform.isWindows,
   );
