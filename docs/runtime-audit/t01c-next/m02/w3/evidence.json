@@ -1730,6 +1730,21 @@
         "test/runtime_audit_w15_device_policy_test.dart:354-391",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-144.md"
       ]
+    },
+    {
+      "requirement_id": "SET-004.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the candidate directly compares both settings and local_key_values preimages and counts durable store_profile events, but its expected unchanged cache and unchanged event count conflict with the production write order. updateStoreProfile assigns `_storeProfile` and calls `_recordSyncChange` before awaiting `_saveDirty`; `_recordSyncChange` appends to in-memory changes, and the SQLite hot path schedules profile persistence separately from sync-event/queue persistence. The matching W2 SET-012 failure candidate observes the cache ahead and one durable event despite the profile insert abort. Thus SET-004's asserted no-mutation result is not source-supported and should not be accepted as passing atomicity; retain PARTIAL / NOT_RUN pending candidate correction or resolution.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:364-479",
+        "lib/core/services/local_database_service_impl_03.dart:108-117",
+        "test/runtime_audit_w14_store_currency_test.dart:983-1060",
+        "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:102-220",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-145.md"
+      ]
     }
   ],
   "candidates": [
