@@ -57,6 +57,16 @@ void main() {
       expect(cached.isActive, isTrue);
       final durable = await BusinessSqliteStore.readProductPriceOverrides(db);
       expect(durable.where((item) => item.productPriceId == price.id && item.currencyCode == 'LBP'), isEmpty);
+      final rawDurableRows = await db.customSelect(
+        '''SELECT id, amount, is_active FROM product_price_overrides
+           WHERE product_price_id = ? AND currency_code = 'LBP'
+             AND deleted_at = ?''',
+        variables: <Variable<Object>>[
+          Variable<String>(price.id),
+          const Variable<String>(''),
+        ],
+      ).get();
+      expect(rawDurableRows, isEmpty);
     } finally {
       await db.customStatement('DROP TRIGGER m02_w1_abort_product_price_override');
     }
