@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "86d3f5e6",
+  "scope": "AUX-029 persisted failure state and AUX-068 permission reconciliation",
+  "reconciled_acceptances": [
+    {
+      "requirement_id": "AUX-068.permissions",
+      "architect_status": "ACCEPTED_NOT_RUN",
+      "accepted_witness": "salesView-only actor in delivery-resume-21.json",
+      "supporting_evidence": "purchaseView-only case in delivery-resume-23.json",
+      "supporting_disposition": "DUPLICATE_SUPPORTING_EVIDENCE",
+      "acceptance_claimed_by_this_delivery": false
+    }
+  ],
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "open_gap_characterizations": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_accounting_sync_recovery_atomicity_test.dart",
+        "selector": "AUX-029.failure_atomicity cursor failure persists delta then retry duplicates it"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "After injecting cursor-write failure, the test reads the durable old cursor, pending sync_queue row, and serialized sync_changes_v1 delta with the seeded account. After retry it reads two distinct serialized delta IDs and one pending queue row per ID.",
+      "blocker": "Event and queue persistence precede cursor advancement. The failed cursor write leaves the old cursor in place, and retry captures the same accounting data again. The test characterizes non-atomic durable state and duplicate replay; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

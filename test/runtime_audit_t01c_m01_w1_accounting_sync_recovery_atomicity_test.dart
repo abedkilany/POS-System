@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
@@ -24,6 +26,21 @@ void main() {
       final initialDeltaCount = store.sync.changes
           .where((change) => change.entityType == 'cash_accounting_delta')
           .length;
+      Future<List<Map<String, dynamic>>> persistedDeltas() async {
+        final row = await database.customSelect(
+          'SELECT value FROM settings WHERE key = ?',
+          variables: const <Variable<Object>>[
+            Variable<String>('sync_changes_v1'),
+          ],
+        ).getSingle();
+        return (jsonDecode(row.read<String>('value')) as List<dynamic>)
+            .whereType<Map>()
+            .map((item) => Map<String, dynamic>.from(item))
+            .where((item) => item['entityType'] == 'cash_accounting_delta')
+            .toList(growable: false);
+      }
+
+      expect(await persistedDeltas(), hasLength(initialDeltaCount));
       await LocalDatabaseService.setString(
         'phase8_accounting_sync_cursor_v1',
         DateTime.utc(2000).toIso8601String(),
@@ -58,6 +75,20 @@ void main() {
           .where((change) => change.entityType == 'cash_accounting_delta')
           .toList(growable: false);
       expect(afterFailure, hasLength(initialDeltaCount + 1));
+      final persistedAfterFailure = await persistedDeltas();
+      expect(persistedAfterFailure, hasLength(initialDeltaCount + 1));
+      final firstPersistedFailureEvent = persistedAfterFailure.last;
+      expect(firstPersistedFailureEvent['id'], afterFailure.last.id);
+      final persistedCollections =
+          firstPersistedFailureEvent['payload']['collections'] as Map;
+      final persistedAccountRows =
+          persistedCollections['accountingAccounts'] as List<dynamic>;
+      expect(
+        persistedAccountRows.whereType<Map>().any(
+          (row) => row['id'] == account.id && row['code'] == account.code,
+        ),
+        isTrue,
+      );
       final cursorAfterFailure = await database.customSelect(
         'SELECT value FROM settings WHERE key = ?',
         variables: const <Variable<Object>>[
@@ -85,6 +116,12 @@ void main() {
       expect(deltas.length, initialDeltaCount + 2);
       final retryEvents = deltas.skip(initialDeltaCount).toList();
       expect(retryEvents, hasLength(2));
+      final persistedAfterRetry = await persistedDeltas();
+      expect(persistedAfterRetry, hasLength(initialDeltaCount + 2));
+      expect(
+        persistedAfterRetry.skip(initialDeltaCount).map((event) => event['id']),
+        unorderedEquals(retryEvents.map((event) => event.id)),
+      );
       for (final event in retryEvents) {
         final accountRows =
             (event.payload['collections'] as Map)['accountingAccounts']
