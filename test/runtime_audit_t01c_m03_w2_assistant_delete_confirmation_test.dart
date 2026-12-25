@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart';
@@ -9,6 +11,57 @@ import 'package:ventio/models/app_user.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
+  testWidgets(
+    'M03 deleted assistant conversation remains absent after file reopen',
+    (tester) async {
+      final directory = Directory.systemTemp.createTempSync(
+        'm03-w2-assistant-delete-restart-',
+      );
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final databaseFile = File('${directory.path}/assistant.sqlite');
+      var fixture = (await tester.runAsync(
+        () => M03Fixture.open(file: databaseFile),
+      ))!;
+      addTearDown(() => fixture.close());
+      final history = AssistantChatHistoryStore();
+      final exchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'Delete before reopening the SQLite fixture.',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: exchange.exchangeId,
+        assistantContent: 'This answer should remain deleted.',
+        reports: const <Map<String, Object?>>[],
+      );
+      await history.deleteConversation(
+        fixture.store,
+        conversationId: exchange.conversationId,
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await tester.runAsync(fixture.close);
+      fixture = (await tester.runAsync(
+        () => M03Fixture.open(file: databaseFile),
+      ))!;
+      final reopenedHistory = AssistantChatHistoryStore();
+      final conversations = await reopenedHistory.listConversations(
+        fixture.store,
+      );
+      final rows = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM assistant_conversations '
+        'WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(exchange.conversationId),
+        ],
+      ).getSingle();
+
+      expect(conversations, isEmpty);
+      expect(rows.read<int>('row_count'), 0);
+    },
+  );
+
   test(
     'M03 replaying a saved conversation delete keeps the same empty state',
     () async {
