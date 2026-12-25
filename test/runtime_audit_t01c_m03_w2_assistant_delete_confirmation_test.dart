@@ -114,7 +114,7 @@ void main() {
   test(
     'M03 replaying a saved conversation delete keeps the same empty state',
     () async {
-      final fixture = await m03OpenWidgetFixture(tester);
+      final fixture = await M03Fixture.open();
       final history = AssistantChatHistoryStore();
       final exchange = await history.beginExchange(
         fixture.store,
