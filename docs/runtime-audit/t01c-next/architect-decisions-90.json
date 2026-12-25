@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-005.reversal",
+      "manager": "M01",
+      "manager_head": "620a9523a195ccc6dbd200336adeb0bd36c82bee",
+      "witness_revision": "620a9523a195ccc6dbd200336adeb0bd36c82bee",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_bulk_post_test.dart",
+      "line": 238,
+      "end_line": 318,
+      "selector": "bulk expense post records both cash settlements and exact journal values",
+      "reason": "After a two-member cash bulk post, the witness cancels one member and verifies its Cancelled state, a posted reversal linked to the original journal, exact inverse office-expense/cash journal lines, reversed cash operation, and restored drawer balance. The other bulk member remains Posted in memory and SQLite. This covers reversal effects within a bulk-post lifecycle. Execution remains NOT_RUN."
+    }
+  ]
+}
