@@ -3,13 +3,15 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 import 'package:ventio/features/admin/admin_subscribers_page.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
-  testWidgets('AUX-028 register hydration performs only its subscriber read',
+  testWidgets(
+      'AUX-028 register read calculates trial days and device capacity',
       (tester) async {
     m03UseWideView(tester);
     await m03OpenWidgetFixture(tester);
@@ -46,9 +48,12 @@ void main() {
               'plan': 'standard',
               'subscription_status': 'active',
               'account_status': 'active',
-              'devices_limit': 1,
-              'device_count': 1,
+              'device_count': 2,
+              'devices_limit': 5,
               'direct_sync_enabled': false,
+              'trial_ends_at': DateTime.now()
+                  .add(const Duration(hours: 30))
+                  .toIso8601String(),
             },
           ],
         }),
@@ -70,5 +75,9 @@ void main() {
     expect(requests.single.body, isEmpty);
     expect(find.text('reader@m03-register-read'), findsOneWidget);
     expect(find.text('M03 Register Read Store'), findsOneWidget);
+    expect(find.text('2/5'), findsOneWidget);
+    final tr =
+        AppLocalizations.of(tester.element(find.byType(AdminSubscribersPage)));
+    expect(find.text(tr.format('days_left', {'count': 2})), findsOneWidget);
   });
 }
