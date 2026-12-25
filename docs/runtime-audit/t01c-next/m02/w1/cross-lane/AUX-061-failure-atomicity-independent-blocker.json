@@ -1,15 +1,15 @@
 {
   "reviewer_lane": "M02-W1 independent review",
   "candidate_lane": "M02-W2",
-  "candidate_head": "3e6267ca837b54b0cf79f0448ef2bda4dc5343e8",
+  "candidate_head": "932ee510ffbc8c0465ffd981d9edd12997dcc002",
   "requirement": "AUX-061.failure_atomicity",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/data/app_store_startup_migrations.dart:55-70",
-    "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart:182-239"
+    "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart:182-247"
   ],
-  "review": "At the reviewed W2 head, the test injects a SQLite abort specifically on the remember_login_v1 clear (lines 210-217), then observes startup throwing, in-memory activeUser=null and rememberLogin=false, durable active_user_v1='', durable remember_login_v1='true', and unchanged sync-event/pending-change counts (lines 220-232). This is concrete evidence of the split after the second settings write fails.",
-  "technical_blocker": "The startup branch clears _activeUser and _rememberLogin in memory, then awaits active_user_v1='' followed by remember_login_v1='false' as separate settings writes (app_store_startup_migrations.dart:63-70). The candidate observes the second-write failure split but does not establish atomic recovery or an owner-approved outcome for that split; it also does not inject failure at the first write. Therefore it is a failure-state witness, not evidence that the indexed failure-atomicity behavior is satisfied.",
+  "review": "At the strengthened W2 head, the test injects a SQLite abort specifically on the remember_login_v1 clear, then observes startup throwing, in-memory activeUser=null and rememberLogin=false, durable active_user_v1='', durable remember_login_v1='true', mirrored local_key_values values matching those split settings, and unchanged sync-event/pending-change counts. This is concrete evidence of the split after the second settings write fails.",
+  "technical_blocker": "The startup branch clears _activeUser and _rememberLogin in memory, then awaits active_user_v1='' followed by remember_login_v1='false' as separate settings writes (app_store_startup_migrations.dart:63-70). The candidate observes the second-write failure split across both settings and local_key_values representations but does not establish atomic recovery or an owner-approved outcome for that split; it also does not inject failure at the first write. Therefore it is a failure-state witness, not evidence that the indexed failure-atomicity behavior is satisfied.",
   "next_evidence_needed": "Keep MISSING/NOT_RUN unless the requirement accepts the observed split as the specified behavior. Otherwise establish the first-write failure state and an approved recovery/atomicity outcome for both failure points; do not infer recovery from stable event counts."
 }
