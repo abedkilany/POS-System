@@ -12,6 +12,7 @@ import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/customers/customers_page.dart';
@@ -252,4 +253,152 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  // AUD-T01C-M01-W3-CSH012-RESTART
+  testWidgets('cash receipt remains printable after a SQLite reopen',
+      (tester) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.runAsync(() async {
+      final ready = await support.readyPhase5SqliteStore();
+      await ready.commerce.addOrUpdateCustomer(Customer(
+        id: 'm01-w3-csh012-restart-customer',
+        name: 'W3 Restart Receipt Customer',
+        phone: '555-1213',
+        address: 'W3 Restart Receipt Lane',
+      ));
+      await ready.catalog.addOrUpdateProduct(Product(
+        id: 'm01-w3-csh012-restart-product',
+        code: 'W3-CSH012-RESTART',
+        name: 'W3 Restart Receipt Product',
+        price: 30,
+        cost: 12,
+        stock: 5,
+        category: 'Audit',
+      ));
+      await ready.commerce.createSale(
+        customerId: 'm01-w3-csh012-restart-customer',
+        customerName: 'W3 Restart Receipt Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: 'm01-w3-csh012-restart-product',
+            productName: 'W3 Restart Receipt Product',
+            unitPrice: 30,
+            quantity: 1,
+          ),
+        ],
+      );
+      await _setReceiptActor(ready);
+      await AccountingService.createCashLocation(
+        name: 'W3 restart receipt drawer',
+        type: 'cash_drawer',
+        code: 'W3-CSH012-RESTART',
+        isDefault: false,
+        storeId: ready.runtime.identity.storeId,
+        branchId: ready.runtime.identity.branchId,
+        deviceId: ready.sync.deviceId,
+        createdBy: 'W3 Receipt Operator',
+      );
+      final location = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM cash_locations WHERE code = ? AND deleted_at = ''",
+        variables: const <Variable<Object>>[
+          Variable<String>('W3-CSH012-RESTART'),
+        ],
+      ).getSingle();
+      await AccountingService.openCashDrawer(
+        authorization: ready,
+        drawerNo: 'W3-CSH012-RESTART',
+        openingBalance: 0,
+        cashLocationId: location.read<String>('id'),
+        openedBy: 'W3 Receipt Operator',
+        openedByUserId: ready.security.activeUser!.id,
+        storeId: ready.runtime.identity.storeId,
+        branchId: ready.runtime.identity.branchId,
+        deviceId: ready.sync.deviceId,
+      );
+      await ready.accounting.settleAccountPayment(
+        accountType: 'customer',
+        accountId: 'm01-w3-csh012-restart-customer',
+        accountName: 'W3 Restart Receipt Customer',
+        amount: 7.5,
+        paymentMethod: 'Cash',
+        referenceNo: 'W3-CSH012-RESTART-RECEIPT',
+        notes: 'restart receipt fixture',
+        idempotencyKey: 'm01-w3-csh012-restart-payment',
+      );
+    });
+
+    final originalVoucher = await tester.runAsync(() async =>
+        SqliteMigrationManager.database!.customSelect(
+          "SELECT id FROM receipt_vouchers "
+          "WHERE idempotency_key = 'm01-w3-csh012-restart-payment' "
+          "AND deleted_at = ''",
+        ).getSingle());
+    final voucherId = originalVoucher!.read<String>('id');
+    await tester.runAsync(support.shutdownPhase5SqliteStoreForTesting);
+
+    final restartedStore = await tester.runAsync(() async {
+      final status = await SqliteMigrationManager
+          .initializeFromExistingSqliteIfValidated();
+      final db = SqliteMigrationManager.database;
+      if (!status.sqliteFoundationReady || db == null) {
+        throw StateError('The isolated receipt database did not reopen.');
+      }
+      await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+      await LocalDatabaseService.initialize();
+      final ready = AppStore();
+      await ready.initialize(hydrateHeavyData: false);
+      await ready.runtime.ensureHeavyDataLoaded(failOnError: true);
+      return ready;
+    });
+    addTearDown(() async {
+      await restartedStore!.runtime.prepareForShutdown();
+      restartedStore.dispose();
+    });
+    await tester.runAsync(() => _setReceiptActor(restartedStore!));
+
+    final reopenedVoucher = await tester.runAsync(() async =>
+        SqliteMigrationManager.database!.customSelect(
+          'SELECT customer_id, amount, status FROM receipt_vouchers WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(voucherId)],
+        ).getSingle());
+    expect(reopenedVoucher!.read<String>('customer_id'),
+        'm01-w3-csh012-restart-customer');
+    expect(reopenedVoucher.read<double>('amount'), 7.5);
+    expect(reopenedVoucher.read<String>('status'), 'posted');
+
+    final observer = _CashReceiptPrintObserver();
+    final previous = PrintingPlatform.instance;
+    PrintingPlatform.instance = observer;
+    addTearDown(() => PrintingPlatform.instance = previous);
+    await tester.pumpWidget(_page(restartedStore!));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(CustomersPage)));
+    final customer = find.text('W3 Restart Receipt Customer').first;
+    final customerTile = find.ancestor(
+      of: customer,
+      matching: find.byType(ListTile),
+    );
+    final ledgerButton = find.descendant(
+      of: customerTile,
+      matching: find.byTooltip(tr.text('account_ledger')),
+    );
+    expect(ledgerButton, findsOneWidget);
+    await tester.tap(ledgerButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final receiptButton = find.byTooltip('Print receipt');
+    expect(receiptButton, findsOneWidget);
+    await tester.tap(receiptButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(observer.calls, 1);
+    expect(observer.outputs, hasLength(1));
+    expect(String.fromCharCodes(observer.outputs.single), startsWith('%PDF-'));
+    expect(observer.outputs.single.length, greaterThan(400));
+    expect(tester.takeException(), isNull);
+  });
 }
