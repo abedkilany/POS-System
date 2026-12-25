@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "d9b4dff",
+  "requirement": "AUX-061.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_startup_migrations.dart:55-70",
+    "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart:28-97"
+  ],
+  "review": "The W2 incomplete-bootstrap candidates cover repeated and concurrent successful startup from the same persisted invalid Direct client configuration. They observe cleared active_user_v1/remember_login_v1, retained owner row and stable sync-event count.",
+  "technical_blocker": "The startup branch first clears _activeUser and _rememberLogin in memory, then awaits active_user_v1='' and remember_login_v1='false' as two separate settings writes. Neither write is wrapped in a transaction or rollback. A failure at the first or second settings write can leave different live/durable session combinations. The candidate tests do not inject either failure and therefore do not cover the indexed failure-atomicity axis.",
+  "next_evidence_needed": "Inject failure separately at each session-key write during incomplete-bootstrap startup, then compare in-memory session flags and both durable keys after each failure. Keep MISSING/NOT_RUN until those stage-specific outcomes and recovery policy are established."
+}
