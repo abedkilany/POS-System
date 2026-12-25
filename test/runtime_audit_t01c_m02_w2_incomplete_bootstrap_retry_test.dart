@@ -154,4 +154,62 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-M02-W2-AUX-061-FA-01 failed session invalidation leaves durable flags split',
+    () async {
+      final setup = await support.readyPhase5SqliteStore();
+      final ownerId = setup.security.storeOwnerUser!.id;
+      await LocalDatabaseService.setString('active_user_v1', ownerId);
+      await LocalDatabaseService.setString('remember_login_v1', 'true');
+      final eventsBeforeRestart = await _syncEventCount();
+      final clientIdentity = setup.runtime.identity.copyWith(
+        deviceRole: DeviceRole.client,
+        syncMode: SyncMode.directConnected,
+        activeSyncTransport: 'direct',
+        hostDeviceId: 'm02-w2-bootstrap-host',
+      );
+      await LocalDatabaseService.setString(
+        'app_identity_v1',
+        jsonEncode(clientIdentity.toJson()),
+      );
+      await const DirectSyncSettings(
+        apiBaseUrl: 'https://m02-w2-bootstrap.invalid',
+        peerDeviceId: 'm02-w2-bootstrap-host',
+        setupComplete: false,
+      ).save();
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      final db = SqliteMigrationManager.database!;
+      await db.customStatement('''
+        CREATE TRIGGER w2_reject_remember_login_clear
+        BEFORE INSERT ON settings
+        WHEN NEW.key = 'remember_login_v1'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected remember-login clear failure');
+        END
+      ''');
+      final startup = AppStore();
+      try {
+        await expectLater(startup.runtime.initialize(), throwsA(anything));
+        expect(startup.security.activeUser, isNull);
+        expect(startup.security.rememberLogin, isFalse);
+        final persistedActiveUser = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'active_user_v1'",
+        ).getSingle();
+        final persistedRememberLogin = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'remember_login_v1'",
+        ).getSingle();
+        expect(persistedActiveUser.read<String>('value'), '');
+        expect(persistedRememberLogin.read<String>('value'), 'true');
+        expect(await _syncEventCount(), eventsBeforeRestart);
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS w2_reject_remember_login_clear',
+        );
+        startup.dispose();
+      }
+    },
+  );
 }

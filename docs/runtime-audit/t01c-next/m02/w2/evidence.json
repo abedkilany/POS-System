@@ -263,6 +263,24 @@
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-009-FA-01 failed role delete leaves cache ahead of SQLite",
       "reason": "Injects failure when soft-deleting the typed user_roles row. The role has already been removed from the AppStore cache and a delete intent staged, while SQLite retains the role and no durable delete event exists. This is a negative atomicity finding, so keep SEC-009.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-012.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-012-FA-01 failed print profile save leaves cache ahead of SQLite",
+      "reason": "Injects rejection of the store_profile_v5 settings insert after updateStoreProfile changes the in-memory print profile. The durable profile remains unchanged and no store_profile event is durable. This is a negative failure-divergence finding, not proof of atomicity; keep SET-012.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-061.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-AUX-061-FA-01 failed session invalidation leaves durable flags split",
+      "reason": "Injects failure while clearing remember_login_v1 after startup has cleared active_user_v1. The runtime flags are both invalidated while SQLite has active_user_v1 empty and remember_login_v1 still true; no sync event is added. This negative partial-write finding keeps AUX-061.failure_atomicity open pending a transaction/compensation or approved contract. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-061.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-AUX-061 repeated incomplete-bootstrap startup stays invalidated",
+      "reason": "The candidate independently counts sync_events before and after successful startup invalidation and sees no new event. Startup source only clears local active_user_v1 and remember_login_v1 keys and does not call a sync owner. No approved sync payload/receiver contract was found, so this observation does not establish the required sync behavior; keep AUX-061.sync open for applicability or owner-contract resolution. Candidate execution remains NOT_RUN."
     }
   ]
 }

@@ -98,4 +98,72 @@ void main() {
       expect(eventInvoice['copies'], 2);
     }
   });
+
+  test(
+    'AUD-T01C-M02-W2-SET-012-FA-01 failed print profile save leaves cache ahead of SQLite',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      final beforeRow = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final beforeProfile =
+          jsonDecode(beforeRow.read<String>('value')) as Map<String, dynamic>;
+      final desired = store.runtime.profile.copyWith(
+        printSettings: store.runtime.profile.printSettings.copyWith(
+          documents: <String, PrintDocumentSettings>{
+            ...store.runtime.profile.printSettings.documents,
+            PrintDocumentKeys.salesInvoice: const PrintDocumentSettings(
+              format: PrintPaperFormats.mm58,
+              printerId: 'm02-w2-failed-save-printer',
+              directPrint: true,
+              copies: 3,
+            ),
+          },
+        ),
+      );
+      final eventsBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update'",
+      ).getSingle();
+      await db.customStatement('''
+        CREATE TRIGGER w2_reject_print_profile_write
+        BEFORE INSERT ON settings
+        WHEN NEW.key = 'store_profile_v5'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected print profile failure');
+        END
+      ''');
+
+      try {
+        await expectLater(
+          store.runtime.updateStoreProfile(desired),
+          throwsA(anything),
+        );
+        expect(
+          store.runtime.profile.printSettings
+              .forDocument(PrintDocumentKeys.salesInvoice)
+              .printerId,
+          'm02-w2-failed-save-printer',
+        );
+        final afterRow = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+        ).getSingle();
+        final afterProfile =
+            jsonDecode(afterRow.read<String>('value')) as Map<String, dynamic>;
+        expect(afterProfile, beforeProfile);
+        final eventsAfter = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+          "AND operation = 'update'",
+        ).getSingle();
+        expect(eventsAfter.read<int>('n'), eventsBefore.read<int>('n'));
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS w2_reject_print_profile_write',
+        );
+      }
+    },
+  );
 }
