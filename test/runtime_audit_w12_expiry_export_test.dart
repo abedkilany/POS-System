@@ -117,6 +117,8 @@ void main() {
     final outputs = <File>[
       File('${directory.path}/expiry-ui.csv'),
       File('${directory.path}/expiry-retry.csv'),
+      File('${directory.path}/expiry-overlap-a.csv'),
+      File('${directory.path}/expiry-overlap-b.csv'),
     ];
     var nextOutput = 0;
     const picker = MethodChannel('miguelruivo.flutter.plugins.filepicker');
@@ -161,6 +163,24 @@ void main() {
       baseFileName: 'w12-expiry-report-retry',
     );
     expect(await outputs[1].readAsString(), firstCsv);
+    // AUD-T01C-W12-INV027-CONCURRENCY: overlapping exports each create the
+    // complete same artifact through the existing file-picker seam.
+    await Future.wait<void>(<Future<void>>[
+      SqlResultExportService.exportRows(
+        rows: reportRows,
+        format: 'csv',
+        baseFileName: 'w12-expiry-report-overlap-a',
+      ),
+      SqlResultExportService.exportRows(
+        rows: reportRows,
+        format: 'csv',
+        baseFileName: 'w12-expiry-report-overlap-b',
+      ),
+    ]);
+    expect(await outputs[2].exists(), isTrue);
+    expect(await outputs[3].exists(), isTrue);
+    expect(await outputs[2].readAsString(), firstCsv);
+    expect(await outputs[3].readAsString(), firstCsv);
 
     await store.runtime.prepareForShutdown();
     store.dispose();
