@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SET-012.physical_reads_writes",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w15_device_policy_test.dart:315-334",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-444",
+    "lib/features/settings/settings_printer.dart:76-90,198-201"
+  ],
+  "review": "The W15-009 candidate writes a configured sales-invoice print profile twice, calls reloadAllAfterDatabaseChange, then independently invokes PrintService.resolveSelection and asserts the selected paper format, printer id, direct-print flag, copies, and in-memory sync projection. This is a meaningful post-reload consumer-output witness for those four print fields.",
+  "technical_limit": "The test does not directly query the durable settings row or local_key_values mirror, and it does not observe a platform print dispatch. Source shows updateStoreProfile records the full profile and _saveDirty writes the store_profile key, but the candidate does not independently compare that physical postimage. Its concurrent duplicate updates also do not establish a stable ordering contract. Therefore the exact physical read/write axis is only partly witnessed.",
+  "recommendation": "Keep PARTIAL / NOT_RUN. A narrow strengthening would directly read and decode the durable store_profile_v5 settings value (and local_key_values mirror if that mirror is part of the indexed contract), then compare the sales-invoice selection fields before any claim beyond the existing PrintService consumer output."
+}
