@@ -116,4 +116,33 @@ void main() {
     expect(results, everyElement(predicate<AccountAuthResult>((result) => result.ok)));
     client.close();
   });
+
+  test('M03 replayed subscriber delete sends the same account twice', () async {
+    final accountIds = <String>[];
+    final client = MockClient((request) async {
+      expect(request.method, 'DELETE');
+      expect(request.url.path, '/api/admin/subscribers');
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      accountIds.add(body['accountId'] as String);
+      return http.Response('{"ok":true,"message":"deleted"}', 200);
+    });
+    final service = AccountAuthService(client: client);
+
+    final first = await service.deleteAdminSubscriber(
+      adminToken: 'm03-admin-token',
+      subscriber: _subscriber,
+    );
+    final replay = await service.deleteAdminSubscriber(
+      adminToken: 'm03-admin-token',
+      subscriber: _subscriber,
+    );
+
+    expect(first.ok, isTrue);
+    expect(replay.ok, isTrue);
+    expect(accountIds, <String>[
+      _subscriber.accountId,
+      _subscriber.accountId,
+    ]);
+    client.close();
+  });
 }
