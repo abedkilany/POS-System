@@ -148,5 +148,23 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_restart_test.dart",
     "selector": "M03 verified recovery checkpoint metadata survives database reopen",
     "reason": "Creates and verifies a recovery checkpoint with a file-backed store, shuts down and reopens SQLite through a fresh fixture, then compares the durable checkpoint timestamp, verification timestamp, verified path, and artifact existence across the reopen."
+  },
+  {
+    "requirement_id": "AUX-005.invalid_boundary",
+    "test_path": "test/runtime_audit_t01c_m03_w3_assistant_retry_boundary_test.dart",
+    "selector": "M03 assistant chat blank question leaves history and settings untouched",
+    "reason": "Drives the indexed AssistantChatPage send action with whitespace. The source returns before provider-settings navigation and before beginExchange; the candidate queries the durable conversation count and checks the chat remains mounted."
+  },
+  {
+    "requirement_id": "AUX-047.retry_idempotency",
+    "test_path": "test/runtime_audit_t01c_m03_w3_assistant_retry_boundary_test.dart",
+    "selector": "M03 repeated assistant history rename keeps one stable conversation",
+    "reason": "Replays the same title update twice against the same persisted conversation ID through the history dialog. The candidate independently queries one row, the exact ID/title, and unchanged assistant turn cardinality."
+  },
+  {
+    "requirement_id": "AUX-042.invalid_boundary",
+    "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+    "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+    "reason": "Inserts a known-invalid audit digest, drives the Diagnostics integrity action, and checks the exact failure message, scanned-row count, and first-invalid row ID."
   }
 ]

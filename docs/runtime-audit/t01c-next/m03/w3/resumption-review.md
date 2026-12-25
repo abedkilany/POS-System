@@ -1,18 +1,16 @@
 # M03-W3 resumption evidence review
 
-**Review mode:** static source/ledger inspection only. Tests, analyzer, build, app and GitHub Actions were not run. Every execution state remains `NOT_RUN`.
-**Central ledger source:** `audit/t01c/next/architect-delivery` at `5ea516a2c663b372705028ee61ed983d1b46478d`.
-**Worker starting head:** `audit/t01c/next/m03/w3` at `7f4858c9abb700facff3d6f7963683b3608800d1`.
+**Review mode:** static source, manifest, and assertion inspection only. Tests, analyzer, build, app and GitHub Actions were not run. Every execution state remains `NOT_RUN`.
+**Exact central checkpoint:** `4942e1c3a6f4de7e365ba161adbd11267fb25875`.
+**Authoritative ownership filter:** `tracking_manager=M03` and `tracking_lane=M03-W3`.
+**Worker branch base:** `audit/t01c/next/m03/w3` at `7f4858c9abb700facff3d6f7963683b3608800d`.
 **Scope:** M03-W3 only. No application code or M01/M02-owned path was changed.
 
 ## Current open count
 
-Current central ledger assignment has **132 open M03-W3 pairs**: `MISSING` 121, `PARTIAL` 7, `BLOCKED` 4.
-An earlier pause summary reports 464 open pairs for all of M03. This review uses the current central CSV for W3 ownership and does not reinterpret that manager-level total.
+The exact checkpoint has **155 open M03-W3 pairs**: `MISSING` 121, `PARTIAL` 30, `BLOCKED` 4. The prior 132 count used the legacy `manager` column; it omitted 23 W3 rows whose legacy manager field is empty.
 
-## Static disposition review
-
-No new witness was added. The current open rows were checked against the lane claims, M03 blocker register, and referenced case selectors. The known claim-to-axis mismatches and blocked cases need an actual missing path, unresolved owner contract, or behavior beyond current source. Extending current declarations would risk recording assertions unsupported by their operation.
+## Open keys by ledger reason
 
 ### BLOCKED — AXIS_NOT_INDEPENDENTLY_CERTIFIED (1)
 
@@ -30,6 +28,10 @@ No new witness was added. The current open rows were checked against the lane cl
 
 `AUX-058.failure_atomicity`, `SYS-018.failure_atomicity`, `SYS-028.failure_atomicity`, `SYS-036.retry_idempotency`
 
+### PARTIAL — HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF (23)
+
+`AUX-005.invalid_boundary`, `AUX-005.normal`, `AUX-005.permissions`, `AUX-005.physical_reads_writes`, `AUX-010.cross_module`, `AUX-010.normal`, `AUX-010.physical_reads_writes`, `AUX-010.restart`, `AUX-024.cross_module`, `AUX-024.invalid_boundary`, `AUX-024.normal`, `AUX-024.physical_reads_writes`, `AUX-024.retry_idempotency`, `AUX-042.concurrency`, `AUX-042.failure_atomicity`, `AUX-042.invalid_boundary`, `SYS-004.permissions`, `SYS-004.restart`, `SYS-014.invalid_boundary`, `SYS-014.normal`, `SYS-014.permissions`, `SYS-014.retry_idempotency`, `SYS-014.sync`
+
 ### PARTIAL — W19-PEER-SCOPE (1)
 
 `SYS-040.sync`
@@ -38,15 +40,22 @@ No new witness was added. The current open rows were checked against the lane cl
 
 `AUX-031.invalid_boundary`, `AUX-031.normal`
 
-## Review findings
+## Existing witness review
 
-- `SYS-018.failure_atomicity`, `SYS-028.failure_atomicity`, and `AUX-058.failure_atomicity` remain partial: the cited unrun witness names a failure path, but does not independently establish the full app-visible, durable, and queued outcome required by the axis. No runtime claim is made.
-- `SYS-036.retry_idempotency` remains partial: the SQL write candidate has no stable replay identity contract; repeated SQL and repeat audit effects cannot be called idempotent based on the current owner scope.
-- `SYS-040.sync` remains partial: local persisted transport selection does not demonstrate a queued/applied peer event, acknowledgment, or transfer.
-- `AUX-031.normal` and `AUX-031.invalid_boundary` remain partial: parsing update metadata does not invoke the Settings check action, fetch path, or user feedback. The required route is unavailable in the authorized environment and cannot be claimed from the current model-only case.
-- `SYS-043.physical_reads_writes`, `SYS-043.restart`, `SYS-043.failure_atomicity`, and `AUX-066.failure_atomicity` remain blocked by the documented local-only/transaction boundaries. No valid extra durable state or failure path was found in the indexed operation under the current scope.
-- Historical `PARTIAL` rows without a worker claim need operation-specific evidence. The general historical locator is not sufficient to associate one existing test with all axes.
+- `AUX-042.invalid_boundary` has an existing exact W3 witness in `test/runtime_audit_t01c_m03_w3_integrity_test.dart`, selector “M03 diagnostics integrity action reports a known invalid stored record.” Static assertions directly insert a row with an invalid digest, invoke the Diagnostics integrity button, and check the exact failure result, scanned-row count, and first-invalid row ID. This is a candidate claim only; it remains `NOT_RUN` and the central ledger was not edited.
+- `SYS-018.failure_atomicity` and `SYS-028.failure_atomicity` cite W20/W17 test paths that are absent at the exact checkpoint tree. Their assertions cannot be independently reviewed or reproduced from this checkpoint.
+- `SYS-036.retry_idempotency` cites a present W18 SQL test. The case runs the same SQL twice and verifies the final value after reopen, but does not verify stable request identity, audit-event cardinality, or other repeated side effects. It does not establish the requested retry contract.
+- `SYS-040.sync` cites a present W19 settings test. It verifies persisted local Direct transport/bootstrap configuration; it does not create or observe a queued/applied peer event, acknowledgment, or transfer.
+- `AUX-058.failure_atomicity` cites a present W18 busy-checkpoint case. It invokes `SqliteMigrationManager.shutdown` directly and checks manager state plus committed WAL data after reopen. It does not invoke the indexed application window-close/drain route or inspect its producer/queue side effects.
+- `AUX-031.normal` and `AUX-031.invalid_boundary` cite a W22 update-manifest test path absent from the checkpoint tree. The ledger’s stated gap is also substantive: parsing metadata does not drive the indexed Settings update-check action, fetch, or feedback.
+- Historical candidates for the 23 unclaimed partial rows are helper/service/model or recovery tests, not the indexed owner operation: `LEG-454/455` exercise recovery-file validation rather than the Settings recovery action; `LEG-297/303` cover AppIdentity JSON only; `LEG-151` covers assistant service input validation; `LEG-094/153/477/504/506` cover AppStore or SQLite startup slices rather than the full app startup action; `LEG-533` and `AUD-R45-SYNC-ENTITY-FAMILIES` cover sync-domain/replay slices rather than the auto-sync controller; `LEG-154/155/157/158` cover audit recovery service behavior rather than the indexed Diagnostics action. No broader claim is justified from those declarations.
+
+## First W3 candidate batch
+
+- `AUX-005.invalid_boundary`: a new UI test submits whitespace through `AssistantChatPage`. Source review confirms `_sendQuestion` trims the input and returns before provider settings or history creation. Assertions inspect the durable conversation count and verify the chat remains mounted with no settings page; execution stays `NOT_RUN`.
+- `AUX-047.retry_idempotency`: a new UI test repeats the same rename intent for one stable conversation ID. Source review confirms the dialog passes that ID to an update scoped by ID and user scope. Assertions check one conversation row, the same ID/title, and unchanged turn-row cardinality; execution stays `NOT_RUN`.
+- `AUX-042.invalid_boundary`: the existing invalid-chain UI case is added to the W3 worker claim manifest as a candidate, with its selector and exact assertions above. No ledger status is changed.
 
 ## Resume point
 
-Continue from this worker branch commit. Preserve all unresolved pairs as open and `NOT_RUN`. Revisit a pair only when a new scoped witness, owner decision, or authorized production behavior change supplies the missing evidence.
+Continue on `audit/t01c/next/m03/w3-resume` from the follow-up commit containing this report and candidate tests. Keep all central statuses open pending independent Architect review. Preserve every execution state as `NOT_RUN`.
