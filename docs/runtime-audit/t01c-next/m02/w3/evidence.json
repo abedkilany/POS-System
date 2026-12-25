@@ -733,6 +733,19 @@
         "lib/data/app_store_manufacturing_reversal.dart:194-230",
         "test/runtime_audit_w13_manufacturing_test.dart:1320-1607"
       ]
+    },
+    {
+      "requirement_id": "PRD-021.physical_reads_writes",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "After deleting one of two supplier prices for a product, the candidate checks the in-memory active supplier list and directly queries both rows from supplier_product_prices. The deleted row retains its durable soft-delete marker and pending sync status, while the other supplier row remains active. This provides a physical SQLite observer for supplier-price deletion and its neighboring row; sync delivery is not claimed. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_supplier_insights.dart:335-351",
+        "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:371-397",
+        "test/runtime_audit_product_catalog_test.dart:233-339"
+      ]
     }
   ]
 }
