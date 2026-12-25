@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/manufacturing_pdf_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/inventory/manufacturing_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -441,6 +442,25 @@ void main() {
       ).getSingle()).data['n'],
       syncCount.data['n'],
     );
+    // AUD-T01C-W13-MFG-012-PHYSICAL: read the finished order row directly and
+    // build its PDF artifact from the same selected order fixture.
+    final persistedOrder = await db.customSelect(
+      "SELECT id, status, actual_output_quantity FROM manufacturing_orders "
+      "WHERE id = ? AND deleted_at = ''",
+      variables: [Variable<String>(order.id)],
+    ).getSingle();
+    expect(persistedOrder.data['id'], order.id);
+    expect(persistedOrder.data['status'], order.status);
+    expect(
+      (persistedOrder.data['actual_output_quantity'] as num).toDouble(),
+      order.actualOutputQuantity,
+    );
+    final pdf = await ManufacturingPdfService.buildManufacturingOrderPdf(
+      order: order,
+      bom: bom,
+      profile: store.runtime.profile,
+    );
+    expect(String.fromCharCodes(pdf.take(5)), '%PDF-');
   });
 
   // AUD-T01C-W13-MFG-013-INVALID_BOUNDARY
