@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "SEC-003.failure_atomicity",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_identity_users_authentication.dart:219-237",
+    "test/runtime_audit_t01c_m02_w1_logout_failure_atomicity_test.dart:11-43",
+    "test/runtime_audit_t01c_m02_w1_logout_remote_failure_test.dart:16-79"
+  ],
+  "source_observation": "Logout catches remote transport failure and continues locally, but it clears `_activeUser` and `_rememberLogin` before awaiting persistence of active_user_v1 and remember_login_v1. If the first local write fails, the method exits before the second write; the in-memory session can be signed out while the durable active-user key remains populated.",
+  "candidate_review": "The local failure candidate seeds an active owner and durable key, injects failure on the active-user clear, then compares in-memory session with the durable key. The separate transport-failure candidate checks local logout still proceeds when the remote request fails; it does not exercise local persistence failure.",
+  "review_disposition": "Keep MISSING/NOT_RUN. Remote outage fallback does not prove local failure atomicity. The candidate identifies a cache/durable divergence point, but no permitted execution or approved recovery behavior establishes the expected state after local clear failure.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
