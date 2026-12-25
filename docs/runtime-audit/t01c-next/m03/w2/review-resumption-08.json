@@ -1,0 +1,37 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "2d04e0b52584ca27236e7fda81d5df111152fc71",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-037.permissions",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_database_add_permission_test.dart",
+    "selector": "M03 database-view actor cannot add a database record",
+    "test_line": 34,
+    "assertions": [
+      70,
+      72,
+      79,
+      80,
+      83,
+      91,
+      99
+    ],
+    "source_reference": "lib/features/database/database_page_methods_01.dart#L572-L576; lib/features/database/database_page_methods_03.dart#L70-L73; lib/features/database/database_page_methods_03.dart#L157-L168",
+    "rationale": "A real DatabasePage is loaded with a selected JSON list, satisfying the add action's list precondition. With database.view but no database.manage, the exact menu item is disabled and tapping it yields no editor dialog. SQL checks preserve the complete original setting string and show no raw_write audit. The test claims the actual UI denial path only; it does not call private handlers directly.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-037.normal",
+      "reason": "The restricted actor cannot add a row, so this test contains no successful authorized insertion witness."
+    },
+    {
+      "requirement_id": "SYS-037.failure_atomicity",
+      "reason": "No failure is injected during row persistence, audit, refresh, or reload; denial side effects do not establish failure atomicity."
+    }
+  ]
+}

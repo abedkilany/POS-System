@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-037-database-add-permissions-01",
+  "worker": "M03-W2",
+  "source_architect_head": "2d04e0b52584ca27236e7fda81d5df111152fc71",
+  "execution": "NOT_RUN",
+  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "requirements": [
+    {
+      "requirement_id": "SYS-037.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_database_add_permission_test.dart",
+        "selector": "M03 database-view actor cannot add a database record",
+        "line": 34
+      },
+      "source_reference": "lib/features/database/database_page_methods_01.dart#L572-L576; lib/features/database/database_page_methods_03.dart#L70-L73; lib/features/database/database_page_methods_03.dart#L157-L168",
+      "verification_logic": "The fixture stores a list-valued settings entry and selects it in DatabasePage so the actual add-record menu action is applicable. A session with database.view but no database.manage sees the exact add item disabled; tapping it opens no editor. Independent SQLite reads preserve the row list and show no raw_write audit for the key. Source has both a menu permission condition and an editor guard.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
