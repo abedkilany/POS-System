@@ -1,0 +1,12 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "AUX-073.reversal",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:711-737",
+    "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:55-148"
+  ],
+  "review": "The normalizer transaction hard-deletes all but the newest active nonblank-product cost row and creates a partial unique index. The current witness confirms the chosen newest/tie-break row remains, an already deleted historical row survives, and blank-product rows are retained. It does not preserve the duplicate active row it deletes in a tombstone or archive, and no inverse/compensation API is present in this migration path. Therefore the test demonstrates intended consolidation and retained unrelated history, but not reversal of a normalized-away active cost snapshot. Keep PARTIAL/NOT_RUN pending an owner-approved recovery contract or a witness that identifies a supported compensation path and its exact durable effects. No test was executed."
+}
