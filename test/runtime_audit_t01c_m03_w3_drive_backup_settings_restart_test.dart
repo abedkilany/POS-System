@@ -176,4 +176,75 @@ void main() {
       expect(loaded.folderId, 'm03-folder-before-failure');
     },
   );
+
+  testWidgets(
+    'M03 enabled automatic Drive backup survives SQLite reopen',
+    (tester) async {
+      m03UseWideView(tester);
+      final root =
+          Directory.systemTemp.createTempSync('m03-drive-enabled-restart-');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final databaseFile = File('${root.path}/store.sqlite');
+      final secureValues = <String, String>{};
+      var fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureValues,
+        ),
+      ))!;
+      await GoogleDriveBackupService.saveSettings(
+        const GoogleDriveBackupSettings(
+          enabled: false,
+          clientId: 'm03-drive-enabled-client',
+          clientSecret: 'm03-drive-enabled-secret',
+          folderId: 'm03-drive-enabled-folder',
+          refreshToken: 'M03-enabled-refresh-token',
+          accessToken: 'M03-enabled-access-token',
+          accessTokenExpiresAt: null,
+          dailyCount: 3,
+          weeklyCount: 2,
+          monthlyCount: 1,
+        ),
+      );
+
+      var tr = await _openDriveSettings(tester, fixture);
+      final googleDriveTitle = find.text(tr.text('google_drive_backup'));
+      final driveTile = find.ancestor(
+        of: googleDriveTitle,
+        matching: find.byType(InkWell),
+      );
+      final driveSwitch =
+          find.descendant(of: driveTile, matching: find.byType(Switch));
+      expect(driveSwitch, findsOneWidget);
+      expect(tester.widget<Switch>(driveSwitch).value, isFalse);
+      await tester.tap(driveSwitch);
+      await tester.pumpAndSettle();
+      expect((await GoogleDriveBackupService.loadSettings()).enabled, isTrue);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await fixture.close();
+      fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureValues,
+        ),
+      ))!;
+      tr = await _openDriveSettings(tester, fixture);
+
+      final reopenedTitle = find.text(tr.text('google_drive_backup'));
+      final reopenedTile = find.ancestor(
+        of: reopenedTitle,
+        matching: find.byType(InkWell),
+      );
+      final reopenedSwitch =
+          find.descendant(of: reopenedTile, matching: find.byType(Switch));
+      expect(reopenedSwitch, findsOneWidget);
+      expect(tester.widget<Switch>(reopenedSwitch).value, isTrue);
+      final reopenedSettings = await GoogleDriveBackupService.loadSettings();
+      expect(reopenedSettings.enabled, isTrue);
+      expect(reopenedSettings.clientId, 'm03-drive-enabled-client');
+      expect(reopenedSettings.folderId, 'm03-drive-enabled-folder');
+    },
+  );
 }
