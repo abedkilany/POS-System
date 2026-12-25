@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "2fc6fbb9e214ec7ed8e09a1e8e117a0e2c3378ac",
+  "scope": "M01-W3 owned PUR-001 failure atomicity with a dedicated transactional witness",
+  "assignment_reference": {
+    "path": "docs/runtime-audit/t01c-evidence-repair/M01_assignment.json",
+    "lane": "M01-W3",
+    "requirement_id": "PUR-001.failure_atomicity",
+    "prior_worker_locator": "test/runtime_audit_w02_purchase_gap_cases_test.dart:1474"
+  },
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-001.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_creation_atomicity_test.dart",
+        "selector": "draft purchase creation rolls back header and side effects when line insert fails",
+        "line": 13,
+        "end_line": 96
+      },
+      "source_reference": "lib/data/app_store_purchases_create.dart:161-170, 330-361; lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:347-356; test/runtime_audit_t01c_m01_w3_purchase_creation_atomicity_test.dart:13-96",
+      "verification_logic": "The test injects a SQLite abort on the purchase_items insert for its fixture product. The service upserts the purchase header and item rows inside one SQLite transaction, so the trigger fires after the header path begins and before commit. Assertions compare purchase, purchase-item, and purchase-sync row counts before and after, plus in-memory purchase cardinality and product stock. The assignment maps this requirement to M01-W3; its prior W02 locator only checks invalid line input, while this W3-specific witness injects a commit-stage failure.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Static review maps the injected failure to the transactional item insert and confirms assertions cover durable, in-memory, sync, and stock state; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
