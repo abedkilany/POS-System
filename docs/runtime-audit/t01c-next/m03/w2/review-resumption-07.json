@@ -1,0 +1,35 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "2d04e0b52584ca27236e7fda81d5df111152fc71",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-038.invalid_boundary",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_invalid_boundary_test.dart",
+    "selector": "M03 raw JSON editor rejects malformed JSON without writing",
+    "test_line": 31,
+    "assertions": [
+      58,
+      69,
+      70,
+      78,
+      86
+    ],
+    "source_reference": "lib/features/database/database_page_methods_03.dart#L186-L225",
+    "rationale": "The test opens the actual raw editor via DatabasePage with the authorized fixture session, submits a malformed non-empty JSON string, and checks the visible invalid_json result. The source catch returns before `_writeSelectedKey`; direct SQL assertions verify the exact stored value remains and no raw_write audit exists. This is a narrow parser-boundary witness only.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-038.failure_atomicity",
+      "reason": "Malformed input is rejected before the persistence boundary. It cannot establish transaction behavior if storage, later audit insertion, refresh, or reload fails."
+    },
+    {
+      "requirement_id": "SYS-038.reversal",
+      "reason": "The test makes no persisted change and exercises no compensating or reversal path."
+    }
+  ]
+}
