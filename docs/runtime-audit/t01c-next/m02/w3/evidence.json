@@ -773,6 +773,20 @@
         "lib/data/app_store_pricing_costing.dart:291-304",
         "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart:176-235"
       ]
+    },
+    {
+      "requirement_id": "PRD-018.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-018-N-01 products page displays persisted price history",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate creates a product and two wholesale price changes, opens the ProductsPage price-history control, and asserts the dialog displays the selected product, exact old/new amount and currency, and manual-change source. This exercises the indexed user-facing history view over actual persisted price history; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/products/products_page_methods_01.dart:383-386",
+        "lib/features/products/products_page_methods_02.dart:5-65",
+        "lib/data/app_store_pricing_costing.dart:489-512",
+        "test/runtime_audit_t01c_m02_w3_price_history_view_test.dart:13-59"
+      ]
     }
   ]
 }
