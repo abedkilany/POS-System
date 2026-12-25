@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "bc97c1272f4f522b4a6f07fefb2e8028a3492407",
+  "scope": "Expense settlement observable calculation and category editor permission",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 6,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-014.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP014-PERM category manager is unreachable without expense management permission",
+        "line": 170
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-482; lib/features/expenses/expenses_page.dart",
+      "verification_logic": "The test applies a session with expenses.view and without expenses.manage, opens the Expenses page, and asserts that the category and type management entry points are absent and the add action is disabled. This maps to the category editor permission axis because the exact category editor entry point is unavailable to the restricted actor.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the actor grant and UI assertions are offered for structural review only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-008.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008 credit expense settlement updates payable and cash once on same-key replay",
+        "line": 54
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-520; lib/core/services/cash_operation_service.dart:155-260",
+      "verification_logic": "A posted credit expense is settled through a cash withdrawal against its resolved payable account. The witness observes the liability decrease and the drawer balance change after the operation.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the witness calls the underlying withdrawal service directly rather than tapping the cash page dialog.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-008.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008 credit expense settlement updates payable and cash once on same-key replay",
+        "line": 54
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-520; lib/core/services/cash_operation_service.dart:155-260",
+      "verification_logic": "For a fixture payable of 47 and settlement amount 19, the witness independently expects 28 outstanding and 81 cash from an initial drawer balance of 100. It also checks a 19 debit and zero credit on the resolved payable account.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; expected values are fixture-derived and assertions have not been observed at runtime.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-008.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008 credit expense settlement updates payable and cash once on same-key replay",
+        "line": 54
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-520; lib/core/services/cash_operation_service.dart:155-260",
+      "verification_logic": "The witness reads cash_locations, cash_operations, journal_entries, and journal_lines directly through the Drift database after the service operation and checks the persisted settlement values and row count.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; direct database reads are present, but runtime persistence has not been verified.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-008.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008 credit expense settlement updates payable and cash once on same-key replay",
+        "line": 54
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-520; lib/core/services/cash_operation_service.dart:155-260",
+      "verification_logic": "The witness links the expense liability to a cash drawer withdrawal and independently observes both the updated payable balance and cash journal debit.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the linked module outcomes are asserted but remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-008.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008 credit expense settlement updates payable and cash once on same-key replay",
+        "line": 54
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-306; lib/core/services/cash_operation_service.dart:155-260",
+      "verification_logic": "The test calls the same withdrawal intent twice with the same expense-specific idempotency key, then asserts one posted cash operation, one payable journal line, one 19-unit reduction, and one 19-unit cash reduction.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; replay outcome assertions are offered for review only.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "excluded_candidate": {
+    "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_test.dart",
+    "unmapped_claims": [
+      "EXP-008.concurrency",
+      "EXP-008.failure_atomicity",
+      "EXP-008.reversal",
+      "EXP-008.restart",
+      "EXP-008.sync"
+    ],
+    "reason": "The test does not overlap requests, inject a commit failure, reverse the operation, reopen the database, or inspect an exported sync payload."
+  }
+}

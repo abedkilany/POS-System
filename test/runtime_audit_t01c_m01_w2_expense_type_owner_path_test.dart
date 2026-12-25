@@ -167,7 +167,7 @@ void main() {
   );
 
   testWidgets(
-    'expense type manager is unreachable without expense management permission',
+    'AUD-T01C-M01-W2-EXP014-PERM category manager is unreachable without expense management permission',
     (tester) async {
       final store = await support.readyPhase5SqliteStore();
       const id = 'm01-w2-expense-viewer';

@@ -51,7 +51,7 @@ void main() {
   tearDown(SqliteMigrationManager.resetForTesting);
 
   test(
-    'credit expense settlement updates payable and cash once on same-key replay',
+    'AUD-T01C-M01-W2-EXP008 credit expense settlement updates payable and cash once on same-key replay',
     () async {
       final db = await _open();
       addTearDown(db.close);
