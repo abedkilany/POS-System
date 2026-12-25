@@ -119,6 +119,30 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
       "reason": "Replaces a unit referenced by a product and deletes the old unit, then independently reads the product's replacement unit, the old unit deletion marker, and the active replacement row from SQLite. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-008.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
+      "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
+      "reason": "Reads the initial expiry batch row directly, applies the status change through the inventory owner, and independently reads the persisted status and incremented version from SQLite. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-009.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_batch_adjust_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-009-N-01 expiry batch quantity adjustment persists movement",
+      "reason": "Reads the seeded batch balance directly, applies the expiry-batch quantity adjustment, then checks the persisted balance/version and matching stock movement directly from SQLite. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-003.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "Deletes the indexed product through the catalog owner, then independently reads its durable deletion marker and matching delete event from SQLite. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-014.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-014-N-01 set product price persists selected list and history",
+      "reason": "Sets the indexed product price through the catalog owner and independently reads its normalized product_prices row plus the exact old/new product_price_history values from SQLite. Candidate execution remains NOT_RUN."
     }
   ]
 }
