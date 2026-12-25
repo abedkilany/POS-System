@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SET-004.failure_atomicity",
+  "candidate_commit": "d96cb6ab",
+  "candidate_status": "PARTIAL_NOT_RUN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w14_store_currency_test.dart:983-1150",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-360",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-473",
+    "lib/core/storage/sqlite/sync_sqlite_store.dart:86-143"
+  ],
+  "review": "The corrected witness injects failure in the store_profile_v5 settings INSERT after updateStoreProfile assigns the normalized profile in memory and records the store_profile update. It compares the durable settings and local_key_values profile preimages with post-failure rows, observes the attempted profile in cache and the new durable event and pending payload, then reloads and sees the prior durable profile. The source starts profile persistence and sync event/queue persistence as separate Future writes, so this is a concrete split-failure postimage rather than an atomic rollback result.",
+  "scope_limit": "This proves the selected failure split and reload behavior only. It does not demonstrate a successful atomicity/compensation contract or establish rollback of the separately written outbox payload.",
+  "recommendation": "Retain PARTIAL / NOT_RUN. The corrected assertions are source-aligned and stronger than the earlier no-mutation claim, but do not satisfy an atomicity outcome."
+}
