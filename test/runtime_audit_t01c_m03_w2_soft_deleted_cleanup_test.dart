@@ -48,6 +48,45 @@ void main() {
         reason: 'Cleanup writes sync state only; the business key remains stale.');
   });
 
+  test('AUX-004 cleanup honors the retention cutoff on both sides', () async {
+    final fixture = await M03Fixture.open();
+    const expiredId = 'm03-cutoff-expired-tombstone';
+    const retainedId = 'm03-cutoff-retained-tombstone';
+    final now = DateTime.now();
+    for (final product in <Product>[
+      Product(
+        id: expiredId,
+        name: expiredId,
+        code: expiredId,
+        price: 12,
+        cost: 5,
+        stock: 0,
+        category: 'M03',
+        deletedAt: now.subtract(const Duration(days: 30, seconds: 2)),
+      ),
+      Product(
+        id: retainedId,
+        name: retainedId,
+        code: retainedId,
+        price: 12,
+        cost: 5,
+        stock: 0,
+        category: 'M03',
+        deletedAt: now.subtract(const Duration(days: 30)) +
+            const Duration(seconds: 2),
+      ),
+    ]) {
+      await fixture.store.catalog.addOrUpdateProduct(product);
+    }
+    await fixture.store.sync.markAllChangesSynced();
+
+    expect(await fixture.store.sync.cleanupSoftDeletedRecords(), 1);
+    final remainingIds =
+        fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id);
+    expect(remainingIds, isNot(contains(expiredId)));
+    expect(remainingIds, contains(retainedId));
+  });
+
   test('AUX-004 overlapping cleanup calls remove a tombstone once', () async {
     final fixture = await M03Fixture.open();
     const expiredId = 'm03-concurrent-expired-tombstone';
