@@ -45,6 +45,15 @@ void main() {
         ),
         throwsArgumentError,
       );
+      await expectLater(
+        store.inventory.transferStock(
+          productId: 'm02-w3-same-warehouse-product',
+          fromWarehouseId: warehouse.id,
+          toWarehouseId: warehouse.id,
+          quantity: 3,
+        ),
+        throwsArgumentError,
+      );
 
       final orderCountAfter = await db.customSelect(
         'SELECT COUNT(*) AS count FROM warehouse_transfer_orders',
