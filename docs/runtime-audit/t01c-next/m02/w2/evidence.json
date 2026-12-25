@@ -137,6 +137,49 @@
       "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
       "selector": "recipe component add and remove persist aligned rows and retain one component",
       "reason": "Seeds raw components through the Catalog owner, selects a catalog product in the Manufacturing UI, saves the recipe and checks the resulting component productId and quantity in the Manufacturing BOM. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-002.normal",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",
+      "reason": "Performs a successful remembered login through SecurityService and asserts the active user has the normalized username. The direct success result and owning session state establish the normal login path. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-002.physical_reads_writes",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",
+      "reason": "After successful login, independently reads the matching durable user through BusinessSqliteStore.readUsers and asserts lastLoginAt is persisted and passwordHash is not the plaintext password. Candidate execution remains NOT_RUN."
+    },
+    },
+    {
+      "requirement_id": "SEC-002.normal",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",
+      "reason": "Performs a successful remembered login through SecurityService and asserts the active user has the normalized username. The direct success result and owning session state establish the normal login path. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-002.physical_reads_writes",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",
+      "reason": "After successful login, independently reads the matching durable user through BusinessSqliteStore.readUsers and asserts lastLoginAt is persisted and passwordHash is not the plaintext password. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-027.normal",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "With reportsExport enabled, taps the report page Export CSV button and verifies the file selected by the mocked picker exists and contains the expected supplier batch number and quantity. This exercises the visible UI action and its produced CSV artifact. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-027.physical_reads_writes",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "Reads the expiry report rows from SQLite before export and asserts the persisted product name, supplier batch number, quantity and warehouse ID; then taps the UI Export CSV action and verifies the resulting artifact contains the supplier batch number and quantity. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-027.permissions",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "Renders the report as a user with inventoryView only and asserts the Export CSV button is disabled; after applying inventoryView plus reportsExport, it asserts the same action is enabled and exports the CSV. Candidate execution remains NOT_RUN."
     }
   ]
 }
