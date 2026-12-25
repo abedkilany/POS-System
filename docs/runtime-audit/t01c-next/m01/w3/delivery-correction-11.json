@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile SUP-004 sync candidate after central acceptance",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "SUP-004.sync",
+      "source_batch": "delivery-batch-30.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current M01 ledger already marks this key ACCEPTED_NOT_RUN from the same witness path."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
