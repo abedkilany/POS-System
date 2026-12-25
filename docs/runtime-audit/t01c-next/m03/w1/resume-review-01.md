@@ -81,3 +81,7 @@ The `SYS-022.physical_reads_writes` test now uses a file-backed `M03Fixture`: af
 - `SYS-033.restart`: the download produces a user-selected filesystem artifact (`settings_page_backup_widgets.dart:656-660`; `backup_download_service_stub.dart:28-45`). A test can verify bytes at the selected path, but cannot establish process-restart behavior without an app/process restart checkpoint. No such execution is allowed in this lane.
 
 These are blocker notes for independent review, not acceptance claims or central status changes. Tests remain `NOT_RUN`.
+
+## AUX-052.physical_reads_writes candidate (NOT_RUN)
+
+Added `test/runtime_audit_t01c_m03_w1_assistant_model_refresh_stored_key_test.dart`, selector `provider model refresh reads the saved key and leaves it unchanged`. It writes a fixture Gemini key to the secure-store seam, drives the provider settings refresh without typing a key, captures the exact Gemini models GET/header and selected model, then independently re-reads secure storage and compares the saved key. The UI path is `assistant_provider_settings_page.dart:204-253`; credential access is through `AssistantProviderSettingsService.readApiKey`. This covers the saved credential read, external GET, and UI result while asserting no key mutation. Candidate only; central status unchanged and execution remains `NOT_RUN`.
