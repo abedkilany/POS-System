@@ -47183,6 +47183,21 @@
       "line": 7,
       "end_line": 42,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "298b3a69e96ae6d7c3750f575b667c49a053b287",
+      "requirement_id": "SYS-039.cross_module",
+      "witness_ref": "298b3a69e96ae6d7c3750f575b667c49a053b287",
+      "test_path": "test/runtime_audit_t01c_m03_w3_database_delete_behavior_test.dart",
+      "selector": "M03 deleting the selected store-profile key refreshes the runtime consumer",
+      "reason": "The witness drives the DatabasePage selected-key deletion and independently queries SQLite to prove store_profile_v5 is absent. It then checks the AppStore store-profile consumer has reloaded the default profile and verifies one database delete audit row. Static review confirms the handler deletes the selected key, logs the mutation, and invokes refreshAfterDatabaseChange for that exact key. This certifies the database-to-runtime-profile cross-module outcome; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 81,
+      "end_line": 129,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80623,6 +80638,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 7,
         "end_line": 42,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-039.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness drives the DatabasePage selected-key deletion and independently queries SQLite to prove store_profile_v5 is absent. It then checks the AppStore store-profile consumer has reloaded the default profile and verifies one database delete audit row. Static review confirms the handler deletes the selected key, logs the mutation, and invokes refreshAfterDatabaseChange for that exact key. This certifies the database-to-runtime-profile cross-module outcome; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "298b3a69e96ae6d7c3750f575b667c49a053b287",
+        "requirement_id": "SYS-039.cross_module",
+        "witness_ref": "298b3a69e96ae6d7c3750f575b667c49a053b287",
+        "test_path": "test/runtime_audit_t01c_m03_w3_database_delete_behavior_test.dart",
+        "selector": "M03 deleting the selected store-profile key refreshes the runtime consumer",
+        "reason": "The witness drives the DatabasePage selected-key deletion and independently queries SQLite to prove store_profile_v5 is absent. It then checks the AppStore store-profile consumer has reloaded the default profile and verifies one database delete audit row. Static review confirms the handler deletes the selected key, logs the mutation, and invokes refreshAfterDatabaseChange for that exact key. This certifies the database-to-runtime-profile cross-module outcome; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 81,
+        "end_line": 129,
         "execution": "NOT_RUN"
       }
     }
