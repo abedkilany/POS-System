@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-016.normal",
+      "manager": "M01",
+      "manager_head": "3888336e87d0abd896da0d3837ece042944afb9a",
+      "witness_revision": "3888336e87d0abd896da0d3837ece042944afb9a",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 220,
+      "end_line": 337,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "After selecting a newly created category in the actual expense form, the witness uses the Expense Type manager to create a named type and then selects it in the live expense-type dropdown. This proves the normal type creation flow through its owning form. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-016.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "3888336e87d0abd896da0d3837ece042944afb9a",
+      "witness_revision": "3888336e87d0abd896da0d3837ece042944afb9a",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 220,
+      "end_line": 365,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The test independently reads and decodes SQLite settings key `expense_types_master_v1`, indexes the created category, and asserts exactly one matching type entry. This is a physical read/write witness of the type catalog. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-016.restart",
+      "manager": "M01",
+      "manager_head": "3888336e87d0abd896da0d3837ece042944afb9a",
+      "witness_revision": "3888336e87d0abd896da0d3837ece042944afb9a",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 220,
+      "end_line": 415,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "After shutting down the original store and reopening a distinct validated SQLite handle with a fresh AppStore, the witness selects the parent category and verifies the created type remains available in the expense-type dropdown. This establishes restart persistence across the owning route. Execution remains NOT_RUN."
+    }
+  ]
+}
