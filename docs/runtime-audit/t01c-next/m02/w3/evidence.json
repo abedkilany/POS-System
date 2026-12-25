@@ -1150,6 +1150,17 @@
         "lib/data/app_store_persistence_sync_core_outbox.dart:50-59",
         "test/runtime_audit_w12_counts_transfers_test.dart:224-325"
       ]
+    },
+    {
+      "requirement_id": "INV-009.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The existing batch stock race test observes an insufficient-stock rejection and durable winner movement set, but it does not inject a commit-stage write failure. adjustExpiryBatchStock groups batch balance adjustment, the accounting journal, stock movement writes and balance assertions inside one SQLite transaction; cache mirroring and the stock_movement sync event occur only after the transaction completes. This source ordering provides a precise failure seam but not a behavioral rollback witness. Keep the axis open for an injected trigger abort within the transaction and independent checks that batch quantity, journal, movements, compatibility cache and sync events all retain the pre-operation state.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:366-416",
+        "lib/data/app_store_inventory_count_reversal_batches.dart:441-545",
+        "test/runtime_audit_w11_stock_expiry_test.dart:1148-1262"
+      ]
     }
   ],
   "candidates": [
