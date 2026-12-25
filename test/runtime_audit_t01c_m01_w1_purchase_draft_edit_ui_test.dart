@@ -1,7 +1,9 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
 import 'package:ventio/models/purchase_item.dart';
@@ -124,6 +126,27 @@ void main() {
       expect(saved.items.single.quantity, 3);
       expect(saved.items.single.unitCost, 7);
       expect(saved.subtotal, 21);
+
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        'SELECT status, version, sync_status FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).get();
+      expect(persisted, hasLength(1));
+      expect(persisted.single.read<String>('status'), 'Draft');
+      expect(persisted.single.read<int>('version'), draft.version + 1);
+      expect(persisted.single.read<String>('sync_status'), 'pending');
+      final persistedLines = await SqliteMigrationManager.database!.customSelect(
+        'SELECT product_id, quantity, unit_cost FROM purchase_items '
+        'WHERE purchase_id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).get();
+      expect(persistedLines, hasLength(1));
+      expect(
+        persistedLines.single.read<String>('product_id'),
+        'm01-w1-purchase-draft-ui-product',
+      );
+      expect(persistedLines.single.read<double>('quantity'), 3);
+      expect(persistedLines.single.read<double>('unit_cost'), 7);
       expect(tester.takeException(), isNull);
     },
   );

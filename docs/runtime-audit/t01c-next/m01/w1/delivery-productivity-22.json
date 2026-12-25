@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "43c673c6457e9792277c3fb155ada0acbe2fdcc7",
+  "scope": "Current-ledger-filtered purchase line edit: normal path, total calculation, and durable line readback",
+  "bundle_summary": {
+    "keys": 3,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 3,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-016.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+        "selector": "Purchases dialog edits an existing draft line and saves the new total",
+        "line": 30
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart:347-411; lib/features/purchases/purchases_page_dialog_ui.dart:683-696",
+      "verification_logic": "The test starts from an existing persisted draft, opens its details, uses the owning Edit purchase dialog and its edit-line interaction, then saves through the Purchases dialog. It verifies the same purchase is still a draft with version incremented and the replacement line visible in AppStore state.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+        "selector": "Purchases dialog edits an existing draft line and saves the new total",
+        "line": 30
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart:347-411; lib/features/purchases/purchases_page_dialog_ui.dart:683-696",
+      "verification_logic": "The dialog changes the line from quantity 2 at unit cost 4 to quantity 3 at unit cost 7; the updated purchase total is asserted as 21 and the persisted replacement line independently reads those exact quantity and unit-cost values.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-016.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+        "selector": "Purchases dialog edits an existing draft line and saves the new total",
+        "line": 30
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart:347-411; lib/features/purchases/purchases_page_dialog_ui.dart:683-696",
+      "verification_logic": "After the UI save, the test directly queries SQLite purchases and purchase_items by the original purchase ID and verifies draft status, incremented version, pending sync state, product ID, quantity, and unit cost.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
