@@ -403,6 +403,25 @@ void main() {
       await store.inventory.totalStockFromSqlite('audit-w02-other-product'),
       0,
     );
+    await addLine('2', '6');
+    expect(find.text('W02 fixture product'), findsOneWidget);
+    expect(find.text('W02 other product'), findsOneWidget);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(16, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.byIcon(Icons.delete_outline).last);
+    await tester.pumpAndSettle();
+    expect(find.text('W02 fixture product'), findsNothing);
+    expect(find.text('W02 other product'), findsOneWidget);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(4, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
     // AUD-T01C-W02-100.
     await tester.tap(find.byIcon(Icons.delete_outline).last);
     await tester.pumpAndSettle();
