@@ -439,12 +439,6 @@
       "reason": "The candidate seeds two supplier-specific prices for the same product through the public owner (selected supplier USD 4.50, competing supplier USD 2.25), selects the 4.50 supplier in the purchase workstation, opens the exact product purchase dialog and asserts the initial cost field is 4.50 rather than the competing price or product fallback cost 6. This exercises supplier-specific selection on the receiving route; remains PARTIAL / NOT_RUN pending independent review."
     },
     {
-      "requirement_id": "PRD-017.failure_atomicity",
-      "test_path": "test/runtime_audit_pricing_test.dart",
-      "selector": "AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite",
-      "reason": "The candidate injects an abort on insertion of the exact product_price_overrides LBP row during setProductPriceOverride. It checks that the in-memory override is active at 900000 while an independent BusinessSqliteStore read finds no matching durable row. This is a cache/storage failure split, not a passing atomicity result; remains PARTIAL / NOT_RUN pending independent review."
-    },
-    {
       "requirement_id": "SET-014.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-014-FA-01 failed stock policy save leaves cache ahead of SQLite",
@@ -479,6 +473,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
       "selector": "M02 costing method transition is independently visible in SQLite and exported full_store snapshot",
       "reason": "Calls the public costing-method setter for FIFO, checks the active in-memory method changed, directly reads the single open FIFO history row, and verifies the full_store snapshot contains the same transition. The SQLite test-store normal path remains PARTIAL/NOT_RUN pending independent review; it does not show production availability because Phase 4 locks production to Batch."
+    },
+    {
+      "requirement_id": "PRD-017.failure_atomicity",
+      "test_path": "test/runtime_audit_pricing_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite",
+      "reason": "The candidate injects an abort on insertion of the exact product_price_overrides LBP row during setProductPriceOverride. It checks the in-memory override is active at 900000, BusinessSqliteStore has no matching row, and a direct SQLite count for the exact product_price_id/currency row remains at its preimage. This is a cache/storage failure split, not passing atomicity; remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
