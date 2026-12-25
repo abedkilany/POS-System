@@ -643,6 +643,18 @@
         "lib/data/app_store_inventory_batch_reversal.dart:4-230",
         "test/runtime_audit_w11_stock_expiry_test.dart:387-626"
       ]
+    },
+    {
+      "requirement_id": "INV-010.restart",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "After completing the batch adjustment reversal, the test shuts down the current AppStore and opens a fresh AppStore over the same validated SQLite database. It then directly reads the batch status and inventory quantity, asserting active status and the restored quantity of 5. This is the restart persistence checkpoint for the reversal result; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_batch_reversal.dart:4-230",
+        "test/runtime_audit_w11_stock_expiry_test.dart:594-625"
+      ]
     }
   ]
 }
