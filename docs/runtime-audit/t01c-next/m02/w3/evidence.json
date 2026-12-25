@@ -800,16 +800,17 @@
       ]
     },
     {
-      "requirement_id": "INV-018.invalid_boundary",
-      "test_path": "test/runtime_audit_t01c_m02_w3_transfer_order_boundary_test.dart",
-      "selector": "AUD-T01C-M02-W3-INV-018-I-01 transfer order rejects untracked and missing products before writes",
+      "requirement_id": "PRD-018.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_history_view_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-018-N-01 products page displays persisted price history",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "The candidate submits a positive-quantity transfer order first for an existing product that does not track stock, then for a missing product. It expects StateError and ArgumentError respectively and independently compares durable transfer-order and transfer movement row counts before and after both rejected calls. This adds the uncovered tracked-product and missing-product boundaries without claiming runtime success; execution remains NOT_RUN.",
+      "reason": "The candidate creates a product and two wholesale price changes, opens the ProductsPage price-history control, and asserts the dialog displays the selected product, exact old/new amount and currency, and manual-change source. This exercises the indexed user-facing history view over actual persisted price history; execution remains NOT_RUN.",
       "source_references": [
-        "lib/data/app_store_warehouse_cash.dart:133-158",
-        "lib/data/app_store_warehouse_cash.dart:160-205",
-        "test/runtime_audit_t01c_m02_w3_transfer_order_boundary_test.dart:9-83"
+        "lib/features/products/products_page_methods_01.dart:383-386",
+        "lib/features/products/products_page_methods_02.dart:5-65",
+        "lib/data/app_store_pricing_costing.dart:489-512",
+        "test/runtime_audit_t01c_m02_w3_price_history_view_test.dart:13-59"
       ]
     }
   ]
