@@ -1224,6 +1224,18 @@
         "test/runtime_audit_sale_cost_layers_test.dart:65-150",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-117.md"
       ]
+    },
+    {
+      "requirement_id": "INV-003.normal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the candidate checks more than an in-memory value: it directly asserts exactly one open FIFO history row with the requested reason, then finds the same transition in a full-store snapshot. This is a concrete successful SQLite-test-mode API postimage. It does not establish a production non-Batch transition: the setter explicitly rejects non-Batch outside test modes, and the settings card displays a locked Unified Batch method without a setter control/call. Keep PARTIAL pending an owning production path/normal behavior contract; do not extend the test-mode result to UI behavior. Execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart:11-46",
+        "lib/data/app_store_pricing_costing_policy.dart:486-560",
+        "lib/features/settings/settings_page_sections.dart:482-519",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-118.md"
+      ]
     }
   ],
   "candidates": [
