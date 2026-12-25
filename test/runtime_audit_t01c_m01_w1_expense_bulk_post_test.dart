@@ -234,6 +234,49 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(drawerId)],
       ).getSingle();
       expect(balanceAfterFailedBatch.read<double>('current_balance'), 80);
+
+      await store.commerce.cancelExpense(
+        first.id,
+        reason: 'M01 W1 bulk post reversal witness',
+      );
+      final cancelled = store.commerce.expenses.singleWhere(
+        (item) => item.id == first.id,
+      );
+      expect(cancelled.isCancelled, isTrue);
+      final originalJournal = await db.customSelect(
+        "SELECT id FROM journal_entries WHERE reference_type = 'expense' "
+        "AND reference_id = ? AND deleted_at = ''",
+        variables: <Variable<Object>>[Variable<String>(first.id)],
+      ).getSingle();
+      final journalHistory = await db.customSelect(
+        'SELECT id, reversed_entry_id, status FROM journal_entries '
+        'WHERE id = ? OR reversed_entry_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(originalJournal.read<String>('id')),
+          Variable<String>(originalJournal.read<String>('id')),
+        ],
+      ).get();
+      expect(journalHistory, hasLength(2));
+      expect(
+        journalHistory.any(
+          (row) =>
+              row.read<String>('reversed_entry_id') ==
+              originalJournal.read<String>('id'),
+        ),
+        isTrue,
+      );
+      final reversedOperation = await db.customSelect(
+        'SELECT status FROM cash_operations WHERE idempotency_key = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('expense:${first.id}'),
+        ],
+      ).getSingle();
+      expect(reversedOperation.read<String>('status'), 'reversed');
+      final balanceAfterCancel = await db.customSelect(
+        'SELECT current_balance FROM cash_locations WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(drawerId)],
+      ).getSingle();
+      expect(balanceAfterCancel.read<double>('current_balance'), 87.5);
     },
   );
 }
