@@ -118,3 +118,7 @@ The W14 `SET-003/006/020.failure_atomicity` case is `NOT_RUN` and expects the ca
 `SYS-025.failure_atomicity` تبقى `PARTIAL`: مرشح M03-W2 يضع فشل كتابة خريطة رموز wipe-pending بعد كتابة مجموعة IDs، ويكشف احتمال بقاء نصف حالة. الشاهد غير مشغّل، وحالة split ليست سلوكاً مقبولاً للذرّية؛ يلزم معاملة واحدة أو تعويض/قرار مالك ثم شاهد يثبت الحالة النهائية المتفق عليها. التنفيذ `NOT_RUN`.
 
 `SYS-019.retry_idempotency` تبقى `MISSING`: مرشح M03-W2 يعيد نية موافقة نقل المضيف ثم يفحص صفوف `pending_sync_changes`؛ توقعه الحالي أربع نوايا لطرف واحد، ما يوحي بتكرار طابور محتمل لا يثبت سلوك idempotent. الشاهد غير مشغّل ولا يُقبل كنجاح؛ يلزم مفتاح إعادة/تجميع طابور متفق عليه من التطبيق والمالك ثم شاهد يثبت صفاً منطقياً واحداً. التنفيذ `NOT_RUN`.
+
+### SET-012.retry_idempotency (M02-W2)
+
+This pair remains `MISSING` / `NOT_RUN`. The unexecuted candidate submits the same print-profile update twice, then compares the durable profile-row count and sync-event count. Static source review shows `updateStoreProfile` unconditionally calls `_recordSyncChange` for each invocation before `_saveDirty`; the candidate therefore expects two durable update events for one repeated profile value, while the profile key remains singular. This does not establish idempotent sync effects. Resolving it requires an idempotency rule or application change outside this test-only round; do not accept the candidate as a passing witness.
