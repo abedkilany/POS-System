@@ -2,7 +2,7 @@
   "schema_version": 1,
   "worker": "M01-W1",
   "base_commit": "c224ded9db9798d20ee5ef5adf4dd7bd22cff1b5",
-  "scope": "Current-ledger-filtered AUX-068 sales snapshot backfill success and SQLite readback",
+  "scope": "Current-ledger-filtered AUX-068 sales and purchase snapshot backfill success, SQLite readback and replay",
   "bundle_summary": {
     "keys": 3,
     "newly_authored_test_cases": 1,
@@ -21,7 +21,7 @@
         "line": 22
       },
       "source_reference": "lib/features/sales/sales_page.dart:246; lib/data/app_store_domains_commerce.dart:76-77; lib/data/app_store_core_loading.dart:147-167; lib/data/app_store_startup_migrations.dart:518-553",
-      "verification_logic": "The test posts one credit sale, clears only its snapshot field to model a legacy row, then drives the same ensureSalesLoaded entry point used by SalesPage. It requires the loaded path to backfill a sale snapshot with the matching document, customer, item and totals, and verifies the sale's identity and business status remain consistent.",
+      "verification_logic": "The test posts a credit sale and a received credit purchase, clears only each snapshot field to model legacy rows, then drives both ensureSalesLoaded and ensurePurchasesLoaded, the entry points used by SalesPage and PurchasesPage. It requires both loaded paths to backfill snapshots with matching document, party, item and totals, and verifies each document identity and business status remain consistent.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"
@@ -36,7 +36,7 @@
         "line": 22
       },
       "source_reference": "lib/data/app_store_startup_migrations.dart:518-553",
-      "verification_logic": "Before the load, an independent SQLite SELECT confirms the posted_snapshot_json column is empty. Afterward, a second SQLite SELECT reads the exact sales row and decodes the persisted snapshot JSON, checking document/customer identifiers, product line quantities/prices and stored totals.",
+      "verification_logic": "Before each load, an independent SQLite SELECT confirms the sales or purchases posted_snapshot_json column is empty. Afterward, direct SQLite SELECTs read the exact rows and decode persisted snapshot JSON, checking document/party identifiers, product line quantities/prices and stored totals.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"
@@ -51,7 +51,7 @@
         "line": 22
       },
       "source_reference": "lib/data/app_store_startup_migrations.dart:518-553",
-      "verification_logic": "After the first load's independently read persisted snapshot, a second fresh AppStore drives ensureSalesLoaded again. A direct SQLite read requires exactly one sale row and byte-for-byte identical posted_snapshot_json, demonstrating stable replay of this load operation.",
+      "verification_logic": "After each first load's independently read persisted snapshot, a fresh AppStore drives the corresponding ensureSalesLoaded or ensurePurchasesLoaded operation again. Direct SQLite reads require exactly one row per document and byte-for-byte identical posted_snapshot_json, demonstrating stable replay of both load paths.",
       "proposed_status": "PROPOSED_STATIC_WITNESS",
       "blocker": null,
       "execution": "NOT_RUN"

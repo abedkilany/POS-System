@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/customer.dart';
+import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
+import 'package:ventio/models/supplier.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -121,6 +123,97 @@ void main() {
       expect(
         snapshotAfterRetry.read<String>('posted_snapshot_json'),
         persistedSnapshot,
+      );
+
+      const supplierId = 'm01-w1-snapshot-backfill-supplier';
+      await store.commerce.addOrUpdateSupplier(
+        const Supplier(
+          id: supplierId,
+          name: 'M01 W1 Snapshot Backfill Supplier',
+          phone: '',
+          address: '',
+          notes: '',
+        ),
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: supplierId,
+        supplierName: 'M01 W1 Snapshot Backfill Supplier',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Backfill Product',
+            quantity: 2,
+            unitCost: 5,
+          ),
+        ],
+      );
+      await db.customUpdate(
+        "UPDATE purchases SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      );
+      final purchaseBefore = await db.customSelect(
+        'SELECT id, purchase_no, supplier_id, status, paid_amount, '
+        'posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      expect(purchaseBefore.read<String>('posted_snapshot_json'), isEmpty);
+
+      final purchaseLoadStore = AppStore();
+      addTearDown(purchaseLoadStore.dispose);
+      await purchaseLoadStore.commerce.ensurePurchasesLoaded();
+      final purchaseAfter = await db.customSelect(
+        'SELECT id, purchase_no, supplier_id, status, paid_amount, '
+        'posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      final purchaseSnapshotJson = jsonDecode(
+        purchaseAfter.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      final purchaseLines = purchaseSnapshotJson['lines'] as List<dynamic>;
+      final purchaseLine = purchaseLines.single as Map<String, dynamic>;
+      final purchaseTotals =
+          purchaseSnapshotJson['totals'] as Map<String, dynamic>;
+      final supplier = purchaseSnapshotJson['party'] as Map<String, dynamic>;
+      expect(purchaseAfter.read<String>('id'), purchase.id);
+      expect(purchaseAfter.read<String>('purchase_no'), purchase.purchaseNo);
+      expect(purchaseAfter.read<String>('supplier_id'), supplierId);
+      expect(purchaseAfter.read<String>('status'),
+          purchaseBefore.read<String>('status'));
+      expect(purchaseAfter.read<double>('paid_amount'), 0);
+      expect(purchaseSnapshotJson['legacyBackfill'], isTrue);
+      expect(purchaseSnapshotJson['documentType'], 'purchase_invoice');
+      expect(purchaseSnapshotJson['documentId'], purchase.id);
+      expect(purchaseSnapshotJson['documentNumber'], purchase.purchaseNo);
+      expect(supplier['id'], supplierId);
+      expect(supplier['name'], 'M01 W1 Snapshot Backfill Supplier');
+      expect(purchaseLines, hasLength(1));
+      expect(purchaseLine['productId'], productId);
+      expect(purchaseLine['productName'], 'M01 W1 Snapshot Backfill Product');
+      expect(purchaseLine['quantity'], 2);
+      expect(purchaseLine['unitPrice'], 5);
+      expect(purchaseLine['lineTotal'], 10);
+      expect(purchaseTotals['subtotal'], 10);
+      expect(purchaseTotals['grandTotal'], 10);
+
+      final persistedPurchaseSnapshot =
+          purchaseAfter.read<String>('posted_snapshot_json');
+      final purchaseRetryStore = AppStore();
+      addTearDown(purchaseRetryStore.dispose);
+      await purchaseRetryStore.commerce.ensurePurchasesLoaded();
+      final purchaseCountAfterRetry = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      expect(purchaseCountAfterRetry.read<int>('row_count'), 1);
+      final purchaseSnapshotAfterRetry = await db.customSelect(
+        'SELECT posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      expect(
+        purchaseSnapshotAfterRetry.read<String>('posted_snapshot_json'),
+        persistedPurchaseSnapshot,
       );
     },
   );
