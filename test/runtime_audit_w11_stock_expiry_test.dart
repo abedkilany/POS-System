@@ -1240,6 +1240,97 @@ void main() {
     expect(reopenedStock, 1);
   });
 
+  // Candidate for M02-W3 INV-009.retry_idempotency. This records the current
+  // API limitation; it is not evidence that a retry is safe. The public method
+  // has no caller-supplied operation identity and mints a time-derived ID.
+  test(
+    'AUD-T01C-M02-W3-INV009-REPLAY-CANDIDATE repeated batch adjustment has no stable replay identity',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'm02-w3-batch-replay-product',
+          code: 'M02-W3-BATCH-REPLAY',
+          stock: 0,
+        ),
+      );
+      final warehouse = await store.inventory.createWarehouse(
+        name: 'M02 W3 batch replay warehouse',
+        code: 'M02-W3-BRP',
+      );
+      await store.inventory.adjustStock(
+        productId: 'm02-w3-batch-replay-product',
+        warehouseId: warehouse.id,
+        quantityDelta: 5,
+        reason: 'open batch for retry identity candidate',
+        operationReferenceId: 'AUD-T01C-M02-W3-INV009-OPEN',
+      );
+      final batchRow = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM inventory_batches "
+        "WHERE source_id = 'AUD-T01C-M02-W3-INV009-OPEN' AND deleted_at = '' "
+        'LIMIT 1',
+      ).getSingle();
+      final batchId = batchRow.read<String>('id');
+
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w3-batch-replay-manager',
+          fullName: 'M02 W3 Batch Replay Manager',
+          username: 'm02-w3-batch-replay-manager',
+          passwordHash: '',
+          roleId: 'm02-w3-batch-replay-manager-role',
+          extraPermissions: <String>{AppPermission.inventoryCorrectionsManage},
+        ),
+        currentRole: 'm02-w3-batch-replay-manager-role',
+        permissions: const <String>{AppPermission.inventoryCorrectionsManage},
+        rememberLogin: false,
+      );
+
+      Future<void> sameRequest() => store.inventory.adjustExpiryBatchStock(
+            productId: 'm02-w3-batch-replay-product',
+            warehouseId: warehouse.id,
+            batchId: batchId,
+            quantityDelta: -1,
+            reason: 'dispose one expired unit',
+            adjustmentCategory: 'expired',
+          );
+
+      await sameRequest();
+      await Future<void>.delayed(const Duration(milliseconds: 2));
+      await sameRequest();
+
+      expect(
+        await store.inventory.totalStockFromSqlite(
+          'm02-w3-batch-replay-product',
+        ),
+        3,
+      );
+      final movementRows = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT id, movement_group_id, quantity
+        FROM stock_movements
+        WHERE batch_id = ? AND movement_type = 'inventory_loss'
+          AND deleted_at = ''
+        ORDER BY created_at, id
+        ''',
+        variables: <Variable<Object>>[Variable<String>(batchId)],
+      ).get();
+      expect(movementRows, hasLength(2));
+      expect(
+        movementRows.map((row) => row.read<String>('id')).toSet(),
+        hasLength(2),
+      );
+      expect(
+        movementRows.map((row) => row.read<String>('movement_group_id')).toSet(),
+        hasLength(2),
+      );
+      expect(
+        movementRows.map((row) => row.read<double>('quantity')),
+        everyElement(-1),
+      );
+    },
+  );
+
 // Assigned case IDs: AUD-T01C-W11-AUX-015-NORMAL
 // Assigned case IDs: AUD-T01C-W11-AUX-015-CALCULATION
 // Assigned case IDs: AUD-T01C-W11-AUX-015-PHYSICAL_READS_WRITES
