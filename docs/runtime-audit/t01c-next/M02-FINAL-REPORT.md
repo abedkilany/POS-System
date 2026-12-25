@@ -278,3 +278,6 @@ W2 documented `SET-012.failure_atomicity`: the failed profile save and sync/outb
 
 
 W2 documented `SET-014.retry_idempotency`: repeating the same negative-stock profile update stores two durable update events with matching payloads; no replay identity or dedupe branch exists, so the row remains MISSING/NOT_RUN. Latest local W2 head: `ed3378088415f97db69cffb7f858968d11438b95`; counts unchanged.
+
+
+W2 documented `SET-014.failure_atomicity`: the rejected profile save does not inspect durable sync events or pending queue rows, while `_saveDirty` schedules profile and sync writes separately with `Future.wait` and no encompassing transaction. The failed-save sync postimage is unverified; row remains MISSING/NOT_RUN. Latest local W2 head: `68bed14aa4a7151eb163143c7b3eee5c1af295a8`; counts unchanged.
