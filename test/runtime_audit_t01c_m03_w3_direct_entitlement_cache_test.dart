@@ -10,6 +10,66 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   testWidgets(
+    'M03 failed Direct entitlement refresh preserves cached session state',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      await AccountAuthCache.save(
+        const AccountAuthCache(
+          mode: 'login',
+          accountId: 'm03-entitlement-failure-account',
+          storeId: 'ST-M03AUDIT',
+          branchId: 'BR-M03AUDIT',
+          subscriptionStatus: 'active',
+          adminToken: 'm03-admin-stable',
+          accountToken: 'm03-account-stable',
+          refreshToken: 'm03-refresh-stable',
+          directSyncEnabled: true,
+        ),
+      );
+      final cacheBefore = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(AccountAuthCache.key),
+        ],
+      ).getSingle();
+      var requests = 0;
+      final client = MockClient((request) async {
+        requests++;
+        expect(request.url.path, '/api/auth/session');
+        return http.Response(
+          '{"ok":false,"error":"M03 entitlement refresh unavailable"}',
+          503,
+        );
+      });
+      final service = AccountAuthService(client: client);
+
+      final refreshed = await service.refreshSession(
+        accountToken: 'm03-account-stable',
+        refreshToken: 'm03-refresh-stable',
+      );
+      if (refreshed.ok) {
+        await AccountAuthService.cacheOnlineResult(refreshed, mode: 'login');
+      }
+
+      final cacheAfter = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(AccountAuthCache.key),
+        ],
+      ).getSingle();
+      expect(requests, 1);
+      expect(refreshed.ok, isFalse);
+      expect(
+        cacheAfter.read<String>('value'),
+        cacheBefore.read<String>('value'),
+      );
+      expect(AccountAuthCache.load()?.accountToken, 'm03-account-stable');
+      expect(AccountAuthCache.load()?.directSyncEnabled, isTrue);
+      client.close();
+    },
+  );
+
+  testWidgets(
     'M03 successful Direct entitlement refresh persists account cache result',
     (tester) async {
       final fixture = await m03OpenWidgetFixture(tester);
