@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "d94ee64a072018818ae79ad516a68729de29df38",
+  "scope": "M01-W1 AUX-029 recovery cross-module and replay evidence",
+  "bundle_summary": {
+    "keys": 2,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/data/app_store_persistence_sync_core_outbox.dart:196-232; test/cash_phase8_integration_contract_test.dart:266-320",
+      "verification_logic": "The test seeds a post-cursor cash_locations row, then checks startup recovery emits a cash_accounting_delta whose collections.cashLocations contains that exact drawer and whose linked pending sync_queue row references the same emitted delta ID. This directly verifies accounting storage to sync envelope/queue handoff.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-029.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/data/app_store_persistence_sync_core_outbox.dart:196-232; test/cash_phase8_integration_contract_test.dart:266-320",
+      "verification_logic": "The test calls startup recovery a second time after the first invocation has advanced the cursor. It requires the in-memory change collection to retain exactly one cash_accounting_delta and independently reads SQLite sync_queue to require exactly one pending row linked to that same change ID.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

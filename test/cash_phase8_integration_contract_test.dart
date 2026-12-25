@@ -297,6 +297,15 @@ void main() {
     );
     expect(store.sync.queue.any((item) => item.status == 'pending'), isTrue);
 
+    // Replaying startup recovery against the advanced durable cursor must not
+    // enqueue a duplicate accounting delta or pending queue item.
+    await store.sync.recoverPhase8AccountingSyncAfterStartup();
+    expect(
+      store.sync.changes
+          .where((change) => change.entityType == 'cash_accounting_delta'),
+      hasLength(1),
+    );
+
     final cursorRow = await db.customSelect(
       "SELECT value FROM settings WHERE key = 'phase8_accounting_sync_cursor_v1'",
     ).getSingle();
