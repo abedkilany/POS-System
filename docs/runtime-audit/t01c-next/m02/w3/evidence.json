@@ -77,6 +77,18 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert",
       "reason": "Attempts to create a category whose name differs only by case, surrounding whitespace, and repeated internal whitespace, then checks the rejected ID has no in-memory or direct SQLite row, and verifies active-name row count and sync-event cardinality did not change. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-007.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-N-01 authorized role create persists role and sync change",
+      "reason": "Authorizes the sensitive role-management action, creates a named role through the security owner, and checks its permissions in memory, independently reloaded SQLite roles, and the pending create sync change. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-007.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-P-01 role create without roles permission has no effects",
+      "reason": "Uses a session with roles.view but no roles.manage, attempts role creation, checks the permission rejection, and verifies no in-memory role, durable role, or pending sync change was created. Candidate execution remains NOT_RUN."
     }
   ]
 }

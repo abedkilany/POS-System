@@ -72,6 +72,14 @@
       "reason": "Architect accepted statically: an unreferenced product is removed from the active catalog and retains a durable deletion marker plus matching delete sync event. Execution remains NOT_RUN.",
       "status": "ACCEPTED_NOT_RUN",
       "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PRD-005.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert",
+      "reason": "Architect accepted statically after direct rejected-ID SQLite absence, unchanged active-name cardinality, no in-memory rejected ID, and no sync event. Execution remains NOT_RUN.",
+      "status": "ACCEPTED_NOT_RUN",
+      "execution": "NOT_RUN"
     }
   ]
 }
