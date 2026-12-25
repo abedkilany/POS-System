@@ -10,7 +10,7 @@
       "PARTIAL": 1,
       "MISSING": 6
     },
-    "evidence_added": "Added an unexecuted LoginGate reserved-store-name boundary candidate that asserts validation feedback and no local owner provisioning. No disposition change; all evidence remains NOT_RUN pending Architect review.",
+    "evidence_added": "Added unexecuted LoginGate reserved-store-name boundary and registration identity/owner restart candidates. No disposition change; all evidence remains NOT_RUN pending Architect review.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -35,14 +35,18 @@
         "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
         "selector": "M02-W1 online registration result provisions a local owner without session",
         "lines": [
-          16,
+          18,
           89
         ],
         "assertion_lines": [
-          48,
+          56,
+          63,
+          73,
           76,
+          77,
           78,
-          87
+          84,
+          89
         ]
       },
       "source_reference": [
@@ -158,17 +162,33 @@
       "requirement_id": "SEC-013.restart",
       "axis": "restart",
       "current_status": "MISSING",
-      "witness": null,
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
+        "selector": "M02-W1 online registration result provisions a local owner without session",
+        "line": 18,
+        "line_start": 18,
+        "line_end": 119,
+        "assertion_lines": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          115,
+          116
+        ]
+      },
       "source_reference": [
+        "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart:91-117",
         "lib/features/security/login_gate_page_methods_02.dart:154-234",
         "lib/core/services/account_auth_service.dart:395-413",
         "lib/data/app_store_access_auth.dart:298-421",
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
+      "verification_logic": "The mocked online registration result provisions a local owner and identity; after logging out, the test closes the SQLite/AppStore fixture, reopens validated SQLite, initializes a fresh AppStore, and checks store/branch identity, local-only mode, no restored active session, admin presence, and successful owner login. This candidate remains unexecuted; Architect must review exact registration/restart scope and lifecycle.",
+      "proposed_status": "MISSING_REVIEW_CANDIDATE",
+      "blocker": "Worker candidate only; execution is forbidden and remains NOT_RUN. Independent Architect review is required before any central ledger disposition.",
       "execution": "NOT_RUN"
     }
   ]

@@ -4,8 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -84,6 +86,34 @@ void main() {
       expect(
         persistedOwner.passwordHash,
         store.security.storeOwnerUser!.passwordHash,
+      );
+
+      // AUD-T01C-M02-W1-SEC-013-R-01: registration identity and owner state survive a fresh SQLite/AppStore reopen.
+      await store.security.logout();
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final reopenedStatus =
+          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+      expect(reopenedStatus.sqliteFoundationReady, isTrue);
+      await LocalDatabaseService.useSqliteDatabaseForTesting(
+        SqliteMigrationManager.database!,
+      );
+      await LocalDatabaseService.initialize();
+      final restarted = AppStore();
+      addTearDown(() async {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      });
+      await restarted.runtime.initialize(hydrateHeavyData: false);
+      await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+
+      expect(restarted.runtime.identity.storeId, 'ST-REGISTRATION01');
+      expect(restarted.runtime.identity.branchId, 'BR-REGISTRATION01');
+      expect(restarted.runtime.identity.syncMode, SyncMode.localOnly);
+      expect(restarted.security.activeUser, isNull);
+      expect(restarted.security.hasLocalAdminUser, isTrue);
+      expect(
+        await restarted.security.login('registered_owner', 'NewOwnerPass123'),
+        isTrue,
       );
     },
   );
