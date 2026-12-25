@@ -313,3 +313,8 @@ W2's latest specific gaps are PRD-019 physical reads (missing latest-purchase in
 ### Decision 217 update
 
 `PRD-020.cross_module` is accepted in a narrow scope: supplier-specific cost saved through the owning API reaches the selected supplier's purchase dialog as the suggested line cost, with a competing supplier's different price present to distinguish the lookup. Independent W1 review confirmed the owner filters by product and supplier IDs and the PurchaseWorkstation UI queries with both. No purchase post, persisted purchase cost, or accounting effect is claimed. Execution remains `NOT_RUN`. M02 now has 438 accepted and 206 open (139 PARTIAL, 49 MISSING, 18 BLOCKED); overall 3,428 mandatory, 2,233 accepted, 1,195 open, 298 historical cells.
+
+
+### Current continuation status after Decisions 217–218
+
+M02 is at 439 accepted and 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W2 mapped SEC-014's missing injectable response seam and added negative failure-state evidence for SET-015 and SET-012. W1 independently reviewed SET-012: injected settings-row failure leaves changed live printer settings, unchanged durable profile, and a staged/persisted sync event, so the behavior is a failure split rather than atomic recovery. These cases remain open and `NOT_RUN`.

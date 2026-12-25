@@ -636,3 +636,11 @@ Follow-up source reviews: `PRD-019.physical_reads_writes` remains PARTIAL becaus
 - M02: 438 accepted / 206 open (139 PARTIAL, 49 MISSING, 18 BLOCKED). Structural verifier: 3,428 mandatory, 2,233 accepted, 1,195 open, 298 historical cells.
 - Independent reviewer W1 confirmed two same-product supplier prices (4.50 and 2.25) discriminate the selected-supplier consumer path. Candidate is in worker commit `b75b09eeadeb914c24972fbf456cf23d4cc60143`; architect integrated head to be recorded after checkpoint commit.
 - All tests remain `NOT_RUN`; no test/analyzer/build/app/actions were run. GitHub authentication remains invalid, so work is local only.
+
+
+### Checkpoint after Decisions 217–218
+
+- Architect local HEAD is being advanced with the latest W2 failure-state candidate and W1 cross-review; refresh exact hashes from branch inventory after this commit.
+- M02: 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). Structural ledger: 3,428 mandatory, 2,234 accepted, 1,194 open, 298 historical cells. All test execution remains `NOT_RUN`.
+- W2's SEC-014 transport note records that the concrete adapters lack an injectable resume response seam. W2's SET-015 candidate observes cached profile/accounting-policy change vs unchanged durable profile on injected failure; W1's SET-012 cross-review confirms profile/outbox split on settings write failure. Neither demonstrates atomic recovery or an approved desired failure outcome.
+- No tests, analyzer, build, app, or Actions were run. GitHub authentication is still invalid; commits remain local/unpublished.

@@ -667,3 +667,6 @@ W2's latest source reviews narrow PRD-019 physical reads and INV-025 PDF calcula
 
 
 Decision 217 accepts `PRD-020.cross_module` only for the purchase-dialog handoff: two competing supplier prices are saved for one product, the chosen supplier is selected in PurchaseWorkstationPage, and its exact cost is prefilled in the draft dialog. W1 independently reviewed the ID-scoped owner/consumer path. Purchase posting, durable purchase cost, and accounting effects remain outside scope; execution stays `NOT_RUN`. M02 now has 438 statically accepted / 206 open (139 PARTIAL, 49 MISSING, 18 BLOCKED). Repository structural ledger: 3,428 mandatory pairs, 2,233 accepted, 1,195 open, 298 historical cells.
+
+
+Current checkpoint after Decisions 217 and 218: M02 has 439 accepted / 205 open (`138 PARTIAL`, `49 MISSING`, `18 BLOCKED`). W2's SEC-014 rows now carry exact concrete-adapter injection gaps; its latest negative failure candidates cover SET-015 accounting/profile divergence and SET-012 profile/outbox divergence. W1 independently reviewed SET-012, confirming a failed settings write can leave the live profile changed, durable profile unchanged, and a sync event present; it remains open as failure divergence, not atomic recovery. Execution remains `NOT_RUN`.
