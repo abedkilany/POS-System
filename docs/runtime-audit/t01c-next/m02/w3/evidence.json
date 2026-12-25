@@ -247,6 +247,12 @@
       "reason": "After product deletion, directly reads the product and supplier-product-price pending sync rows and verifies delete operation, exact entity/product IDs, and serialized deletedAt values. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "MFG-015.permissions",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "selector": "users without manufacturing permission cannot enter component editing",
+      "reason": "Drives the manufacturing UI as a user with no manufacturing permissions, verifies the access-denied view is shown before component editing is available, and confirms the recipe list remains empty. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "INV-030.normal",
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
