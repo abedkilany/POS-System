@@ -21,4 +21,15 @@ void main() {
     expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
     expect(bytes.length, greaterThan(500));
   });
+
+  test('empty customer receivables report still builds a PDF', () async {
+    final bytes = await CustomerReceivablesPdfService.build(
+      customers: const <CustomerReceivableRow>[],
+      profile: StoreProfile.defaults,
+      locale: const Locale('en'),
+    );
+
+    expect(bytes.take(4).toList(), <int>[37, 80, 68, 70]);
+    expect(bytes.length, greaterThan(500));
+  });
 }
