@@ -447,6 +447,34 @@
         "lib/data/app_store_persistence_sync_core_outbox.dart:92-151",
         "test/runtime_audit_w16_security_accounts_test.dart:418-448"
       ]
+    },
+    {
+      "requirement_id": "SEC-012.retry_idempotency",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The remote change-password request carries only currentPassword and newPassword with the bearer token; there is no stable request identity or replay contract. A retry after a remote commit with a lost response may fail old-password authorization, while an identical later request may be a distinct deliberate change. The local applyStoreOwnerCredentials path writes the new hash, timestamp and audit record per call. No exact remote or durable side-effect cardinality can be established from the candidate.",
+      "source_references": [
+        "lib/core/services/account_auth_service.dart:487-509",
+        "lib/features/account/store_account_dashboard_page.dart:90-111",
+        "lib/data/app_store_identity_users_credentials_persistence.dart:4-45",
+        "test/runtime_audit_w16_security_accounts_test.dart:1045-1156"
+      ]
+    },
+    {
+      "requirement_id": "SEC-012.concurrency",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-012-CANDIDATE password dialog disables duplicate submit while remote request is pending",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate holds one mocked remote response and checks the dialog disables Save and does not issue a second request after a second tap. This covers the UI re-entry guard only. It does not overlap two independent service invocations or establish control-plane credential outcomes, durable local hash/audit cardinality, or behavior when separate clients race; the service has no observable request identity and local applyStoreOwnerCredentials has no lock/compare-and-swap contract.",
+      "source_references": [
+        "lib/core/services/account_auth_service.dart:487-509",
+        "lib/features/account/store_account_dashboard_page.dart:60-111",
+        "lib/data/app_store_identity_users_credentials_persistence.dart:4-45",
+        "test/runtime_audit_w16_security_accounts_test.dart:1158-1260"
+      ]
     }
   ]
 }

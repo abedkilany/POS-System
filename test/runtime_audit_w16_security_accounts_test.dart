@@ -1153,5 +1153,100 @@ void main() {
         }
       }, () => client);
     });
+
+    testWidgets(
+      'AUD-T01C-W16-SEC-012-CANDIDATE password dialog disables duplicate submit while remote request is pending',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final response = Completer<http.Response>();
+        var requestCount = 0;
+        final client = MockClient((request) async {
+          requestCount += 1;
+          return response.future;
+        });
+        addTearDown(client.close);
+        await const VpsControlPlaneSettings(
+          enabled: true,
+          apiBaseUrl: 'https://w16-account-concurrency.invalid',
+        ).save();
+        await AccountAuthCache.save(const AccountAuthCache(
+          mode: 'account',
+          accountId: 'w16-account-concurrency',
+          storeId: 'ST-PHASE5',
+          branchId: 'BR-PHASE5',
+          subscriptionStatus: 'active',
+          username: 'owner',
+          loginName: 'owner@w16',
+          accountType: 'store_owner',
+          accountToken: 'w16-concurrency-token',
+          refreshToken: 'w16-concurrency-refresh',
+        ));
+        final cache = AccountAuthCache.load()!;
+
+        await http.runWithClient(() async {
+          await tester.pumpWidget(MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: const [Locale('en'), Locale('ar')],
+            home: StoreAccountDashboardPage(
+              store: store,
+              cache: cache,
+              hasStoreIdentity: true,
+              hasLocalStoreData: true,
+              canRecoverStoreData: false,
+              onRecoverStoreIdentity: () {},
+              onRecoverStoreData: () async {},
+              onLogout: () async {},
+              onLocaleChanged: (_) {},
+            ),
+          ));
+          await tester.pumpAndSettle();
+          await tester.tap(find.widgetWithText(OutlinedButton, 'Account Settings'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Change password'));
+          await tester.pumpAndSettle();
+          final fields = find.byType(TextFormField);
+          await tester.enterText(fields.at(0), 'OwnerPass123');
+          await tester.enterText(fields.at(1), 'OwnerConcurrent987');
+          await tester.enterText(fields.at(2), 'OwnerConcurrent987');
+          await tester.tap(find.widgetWithText(FilledButton, 'Save password'));
+          await tester.pumpAndSettle();
+
+          expect(requestCount, 1);
+          final saveButton = tester.widget<FilledButton>(
+            find.widgetWithText(FilledButton, 'Save password'),
+          );
+          expect(saveButton.onPressed, isNull);
+          await tester.tap(find.widgetWithText(FilledButton, 'Save password'));
+          await tester.pump();
+          expect(requestCount, 1);
+
+          response.complete(http.Response(
+            jsonEncode({
+              'ok': true,
+              'message': 'Password updated',
+              'accountType': 'store_owner',
+              'storeId': 'ST-PHASE5',
+              'branchId': 'BR-PHASE5',
+              'username': 'owner',
+              'accountToken': 'w16-concurrency-rotated-token',
+              'refreshToken': 'w16-concurrency-new-refresh',
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          ));
+          await tester.pumpAndSettle();
+          expect(requestCount, 1);
+        }, () => client);
+      },
+    );
   });
 }
