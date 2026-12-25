@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "b462c997",
+  "scope": "Concurrent purchase return source quantity guard",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-007.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "concurrent partial returns cannot exceed source invoice quantity",
+        "line": 2597
+      },
+      "source_reference": "lib/data/app_store_purchases_return_create.dart:4-162",
+      "verification_logic": "Starts two overlapping three-unit return operations against one persisted five-unit received invoice. It asserts one accepted and one rejected result, exactly one return document, the source invoice remains received with its original five-unit line, and inventory falls by only the accepted three units.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; concurrent outcomes and persisted source/inventory cardinality remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

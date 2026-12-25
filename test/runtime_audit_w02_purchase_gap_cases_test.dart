@@ -2594,6 +2594,68 @@ void main() {
         contains('create_return'));
   });
 
+  test('concurrent partial returns cannot exceed source invoice quantity',
+      () async {
+    final store = await _readyStore();
+    final source = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 5,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    Future<bool> returnThreeUnits() async {
+      try {
+        await store.commerce.createPurchaseReturn(
+          sourcePurchaseId: source.id,
+          items: <PurchaseItem>[
+            PurchaseItem(
+              sourceLineId: source.items.single.lineId,
+              productId: _productId,
+              productName: 'W02 fixture product',
+              quantity: 3,
+              unitCost: 6,
+            ),
+          ],
+          reason: 'W02 concurrent partial return',
+        );
+        return true;
+      } on LocalizedDomainException {
+        return false;
+      }
+    }
+
+    final outcomes = await Future.wait<bool>(<Future<bool>>[
+      returnThreeUnits(),
+      returnThreeUnits(),
+    ]);
+    expect(outcomes.where((accepted) => accepted), hasLength(1));
+    expect(outcomes.where((accepted) => !accepted), hasLength(1));
+    expect(
+      await _rowCount('purchases', "document_type = 'purchase_return'", const []),
+      1,
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    final sourceOnDisk = await store.commerce.reloadPurchaseFromSqlite(source.id);
+    expect(sourceOnDisk!.status, 'Received');
+    expect(sourceOnDisk.items.single.quantity, 5);
+  });
+
   // AUD-T01C-W02-019, AUD-T01C-W02-020, AUD-T01C-W02-022,
   // AUD-T01C-W02-023, AUD-T01C-W02-030, AUD-T01C-W02-049,
   // and AUD-T01C-W02-063.
