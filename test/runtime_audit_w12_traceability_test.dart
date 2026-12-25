@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -93,6 +95,26 @@ void main() {
       variables: <Variable<Object>>[Variable<String>(order.id)],
     ).getSingle();
     final batchId = transferBatch.data['batch_id'] as String;
+    final persistedDestinationBalance = await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity FROM inventory_batch_balances WHERE batch_id = ? AND store_id = ? AND warehouse_id = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(batchId),
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(destination.id),
+      ],
+    ).getSingle();
+    final persistedTransferMovement = await SqliteMigrationManager.database!.customSelect(
+      "SELECT movement_type, quantity, reference_id, movement_group_id "
+      "FROM stock_movements WHERE batch_id = ? AND store_id = ? "
+      "AND movement_type = 'transfer_in' AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(batchId),
+        Variable<String>(store.runtime.identity.storeId),
+      ],
+    ).getSingle();
+    expect(persistedTransferMovement.data['reference_id'], order.id);
+    expect(persistedTransferMovement.data['movement_group_id'], order.id);
+    expect((persistedTransferMovement.data['quantity'] as num).toDouble(), 2);
     await expectLater(store.inventory.traceBatch(''), throwsArgumentError);
     await expectLater(
       store.inventory.traceBatch(batchId, maxDepth: 33),
@@ -123,9 +145,14 @@ void main() {
     final rootBalances = ((trace['batches'] as List<dynamic>).single
         as Map<String, dynamic>)['balances'] as List<dynamic>;
     expect(
+      (persistedDestinationBalance.data['quantity'] as num).toDouble(),
+      2,
+    );
+    expect(
       rootBalances.any((balance) =>
           (balance as Map<String, dynamic>)['warehouseId'] == destination.id &&
-          (balance['quantity'] as num).toDouble() == 2),
+          (balance['quantity'] as num).toDouble() ==
+              (persistedDestinationBalance.data['quantity'] as num).toDouble()),
       isTrue,
     );
     expect(
@@ -231,8 +258,7 @@ void main() {
 
   test('AUD-T01C-W12-015 transfer history is bounded and reads persisted order rows',
       () async {
-    // AUD-T01C-W12-INV022-INVALID_BOUNDARY
-    // AUD-T01C-W12-INV022-PHYSICAL_READS_WRITES
+    // AUD-T01C-W12-INV022-NORMAL: the history route returns the created order.
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
       support.phase5Product(id: 'w12-history-product', code: 'W12-HI', stock: 0),
@@ -267,11 +293,19 @@ void main() {
     expect(history.length, 1);
     expect(history.single.id, order.id);
     expect(history.single.items.single.baseQuantity, 1);
-    expect(await _matchingRows(
-      'warehouse_transfer_orders',
-      "id = ? AND deleted_at = ''",
-      <Variable<Object>>[Variable<String>(order.id)],
-    ), 1);
+    final persistedOrder = await SqliteMigrationManager.database!.customSelect(
+      "SELECT id, order_no, from_warehouse_id, to_warehouse_id, items_json "
+      "FROM warehouse_transfer_orders WHERE id = ? AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    expect(persistedOrder.data['id'], order.id);
+    expect(persistedOrder.data['order_no'], order.orderNo);
+    expect(persistedOrder.data['from_warehouse_id'], source.id);
+    expect(persistedOrder.data['to_warehouse_id'], destination.id);
+    final persistedItems = jsonDecode(persistedOrder.data['items_json'] as String) as List;
+    expect(persistedItems, hasLength(1));
+    expect(persistedItems.single['productId'], 'w12-history-product');
+    expect(persistedItems.single['baseQuantity'], 1);
   });
 
   testWidgets('AUD-T01C-W12-017 movement history denies access and filters persisted adjustments',
