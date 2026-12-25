@@ -69,6 +69,10 @@ void main() {
         ),
       );
       expect(durableIdentity.storeId, 'ST-RECOVERY-ATOMICITY01');
+      final durableActiveUser = await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'active_user_v1'",
+      ).getSingle();
+      expect(durableActiveUser.read<String>('value'), isEmpty);
       final inMemoryOwners = store.security.users
           .where((user) => user.username == 'atomicity_owner')
           .toList();
