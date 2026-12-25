@@ -10,7 +10,7 @@
       "PARTIAL": 1,
       "MISSING": 6
     },
-    "evidence_added": "Adds an unexecuted identity-persistence failure candidate for local owner provisioning. It compares AppStore identity and user state with independent SQLite settings/user reads after an injected settings insert failure. All dispositions remain unchanged and execution remains NOT_RUN.",
+    "evidence_added": "Adds unexecuted owner recovery restart, identity persistence failure and repeated-registration local-cardinality candidates. These do not establish remote idempotency or failure compensation; all original dispositions remain unchanged and NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -111,7 +111,12 @@
       "requirement_id": "SEC-013.retry_idempotency",
       "axis": "retry_idempotency",
       "current_status": "MISSING",
-      "witness": null,
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_registration_retry_idempotency_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-013-RI-01 repeated registration result retains one local owner",
+        "line_start": 15,
+        "line_end": 91
+      },
       "source_reference": [
         "lib/features/security/login_gate_page_methods_02.dart:154-234",
         "lib/core/services/account_auth_service.dart:395-413",
@@ -119,9 +124,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
+      "verification_logic": "The candidate replays the same normalized registration payload twice against a mock that returns one stable account/store/branch result each time, then invokes local owner recovery after each response. It checks exactly one in-memory and SQLite local owner with the same ID. This demonstrates local reprovision cardinality under a stable mocked response only; the test is unexecuted.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep MISSING because the mocked server supplies an idempotent stable response; this does not establish remote registration replay semantics, a stable request identity, or duplicate remote-account prevention. Owner/server contract and independent review are still required.",
       "execution": "NOT_RUN"
     },
     {
