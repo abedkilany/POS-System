@@ -2,14 +2,15 @@
   "reviewer_lane": "M02-W1 independent source review",
   "candidate_lane": "M02-W3",
   "requirement": "SEC-007.retry_idempotency",
+  "candidate_commit": "fd9b67b7d6b169002350dab849bbc3213ed22089",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/data/app_store_identity_users_authentication.dart:392-448",
     "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
-    "test/runtime_audit_t01c_m02_w3_role_create_test.dart:16-76"
+    "test/runtime_audit_t01c_m02_w3_role_replay_test.dart"
   ],
-  "review": "The cited W3 role test covers one authorized role creation, its durable row, create pending-sync item, and a downstream user permission consumer; it does not repeat the same role operation. The owner upserts by role ID, assigns a fresh updatedAt, and records a new sync envelope for each invocation, with create/update selected from current row presence.",
-  "technical_limit": "A second call with the same role ID would enter the update branch and may intentionally represent an edit; source has no request identity that distinguishes retry from a second intentional update. Existing candidate does not check repeated row cardinality, update-event/queue effects, stable row fields, or a replay contract.",
-  "recommendation": "Retain MISSING / NOT_RUN pending an approved retry boundary and a repeated role operation witness that checks durable role and sync effects."
+  "review": "The candidate invokes addOrUpdateRole twice with the same role ID, name, and permission set, and reads the single durable role plus both pending_sync_changes rows. The source chooses create on the first call and update on the second based on in-memory role presence, records a new envelope each time, and assigns fresh timestamps. The candidate observes one role row but two pending operations in create/update order, with the asserted role identity and fields in both payloads.",
+  "technical_limit": "The witness is unrun. The same role input can represent an intentional edit as well as a retry; the source exposes no request identity or declared replay policy that distinguishes those cases. The candidate proves repeat-call effects only and cannot establish whether one or two sync operations are the approved result. It does not claim identical timestamps or envelope IDs.",
+  "recommendation": "Retain MISSING / NOT_RUN pending an approved role replay contract. The candidate is structurally aligned and adds useful repeated-call/outbox evidence, but does not warrant acceptance without the operation's retry boundary."
 }
