@@ -238,4 +238,35 @@ void main() {
       expect(await _localRows(fixture), before);
     },
   );
+
+  testWidgets(
+    'M03 failed subscriber list GET leaves local SQLite unchanged',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      final before = await _localRows(fixture);
+      var requests = 0;
+      final client = MockClient((request) async {
+        requests++;
+        expect(request.method, 'GET');
+        expect(request.url.path, '/api/admin/subscribers');
+        return http.Response(
+          '{"ok":false,"error":"M03 injected admin list failure"}',
+          503,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      final service = AccountAuthService(client: client);
+      addTearDown(client.close);
+
+      final result = await service.fetchAdminSubscribers(
+        adminToken: 'm03-failed-list-token',
+      );
+
+      expect(requests, 1);
+      expect(result.ok, isFalse);
+      expect(result.message, 'M03 injected admin list failure');
+      expect(result.subscribers, isEmpty);
+      expect(await _localRows(fixture), before);
+    },
+  );
 }
