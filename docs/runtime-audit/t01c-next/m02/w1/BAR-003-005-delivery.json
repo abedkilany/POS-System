@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 2
     },
-    "evidence_update": "Adds an existing-product editor-entry denial candidate for a products-view-only actor. It supplements the prior disabled Add-button witness; generator actions inside base/unit/purchase forms remain unexercised. BAR-004/BAR-005 remain PARTIAL / NOT_RUN.",
+    "evidence_update": "Adds a direct products-view-only witness for the BarcodeLabelsPage missing-barcode generation action and checks the durable product remains blank. Existing Add/edit route denial remains; base/unit/quick-purchase generator paths are still unexercised. BAR-004/BAR-005 remain PARTIAL / NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -32,7 +32,17 @@
       "verification_logic": "The candidate seeds an existing product and applies only products.view to the session. It renders ProductsPage and asserts both the existing-row edit IconButton and Add product action have no callback. This strengthens the parent-route denial evidence; it does not enter an editor or exercise generator actions for base barcode, sale units, or purchase quick form. The test is unexecuted.",
       "proposed_status": "PARTIAL_RETAIN",
       "blocker": "Worker candidate only and NOT_RUN. Keep PARTIAL because the witness blocks entry to one product editor route but does not exercise the base/unit/quick-purchase barcode actions or all alternate routes for the scoped permission contract.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "supplemental_witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-BAR-004-P-02 products viewer cannot generate missing barcode labels",
+        "source_reference": [
+          "lib/features/barcode/barcode_labels_page.dart:138-159,327-336",
+          "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_test.dart"
+        ],
+        "verification_logic": "A products.view-only session sees the missing-barcode generation action disabled; both in-memory and independent SQLite product reads retain the empty barcode.",
+        "execution": "NOT_RUN"
+      }
     },
     {
       "requirement_id": "BAR-005.permissions",
