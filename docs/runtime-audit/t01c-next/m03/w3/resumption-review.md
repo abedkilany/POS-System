@@ -78,6 +78,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `SYS-023.permissions` is another candidate. The new test applies an actor with no `syncManage` grant and directly invokes `clearLocalOnlyPendingSyncChanges`, the exact domain operation called by `_clearInvalidPendingChanges`. It expects the source-defined `StateError` and compares SQLite rows for the sync changes, queue and sequence keys plus in-memory pending count before and after. Static review confirms the permission check is the first statement in the UI route and underlying domain operation. The test avoids relying on the dashboard button, which is only present for a client with a nonzero active pending queue. Execution remains `NOT_RUN`.
 
+`SYS-029.permissions` is a third candidate. The test seeds automatic Drive backup settings, applies an actor with no backup grants, mounts SettingsPage, and asserts the backup settings section and save action are absent. It reloads every persisted setting field and compares it with the pre-route snapshot. Static review of `settings_page.dart#L113-L116` and `#L198-L205` shows the backup section is only constructed for `backupExport`, `backupRestore`, or `backupManage`; no Drive connection is needed to exercise this route gate. Execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point

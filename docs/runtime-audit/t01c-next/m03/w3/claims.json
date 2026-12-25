@@ -184,5 +184,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_permissions_test.dart",
     "selector": "M03 actor without sync management cannot clear local pending sync changes",
     "reason": "Applies an actor with no syncManage permission, invokes the same clearLocalOnlyPendingSyncChanges domain operation called by the indexed Settings action, expects StateError, and compares the exact sync changes, queue and sequence SQLite key rows plus in-memory pending count before and after."
+  },
+  {
+    "requirement_id": "SYS-029.permissions",
+    "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_permissions_test.dart",
+    "selector": "M03 actor without backup grants cannot open automatic Drive backup settings",
+    "reason": "Seeds a Drive settings record, applies a session with no export, restore or manage grant, verifies the SettingsPage backup route and its save action are unavailable, then reloads settings and compares the persisted values unchanged."
   }
 ]
