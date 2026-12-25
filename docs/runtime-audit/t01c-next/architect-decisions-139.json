@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-038.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "bab86728cc6d330bd3fa84f507a6fc28158562fc",
+      "witness_revision": "bab86728cc6d330bd3fa84f507a6fc28158562fc",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_invalid_boundary_test.dart",
+      "line": 31,
+      "end_line": 88,
+      "selector": "M03 raw JSON editor rejects malformed JSON without writing",
+      "reason": "Drives the actual authorized DatabasePage raw editor with malformed non-empty JSON. It asserts the invalid_json response, independently reads the original SQLite value unchanged, and confirms no raw_write audit row exists. The witness covers parser rejection before the write helper only; execution remains NOT_RUN."
+    }
+  ]
+}
