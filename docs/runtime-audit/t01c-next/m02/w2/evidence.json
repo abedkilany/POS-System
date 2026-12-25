@@ -469,6 +469,12 @@
       "reason": "After the profile update, directly reads sync_events by change ID and checks entity type, store identity, update operation, and the exact durable allowNegativeCashBalance=false payload. This proves the local persisted outbox envelope only; remote receiver application and ACK remain unobserved. Candidate execution remains NOT_RUN and the row stays PARTIAL."
     },
     {
+      "requirement_id": "SEC-002.restart",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",
+      "reason": "Logs in with normalized owner credentials and remember=true, captures the user ID, shuts down and reopens the validated SQLite database, initializes a fresh AppStore, and verifies the restored active user, rememberLogin flag, and durable active_user_v1/remember_login_v1 values. Candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
+    },
+    {
       "requirement_id": "PRD-017.failure_atomicity",
       "test_path": "test/runtime_audit_pricing_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite",
