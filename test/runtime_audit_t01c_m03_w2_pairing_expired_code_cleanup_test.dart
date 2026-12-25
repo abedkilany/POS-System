@@ -73,7 +73,6 @@ void main() {
       )),
     );
     await tester.pumpAndSettle();
-    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
     await tester.tap(find.text(tr.text('sync')));
     await tester.pumpAndSettle();
     expect(LocalDatabaseService.getString('direct_pairing_code_v1'), isNull);
