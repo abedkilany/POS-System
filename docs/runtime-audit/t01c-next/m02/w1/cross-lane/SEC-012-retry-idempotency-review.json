@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SEC-012.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/account_auth_service.dart:487-509",
+    "lib/features/account/store_account_dashboard_page.dart:90-116",
+    "lib/data/app_store_identity_users_credentials_persistence.dart:4-59",
+    "test/runtime_audit_w16_security_accounts_test.dart:1261-1371"
+  ],
+  "review": "The W16 widget candidate verifies local wrong-password denial, then one successful remote change-password POST, local Store Owner credential update, and credential survival after a same-database AppStore reopen. The request contains currentPassword/newPassword but no request ID or idempotency key. On success the UI updates the local owner and then caches the response.",
+  "technical_limit": "The test sends one successful request only; it does not replay the same submitted intent or observe duplicate remote/local effects. After a successful first change, a retry uses a current password that may no longer be current; the server response semantics are not represented by the fixed mock. No approved server retry contract or replay token is established.",
+  "recommendation": "Retain MISSING / NOT_RUN pending a defined password-change retry boundary and a repeated request witness that compares server response, local credential hash/timestamp, account cache, and durable row effects."
+}
