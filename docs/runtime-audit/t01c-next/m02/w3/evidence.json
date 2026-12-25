@@ -341,6 +341,28 @@
         "lib/features/barcode/barcode_scanner_page.dart:40-65",
         "lib/features/barcode/barcode_scanner_page.dart:85-93"
       ]
+    },
+    {
+      "requirement_id": "AUX-080.failure_atomicity",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-AUX-080-FAILURE-CANDIDATE secure write failure leaves legacy JSON and partial secure values",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate injects a platform secure-storage write failure while three secrets migrate. It independently reads the SQLite settings row and the fake secure-storage map to capture the expected split state. No rollback contract is implemented; the migration catches the failure after parallel writes and before sanitizing the JSON cache. This is a failure candidate, not accepted atomicity evidence.",
+      "source_references": [
+        "lib/core/services/account_auth_service.dart:246-275",
+        "lib/core/services/local_database_service_impl_01.dart:329-339",
+        "test/runtime_audit_w16_security_accounts_test.dart:760-838"
+      ]
+    },
+    {
+      "requirement_id": "AUX-080.reversal",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The startup migration only copies legacy secrets into platform secure storage and removes the JSON fields after those writes succeed. No inverse or compensation path restores legacy fields after migration. AccountAuthCache.clear deletes both secure values and the cache; that is account-data deletion, not reversal of this migration. Reversing the migration would also re-expose credentials in ordinary SQLite, and no approved owner contract was found.",
+      "source_references": [
+        "lib/core/services/account_auth_service.dart:263-284"
+      ]
     }
   ]
 }
