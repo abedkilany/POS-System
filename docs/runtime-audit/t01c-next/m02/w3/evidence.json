@@ -569,6 +569,18 @@
         "lib/core/services/accounting_service_journal_reversals.dart:296-365",
         "test/runtime_audit_w12_accounting_migration_test.dart:93-200"
       ]
+    },
+    {
+      "requirement_id": "AUX-064.concurrency",
+      "test_path": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "selector": "AUD-T01C-W12-022 zero-value inventory reclassification completes once across retry and restart",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate clears the migration marker, captures the journal-entry cardinality, overlaps two migration calls with Future.wait, checks both results true and independently reads the single completed marker. It asserts the journal-entry count did not increase; a fresh AppStore restart and a later call preserve the completed marker and same journal count. This witnesses concurrent zero-value migration convergence and durable cardinality; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/accounting_service_inventory_setup.dart:196-299",
+        "test/runtime_audit_w12_accounting_migration_test.dart:26-60"
+      ]
     }
   ]
 }
