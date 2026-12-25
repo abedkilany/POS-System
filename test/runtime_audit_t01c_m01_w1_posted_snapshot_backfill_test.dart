@@ -104,6 +104,24 @@ void main() {
       expect(line['lineTotal'], 26);
       expect(totals['subtotal'], 26);
       expect(totals['grandTotal'], 26);
+
+      final persistedSnapshot = after.read<String>('posted_snapshot_json');
+      final retryStore = AppStore();
+      addTearDown(retryStore.dispose);
+      await retryStore.commerce.ensureSalesLoaded();
+      final afterRetry = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      expect(afterRetry.read<int>('row_count'), 1);
+      final snapshotAfterRetry = await db.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      expect(
+        snapshotAfterRetry.read<String>('posted_snapshot_json'),
+        persistedSnapshot,
+      );
     },
   );
 }
