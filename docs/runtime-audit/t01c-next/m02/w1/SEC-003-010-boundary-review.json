@@ -23,6 +23,10 @@
           "test_path": "test/runtime_audit_t01c_m02_w1_logout_remote_failure_test.dart",
           "selector": "AUD-T01C-M02-W1-SEC-003-FA-02 remote logout transport failure still clears local session",
           "source_branch": "audit/t01c/next/m02/w1 at 9a135ed9e82eb371e012f6eb0c93090b70e2711c"
+        },
+        {
+          "test_path": "test/runtime_audit_t01c_m02_w1_logout_cross_boundary_failure_atomicity_test.dart",
+          "selector": "AUD-T01C-M02-W1-SEC-003-FA-03 remote logout failure plus local key abort leaves cache and durable session split"
         }
       ],
       "source_reference": [
@@ -31,9 +35,9 @@
         "lib/core/services/account_auth_service.dart:278-285",
         "lib/core/services/local_database_service_impl_03.dart:75-115"
       ],
-      "verification_logic": "The remote transport-failure candidate throws from /api/auth/logout and verifies that fallback logout clears local state. It does not inject local persistence failure. The separate active_user_v1 abort candidate compares memory with the durable setting and is unexecuted. In logout(), the remote error is swallowed, AccountAuthCache.clear() runs, then _activeUser and _rememberLogin change before sequential active_user_v1 and remember_login_v1 writes; no cross-store transaction or compensation is visible.",
+      "verification_logic": "Two saved candidates cover one failure stage each: a control-plane transport failure with successful local clearing, and a local active_user_v1 abort without remote failure. The new combined candidate throws from /api/auth/logout, then aborts the active_user_v1 write and compares the cleared secure account cache and in-memory session with the retained durable active-user and remember-login settings. This is a stronger cross-boundary failure candidate, but it asserts the split rather than successful atomicity. In logout(), the remote error is swallowed, AccountAuthCache.clear() runs, then _activeUser and _rememberLogin change before sequential settings writes; no cross-store transaction or compensation is visible.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "Local persistence can fail after in-memory logout; secure token/cache clearing and settings writes are separate persistence boundaries. The existing transport-failure witness covers a different stage and the local-key abort candidate is NOT_RUN. Keep open until an authorized execution and an owner-approved failure outcome or a passing atomic recovery witness resolve the cache/session split.",
+      "blocker": "The combined candidate makes the cross-boundary split explicit but remains NOT_RUN and asserts a failure state, not successful atomicity. Secure token/cache clearing and settings writes are separate persistence boundaries. Keep open until authorized execution and an owner-approved failure outcome or a passing atomic recovery witness resolve the cache/session split.",
       "execution": "NOT_RUN"
     },
     {

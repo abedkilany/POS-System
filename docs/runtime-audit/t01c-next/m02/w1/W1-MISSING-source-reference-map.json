@@ -1,0 +1,84 @@
+{
+  "worker": "M02-W1",
+  "checkpoint": "72e1665bb29dac18806e38e4703104269834aabe",
+  "scope": "Exact source references for W1-owned MISSING rows whose technical_references field is blank in M02-remaining.csv. This file supplies findings for architect reconciliation; the central CSV was not edited.",
+  "all_rows_remain": "MISSING / NOT_RUN",
+  "rows": {
+    "SEC-003.failure_atomicity": {
+      "references": [
+        "lib/data/app_store_identity_users_authentication.dart:219-237",
+        "lib/core/services/account_auth_service.dart:473-484",
+        "lib/core/services/account_auth_service.dart:278-285",
+        "lib/core/services/local_database_service_impl_03.dart:79-115"
+      ],
+      "reason": "Logout handles the remote request, secure auth-cache clear, in-memory session clear, and local active-user/remember settings as separate awaited steps without an encompassing transaction or compensation."
+    },
+    "SEC-010.retry_idempotency": {
+      "references": [
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/features/security/login_gate_page_methods_02.dart:119-150",
+        "lib/data/app_store_identity_users_authentication.dart:332-351",
+        "lib/data/app_store_identity_users.dart:631-640"
+      ],
+      "reason": "Reset request has no request identity; UI only serializes the in-flight request. Local reapplication generates a fresh salted hash and updatedAt, while server replay/single-use reset-code semantics are unavailable."
+    },
+    "SEC-010.failure_atomicity": {
+      "references": [
+        "lib/features/security/login_gate_page_methods_02.dart:119-150",
+        "lib/data/app_store_identity_users_authentication.dart:332-351",
+        "lib/data/app_store_identity_users.dart:631-640",
+        "lib/core/storage/sqlite/business_sqlite_store_impl.dart:169-170"
+      ],
+      "reason": "The support-reset method replaces the cached user's hash before the users_v1/app_users persistence await and has no rollback; its candidate is an unexecuted failure-state assertion."
+    },
+    "SEC-011.retry_idempotency": {
+      "references": [
+        "lib/data/app_store_access_auth.dart:336-370",
+        "lib/data/app_store_access_auth.dart:378-412",
+        "lib/data/app_store_identity_users.dart:631-640"
+      ],
+      "reason": "Replay preserves an existing username row and checks durable owner, identity, profile, and active-user values, but each invocation computes a new salted password hash and DateTime.now updatedAt/lastLoginAt. Acceptance depends on an owner-approved replay equivalence rule for those volatile fields."
+    },
+    "SEC-013.retry_idempotency": {
+      "references": [
+        "lib/core/services/account_auth_service.dart:395-413",
+        "lib/features/security/login_gate_page_methods_02.dart:192-220",
+        "lib/core/services/account_auth_service.dart:705-736"
+      ],
+      "reason": "The register request exposes no idempotency key, and the UI separates successful remote registration, token-cache persistence, and local identity recovery. After an ambiguous response, the client cannot distinguish replay from a second intended registration without server contract."
+    },
+    "SEC-013.failure_atomicity": {
+      "references": [
+        "lib/features/security/login_gate_page_methods_02.dart:192-220",
+        "lib/data/app_store_access_auth.dart:366-411",
+        "lib/core/services/account_auth_service.dart:705-736"
+      ],
+      "reason": "Remote account creation and auth cache persist before local identity, user, and profile writes. The candidate injects failure at app_identity_v1 and checks split application/SQLite state; it remains unexecuted and does not establish recovery."
+    },
+    "BAR-003.failure_atomicity": {
+      "references": [
+        "lib/features/barcode/barcode_labels_page.dart:138-159",
+        "lib/data/app_store_catalog_parties_expenses.dart:141-172",
+        "lib/core/storage/sqlite/business_sqlite_store_impl.dart:143-174"
+      ],
+      "reason": "The UI loops over products and saves each independently; product cache and sync state mutate before persistence. Candidate injects later-row failure and records the resulting partial batch, not successful atomicity."
+    },
+    "BAR-004.concurrency": {
+      "references": [
+        "lib/features/products/products_page_methods_03.dart:85-105",
+        "lib/features/barcode/barcode_labels_page.dart:120-135"
+      ],
+      "reason": "Barcode generation checks current product barcodes and seeds from wall-clock microseconds without a shared reservation. There is no deterministic clock or reservation seam to establish a controlled same-candidate race in the existing test surface."
+    },
+    "AUX-063.reversal": {
+      "references": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:37-63",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:157-175"
+      ],
+      "reason": "The closure service exposes close and markBlocked, not a post-commit inverse. Source calls the first successful cutover the permanent safety boundary; no authorized reversal contract exists."
+    }
+  },
+  "execution": "NOT_RUN",
+  "application_code_changed": false
+}
