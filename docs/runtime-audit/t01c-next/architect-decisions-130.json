@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-028.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "baafc97f8a3d7c1dc419319264181eca89b7b00f",
+      "witness_revision": "225c3c845da69477cec12f0fb3619569502901a4",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 277,
+      "end_line": 338,
+      "selector": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "reason": "The witness reads the exact stock_movements ID, product, warehouse, quantity and reason directly from SQLite, matches those values against the application's same-ID movement projection, then verifies the accessible movement-history view shows the corresponding product, quantity and reason. The direct query supplies the independent physical read evidence. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "MFG-003.normal",
+      "manager": "M02",
+      "manager_head": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "witness_revision": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 541,
+      "end_line": 600,
+      "selector": "deleting a recipe twice leaves one durable tombstone and one event",
+      "reason": "Deletes the bill of materials through the inventory owner, exercises repeated concurrent and sequential delete calls, and verifies one durable tombstone, one delete event, unchanged tombstone identity, and the deleted state after a fresh AppStore reload. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-010.normal",
+      "manager": "M02",
+      "manager_head": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "witness_revision": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 1066,
+      "end_line": 1323,
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "Completes a seeded manufacturing order with independently calculated costs and stock totals, then verifies the reversal outcome restores the original stock and order state. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-010.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "witness_revision": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 1066,
+      "end_line": 1323,
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "Directly reads stock movements, order status, original and reversal journal entries/lines from SQLite and checks movement cardinality, reversal links and debit-credit values. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-010.cross_module",
+      "manager": "M02",
+      "manager_head": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "witness_revision": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 1066,
+      "end_line": 1323,
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "Drives manufacturing reversal and verifies both the inventory restoration and the linked accounting reversal journal tied to the original posted entry. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-010.retry_idempotency",
+      "manager": "M02",
+      "manager_head": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "witness_revision": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 1066,
+      "end_line": 1323,
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "Issues concurrent reversal requests and a later replay. The replay returns the already-reversed order, while assertions constrain reversed stock movements and journal effects to one logical reversal. The stable manufacturing order ID is the replay identity. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-010.reversal",
+      "manager": "M02",
+      "manager_head": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "witness_revision": "047700d2bfee6f21bb9c63518e82cbb896f91bd8",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 1066,
+      "end_line": 1323,
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "The test links the reversal journal to the original entry, checks swapped debit and credit values, verifies inverse stock movements, and confirms stock returns to its pre-production amounts. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

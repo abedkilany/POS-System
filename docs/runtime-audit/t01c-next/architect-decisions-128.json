@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-073.normal",
+      "manager": "M02",
+      "manager_head": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "witness_revision": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "line": 55,
+      "end_line": 118,
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "reason": "The test seeds current, duplicate, deleted-history and blank-ID product cost rows, invokes SQLite foundation initialization, then asserts the deterministic retained active row and preserved history/blank rows. This directly exercises the indexed normalization operation. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-073.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "witness_revision": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "line": 55,
+      "end_line": 118,
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "reason": "Direct SQLite queries before and after foundation initialization assert the product_costs rows, active-row count, retained ID/value, tombstone preservation, blank-ID rows and expected active index. This traces the physical effects through independent SQL reads. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-073.cross_module",
+      "manager": "M02",
+      "manager_head": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "witness_revision": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "line": 55,
+      "end_line": 118,
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "reason": "After normalization, the test calls LocalDatabaseService.getProductCostsFromSqlite and checks the consumer sees the retained cost value from the normalized database. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-017.normal",
+      "manager": "M02",
+      "manager_head": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "witness_revision": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 1012,
+      "end_line": 1082,
+      "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "reason": "The operation creates and counts an inventory-count session, cancels it under an authorized inventory session, then reads its cancelled status and retained count line and verifies no count-adjustment movement was posted. A fresh AppStore initialization also observes the cancelled session. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-017.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "witness_revision": "2c178510196f907da5edf683c3c5e4646f53c650",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 1012,
+      "end_line": 1082,
+      "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "reason": "The witness independently reads the inventory-count row through BusinessSqliteStore, queries stock_movements for count_adjustment records, and then checks the reloaded session status after a fresh AppStore initialization. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

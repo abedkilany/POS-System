@@ -273,3 +273,11 @@ Independent review then accepted eleven worker witnesses in decision 126: `SEC-0
 The central ledger now has 2,091 `ACCEPTED_NOT_RUN`, 664 `PARTIAL`, 628 `MISSING`, and 45 `BLOCKED` pairs; 1,337 remain open. M02 has 348 open pairs: 258 partial, 72 missing, and 18 blocked. All 3,428 execution fields remain `NOT_RUN`. The 298 historical cells remain unresolved, with 394 open historical planning links. `verify_ledger.py` passed structurally after the decisions.
 
 M02-W1's SEC-003 failure candidate now documents a potential memory/SQLite split under an injected failure, but it does not establish successful failure atomicity and remains open. M02-W2's SEC-006/SEC-009 replay candidates return `StateError` on a repeated delete; those remain open pending an owner replay contract. Workers continue on their existing M02-W1/W2/W3 lanes. Changes are limited to tests and audit records; no application code, test execution, Analyzer, Build, app, or Actions were used. No merge to `main` or the central branch occurred.
+
+### M02 reviewed batch 129
+
+Six additional M02-W2 witnesses were accepted after inspection: `MFG-003.normal`, and `MFG-010.normal`, `MFG-010.physical_reads_writes`, `MFG-010.cross_module`, `MFG-010.retry_idempotency`, and `MFG-010.reversal`. The manufacturing reversal test asserts the restored stock, reversed accounting entry linked to the original, and a stable order-ID replay that returns the reversed order while constraining movements and journal effects to one logical reversal. Central counts are 2,102 accepted, 653 partial, 628 missing, and 45 blocked; 1,326 open. M02 has 337 open (247 partial, 72 missing, 18 blocked). All evidence stays `NOT_RUN`; the 298 historical cells remain unresolved and 386 historical planning links remain open. Decision 129 records the evidence locators.
+
+### M02 reviewed batch 130
+
+`INV-028.physical_reads_writes` was accepted only after the candidate was strengthened: it now reads the exact movement ID and physical fields from SQLite and matches them against the same-ID application projection before checking the authorized history view. Central counts are 2,103 accepted, 652 partial, 628 missing, and 45 blocked; 1,325 open. M02 has 336 open (246 partial, 72 missing, 18 blocked). Historical planning links open: 385. All execution remains `NOT_RUN`; decision 130 records the pinned witness.
