@@ -37,12 +37,30 @@ void main() {
           notes: '',
         ),
       );
+      await store.commerce.addOrUpdateSupplier(
+        const Supplier(
+          id: 'w2-prd020-competing-supplier',
+          name: 'W2 Competing Supplier',
+          phone: '',
+          address: '',
+          notes: '',
+        ),
+      );
       await store.commerce.addOrUpdateSupplierProductPrice(
         SupplierProductPrice(
           id: 'w2-prd020-consumer-price',
           productId: product.id,
           supplierId: 'w2-prd020-consumer-supplier',
           cost: 4.5,
+          currency: 'USD',
+        ),
+      );
+      await store.commerce.addOrUpdateSupplierProductPrice(
+        SupplierProductPrice(
+          id: 'w2-prd020-competing-price',
+          productId: product.id,
+          supplierId: 'w2-prd020-competing-supplier',
+          cost: 2.25,
           currency: 'USD',
         ),
       );

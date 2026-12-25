@@ -418,7 +418,7 @@
       "requirement_id": "PRD-020.cross_module",
       "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_purchase_consumer_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-020-X-01 saved supplier price becomes purchase workstation suggested cost",
-      "reason": "The candidate seeds the supplier-specific price through the public owner, selects that supplier in the purchase workstation, opens the exact product purchase dialog and asserts the initial cost field equals the configured USD price 4.50 rather than the product fallback cost 6. This exercises the supplier-price to purchase-cost receiving route; remains PARTIAL / NOT_RUN pending independent review."
+      "reason": "The candidate seeds two supplier-specific prices for the same product through the public owner (selected supplier USD 4.50, competing supplier USD 2.25), selects the 4.50 supplier in the purchase workstation, opens the exact product purchase dialog and asserts the initial cost field is 4.50 rather than the competing price or product fallback cost 6. This exercises supplier-specific selection on the receiving route; remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
