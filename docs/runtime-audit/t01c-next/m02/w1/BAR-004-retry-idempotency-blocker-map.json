@@ -9,7 +9,7 @@
     "current_status_counts": {
       "MISSING": 1
     },
-    "evidence_update": "Grouped static witness review: test/runtime_audit_security_barcode_test.dart:434-455 is source-string inspection only; no route is behaviorally driven. MISSING/NOT_RUN preserved.",
+    "evidence_update": "Added an unexecuted purchase quick-product route candidate that invokes generation twice and checks replacement, one resulting product, and the persisted final value. No status change; Architect review is pending. NOT_RUN preserved.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -19,24 +19,29 @@
       "axis": "retry_idempotency",
       "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_security_barcode_test.dart",
-        "selector": "product, sale-unit, and quick-purchase barcode generation avoids used values and computes a check digit",
-        "line": 434,
-        "line_start": 434,
-        "line_end": 455,
+        "test_path": "test/runtime_audit_t01c_m02_w1_purchase_barcode_cross_module_test.dart",
+        "selector": "purchase quick product barcode reaches selected product and replaces its generated draft value",
+        "line": 18,
+        "line_start": 18,
+        "line_end": 127,
         "assertion_lines": [
-          434,
-          455
+          101,
+          106,
+          107,
+          117,
+          124
         ]
       },
       "source_reference": [
+        "test/runtime_audit_t01c_m02_w1_purchase_barcode_cross_module_test.dart:18-127",
+        "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217",
         "lib/features/products/products_page_methods_03.dart:85-105",
         "lib/features/products/products_page_components_04.dart:15-32",
-        "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217"
+        "test/runtime_audit_w10_barcode_test.dart:177-225"
       ],
-      "verification_logic": "The source-contract test establishes generation and used-value avoidance, but never invokes a route twice or asserts a stable retry identity or receiver value.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No replay contract or repeated-action witness exists for the three distinct routes. Keep MISSING until the owner defines retry identity and an exact receiver-state result is asserted.",
+      "verification_logic": "The purchase quick-product UI candidate generates into one controller twice, checks both values satisfy the 13-digit form and the second invocation replaces the first, saves the resulting product, checks one matching product exists, and reads the final barcode from SQLite. This observes the indexed repeated-draft behavior rather than claiming backend idempotency. The candidate remains unexecuted; Architect must review the supported retry semantics and exact scope.",
+      "proposed_status": "MISSING_REVIEW_CANDIDATE",
+      "blocker": "Worker candidate only; execution is forbidden and remains NOT_RUN. Independent Architect review is required before any central ledger disposition.",
       "execution": "NOT_RUN"
     }
   ]

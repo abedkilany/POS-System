@@ -13,8 +13,10 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-M02-W1-BAR-004-X-01: purchase quick-product generation reaches its selected catalog receiver.
+  // AUD-T01C-M02-W1-BAR-004-R-01: repeated generation replaces the shared draft value and persists one product.
   testWidgets(
-    'AUD-T01C-M02-W1-BAR-004-X-01 purchase quick product barcode reaches selected product and SQLite',
+    'purchase quick product barcode reaches selected product and replaces its generated draft value',
     (tester) async {
       final store = await support.readyPhase5SqliteStore();
       await store.commerce.addOrUpdateSupplier(
@@ -94,9 +96,15 @@ void main() {
             widget.decoration?.labelText?.startsWith(tr.text('barcode')) ==
                 true,
       );
+      final firstGenerated =
+          tester.widget<TextFormField>(barcodeField).controller!.text;
+      expect(firstGenerated, matches(RegExp(r'^\d{13}$')));
+      await tester.tap(find.byTooltip(tr.text('generate_barcode')));
+      await tester.pumpAndSettle();
       final generated =
           tester.widget<TextFormField>(barcodeField).controller!.text;
       expect(generated, matches(RegExp(r'^\d{13}$')));
+      expect(generated, isNot(firstGenerated));
 
       await tester.tap(find.text(tr.text('save')).last);
       await tester.pumpAndSettle();
@@ -104,6 +112,10 @@ void main() {
         (product) => product.name == productName,
       );
       expect(created.barcode, generated);
+      expect(
+        store.catalog.products.where((product) => product.name == productName),
+        hasLength(1),
+      );
       expect(find.text(productName), findsOneWidget);
       final persisted = await SqliteMigrationManager.database!.customSelect(
         'SELECT barcode FROM products WHERE id = ?',
