@@ -433,6 +433,18 @@ void main() {
         store.runtime.updateStoreProfile(profileA),
         store.runtime.updateStoreProfile(profileB),
       ]);
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final durable = StoreProfile.fromJson(
+        jsonDecode(persisted.read<String>('value')) as Map<String, dynamic>,
+      );
+      final durableIsA = durable.name == 'Concurrent Store A';
+      final durableIsB = durable.baseCurrency == 'LBP';
+      expect(durableIsA != durableIsB, isTrue,
+          reason: 'SQLite must contain one complete concurrent profile snapshot');
+      expect(durableIsA ? durable.baseCurrency : durable.name,
+          durableIsA ? initial.baseCurrency : initial.name);
       await store.runtime.reloadAllAfterDatabaseChange();
 
       final saved = store.runtime.profile;
