@@ -1581,15 +1581,15 @@
       ]
     },
     {
-      "requirement_id": "PRD-020.normal",
-      "status": "PARTIAL_RETAIN",
+      "requirement_id": "BAR-003.failure_atomicity",
+      "status": "MISSING_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "Independent review confirms the candidate creates the supplier price through the public commerce owner and independently reads its typed SQLite product ID, supplier ID, cost, and version. It also reads the corresponding durable create event and checks operation plus exact price/product/supplier/cost payload. The same case then updates the row and checks normalized fields/history through the in-memory owner; this is useful normal-path evidence. It does not prove remote receiver delivery or downstream accounting effects, so retain PARTIAL / NOT_RUN.",
+      "reason": "Independent review confirms the barcode page loops over missing-barcode products and awaits a separate catalog save for each one. Each catalog save updates the in-memory product and records a sync change before awaiting persistence. The candidate injects failure on the second product row, observes the first product durable with its generated barcode, the second product changed in cache but still blank in SQLite, and captures a framework exception. This is a concrete partial-batch/cache-durable split, not rollback or recovery evidence. The test does not inspect outbox/queue postimages or establish an approved batch failure contract; retain MISSING / NOT_RUN.",
       "source_references": [
-        "lib/data/app_store_supplier_insights.dart:212-331",
-        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-397",
-        "test/runtime_audit_product_catalog_test.dart:352-427",
-        "docs/runtime-audit/t01c-next/m02/w2/continuation-136.md"
+        "lib/features/barcode/barcode_labels_page.dart:138-159",
+        "lib/data/app_store_catalog_parties_expenses.dart:141-172",
+        "test/runtime_audit_t01c_m02_w1_barcode_batch_failure_atomicity_test.dart:12-90",
+        "docs/runtime-audit/t01c-next/m02/w1/BAR-003-AUX-063-delivery.json"
       ]
     }
   ],
