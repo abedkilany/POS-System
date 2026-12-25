@@ -45218,6 +45218,21 @@
       "line": 294,
       "end_line": 355,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "a81b16fddff16000195b8124dcfb3eb22185a36e",
+      "requirement_id": "EXP-016.cross_module",
+      "witness_ref": "a81b16fddff16000195b8124dcfb3eb22185a36e",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The witness creates the type in the category's manager, returns to the expense form, and verifies that type is a selectable receiving option. It also reads the persisted type catalog and retains restart coverage. This links type management to the expense form consumer. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 220,
+      "end_line": 337,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -76388,6 +76403,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 294,
         "end_line": 355,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-016.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates the type in the category's manager, returns to the expense form, and verifies that type is a selectable receiving option. It also reads the persisted type catalog and retains restart coverage. This links type management to the expense form consumer. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a81b16fddff16000195b8124dcfb3eb22185a36e",
+        "requirement_id": "EXP-016.cross_module",
+        "witness_ref": "a81b16fddff16000195b8124dcfb3eb22185a36e",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "reason": "The witness creates the type in the category's manager, returns to the expense form, and verifies that type is a selectable receiving option. It also reads the persisted type catalog and retains restart coverage. This links type management to the expense form consumer. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 220,
+        "end_line": 337,
         "execution": "NOT_RUN"
       }
     }
