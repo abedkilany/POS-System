@@ -21,7 +21,7 @@
         "line": 14
       },
       "source_reference": "test/runtime_audit_t01c_m01_w3_accounting_mutation_capture_concurrency_test.dart#L14",
-      "verification_logic": "Create two cash locations concurrently with the accounting mutation listener connected to recordPhase8AccountingMutationForSync. Independently read both durable SQLite cash location rows and verify both IDs appear in the resulting persisted cash_accounting_delta collections after overlapping capture calls settle.",
+      "verification_logic": "Create two cash locations concurrently with the accounting mutation listener connected to recordPhase8AccountingMutationForSync. Independently read both durable SQLite cash_location rows, then read the sync_changes_v1 setting directly from SQLite, decode its persisted cash_accounting_delta collections, and verify both location IDs are present.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
       "execution": "NOT_RUN"

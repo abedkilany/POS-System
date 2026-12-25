@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
@@ -60,6 +62,26 @@ void main() {
         .map((row) => row['id'].toString())
         .toSet();
     expect(capturedLocations, containsAll(<String>{
+      rows[0].read<String>('id'),
+      rows[1].read<String>('id'),
+    }));
+
+    final persistedState = await SqliteMigrationManager.database!.customSelect(
+      "SELECT value FROM settings WHERE key = 'sync_changes_v1'",
+    ).getSingle();
+    final persistedChanges = (jsonDecode(persistedState.read<String>('value'))
+            as List<dynamic>)
+        .whereType<Map>()
+        .where((change) => change['entityType'] == 'cash_accounting_delta')
+        .toList(growable: false);
+    final persistedLocations = persistedChanges
+        .expand((change) =>
+            ((change['payload'] as Map)['collections'] as Map)['cashLocations']
+                as List)
+        .whereType<Map>()
+        .map((row) => row['id'].toString())
+        .toSet();
+    expect(persistedLocations, containsAll(<String>{
       rows[0].read<String>('id'),
       rows[1].read<String>('id'),
     }));
