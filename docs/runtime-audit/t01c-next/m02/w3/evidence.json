@@ -543,6 +543,19 @@
         "lib/data/app_store_inventory.dart:113-149",
         "test/runtime_audit_w12_counts_transfers_test.dart:226-347"
       ]
+    },
+    {
+      "requirement_id": "SET-005.cross_module",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-005-X-01 posted sales freeze store configuration used at posting",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test updates the shared StoreProfile with legal/trade name, logo filename, and branch data, posts a sale, then changes those profile fields. The posted sale snapshot retains the original legal name, trade name, logo filename, and branch code while the live profile shows later values. This directly witnesses the profile-to-commerce document snapshot boundary for branding; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/models/posted_document_snapshot.dart:1-58",
+        "test/runtime_audit_w14_store_currency_test.dart:643-699"
+      ]
     }
   ]
 }
