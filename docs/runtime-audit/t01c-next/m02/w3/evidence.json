@@ -1541,6 +1541,19 @@
         "docs/runtime-audit/t01c-next/m02/w1/BAR-003-AUX-063-delivery.json",
         "test/unified_batch_phase4_test.dart:64-115"
       ]
+    },
+    {
+      "requirement_id": "PRD-023.restart",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the selected price-list fields live only in the Products State object and are passed to the PDF service for one print action. The service creates PDF bytes and hands them to PrintService, which calls the static platform Printing API; it exposes no app-owned artifact path, saved receipt, or result that can be reopened from the same SQLite database. A fresh AppStore can verify catalog persistence but cannot establish that this external print output survived restart or was delivered. Retain PARTIAL / NOT_RUN pending an application-owned output boundary.",
+      "source_references": [
+        "lib/features/products/products_page_components_01.dart:15",
+        "lib/features/products/products_page_methods_02.dart:78-201",
+        "lib/core/services/price_list_pdf_service.dart:77-99",
+        "lib/core/services/print_service.dart:61-115",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-139.md"
+      ]
     }
   ],
   "candidates": [
