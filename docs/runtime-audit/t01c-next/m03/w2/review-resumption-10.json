@@ -1,0 +1,35 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "df3ed0a",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-015.permissions",
+    "status_at_source": "PARTIAL",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_sync_permission_test.dart",
+    "selector": "M03 sync-view actor cannot run Sync now",
+    "test_line": 12,
+    "assertions": [
+      48,
+      49,
+      52,
+      53,
+      54
+    ],
+    "source_reference": "lib/features/settings/settings_page_sync.dart#L58-L59; lib/features/settings/settings_page_sync_dashboard.dart#L57-L61; lib/features/settings/settings_page_sync_operations.dart#L5-L54",
+    "rationale": "The isolated session grants settings.view and sync.view but not sync.manage. Through the real SettingsPage Sync section, the indexed Sync now FilledButton is present but disabled (null onPressed); a tap does not show sync completion. The test checks the exact permission UI guard and does not claim direct-handler security or any network side effect.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-015.failure_atomicity",
+      "reason": "This test never starts synchronization and does not inject a failure at any transaction or queue boundary."
+    },
+    {
+      "requirement_id": "SYS-015.invalid_boundary",
+      "reason": "This test covers authorization denial only and does not exercise an invalid sync input or threshold."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-015-sync-now-permissions-01",
+  "worker": "M03-W2",
+  "source_architect_head": "df3ed0a",
+  "execution": "NOT_RUN",
+  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "requirements": [
+    {
+      "requirement_id": "SYS-015.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_sync_permission_test.dart",
+        "selector": "M03 sync-view actor cannot run Sync now",
+        "line": 12
+      },
+      "source_reference": "lib/features/settings/settings_page_sync.dart#L58-L59; lib/features/settings/settings_page_sync_dashboard.dart#L57-L61; lib/features/settings/settings_page_sync_operations.dart#L5-L54",
+      "verification_logic": "Applies settings.view and sync.view without sync.manage, opens the real SettingsPage Sync section, and observes the exact Sync now FilledButton has no onPressed callback. A tap does not show the sync completion result. The assertion covers the route's UI permission denial; no transport is configured or invoked.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
