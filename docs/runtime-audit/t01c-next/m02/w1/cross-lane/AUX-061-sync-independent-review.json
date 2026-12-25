@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "AUX-061.sync",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_startup_migrations.dart:55-70",
+    "lib/core/services/local_database_service_impl_03.dart:108-117",
+    "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart:45-119"
+  ],
+  "review": "The startup candidate seeds client identity with incomplete Direct bootstrap and a remembered session, reopens the same SQLite database, then initializes twice. Each pass asserts active_user_v1 and remember_login_v1 are cleared in memory and directly in settings, the existing owner row remains, and sync_events/pending_sync_changes counts are unchanged from before startup. Source branch writes only the two session scalars and does not call a sync-change owner or transport receiver.",
+  "technical_limit": "This is direct evidence that the tested startup invalidation emits no local sync events/queue entries; it does not assert a serialized event, receiving application state, or ACK. The indexed sync obligation must define whether startup session invalidation is intentionally local-only or should synchronize. The candidate remains unexecuted.",
+  "recommendation": "Retain MISSING / NOT_RUN until the sync contract for this startup path is approved; if local-only is intended, reconcile that contract explicitly before treating absence of events as the expected sync outcome."
+}
