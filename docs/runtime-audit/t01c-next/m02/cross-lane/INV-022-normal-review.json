@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W2",
+  "requirement": "INV-022.normal",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_warehouse_cash.dart:100-110",
+    "lib/data/app_store_domains_inventory.dart:495-498",
+    "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:116-145",
+    "test/runtime_audit_w12_traceability_test.dart:259-309"
+  ],
+  "candidate_review": "The candidate creates a transfer through the owning inventory API, calls recentTransferOrders(limit: -4), checks the returned order ID/item quantity, then independently reads the persisted warehouse_transfer_orders row and compares order number, warehouse IDs, and decoded item payload.",
+  "source_observation": "recentWarehouseTransferOrders delegates to the typed SQLite reader when SQLite is authoritative. The reader clamps the negative limit to one and hydrates the persisted items_json payload into WarehouseTransferOrder objects.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN pending execution and architect review. The candidate is a concrete service/API success and persisted-row witness; it does not drive the history UI route or claim unobserved user-facing behavior.",
+  "scope": "Cross-lane review note only; no W2 test or application code changed."
+}
