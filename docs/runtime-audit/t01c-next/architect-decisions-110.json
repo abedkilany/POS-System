@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "QUO-004.concurrency",
+      "manager": "M01",
+      "manager_head": "96f247d1bb3ec1a1fc2d6868a1b6c2259f6f7b06",
+      "witness_revision": "96f247d1bb3ec1a1fc2d6868a1b6c2259f6f7b06",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_print_test.dart",
+      "line": 193,
+      "end_line": 217,
+      "selector": "quotation print sends the persisted quotation to a captured PDF output",
+      "reason": "The witness first establishes sequential quotation printing, then captures the actual visible print button callback and invokes it twice before awaiting either output. The platform observer independently counts both concurrent PDF layout dispatches, waits for the fourth total output, asserts the call count reaches four, and confirms both dispatches retain the quotation document name. This demonstrates both overlapping operations reach the output boundary. Execution remains NOT_RUN."
+    }
+  ]
+}

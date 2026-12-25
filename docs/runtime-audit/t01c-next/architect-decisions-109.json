@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-008.normal",
+      "manager": "M02",
+      "manager_head": "bf81e7509595fb41a6ed69cc9211869ee50c1eda",
+      "witness_revision": "bf81e7509595fb41a6ed69cc9211869ee50c1eda",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "line": 60,
+      "end_line": 98,
+      "selector": "AUD-T01C-M02-W3-PRD-008-N-01 brand rename persists and updates linked product",
+      "reason": "The witness creates a brand and a linked product through the catalog owner, renames the brand in both locales, and verifies the in-memory brand plus propagated product brand. It independently reads the durable catalog_brands and products rows and checks the updated localized names and linked product value. This covers normal brand editing and linked-product propagation. Execution remains NOT_RUN."
+    }
+  ]
+}
