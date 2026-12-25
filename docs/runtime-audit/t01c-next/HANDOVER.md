@@ -567,3 +567,10 @@ M02 remains 436 accepted / 208 open; repository remains 2,231 accepted / 1,197 o
 
 
 W1's BAR-004 concurrency review found that product, unit and quick-purchase generators use time-derived seeds and local used-value sets, without a shared reservation or deterministic clock/seed seam. The cited legacy test only inspects source text; timing-only overlap would not establish a stable collision. Keep `BAR-004.concurrency` MISSING/NOT_RUN until a deterministic seam or shared reservation and a behavioral witness exist. Latest W1 head observed: `958c43f2d95ab4c34e5a2827d10eb99251dbe626`.
+
+
+## M02 continuation — 2026-12-25 18:40 UTC
+
+W2 mapped `PRD-024.failure_atomicity`: a failed compatibility-mirror insert may leave the primary settings value updated while the mirror and LocalDatabaseService cache remain old; this is source-derived, not behaviorally demonstrated, and stays PARTIAL/NOT_RUN. W1 strengthened `PRD-016.failure_atomicity` with a direct durable override-row read after injected write failure; it remains PARTIAL/NOT_RUN. These two worker commits are local and unpushed because GitHub authentication is unavailable (`GH_TOKEN` invalid).
+
+Current counts remain M02 436 accepted / 208 open (141 partial, 49 missing, 18 blocked); repository 2,231 accepted / 1,197 open. Local worker heads: W1 `c7e2ac3c3c41747a9e967e74d57c17cc100a24a7` (unpublished), W2 `bef678504ab8326a4cb681614931b0424f2127ce` (unpublished), W3 last known `d944c6802977501620b7ff19cf3664c2db1fbcec`. Architect local HEAD is `56fdcc18a4280aa64518e37cb2a61c2a13bfe8b4`; last confirmed published architect HEAD is `f0bc9eb`. Worker model/effort requests remain `gpt-6-luna` / `high`; no independent runtime receipts are available.
