@@ -1362,6 +1362,18 @@
         "lib/core/storage/sqlite/business_sqlite_store_impl.dart:160-175",
         "docs/runtime-audit/t01c-next/m02/w1/SEC-011-failure-atomicity-review.json"
       ]
+    },
+    {
+      "requirement_id": "SEC-013.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports the remote replay gap. AccountAuthService.register sends normalized username, password, fullName, storeName and trialDays but exposes no request ID or idempotency key. After the response, the UI caches the remote result and separately provisions local owner identity. Local recovery upserts by normalized username, but a fresh owner ID, salted password hash and timestamps may be generated/updated; that local matching behavior cannot establish whether the remote server treats a repeated register request as the original operation or a duplicate-account failure. No server replay contract or duplicate-account response witness is present. Keep MISSING pending stable remote request identity and defined retry/duplicate semantics with remote and local side-effect assertions. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/account_auth_service.dart:395-413",
+        "lib/features/security/login_gate_page_methods_02.dart:192-220",
+        "lib/data/app_store_access_auth.dart:378-410",
+        "docs/runtime-audit/t01c-next/m02/w1/SEC-011-013-recovery-registration-delivery.json"
+      ]
     }
   ],
   "candidates": [
