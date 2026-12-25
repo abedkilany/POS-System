@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-002.cross_module",
+      "manager": "M01",
+      "manager_head": "13c8df85ecc2fe886d4516b079c68d562b83d818",
+      "witness_revision": "13c8df85ecc2fe886d4516b079c68d562b83d818",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+      "line": 14,
+      "end_line": 112,
+      "selector": "editing a draft purchase persists replacement lines and update sync payload",
+      "reason": "The draft line is edited and the purchase, replacement line, and update sync payload are independently read from SQLite. The witness also checks inventory stock remains zero and no stock movement references the draft purchase, confirming draft editing does not prematurely cross into receiving/inventory effects. Execution remains NOT_RUN."
+    }
+  ]
+}
