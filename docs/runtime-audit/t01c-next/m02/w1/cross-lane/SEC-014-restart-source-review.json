@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.restart",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/sync_unified/sync_device_state.dart:732-761",
+    "lib/core/services/local_database_service_impl_03.dart:108-117",
+    "lib/core/storage/sqlite/sqlite_migration_manager.dart:177-190"
+  ],
+  "review": "Client suspension is represented by three local scalar keys, and SQLite-backed LocalDatabaseService writes those scalar values to durable settings storage. A fresh runtime can read the suspension projection from the local state store after database initialization.",
+  "technical_limit": "No candidate first drives the LoginGate resume action through a controlled transport response that clears or preserves suspension, then closes and reopens the same persisted database and asserts the exact projection and all three key values. Manually seeding the keys or testing ClientSuspensionStateStore alone would establish store persistence, not restart behavior of this indexed action.",
+  "recommendation": "Retain MISSING / NOT_RUN until a same-database reopen witness is combined with a controlled response through the LoginGate action."
+}
