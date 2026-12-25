@@ -45848,6 +45848,36 @@
       "line": 36,
       "end_line": 75,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5fc60b49315d853555d534564830de6c72e26890",
+      "requirement_id": "SYS-024.restart",
+      "witness_ref": "5fc60b49315d853555d534564830de6c72e26890",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "selector": "M03 suspend survives a fresh fixture reopen",
+      "reason": "The witness drives SettingsPage Suspend against an isolated file-backed SQLite fixture, then closes it and reopens the same file with a fresh M03Fixture and AppStore instance. It verifies the suspended device through the new store's access API and direct settings row, and confirms the peer ACK/applied cursors remain at 89. This directly covers durable restart state and cursor preservation. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 510,
+      "end_line": 575,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "f2c1297ba3444455e20f554b029cd00ea2b0d121",
+      "requirement_id": "PRD-002.invalid_boundary",
+      "witness_ref": "f2c1297ba3444455e20f554b029cd00ea2b0d121",
+      "test_path": "test/runtime_audit_t01c_m02_w2_product_edit_invalid_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-002-I-01 negative product price leaves saved product unchanged",
+      "reason": "The candidate submits a negative-price edit through the catalog owner and asserts the validation error, unchanged in-memory product price, unchanged typed SQLite product identity/name/price, and unchanged product sync-event count. Source review confirms `_validateProduct` rejects non-finite or negative price/cost before the product is marked for sync or persisted. This is a direct invalid-boundary witness with state and queue invariants. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 48,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -77816,6 +77846,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 36,
         "end_line": 75,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-024.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness drives SettingsPage Suspend against an isolated file-backed SQLite fixture, then closes it and reopens the same file with a fresh M03Fixture and AppStore instance. It verifies the suspended device through the new store's access API and direct settings row, and confirms the peer ACK/applied cursors remain at 89. This directly covers durable restart state and cursor preservation. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5fc60b49315d853555d534564830de6c72e26890",
+        "requirement_id": "SYS-024.restart",
+        "witness_ref": "5fc60b49315d853555d534564830de6c72e26890",
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "M03 suspend survives a fresh fixture reopen",
+        "reason": "The witness drives SettingsPage Suspend against an isolated file-backed SQLite fixture, then closes it and reopens the same file with a fresh M03Fixture and AppStore instance. It verifies the suspended device through the new store's access API and direct settings row, and confirms the peer ACK/applied cursors remain at 89. This directly covers durable restart state and cursor preservation. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 510,
+        "end_line": 575,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-002.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The candidate submits a negative-price edit through the catalog owner and asserts the validation error, unchanged in-memory product price, unchanged typed SQLite product identity/name/price, and unchanged product sync-event count. Source review confirms `_validateProduct` rejects non-finite or negative price/cost before the product is marked for sync or persisted. This is a direct invalid-boundary witness with state and queue invariants. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "f2c1297ba3444455e20f554b029cd00ea2b0d121",
+        "requirement_id": "PRD-002.invalid_boundary",
+        "witness_ref": "f2c1297ba3444455e20f554b029cd00ea2b0d121",
+        "test_path": "test/runtime_audit_t01c_m02_w2_product_edit_invalid_boundary_test.dart",
+        "selector": "AUD-T01C-M02-W2-PRD-002-I-01 negative product price leaves saved product unchanged",
+        "reason": "The candidate submits a negative-price edit through the catalog owner and asserts the validation error, unchanged in-memory product price, unchanged typed SQLite product identity/name/price, and unchanged product sync-event count. Source review confirms `_validateProduct` rejects non-finite or negative price/cost before the product is marked for sync or persisted. This is a direct invalid-boundary witness with state and queue invariants. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 48,
         "execution": "NOT_RUN"
       }
     }

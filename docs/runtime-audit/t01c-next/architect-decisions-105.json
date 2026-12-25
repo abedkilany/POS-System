@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-002.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "f2c1297ba3444455e20f554b029cd00ea2b0d121",
+      "witness_revision": "f2c1297ba3444455e20f554b029cd00ea2b0d121",
+      "test_path": "test/runtime_audit_t01c_m02_w2_product_edit_invalid_boundary_test.dart",
+      "line": 11,
+      "end_line": 48,
+      "selector": "AUD-T01C-M02-W2-PRD-002-I-01 negative product price leaves saved product unchanged",
+      "reason": "The candidate submits a negative-price edit through the catalog owner and asserts the validation error, unchanged in-memory product price, unchanged typed SQLite product identity/name/price, and unchanged product sync-event count. Source review confirms `_validateProduct` rejects non-finite or negative price/cost before the product is marked for sync or persisted. This is a direct invalid-boundary witness with state and queue invariants. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-024.restart",
+      "manager": "M03",
+      "manager_head": "5fc60b49315d853555d534564830de6c72e26890",
+      "witness_revision": "5fc60b49315d853555d534564830de6c72e26890",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "line": 510,
+      "end_line": 575,
+      "selector": "M03 suspend survives a fresh fixture reopen",
+      "reason": "The witness drives SettingsPage Suspend against an isolated file-backed SQLite fixture, then closes it and reopens the same file with a fresh M03Fixture and AppStore instance. It verifies the suspended device through the new store's access API and direct settings row, and confirms the peer ACK/applied cursors remain at 89. This directly covers durable restart state and cursor preservation. Execution remains NOT_RUN."
+    }
+  ]
+}
