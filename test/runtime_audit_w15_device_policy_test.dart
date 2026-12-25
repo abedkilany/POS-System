@@ -519,7 +519,7 @@ void main() {
     expect(SaleShortcutSettings.load().keyForSaleAction(SaleShortcutAction.searchProduct), 'F6');
   });
 
-  test('AUD-T01C-W15-019 drawer link and unlink mutations enter the accounting sync delta',
+  test('AUD-T01C-W15-019 AUD-T01C-W15-SET-016-X-01 drawer link and unlink reach the accounting sync delta',
     // Pair case IDs: AUD-T01C-W15-082, AUD-T01C-W15-083
     () async {
     await store.sync.ensureLoaded();
@@ -538,11 +538,21 @@ void main() {
     final linkedDelta = store.sync.changes.lastWhere((change) => change.entityType == 'cash_accounting_delta');
     final linkedRows = (linkedDelta.payload['collections'] as Map)['cashLocations'] as List;
     expect(linkedRows.any((row) => row['id'] == drawerId && row['device_id'] == 'device-sync-w15'), isTrue);
+    final linkedPhysical = await db.customSelect(
+      'SELECT device_id FROM cash_locations WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(drawerId)],
+    ).getSingle();
+    expect(linkedPhysical.read<String>('device_id'), 'device-sync-w15');
 
     await AccountingService.unlinkCashDrawerFromDevice(deviceId: 'device-sync-w15');
     await syncCapture;
     final unlinkedDelta = store.sync.changes.lastWhere((change) => change.entityType == 'cash_accounting_delta');
     final unlinkedRows = (unlinkedDelta.payload['collections'] as Map)['cashLocations'] as List;
     expect(unlinkedRows.any((row) => row['id'] == drawerId && row['device_id'] == ''), isTrue);
+    final unlinkedPhysical = await db.customSelect(
+      'SELECT device_id FROM cash_locations WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(drawerId)],
+    ).getSingle();
+    expect(unlinkedPhysical.read<String>('device_id'), '');
   });
 }
