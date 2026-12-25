@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "QUO-005.normal",
+      "manager": "M01",
+      "manager_head": "47b10504dc62840bee09c381652d6c0a22baf6c4",
+      "witness_revision": "ade6378de152d90ffaa86bc9adba9d8a6ed4cbe8",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+      "line": 12,
+      "end_line": 70,
+      "selector": "reselecting a quotation product increments quantity and total",
+      "reason": "On the QuotationsPage new draft flow, the first selection is independently priced at USD 10 and asserts one line at quantity one with a USD 10 total before the repeated selection. The same selector also checks the draft remains unpersisted. This certifies the indexed add-product normal path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "QUO-005.permissions",
+      "manager": "M01",
+      "manager_head": "47b10504dc62840bee09c381652d6c0a22baf6c4",
+      "witness_revision": "47b10504dc62840bee09c381652d6c0a22baf6c4",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+      "line": 72,
+      "end_line": 122,
+      "selector": "quotation product adding is disabled without quotation management permission",
+      "reason": "A salesView-only actor can view the quotation page but cannot manage quotations. The test checks both New Quotation entry points have null callbacks and no dialog opens, while the source gates both entry points on canManageQuotations. This blocks access to the nested add-product action at the page boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-008.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "b17f0dbad3b98336d5a7cab053e0424652e28d67",
+      "witness_revision": "68c35ab455e4fa6216fbf5bdcf38b1215d39f1f6",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_return_edit_atomicity_test.dart",
+      "line": 13,
+      "end_line": 141,
+      "selector": "AUD-T01C-M01-W3-PUR008-FA purchase return edit rolls back when rebuilt receipt insert fails",
+      "reason": "The test injects an SQLite abort on the rebuilt receipt movement inside editPurchaseReturn's transaction, confirms the exact failure reaches the caller, then independently reads return status/version, line quantity and cost, stock, and sync-event count to prove the previously returned state remains intact. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-001.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "b17f0dbad3b98336d5a7cab053e0424652e28d67",
+      "witness_revision": "d2605074c29f6ea36faa642631173bff785924fc",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_drawer_open_atomicity_test.dart",
+      "line": 13,
+      "end_line": 79,
+      "selector": "AUD-T01C-M01-W3-CSH001-FA opening drawer rolls back when session insert fails",
+      "reason": "The test injects an abort on the drawer session insert after the in-transaction device binding call, checks the trigger error, then reads the location binding and session count from SQLite. The binding remains at its prior value and no session is persisted. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-016.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "b17f0dbad3b98336d5a7cab053e0424652e28d67",
+      "witness_revision": "cbba0fc47912d907deb62a93f2e6f8cf09577146",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 912,
+      "end_line": 939,
+      "selector": "AUD-T01C-W07-RPT016-BOUNDARY inventory count report omits an unchanged count line",
+      "reason": "The test creates and approves an inventory count with counted quantity equal to the seeded system quantity, then asserts that item is absent from the variance report. This is the exact zero-difference threshold selected by the query predicate COALESCE(difference_qty, 0) != 0; execution remains NOT_RUN."
+    }
+  ]
+}

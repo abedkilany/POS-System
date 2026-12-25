@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-017.normal",
+      "manager": "M01",
+      "manager_head": "697dc2b7e6be14427d6356175cb9fde15cc016b1",
+      "witness_revision": "697dc2b7e6be14427d6356175cb9fde15cc016b1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+      "line": 17,
+      "end_line": 112,
+      "selector": "expense type editor rejects blank names and persists a valid rename",
+      "reason": "The ExpensesPage owner action opens the Office expense type manager and renames Rent to Rent W2. The test observes the new label in the UI and the indexed edit action completes through its owning dialog."
+    },
+    {
+      "requirement_id": "EXP-017.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "697dc2b7e6be14427d6356175cb9fde15cc016b1",
+      "witness_revision": "697dc2b7e6be14427d6356175cb9fde15cc016b1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+      "line": 17,
+      "end_line": 112,
+      "selector": "expense type editor rejects blank names and persists a valid rename",
+      "reason": "The exact type-edit form receives a whitespace-only name. The test checks the required-field validation message and that the edit dialog remains open, so the invalid input does not complete the operation."
+    },
+    {
+      "requirement_id": "EXP-017.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "697dc2b7e6be14427d6356175cb9fde15cc016b1",
+      "witness_revision": "697dc2b7e6be14427d6356175cb9fde15cc016b1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+      "line": 17,
+      "end_line": 112,
+      "selector": "expense type editor rejects blank names and persists a valid rename",
+      "reason": "After the type-manager action completes, the test independently SELECTs the expense_types_master_v1 settings row from SQLite, decodes the Office type list, and asserts Rent W2 is present and Rent is absent."
+    },
+    {
+      "requirement_id": "EXP-017.permissions",
+      "manager": "M01",
+      "manager_head": "697dc2b7e6be14427d6356175cb9fde15cc016b1",
+      "witness_revision": "697dc2b7e6be14427d6356175cb9fde15cc016b1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+      "line": 114,
+      "end_line": 157,
+      "selector": "expense type manager is unreachable without expense management permission",
+      "reason": "The restricted actor has expensesView but not expensesManage. The owning ExpensesPage renders Add Expense with a null callback and the expense type manager is absent; static source review confirms this is the only route to the indexed type editor and it requires the management grant."
+    }
+  ]
+}

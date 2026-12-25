@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-019.normal",
+      "manager": "M01",
+      "manager_head": "f71baca34648486a556e0a72738b24464143785c",
+      "witness_revision": "f71baca34648486a556e0a72738b24464143785c",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 419,
+      "end_line": 475,
+      "selector": "duplicate purchase creates a separate editable draft",
+      "reason": "The owning PurchasesPage path duplicates a saved draft and saves it as a distinct draft. Assertions confirm a separate purchase ID and number, copied supplier/warehouse/product/quantity, two durable purchase rows, one durable item row for the duplicate, and no received inventory effect."
+    },
+    {
+      "requirement_id": "PUR-019.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "f71baca34648486a556e0a72738b24464143785c",
+      "witness_revision": "f71baca34648486a556e0a72738b24464143785c",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 419,
+      "end_line": 475,
+      "selector": "duplicate purchase creates a separate editable draft",
+      "reason": "After the UI duplicate/save action, the test independently queries SQLite for purchase cardinality and the duplicate's purchase_items row, and separately reads SQLite-backed total stock. The checks establish the persisted draft and item while confirming no inventory write."
+    },
+    {
+      "requirement_id": "PUR-019.cross_module",
+      "manager": "M01",
+      "manager_head": "f71baca34648486a556e0a72738b24464143785c",
+      "witness_revision": "f71baca34648486a556e0a72738b24464143785c",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 419,
+      "end_line": 475,
+      "selector": "duplicate purchase creates a separate editable draft",
+      "reason": "The duplicate operation is driven from the owning purchase UI, and the receiving inventory module is checked through its SQLite-backed stock reader. Stock remains zero for the new unreceived draft, matching the expected no-posting behavior of duplication."
+    },
+    {
+      "requirement_id": "PUR-019.permissions",
+      "manager": "M01",
+      "manager_head": "f71baca34648486a556e0a72738b24464143785c",
+      "witness_revision": "f71baca34648486a556e0a72738b24464143785c",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 479,
+      "end_line": 559,
+      "selector": "purchase print and duplicate actions require grants",
+      "reason": "A user with purchasesView but without purchase-management grant opens a persisted purchase and taps Duplicate. The save action does not appear, the in-memory purchase list remains one, and a direct SQLite query confirms no duplicate row was written. This is the exact restricted actor and duplicate action."
+    },
+    {
+      "requirement_id": "AUX-079.cross_module",
+      "manager": "M01",
+      "manager_head": "f71baca34648486a556e0a72738b24464143785c",
+      "witness_revision": "f71baca34648486a556e0a72738b24464143785c",
+      "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+      "line": 1183,
+      "end_line": 1198,
+      "selector": "AUD-T01C-W07-AUX079-CROSS dashboard margin agrees with posted accounting result",
+      "reason": "The test builds the indexed DashboardSnapshotService state from a posted sale and independently requests an accounting income statement over the same fixture period. Fixture-derived sales and cost yield expected $20 sales and $12 margin, which are asserted against the dashboard and accounting results."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-015.restart",
+      "manager": "M01",
+      "manager_head": "7ed687876ff9a8ad270fe73c2b3b6bb19608d059",
+      "witness_revision": "7ed687876ff9a8ad270fe73c2b3b6bb19608d059",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 655,
+      "end_line": 757,
+      "selector": "unsaved purchase line operations do not survive AppStore restart",
+      "reason": "The PurchasesPage dialog adds a line, edits its quantity and unit cost, removes it, and confirms no purchase row was posted. After reopening the SQLite-backed AppStore, the PurchasesPage still shows no purchases, the database remains empty for purchases, and inventory remains zero. This covers the unsaved line operation across restart; execution remains NOT_RUN."
+    }
+  ]
+}

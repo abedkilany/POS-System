@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-018.restart",
+      "manager": "M01",
+      "manager_head": "b17f0dbad3b98336d5a7cab053e0424652e28d67",
+      "witness_revision": "d4ca97c9840108449427532b44160944354674ce",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 760,
+      "end_line": 824,
+      "selector": "cleared workstation cart remains empty after AppStore restart",
+      "reason": "The widget path adds an unsaved line, confirms Clear Cart and observes no purchase row. It then disposes the UI/store, reopens the SQLite-backed store, and verifies the purchase workstation shows no purchase, the table remains empty, and stock remains zero. The exact witness span includes the final inventory assertion; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-020.calculation",
+      "manager": "M01",
+      "manager_head": "b17f0dbad3b98336d5a7cab053e0424652e28d67",
+      "witness_revision": "b17f0dbad3b98336d5a7cab053e0424652e28d67",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 2538,
+      "end_line": 2617,
+      "selector": "received purchase edit retains payment and blocks underfunded reduction",
+      "reason": "For an already received 4 × USD 6 purchase with USD 10 paid, the edit changes quantity to five and checks the independently derived USD 30 total, USD 20 balance due, unchanged payment and stock quantity five. It then checks an underfunded reduction is rejected and the persisted purchase quantity and SQLite-backed stock remain unchanged. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "QUO-006.normal",
+      "manager": "M01",
+      "manager_head": "5ff452b4e259a950e8328acb7726b1da37421b5c",
+      "witness_revision": "5ff452b4e259a950e8328acb7726b1da37421b5c",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
+      "line": 12,
+      "end_line": 78,
+      "selector": "removing a quotation draft item recalculates the displayed total",
+      "reason": "The QuotationsPage draft dialog adds a fixture product and drives the exact remove-item control. The test checks the line disappears, the total returns to zero, Save becomes disabled, and the persisted quotation count remains unchanged. This is the normal owner-path result for removing an unsaved quotation line."
+    },
+    {
+      "requirement_id": "QUO-006.calculation",
+      "manager": "M01",
+      "manager_head": "5ff452b4e259a950e8328acb7726b1da37421b5c",
+      "witness_revision": "5ff452b4e259a950e8328acb7726b1da37421b5c",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
+      "line": 12,
+      "end_line": 78,
+      "selector": "removing a quotation draft item recalculates the displayed total",
+      "reason": "The fixture has one product priced at USD 10 and quantity one, giving an independent expected line and total of 10.00. The test asserts that amount before removal and the recalculated 0.00 USD total after the exact remove action."
+    }
+  ]
+}

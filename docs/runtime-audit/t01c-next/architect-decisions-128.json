@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-071.permissions",
+      "manager": "M01",
+      "manager_head": "c224ded9db9798d20ee5ef5adf4dd7bd22cff1b5",
+      "witness_revision": "c224ded9db9798d20ee5ef5adf4dd7bd22cff1b5",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+      "line": 229,
+      "end_line": 353,
+      "selector": "customer ledger permission gates receipt lookup backfill and printing",
+      "reason": "The same file has two widget witnesses for the actor-reachable materialization triggers. Cash History is omitted without cashBoxView and its legacy row remains absent; granting that permission and opening Cash Box materializes the expected row. The selected Customer ledger case proves the receipt button is disabled without customersLedgerView, then opens it with the grant, prints the legacy receipt to observed PDF bytes, and directly confirms exactly one durable ledger row. Repository source search found no application call site for the indexed editReceipt/editPayment prerequisite; this decision is scoped to the two reachable UI paths and makes no service-authorization claim."
+    }
+  ]
+}

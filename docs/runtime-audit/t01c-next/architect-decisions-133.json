@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "QUO-006.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "77d930dc5e802e72e9c95937b9de66b6d4b58d24",
+      "witness_revision": "77d930dc5e802e72e9c95937b9de66b6d4b58d24",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_remove_calculation_test.dart",
+      "line": 12,
+      "end_line": 90,
+      "selector": "removing a quotation draft item recalculates the displayed total",
+      "reason": "The owner draft UI removes an unsaved quotation line and the test independently reads sale_quotations row count from SQLite before and after, asserting unchanged durable cardinality alongside unchanged in-memory count. This directly observes the expected no-write result; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -274,3 +274,42 @@ The architect accepted three additional W2 axes from commit `2db98a2d8a3eed309db
 Three W3 failure-atomicity witnesses were also accepted from commit `d13d9dbd9efad7596acc6aee7951ea7921151fdd`: `ACC-009.failure_atomicity`, `CSH-005.failure_atomicity`, and `CSH-006.failure_atomicity`. Static review traced each injected SQLite failure through the owning transaction and inspected the assertions for durable balances, journal/business rows, ledger rows, and post-commit notifications. `AUX-071.permissions` remains a W1 review candidate because its current witness covers the Cash History trigger but the indexed function also names printable receipt lookup and voucher-edit history prerequisites.
 
 The reconciled ledger now has 2,083 `ACCEPTED_NOT_RUN`, 674 `PARTIAL`, 626 `MISSING`, and 45 `BLOCKED`: 1,345 open overall, M01=518, M02=363, M03=464. The 298 historical cells remain in scope; 403 planning links remain open. Execution remains `NOT_RUN` everywhere. No blocked key changed and no application code was touched. No tests, Analyzer, Build, app, or Actions ran.
+
+## M01 resumption 03 — permission witness scope review
+
+`AUX-071.permissions` was accepted from W1 commit `c224ded9db9798d20ee5ef5adf4dd7bd22cff1b5` after the worker expanded the evidence to cover both actor-reachable triggers: Cash History load and missing-ledger customer receipt lookup/print. Static repository search found no app call site for the indexed receipt/payment edit service prerequisites; the acceptance explicitly does not claim service authorization. The accepted test file is on the architect branch; the worker-only delivery manifest was not copied.
+
+Current ledger counts: 2,084 accepted, 674 partial, 625 missing, and 45 blocked; 1,344 open overall, with M01=517. M01 lane rows now have 61 open W1, 245 open W2, and 210 open W3 pairs, plus the separate blocked `ACC-020.failure_atomicity` key. Historical scope remains 298 cells and 403 open planning links. All execution remains `NOT_RUN`.
+
+## M01 resumption 04 — purchase and dashboard evidence
+
+Five W3-owned keys were accepted from the existing test evidence reviewed at worker commit `f71baca34648486a556e0a72738b24464143785c`: `PUR-019.normal`, `PUR-019.physical_reads_writes`, `PUR-019.cross_module`, `PUR-019.permissions`, and `AUX-079.cross_module`. The purchase witnesses cover a saved-draft duplicate's distinct persisted purchase/item rows, no inventory posting for an unreceived draft, and denial for a `purchasesView`-only actor. `PUR-019.calculation` remains partial because the duplicate case compares against the source subtotal instead of independently asserting the fixture-derived expected amount. The dashboard witness compares the service's margin to an independently produced accounting income statement.
+
+Current ledger counts: 2,089 accepted, 669 partial, 625 missing, 45 blocked, and 1,339 open overall. M01 has 512 open; M02 has 363 and M03 has 464. M01 lane counts are W1=61, W2=245, W3=205, plus the separately blocked `ACC-020.failure_atomicity`. All evidence remains `NOT_RUN`; no tests, Analyzer, Build, app, or Actions ran, and no application code changed.
+
+
+## استئناف M01 عند checkpoint 4942e1c3 — 2026-12-25
+
+استؤنف النطاق حصراً من `4942e1c3a6f4de7e365ba161adbd11267fb25875` على فرع مرجعي `audit/t01c/next/architect-delivery`، ثم أنشئ فرع المعماري المنفصل `audit/t01c/next/m01/architect-resume` وفروع العمال W1/W2/W3. تمت مراجعة HANDOVER ودفتر المتطلبات وملفات الملكية وBLOCKERS قبل التنفيذ. قاعدة التعيين هي `docs/runtime-audit/t01c-evidence-repair/M01_assignment.json`، مع وصل المفاتيح بـ`tracking_manager=M01`؛ لا تُحسب ملفات manifests وحدها ملكية.
+
+| القياس | عند checkpoint | بعد المراجعة البنيوية |
+| --- | ---: | ---: |
+| الأزواج الإلزامية | 3,428 | 3,428 |
+| ACCEPTED_NOT_RUN | 2,076 | 2,107 |
+| PARTIAL | 677 | 662 |
+| MISSING | 630 | 614 |
+| BLOCKED | 45 | 45 |
+| الأزواج المفتوحة | 1,352 | 1,321 |
+| المتبقي ضمن M01 | 525 | 494 |
+| روابط التخطيط التاريخي المفتوحة | — | 400 |
+| الخانات التاريخية | 298 | 298، دون إغلاق |
+
+كل القبولات أعلاه ساكنة فقط. لم تُشغّل الاختبارات أو Analyzer أو Build أو التطبيق أو Actions. لم يتغير كود التطبيق. لا دمج إلى `main` أو الفرع المركزي.
+
+توزيع ما تبقى ضمن ملكية M01: W1 لديه 58 مفتوحاً (26 جزئياً، 26 مفقوداً، 6 محجوباً)، W2 لديه 236 (179 جزئياً، 51 مفقوداً، 6 محجوباً)، وW3 لديه 199 (117 جزئياً، 80 مفقوداً، 2 محجوباً)، إضافة إلى `ACC-020` المحجوب خارج حزم العمال الثلاث. أسباب الجزئي الأوسع هي 191 زوجاً بلا توقيع مستقل على زوج التخطيط التاريخي، 126 محوراً يحتاج تصديقاً مستقلاً، و5 حالات مرشحة/نطاق. أسباب المفقود: 143 بلا شاهد عامل دقيق، 13 بحاجة شاهد بوابة صلاحية، وحالة مزامنة cheque تحتاج دليلاً. المحجوبات الـ15: 8 تدقيق متأخر خارج المعاملة، 3 مزامنة بيانات رئيسية غير مطبقة، 2 cutoff لعكس aging، حالة ربط quotation بعد commit البيع، وسياسة تاريخ الفترة المحاسبية.
+
+القرارات المعمارية الجديدة في 132–136 اعتمدت شواهد `NOT_RUN` فقط: `QUO-005.normal/permissions`، `QUO-006.physical_reads_writes`، `EXP-014.*`، `EXP-017.*`، `RPT-009.permissions`، `PUR-019.*`، `AUX-071.permissions`، `AUX-079.cross_module`، `QUO-006.normal/calculation`، `CSH-001.failure_atomicity`، `PUR-008.failure_atomicity`، `RPT-016.invalid_boundary`، `AUX-068.normal/physical_reads_writes/retry_idempotency`، `PUR-018.restart`، `PUR-020.calculation` و`PUR-015.restart`. رفضت المراجعة `QUO-006.invalid_boundary` لأن هذا المعرّف غير موجود في السجل المركزي، وبقي إثبات طباعة تقرير الوردية مفتوحاً لأن الشاهد المتاح يولد PDF ولا يلاحظ طلب الطباعة الفعلي.
+
+آخر رؤوس العمال المنشورة وقت هذا checkpoint: W1 `71d0ead4fb54bc683094efd8ca4d8fd171feac11`، W2 `98e4ab7b8495129c0a7a05afd9e0f66586fadac1`، W3 `7ed687876ff9a8ad270fe73c2b3b6bb19608d059`. أصبحت `gpt-6-luna` مع `high` متاحة وتم تعيين جلسات العمال التالية صراحة عليها؛ لا يمكن تأكيد نموذج الجلسات التي أنشأت الدفعات السابقة من metadata المتاحة.
+
+**نقطة الاستئناف الدقيقة:** فرع المعماري `audit/t01c/next/m01/architect-resume`، آخر أصل منشور قبل تسوية هذه الدفعة `b9fab885523b063f8ab577b0970c69f0cd449a2f`. راجع `summary.json` للأعداد و`requirements.csv` للحالة/الملكية و`gaps.csv` للأسباب و`BLOCKERS.md` للعوائق. كل الملفات الجديدة محفوظة على هذا الفرع فقط.
