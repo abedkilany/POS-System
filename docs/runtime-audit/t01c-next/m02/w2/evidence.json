@@ -295,6 +295,12 @@
       "reason": "Creates a target user under an authorized session, switches to a session with no permissions, attempts the exact delete action, and asserts denial leaves the target present in cache and independently read SQLite with no delete sync event. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "SEC-006.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-006 failed durable deletion leaves cache and memory outbox divergent",
+      "reason": "Injects a user tombstone SQLite abort and records the current defect: the in-memory user list no longer contains the target and the memory sync-change list contains its delete, while independent SQLite still contains the user and no durable delete event is added. This is defect evidence, not a positive atomicity witness; it remains open. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "SEC-006.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-006 replayed deletion has no duplicate durable effects",
@@ -323,6 +329,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-009 restricted actor cannot delete a role",
       "reason": "Creates a custom role under an authorized session, switches to a session with no permissions, attempts the exact role deletion, and asserts denial leaves the role present in cache and independently read SQLite with no delete sync event. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-009.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-009 failed durable deletion leaves cache and memory outbox divergent",
+      "reason": "Injects a role tombstone SQLite abort and records the current defect: the in-memory role list no longer contains the target and the memory sync-change list contains its delete, while independent SQLite still contains the role and no durable delete event is added. This is defect evidence, not a positive atomicity witness; it remains open. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "SET-015.retry_idempotency",

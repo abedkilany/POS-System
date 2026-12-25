@@ -193,4 +193,74 @@ void main() {
       );
     },
   );
+
+  test(
+    'AUD-T01C-M02-W2-SEC-009 failed durable deletion leaves cache and memory outbox divergent',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const role = UserRole(
+        id: 'm02-w2-failed-role-delete',
+        name: 'M02 W2 Failed Role Delete',
+        permissions: <String>{AppPermission.salesView},
+      );
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateRole(role);
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      final db = SqliteMigrationManager.database!;
+      final deleteEventsBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(role.id)],
+      ).getSingle();
+      await db.customStatement('''
+        CREATE TEMP TRIGGER m02_w2_reject_role_tombstone
+        BEFORE UPDATE OF deleted_at ON user_roles
+        WHEN OLD.id = '${role.id}' AND NEW.deleted_at <> ''
+        BEGIN SELECT RAISE(ABORT, 'M02 W2 injected role delete failure'); END
+      ''');
+      try {
+        await expectLater(
+          store.security.deleteRole(role.id),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('M02 W2 injected role delete failure'))),
+        );
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS m02_w2_reject_role_tombstone',
+        );
+      }
+
+      expect(store.security.roleById(role.id), isNull);
+      expect(
+        (await BusinessSqliteStore.readRoles(db))
+            .any((item) => item.id == role.id),
+        isTrue,
+      );
+      final cachedDelete = store.sync.changes.singleWhere(
+        (change) =>
+            change.entityType == 'role' &&
+            change.entityId == role.id &&
+            change.operation == 'delete',
+      );
+      expect(cachedDelete.payload['id'], role.id);
+      final deleteEventsAfter = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(role.id)],
+      ).getSingle();
+      expect(deleteEventsAfter.read<int>('n'), deleteEventsBefore.read<int>('n'));
+    },
+  );
 }

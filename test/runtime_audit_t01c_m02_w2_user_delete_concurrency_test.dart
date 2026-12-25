@@ -197,4 +197,76 @@ void main() {
       );
     },
   );
+
+  test(
+    'AUD-T01C-M02-W2-SEC-006 failed durable deletion leaves cache and memory outbox divergent',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const target = AppUser(
+        id: 'm02-w2-failed-user-delete',
+        fullName: 'M02 W2 Failed User Delete',
+        username: 'm02_w2_failed_user_delete',
+        passwordHash: '',
+        roleId: 'admin',
+      );
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateUser(target, password: 'StaffPass123');
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      final db = SqliteMigrationManager.database!;
+      final deleteEventsBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(target.id)],
+      ).getSingle();
+      await db.customStatement('''
+        CREATE TEMP TRIGGER m02_w2_reject_user_tombstone
+        BEFORE UPDATE OF deleted_at ON app_users
+        WHEN OLD.id = '${target.id}' AND NEW.deleted_at <> ''
+        BEGIN SELECT RAISE(ABORT, 'M02 W2 injected user delete failure'); END
+      ''');
+      try {
+        await expectLater(
+          store.security.deleteUser(target.id),
+          throwsA(predicate<Object>((error) =>
+              error.toString().contains('M02 W2 injected user delete failure'))),
+        );
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS m02_w2_reject_user_tombstone',
+        );
+      }
+
+      expect(store.security.users.any((user) => user.id == target.id), isFalse);
+      expect(
+        (await BusinessSqliteStore.readUsers(db))
+            .any((user) => user.id == target.id),
+        isTrue,
+      );
+      final cachedDelete = store.sync.changes.singleWhere(
+        (change) =>
+            change.entityType == 'user' &&
+            change.entityId == target.id &&
+            change.operation == 'delete',
+      );
+      expect(cachedDelete.payload['username'], target.username);
+      final deleteEventsAfter = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(target.id)],
+      ).getSingle();
+      expect(deleteEventsAfter.read<int>('n'), deleteEventsBefore.read<int>('n'));
+    },
+  );
 }
