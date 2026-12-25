@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SEC-001.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/store_bootstrap_service.dart:62-133",
+    "lib/data/app_store_identity_users.dart:333-346",
+    "lib/core/services/local_database_service_impl_03.dart:232-243",
+    "test/runtime_audit_w16_security_accounts_test.dart:125-180"
+  ],
+  "review": "The candidate starts without users, injects failure on insertion of the new initial-admin app_users row, calls the bootstrap operation, then checks Host role in both in-memory and durable app_identity_v1, transport state against the active identity, no durable users, unchanged durable roles, no in-memory user/session, and an empty durable active_user_v1. Source updates the Host identity before entering the SQLite transaction that writes roles/users and seeds catalog defaults; the transaction can roll back the user-side work while the earlier identity update remains.",
+  "technical_limit": "This is a source-aligned split-state witness, not evidence of successful atomic rollback or compensation. The candidate does not establish an approved recovery result for identity/transport committed while initial-admin provisioning fails, nor a retry/reopen recovery path. It remains unexecuted.",
+  "recommendation": "Retain MISSING / NOT_RUN pending the owner-defined bootstrap failure outcome and evidence that identity, transport, durable admin rows, and session converge after recovery."
+}
