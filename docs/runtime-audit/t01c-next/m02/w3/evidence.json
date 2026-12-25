@@ -1140,6 +1140,19 @@
         "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
         "test/runtime_audit_w14_store_currency_test.dart:855-960"
       ]
+    },
+    {
+      "requirement_id": "SET-008.failure_atomicity",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-008-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test injects an SQLite abort for the shared store_profile_v5 write while the attempted profile sets documentNumbering.invoicePrefix to ROLLBACK-. After the failure it checks the live prefix is unchanged, no store_profile sync event is queued, the independently read settings.value exactly matches its pre-attempt bytes, and reload retains the prior profile. This witnesses the document-numbering field at the shared profile persistence failure boundary; the document numbering editor widget is not driven. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
+        "test/runtime_audit_w14_store_currency_test.dart:855-960"
+      ]
     }
   ]
 }
