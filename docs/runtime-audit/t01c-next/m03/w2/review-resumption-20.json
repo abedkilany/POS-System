@@ -1,0 +1,31 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "25a55a3",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-024.failure_atomicity",
+    "status_at_source": "MISSING",
+    "disposition": "INCOMPLETE_SCOPED_WITNESS_KEEP_OPEN",
+    "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+    "selector": "M03 suspend remote failure leaves local device suspension",
+    "test_line": 620,
+    "assertions": [
+      689,
+      690,
+      691,
+      697,
+      704
+    ],
+    "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L177-L198; lib/core/services/direct_control_plane_service_methods_03.dart#L210-L246",
+    "rationale": "A local Direct control-plane endpoint receives the actual suspend request and returns 503. The UI handler already persisted local suspension and ignores the unsuccessful DirectSyncResult; independent SQLite state therefore remains suspended. This exposes a cross-boundary split and remains open as partial negative evidence.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-024.invalid_boundary",
+      "reason": "The UI offers suspend/resume only for a listed device. No user-entered device identifier, invalid value range, or threshold contract is exposed through the action, so a synthetic invalid ID would bypass the indexed route."
+    }
+  ]
+}
