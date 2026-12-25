@@ -222,5 +222,12 @@
     "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
     "selector": "AUD-T01C-W07-AUX079-EMPTY empty dashboard builds zero totals safely",
     "reason": "The dashboard is built against a database with no sales, purchases or expenses, exercising the zero-activity boundary. The witness requires zero sales total, zero profit and zero invoice count rather than stale or fabricated nonzero metrics. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "RPT-020.permissions",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+    "selector": "dashboard page is hidden without dashboard view permission",
+    "reason": "The widget test applies the current role without dashboardView and launches the actual MainShell owner route. After rendering, DashboardPage is absent and the test reports no framework exception. Static source ties the dashboard page entry to AppPermission.dashboardView. This is direct denial evidence for the dashboard view route; execution remains NOT_RUN."
   }
 ]
