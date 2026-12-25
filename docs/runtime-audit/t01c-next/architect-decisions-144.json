@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-012.restart",
+      "manager": "M02",
+      "manager_head": "a1ed625f5fcf969498028831a0692400365a85df",
+      "witness_revision": "a1ed625f5fcf969498028831a0692400365a85df",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 944,
+      "end_line": 955,
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "reason": "After the UI-driven password change, the test closes SQLite and reopens the validated database with a fresh AppStore. It verifies the old credential fails, the new credential succeeds, and independently reloads the owner's persisted password hash. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
