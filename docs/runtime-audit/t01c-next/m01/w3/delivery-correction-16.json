@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile AUX-062 restart candidate after decision217",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "AUX-062.restart",
+      "source_batch": "delivery-batch-35.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "Decision217 marks this key ACCEPTED_NOT_RUN."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
