@@ -238,7 +238,7 @@
       "requirement_id": "SET-009.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_device_name_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-009-FA-01 failed device-name write leaves cache ahead of SQLite",
-      "reason": "Injects a rejection on the settings-table insert for app_identity_v1, then checks the attempted cached name, preimage settings and local_key_values rows, and unchanged durable app_identity event count. The expanded candidate specifies a cache/storage failure split; this is not successful atomicity evidence. Keep SET-009.failure_atomicity open pending rollback/compensation or an owner-approved failure contract. Candidate execution remains NOT_RUN."
+      "reason": "Injects a rejection on the settings-table insert for app_identity_v1, then checks the attempted cached name, preimage settings and local_key_values rows, and unchanged durable app_identity event count. After trigger removal, reload restores the preimage device name from SQLite. This is split-failure plus explicit reload recovery, not successful atomicity; keep MISSING/NOT_RUN pending an approved failure contract."
     },
     {
       "requirement_id": "SET-015.retry_idempotency",
