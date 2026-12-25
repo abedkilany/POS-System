@@ -1,7 +1,14 @@
+import 'dart:typed_data';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/src/callback.dart';
+import 'package:printing/src/interface.dart';
+import 'package:printing/src/output_type.dart';
+import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/utils/currency_utils.dart';
@@ -12,6 +19,32 @@ import 'package:ventio/models/customer.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
+
+class _CustomerStatementPrintObserver extends PrintingPlatform {
+  int calls = 0;
+  Uint8List? document;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    calls += 1;
+    document = await onLayout(format);
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Only customer statement dispatch is observed.');
+}
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
@@ -35,7 +68,7 @@ void main() {
           address: '',
         ),
       );
-      final now = DateTime(2025, 4, 12).toIso8601String();
+      final now = DateTime.now().toIso8601String();
       await SqliteMigrationManager.database!.customInsert('''
         INSERT INTO account_transactions
           (id, entity_type, created_at, updated_at, deleted_at, device_id,
@@ -110,6 +143,20 @@ void main() {
       );
       expect(find.text('M01-W2-CUS006-REF'), findsOneWidget);
       expect(find.text('fixture ledger debit'), findsOneWidget);
+
+      final observer = _CustomerStatementPrintObserver();
+      final previousPlatform = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previousPlatform);
+      await tester.tap(
+        find.byTooltip(tr.text('print_account_statement')).last,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(DateRangePickerDialog), findsOneWidget);
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(observer.calls, 1);
+      expect(String.fromCharCodes(observer.document!), startsWith('%PDF-'));
 
       const restrictedId = 'm01-w2-cus006-ledger-denied';
       const restrictedGrants = <AppPermission>{AppPermission.customersView};
