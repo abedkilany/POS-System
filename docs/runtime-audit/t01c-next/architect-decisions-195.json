@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-008.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "c55ea060e82d7b278e96f1fd41f1abb809b3b984",
+      "witness_revision": "da0d2d48544031a00d26fbef2e08f2690a93f090",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "line": 28,
+      "end_line": 140,
+      "selector": "AUD-T01C-M02-W3-PRD-008-I-01 catalog names reject blank and normalized brand duplicates",
+      "reason": "The catalog owner rejects blank and normalized duplicate category/brand names. For the brand duplicate, the test checks both the in-memory catalog and a direct SQLite count for the rejected ID, confirming no live durable brand row was created. This is the exact invalid-name boundary for the indexed catalog mutation; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-014.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "c55ea060e82d7b278e96f1fd41f1abb809b3b984",
+      "witness_revision": "c55ea060e82d7b278e96f1fd41f1abb809b3b984",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "line": 95,
+      "end_line": 168,
+      "selector": "AUD-T01C-M02-W3-PRD-014-I-01 invalid price values leave list row and history unchanged",
+      "reason": "The product-price owner rejects negative, NaN, infinite, and blank-currency inputs. Independent SQLite reads before and after verify the existing product_prices amount/currency and product_price_history cardinality remain unchanged. This directly covers invalid pricing boundaries and their durable invariants; execution remains NOT_RUN."
+    }
+  ]
+}
