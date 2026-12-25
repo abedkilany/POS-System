@@ -49463,6 +49463,21 @@
       "line": 17,
       "end_line": 72,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "7182d5468e8d044c928340b0403a9adc34afadb8",
+      "requirement_id": "AUX-076.invalid_boundary",
+      "witness_ref": "7182d5468e8d044c928340b0403a9adc34afadb8",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_invalid_host_test.dart",
+      "selector": "monitoring does not adopt a Direct row linked to another Host",
+      "reason": "The actual SyncMonitoringSection receives a well-formed live Direct client row explicitly linked to an unrelated Host ID. It asserts the foreign client is not admitted to the local Host registry and no LAN registry setting is persisted. This proves the invalid cross-Host adoption boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 67,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85734,6 +85749,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 17,
         "end_line": 72,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-076.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual SyncMonitoringSection receives a well-formed live Direct client row explicitly linked to an unrelated Host ID. It asserts the foreign client is not admitted to the local Host registry and no LAN registry setting is persisted. This proves the invalid cross-Host adoption boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "7182d5468e8d044c928340b0403a9adc34afadb8",
+        "requirement_id": "AUX-076.invalid_boundary",
+        "witness_ref": "7182d5468e8d044c928340b0403a9adc34afadb8",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_invalid_host_test.dart",
+        "selector": "monitoring does not adopt a Direct row linked to another Host",
+        "reason": "The actual SyncMonitoringSection receives a well-formed live Direct client row explicitly linked to an unrelated Host ID. It asserts the foreign client is not admitted to the local Host registry and no LAN registry setting is persisted. This proves the invalid cross-Host adoption boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 67,
         "execution": "NOT_RUN"
       }
     }

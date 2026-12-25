@@ -285,3 +285,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,282 accepted, 700 partial, 409 missing, 43 blocked (1,146 open) globally. M03: 542 accepted and 221 open (155 MISSING, 60 PARTIAL, 6 BLOCKED). All remain `NOT_RUN`.
 - Latest remote heads: W1 `44d1bccdbeb6959f7a92279ab913fe0e8bb895d8`, W2 `9c4c4531696cb2d8b20d8feba82e3932eabaa7ec`, W3 `1a57b4571f648f11297c4ae2275e1af1397954b7`. W1 moved to foreign-Host Direct adoption boundary; W2 continues distinct M03 data/recovery work; W3 continues DatabasePage concurrency.
 - No tests, analyzer, build, app, or Actions were run. Accepted W2 and W1 evidence is under independent static review only, and worker lanes remain active.
+
+## Active production checkpoint 32
+
+- Decision `254` accepts AUX-076.invalid_boundary: the actual Monitoring route receives a well-formed Direct client linked to a foreign Host and proves that the row is neither adopted nor persisted in the local registry.
+- Ledger: 2,283 accepted and 1,145 open globally. M03: 543 accepted, 154 MISSING, 60 PARTIAL, 6 BLOCKED (220 open). Execution remains `NOT_RUN`.
+- Latest remote heads: W1 `7182d5468e8d044c928340b0403a9adc34afadb8`, W2 `232c0d211bfc316bc7f026857ce2b9f5dd0e4b0f`, W3 `ea05a8e11c1230d73fc14524c5813391e2e6855f`. W1 is selecting another open key; W2's AUX-040 reversal candidate lacks a compensation/original-link witness and remains uncredited; W3's AUX-046 local retry candidate is supplemental to an already accepted history idempotence axis and remains uncredited.
+- Work continues on all three isolated M03 branches. No tests, analyzer, build, app, or Actions were run.
