@@ -635,6 +635,12 @@
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting",
       "reason": "After live profile values are changed, the candidate directly reads sales.posted_snapshot_json and asserts frozen legal name, trade name, logo filename, invoice prefix, and currency. This is a durable sale consumer observation; status remains PARTIAL/NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "SET-007.failure_atomicity",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "injected store-profile persistence failure leaves cache ahead of durable profile",
+      "reason": "The corrected failure witness checks the attempted 93,000 exchange rate in cache/event/pending payloads while durable settings and mirror stay at preimages; reload restores the old profile. Split-failure evidence only; status remains PARTIAL/NOT_RUN."
     }
   ]
 }

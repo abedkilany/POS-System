@@ -1165,6 +1165,13 @@ void main() {
       expect(durableProfilePayload['name'], attempted.name);
       expect(durableProfilePayload['legalName'], attempted.legalName);
       expect(durableProfilePayload['defaultSaleInvoiceCurrency'], 'LBP');
+      final durableRates =
+          durableProfilePayload['exchangeRates'] as List<dynamic>;
+      expect(durableRates, hasLength(1));
+      expect(
+        (durableRates.single as Map<String, dynamic>)['rate'],
+        93000,
+      );
       final durablePendingProfile = await db.customSelect(
         "SELECT payload_json FROM pending_sync_changes "
         "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
@@ -1176,6 +1183,10 @@ void main() {
       expect(durablePendingPayload['name'], attempted.name);
       expect(durablePendingPayload['legalName'], attempted.legalName);
       expect(durablePendingPayload['defaultSaleInvoiceCurrency'], 'LBP');
+      final pendingRates =
+          durablePendingPayload['exchangeRates'] as List<dynamic>;
+      expect(pendingRates, hasLength(1));
+      expect((pendingRates.single as Map<String, dynamic>)['rate'], 93000);
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.name, before.name);
     },
