@@ -341,6 +341,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-020-FA failed supplier price update exposes cache and outbox divergence",
       "reason": "The candidate seeds one supplier price, injects an abort on the subsequent INSERT OR REPLACE row persistence, and invokes addOrUpdateSupplierProductPrice. It directly checks the changed AppStore price, unchanged physical supplier_product_prices row/version/history and the attempted update event. This is a negative failure-divergence finding and does not prove successful atomicity; keep PARTIAL / NOT_RUN pending independent review or an approved failure contract."
+    },
+    {
+      "requirement_id": "INV-031.normal",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "Adding product creates a visible transfer draft line without durable order or stock mutation",
+      "reason": "Through the rendered warehouse transfer route, the candidate selects a product and observes one draft line and its expected total. Before submission it directly checks there are zero durable warehouse_transfer_orders and the source warehouse still contains five units. This verifies the normal draft-add action and its pre-submit boundary; row remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
