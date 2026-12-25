@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-014.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "54e76f5501292024c39350b72dfec73c401dba32",
+      "witness_revision": "54e76f5501292024c39350b72dfec73c401dba32",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_settings_permissions_test.dart",
+      "line": 112,
+      "end_line": 151,
+      "selector": "AUD-T01C-M02-W2-SET-014-I-01 malformed persisted stock policy renders disabled",
+      "reason": "The witness seeds a malformed persisted string for the indexed boolean stock policy, reloads through the AppStore owner, confirms the safe false model value and disabled Settings switch, and independently reads SQLite to show the malformed stored value remains unchanged. This exercises the malformed-value boundary and its visible fallback; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-014.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "54e76f5501292024c39350b72dfec73c401dba32",
+      "witness_revision": "54e76f5501292024c39350b72dfec73c401dba32",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
+      "line": 12,
+      "end_line": 54,
+      "selector": "AUD-T01C-M02-W2-SET-014-RI-01 repeated negative-stock setting records two sync effects",
+      "reason": "After the owning runtime profile update, the witness independently reads the durable `store_profile_v5` SQLite row and compares the indexed boolean value. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-014.sync",
+      "manager": "M02",
+      "manager_head": "54e76f5501292024c39350b72dfec73c401dba32",
+      "witness_revision": "54e76f5501292024c39350b72dfec73c401dba32",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
+      "line": 12,
+      "end_line": 54,
+      "selector": "AUD-T01C-M02-W2-SET-014-RI-01 repeated negative-stock setting records two sync effects",
+      "reason": "The owning update emits two persisted store_profile sync events for two calls; the witness reads each exact JSON payload from SQLite and confirms the indexed allowNegativeStock value. This establishes local durable event serialization only, not a remote receiver or ACK. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-018.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "e2901d4477437343202fb14c0843c7b8687b0d9c",
+      "witness_revision": "5c40779d4d20581f4cd461c70d2e76e67fb0c007",
+      "test_path": "test/runtime_audit_t01c_m02_w3_transfer_same_warehouse_boundary_test.dart",
+      "line": 12,
+      "end_line": 71,
+      "selector": "AUD-T01C-M02-W3-INV-018-I-01 same-warehouse transfer is rejected without durable effects",
+      "reason": "Both public transfer entry points receive identical source and destination warehouse IDs and must throw ArgumentError. Source review confirms this boundary check precedes product/stock validation. Direct SQLite reads verify transfer-order and transfer-movement counts are unchanged, and the AppStore reports no recent transfer order. Execution remains NOT_RUN."
+    }
+  ]
+}

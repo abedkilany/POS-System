@@ -60,3 +60,6 @@ audit/t01c/next/m02-w3,c430b03deb2c02cfb95048c6ccdbfb53bbcfec05,current-next,M02
 audit/t01c/next/m02-w1,70338d274ab94f7cc81991b44747df4ef0096006,current-next,M02-W1 continuation worker,published; follow-up active
 audit/t01c/next/m02-w2,a9a503031b1befddbd2dfbd690d3080dba5c7cc3,current-next,M02-W2 continuation worker,published; follow-up active
 audit/t01c/next/m02-w3,d4f9464cb3ea005a792a6e3200c1fe025efa4e7f,current-next,M02-W3 continuation worker,published; follow-up active
+audit/t01c/next/m02-w1,ce598f55d02d775f4864a8597df92ba4d3a95c43,current-next,M02-W1 continuation worker,published; follow-up active
+audit/t01c/next/m02-w2,54e76f5501292024c39350b72dfec73c401dba32,current-next,M02-W2 continuation worker,published; follow-up active
+audit/t01c/next/m02-w3,e2901d4477437343202fb14c0843c7b8687b0d9c,current-next,M02-W3 continuation worker,published; follow-up active
