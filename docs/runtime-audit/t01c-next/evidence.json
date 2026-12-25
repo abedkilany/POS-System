@@ -48518,6 +48518,21 @@
       "line": 276,
       "end_line": 378,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "78903cd7f736b7d137a0904b879995cf002bc02c",
+      "requirement_id": "PRD-020.calculation",
+      "witness_ref": "78903cd7f736b7d137a0904b879995cf002bc02c",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier product price edits normalize fields, append history, and enforce one preferred supplier",
+      "reason": "The test applies two public supplier-price updates from 2 to 2.5 and then 3, checking the in-memory derived history and directly reading the durable row: final cost 3, version 3, and exact persisted old/new transitions 2→2.5 and 2.5→3. W1 independently reviewed these values. This accepts the witnessed supplier-price numeric calculation/history only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 325,
+      "end_line": 478,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83684,6 +83699,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 276,
         "end_line": 378,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-020.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test applies two public supplier-price updates from 2 to 2.5 and then 3, checking the in-memory derived history and directly reading the durable row: final cost 3, version 3, and exact persisted old/new transitions 2→2.5 and 2.5→3. W1 independently reviewed these values. This accepts the witnessed supplier-price numeric calculation/history only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "78903cd7f736b7d137a0904b879995cf002bc02c",
+        "requirement_id": "PRD-020.calculation",
+        "witness_ref": "78903cd7f736b7d137a0904b879995cf002bc02c",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "supplier product price edits normalize fields, append history, and enforce one preferred supplier",
+        "reason": "The test applies two public supplier-price updates from 2 to 2.5 and then 3, checking the in-memory derived history and directly reading the durable row: final cost 3, version 3, and exact persisted old/new transitions 2→2.5 and 2.5→3. W1 independently reviewed these values. This accepts the witnessed supplier-price numeric calculation/history only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 325,
+        "end_line": 478,
         "execution": "NOT_RUN"
       }
     }

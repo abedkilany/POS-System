@@ -496,3 +496,10 @@ Counts remain M02 435 accepted / 209 open and repository 2,230 accepted / 1,198 
 W1 independently reviewed `INV-025.physical_reads_writes`: direct SQLite quantity feeds PDF bytes, but plugin/OS/printer dispatch is unobserved, so the row remains PARTIAL/NOT_RUN. W1 also strengthened `SEC-013.failure_atomicity` with live/durable identity timestamp checks; it remains MISSING/NOT_RUN because the mock remote-success boundary has no recovery semantics. W2 added `PRD-020.calculation`: direct reads assert final supplier cost/version and both persisted history transitions, pending independent review. W3 added `SET-008.failure_atomicity` for the invoice prefix write failure; it remains PARTIAL/NOT_RUN without editor UI coverage.
 
 Counts remain M02 435 accepted / 209 open and repository 2,230 accepted / 1,198 open. Latest verified worker heads: W1 `db503f882c774ca99211910afbd1734a0d9561ea`, W2 `bec92467c82533a12c0620517747bc894e477668`, W3 `0e243210fcf2f3d773aa838a6506ab39a41ec3ea`.
+
+
+## M02 continuation — 2026-12-25 18:26 UTC
+
+Decision 215 accepted `PRD-020.calculation` for supplier price history arithmetic: two public updates from 2 to 2.5 and 3 produce persisted cost 3, version 3, and the exact two old/new transitions. W1 independently reviewed the durable values. M02 now has 436 accepted / 208 open (141 partial, 49 missing, 18 blocked); repository totals 2,231 accepted / 1,197 open.
+
+W3 added `SET-008.concurrency`, keeping it PARTIAL/NOT_RUN because concurrent full profile snapshots do not cover the numbering editor or generated document IDs. W3 also documented `SET-018.cross_module` as a remaining consumer-coverage gap for barcode feedback. Latest verified worker heads: W1 `3d6e2086bb9dca696b0be128133e21e407ab9ae2`, W2 `78903cd7f736b7d137a0904b879995cf002bc02c`, W3 `d25db9a7bd7ecc95629d13ef17f1454a1843933a`.
