@@ -107,4 +107,50 @@ void main() {
           changeId);
     },
   );
+
+  test(
+    'M03 Client reload does not reconcile another device pending change',
+    () async {
+      final fixture = await M03Fixture.open(
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+      );
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'M03-other-device-boundary-secret',
+      ).save();
+      await fixture.store.sync.updateAppIdentityLocalOnly(
+        fixture.store.runtime.identity.copyWith(activeSyncTransport: 'lan'),
+      );
+      await fixture.store.runtime.updateDeviceName('M03 local pending identity');
+      final changeId = fixture.store.sync.pendingChanges.single.id;
+      const otherDeviceId = 'm03-unrelated-client-device';
+      await fixture.database.customStatement(
+        'UPDATE sync_events SET device_id = ? WHERE id = ?',
+        <Object?>[otherDeviceId, changeId],
+      );
+      await fixture.database.customStatement(
+        'UPDATE pending_sync_changes SET device_id = ? WHERE event_id = ?',
+        <Object?>[otherDeviceId, changeId],
+      );
+      await LocalDatabaseService.setString(SyncSqliteStore.syncQueueKey, '[]');
+
+      await fixture.store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.sync.pendingChanges.single.id, changeId);
+      expect(fixture.store.sync.pendingChanges.single.deviceId, otherDeviceId);
+      expect(fixture.store.sync.pendingQueue, isEmpty);
+      final persistedQueue = await _syncRows(fixture);
+      expect(
+        jsonDecode(persistedQueue[SyncSqliteStore.syncQueueKey]! as String),
+        isEmpty,
+      );
+    },
+  );
 }
