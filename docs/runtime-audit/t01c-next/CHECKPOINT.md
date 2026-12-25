@@ -413,3 +413,6 @@ W1 added a `SEC-010.retry_idempotency` candidate that sends an identical normali
 W2 strengthened `INV-031.physical_reads_writes`: after the rendered draft-add action, direct SQLite reads show no durable transfer order and unchanged source inventory. It remains PARTIAL/NOT_RUN because this is the pre-submit draft boundary. W3 added a candidate for `INV-008.reversal` that checks one linked reversal, stock restoration, original movement preservation, sync event, and reopened state; it remains PARTIAL/NOT_RUN pending independent review. W1 has been assigned that cross-review.
 
 M02 remains 429 accepted / 215 open (148 partial, 49 missing, 18 blocked); repository totals are 2,224 accepted / 1,204 open. Latest verified worker heads: W1 `5b8a34ddf5e9121f20948b0a7889c521a456ca90`, W2 `96d952b3656b95862b6569d9695a8dcea941b709`, W3 `f18055ab9f94d05a014ade548d885ffb88ec1a59`.
+
+
+W3 added `INV-030.reversal` for local transfer-draft inverse behavior: removing a draft line resets the cart while leaving durable transfer and stock unchanged. The evidence is PARTIAL/NOT_RUN and scoped to the unposted draft, not a posted transfer reversal; W2 cross-review is assigned. Latest W3 remote head: `d38a4d0bd6f561ffbd32af7ac37591c96e52f7fe`. M02 and repository counts are unchanged (429 accepted/215 open; 2,224 accepted/1,204 open).

@@ -133,3 +133,5 @@ audit/t01c/next/m02/w1,5b8a34ddf5e9121f20948b0a7889c521a456ca90,current-next,M02
 
 audit/t01c/next/m02-w2,96d952b3656b95862b6569d9695a8dcea941b709,current-next,M02-W2 continuation worker,remote verified; INV-031 physical draft boundary; review pending
 audit/t01c/next/m02-w3,f18055ab9f94d05a014ade548d885ffb88ec1a59,current-next,M02-W3 continuation worker,remote verified; INV-008 reversal candidate; W1 review assigned
+
+audit/t01c/next/m02-w3,d38a4d0bd6f561ffbd32af7ac37591c96e52f7fe,current-next,M02-W3 continuation worker,remote verified; INV-030 draft inverse candidate; W2 review assigned
