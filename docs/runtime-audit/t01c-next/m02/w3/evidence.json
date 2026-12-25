@@ -1444,6 +1444,30 @@
         "lib/data/app_store_warehouse_cash_transfer_edit.dart:241-309",
         "test/runtime_audit_w12_counts_transfers_test.dart:800-845"
       ]
+    },
+    {
+      "requirement_id": "AUX-073.retry_idempotency",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "After inserting two active rows for one product, the test calls initializeFoundation and reads one retained active row with deterministic winning ID/value. It calls initializeFoundation a second time and again asserts exactly one active row, then verifies the same product cost through the repository read. This directly covers repeated normalization effects for the fixture; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:716-735",
+        "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:55-138"
+      ]
+    },
+    {
+      "requirement_id": "AUX-073.restart",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test reads the normalized product cost through LocalDatabaseService, creates a fresh AppStore, initializes its runtime without heavy hydration, then reads product costs again from SQLite and asserts the retained value is 5. This is a direct post-reopen durable-state witness for the normalized snapshot. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:716-735",
+        "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:111-138"
+      ]
     }
   ]
 }
