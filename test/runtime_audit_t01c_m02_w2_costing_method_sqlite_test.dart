@@ -29,5 +29,18 @@ void main() {
     expect(rows.single.read<String>('method'), 'fifo');
     expect(rows.single.read<String>('reason'), 'M02-W2 storage witness');
     expect(rows.single.read<String>('effective_to'), '');
+
+    final snapshotChunks =
+        await store.sync.exportSnapshotChunks(kind: 'full_store');
+    final snapshot = store.sync.snapshotPayloadFromChunks(snapshotChunks);
+    final history = (snapshot['costingMethodHistory'] as List<dynamic>)
+        .cast<Map<String, dynamic>>();
+    final serializedTransition = history.singleWhere(
+      (row) => row['id'] == rows.single.read<String>('id'),
+    );
+    expect(serializedTransition['id'], rows.single.read<String>('id'));
+    expect(serializedTransition['method'], 'fifo');
+    expect(serializedTransition['reason'], 'M02-W2 storage witness');
+    expect(serializedTransition['effectiveTo'], isNull);
   });
 }
