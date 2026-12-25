@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
@@ -15,7 +16,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('M03 Sync now reports a rejected Host pull without advancing',
+  testWidgets('SYS-015 failed Sync now preserves durable pending preimage',
       (tester) async {
     final fixture = (await tester.runAsync(
       () => M03Fixture.open(
@@ -66,6 +67,12 @@ void main() {
         fixture.store.sync.pendingChanges.map((change) => change.id).toList();
     final pendingQueueIds =
         fixture.store.sync.pendingQueue.map((item) => item.id).toList();
+    final durableEventsBefore = await fixture.database.customSelect(
+      'SELECT id FROM sync_events ORDER BY sequence',
+    ).get();
+    final durableQueueBefore = await fixture.database.customSelect(
+      'SELECT id FROM sync_queue ORDER BY id',
+    ).get();
 
     await tester.pumpWidget(
       m03App(SettingsPage(
@@ -98,6 +105,27 @@ void main() {
     expect(
       fixture.store.sync.pendingQueue.map((item) => item.id).toList(),
       pendingQueueIds,
+    );
+    final durableProduct = await fixture.database.customSelect(
+      'SELECT name FROM products WHERE id = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString(localProductId),
+      ],
+    ).getSingle();
+    expect(durableProduct.read<String>('name'), 'M03 pending local value');
+    final durableEventsAfter = await fixture.database.customSelect(
+      'SELECT id FROM sync_events ORDER BY sequence',
+    ).get();
+    final durableQueueAfter = await fixture.database.customSelect(
+      'SELECT id FROM sync_queue ORDER BY id',
+    ).get();
+    expect(
+      durableEventsAfter.map((row) => row.read<String>('id')).toList(),
+      durableEventsBefore.map((row) => row.read<String>('id')).toList(),
+    );
+    expect(
+      durableQueueAfter.map((row) => row.read<String>('id')).toList(),
+      durableQueueBefore.map((row) => row.read<String>('id')).toList(),
     );
     expect(
       fixture.store.catalog.allProductsForDiagnostics
