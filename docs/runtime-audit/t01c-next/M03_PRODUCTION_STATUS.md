@@ -95,3 +95,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - The most recent review outcomes include explicit partial findings for permission leaks, persistence splits, overlapping requests without observable remote state, and widget recreation offered as restart evidence. These stay open pending a full contract witness.
 - Latest fetched heads: W1 `a7020af97144742b15c80bcabb8aeba303346848`; W2 `991570033536d971dc93f983b46752dc39910725`; W3 `dcf431816e8ab91ddde77ea27965017dc9b7397a`. Workers continue producing new M03 candidates.
 - No tests, analyzer, build, app, or CI were run. Structural verification and Git diff checks only. Architect model/reasoning remains uninspectable; worker settings remain confirmed as `gpt-6-luna` / `high`.
+
+## Active production checkpoint 6
+
+- Decision `architect-decisions-189.json` adds physical read/write and restart witnesses for AUX-011. The test receives a loopback Host ACK, reopens file-backed SQLite, and verifies synced queue rows and identity state in the fresh fixture.
+- Current ledger: 2,199 accepted and 1,229 open globally. M03 has 295 accepted and 341 open. All execution remains `NOT_RUN`.
+- W2 is now working from a branch that includes SYS-017 retry, AUX-077 active/expired code paths, and SYS-041 import concurrency. W1 has added AUX-021 cross-module effects and is exploring SYS-005 failure stages. W3 has extended AUX-011 durability and has reported the ACK persistence split as PARTIAL.
+- Continue independent review of new keys and update the blocker ledger when test seams or observable downstream state are absent. No tests/analyzer/build/app/CI have been run.

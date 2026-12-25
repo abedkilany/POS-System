@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-011.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "dcf431816e8ab91ddde77ea27965017dc9b7397a",
+      "witness_revision": "dcf431816e8ab91ddde77ea27965017dc9b7397a",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "line": 16,
+      "end_line": 141,
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "Beyond the loopback push/ACK route, the witness independently queries durable settings queue JSON after reopen, matches all sent change IDs, verifies each durable status is synced, and verifies the identity deviceName postimage. This certifies the physical request and durable write/read path for the bounded Client identity change; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-011.restart",
+      "manager": "M03",
+      "manager_head": "dcf431816e8ab91ddde77ea27965017dc9b7397a",
+      "witness_revision": "dcf431816e8ab91ddde77ea27965017dc9b7397a",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "line": 16,
+      "end_line": 141,
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "The file-backed Client fixture sends an identity change, receives a local Host ACK, closes, and reopens the same SQLite file. A fresh store independently verifies the exact identity value and queue entries remain synced. This certifies durable sync settlement across fixture reopen; execution remains NOT_RUN."
+    }
+  ]
+}
