@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "4b517cddb21fe5af6cdec6452281f4ed630ff154",
+  "requirement": "INV-031.cross_module",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:61-104",
+    "lib/features/inventory/warehouse_transfer_page.dart:126-138",
+    "test/runtime_audit_w12_traceability_test.dart:459-474",
+    "test/runtime_audit_w12_traceability_test.dart:585-614"
+  ],
+  "review": "The candidate creates a catalog product and source warehouse inventory, opens the transfer page, observes the product with available quantity five, then adds it and observes one local draft line with total five. The adjacent direct SQLite assertions establish that adding the draft has not created a durable transfer order or mutated source stock. This is a meaningful cross-module consumer witness from catalog and warehouse availability into the transfer draft UI. It does not cover transfer posting or a downstream durable stock mutation; retain PARTIAL/NOT_RUN for this precisely scoped candidate pending execution and architect disposition.",
+  "scope_limit": "No runtime execution or acceptance is claimed."
+}
