@@ -41,6 +41,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_setting_normal_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-015-N-01 Settings enables negative cash balance policy",
       "reason": "Uses the General Settings page to enable the negative cash balance policy, then checks the in-memory profile, durable profile JSON, and latest store-profile sync payload. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-002.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w2_product_edit_invalid_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-002-I-01 negative product price leaves saved product unchanged",
+      "reason": "Creates a real product, submits an edit with a negative price through the catalog owner, and verifies the validation error leaves the in-memory product, independent SQLite row, and product sync-event count unchanged. Candidate execution remains NOT_RUN."
     }
   ]
 }
