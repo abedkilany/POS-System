@@ -7,6 +7,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/purchase_pdf_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchase_workstation_page.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
@@ -390,11 +391,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('W02 fixture product'), findsNothing);
     expect(find.text('W02 other product'), findsOneWidget);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(4, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
     // AUD-T01C-W02-100.
     await tester.tap(find.byIcon(Icons.delete_outline).last);
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.delete_outline), findsNothing);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(0, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
 
     await addLine('2', '6');
     await tester.tap(find.text(tr.text('save')).last);

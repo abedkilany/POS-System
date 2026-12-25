@@ -250,5 +250,40 @@
     "test_path": "test/cash_phase6_test_registration_02.dart",
     "selector": "supplier cash refund posts cash-in ledger and is idempotent",
     "reason": "The exact purchase_refund test now independently selects the refund cash ledger row and asserts sync_status is pending alongside direction=in and amount=USD 30. The ledger transaction is appended within the refund transaction, and pending status marks the refund for synchronization. The witness does not claim successful remote delivery; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-017.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase dialog adds edits and removes draft lines",
+    "reason": "The owner PurchasesPage dialog adds two draft lines, removes the first line and asserts that the first product disappears while the other remains; removing the last line removes all delete controls. It then saves a separate draft. This directly exercises the indexed remove-line action in the owner dialog; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-017.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase dialog adds edits and removes draft lines",
+    "reason": "Before any line is selected, the dialog exposes no delete_outline target. The same test submits quantity zero for a candidate line and observes no editable line, then continues with a valid line. This covers the empty and zero-quantity boundary around removing a purchase draft line; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-017.calculation",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase dialog adds edits and removes draft lines",
+    "reason": "The witness seeds a second product at USD 4, leaves that one line after deleting the first product, and asserts the dialog total is the fixture-derived USD 4. It then removes the last line and asserts the total returns to USD 0. These amounts are independently derived from the remaining line quantity and cost; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-017.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase dialog adds edits and removes draft lines",
+    "reason": "After the first draft-line deletion, the test queries SQLite directly and confirms no purchase row exists; the remaining line is still only in the unsaved dialog. The dialog then removes its last line. This independently observes the no-write persistence boundary for draft removal; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-017.restart",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "unsaved purchase line operations do not survive AppStore restart",
+    "reason": "The owner purchase dialog adds, edits and removes its unsaved line, confirms no purchase row was posted, then disposes the store and reopens SQLite into a fresh AppStore. PurchasesPage shows no purchase, SQLite still has no purchase row, and stock remains zero. This carries the line removal through the restart boundary; execution remains NOT_RUN."
   }
 ]
