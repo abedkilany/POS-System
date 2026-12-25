@@ -100,6 +100,11 @@ void main() {
         await tester.runAsync(partialInstaller.readAsBytes),
         List<int>.filled(16, 7),
       );
+      AppUpdateService.status.value = const AppUpdateUiState();
+      final reopenedPath = await tester.runAsync(
+        () => AppUpdateService().getDownloadedInstallerPath(update),
+      );
+      expect(reopenedPath, isNull);
       expect(
         find.widgetWithText(FilledButton, tr.text('install_update')),
         findsOneWidget,
