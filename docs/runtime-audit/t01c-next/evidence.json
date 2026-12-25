@@ -48458,6 +48458,21 @@
       "line": 485,
       "end_line": 651,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "d95711a10608e9a6f6b62f9cec253949420aff38",
+      "requirement_id": "INV-031.permissions",
+      "witness_ref": "d95711a10608e9a6f6b62f9cec253949420aff38",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "The rendered WarehouseTransferPage denies a session without inventoryWarehousesManage with an explicit message and no draft fields/products; after applying a session with that permission, the same route allows a local draft item to be added. W1 independently reviewed the gate and route behavior. This accepts the local draft-action permission boundary only; it does not claim posted-transfer or server-side authorization. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 543,
+      "end_line": 589,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83548,6 +83563,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 485,
         "end_line": 651,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-031.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The rendered WarehouseTransferPage denies a session without inventoryWarehousesManage with an explicit message and no draft fields/products; after applying a session with that permission, the same route allows a local draft item to be added. W1 independently reviewed the gate and route behavior. This accepts the local draft-action permission boundary only; it does not claim posted-transfer or server-side authorization. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "d95711a10608e9a6f6b62f9cec253949420aff38",
+        "requirement_id": "INV-031.permissions",
+        "witness_ref": "d95711a10608e9a6f6b62f9cec253949420aff38",
+        "test_path": "test/runtime_audit_w12_traceability_test.dart",
+        "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+        "reason": "The rendered WarehouseTransferPage denies a session without inventoryWarehousesManage with an explicit message and no draft fields/products; after applying a session with that permission, the same route allows a local draft item to be added. W1 independently reviewed the gate and route behavior. This accepts the local draft-action permission boundary only; it does not claim posted-transfer or server-side authorization. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 543,
+        "end_line": 589,
         "execution": "NOT_RUN"
       }
     }

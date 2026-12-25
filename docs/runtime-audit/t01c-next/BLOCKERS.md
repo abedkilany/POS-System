@@ -181,3 +181,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `INV-030.reversal` was accepted by decision 210 for local transfer-draft line inverse/edit-back only. The witness does not post a transfer or assert accounting reversal. Execution remains `NOT_RUN`.
+
+
+`AUX-063.reversal` remains MISSING: failed startup transactions may be retried, but no source-level post-commit compensation/reversal path or approved contract exists for a completed cutover. Required evidence is a durable committed-cutover state and a supported compensation/recovery outcome; no application change is authorized in this round.

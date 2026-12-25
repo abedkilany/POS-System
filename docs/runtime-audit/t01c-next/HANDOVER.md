@@ -484,3 +484,10 @@ Latest worker heads verified: W1 `bff8e45aec4c52e134e859a9771690137850fb4f`, W2 
 ## M02 continuation — 2026-12-25 17:56 UTC
 
 W3 added `SEC-001.cross_module` for the first-bootstrap path spanning runtime Host identity and local owner/user credential state, with durable observations before and after reopen. It remains PARTIAL/NOT_RUN pending review and does not claim sync or failure atomicity. Latest W3 remote head verified: `8fb31277856e45a5ce6858f735a402c4d83494c4`. Counts remain 431 accepted / 213 open in M02 and 2,226 accepted / 1,202 open repository-wide.
+
+
+## M02 continuation — 2026-12-25 17:59 UTC
+
+Decision 211 accepted `INV-031.permissions` for the local transfer-draft action: a session without warehouse-management permission receives the denial message and has no draft controls; a manager with the permission can add a draft item. W1 independently reviewed this boundary. Posted-transfer and server authorization remain outside the claim. M02 now has 432 accepted / 212 open (145 partial, 49 missing, 18 blocked); repository totals 2,227 accepted / 1,201 open.
+
+W1 also documented `AUX-063.reversal` as MISSING because retry after failed startup transaction does not establish compensation of an already committed cutover. W2 added `INV-031.reversal` for the local draft inverse; it remains PARTIAL/NOT_RUN pending independent review. Latest observed worker heads: W1 `c56f77601530179ed6fc0115282b0dfce5649395`, W2 `3b1db041d32c96eb955441a80e76aa366cc4b652`, W3 `8fb31277856e45a5ce6858f735a402c4d83494c4`.
