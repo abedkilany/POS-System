@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-016.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "5ee54ff4be5ab3e4161aaf2f484e7d96432827e7",
+      "witness_revision": "5ee54ff4be5ab3e4161aaf2f484e7d96432827e7",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 220,
+      "end_line": 402,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "After creating a type, the actual type manager receives the same name again. The test checks there is one matching type in the manager and, through a direct SQLite settings read, exactly one matching item under its category. This covers duplicate retry behavior for type creation. Execution remains NOT_RUN."
+    }
+  ]
+}
