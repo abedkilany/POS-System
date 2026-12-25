@@ -152,6 +152,14 @@ void main() {
         "AND entity_id = 'm02-w3-category-duplicate-rejected'",
       ).getSingle();
       expect(rejectedEventCount.read<int>('n'), 0);
+      final rejectedCatalogRows = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM catalog_categories '
+        'WHERE id = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>('m02-w3-category-duplicate-rejected'),
+        ],
+      ).getSingle();
+      expect(rejectedCatalogRows.read<int>('n'), 0);
     },
   );
 }

@@ -76,7 +76,7 @@
       "requirement_id": "PRD-005.invalid_boundary",
       "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert",
-      "reason": "Attempts to create a category whose name differs only by case, surrounding whitespace, and repeated internal whitespace, then checks the duplicate is absent in memory and that SQLite row and sync-event cardinality did not change. Candidate execution remains NOT_RUN."
+      "reason": "Attempts to create a category whose name differs only by case, surrounding whitespace, and repeated internal whitespace, then checks the rejected ID has no in-memory or direct SQLite row, and verifies active-name row count and sync-event cardinality did not change. Candidate execution remains NOT_RUN."
     }
   ]
 }
