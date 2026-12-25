@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "3e96e6e4",
+  "scope": "Purchase return quantity cannot exceed received source",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-007.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase return rejects quantity beyond source without writes",
+        "line": 2395
+      },
+      "source_reference": "lib/data/app_store_purchases_return_create.dart:4-72",
+      "verification_logic": "Creates a received two-unit purchase and attempts to return three units from its exact source line. It expects the domain boundary error, then independently reloads the source invoice and checks it remains received with two units, verifies the purchase-return table has no rows, and confirms inventory remains at two units.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; rejection and source/inventory no-write invariants remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
