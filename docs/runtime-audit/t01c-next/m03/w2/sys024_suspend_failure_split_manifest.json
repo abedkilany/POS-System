@@ -10,9 +10,9 @@
       "axis": "failure_atomicity",
       "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "test_path": "test/runtime_audit_t01c_m03_w2_suspend_remote_failure_atomicity_test.dart",
         "selector": "M03 suspend remote failure leaves local device suspension",
-        "line": 620
+        "line": 20
       },
       "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L177-L198; lib/core/services/direct_control_plane_service_methods_03.dart#L210-L246",
       "verification_logic": "The real Sync settings action suspends a fixture device locally, then sends the matching request to a local Direct control-plane fixture that responds with HTTP 503. The test confirms the remote request and status and independently reads the durable local suspended-device set, which remains changed. The UI handler ignores the unsuccessful DirectSyncResult, so this is a negative local/remote split witness only; it does not certify atomicity or remote success.",
