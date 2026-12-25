@@ -310,3 +310,7 @@ audit/t01c/next/architect-m02,fcdbc58,current-next,M02 architect continuation,lo
 audit/t01c/next/m02/w1,b682166acb66bed832fd0b0f57e91c5ea805ac29,current-next,M02-W1 continuation worker,BAR-002 retry identity review
 audit/t01c/next/m02-w2,b54e869b3462d292cda70bead4106f08ac5ec91d,current-next,M02-W2 continuation worker,SET-009 failure mirror witness
 audit/t01c/next/m02-w3,f2428c91f4658969417b6bfdf890c9255af6a1ab,current-next,M02-W3 continuation worker,INV-003 normal review
+audit/t01c/next/architect-m02,7512f48,current-next,M02 architect continuation,review checkpoint pending publication
+audit/t01c/next/m02/w1,11c02fa3cf6c378d4f2be680598c564602304928,current-next,M02-W1 continuation worker,SET-015 failure review
+audit/t01c/next/m02-w2,c41720e41aed99bb71050f54c10eb0d89133066e,current-next,M02-W2 continuation worker,AUX-061 failure witness
+audit/t01c/next/m02-w3,6c0521dae50f36dd5b915c13fef025c86ec0ef36,current-next,M02-W3 continuation worker,INV-025 permission review
