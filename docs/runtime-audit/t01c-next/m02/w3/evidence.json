@@ -1027,6 +1027,18 @@
         "lib/data/app_store_inventory_batch_reversal.dart:41-75",
         "test/runtime_audit_w11_stock_expiry_test.dart:509-626"
       ]
+    },
+    {
+      "requirement_id": "INV-030.reversal",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The widget candidate adds a tracked product to a local transfer draft, edits its quantity, rejects an over-available quantity without creating a warehouse_transfer_order or changing stock, then removes the draft line and asserts the cart count and total return to zero while product availability and durable order count remain unchanged. This covers the paired local inverse/edit-back behavior for a draft line; it does not claim reversal of a posted transfer. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/inventory/warehouse_transfer_page.dart:144-163",
+        "test/runtime_audit_w12_traceability_test.dart:485-651"
+      ]
     }
   ]
 }
