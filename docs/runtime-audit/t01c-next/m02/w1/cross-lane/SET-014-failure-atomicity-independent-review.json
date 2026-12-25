@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "bb21588ff0c90fba061fbc16c1ccd7643a0e3397",
+  "requirement": "SET-014.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart:58-143",
+    "lib/features/settings/settings_page_sections.dart:178-194",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+    "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-479"
+  ],
+  "review": "The candidate injects a trigger abort on the store_profile_v5 settings insert and calls updateStoreProfile with allowNegativeStock toggled. It observes the exception, the changed in-memory flag, the unchanged durable profile JSON, one additional durable store_profile update event, one staged in-memory update intent, the event payload with the requested value, and event-linked pending/queue row counts consistent with is_synced. The test therefore closes the outbox postimage that the earlier version left unobserved.",
+  "scope_limit": "The candidate proves a split failure state: AppStore cache and durable sync event/outbox contain the new policy while the durable store_profile row remains at its old value. It does not establish an atomic rollback, reconciliation, or owner-approved recovery outcome. The test invokes the runtime owner directly rather than tapping the Settings switch, though the UI source delegates that switch to the same operation.",
+  "recommendation": "Accept only as exact evidence of the injected failure divergence; keep MISSING/NOT_RUN until the approved failure outcome and recovery behavior are established."
+}
