@@ -407,6 +407,12 @@
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
       "reason": "Persists financial currency defaults and rates with other profile settings, closes and reopens SQLite, initializes a fresh AppStore, and checks base/default currency and exchange-rate values after restart. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-001.concurrency",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-001-C-01 concurrent setup identities persist one complete identity",
+      "reason": "Overlaps two distinct setup identity writes, reloads identity from SQLite, and asserts storeId, branchId, and deviceToken all match one complete writer tuple rather than a mixed identity. Candidate execution remains NOT_RUN."
     }
   ]
 }
