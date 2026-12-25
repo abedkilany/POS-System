@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-004.reversal",
+      "manager": "M01",
+      "manager_head": "0db7bf8b37e30534de9d79a6b236780b4421bcf8",
+      "witness_revision": "0db7bf8b37e30534de9d79a6b236780b4421bcf8",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 2483,
+      "end_line": 2591,
+      "selector": "full purchase return reverses payable, stock, and replay once",
+      "reason": "A received purchase is fully returned. Independent SQLite reads verify the original posted journal is reversed, its linked posted compensation journal preserves account IDs and swaps each debit/credit, supplier payable and stock are reversed, and replay leaves one return effect and one sync event. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

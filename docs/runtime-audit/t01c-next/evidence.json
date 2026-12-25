@@ -49523,6 +49523,51 @@
       "line": 174,
       "end_line": 255,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0db7bf8b37e30534de9d79a6b236780b4421bcf8",
+      "requirement_id": "PUR-004.reversal",
+      "witness_ref": "0db7bf8b37e30534de9d79a6b236780b4421bcf8",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "full purchase return reverses payable, stock, and replay once",
+      "reason": "A received purchase is fully returned. Independent SQLite reads verify the original posted journal is reversed, its linked posted compensation journal preserves account IDs and swaps each debit/credit, supplier payable and stock are reversed, and replay leaves one return effect and one sync event. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 2483,
+      "end_line": 2591,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "3f9f2d648647754fce60e0cb45a952246fabe6a2",
+      "requirement_id": "PUR-004.restart",
+      "witness_ref": "3f9f2d648647754fce60e0cb45a952246fabe6a2",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase writes survive closing and reopening the SQLite app store",
+      "reason": "The witness closes the original AppStore and reopens the validated SQLite file through a fresh store. It reloads the received-and-edited purchase and independently reads its persisted item product ID, quantity 3, and unit cost 6, with received status and subtotal 18. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1469,
+      "end_line": 1717,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "6bbbf63aa39bd5de8f423510c7e5c4b33e60e355",
+      "requirement_id": "CSH-012.restart",
+      "witness_ref": "6bbbf63aa39bd5de8f423510c7e5c4b33e60e355",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+      "selector": "cash receipt remains printable after a SQLite reopen",
+      "reason": "A posted 7.50 cash receipt is created, the SQLite store is closed and reopened from its validated file, and a fresh AppStore loads the same voucher ID, customer, amount, and posted status. The reopened customer ledger then dispatches the receipt PDF through the observed platform callback. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 257,
+      "end_line": 404,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85969,6 +86014,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 174,
         "end_line": 255,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-004.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A received purchase is fully returned. Independent SQLite reads verify the original posted journal is reversed, its linked posted compensation journal preserves account IDs and swaps each debit/credit, supplier payable and stock are reversed, and replay leaves one return effect and one sync event. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0db7bf8b37e30534de9d79a6b236780b4421bcf8",
+        "requirement_id": "PUR-004.reversal",
+        "witness_ref": "0db7bf8b37e30534de9d79a6b236780b4421bcf8",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "full purchase return reverses payable, stock, and replay once",
+        "reason": "A received purchase is fully returned. Independent SQLite reads verify the original posted journal is reversed, its linked posted compensation journal preserves account IDs and swaps each debit/credit, supplier payable and stock are reversed, and replay leaves one return effect and one sync event. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 2483,
+        "end_line": 2591,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-004.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness closes the original AppStore and reopens the validated SQLite file through a fresh store. It reloads the received-and-edited purchase and independently reads its persisted item product ID, quantity 3, and unit cost 6, with received status and subtotal 18. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "3f9f2d648647754fce60e0cb45a952246fabe6a2",
+        "requirement_id": "PUR-004.restart",
+        "witness_ref": "3f9f2d648647754fce60e0cb45a952246fabe6a2",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase writes survive closing and reopening the SQLite app store",
+        "reason": "The witness closes the original AppStore and reopens the validated SQLite file through a fresh store. It reloads the received-and-edited purchase and independently reads its persisted item product ID, quantity 3, and unit cost 6, with received status and subtotal 18. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1469,
+        "end_line": 1717,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-012.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A posted 7.50 cash receipt is created, the SQLite store is closed and reopened from its validated file, and a fresh AppStore loads the same voucher ID, customer, amount, and posted status. The reopened customer ledger then dispatches the receipt PDF through the observed platform callback. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "6bbbf63aa39bd5de8f423510c7e5c4b33e60e355",
+        "requirement_id": "CSH-012.restart",
+        "witness_ref": "6bbbf63aa39bd5de8f423510c7e5c4b33e60e355",
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+        "selector": "cash receipt remains printable after a SQLite reopen",
+        "reason": "A posted 7.50 cash receipt is created, the SQLite store is closed and reopened from its validated file, and a fresh AppStore loads the same voucher ID, customer, amount, and posted status. The reopened customer ledger then dispatches the receipt PDF through the observed platform callback. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 257,
+        "end_line": 404,
         "execution": "NOT_RUN"
       }
     }

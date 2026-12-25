@@ -470,3 +470,12 @@ Decisions 216–217 accepted `PUR-004.permissions` and `AUX-062.restart`. Totals
 Verified worker refs: W1 `4d3c170ce43e8a494184ef130fce1c338cba341a`, W2 `677e698fca7b0b6bc978ec09b6b2c47d9f52bb73`, W3 `198019e98d1fc1a704173fe3b5c5a8a2eb650e39`; each worker is assigned `gpt-6-luna` / `high`. W1 continues after recording expense rename races and AUX-029 failure replay as open gap evidence. W2 continues with new open items. W3's AUX-062 restart witness was accepted; AUX-060 restart/retry candidates are duplicates of existing accepted evidence and remain reconciled.
 
 Continue on the architect branch after publishing this checkpoint. Keep workers on genuinely open keys from the central ledger, review while they produce, and allocate the next owned bundle after each delivery. No execution tools or app edits; no central merge.
+
+
+## M01 active checkpoint — 2026-12-25 22:10 UTC
+
+Decisions 218–220 accepted `PUR-004.reversal`, `PUR-004.restart`, and `CSH-012.restart`. Ledger totals are 2,300 accepted, 553 partial, 530 missing, 45 blocked, 1,128 open, and 298 historical cells. M01 has 300 open: W1 30 (17 missing, 7 partial, 6 blocked), W2 127 (16 missing, 105 partial, 6 blocked), W3 143 (40 missing, 101 partial, 2 blocked). Every execution state remains `NOT_RUN`.
+
+Verified refs: W1 `56e73e35e9883bc061d89468c64c2d47ecf98486`, W2 `3f9f2d648647754fce60e0cb45a952246fabe6a2`, W3 `6bbbf63aa39bd5de8f423510c7e5c4b33e60e355`. All workers are assigned `gpt-6-luna` / `high`. W1 has continued with stale rename and failure gap characterizations; W2/W3 have more open owned work in progress.
+
+Continue active production and parallel review. Always use the central ledger for new worker keys; several stale worker copies contained already accepted SUP-004/AUX-060 keys and were explicitly reconciled as duplicates. Keep concrete technical gaps open, and do not run test/analyzer/build/app/actions or edit application code.

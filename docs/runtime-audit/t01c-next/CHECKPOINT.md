@@ -415,3 +415,8 @@ Architect decisions 210–215 are locally reconciled. Totals: 2,295 accepted, 55
 Decision 216 accepted `PUR-004.permissions`; decision 217 accepted `AUX-062.restart`. Ledger: 2,297 accepted, 555 partial, 531 missing, 45 blocked; 1,131 open, 298 historical cells. M01 open by lane: W1 30, W2 129, W3 144. Every execution field is `NOT_RUN`.
 
 Latest verified worker refs: W1 `4d3c170ce43e8a494184ef130fce1c338cba341a`, W2 `677e698fca7b0b6bc978ec09b6b2c47d9f52bb73`, W3 `198019e98d1fc1a704173fe3b5c5a8a2eb650e39`; assigned model/effort `gpt-6-luna` / `high`. Continue all three independent lanes, check central requirements before every batch, and reconcile duplicate evidence without redoing accepted work. Structural checks only; no tests/analyzer/build/app/actions, app code edits, or central merge; commits use `[skip ci]`.
+
+
+## M01 active checkpoint — 2026-12-25 22:10 UTC
+
+Decisions 218–220 accepted purchase reversal, purchase restart, and cash receipt restart witnesses. Current counts: 2,300 accepted, 553 partial, 530 missing, 45 blocked; 1,128 open with 298 historical cells. M01 open: W1 30, W2 127, W3 143. Execution remains `NOT_RUN`. Worker heads verified: W1 `56e73e35e9883bc061d89468c64c2d47ecf98486`, W2 `3f9f2d648647754fce60e0cb45a952246fabe6a2`, W3 `6bbbf63aa39bd5de8f423510c7e5c4b33e60e355`. Assigned model/effort: `gpt-6-luna` / `high`. Continue independent production, central-ledger ownership checks, and structural review only; no tests/analyzer/build/app/actions, application edits, or central merge.

@@ -1691,7 +1691,18 @@ void main() {
     final restoredReceivedEdit =
         await reopened.commerce.reloadPurchaseFromSqlite(editedReceived.id);
     expect(restoredReceivedEdit!.items.single.quantity, 3);
+    expect(restoredReceivedEdit.isReceived, isTrue);
     expect(restoredReceivedEdit.paidAmount, 3);
+    expect(restoredReceivedEdit.subtotal, 18);
+    final restoredReceivedLine =
+        await SqliteMigrationManager.database!.customSelect(
+      'SELECT product_id, quantity, unit_cost FROM purchase_items '
+      'WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(editedReceived.id)],
+    ).getSingle();
+    expect(restoredReceivedLine.read<String>('product_id'), _productId);
+    expect(restoredReceivedLine.read<double>('quantity'), 3);
+    expect(restoredReceivedLine.read<double>('unit_cost'), 6);
     final restoredReturn =
         await reopened.commerce.reloadPurchaseFromSqlite(editedReturn.id);
     expect(restoredReturn!.items.single.quantity, 2);
@@ -2507,6 +2518,48 @@ void main() {
     expect(returned!.status, 'Returned');
     expect(returned.reversalApplied, isTrue);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    final originalJournal = await SqliteMigrationManager.database!.customSelect(
+      "SELECT id, status FROM journal_entries "
+      "WHERE reference_type = 'purchase' AND reference_id = ? AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    expect(originalJournal.read<String>('status'), 'reversed');
+    final reversalJournal = await SqliteMigrationManager.database!.customSelect(
+      "SELECT id FROM journal_entries WHERE reversed_entry_id = ? "
+      "AND status = 'posted' AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(originalJournal.read<String>('id')),
+      ],
+    ).getSingle();
+    final originalJournalLines = await SqliteMigrationManager.database!.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines '
+      'WHERE entry_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[
+        Variable<String>(originalJournal.read<String>('id')),
+      ],
+    ).get();
+    final reversalJournalLines = await SqliteMigrationManager.database!.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines '
+      'WHERE entry_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[
+        Variable<String>(reversalJournal.read<String>('id')),
+      ],
+    ).get();
+    expect(reversalJournalLines, hasLength(originalJournalLines.length));
+    for (var index = 0; index < originalJournalLines.length; index++) {
+      expect(
+        reversalJournalLines[index].read<String>('account_id'),
+        originalJournalLines[index].read<String>('account_id'),
+      );
+      expect(
+        reversalJournalLines[index].read<double>('debit'),
+        originalJournalLines[index].read<double>('credit'),
+      );
+      expect(
+        reversalJournalLines[index].read<double>('credit'),
+        originalJournalLines[index].read<double>('debit'),
+      );
+    }
     final supplierRows = await SqliteMigrationManager.database!.customSelect(
       "SELECT debit, credit FROM account_transactions WHERE account_type = 'supplier' AND account_id = ? AND reference_id = ? AND transaction_type = 'purchaseReturn' AND deleted_at = ''",
       variables: <Variable<Object>>[

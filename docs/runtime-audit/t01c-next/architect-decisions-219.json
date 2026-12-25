@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-004.restart",
+      "manager": "M01",
+      "manager_head": "3f9f2d648647754fce60e0cb45a952246fabe6a2",
+      "witness_revision": "3f9f2d648647754fce60e0cb45a952246fabe6a2",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 1469,
+      "end_line": 1717,
+      "selector": "purchase writes survive closing and reopening the SQLite app store",
+      "reason": "The witness closes the original AppStore and reopens the validated SQLite file through a fresh store. It reloads the received-and-edited purchase and independently reads its persisted item product ID, quantity 3, and unit cost 6, with received status and subtotal 18. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-012.restart",
+      "manager": "M01",
+      "manager_head": "6bbbf63aa39bd5de8f423510c7e5c4b33e60e355",
+      "witness_revision": "6bbbf63aa39bd5de8f423510c7e5c4b33e60e355",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+      "line": 257,
+      "end_line": 404,
+      "selector": "cash receipt remains printable after a SQLite reopen",
+      "reason": "A posted 7.50 cash receipt is created, the SQLite store is closed and reopened from its validated file, and a fresh AppStore loads the same voucher ID, customer, amount, and posted status. The reopened customer ledger then dispatches the receipt PDF through the observed platform callback. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
