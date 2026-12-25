@@ -262,7 +262,7 @@
       "requirement_id": "SEC-009.failure_atomicity",
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-009-FA-01 failed role delete leaves cache ahead of SQLite",
-      "reason": "Injects failure when soft-deleting the typed user_roles row. The role has already been removed from the AppStore cache and a delete intent staged, while SQLite retains the role and no durable delete event exists. This is a negative atomicity finding, so keep SEC-009.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
+      "reason": "Injects failure when soft-deleting the typed user_roles row. The role is absent from AppStore cache but remains active in SQLite; one delete intent is staged in memory, while durable pending delete and delete-event counts remain unchanged. This is a negative divergence finding, so keep SEC-009.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "SET-012.failure_atomicity",
