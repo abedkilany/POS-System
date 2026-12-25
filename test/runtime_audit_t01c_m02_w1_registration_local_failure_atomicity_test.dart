@@ -61,6 +61,12 @@ void main() {
       ).getSingle();
       final oldIdentity = jsonDecode(oldIdentityRow.read<String>('value'))
           as Map<String, dynamic>;
+      final oldIdentityMirrorRow = await database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('app_identity_v1'),
+        ],
+      ).getSingle();
       final oldIdentityModel = AppIdentity.fromJson(oldIdentity);
       const trigger = 'audit_m02_w1_reject_registration_identity_write';
       await database.customStatement('''
@@ -109,6 +115,12 @@ void main() {
         final durableIdentity = jsonDecode(
           durableIdentityRow.read<String>('value'),
         ) as Map<String, dynamic>;
+        final durableIdentityMirror = await database.customSelect(
+          'SELECT value FROM local_key_values WHERE key = ?',
+          variables: const <Variable<Object>>[
+            Variable<String>('app_identity_v1'),
+          ],
+        ).getSingle();
         final durableUsers = await BusinessSqliteStore.readUsers(database);
 
         expect(registrationRequests, 1);
@@ -122,6 +134,10 @@ void main() {
         expect(durableIdentity['branchId'], oldIdentity['branchId']);
         expect(durableIdentity['updatedAt'], oldIdentity['updatedAt']);
         expect(
+          durableIdentityMirror.read<String>('value'),
+          oldIdentityMirrorRow.read<String>('value'),
+        );
+        expect(
           durableUsers.any((user) => user.username == 'register_failure_owner'),
           isFalse,
         );
@@ -130,6 +146,11 @@ void main() {
       } finally {
         await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
       }
+
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(store.runtime.identity.storeId, oldStoreId);
+      expect(AccountAuthCache.load()?.accountToken,
+          'm02-w1-register-failure-token');
     },
   );
 }
