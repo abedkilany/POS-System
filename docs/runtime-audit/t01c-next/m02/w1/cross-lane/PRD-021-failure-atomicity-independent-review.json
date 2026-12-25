@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "reviewed_worker_head": "36d3c1700b761c0a8fd22a1cff129288495c5925",
+  "requirement": "PRD-021.failure_atomicity",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_supplier_insights.dart:335-351",
+    "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
+    "test/runtime_audit_product_catalog_test.dart:367-483"
+  ],
+  "review": "The available success case only exercises add/update/delete success and directly verifies a tombstone; it injects no persistence failure. deleteSupplierProductPrice replaces the cached row with a deleted, pending copy and records a delete SyncChange before awaiting _saveDirty, with no local restore path. The typed key save routes to the entity-list merge, so a meaningful injected-failure witness should target the supplier_product_prices row write and then compare the cached row (deletedAt/pending), direct SQLite deleted_at and sync_status, and in-memory plus durable sync event/queue effects. Without those post-failure observations, source ordering indicates a possible split but does not certify failure atomicity or recovery. Keep PARTIAL/NOT_RUN.",
+  "scope_note": "The candidate is not a failure witness; no test was executed."
+}

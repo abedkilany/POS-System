@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "reviewed_worker_head": "2cbea338688b1f02b1508741fab1498e12fae43c",
+  "requirement": "INV-025.cross_module",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w12_printing_test.dart:102-132",
+    "lib/features/inventory/inventory_page_split_03.dart:125-150",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:20-105",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:107-133"
+  ],
+  "review": "The candidate reads warehouse_inventory directly for store/warehouse/product and confirms quantity 3, constructs a WarehouseInventoryPdfRow from the product and observed quantity, builds two PDF byte arrays, and asserts only that each begins with the PDF header. It also checks stock movement count is unchanged. The builder source maps printableRows to product name/code, formatted quantity, and unit, so this source path is plausible, but the test does not inspect decoded/rendered artifact content to tie the exact product identity or quantity to the output. It calls the PDF byte builder directly rather than the warehouse row Print action. The UI route maps rows into the PDF service and calls printWarehouseInventory (`inventory_page_split_03.dart:125-143`); that interaction is not exercised by this candidate. Keep PARTIAL/NOT_RUN pending exact content observation and route evidence.",
+  "scope_note": "The direct SQLite-to-row-to-PDF input chain is observed; content propagation and indexed Print-route behavior are not. No tests were run."
+}
