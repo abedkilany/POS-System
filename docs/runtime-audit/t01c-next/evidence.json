@@ -47273,6 +47273,36 @@
       "line": 109,
       "end_line": 190,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "6e37e3b9db0049500a8d891dbe8e988e2b16e464",
+      "requirement_id": "SET-021.concurrency",
+      "witness_ref": "76097266840041c6b83b339d601c63f75fcc78a6",
+      "test_path": "test/runtime_audit_t01c_m02_w1_barcode_feedback_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W1-SET-021-C-01 concurrent forced settings feedback requests each vibrate",
+      "reason": "The test opens Settings and invokes the actual test-feedback button callback 24 times concurrently; that callback uses force:true. With sound disabled and vibration enabled, a mocked platform channel independently observes exactly 24 haptic calls. This covers the indexed forced action's concurrency behavior; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 34,
+      "end_line": 91,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "6e37e3b9db0049500a8d891dbe8e988e2b16e464",
+      "requirement_id": "SEC-013.concurrency",
+      "witness_ref": "53644898241778b53d0a1b9d62302e861f98fcfb",
+      "test_path": "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-013-C-01 pending registration disables duplicate submission",
+      "reason": "The LoginGate UI holds a mocked registration response pending, verifies the real submit button becomes disabled, attempts a second tap, and observes exactly one remote request with no local owner or cached account before or after the denied response. This certifies client-side duplicate-submit serialization only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 71,
+      "end_line": 151,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80960,6 +80990,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 109,
         "end_line": 190,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-021.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test opens Settings and invokes the actual test-feedback button callback 24 times concurrently; that callback uses force:true. With sound disabled and vibration enabled, a mocked platform channel independently observes exactly 24 haptic calls. This covers the indexed forced action's concurrency behavior; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "6e37e3b9db0049500a8d891dbe8e988e2b16e464",
+        "requirement_id": "SET-021.concurrency",
+        "witness_ref": "76097266840041c6b83b339d601c63f75fcc78a6",
+        "test_path": "test/runtime_audit_t01c_m02_w1_barcode_feedback_concurrency_test.dart",
+        "selector": "AUD-T01C-M02-W1-SET-021-C-01 concurrent forced settings feedback requests each vibrate",
+        "reason": "The test opens Settings and invokes the actual test-feedback button callback 24 times concurrently; that callback uses force:true. With sound disabled and vibration enabled, a mocked platform channel independently observes exactly 24 haptic calls. This covers the indexed forced action's concurrency behavior; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 34,
+        "end_line": 91,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-013.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The LoginGate UI holds a mocked registration response pending, verifies the real submit button becomes disabled, attempts a second tap, and observes exactly one remote request with no local owner or cached account before or after the denied response. This certifies client-side duplicate-submit serialization only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "6e37e3b9db0049500a8d891dbe8e988e2b16e464",
+        "requirement_id": "SEC-013.concurrency",
+        "witness_ref": "53644898241778b53d0a1b9d62302e861f98fcfb",
+        "test_path": "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-013-C-01 pending registration disables duplicate submission",
+        "reason": "The LoginGate UI holds a mocked registration response pending, verifies the real submit button becomes disabled, attempts a second tap, and observes exactly one remote request with no local owner or cached account before or after the denied response. This certifies client-side duplicate-submit serialization only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 71,
+        "end_line": 151,
         "execution": "NOT_RUN"
       }
     }
