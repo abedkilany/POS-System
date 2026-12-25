@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "59efd6c272bbd8430f330df85910e1badb8364c6",
+  "scope": "M01-W3 review of Dashboard cross-module projection evidence",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-079.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "selector": "AUD-T01C-W07-AUX079-CROSS dashboard margin agrees with posted accounting result",
+        "line": 1167
+      },
+      "source_reference": "lib/features/dashboard/dashboard_snapshot_service_methods_01.dart:581-610; lib/core/services/accounting_service_ledger_reports.dart:368-430; test/runtime_audit_w07_assets_reports_test.dart:79-123",
+      "verification_logic": "The witness posts a purchase and sale through AppStore, then calls DashboardSnapshotService.buildState and independently obtains AccountingService.incomeStatementReport for the same sale period. It asserts the Dashboard summary reports $20 sales and $12 profit and the accounting report independently reports $12 net profit. The Dashboard summary source uses the SQLite-backed LocalDatabaseService path when available. This establishes the sale-to-dashboard/accounting receiving projection for this fixture.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness is NOT_RUN and calls buildState directly; it does not claim an automatic startup or store-change trigger. Review only the cross-module outcome on the exercised route.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
