@@ -995,7 +995,7 @@
       "selector": "AUD-T01C-W12-AUX064-I-01 classification blocks a ledger valuation mismatch",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "The candidate establishes posted inventory value, lowers the authoritative batch unit cost so the independently computed physical valuation no longer matches GL, and invokes the classification migration. It expects the source-defined false result, directly reads a blocked marker value, and verifies the journal-entry count is unchanged, so the invalid valuation boundary does not create a balancing reclassification entry. Startup’s caller catches migration errors and leaves the app available for repair; execution remains NOT_RUN.",
+      "reason": "The candidate establishes posted inventory value, lowers the authoritative batch unit cost so the independently computed physical valuation no longer matches GL, and invokes the classification migration. It expects the source-defined false result, directly reads a blocked marker value, and verifies the journal-entry count is unchanged, so the invalid valuation boundary does not create a balancing reclassification entry. Startup\u2019s caller catches migration errors and leaves the app available for repair; execution remains NOT_RUN.",
       "source_references": [
         "lib/core/services/accounting_service_inventory_setup.dart:196-284",
         "lib/data/app_store_startup_migrations.dart:111-135",
@@ -1008,7 +1008,7 @@
       "selector": "AUD-T01C-M02-W3-INV009-CALCULATION positive batch adjustment values stock and journal at batch cost",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "The candidate seeds five units at a direct batch unit cost of 4, then applies a positive batch adjustment of 2. It independently checks the durable batch balance is 7, the new movement quantity and unit cost are 2 and 4, and the posted adjustment journal contains two lines whose debit and credit totals are each 8. The expected valuation is fixture-derived (2 × 4); execution remains NOT_RUN.",
+      "reason": "The candidate seeds five units at a direct batch unit cost of 4, then applies a positive batch adjustment of 2. It independently checks the durable batch balance is 7, the new movement quantity and unit cost are 2 and 4, and the posted adjustment journal contains two lines whose debit and credit totals are each 8. The expected valuation is fixture-derived (2 \u00d7 4); execution remains NOT_RUN.",
       "source_references": [
         "lib/data/app_store_inventory_count_reversal_batches.dart:366-510",
         "lib/core/services/accounting_service_inventory_mutations.dart:256-320",
