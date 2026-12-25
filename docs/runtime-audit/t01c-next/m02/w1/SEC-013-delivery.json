@@ -10,7 +10,7 @@
       "PARTIAL": 1,
       "MISSING": 6
     },
-    "evidence_added": "Adds an unexecuted LoginGate registration-flow candidate through a zone-scoped MockClient, alongside prior direct service and restart witnesses. It asserts normalized request, durable owner, recovered identity and no active session; all statuses remain unchanged/NOT_RUN because remote policy is mocked.",
+    "evidence_added": "Adds successful registration flow, denied registration side-effect checks and UI-level duplicate-submit serialization. Retry/failure axes remain blocked by missing request identity and distributed compensation; all execution is NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -82,7 +82,12 @@
       "requirement_id": "SEC-013.permissions",
       "axis": "permissions",
       "current_status": "MISSING",
-      "witness": null,
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-013-P-01 denied online registration does not provision a local owner",
+        "line_start": 155,
+        "line_end": 233
+      },
       "source_reference": [
         "lib/features/security/login_gate_page_methods_02.dart:154-234",
         "lib/core/services/account_auth_service.dart:395-413",
@@ -90,9 +95,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
+      "verification_logic": "A fresh no-owner store submits valid registration fields; the mocked 403 response is checked, identity/cache remain unchanged, and no local owner is provisioned.",
+      "proposed_status": "CANDIDATE_FOR_REVIEW",
+      "blocker": "Unexecuted worker candidate only; remote authorization policy is mocked.",
       "execution": "NOT_RUN"
     },
     {
@@ -121,7 +126,12 @@
       "requirement_id": "SEC-013.concurrency",
       "axis": "concurrency",
       "current_status": "MISSING",
-      "witness": null,
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-013-C-01 pending registration disables duplicate submission",
+        "line_start": 71,
+        "line_end": 153
+      },
       "source_reference": [
         "lib/features/security/login_gate_page_methods_02.dart:154-234",
         "lib/core/services/account_auth_service.dart:395-413",
@@ -129,9 +139,9 @@
         "lib/core/storage/sqlite/business_sqlite_store.dart:325-326",
         "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:195-221"
       ],
-      "verification_logic": "No selector-level assertion is linked for this axis in the current bundle. The existing registration happy-path witness does not establish this axis; execution remains NOT_RUN.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No scoped behavioral witness for this axis is present; preserve MISSING until a directly relevant witness is available.",
+      "verification_logic": "Holds the real registration POST pending, checks the LoginGate submit control is disabled, taps it again, and verifies one request and no local owner/cache before and after denial.",
+      "proposed_status": "CANDIDATE_FOR_REVIEW",
+      "blocker": "UI-level duplicate-submit serialization only; it does not establish remote idempotency. Independent review required; NOT_RUN.",
       "execution": "NOT_RUN"
     },
     {

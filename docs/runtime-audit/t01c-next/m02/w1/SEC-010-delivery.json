@@ -10,7 +10,7 @@
       "PARTIAL": 1,
       "MISSING": 5
     },
-    "evidence_added": "Adds an unexecuted LoginGate support-reset flow candidate through a mocked HTTP client; it asserts the normalized request, local owner password change and durable SQLite owner hash. Status remains PARTIAL/NOT_RUN because the remote policy is mocked.",
+    "evidence_added": "Adds a successful UI/local durable reset candidate, restricted-reset denial with credential preservation, and pending-request duplicate-submit serialization. Retry and remote/local failure atomicity remain open; all execution is NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -44,21 +44,34 @@
       "verification_logic": "The candidate drives the LoginGate forgot-password dialog, supplies login/code/new-password fields, and uses a zone-scoped MockClient for the remote confirmation. It asserts the normalized remote request, prior-password rejection/new-password success, and durable local owner hash agreement. Test execution is NOT_RUN; remote policy and cache transitions remain mocked.",
       "proposed_status": "PARTIAL_RETAIN",
       "blocker": "Keep PARTIAL: the UI and local durable success path are now covered by an unexecuted candidate, but the remote reset policy, real control-plane behavior and cache transitions remain mocked; independent Architect review is required.",
-      "execution": "NOT_RUN"
+      "execution": "NOT_RUN",
+      "supplemental_witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_ui_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-010-N-01 accepted support reset updates the local owner",
+        "line_start": 20,
+        "line_end": 92,
+        "verification_logic": "Drives the LoginGate reset dialog through a mocked 200 confirmation, checks normalized request, old/new local authentication and durable owner hash.",
+        "execution": "NOT_RUN"
+      }
     },
     {
       "requirement_id": "SEC-010.permissions",
       "axis": "permissions",
       "current_status": "MISSING",
-      "witness": null,
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-010-P-01 rejected support reset code preserves local credential",
+        "line_start": 103,
+        "line_end": 171
+      },
       "source_reference": [
         "lib/features/security/login_gate_page_methods_02.dart:121-138",
         "lib/core/services/account_auth_service.dart:456-470",
         "lib/data/app_store_identity_users_authentication.dart:332-351"
       ],
-      "verification_logic": "No exact scoped assertion is currently linked for this axis; execution evidence is unavailable and must remain NOT_RUN.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact scoped witness for this axis in the selected evidence.",
+      "verification_logic": "A rejected 403 reset code is driven through the actual LoginGate dialog; the exact POST is checked and the previous local credential remains valid while the proposed credential is rejected.",
+      "proposed_status": "CANDIDATE_FOR_REVIEW",
+      "blocker": "Unexecuted worker candidate only; remote authorization policy is mocked. Keep NOT_RUN pending independent semantic review.",
       "execution": "NOT_RUN"
     },
     {
@@ -80,15 +93,20 @@
       "requirement_id": "SEC-010.concurrency",
       "axis": "concurrency",
       "current_status": "MISSING",
-      "witness": null,
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-010-C-01 pending support reset disables duplicate submission",
+        "line_start": 21,
+        "line_end": 101
+      },
       "source_reference": [
         "lib/features/security/login_gate_page_methods_02.dart:121-138",
         "lib/core/services/account_auth_service.dart:456-470",
         "lib/data/app_store_identity_users_authentication.dart:332-351"
       ],
-      "verification_logic": "No exact scoped assertion is currently linked for this axis; execution evidence is unavailable and must remain NOT_RUN.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No exact scoped witness for this axis in the selected evidence.",
+      "verification_logic": "Holds the password-reset POST pending. The dialog submit control has already popped the dialog before HTTP begins; the test verifies the dialog is absent and the LoginGate forgot-password entry is disabled, then checks a second attempt causes no second POST.",
+      "proposed_status": "CANDIDATE_FOR_REVIEW",
+      "blocker": "This demonstrates UI-level duplicate-submit serialization only. No remote replay/concurrency contract is asserted; NOT_RUN requires independent review.",
       "execution": "NOT_RUN"
     },
     {

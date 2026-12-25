@@ -5,11 +5,12 @@
   "base_lane_head": "4f5f54c0eeb8c620c5b60960d93358f6cd1c40a7",
   "bundle_summary": {
     "component": "Online store-owner identity recovery authorization and concurrency contract",
-    "bundle_size": 3,
+    "bundle_size": 4,
     "current_status_counts": {
-      "MISSING": 3
+      "MISSING": 3,
+      "PARTIAL": 1
     },
-    "evidence_update": "Adds unexecuted local replay and overlapping recovery candidates: stable-result replay checks one owner row; concurrency starts two recover calls together and checks local/durable owner cardinality. Both remain MISSING/NOT_RUN pending review and execution.",
+    "evidence_update": "Adds a restricted-actor recovery permission candidate and a persistence-failure split candidate. Local replay now captures owner/profile/identity/sync effects and intentionally remains open because replay rehashes and rewrites timestamps; remote semantics are still unspecified.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -27,20 +28,19 @@
       "axis": "permissions",
       "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart",
-        "selector": "M02-W1 online registration result provisions a local owner without session",
-        "line": 16,
-        "line_start": 16,
-        "line_end": 89
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-011-P-01 backup reader cannot recover store identity",
+        "line_start": 173,
+        "line_end": 228
       },
       "source_reference": [
         "lib/data/app_store_access_auth.dart:298-413",
         "lib/features/security/login_gate_page_methods_01.dart:95-296",
         "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart:16-89"
       ],
-      "verification_logic": "The linked test has one registration result and one direct recovery call with activateUser=false; it asserts successful local owner provisioning, not a denied actor. The recovery method\u2019s shown path validates identity/platform and mutates local state but no actor denial assertion is linked. No test drives the user-facing recovery action as both authorized and restricted actors.",
-      "proposed_status": "MISSING_RETAIN",
-      "blocker": "No role/action-gate witness for the recovery operation. Keep MISSING until the owner-defined actor boundary is exercised and side effects on denial are independently checked.",
+      "verification_logic": "The linked test has one registration result and one direct recovery call with activateUser=false; it asserts successful local owner provisioning, not a denied actor. The recovery method’s shown path validates identity/platform and mutates local state but no actor denial assertion is linked. No test drives the user-facing recovery action as both authorized and restricted actors.",
+      "proposed_status": "CANDIDATE_FOR_REVIEW",
+      "blocker": "Worker candidate and NOT_RUN; review the restricted backupExport-only actor and disabled recovery action.",
       "execution": "NOT_RUN"
     },
     {
@@ -48,18 +48,18 @@
       "axis": "retry_idempotency",
       "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_t01c_m02_w1_registration_retry_idempotency_test.dart",
-        "selector": "AUD-T01C-M02-W1-SEC-013-RI-01 repeated registration result retains one local owner",
-        "line_start": 15,
-        "line_end": 91
+        "test_path": "test/runtime_audit_t01c_m02_w1_owner_recovery_retry_idempotency_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-011-R-03 replay keeps one owner but rewrites credential state",
+        "line_start": 12,
+        "line_end": 93
       },
       "source_reference": [
         "lib/data/app_store_access_auth.dart:298-413",
         "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart:63-89"
       ],
-      "verification_logic": "The candidate repeats local recoverOnlineStoreOwnerIdentity twice with the same stable mocked registration result and checks one in-memory and SQLite owner row with an unchanged owner ID. This provides local same-username cardinality evidence only; the mocked registration response is stable by construction and does not demonstrate remote replay semantics.",
+      "verification_logic": "Repeats the same local owner recovery intent, then captures durable user ID/hash, profile JSON, identity timestamp, in-memory sync-event count and pending queue count. The candidate checks one owner persists but password hash and timestamps are rewritten. It does not prove remote control-plane replay semantics.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "Worker candidate only and NOT_RUN. Keep MISSING pending owner-approved request identity/replay semantics and independent evidence for remote and local outcomes; a stable mock response does not prove an idempotent remote operation.",
+      "blocker": "No idempotency identity/guard exists; repeated calls rewrite salted credentials and timestamps. Remote recovery replay contract is unspecified. Keep MISSING / NOT_RUN.",
       "execution": "NOT_RUN"
     },
     {
@@ -76,9 +76,28 @@
         "lib/data/app_store_access_auth.dart:378-413",
         "test/runtime_audit_t01c_m02_w1_online_registration_provision_test.dart:63-89"
       ],
-      "verification_logic": "The candidate starts two recoverOnlineStoreOwnerIdentity calls together with the same store/branch/username and inactive-session option. It checks the resulting identity, active-session state, in-memory owner count and independent SQLite owner count/ID. It is unexecuted and does not establish remote registration concurrency or outcomes.",
+      "verification_logic": "Existing candidate overlaps two local recoverOnlineStoreOwnerIdentity calls with identical arguments and checks one in-memory/durable owner and stable ID. It does not establish remote recovery concurrency or queue/profile semantics; NOT_RUN.",
       "proposed_status": "MISSING_RETAIN",
       "blocker": "Worker candidate only and NOT_RUN. Keep MISSING pending independent review and execution evidence for overlapping calls, including durable identity and synchronization effects; no remote concurrency contract is established.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-011.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_owner_recovery_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-011-FA-01 owner persistence failure leaves recovered identity without durable owner",
+        "line_start": 13,
+        "line_end": 89
+      },
+      "source_reference": [
+        "lib/data/app_store_access_auth.dart:336-411",
+        "lib/core/storage/sqlite/business_sqlite_store_impl.dart:160-175"
+      ],
+      "verification_logic": "Aborts app_users insertion during recovery. The candidate compares in-memory/durable identity, profile, owner and sync queue/event counts; it captures partial mutation rather than atomic rollback.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "The helper persists app_identity_v1 before owner persistence and changes the profile in memory before app_users insertion; this failure leaves divergent state. No transaction or approved compensation is present.",
       "execution": "NOT_RUN"
     }
   ]
