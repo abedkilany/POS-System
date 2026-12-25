@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/shortcuts/app_shortcuts.dart';
 import 'package:ventio/core/services/barcode_feedback_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/store_profile.dart';
 
@@ -208,6 +210,60 @@ void main() {
       expect(restored.soundEnabled, isFalse);
       expect(restored.vibrationEnabled, isTrue);
       expect(restored.volume, 0.37);
+    });
+
+    test('AUD-T01C-M02-W3-SET-018-CANDIDATE mid-write abort exposes partial settings', () async {
+      const baseline = BarcodeFeedbackSettings(
+        soundEnabled: true,
+        vibrationEnabled: true,
+        volume: 0.25,
+      );
+      await BarcodeFeedbackService.saveSettings(baseline);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w3_reject_barcode_vibration_write
+        BEFORE INSERT ON settings
+        WHEN NEW.key = 'barcode_feedback_vibration_enabled_v1'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W3 barcode feedback settings failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          BarcodeFeedbackService.saveSettings(
+            const BarcodeFeedbackSettings(
+              soundEnabled: false,
+              vibrationEnabled: false,
+              volume: 0.73,
+            ),
+          ),
+          throwsA(anything),
+        );
+
+        final persisted = await database.customSelect('''
+          SELECT key, value FROM settings
+          WHERE key IN (
+            'barcode_feedback_sound_enabled_v1',
+            'barcode_feedback_vibration_enabled_v1',
+            'barcode_feedback_volume_v1'
+          )
+        ''').get();
+        final values = <String, String>{
+          for (final row in persisted)
+            row.data['key'].toString(): row.data['value'].toString(),
+        };
+        expect(values['barcode_feedback_sound_enabled_v1'], 'false');
+        expect(values['barcode_feedback_vibration_enabled_v1'], 'true');
+        expect(values['barcode_feedback_volume_v1'], '0.25');
+        final loaded = BarcodeFeedbackService.loadSettings();
+        expect(loaded.soundEnabled, isFalse);
+        expect(loaded.vibrationEnabled, isTrue);
+        expect(loaded.volume, 0.25);
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS w3_reject_barcode_vibration_write',
+        );
+      }
     });
 
     test(
