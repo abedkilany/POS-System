@@ -647,6 +647,12 @@
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "injected store-profile persistence failure leaves cache ahead of durable profile",
       "reason": "The corrected failure witness checks attempted defaultSaleInvoiceCurrency=LBP in cache/event/pending payloads while durable profile rows remain at preimages and reload returns to the old profile. Split-failure evidence only; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-001.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-001-C-01 overlapping initial admin setup has one durable winner",
+      "reason": "Starts two first-admin setup calls against the same empty store and asserts one winner, one durable admin row, cache-to-durable agreement, and Host identity. This is an unrun candidate for the concurrent bootstrap invariant; independent review is pending and execution remains NOT_RUN."
     }
   ]
 }
