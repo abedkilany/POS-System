@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-009.permissions",
+      "manager": "M03",
+      "manager_head": "c64420691bfa90beab656769956b6ea97363d322",
+      "witness_revision": "c64420691bfa90beab656769956b6ea97363d322",
+      "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
+      "line": 133,
+      "end_line": 166,
+      "selector": "M03 database route denies a session without database grants",
+      "reason": "Applies a session with no database grants, independently confirms both databaseView and canManageDatabase are false, opens the actual DatabasePage, and asserts the access-denied message plus absence of table actions and SQL export. The source route gate requires either databaseView or canManageDatabase before rendering the database tools. This directly covers the restricted-principal route boundary for SYS-009; it does not claim SQL write or child-operation behavior. Execution remains NOT_RUN."
+    }
+  ]
+}
