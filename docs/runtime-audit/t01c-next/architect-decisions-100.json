@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "QUO-002.reversal",
+      "manager": "M01",
+      "manager_head": "428d01962296a5bd2fe1f39390cdcbcb66cd7d8e",
+      "witness_revision": "428d01962296a5bd2fe1f39390cdcbcb66cd7d8e",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quotation_sqlite_test.dart",
+      "line": 96,
+      "end_line": 162,
+      "selector": "cancelling a quotation-converted sale retains its quote link and reverses effects",
+      "reason": "The witness creates a quotation, converts it through the AppStore owner into a credit sale, then cancels that sale. It checks the durable quotation-to-sale link and Converted state, the persisted Cancelled sale state, stock restoration from 1 to 3, and a two-entry sale journal family with the original reversed and its linked compensating entry posted. This covers the conversion reversal lifecycle and durable effects. Execution remains NOT_RUN."
+    }
+  ]
+}
