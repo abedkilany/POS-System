@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "reviewed_worker_head": "dff74c315d722b55e85fd8b259b62fed41353e4f",
+  "requirement": "INV-009.failure_atomicity",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory_count_reversal_batches.dart:366-416",
+    "lib/data/app_store_inventory_count_reversal_batches.dart:441-545",
+    "test/runtime_audit_w11_stock_expiry_test.dart:1122-1235"
+  ],
+  "review": "adjustExpiryBatchStock opens a SQLite transaction before ensuring cutover, changing unified batch stock, posting the required journal, recording stock movement rows, and checking the batch balance. After the transaction returns, it mirrors movement/cache state and records the stock_movement SyncChange. The existing W11 race candidate runs two successful-intent expiry disposals against five units, observes one winner/one insufficient-stock failure, one movement, one sync event, final stock one, and restart persistence. It tests a domain rejection under overlap, not an injected write/commit failure. It does not establish rollback of batch quantity, journal rows, movement rows, compatibility cache, or sync intent after a persistence failure. Keep PARTIAL/NOT_RUN; a trigger-abort candidate should compare those exact pre/post durable and in-memory effects.",
+  "scope_note": "No test was executed."
+}
