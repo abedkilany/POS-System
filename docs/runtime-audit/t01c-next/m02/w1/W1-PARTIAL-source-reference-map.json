@@ -1,0 +1,83 @@
+{
+  "worker": "M02-W1",
+  "checkpoint": "70338d274ab94f7cc81991b44747df4ef0096006",
+  "scope": "Exact source references for W1-owned PARTIAL rows with blank technical_references in M02-remaining.csv. Findings are for architect reconciliation only; the central CSV was not edited.",
+  "rows": {
+    "SEC-011.failure_atomicity": {
+      "references": [
+        "lib/data/app_store_access_auth.dart:336-370",
+        "lib/data/app_store_access_auth.dart:372-411",
+        "lib/core/services/local_database_service_impl_03.dart:79-115"
+      ],
+      "reason": "Recovery assigns _appIdentity before the durable identity write, then updates profile and users only after that await. The failure candidate shows the pre-later-stage memory/durable split."
+    },
+    "PRD-015.retry_idempotency": {
+      "references": [
+        "lib/features/products/products_page_methods_01.dart:438-482",
+        "lib/features/products/products_page_methods_01.dart:638-650",
+        "lib/data/app_store_pricing_costing.dart:311-436",
+        "lib/data/app_store_pricing_costing.dart:438-475"
+      ],
+      "reason": "Bulk price adjustment derives a fresh batch ID, multiplies current price by the requested percentage, appends history, and commits the transaction. Replaying the same request compounds price and records another batch; no request identity contract distinguishes a retry from a second intentional adjustment."
+    },
+    "INV-012.retry_idempotency": {
+      "references": [
+        "lib/data/app_store_inventory.dart:16-64"
+      ],
+      "reason": "Each count session receives a time-derived ID/count number; the only duplicate guard rejects creation while another count is active. No request ID or replay result is exposed after a completed create."
+    },
+    "INV-012.concurrency": {
+      "references": [
+        "lib/data/app_store_inventory.dart:21-62"
+      ],
+      "reason": "The open-session check precedes awaited stock reads and the eventual add to _inventoryCounts; the source does not reserve a create slot before those awaits. A deterministic overlap witness needs a controlled synchronization point."
+    },
+    "AUX-063.invalid_boundary": {
+      "references": [
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-68",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:97-108",
+        "lib/data/app_store_startup_migrations.dart:73-105"
+      ],
+      "reason": "The close path validates store identity and blocks negative warehouse stock when negative stock is disabled, then the startup caller records blocked closure state on failure."
+    },
+    "AUX-063.failure_atomicity": {
+      "references": [
+        "lib/core/services/unified_batch_phase4_closure_service.dart:82-145",
+        "lib/data/app_store_startup_migrations.dart:78-105"
+      ],
+      "reason": "Cutover, assertions, costing lock, and closure metadata run in one SQLite transaction; the caller handles thrown closure errors by marking the service blocked. Failure injection/observed state remains unrun."
+    },
+    "AUX-063.sync": {
+      "references": [
+        "lib/core/services/unified_batch_phase4_closure_service.dart:116-139",
+        "lib/data/app_store_startup_migrations.dart:78-105"
+      ],
+      "reason": "The closure writes cutover and migration metadata locally, then the startup caller sets the costing method. The source does not define a normative sync representation or receiver/ACK for this startup cutover."
+    },
+    "AUX-072.normal": {
+      "references": [
+        "lib/core/services/local_database_service_impl_01.dart:203-214",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:172-194",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:197-217",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:226-255"
+      ],
+      "reason": "Native startup invokes the legacy stock backfill, checks the migration marker and schema column, then scans legacy products/movements before constructing authoritative inventory rows."
+    },
+    "AUX-072.physical_reads_writes": {
+      "references": [
+        "lib/core/repositories/inventory_reconciliation_repository.dart:180-217",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:237-333"
+      ],
+      "reason": "The backfill reads products.stock, stock_movements, and existing warehouse_inventory, then upserts authoritative warehouse inventory and records a backfill adjustment when balances differ."
+    },
+    "AUX-072.cross_module": {
+      "references": [
+        "lib/core/services/local_database_service_impl_01.dart:203-214",
+        "lib/core/repositories/inventory_reconciliation_repository.dart:265-333"
+      ],
+      "reason": "Startup schema retirement routes from the database migration into inventory reconciliation, which persists warehouse inventory and attributable backfill adjustment rows."
+    }
+  },
+  "execution": "NOT_RUN",
+  "application_code_changed": false
+}
