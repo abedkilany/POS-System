@@ -539,6 +539,12 @@
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-006-FA-01 failed user delete leaves cache ahead of SQLite",
       "reason": "After injected typed-row failure, the target raw app_users row remains active, durable delete-event and pending queue counts remain unchanged, while the AppStore user is removed and a delete SyncChange is staged in memory. This is scoped split-failure evidence, not passing atomicity; status remains MISSING/NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-024.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_quick_product_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-024-FA-01 quick-grid mirror failure leaves scalar stores split",
+      "reason": "The unrun public Products form candidate injects failure at the compatibility mirror after the settings scalar succeeds, then compares settings, local_key_values, and LocalDatabaseService mirror postimages. This is split-failure evidence, not passing atomicity; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
