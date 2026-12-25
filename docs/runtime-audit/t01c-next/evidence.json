@@ -46838,6 +46838,21 @@
       "line": 144,
       "end_line": 224,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "8042e224f31a4781c530ee36c902b305918bc125",
+      "requirement_id": "AUX-013.concurrency",
+      "witness_ref": "8042e224f31a4781c530ee36c902b305918bc125",
+      "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_concurrency_test.dart",
+      "selector": "M03 overlapping recovery checkpoint requests produce one artifact",
+      "reason": "Starts two concurrent verified recovery-checkpoint requests against the isolated Host fixture and temporary backup directory. It asserts one verified success and one already-running rejection, then independently checks exactly one nonempty backup artifact and one recovery_checkpoint_created audit row. This covers overlapping checkpoint creation only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 67,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -79879,6 +79894,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 144,
         "end_line": 224,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-013.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Starts two concurrent verified recovery-checkpoint requests against the isolated Host fixture and temporary backup directory. It asserts one verified success and one already-running rejection, then independently checks exactly one nonempty backup artifact and one recovery_checkpoint_created audit row. This covers overlapping checkpoint creation only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "8042e224f31a4781c530ee36c902b305918bc125",
+        "requirement_id": "AUX-013.concurrency",
+        "witness_ref": "8042e224f31a4781c530ee36c902b305918bc125",
+        "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_concurrency_test.dart",
+        "selector": "M03 overlapping recovery checkpoint requests produce one artifact",
+        "reason": "Starts two concurrent verified recovery-checkpoint requests against the isolated Host fixture and temporary backup directory. It asserts one verified success and one already-running rejection, then independently checks exactly one nonempty backup artifact and one recovery_checkpoint_created audit row. This covers overlapping checkpoint creation only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 67,
         "execution": "NOT_RUN"
       }
     }
