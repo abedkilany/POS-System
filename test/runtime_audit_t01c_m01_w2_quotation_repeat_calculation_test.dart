@@ -1,8 +1,10 @@
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/features/sales/quotations_page.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
 
@@ -44,6 +46,9 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(QuotationsPage)));
       final before = store.commerce.saleQuotations.length;
+      final sqlBefore = (await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS count FROM sale_quotations',
+      ).getSingle()).read<int>('count');
 
       await tester.tap(find.byTooltip(tr.text('new_quotation')).first);
       await tester.pumpAndSettle();
@@ -67,6 +72,10 @@ void main() {
       expect(find.text('2 x 10.00'), findsOneWidget);
       expect(find.text('${tr.text('total')}: 20.00 USD'), findsOneWidget);
       expect(store.commerce.saleQuotations.length, before);
+      final sqlAfter = (await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS count FROM sale_quotations',
+      ).getSingle()).read<int>('count');
+      expect(sqlAfter, sqlBefore);
     },
   );
 
