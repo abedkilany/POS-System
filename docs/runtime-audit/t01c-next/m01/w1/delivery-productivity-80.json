@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "c224ded9db9798d20ee5ef5adf4dd7bd22cff1b5",
+  "scope": "Current-ledger-filtered AUX-068 sales snapshot backfill success and SQLite readback",
+  "bundle_summary": {
+    "keys": 2,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-068.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "sales page data load backfills a missing posted sale snapshot",
+        "line": 22
+      },
+      "source_reference": "lib/features/sales/sales_page.dart:246; lib/data/app_store_domains_commerce.dart:76-77; lib/data/app_store_core_loading.dart:147-167; lib/data/app_store_startup_migrations.dart:518-553",
+      "verification_logic": "The test posts one credit sale, clears only its snapshot field to model a legacy row, then drives the same ensureSalesLoaded entry point used by SalesPage. It requires the loaded path to backfill a sale snapshot with the matching document, customer, item and totals, and verifies the sale's identity and business status remain consistent.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-068.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "sales page data load backfills a missing posted sale snapshot",
+        "line": 22
+      },
+      "source_reference": "lib/data/app_store_startup_migrations.dart:518-553",
+      "verification_logic": "Before the load, an independent SQLite SELECT confirms the posted_snapshot_json column is empty. Afterward, a second SQLite SELECT reads the exact sales row and decodes the persisted snapshot JSON, checking document/customer identifiers, product line quantities/prices and stored totals.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
