@@ -504,6 +504,20 @@
         "lib/data/app_store_identity_users_authentication.dart:273-297",
         "test/runtime_audit_w16_security_accounts_test.dart:125-180"
       ]
+    },
+    {
+      "requirement_id": "SET-018.failure_atomicity",
+      "test_path": "test/runtime_audit_settings_test.dart",
+      "selector": "AUD-T01C-M02-W3-SET-018-CANDIDATE mid-write abort exposes partial settings",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate injects an abort on the second preference key and reads all three settings directly from SQLite and through BarcodeFeedbackService. The implementation awaits three separate scalar writes without a transaction, so it is designed to expose a first-key persisted/second-and-third unchanged partial state. No run or acceptance claim is made.",
+      "source_references": [
+        "lib/core/services/barcode_feedback_service.dart:71-78",
+        "lib/core/services/local_database_service_impl_03.dart:108-119",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
+        "test/runtime_audit_settings_test.dart:215-267"
+      ]
     }
   ]
 }
