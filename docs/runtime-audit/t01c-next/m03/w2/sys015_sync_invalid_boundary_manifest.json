@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-015-sync-now-invalid-boundary-01",
+  "worker": "M03-W2",
+  "source_architect_head": "df3ed0a",
+  "execution": "NOT_RUN",
+  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "requirements": [
+    {
+      "requirement_id": "SYS-015.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_sync_invalid_boundary_test.dart",
+        "selector": "M03 Sync now reports a rejected Host pull without advancing",
+        "line": 17
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_operations.dart#L5-L54; lib/core/services/lan_sync_service_io_methods_04.dart#L74-L96",
+      "verification_logic": "The real Sync now UI reaches a fixture LAN Host that returns HTTP 503 for the exact /changes/pull request. The visible failure contains the status code and never reports sync completion. With no pending local changes, the test verifies the previously persisted pull cursor remains unchanged. Source returns a failed result before response decoding or cursor update on non-200 status.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "df3ed0a",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-015.invalid_boundary",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_sync_invalid_boundary_test.dart",
+    "selector": "M03 Sync now reports a rejected Host pull without advancing",
+    "test_line": 17,
+    "assertions": [
+      66,
+      73,
+      74,
+      75,
+      76
+    ],
+    "source_reference": "lib/features/settings/settings_page_sync_operations.dart#L5-L54; lib/core/services/lan_sync_service_io_methods_04.dart#L74-L96",
+    "rationale": "The test drives the exact Sync now route against an isolated local Host that answers the pull request with HTTP 503. It checks that the exact pull path was reached, the visible status retains 503, completion is absent, and the configured cursor is unchanged. The source handles non-200 before decoding the body or updating pull state. No pending changes are present, so no push side effects are implied.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-015.failure_atomicity",
+      "reason": "A failed pull before state application does not prove atomicity for failures during push, apply, acknowledgement, or queue persistence."
+    }
+  ]
+}
