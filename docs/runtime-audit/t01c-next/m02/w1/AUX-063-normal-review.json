@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "AUX-063.normal",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/unified_batch_phase4_closure_service.dart:46-145",
+    "test/unified_batch_phase4_test.dart:64-135"
+  ],
+  "candidate_review": "The test seeds one persisted tracked product and warehouse balance 7, closes through UnifiedBatchPhase4ClosureService, closes again, then checks one cutover, batch balance 7, costing method/history, stable closure timestamp, and unchanged local sync counts. These are specific successful-path and replay observations through the owning closure service.",
+  "technical_limit": "The fixture invokes the service directly using an in-memory database. It does not exercise the native AppStore startup caller, startup gating, or the complete production lifecycle around closure.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN pending execution and architect review. The candidate is behaviorally specific for direct service close/replay but cannot certify the production startup route.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
