@@ -1593,16 +1593,14 @@
       ]
     },
     {
-      "requirement_id": "PRD-019.calculation",
-      "status": "PARTIAL_RETAIN",
+      "requirement_id": "BAR-004.concurrency",
+      "status": "MISSING_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "Independent review confirms two direct SQLite cost layers: 4 units at 7 and 2 units at 13. The fixture independently derives carrying value 54, quantity 6, and weighted unit cost 9; the product reference cost is 13, so the owner snapshot's asserted 9 distinguishes weighted aggregation from either source cost. The exact owner method is exercised. The indexed Products editor route is not pumped, and the same snapshot method also computes latest purchase cost, which this fixture does not seed/assert. Retain PARTIAL / NOT_RUN for those remaining scope boundaries.",
+      "reason": "Independent source review confirms both the product-editor draft generator and the barcode-page batch generator derive a code from DateTime.now().microsecondsSinceEpoch and compare it against the current product-barcode snapshot. Neither reserves a generated code while a draft remains open, and no injectable clock or reservation boundary is exposed to force equal candidates deterministically. This supports the concurrency applicability/race window, but no equal-code overlap or collision outcome is observed. Keep MISSING / NOT_RUN pending an approved deterministic seam or supported duplicate-candidate input.",
       "source_references": [
-        "lib/data/app_store_pricing_costing_policy.dart:52-83",
-        "lib/data/app_store_pricing_costing_policy.dart:146-160",
-        "lib/features/products/products_page_components_02.dart:353-385",
-        "test/runtime_audit_product_catalog_test.dart:248-342",
-        "docs/runtime-audit/t01c-next/m02/w2/continuation-137.md"
+        "lib/features/products/products_page_methods_03.dart:85-105",
+        "lib/features/barcode/barcode_labels_page.dart:120-135",
+        "docs/runtime-audit/t01c-next/m02/w1/BAR-003-AUX-063-delivery.json"
       ]
     }
   ],
