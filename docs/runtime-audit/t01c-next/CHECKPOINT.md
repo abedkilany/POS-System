@@ -537,3 +537,10 @@ Current counts remain M02 436 accepted / 208 open (141 partial, 49 missing, 18 b
 W1 strengthened `INV-001.failure_atomicity` and `INV-011.failure_atomicity` with direct `pending_sync_changes` reads after injected write failures. Both remain PARTIAL/NOT_RUN because the candidates show failure-split state, not a supported atomicity/recovery outcome. W2 documented `SET-015.retry_idempotency`: repeated identical negative-cash profile updates append two durable update events, so it remains MISSING/NOT_RUN with no replay identity. These worker commits are local, not pushed, while GitHub credentials remain invalid.
 
 Counts remain M02 436 accepted / 208 open and repository 2,231 accepted / 1,197 open. Local worker heads: W1 `fad9ed00ff27b752205b8b4b99f613bd434e66b8`, W2 `b461f0b2e5092b4e781df94b925cd6e5b241e625`, W3 `d944c6802977501620b7ff19cf3664c2db1fbcec`. Architect local HEAD: `2c185fc`; last confirmed remote HEAD remains `f0bc9eb`.
+
+
+## M02 continuation — 2026-12-25 18:49 UTC
+
+W2 mapped `SET-014.failure_atomicity`: the existing rejected profile save changes the cached negative-stock setting while durable profile JSON stays unchanged; sync postimage is not independently read, so it remains MISSING/NOT_RUN. W1 strengthened `INV-012.concurrency` with direct SQLite checks for both concurrent session rows, exact notes and open status; it remains PARTIAL/NOT_RUN and makes no UI serialization claim.
+
+Counts remain M02 436 accepted / 208 open; repository 2,231 accepted / 1,197 open. Local worker heads: W1 `85af207aabdfffea526c427b0736f638cd6d741a`, W2 `109314521e88222538f687c4c92b3d80d0f2a469`, W3 `d944c6802977501620b7ff19cf3664c2db1fbcec`. Architect local HEAD is `ba5967d`; last confirmed published architect HEAD remains `f0bc9eb`. GitHub credential failure persists, so no push was attempted.
