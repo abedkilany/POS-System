@@ -74,6 +74,21 @@ void main() {
         ),
         isTrue,
       );
+      final changeId = deltas.last.id;
+      final durableQueue = await SqliteMigrationManager.database!.customSelect(
+        'SELECT change_id, status FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(changeId)],
+      ).get();
+      expect(durableQueue, hasLength(1));
+      expect(durableQueue.single.read<String>('change_id'), changeId);
+      expect(durableQueue.single.read<String>('status'), 'pending');
+      final cursor = await SqliteMigrationManager.database!.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('phase8_accounting_sync_cursor_v1'),
+        ],
+      ).getSingle();
+      expect(DateTime.tryParse(cursor.read<String>('value')), isNotNull);
     },
   );
 }

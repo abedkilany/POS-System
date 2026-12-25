@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "f2d49c9c",
+  "scope": "AUX-029 overlapping accounting sync recovery",
+  "reconciled_acceptances": [
+    {
+      "requirement_id": "PUR-012.reversal",
+      "architect_disposition": "ACCEPTED_NOT_RUN",
+      "source_delivery": "delivery-resume-14.json"
+    }
+  ],
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_accounting_sync_recovery_concurrency_test.dart",
+        "selector": "AUX-029.concurrency overlapping startup recovery captures one accounting delta"
+      },
+      "proposed_status": "REVIEW_CANDIDATE",
+      "verification_logic": "Overlap four calls to the owning startup recovery operation after seeding one durable accounting mutation. Assert one in-memory and serialized accounting delta, the payload's exact account identity, one durable pending queue row keyed to that delta ID, and a persisted recovery cursor.",
+      "blocker": "No static blocker found for this candidate. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
