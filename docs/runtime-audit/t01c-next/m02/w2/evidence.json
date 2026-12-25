@@ -377,6 +377,12 @@
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "Fresh AppStore and transfer page discard the unsubmitted draft after restart",
       "reason": "The widget candidate adds and edits an unsubmitted line, shuts down/disposes the old AppStore, initializes a fresh AppStore and reopens the transfer page. It directly observes no draft delete control, zero cart count/total, zero durable transfer orders and unchanged source stock of five. This verifies the expected discard boundary for an ephemeral draft; it does not claim restart persistence for a posted transfer. Remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "INV-022.normal",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "Authorized transfer history UI displays persisted order number and warehouse endpoints",
+      "reason": "After creating a transfer order and directly checking its durable identity and item payload, the test opens the authorized WarehouseTransferPage and expands Recent transfer orders. It asserts the exact order number and source/destination warehouse names are displayed. This is the normal inventory history route result; candidate remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
