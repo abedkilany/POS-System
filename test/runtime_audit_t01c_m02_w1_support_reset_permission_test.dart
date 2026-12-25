@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -16,6 +17,87 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets(
+    'AUD-T01C-M02-W1-SEC-010-C-01 pending support reset disables duplicate submission',
+    (tester) async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.security.logout();
+      final responseGate = Completer<void>();
+      final requestStarted = Completer<void>();
+      var requestCount = 0;
+      final client = MockClient((request) async {
+        requestCount += 1;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/auth/password-reset');
+        if (!requestStarted.isCompleted) requestStarted.complete();
+        await responseGate.future;
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': false,
+            'message': 'Reset code is invalid or expired.',
+          }),
+          403,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      addTearDown(client.close);
+      await const VpsControlPlaneSettings(
+        enabled: true,
+        apiBaseUrl: 'https://w1-reset-overlap.invalid',
+      ).save();
+
+      await http.runWithClient(() async {
+        await tester.pumpWidget(MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          home: LoginGatePage(
+            store: store,
+            child: const SizedBox.shrink(),
+            onLocaleChanged: (_) {},
+          ),
+        ));
+        await tester.pumpAndSettle();
+        final tr = AppLocalizations.of(tester.element(find.byType(LoginGatePage)));
+        await tester.tap(find.text(tr.text('forgot_password')));
+        await tester.pumpAndSettle();
+
+        final dialog = find.byType(AlertDialog);
+        final fields = find.descendant(of: dialog, matching: find.byType(TextField));
+        await tester.enterText(fields.at(0), 'owner@phase5-store');
+        await tester.enterText(fields.at(1), 'concurrent-reset-code');
+        await tester.enterText(fields.at(2), 'NewSupportPass123');
+        await tester.enterText(fields.at(3), 'NewSupportPass123');
+        await tester.tap(find.descendant(
+          of: dialog,
+          matching: find.widgetWithText(
+            FilledButton,
+            tr.text('password_reset_submit'),
+          ),
+        ));
+        await tester.pump();
+        await requestStarted.future;
+
+        final forgotPassword = find.text(tr.text('forgot_password'));
+        expect(tester.widget<TextButton>(forgotPassword).onPressed, isNull);
+        await tester.tap(forgotPassword);
+        await tester.pump();
+        expect(requestCount, 1);
+
+        responseGate.complete();
+        await tester.pumpAndSettle();
+        expect(requestCount, 1);
+        expect(await store.security.login('owner', 'OwnerPass123'), isTrue);
+        expect(await store.security.login('owner', 'NewSupportPass123'), isFalse);
+      }, () => client);
+    },
+  );
 
   testWidgets(
     'AUD-T01C-M02-W1-SEC-010-P-01 rejected support reset code preserves local credential',
