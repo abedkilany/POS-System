@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-005.normal",
+      "manager": "M02",
+      "manager_head": "50a959e82ad40fd1bf25881de38631ebead74fb2",
+      "witness_revision": "50a959e82ad40fd1bf25881de38631ebead74fb2",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "line": 12,
+      "end_line": 56,
+      "selector": "AUD-T01C-M02-W3-PRD-005-N-01 category rename persists and updates linked product",
+      "reason": "The witness creates a catalog category and linked product through the AppStore owner, renames the category in both locales, and checks the updated in-memory category and propagated product category. It independently reads catalog_categories and products rows to confirm both durable values match the rename. This covers the normal category-edit and linked-product propagation path. Execution remains NOT_RUN."
+    }
+  ]
+}
