@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/localization/localized_domain_exception.dart';
 import 'package:ventio/core/services/purchase_pdf_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -477,6 +478,42 @@ void main() {
     );
     expect(persistedSubtotal, 12);
     expect(saved.subtotal, persistedSubtotal);
+  });
+
+  test('purchase creation rejects a zero-quantity line without writes',
+      () async {
+    final store = await _readyStore();
+    await store.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+
+    await expectLater(
+      store.commerce.createPurchase(
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: _productId,
+            productName: 'W02 fixture product',
+            quantity: 0,
+            unitCost: 6,
+          ),
+        ],
+        receiveNow: true,
+        paymentStatus: 'paid',
+        paymentMethod: 'Cash',
+      ),
+      throwsA(isA<ArgumentError>()),
+    );
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
   });
 
   // AUD-T01C-W02-041 through AUD-T01C-W02-043, AUD-T01C-W02-112,
@@ -2355,6 +2392,48 @@ void main() {
   });
 
   // AUD-T01C-W02-046 through AUD-T01C-W02-048.
+  test('purchase return rejects quantity beyond source without writes',
+      () async {
+    final store = await _readyStore();
+    final source = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+
+    await expectLater(
+      store.commerce.createPurchaseReturn(
+        sourcePurchaseId: source.id,
+        items: <PurchaseItem>[
+          PurchaseItem(
+            sourceLineId: source.items.single.lineId,
+            productId: _productId,
+            productName: 'W02 fixture product',
+            quantity: 3,
+            unitCost: 6,
+          ),
+        ],
+        reason: 'W02 over-source return boundary',
+      ),
+      throwsA(isA<LocalizedDomainException>()),
+    );
+    expect(await _rowCount('purchases', "document_type = 'purchase_return'", const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    final sourceOnDisk = await store.commerce.reloadPurchaseFromSqlite(source.id);
+    expect(sourceOnDisk!.status, 'Received');
+    expect(sourceOnDisk.items.single.quantity, 2);
+  });
+
   test('full purchase return reverses payable, stock, and replay once',
       () async {
     final store = await _readyStore();
@@ -2513,6 +2592,68 @@ void main() {
     ).get();
     expect(returnEvents.map((event) => event.read<String>('operation')),
         contains('create_return'));
+  });
+
+  test('concurrent partial returns cannot exceed source invoice quantity',
+      () async {
+    final store = await _readyStore();
+    final source = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: const <PurchaseItem>[
+        PurchaseItem(
+          productId: _productId,
+          productName: 'W02 fixture product',
+          quantity: 5,
+          unitCost: 6,
+        ),
+      ],
+      receiveNow: true,
+      paymentStatus: 'credit',
+      paymentMethod: 'Credit',
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    Future<bool> returnThreeUnits() async {
+      try {
+        await store.commerce.createPurchaseReturn(
+          sourcePurchaseId: source.id,
+          items: <PurchaseItem>[
+            PurchaseItem(
+              sourceLineId: source.items.single.lineId,
+              productId: _productId,
+              productName: 'W02 fixture product',
+              quantity: 3,
+              unitCost: 6,
+            ),
+          ],
+          reason: 'W02 concurrent partial return',
+        );
+        return true;
+      } on LocalizedDomainException {
+        return false;
+      }
+    }
+
+    final outcomes = await Future.wait<bool>(<Future<bool>>[
+      returnThreeUnits(),
+      returnThreeUnits(),
+    ]);
+    expect(outcomes.where((accepted) => accepted), hasLength(1));
+    expect(outcomes.where((accepted) => !accepted), hasLength(1));
+    expect(
+      await _rowCount('purchases', "document_type = 'purchase_return'", const []),
+      1,
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 2);
+    final sourceOnDisk = await store.commerce.reloadPurchaseFromSqlite(source.id);
+    expect(sourceOnDisk!.status, 'Received');
+    expect(sourceOnDisk.items.single.quantity, 5);
   });
 
   // AUD-T01C-W02-019, AUD-T01C-W02-020, AUD-T01C-W02-022,

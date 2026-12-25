@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-007.concurrency",
+      "manager": "M01",
+      "manager_head": "ec98383af8582cf061e15c5ab7128cc943b4a586",
+      "witness_revision": "ec98383af8582cf061e15c5ab7128cc943b4a586",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 2597,
+      "end_line": 2655,
+      "selector": "concurrent partial returns cannot exceed source invoice quantity",
+      "reason": "Two return requests run concurrently against a received five-unit source line, each requesting three units. The test asserts one accepts and one is rejected, exactly one return document persists, inventory decreases only by three units, and the original invoice remains received with its five-unit source line. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-068.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "a59d40c6c2c3123f7bbba2e2f8f2a1362999e74d",
+      "witness_revision": "a59d40c6c2c3123f7bbba2e2f8f2a1362999e74d",
+      "test_path": "test/runtime_audit_t01c_m01_w1_snapshot_corrupt_boundary_test.dart",
+      "line": 76,
+      "end_line": 132,
+      "selector": "AUX-068.invalid_boundary malformed nonempty purchase snapshot is preserved and not backfilled",
+      "reason": "The test stores malformed nonempty snapshot JSON on a received purchase, loads purchases through a fresh AppStore, and independently verifies SQLite still contains the exact malformed value while the loaded model has no decoded snapshot. The same file covers the corresponding sale boundary. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

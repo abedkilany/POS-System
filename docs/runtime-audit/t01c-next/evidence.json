@@ -49403,6 +49403,96 @@
       "line": 104,
       "end_line": 160,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "193285575f7064d39ee4419fd851317212002a3b",
+      "requirement_id": "PUR-004.invalid_boundary",
+      "witness_ref": "193285575f7064d39ee4419fd851317212002a3b",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase creation rejects a zero-quantity line without writes",
+      "reason": "The purchase creation operation receives a zero-quantity item with receive-now enabled and rejects it with the domain validation error. Independent SQLite reads show no purchase or item rows, and the fixture product inventory remains unchanged. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 482,
+      "end_line": 520,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "f64212284c4c503b15f55cf125b975e1bd245018",
+      "requirement_id": "AUX-079.failure_atomicity",
+      "witness_ref": "f64212284c4c503b15f55cf125b975e1bd245018",
+      "test_path": "test/runtime_audit_t01c_m01_w3_dashboard_snapshot_test.dart",
+      "selector": "failed dashboard cache refresh preserves the prior snapshot and sales",
+      "reason": "After the cache contains a baseline snapshot and a second sale is durably posted, a test-only SQLite trigger rejects replacement of the cache row. The witness expects the refresh failure and independently verifies both sale rows remain durable while the previous cache value remains unchanged. This scopes failure atomicity to the cache write and makes no claim that the preceding sale is rolled back. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 67,
+      "end_line": 160,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0c8609cfb3e07547dd79ec73937c17e0fc03328d",
+      "requirement_id": "AUX-068.permissions",
+      "witness_ref": "0c8609cfb3e07547dd79ec73937c17e0fc03328d",
+      "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+      "selector": "AUX-068.permissions read-only sales access permits load-time snapshot backfill",
+      "reason": "A salesView-only actor without salesCreate can open SalesPage and trigger its load-time posted-document snapshot backfill. An independent SQLite read confirms the exact sale ID, legacyBackfill marker, and fixture-derived total were persisted; the paired denied-viewer case remains in the same witness file. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 893,
+      "end_line": 984,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "b462c997763f5e3e0b1aa6235938579202859671",
+      "requirement_id": "PUR-007.invalid_boundary",
+      "witness_ref": "b462c997763f5e3e0b1aa6235938579202859671",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase return rejects quantity beyond source without writes",
+      "reason": "The actual purchase return operation attempts to return three units against the received two-unit source line and rejects the over-source amount. Independent reads show no return purchase row, the original invoice remains received with its two units, and inventory remains at two. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 2395,
+      "end_line": 2440,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "a59d40c6c2c3123f7bbba2e2f8f2a1362999e74d",
+      "requirement_id": "AUX-068.invalid_boundary",
+      "witness_ref": "a59d40c6c2c3123f7bbba2e2f8f2a1362999e74d",
+      "test_path": "test/runtime_audit_t01c_m01_w1_snapshot_corrupt_boundary_test.dart",
+      "selector": "AUX-068.invalid_boundary malformed nonempty purchase snapshot is preserved and not backfilled",
+      "reason": "The test stores malformed nonempty snapshot JSON on a received purchase, loads purchases through a fresh AppStore, and independently verifies SQLite still contains the exact malformed value while the loaded model has no decoded snapshot. The same file covers the corresponding sale boundary. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 76,
+      "end_line": 132,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "ec98383af8582cf061e15c5ab7128cc943b4a586",
+      "requirement_id": "PUR-007.concurrency",
+      "witness_ref": "ec98383af8582cf061e15c5ab7128cc943b4a586",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "concurrent partial returns cannot exceed source invoice quantity",
+      "reason": "Two return requests run concurrently against a received five-unit source line, each requesting three units. The test asserts one accepts and one is rejected, exactly one return document persists, inventory decreases only by three units, and the original invoice remains received with its five-unit source line. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 2597,
+      "end_line": 2655,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85697,6 +85787,120 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 104,
         "end_line": 160,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-004.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The purchase creation operation receives a zero-quantity item with receive-now enabled and rejects it with the domain validation error. Independent SQLite reads show no purchase or item rows, and the fixture product inventory remains unchanged. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "193285575f7064d39ee4419fd851317212002a3b",
+        "requirement_id": "PUR-004.invalid_boundary",
+        "witness_ref": "193285575f7064d39ee4419fd851317212002a3b",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase creation rejects a zero-quantity line without writes",
+        "reason": "The purchase creation operation receives a zero-quantity item with receive-now enabled and rejects it with the domain validation error. Independent SQLite reads show no purchase or item rows, and the fixture product inventory remains unchanged. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 482,
+        "end_line": 520,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-079.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the cache contains a baseline snapshot and a second sale is durably posted, a test-only SQLite trigger rejects replacement of the cache row. The witness expects the refresh failure and independently verifies both sale rows remain durable while the previous cache value remains unchanged. This scopes failure atomicity to the cache write and makes no claim that the preceding sale is rolled back. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "f64212284c4c503b15f55cf125b975e1bd245018",
+        "requirement_id": "AUX-079.failure_atomicity",
+        "witness_ref": "f64212284c4c503b15f55cf125b975e1bd245018",
+        "test_path": "test/runtime_audit_t01c_m01_w3_dashboard_snapshot_test.dart",
+        "selector": "failed dashboard cache refresh preserves the prior snapshot and sales",
+        "reason": "After the cache contains a baseline snapshot and a second sale is durably posted, a test-only SQLite trigger rejects replacement of the cache row. The witness expects the refresh failure and independently verifies both sale rows remain durable while the previous cache value remains unchanged. This scopes failure atomicity to the cache write and makes no claim that the preceding sale is rolled back. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 67,
+        "end_line": 160,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-068.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A salesView-only actor without salesCreate can open SalesPage and trigger its load-time posted-document snapshot backfill. An independent SQLite read confirms the exact sale ID, legacyBackfill marker, and fixture-derived total were persisted; the paired denied-viewer case remains in the same witness file. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0c8609cfb3e07547dd79ec73937c17e0fc03328d",
+        "requirement_id": "AUX-068.permissions",
+        "witness_ref": "0c8609cfb3e07547dd79ec73937c17e0fc03328d",
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "AUX-068.permissions read-only sales access permits load-time snapshot backfill",
+        "reason": "A salesView-only actor without salesCreate can open SalesPage and trigger its load-time posted-document snapshot backfill. An independent SQLite read confirms the exact sale ID, legacyBackfill marker, and fixture-derived total were persisted; the paired denied-viewer case remains in the same witness file. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 893,
+        "end_line": 984,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-007.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual purchase return operation attempts to return three units against the received two-unit source line and rejects the over-source amount. Independent reads show no return purchase row, the original invoice remains received with its two units, and inventory remains at two. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "b462c997763f5e3e0b1aa6235938579202859671",
+        "requirement_id": "PUR-007.invalid_boundary",
+        "witness_ref": "b462c997763f5e3e0b1aa6235938579202859671",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase return rejects quantity beyond source without writes",
+        "reason": "The actual purchase return operation attempts to return three units against the received two-unit source line and rejects the over-source amount. Independent reads show no return purchase row, the original invoice remains received with its two units, and inventory remains at two. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 2395,
+        "end_line": 2440,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-068.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test stores malformed nonempty snapshot JSON on a received purchase, loads purchases through a fresh AppStore, and independently verifies SQLite still contains the exact malformed value while the loaded model has no decoded snapshot. The same file covers the corresponding sale boundary. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a59d40c6c2c3123f7bbba2e2f8f2a1362999e74d",
+        "requirement_id": "AUX-068.invalid_boundary",
+        "witness_ref": "a59d40c6c2c3123f7bbba2e2f8f2a1362999e74d",
+        "test_path": "test/runtime_audit_t01c_m01_w1_snapshot_corrupt_boundary_test.dart",
+        "selector": "AUX-068.invalid_boundary malformed nonempty purchase snapshot is preserved and not backfilled",
+        "reason": "The test stores malformed nonempty snapshot JSON on a received purchase, loads purchases through a fresh AppStore, and independently verifies SQLite still contains the exact malformed value while the loaded model has no decoded snapshot. The same file covers the corresponding sale boundary. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 76,
+        "end_line": 132,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-007.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two return requests run concurrently against a received five-unit source line, each requesting three units. The test asserts one accepts and one is rejected, exactly one return document persists, inventory decreases only by three units, and the original invoice remains received with its five-unit source line. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "ec98383af8582cf061e15c5ab7128cc943b4a586",
+        "requirement_id": "PUR-007.concurrency",
+        "witness_ref": "ec98383af8582cf061e15c5ab7128cc943b4a586",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "concurrent partial returns cannot exceed source invoice quantity",
+        "reason": "Two return requests run concurrently against a received five-unit source line, each requesting three units. The test asserts one accepts and one is rejected, exactly one return document persists, inventory decreases only by three units, and the original invoice remains received with its five-unit source line. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 2597,
+        "end_line": 2655,
         "execution": "NOT_RUN"
       }
     }

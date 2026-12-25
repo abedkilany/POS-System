@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-079.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "f64212284c4c503b15f55cf125b975e1bd245018",
+      "witness_revision": "f64212284c4c503b15f55cf125b975e1bd245018",
+      "test_path": "test/runtime_audit_t01c_m01_w3_dashboard_snapshot_test.dart",
+      "line": 67,
+      "end_line": 160,
+      "selector": "failed dashboard cache refresh preserves the prior snapshot and sales",
+      "reason": "After the cache contains a baseline snapshot and a second sale is durably posted, a test-only SQLite trigger rejects replacement of the cache row. The witness expects the refresh failure and independently verifies both sale rows remain durable while the previous cache value remains unchanged. This scopes failure atomicity to the cache write and makes no claim that the preceding sale is rolled back. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

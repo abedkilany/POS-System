@@ -403,3 +403,8 @@ Worker heads at the latest check: W1 `5ba83da695f58ac02da1f79ecb324031d2fa3826`,
 Decision 209 accepted `RPT-019.invalid_boundary`. Totals: 2,289 accepted, 559 partial, 535 missing, 45 blocked; 1,139 open of 3,428, with 298 historical cells. M01 has 311 open: W1 32, W2 133, W3 146. All execution states are `NOT_RUN`.
 
 Verified worker refs: W1 `73bdd34bd75a1414a7ac66051e619b9b528fb3ff`, W2 `3e96e6e42cf200893bf0114f1555ffd40d70dfe8`, W3 `b5e24a42ebcf9badc624a058db7ce9517cf5459c`; assigned settings `gpt-6-luna` / `high`. Continue the active three-worker cycle, reviewing saved candidates and scheduling fresh MISSING/PARTIAL keys by lane. Use structural checks only; no tests/analyzer/build/app/actions, no app edits, no central merge; all commits use `[skip ci]`.
+
+
+## M01 active checkpoint — 2026-12-25 21:56 UTC
+
+Architect decisions 210–215 are locally reconciled. Totals: 2,295 accepted, 556 partial, 532 missing, 45 blocked; 1,133 open and 298 historical cells. M01 open: W1 30, W2 130, W3 145. All execution remains `NOT_RUN`. Latest verified worker refs: W1 `86d3f5e6e7e1456bce2aac2952e5d9f770d3f005`, W2 `ec98383af8582cf061e15c5ab7128cc943b4a586`, W3 `abc2bd2bf607462f7bef22005253378171180b59`; assigned model/effort for each is `gpt-6-luna` / `high`. Continue all three lanes, structurally review and publish accepted witnesses, reconcile duplicates/gap characterizations, and assign the next open owned bundle to each worker. No tests/analyzer/build/app/actions, application edits, or central merge.

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-007.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "b462c997763f5e3e0b1aa6235938579202859671",
+      "witness_revision": "b462c997763f5e3e0b1aa6235938579202859671",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 2395,
+      "end_line": 2440,
+      "selector": "purchase return rejects quantity beyond source without writes",
+      "reason": "The actual purchase return operation attempts to return three units against the received two-unit source line and rejects the over-source amount. Independent reads show no return purchase row, the original invoice remains received with its two units, and inventory remains at two. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

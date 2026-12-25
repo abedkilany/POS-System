@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-068.permissions",
+      "manager": "M01",
+      "manager_head": "0c8609cfb3e07547dd79ec73937c17e0fc03328d",
+      "witness_revision": "0c8609cfb3e07547dd79ec73937c17e0fc03328d",
+      "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+      "line": 893,
+      "end_line": 984,
+      "selector": "AUX-068.permissions read-only sales access permits load-time snapshot backfill",
+      "reason": "A salesView-only actor without salesCreate can open SalesPage and trigger its load-time posted-document snapshot backfill. An independent SQLite read confirms the exact sale ID, legacyBackfill marker, and fixture-derived total were persisted; the paired denied-viewer case remains in the same witness file. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

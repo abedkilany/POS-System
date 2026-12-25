@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-004.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "193285575f7064d39ee4419fd851317212002a3b",
+      "witness_revision": "193285575f7064d39ee4419fd851317212002a3b",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 482,
+      "end_line": 520,
+      "selector": "purchase creation rejects a zero-quantity line without writes",
+      "reason": "The purchase creation operation receives a zero-quantity item with receive-now enabled and rejects it with the domain validation error. Independent SQLite reads show no purchase or item rows, and the fixture product inventory remains unchanged. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -452,3 +452,12 @@ Decision 209 accepted `RPT-019.invalid_boundary` from W2: the actual accounting 
 Worker heads verified against GitHub: W1 `73bdd34bd75a1414a7ac66051e619b9b528fb3ff`, W2 `3e96e6e42cf200893bf0114f1555ffd40d70dfe8`, W3 `b5e24a42ebcf9badc624a058db7ce9517cf5459c`; the assigned configuration for each is `gpt-6-luna` / `high`. W1 continues after preserving ACC-018/013 and AUX-068 as open gap characterizations. W2 continues after decision 209. W3 corrected stale duplicate manifests for already accepted SUP-004/CSH-012 keys and is selecting fresh open keys.
 
 Continue active work and review new deliveries in parallel. Technical blockers remain semantic inspection of opaque PDFs, durable replay identities, concurrency races, and in-memory divergence after failed writes. No tests/Analyzer/Build/app/Actions, no app edits, no main/central merge.
+
+
+## M01 active checkpoint — 2026-12-25 21:56 UTC
+
+Decisions 210–215 accepted six M01 witnesses: zero-quantity purchase creation boundary, dashboard cache-write failure atomicity, sales/purchase-view snapshot backfill permission, over-source purchase return, and concurrent partial returns (PUR-007.concurrency counts as one; six includes the preceding decision 209 boundary). Current global counts: 2,295 `ACCEPTED_NOT_RUN`, 556 `PARTIAL`, 532 `MISSING`, 45 `BLOCKED`; 1,133 open, 298 historical cells. M01 has 305 open: W1 30 (15 missing, 7 partial, 6 blocked), W2 130 (16 missing, 108 partial, 6 blocked), W3 145 (42 missing, 101 partial, 2 blocked). All execution stays `NOT_RUN`.
+
+Last verified remote heads: W1 `86d3f5e6e7e1456bce2aac2952e5d9f770d3f005`, W2 `ec98383af8582cf061e15c5ab7128cc943b4a586`, W3 `abc2bd2bf607462f7bef22005253378171180b59`. Each assigned `gpt-6-luna` / `high`. W1’s expanded AUX-068 permission candidate duplicates an architect-accepted key and should be reconciled, then continue. W3 withdrew AUX-060 failure atomicity as a gap characterization instead of claiming acceptance. W2 continues production.
+
+Continue from the architect branch after this checkpoint is pushed. Review worker deliveries during their production, reconcile duplicate or gap evidence accurately, and assign each worker new open owned keys after completion. No app code, test/analyzer/build/app/action execution, or central merge.

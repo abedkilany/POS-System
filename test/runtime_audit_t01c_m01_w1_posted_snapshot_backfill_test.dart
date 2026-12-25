@@ -1,14 +1,20 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/sales/sales_page.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/customer.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale_item.dart';
 import 'package:ventio/models/supplier.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -706,6 +712,273 @@ void main() {
       expect(purchaseSnapshot['party']['id'], supplierId);
       expect(purchaseSnapshot['lines'].single['productId'], productId);
       expect(purchaseSnapshot['totals']['grandTotal'], 15);
+    },
+  );
+
+  test(
+    'AUX-068.failure_atomicity failed snapshot backfill rolls back SQLite but leaves the first model changed',
+    () async {
+      const customerId = 'm01-w1-snapshot-failure-customer';
+      const productId = 'm01-w1-snapshot-failure-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Failure Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-FAILURE',
+          name: 'M01 W1 Snapshot Failure Product',
+          stock: 0,
+          price: 9,
+          cost: 3,
+        ),
+      );
+      Future<Sale> createSale() => store.commerce.createSale(
+            customerId: customerId,
+            customerName: 'M01 W1 Snapshot Failure Customer',
+            paymentMethod: 'Credit',
+            paymentStatus: 'credit',
+            items: <SaleItem>[
+              SaleItem(
+                productId: productId,
+                productName: 'M01 W1 Snapshot Failure Product',
+                quantity: 1,
+                unitPrice: 9,
+              ),
+            ],
+          );
+      final first = await createSale();
+      final second = await createSale();
+      final db = SqliteMigrationManager.database!;
+      for (final sale in <Sale>[first, second]) {
+        await db.customUpdate(
+          "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+          variables: <Variable<Object>>[Variable<String>(sale.id)],
+        );
+      }
+      await db.customStatement('''
+        CREATE TRIGGER m01_w1_reject_second_snapshot
+        BEFORE UPDATE OF posted_snapshot_json ON sales
+        WHEN OLD.id = '${second.id}'
+        BEGIN
+          SELECT RAISE(ABORT, 'M01 W1 injected second snapshot failure');
+        END
+        ''');
+      addTearDown(() => db.customStatement(
+          'DROP TRIGGER IF EXISTS m01_w1_reject_second_snapshot'));
+
+      final pageLoadStore = AppStore();
+      addTearDown(pageLoadStore.dispose);
+      await expectLater(
+        pageLoadStore.commerce.ensureSalesLoaded(),
+        throwsA(anything),
+      );
+
+      final persisted = await db.customSelect(
+        'SELECT id, posted_snapshot_json FROM sales WHERE id IN (?, ?) '
+        'ORDER BY id',
+        variables: <Variable<Object>>[
+          Variable<String>(first.id),
+          Variable<String>(second.id),
+        ],
+      ).get();
+      final loaded = pageLoadStore.commerce.sales
+          .where((sale) => sale.id == first.id || sale.id == second.id)
+          .toList(growable: false);
+      final loadedFirst = loaded.singleWhere((sale) => sale.id == first.id);
+      final loadedSecond = loaded.singleWhere((sale) => sale.id == second.id);
+      expect(persisted, hasLength(2));
+      expect(
+        persisted.every((row) => row.read<String>('posted_snapshot_json').isEmpty),
+        isTrue,
+      );
+      expect(loaded, hasLength(2));
+      expect(loadedFirst.postedSnapshot, isNotNull);
+      expect(loadedFirst.postedSnapshot!.documentId, first.id);
+      expect(loadedFirst.postedSnapshot!.legacyBackfill, isTrue);
+      expect(loadedFirst.postedSnapshot!.totals.grandTotal, 9);
+      expect(loadedSecond.postedSnapshot, isNull);
+    },
+  );
+
+  testWidgets(
+    'AUX-068.permissions sales snapshot backfill does not run for an actor denied sales access',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      const customerId = 'm01-w1-snapshot-denied-customer';
+      const productId = 'm01-w1-snapshot-denied-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Denied Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-DENIED',
+          name: 'M01 W1 Snapshot Denied Product',
+          stock: 0,
+          price: 8,
+          cost: 2,
+        ),
+      );
+      final sale = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Denied Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Denied Product',
+            quantity: 1,
+            unitPrice: 8,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      await db.customUpdate(
+        "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm01-w1-snapshot-denied-user',
+          fullName: 'M01 W1 Snapshot Denied User',
+          username: 'm01-w1-snapshot-denied-user',
+          passwordHash: '',
+          roleId: 'm01-w1-snapshot-denied-role',
+        ),
+        currentRole: 'M01 W1 Snapshot Denied Role',
+        permissions: <AppPermission>{},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: SalesPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final persisted = await db.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+
+      expect(store.security.canViewSales, isFalse);
+      expect(find.text(tr.text('no_access_sales_data')), findsOneWidget);
+      expect(persisted.read<String>('posted_snapshot_json'), isEmpty);
+    },
+  );
+
+  testWidgets(
+    'AUX-068.permissions read-only sales access permits load-time snapshot backfill',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      const customerId = 'm01-w1-snapshot-viewer-customer';
+      const productId = 'm01-w1-snapshot-viewer-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Viewer Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-VIEWER',
+          name: 'M01 W1 Snapshot Viewer Product',
+          stock: 0,
+          price: 8,
+          cost: 2,
+        ),
+      );
+      final sale = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Viewer Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Viewer Product',
+            quantity: 1,
+            unitPrice: 8,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      await db.customUpdate(
+        "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      );
+      const viewerId = 'm01-w1-snapshot-viewer';
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: viewerId,
+          fullName: 'M01 W1 Snapshot Viewer',
+          username: viewerId,
+          passwordHash: '',
+          roleId: 'm01-w1-snapshot-viewer-role',
+          extraPermissions: <String>{AppPermission.salesView},
+        ),
+        currentRole: 'M01 W1 Snapshot Viewer',
+        permissions: const <String>{AppPermission.salesView},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: SalesPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await store.commerce.ensureSalesPageDataLoaded();
+
+      final persisted = await db.customSelect(
+        'SELECT posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final snapshot = jsonDecode(
+        persisted.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      expect(store.security.canViewSales, isTrue);
+      expect(store.security.hasPermission(AppPermission.salesCreate), isFalse);
+      expect(find.text(AppLocalizations.of(
+        tester.element(find.byType(SalesPage)),
+      ).text('no_access_sales_data')), findsNothing);
+      expect(snapshot['documentId'], sale.id);
+      expect(snapshot['legacyBackfill'], isTrue);
+      expect((snapshot['totals'] as Map)['grandTotal'], 8);
     },
   );
 }
