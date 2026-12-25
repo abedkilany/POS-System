@@ -14,7 +14,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'cash history and closed shift reports are unavailable without cash view permission',
+    'AUD-T01C-M01-W2-CSH008-PERM cash history is unavailable without cash view permission',
     (tester) async {
       final store = await support.readyPhase5SqliteStore();
       const id = 'm01-w2-cash-reports-restricted';
