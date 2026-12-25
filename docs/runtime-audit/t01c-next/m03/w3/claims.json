@@ -172,5 +172,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_database_delete_permissions_test.dart",
     "selector": "M03 database viewer cannot delete a selected persisted key",
     "reason": "Unlocks the DatabasePage, switches to a database-view-only session, invokes the selected-key delete action, then checks no confirmation opens and independently reads the original local_key_values row unchanged."
+  },
+  {
+    "requirement_id": "AUX-001.permissions",
+    "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_permissions_test.dart",
+    "selector": "M03 maintenance-view actor can run the read-only Phase 10 health check",
+    "reason": "Applies a session with maintenanceView but without maintenanceManage, invokes the indexed read-only health service, and checks its deterministic SQLite, foreign-key, audit, business, inventory and accounting result IDs."
   }
 ]

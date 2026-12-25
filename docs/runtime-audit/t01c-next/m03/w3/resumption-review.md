@@ -72,7 +72,9 @@ Architect subsequently accepted the `AUX-039.permissions` Diagnostics route witn
 - `AUX-046.retry_idempotency` was rejected as a safe new candidate after reviewing `_loadSavedConversation` and `AssistantChatHistoryStore.loadConversation` (`assistant_chat_page_split_02.dart#L128-L189`, `assistant_chat_history_store.dart#L96-L124`). Opening a saved conversation executes an UPDATE that converts pending turns to interrupted and changes their timestamps. Reopening can therefore have a durable effect, and a completed-conversation-only replay would not establish the broader indexed retry contract.
 - `SYS-043.permissions` was inspected at `sync_monitoring_section_split_01.dart#L663-L690`. The clear-trace button has no actor permission check in the indexed widget callback; the exact allowed/restricted actor contract is not defined by this source slice, so no denial assertion was inferred.
 
-These routes remain open. No test or central ledger status was changed in this scan.
+`AUX-001.permissions` is the next candidate: `test/runtime_audit_t01c_m03_w3_phase10_health_permissions_test.dart` applies a session with `maintenanceView` and without `maintenanceManage`, calls the indexed read-only `Phase10HealthService.run(deep: false)`, and checks the stable SQLite, foreign-key, audit, business, inventory and accounting check IDs. Static review of `phase10_health_service.dart#L70-L116` confirms those result IDs are emitted from the initialized database branch. The candidate is recorded in the W3 claims manifest and remains `NOT_RUN`; it is not a central acceptance.
+
+The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
 
