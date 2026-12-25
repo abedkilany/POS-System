@@ -1,19 +1,19 @@
 {
   "reviewer_lane": "M02-W1 independent review",
   "candidate_lane": "M02-W2",
-  "candidate_head": "2c064d896dacc3d72a266b2278f1ca80ddd09222",
+  "candidate_head": "80893ea",
   "requirement": "SET-001.physical_reads_writes",
   "candidate_status": "CANDIDATE_FOR_ARCHITECT_REVIEW",
   "execution": "NOT_RUN",
   "source_refs": [
-    "test/runtime_audit_w14_store_currency_test.dart:790-838",
+    "test/runtime_audit_w14_store_currency_test.dart:803-870",
     "lib/data/app_store_identity_users.dart:333-347",
     "lib/core/services/local_database_service_impl_03.dart:108-117",
     "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:822-836",
     "lib/core/sync_unified/sync_device_state.dart:356-368",
     "lib/core/sync_unified/sync_device_state.dart:438-445"
   ],
-  "review": "The witness invokes updateIdentityDuringSetup with a changed deviceName. It reads app_identity_v1 independently from settings and local_key_values and compares the full mirrored JSON; it also reads host_authoritative_sync_device_state_v1 from both tables, compares full mirrored JSON, and checks deviceId, storeId, branchId and activeTransport against the updated identity. This matches the two writes in the owner path: app_identity_v1 followed by SyncDeviceStateStore.setActiveTransport.",
-  "scope_limit": "The identity row's explicit semantic assertion is deviceName plus full mirror equality; it does not compare every persisted identity field such as deviceRole, syncMode, hostDeviceId or deviceToken against the input. The device-state row explicitly checks identifiers and activeTransport but not hostDeviceId or cursor/sequence fields. The two keys and both physical mirrors are nevertheless directly read.",
-  "recommendation": "This is strong physical evidence for the two key owners and their typed/settings plus compatibility mirror writes. Consider it scoped candidate evidence for review; retain NOT_RUN and require additional field-by-field checks only if the indexed physical criterion requires every identity/device-state field."
+  "review": "The strengthened witness invokes updateIdentityDuringSetup with a changed deviceName. It reads app_identity_v1 from settings and local_key_values, compares the full typed identity JSON with updated.toJson(), and compares the compatibility mirror. It also reads host_authoritative_sync_device_state_v1 from both tables, checks mirror equality, verifies deviceId/storeId/branchId/hostDeviceId/activeTransport, and compares every global, Direct and LAN cursor/sequence field with the before image. This matches both writes in the owner path: app_identity_v1 followed by SyncDeviceStateStore.setActiveTransport.",
+  "scope_limit": "This is a same-role local SQLite setup update and not a runtime execution result. The direct observations cover the complete modeled identity JSON and all listed device-state cursor/sequence fields; no substantive field or key-ownership gap remains in the bounded physical read/write claim.",
+  "recommendation": "The strengthened candidate provides sufficient scoped physical-row and mirror evidence for architect review. Keep execution NOT_RUN; do not imply it exercises a role transition or external sync transport."
 }
