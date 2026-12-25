@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "80893ea",
+  "requirement": "SET-001.sync",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w14_store_currency_test.dart:738-756",
+    "lib/data/app_store_identity_users.dart:333-347",
+    "lib/core/sync_unified/sync_device_state.dart:438-445"
+  ],
+  "review": "The candidate calls updateIdentityDuringSetup twice with the same requested identity, reloads the store, and observes the same effective store/branch/token with no app_identity entry in store.sync.changes. The owner implementation persists app_identity_v1 and then updates SyncDeviceStateStore.activeTransport; it does not call _recordSyncChange in this method.",
+  "scope_limit": "This proves local setup identity replay/state behavior and absence of an application-data sync change in the observed store projection. It does not drive or observe a remote sync transport/peer consumer. The separate physical witness reads both device-state storage keys and activeTransport, but also remains local SQLite evidence.",
+  "recommendation": "Keep PARTIAL/NOT_RUN unless the indexed sync criterion is scoped to local transport-state selection and explicit absence of an app-data event. Do not infer remote identity synchronization from local replay or persisted transport state."
+}
