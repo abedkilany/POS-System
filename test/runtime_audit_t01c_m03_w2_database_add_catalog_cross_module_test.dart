@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/database/database_page.dart';
+import 'package:ventio/models/sensitive_action.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -56,6 +57,15 @@ void main() {
       expect(unlockRoute.isCurrent, isFalse);
     });
     await tester.pumpAndSettle();
+    expect(
+      await tester.runAsync(
+        () => fixture.store.security.authorizeSensitiveAction(
+          action: SensitiveAction.databaseDestructive,
+          password: M03Fixture.ownerPassword,
+        ),
+      ),
+      isTrue,
+    );
 
     final tableSearch = find.byWidgetPredicate(
       (widget) => widget is TextField &&
