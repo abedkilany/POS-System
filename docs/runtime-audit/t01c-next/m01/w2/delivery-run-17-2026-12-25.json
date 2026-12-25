@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "c9101c83",
+  "scope": "Unsaved purchase line state across application restart",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-017.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "unsaved purchase line operations do not survive AppStore restart",
+        "line": 831
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart; lib/features/purchases/purchases_page_dialog_actions_02.dart; test/runtime_audit_w02_purchase_gap_cases_test.dart::_restartW02StoreFromExistingSqlite",
+      "verification_logic": "Adds, edits, and removes an unsaved purchase line in the purchase dialog, shuts down the first AppStore, reopens the validated SQLite database through a fresh store, and asserts both purchase and purchase-item tables remain empty and fixture inventory remains unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; fresh-store state and persisted row invariants remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

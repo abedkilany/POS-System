@@ -929,6 +929,7 @@ void main() {
         AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
     expect(find.text(reopenedTr.text('no_purchases_yet')), findsOneWidget);
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
     expect(await reopened.inventory.totalStockFromSqlite(_productId), 0);
   });
 

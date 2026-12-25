@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_branch_head": "b2c4fd0b",
+  "correction_type": "architect_acceptance_reconciliation",
+  "execution": "NOT_RUN",
+  "note": "The architect statically accepted PUR-017.physical_reads_writes from delivery-run-16; no runtime execution is claimed.",
+  "accepted_not_run": [
+    {
+      "requirement_id": "PUR-017.physical_reads_writes",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase dialog adds edits and removes draft lines",
+      "source_delivery": "delivery-run-16-2026-12-25.json"
+    }
+  ]
+}
