@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SET-015.cross_module",
+  "candidate_status": "ACCEPT_READY_NOT_RUN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w15_device_policy_test.dart:206-245",
+    "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+    "lib/core/services/accounting_service_inventory_setup.dart:27-47",
+    "lib/core/services/cash_balance_policy_service.dart:21-45"
+  ],
+  "review": "W15-008 creates a cash drawer and opening balance, updates the StoreProfile policy to false, reads the durable store_profile_v5 settings row, reloads the AppStore, then verifies AccountingService exposes false and rejects a 25-unit cash outflow against the 10-unit balance. It updates the policy to true, reloads, and verifies the same AccountingService guard allows the outflow check. The production path configures CashBalancePolicyService from the profile, and AccountingService delegates to that policy service. This is a direct settings-owner to accounting-consumer behavioral handoff with durable profile input and downstream denial/allow outcomes.",
+  "scope_limit": "The test calls updateStoreProfile directly rather than tapping the SettingsPage switch and does not post a cash transaction. Those are outside the row's stated cross-module outcome (profile policy consumed by cash/accounting operations); it establishes policy evaluation, not transaction posting or UI gesture coverage.",
+  "recommendation": "This candidate is sufficient for the narrowly indexed cross-module axis. Architect may disposition ACCEPTED_NOT_RUN while retaining NOT_RUN; do not infer coverage for cash posting, UI routing, or restart beyond the reload shown."
+}
