@@ -1317,7 +1317,7 @@ void main() {
   // AUD-T01C-W13-MFG-010-SYNC
   // AUD-T01C-W13-MFG-010-CONCURRENCY
   // assert production against raw/finished stock and the ledger's independent totals.
-  test('completion posts hand-calculated material cost, stock and reverses once',
+  test('AUD-T01C-W13-MFG-008-R-01 completion reverses with linked compensating movements and journal',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await _seedProducts(store);
@@ -1527,6 +1527,34 @@ void main() {
       ),
       2,
     );
+    final movementRows = await db.customSelect(
+      'SELECT id, movement_type, quantity, product_id, warehouse_id, '
+      'reversal_of_movement_id, source_movement_id FROM stock_movements '
+      'WHERE reference_id = ? AND deleted_at = ? ORDER BY id',
+      variables: <Variable<Object>>[
+        Variable<String>(order.id),
+        const Variable<String>(''),
+      ],
+    ).get();
+    final originalRows = movementRows.where((row) =>
+        row.read<String>('reversal_of_movement_id').isEmpty);
+    final compensationRows = movementRows.where((row) =>
+        row.read<String>('reversal_of_movement_id').isNotEmpty);
+    expect(originalRows, hasLength(2));
+    expect(compensationRows, hasLength(2));
+    for (final compensation in compensationRows) {
+      final original = originalRows.singleWhere((row) =>
+          row.read<String>('id') ==
+          compensation.read<String>('reversal_of_movement_id'));
+      expect(compensation.read<String>('source_movement_id'),
+          original.read<String>('id'));
+      expect(compensation.read<String>('product_id'),
+          original.read<String>('product_id'));
+      expect(compensation.read<String>('warehouse_id'),
+          original.read<String>('warehouse_id'));
+      expect(compensation.read<double>('quantity'),
+          -original.read<double>('quantity'));
+    }
     final reversedJournal = await db.customSelect(
       "SELECT line.account_id, line.debit, line.credit FROM journal_lines line "
       "JOIN journal_entries entry ON entry.id = line.entry_id "
