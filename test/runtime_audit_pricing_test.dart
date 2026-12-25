@@ -99,6 +99,53 @@ void main() {
   });
 
   test(
+    'AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'm02-w2-override-failure-product',
+        code: 'M02-W2-OVERRIDE-FAILURE',
+        stock: 0,
+        price: 10,
+        cost: 2,
+      ));
+      final price = store.catalog.productPriceFor(
+        'm02-w2-override-failure-product',
+        'retail',
+      )!;
+      final db = SqliteMigrationManager.database!;
+      const trigger = 'w2_reject_price_override_insert';
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON product_price_overrides
+        WHEN NEW.product_price_id = '${price.id}' AND NEW.currency_code = 'LBP'
+        BEGIN SELECT RAISE(ABORT, 'injected W2 price override failure'); END;
+      ''');
+      try {
+        await expectLater(
+          store.catalog.setProductPriceOverride(
+            productPriceId: price.id,
+            currencyCode: 'lbp',
+            amount: 900000,
+          ),
+          throwsA(anything),
+        );
+        final cached = store.catalog.productPriceOverrideFor(price, 'LBP');
+        expect(cached, isNotNull);
+        expect(cached!.amount, 900000);
+        expect(cached.isActive, isTrue);
+        final durable = await BusinessSqliteStore.readProductPriceOverrides(db);
+        expect(
+          durable.where((row) =>
+              row.productPriceId == price.id && row.currencyCode == 'LBP'),
+          isEmpty,
+        );
+      } finally {
+        await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+    },
+  );
+
+  test(
     'AUD-T01C-M02-W2-PRD-017-SYNC removed price override is serialized in the store snapshot',
     () async {
       final store = await support.readyPhase5SqliteStore();

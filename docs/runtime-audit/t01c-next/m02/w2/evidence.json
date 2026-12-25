@@ -419,6 +419,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_purchase_consumer_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-020-X-01 saved supplier price becomes purchase workstation suggested cost",
       "reason": "The candidate seeds two supplier-specific prices for the same product through the public owner (selected supplier USD 4.50, competing supplier USD 2.25), selects the 4.50 supplier in the purchase workstation, opens the exact product purchase dialog and asserts the initial cost field is 4.50 rather than the competing price or product fallback cost 6. This exercises supplier-specific selection on the receiving route; remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "PRD-017.failure_atomicity",
+      "test_path": "test/runtime_audit_pricing_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite",
+      "reason": "The candidate injects an abort on insertion of the exact product_price_overrides LBP row during setProductPriceOverride. It checks that the in-memory override is active at 900000 while an independent BusinessSqliteStore read finds no matching durable row. This is a cache/storage failure split, not a passing atomicity result; remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }
