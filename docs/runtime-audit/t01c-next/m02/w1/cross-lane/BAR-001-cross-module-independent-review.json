@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "6deed710184bc3e9a129056b5381b784546a73d7",
+  "requirement": "BAR-001.cross_module",
+  "test_path": "test/runtime_audit_w10_barcode_test.dart",
+  "selector": "scanned barcode populates the product editor field",
+  "candidate_status": "ACCEPT_READY_NOT_RUN_FOR_SCANNER_TO_PRODUCT_EDITOR",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_methods_03.dart:53-65",
+    "test/runtime_audit_w10_barcode_test.dart:589-627"
+  ],
+  "review": "The widget test opens ProductsPage, opens the Add Product dialog, taps the camera scan control, feeds a padded barcode through the fake scanner platform, and asserts the product editor barcode TextFormField contains the trimmed returned value. The owning method awaits BarcodeScannerPage's string result, checks mounted/nonempty, and writes that value to barcodeController. This is the exact indexed scanner-to-product-editor consumer handoff. Recommend accept-ready for field population only; save/persistence of the product is outside this cross-module assertion.",
+  "scope_note": "The tested route is product editor only; scanner-to-sales flow is not claimed. Execution remains NOT_RUN."
+}
