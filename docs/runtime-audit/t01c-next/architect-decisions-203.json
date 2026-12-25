@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-073.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "05698caea2ad4f7cb2613866d90aee77e5a16151",
+      "witness_revision": "05698caea2ad4f7cb2613866d90aee77e5a16151",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "line": 55,
+      "end_line": 127,
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "reason": "The test seeds duplicate active cost rows, blank/whitespace product IDs, and a historical tombstone directly into SQLite, then calls the foundation initialization normalizer. It verifies deterministic retention of one valid active row, preservation of both blank-ID rows and the tombstone, and creation of the partial unique index. This is the exact malformed legacy-data boundary for the indexed normalization operation; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -364,3 +364,8 @@ W1 mapped AUX-063.invalid_boundary; the service-level negative-stock guard is te
 ## M02 continuation — 2026-12-25 19:19 UTC
 
 Decision 202 accepted `PRD-001.restart` after independent review of a fresh-AppStore/validated-SQLite reopen witness. M02 now has 423 accepted, 154 partial, 49 missing, and 18 blocked; the open CSV has 221 rows and every row has technical references. W1’s latest SEC-010 failure candidate remains unexecuted and scoped to local persistence; W2 maps INV-003’s missing calculation/cross-module witnesses; W3 added the PRD-001 restart witness.
+
+
+## M02 continuation — 2026-12-25 19:22 UTC
+
+Decision 203 accepted `AUX-073.invalid_boundary` for deterministic handling of malformed legacy product-cost rows during foundation initialization. M02 now has 424 accepted, 153 partial, 49 missing, and 18 blocked. W1 added an INV-011 correction-failure split review; W2 added an INV-005 accounting-receiver gap; W3’s normalization candidate was accepted. Latest remote worker heads are W1 `c7f18d892fbf34bfc1ef3ddbf3015b6b8b5c3234`, W2 `5044f0bbea2abe75cc7c48abad6283b120df1514`, W3 `05698caea2ad4f7cb2613866d90aee77e5a16151`.

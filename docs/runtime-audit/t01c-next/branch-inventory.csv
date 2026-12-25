@@ -101,3 +101,6 @@ audit/t01c/next/m02-w3,ac395ada07d6b4b54e68b6b8bfefdde7dbf652e1,current-next,M02
 audit/t01c/next/m02/w1,dfa9fc1631618b00a8c3ce1b67250471c51dc31e,current-next,M02-W1 continuation worker,remote verified; SEC-010 failure boundary
 audit/t01c/next/m02-w2,3d64b36dd12916cef568c24bbeae9d1471c162b9,current-next,M02-W2 continuation worker,remote verified; INV-003 cross-module gap
 audit/t01c/next/m02-w3,99095dc0d1f4a191dbce2c513e398ae2a5bf5ea3,current-next,M02-W3 continuation worker,remote verified; PRD-001 restart witness
+audit/t01c/next/m02/w1,c7f18d892fbf34bfc1ef3ddbf3015b6b8b5c3234,current-next,M02-W1 continuation worker,remote verified; INV-011 failure split
+audit/t01c/next/m02-w2,5044f0bbea2abe75cc7c48abad6283b120df1514,current-next,M02-W2 continuation worker,remote verified; INV-005 receiver gap
+audit/t01c/next/m02-w3,05698caea2ad4f7cb2613866d90aee77e5a16151,current-next,M02-W3 continuation worker,remote verified; AUX-073 accepted
