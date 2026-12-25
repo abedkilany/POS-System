@@ -66,10 +66,22 @@ void main() {
     await store.inventory.setInventoryCostingMethod(InventoryCostingMethod.batch,
       reason: 'audit');
     final history = store.catalog.costingMethodHistory.length;
+    final durableHistoryBefore = await SqliteMigrationManager.database!
+        .customSelect(
+      'SELECT COUNT(*) AS n FROM costing_method_history',
+    ).getSingle();
     await store.inventory.setInventoryCostingMethod(InventoryCostingMethod.batch,
       reason: 'retry');
     expect(store.inventory.inventoryCostingMethod, InventoryCostingMethod.batch);
     expect(store.catalog.costingMethodHistory.length, history);
+    final durableHistoryAfter = await SqliteMigrationManager.database!
+        .customSelect(
+      'SELECT COUNT(*) AS n FROM costing_method_history',
+    ).getSingle();
+    expect(
+      durableHistoryAfter.read<int>('n'),
+      durableHistoryBefore.read<int>('n'),
+    );
   });
 
   test(

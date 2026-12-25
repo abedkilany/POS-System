@@ -503,6 +503,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
       "selector": "M02 costing method transition is independently visible in SQLite and exported full_store snapshot",
       "reason": "Calls the public costing-method setter for FIFO, checks the active in-memory method changed, directly reads the single open FIFO history row, and verifies the full_store snapshot contains the same transition. The SQLite test-store normal path remains PARTIAL/NOT_RUN pending independent review; it does not show production availability because Phase 4 locks production to Batch."
+    },
+    {
+      "requirement_id": "INV-003.retry_idempotency",
+      "test_path": "test/runtime_audit_stock_settings_test.dart",
+      "selector": "Repeated selection keeps Unified Batch and costing history count stable",
+      "reason": "Repeats the same Batch method selection and checks active method plus in-memory and directly queried costing_method_history cardinality remain unchanged. This supports same-method replay idempotency for the SQLite test-store owner path; candidate remains PARTIAL/NOT_RUN pending independent review and broader side-effect scope."
     }
   ]
 }
