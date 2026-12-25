@@ -5,7 +5,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -14,7 +16,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'AUD-T01C-M01-W2-EXP014-XMOD category rename appears in expense entry form',
+    'AUD-T01C-M01-W2-EXP014-XMOD-RETRY-RESTART category edit feeds expense form after replay and SQLite reopen',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -109,7 +111,18 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await support.shutdownPhase5SqliteStoreForTesting();
-      final reopenedStore = await support.readyPhase5SqliteStore();
+      final foundation =
+          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+      expect(foundation.sqliteFoundationReady, isTrue);
+      final reopenedDatabase = SqliteMigrationManager.database!;
+      await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+      await LocalDatabaseService.initialize();
+      final reopenedStore = AppStore();
+      addTearDown(() async {
+        await reopenedStore.runtime.prepareForShutdown();
+        reopenedStore.dispose();
+      });
+      await reopenedStore.runtime.initialize();
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('en'),
         localizationsDelegates: const [
