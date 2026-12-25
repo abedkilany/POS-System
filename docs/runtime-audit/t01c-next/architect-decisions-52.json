@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-053.failure_atomicity",
+      "manager": "M03",
+      "manager_head": "ffd9734e0fccf7efdceacf057e028428cf24fefd",
+      "witness_revision": "ffd9734e0fccf7efdceacf057e028428cf24fefd",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+      "line": 144,
+      "end_line": 198,
+      "selector": "M03 secure-storage delete failure retains assistant key and UI state",
+      "reason": "The actual Remove Key action is exercised while the secure-storage delete call is configured to fail. The witness then verifies the independently held platform key remains present, the service still reads the key, and the UI does not show successful removal. This defines the failure boundary and unchanged durable state. Execution remains NOT_RUN."
+    }
+  ]
+}
