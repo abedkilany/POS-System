@@ -264,6 +264,13 @@ void main() {
           quantityDelta: 4,
           reason: 'seed cost snapshot',
         );
+        await store.catalog.addOrUpdateProduct(product.copyWith(cost: 13));
+        await store.inventory.adjustStock(
+          productId: product.id,
+          warehouseId: stockedWarehouse.id,
+          quantityDelta: 2,
+          reason: 'second cost layer',
+        );
 
         // AUD-T01C-M02-W2-PRD-019-PHYSICAL/CALCULATION: derive expected
         // quantity and carrying value from independent SQLite source rows.
@@ -289,10 +296,29 @@ void main() {
             (sourceBatchRows.data['carrying_value'] as num).toDouble();
         final sourceBatchCount =
             (sourceBatchRows.data['batch_count'] as num).toInt();
-        expect(sourceQuantity, 4);
-        expect(sourceCarryingValue, closeTo(28, 0.000001));
-        expect(sourceBatchCount, 1);
+        expect(sourceQuantity, 6);
+        expect(sourceCarryingValue, closeTo(54, 0.000001));
+        expect(sourceBatchCount, 2);
         final sourceCarryingUnitCost = sourceCarryingValue / sourceQuantity;
+        expect(sourceCarryingUnitCost, closeTo(9, 0.000001));
+        final sourceCostLayers = await SqliteMigrationManager.database!
+            .customSelect(
+          'SELECT b.unit_cost, bb.quantity FROM inventory_batch_balances bb '
+          'JOIN inventory_batches b ON b.id = bb.batch_id '
+          'WHERE bb.store_id = ? AND bb.product_id = ? '
+          'AND bb.warehouse_id = ? AND bb.quantity > 0.000001 '
+          "AND b.source_type <> 'inventory_deficit' ORDER BY b.unit_cost",
+          variables: <Variable<Object>>[
+            Variable<String>(store.runtime.identity.storeId),
+            Variable<String>(product.id),
+            Variable<String>(stockedWarehouse.id),
+          ],
+        ).get();
+        expect(sourceCostLayers, hasLength(2));
+        expect(sourceCostLayers[0].read<double>('unit_cost'), 7);
+        expect(sourceCostLayers[0].read<double>('quantity'), 4);
+        expect(sourceCostLayers[1].read<double>('unit_cost'), 13);
+        expect(sourceCostLayers[1].read<double>('quantity'), 2);
 
         final stockedSnapshot =
             await store.catalog.productCostSnapshotForProduct(
@@ -307,7 +333,7 @@ void main() {
           closeTo(sourceCarryingUnitCost, 0.000001),
         );
         expect(stockedSnapshot.batchCount, sourceBatchCount);
-        expect(stockedSnapshot.referenceUnitCost, closeTo(7, 0.000001));
+        expect(stockedSnapshot.referenceUnitCost, closeTo(13, 0.000001));
         expect(stockedSnapshot.hasInventory, isTrue);
 
         final emptySnapshot =

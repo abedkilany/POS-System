@@ -569,6 +569,12 @@
       "test_path": "test/runtime_audit_product_catalog_test.dart",
       "selector": "Successful supplier-price save persists exact typed row and initial cost",
       "reason": "The public save's typed row and durable create event are independently read; the event operation and exact price/product/supplier/cost payload are asserted. No remote delivery or accounting effect is claimed; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-019.calculation",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+      "reason": "Two independently queried layers (4 at 7, 2 at 13) derive carrying value 54 and weighted cost 9, distinct from either layer and the product reference cost. The owner snapshot is compared to this arithmetic; status remains PARTIAL/NOT_RUN pending independent review."
     }
   ]
 }
