@@ -354,14 +354,34 @@ void main() {
       END
     ''');
 
-    await expectLater(
-      SyncDeviceAccessStore.markWipePending(
-        clientId,
-        deviceToken: clientToken,
-      ),
-      throwsA(anything),
-    );
-    expect(SyncDeviceAccessStore.wipePendingDeviceIds(), contains(clientId));
-    expect(SyncDeviceAccessStore.wipePendingDeviceTokens(), isNot(contains(clientId)));
+    try {
+      await expectLater(
+        SyncDeviceAccessStore.markWipePending(
+          clientId,
+          deviceToken: clientToken,
+        ),
+        throwsA(anything),
+      );
+      final pendingRows = await fixture.database.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable.withString('sync_monitoring_wipe_pending_devices_v1'),
+        ],
+      ).get();
+      final tokenRows = await fixture.database.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable.withString(
+              'sync_monitoring_wipe_pending_device_tokens_v1'),
+        ],
+      ).get();
+      expect(pendingRows, hasLength(1));
+      expect(pendingRows.single.read<String>('value'), contains(clientId));
+      expect(tokenRows, isEmpty);
+    } finally {
+      await fixture.database.customStatement(
+        'DROP TRIGGER IF EXISTS m03_fail_wipe_token_insert',
+      );
+    }
   });
 }
