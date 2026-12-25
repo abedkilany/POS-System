@@ -1351,6 +1351,17 @@
         "lib/core/sync_unified/direct_sync_transport_adapter.dart:19-30",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-123.md"
       ]
+    },
+    {
+      "requirement_id": "SEC-014.permissions",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports the actor-policy blocker. The suspended-client UI exposes the check-resume button whenever a request is not already running; the handler checks only runtime.identity.isClient before invoking syncNow and contains no role/permission check. Source establishes the client-only guard but not whether an unauthenticated suspended client is authorized to use it or what actor/permission rule should apply. No approved actor policy or test outcome supplies that contract. Keep MISSING until the recovery-action authorization policy is defined and an actor-driven allow/deny witness exists. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/security/login_gate_page.dart:191-235",
+        "lib/features/security/login_gate_page_methods_01.dart:67-92",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-124.md"
+      ]
     }
   ],
   "candidates": [
