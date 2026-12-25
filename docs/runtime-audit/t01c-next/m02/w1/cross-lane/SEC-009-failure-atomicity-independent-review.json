@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "a0a1d98825f7e7e312b0ac86c9f9b9acd12dcbc2",
+  "requirement": "SEC-009.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w16_security_accounts_test.dart:681-720",
+    "lib/data/app_store_identity_users_authentication.dart:451-469",
+    "lib/data/app_store_identity_users.dart:631-639"
+  ],
+  "review": "The candidate inserts a non-system role, injects a SQLite abort on that role's deleted_at update, calls public deleteRole, and observes the throw, absence from the in-memory role projection, a durable row still present by ID, and zero durable pending delete rows. The owner removes the role and records a sync change before _saveRolesAndUsers; the roles settings write is the first awaited persistence step.",
+  "scope_gap": "The candidate does not inspect the in-memory staged delete intent or sync.events, and its durable role assertion checks only that the row with the ID exists, not that deleted_at/isDeleted remains at the preimage. It therefore does not establish the complete cache/intent/row/outbox postimage of this failure. No rollback or recovery outcome is asserted.",
+  "next_evidence_needed": "Keep MISSING/NOT_RUN until the staged intent and exact durable role deletion state are observed, and an owner-approved atomic or recovery outcome is established."
+}
