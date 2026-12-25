@@ -75,7 +75,12 @@ void main() {
 
       final installerPath = AppUpdateService.status.value.downloadedInstallerPath;
       expect(installerPath, isNotNull);
-      expect(File(installerPath!).existsSync(), isTrue);
+      final requiredInstallerPath = installerPath!;
+      expect(File(requiredInstallerPath).existsSync(), isTrue);
+      final writtenBytes = await tester.runAsync(
+        () => File(requiredInstallerPath).readAsBytes(),
+      );
+      expect(writtenBytes, <int>[77, 48, 51, 45, 85, 80, 68, 84]);
       expect(AppUpdateService.status.value.downloading, isFalse);
       expect(
         find.widgetWithText(FilledButton, tr.text('update_now')),
