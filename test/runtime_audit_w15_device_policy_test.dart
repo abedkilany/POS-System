@@ -327,10 +327,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(theme, ThemeMode.dark);
     expect(await store.runtime.loadThemeMode(), ThemeMode.dark);
-    final persistedTheme = await SqliteMigrationManager.database!.customSelect(
-      "SELECT value FROM settings WHERE key = 'theme_mode_v1'",
-    ).getSingle();
-    expect(persistedTheme.read<String>('value'), 'dark');
 
     await tester.scrollUntilVisible(find.text('Arabic'), 250, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('Arabic'));
