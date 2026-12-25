@@ -113,13 +113,29 @@ void main() {
       await tester.tap(find.text(tr.text('save')).last);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text(tr.text('edit_purchase_line')), findsOneWidget);
-      expect(store.commerce.purchases.singleWhere((purchase) => purchase.id == draft.id).version, draft.version);
-      expect(store.commerce.purchases.singleWhere((purchase) => purchase.id == draft.id).subtotal, 8);
+      final unchangedAfterInvalid = store.commerce.purchases.singleWhere(
+        (purchase) => purchase.id == draft.id,
+      );
+      expect(unchangedAfterInvalid.version, draft.version);
+      expect(unchangedAfterInvalid.subtotal, 8);
+      expect(unchangedAfterInvalid.items, hasLength(1));
+      expect(unchangedAfterInvalid.items.single.productId, productId);
+      expect(unchangedAfterInvalid.items.single.quantity, 2);
+      expect(unchangedAfterInvalid.items.single.unitCost, 4);
       final invalidAttempt = await SqliteMigrationManager.database!.customSelect(
         'SELECT version FROM purchases WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(draft.id)],
       ).getSingle();
       expect(invalidAttempt.read<int>('version'), draft.version);
+      final invalidLines = await SqliteMigrationManager.database!.customSelect(
+        'SELECT product_id, quantity, unit_cost FROM purchase_items '
+        'WHERE purchase_id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).get();
+      expect(invalidLines, hasLength(1));
+      expect(invalidLines.single.read<String>('product_id'), productId);
+      expect(invalidLines.single.read<double>('quantity'), 2);
+      expect(invalidLines.single.read<double>('unit_cost'), 4);
       await tester.enterText(quantity, '3');
       await tester.enterText(unitCost, '7');
       await tester.tap(find.text(tr.text('save')).last);
