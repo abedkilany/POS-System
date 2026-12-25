@@ -584,3 +584,6 @@ W2 documented `AUX-061.sync`: its saved startup witness observes no `sync_events
 
 
 W2 documented `AUX-061.failure_atomicity`: an injected second key-clear failure leaves runtime session flags false and `active_user_v1` empty while `remember_login_v1` remains true. This is a split-state finding, not atomicity/compensation; it remains MISSING/NOT_RUN. Latest local W2 head: `723c1d7d7310dcb519d1ff6eeef5390bdc82d721`; counts unchanged.
+
+
+W2 documented `SET-009.failure_atomicity`: injected `app_identity_v1` insertion failure leaves the cached device name changed while durable identity JSON remains unchanged; no update event is written because event staging follows the failed save. This is negative divergence evidence and remains MISSING/NOT_RUN. Latest local W2 head: `d1845fe9559378bf3c48811925d8d57bfca25279`; counts unchanged.
