@@ -1465,6 +1465,17 @@
         "test/runtime_audit_product_catalog_test.dart:606-618",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-128.md"
       ]
+    },
+    {
+      "requirement_id": "SEC-006.failure_atomicity",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review of the W2 candidate confirms the injected BEFORE UPDATE trigger makes deleteUser throw after the in-memory user is removed and one delete intent is staged. The candidate then observes the typed SQLite user as active, one raw app_users row with deleted_at IS NULL, unchanged durable delete-event count, and zero durable pending delete rows. Those are useful direct split-state observations, but no rollback, retry, reload reconciliation, or recovery outcome is asserted. Retain MISSING for failure atomicity; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_identity_users_credentials_persistence.dart:193-225",
+        "lib/data/app_store_domains_security.dart:268-269",
+        "test/runtime_audit_w16_security_accounts_test.dart:560-640"
+      ]
     }
   ],
   "candidates": [
