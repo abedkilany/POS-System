@@ -1702,6 +1702,19 @@
         "test/runtime_audit_w12_printing_test.dart:102-169",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-143.md"
       ]
+    },
+    {
+      "requirement_id": "SEC-010.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the control-plane password-reset request sends normalized loginName, resetCode, and newPassword without a request ID/idempotency key. The UI `_loggingIn` state only suppresses overlapping submission while the first request is unresolved; after completion a repeat can submit again, and the server's consumed-code/replay semantics are not represented. Local application then hashes and saves the password separately; same-intent replay creates a fresh salted hash and updatedAt. Existing witnesses cover one successful reset and in-flight affordance only. Keep MISSING / NOT_RUN pending a server replay contract and remote-plus-local effect witness.",
+      "source_references": [
+        "lib/core/services/account_auth_service.dart:456-470",
+        "lib/features/security/login_gate_page_methods_02.dart:119-150",
+        "lib/data/app_store_identity_users_authentication.dart:332-351",
+        "lib/data/app_store_identity_users.dart:631-640",
+        "docs/runtime-audit/t01c-next/m02/w1/SEC-003-010-boundary-review.json"
+      ]
     }
   ],
   "candidates": [
