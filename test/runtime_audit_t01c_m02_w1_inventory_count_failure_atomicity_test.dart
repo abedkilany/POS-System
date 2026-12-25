@@ -13,6 +13,11 @@ void main() {
     () async {
       final store = await support.readyPhase5SqliteStore();
       final database = SqliteMigrationManager.database!;
+      final initialSyncEventCount = store.sync.changes.length;
+      final initialPendingSyncCount = (await database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM pending_sync_changes',
+      ).getSingle())
+          .read<int>('row_count');
       await database.customStatement('''
         CREATE TRIGGER w1_reject_inventory_count_insert
         BEFORE INSERT ON inventory_counts
@@ -60,6 +65,11 @@ void main() {
         ],
       ).getSingle();
       expect(durableRows.read<int>('count'), 0);
+      expect(store.sync.changes, hasLength(initialSyncEventCount));
+      final pendingSyncRows = await database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM pending_sync_changes',
+      ).getSingle();
+      expect(pendingSyncRows.read<int>('row_count'), initialPendingSyncCount);
     },
   );
 }
