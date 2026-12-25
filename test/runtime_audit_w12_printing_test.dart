@@ -64,6 +64,41 @@ void main() {
 
     await store.security.applySessionUser(
       activeUser: const AppUser(
+        id: 'w12-report-manager',
+        fullName: 'W12 Report Manager',
+        username: 'w12-report-manager',
+        passwordHash: '',
+        roleId: 'w12-report-manager',
+        extraPermissions: <String>{
+          AppPermission.inventoryView,
+          AppPermission.inventoryWarehousesManage,
+        },
+      ),
+      currentRole: 'W12 Report Manager',
+      permissions: <String>{
+        AppPermission.inventoryView,
+        AppPermission.inventoryWarehousesManage,
+      },
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: InventoryPage(store: store)),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Warehouses'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Print warehouse inventory'), findsOneWidget);
+
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
         id: 'w12-report-reader',
         fullName: 'W12 Report Reader',
         username: 'w12-report-reader',
