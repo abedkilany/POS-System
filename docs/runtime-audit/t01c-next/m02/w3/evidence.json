@@ -912,6 +912,18 @@
         "test/runtime_audit_t01c_m02_w3_product_create_test.dart:12-30",
         "test/runtime_audit_t01c_m02_w3_product_create_test.dart:121-152"
       ]
+    },
+    {
+      "requirement_id": "AUX-073.invalid_boundary",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The fixture inserts both an empty product_id and a whitespace-only product_id alongside duplicate active snapshots and a tombstone, then runs the actual SQLite foundation normalization. Direct SQL checks assert the duplicate valid identity is reduced to the deterministic retained row while both blank/whitespace rows and the deleted historical row remain, and verify the partial unique index exists. This exercises the source-defined trim(product_id) <> empty boundary and its durable preservation behavior; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:711-742",
+        "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:55-127"
+      ]
     }
   ]
 }
