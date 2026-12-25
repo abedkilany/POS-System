@@ -220,5 +220,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_permissions_test.dart",
     "selector": "M03 assistant history hides another user conversation from rename controls",
     "reason": "Creates and completes a saved conversation under the fixture owner, switches to a different signed-in user, opens the actual assistant history dialog, and verifies the other user\u2019s title and rename/delete controls are absent while the persisted conversation remains."
+  },
+  {
+    "requirement_id": "AUX-013.concurrency",
+    "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_concurrency_test.dart",
+    "selector": "M03 overlapping recovery checkpoint requests produce one artifact",
+    "reason": "Starts two verified checkpoint requests concurrently against an isolated Host and temporary backup directory, expects one successful verification and one running-state rejection, then verifies exactly one nonempty artifact and one recovery_checkpoint_created audit row."
   }
 ]
