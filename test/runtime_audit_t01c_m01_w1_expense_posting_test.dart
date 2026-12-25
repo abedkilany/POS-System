@@ -222,4 +222,100 @@ void main() {
       expect(journals.read<int>('row_count'), 0);
     },
   );
+
+  testWidgets(
+    'failed expense posting leaves draft and financial ledgers unchanged',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      const expenseId = 'm01-w1-expense-post-failure';
+      final store = await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateExpense(
+          Expense(
+            id: expenseId,
+            title: 'M01 W1 failed posting expense',
+            category: 'Office',
+            amount: 23.5,
+            date: DateTime.utc(2026, 6, 15),
+            notes: 'M01 W1 failure atomicity witness',
+            status: 'Draft',
+          ),
+        );
+        return ready;
+      });
+      await tester.pumpWidget(_wrapExpensesPage(ExpensesPage(store: store!)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final card = find.ancestor(
+        of: find.text('M01 W1 failed posting expense'),
+        matching: find.byType(Card),
+      );
+      final actions = find.descendant(
+        of: card,
+        matching: find.byType(PopupMenuButton<String>),
+      );
+      await tester.tap(actions);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('post_expense')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byKey(const ValueKey('ExpensePostCreditButton')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final db = SqliteMigrationManager.database!;
+      await db.customStatement('''
+        CREATE TEMP TRIGGER m01_w1_fail_credit_expense_post
+        BEFORE INSERT ON journal_entries
+        WHEN NEW.reference_type = 'expense'
+        BEGIN SELECT RAISE(ABORT, 'injected expense posting failure'); END
+      ''');
+      try {
+        await tester.tap(find.widgetWithText(FilledButton, 'Post'));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS m01_w1_fail_credit_expense_post',
+        );
+      }
+      final inMemory = store.commerce.expenses.singleWhere(
+        (expense) => expense.id == expenseId,
+      );
+      expect(inMemory.isDraft, isTrue);
+      final persisted = await db.customSelect(
+        'SELECT expense_status, payload_json FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(persisted.read<String>('expense_status'), 'Draft');
+      expect(
+        (jsonDecode(persisted.read<String>('payload_json'))
+            as Map<String, dynamic>)['status'],
+        'Draft',
+      );
+      for (final table in <String>[
+        'journal_entries',
+        'account_transactions',
+        'cash_ledger_transactions',
+      ]) {
+        final count = await db.customSelect(
+          'SELECT COUNT(*) AS row_count FROM $table WHERE reference_id = ?',
+          variables: <Variable<Object>>[Variable<String>(expenseId)],
+        ).getSingle();
+        expect(count.read<int>('row_count'), 0, reason: table);
+      }
+      final journalLines = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM journal_lines WHERE entry_id IN '
+        "(SELECT id FROM journal_entries WHERE reference_type = 'expense' "
+        'AND reference_id = ?)',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(journalLines.read<int>('row_count'), 0);
+      final cashOperations = await db.customSelect(
+        'SELECT COUNT(*) AS row_count FROM cash_operations '
+        "WHERE idempotency_key = 'expense:$expenseId' AND deleted_at = ''",
+      ).getSingle();
+      expect(cashOperations.read<int>('row_count'), 0);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

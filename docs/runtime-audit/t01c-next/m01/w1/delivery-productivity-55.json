@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "798ad523af212b33faafe536967c7df6934942a7",
+  "scope": "One current-ledger-filtered EXP-004 UI failure-atomicity witness with injected journal failure",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-004.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "failed expense posting leaves draft and financial ledgers unchanged",
+        "line": 227
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:527-680; lib/core/services/accounting_service_expenses.dart:19-58",
+      "verification_logic": "Open the owning Post dialog on a durable draft, select credit, inject a TEMP SQLite journal-insert abort, attempt post, and remove the trigger in finally. Compare the persisted/AppStore expense as Draft and verify no linked journal/lines, account transactions, cash operations or cash-ledger rows were produced.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
