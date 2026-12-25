@@ -4,27 +4,11 @@
   "base_commit": "f7752d38",
   "scope": "M01-W3 cash monitoring and open-drawer report access gate",
   "bundle_summary": {
-    "keys": 1,
-    "review_candidates": 1,
+    "keys": 0,
+    "review_candidates": 0,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
-  "requirements": [
-    {
-      "requirement_id": "RPT-011.permissions",
-      "axis": "permissions",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
-        "selector": "AUD-T01C-M01-W3-RPT011-PERMISSIONS",
-        "line": 52
-      },
-      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart#L52",
-      "verification_logic": "A denied accounting actor sees the access denial. After remount as accounting.view, open the Accounting administration cash drawer variance report section and verify the closed drawer with a 5.00 shortage is listed.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    }
-  ]
+  "requirements": []
 }

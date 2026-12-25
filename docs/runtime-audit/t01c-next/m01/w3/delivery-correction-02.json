@@ -16,6 +16,18 @@
       "requirement_id": "RPT-022.permissions",
       "canonical_status": "ACCEPTED_NOT_RUN",
       "action": "removed_duplicate_candidate"
+    },
+    {
+      "manifest": "delivery-batch-14.json",
+      "requirement_id": "RPT-010.permissions",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
+    },
+    {
+      "manifest": "delivery-batch-13.json",
+      "requirement_id": "RPT-011.permissions",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "action": "removed_duplicate_candidate"
     }
   ]
 }

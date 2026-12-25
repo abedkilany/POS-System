@@ -51,6 +51,7 @@ void main() {
   // AUD-T01C-M01-W3-RPT022-PERMISSIONS
   // AUD-T01C-M01-W3-RPT011-PERMISSIONS
   // AUD-T01C-M01-W3-RPT010-PERMISSIONS
+  // AUD-T01C-M01-W3-RPT014-PERMISSIONS
   testWidgets(
     'accounting reader can view cash monitoring and open drawer reports',
     (tester) async {
@@ -212,6 +213,16 @@ void main() {
           findsOneWidget,
         );
       }
+
+      await tester.tap(find.text('Financial reports').first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('inventory')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final manufacturingCostHeading = find.text('Manufacturing order cost');
+      expect(manufacturingCostHeading, findsOneWidget);
+      await tester.tap(manufacturingCostHeading);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('No data'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

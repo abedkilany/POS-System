@@ -4,27 +4,11 @@
   "base_commit": "951df2e6",
   "scope": "M01-W3 cash and bank movement report access gate",
   "bundle_summary": {
-    "keys": 1,
-    "review_candidates": 1,
+    "keys": 0,
+    "review_candidates": 0,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
-  "requirements": [
-    {
-      "requirement_id": "RPT-010.permissions",
-      "axis": "permissions",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart",
-        "selector": "AUD-T01C-M01-W3-RPT010-PERMISSIONS",
-        "line": 53
-      },
-      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_monitor_reports_permission_test.dart#L53",
-      "verification_logic": "After verifying an unprivileged actor is denied and remounting as an accounting reader, open the Cash & banks tab and its cash-bank movement report. Compare the rendered report state to the report service result: the empty-state message when there are no rows, or a returned account code when rows exist.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
-      "execution": "NOT_RUN"
-    }
-  ]
+  "requirements": []
 }
