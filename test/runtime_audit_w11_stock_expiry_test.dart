@@ -591,6 +591,26 @@ void main() {
       ),
       1,
     );
+    final reversalMovement = await db.customSelect(
+      '''
+      SELECT product_id AS productId, warehouse_id AS warehouseId,
+             batch_id AS batchId, quantity, reversal_of_movement_id AS sourceId
+      FROM stock_movements
+      WHERE reversal_of_movement_id = ? AND deleted_at = ''
+      ''',
+      variables: <Variable<Object>>[Variable<String>(original.id)],
+    ).getSingle();
+    expect(reversalMovement.read<String>('productId'), original.productId);
+    expect(reversalMovement.read<String>('warehouseId'), warehouse.id);
+    expect(reversalMovement.read<String>('batchId'), batchId);
+    expect(reversalMovement.read<double>('quantity'), 2);
+    expect(reversalMovement.read<String>('sourceId'), original.id);
+    final originalMovement = await db.customSelect(
+      'SELECT quantity, deleted_at FROM stock_movements WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(original.id)],
+    ).getSingle();
+    expect(originalMovement.read<double>('quantity'), -2);
+    expect(originalMovement.read<String>('deleted_at'), '');
     final restartedBatchState = await _afterSqliteRestart(store, (reopened) async {
       final row = await SqliteMigrationManager.database!.customSelect(
         'SELECT status FROM inventory_batches WHERE id = ?',
