@@ -697,6 +697,31 @@
       ]
     },
     {
+      "requirement_id": "SET-002.sync",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-S-01 store profile sync includes all settings payloads",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate saves a store profile and checks both the in-memory store_profile change and an independently queried durable sync_events row. It asserts the update operation and persisted branch code, legal name, logo filename/data, and default sale-invoice currency. This directly covers selected payload fields at the local durable queue boundary; no delivery acknowledgement or remote receiver behavior is claimed. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
+        "test/runtime_audit_w14_store_currency_test.dart:461-520"
+      ]
+    },
+    {
+      "requirement_id": "SET-002.permissions",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-P-01 settings permission denies currency/default changes",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "With a session user holding no permissions, the candidate invokes the store-profile settings mutation and expects a permission denial. It verifies live currency fields and the serialized store_profile_v5 settings row remain unchanged and no store_profile sync change is queued. This independently observes the denied action's cache, durable profile, and sync side effects; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+        "test/runtime_audit_w14_store_currency_test.dart:232-271"
+      ]
+    },
+    {
       "requirement_id": "MFG-008.reversal",
       "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
       "selector": "AUD-T01C-W13-MFG-008-R-01 completion reverses with linked compensating movements and journal",
@@ -950,6 +975,44 @@
         "lib/data/app_store_warehouse_cash_transfer_edit.dart:123-147",
         "lib/data/app_store_warehouse_cash_transfer_edit.dart:340-370",
         "test/runtime_audit_w12_counts_transfers_test.dart:861-914"
+      ]
+    },
+    {
+      "requirement_id": "INV-014.normal",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate creates an open count session, records a counted quantity of 5 for a tracked product, and successfully resets that line under the manager permission. It independently reads the SQLite inventory-count row and verifies the line is no longer counted while the session stays open and warehouse stock stays at 8; a fresh AppStore after reopen confirms the reset state and stock persisted. This is the successful baseline path for the indexed reset operation; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory.dart:113-149",
+        "test/runtime_audit_w12_counts_transfers_test.dart:224-346"
+      ]
+    },
+    {
+      "requirement_id": "AUX-064.invalid_boundary",
+      "test_path": "test/runtime_audit_w12_accounting_migration_test.dart",
+      "selector": "AUD-T01C-W12-AUX064-I-01 classification blocks a ledger valuation mismatch",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate establishes posted inventory value, lowers the authoritative batch unit cost so the independently computed physical valuation no longer matches GL, and invokes the classification migration. It expects the source-defined false result, directly reads a blocked marker value, and verifies the journal-entry count is unchanged, so the invalid valuation boundary does not create a balancing reclassification entry. Startup\u2019s caller catches migration errors and leaves the app available for repair; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/accounting_service_inventory_setup.dart:196-284",
+        "lib/data/app_store_startup_migrations.dart:111-135",
+        "test/runtime_audit_w12_accounting_migration_test.dart:62-101"
+      ]
+    },
+    {
+      "requirement_id": "INV-009.calculation",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV009-CALCULATION positive batch adjustment values stock and journal at batch cost",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate seeds five units at a direct batch unit cost of 4, then applies a positive batch adjustment of 2. It independently checks the durable batch balance is 7, the new movement quantity and unit cost are 2 and 4, and the posted adjustment journal contains two lines whose debit and credit totals are each 8. The expected valuation is fixture-derived (2 \u00d7 4); execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:366-510",
+        "lib/core/services/accounting_service_inventory_mutations.dart:256-320",
+        "test/runtime_audit_w11_stock_expiry_test.dart:1727-1810"
       ]
     }
   ]
