@@ -69,6 +69,16 @@ void main() {
       profile: store.runtime.profile,
     );
     expect(String.fromCharCodes(zeroOutputPdf.take(4)), '%PDF');
+    final negativeOutput = estimated.copyWith(outputQuantity: -2);
+    expect(
+      await store.inventory.estimateBillOfMaterialsUnitCost(negativeOutput),
+      0,
+    );
+    final negativeOutputPdf = await ManufacturingPdfService.buildBillOfMaterialsPdf(
+      bom: negativeOutput,
+      profile: store.runtime.profile,
+    );
+    expect(String.fromCharCodes(negativeOutputPdf.take(4)), '%PDF');
     final after = await SqliteMigrationManager.database!.customSelect(
       'SELECT COUNT(*) AS n FROM bill_of_materials_lines WHERE bill_of_material_id = ?',
       variables: <Variable<Object>>[Variable<String>(stored.id)],

@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "W13 test and cited manufacturing/PDF implementation blobs match recorded W1 base and current lane; untested invalid outcomes remain open",
+    "evidence_update": "Adds a negative output-quantity boundary beside the existing zero-output case: both estimates resolve to zero unit cost and the PDF service still returns a PDF document, with the persisted recipe-line count unchanged. Candidate remains unexecuted; status remains PARTIAL / NOT_RUN.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -23,15 +23,15 @@
         "selector": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
         "line": 65,
         "line_start": 65,
-        "line_end": 76
+        "line_end": 87
       },
       "source_reference": [
         "lib/models/manufacturing.dart:79-82",
         "lib/features/inventory/manufacturing_page_methods_01.dart:332-349"
       ],
-      "verification_logic": "The test derives a valid recipe estimate, changes only the copied output quantity to zero, asserts the unit-cost calculation returns zero, builds a PDF from that zero-output value and checks its PDF signature, then independently queries the persisted BOM line count and asserts it is unchanged. The model guard and print route show the applicable zero-output boundary and the calculation path.",
+      "verification_logic": "The W13 witness estimates a valid recipe and confirms current catalog names/costs, then checks zero and negative output quantities both resolve to zero unit cost and produce valid PDF bytes. It independently checks the persisted BOM line count is unchanged. The model getter defines non-positive output as zero unit cost; the print route handles the estimated snapshot. Test execution remains NOT_RUN.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "The W13 test and all cited model/route/PDF implementation files have exact blob matches with the recorded W1 base and current W1 tree. The test covers the zero-output boundary and valid PDF/no-write result; it does not establish other invalid input boundaries or UI-visible denial/error behavior. Keep PARTIAL pending those scoped outcomes and independent semantic review.",
+      "blocker": "The witness now covers zero and negative output quantities and no-write behavior; it does not establish other invalid input boundaries or UI-visible denial/error behavior. Keep PARTIAL pending those scoped outcomes and independent semantic review.",
       "execution": "NOT_RUN"
     }
   ]
