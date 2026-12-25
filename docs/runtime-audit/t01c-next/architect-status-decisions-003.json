@@ -1,0 +1,18 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-024.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "70312f9ed0e8ecbff40474b1f165da4c1cc8db36",
+      "witness_revision": "70312f9ed0e8ecbff40474b1f165da4c1cc8db36",
+      "test_path": "test/runtime_audit_t01c_m03_w2_suspend_remote_failure_atomicity_test.dart",
+      "line": 20,
+      "selector": "M03 suspend remote failure leaves local device suspension",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun witness drives the Settings suspend action through a local Direct control-plane fixture, verifies the exact device-suspend payload and HTTP 503 response, and independently reads the durable local suspended-device set, which remains changed. This is a concrete local/remote split for the failed remote request, not proof of atomic handling or remote success. Keep PARTIAL and open pending an agreed failure outcome; execution remains NOT_RUN."
+    }
+  ]
+}

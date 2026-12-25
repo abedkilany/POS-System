@@ -47108,6 +47108,21 @@
       "disposition": "OPEN_PARTIAL",
       "execution": "NOT_RUN",
       "source_sha256": "c5d13bc68d8ce70b8d23ddee3dac62b235828ec18b78e00781294be53dec6e8b"
+    },
+    {
+      "manager": "M03",
+      "head": "70312f9ed0e8ecbff40474b1f165da4c1cc8db36",
+      "requirement_id": "SYS-024.failure_atomicity",
+      "witness_ref": "70312f9ed0e8ecbff40474b1f165da4c1cc8db36",
+      "test_path": "test/runtime_audit_t01c_m03_w2_suspend_remote_failure_atomicity_test.dart",
+      "line": 20,
+      "selector": "M03 suspend remote failure leaves local device suspension",
+      "reason": "The unrun witness drives the Settings suspend action through a local Direct control-plane fixture, verifies the exact device-suspend payload and HTTP 503 response, and independently reads the durable local suspended-device set, which remains changed. This is a concrete local/remote split for the failed remote request, not proof of atomic handling or remote success. Keep PARTIAL and open pending an agreed failure outcome; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+      "disposition": "OPEN_PARTIAL",
+      "execution": "NOT_RUN",
+      "source_sha256": "a702d7f49dba5d9dc2db5ec3abec96a6ffb005dfa9220d0b7b3ef88bfa073243"
     }
   ],
   "architect_decisions": {
@@ -83541,6 +83556,27 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "c5d13bc68d8ce70b8d23ddee3dac62b235828ec18b78e00781294be53dec6e8b"
+      }
+    },
+    {
+      "requirement_id": "SYS-024.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun witness drives the Settings suspend action through a local Direct control-plane fixture, verifies the exact device-suspend payload and HTTP 503 response, and independently reads the durable local suspended-device set, which remains changed. This is a concrete local/remote split for the failed remote request, not proof of atomic handling or remote success. Keep PARTIAL and open pending an agreed failure outcome; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "70312f9ed0e8ecbff40474b1f165da4c1cc8db36",
+        "requirement_id": "SYS-024.failure_atomicity",
+        "witness_ref": "70312f9ed0e8ecbff40474b1f165da4c1cc8db36",
+        "test_path": "test/runtime_audit_t01c_m03_w2_suspend_remote_failure_atomicity_test.dart",
+        "line": 20,
+        "selector": "M03 suspend remote failure leaves local device suspension",
+        "reason": "The unrun witness drives the Settings suspend action through a local Direct control-plane fixture, verifies the exact device-suspend payload and HTTP 503 response, and independently reads the durable local suspended-device set, which remains changed. This is a concrete local/remote split for the failed remote request, not proof of atomic handling or remote success. Keep PARTIAL and open pending an agreed failure outcome; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "a702d7f49dba5d9dc2db5ec3abec96a6ffb005dfa9220d0b7b3ef88bfa073243"
       }
     }
   ]

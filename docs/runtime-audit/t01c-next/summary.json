@@ -12,8 +12,8 @@
   },
   "after": {
     "ACCEPTED_NOT_RUN": 2130,
-    "PARTIAL": 666,
-    "MISSING": 587,
+    "PARTIAL": 667,
+    "MISSING": 586,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
@@ -28,7 +28,7 @@
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "ACCEPTED_NOT_RUN": 529,
-    "PARTIAL": 15,
+    "PARTIAL": 16,
     "DUPLICATE": 4,
     "PENDING": 1,
     "REJECTED": 8
