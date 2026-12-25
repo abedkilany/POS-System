@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -68,6 +69,8 @@ void main() {
       final beforeProfile =
           jsonDecode(beforeRow.read<String>('value')) as Map<String, dynamic>;
       final desiredValue = !store.runtime.profile.allowNegativeCashBalance;
+      final policyBefore = AccountingService.allowNegativeCashBalance;
+      expect(policyBefore, store.runtime.profile.allowNegativeCashBalance);
       await db.customStatement('''
         CREATE TRIGGER w2_reject_negative_cash_profile_write
         BEFORE INSERT ON settings
@@ -88,6 +91,7 @@ void main() {
         );
 
         expect(store.runtime.profile.allowNegativeCashBalance, desiredValue);
+        expect(AccountingService.allowNegativeCashBalance, desiredValue);
         final afterRow = await db.customSelect(
           "SELECT value FROM settings WHERE key = 'store_profile_v5'",
         ).getSingle();
