@@ -2189,6 +2189,19 @@
         "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:716-735",
         "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:55-138"
       ]
+    },
+    {
+      "requirement_id": "SEC-007.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_replay_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-RI-01 repeated exact role create keeps one role but records create and update events",
+      "status": "CANDIDATE_NOT_RUN",
+      "execution": "NOT_RUN",
+      "reason": "Repeats the same addOrUpdateRole request with authorization before both calls. Checks one persisted role still matches the requested name/permissions and direct pending_sync_changes rows contain create then update with the same role payload. This is duplicate-effect evidence and does not claim replay idempotency; the API has no request token or dedupe contract.",
+      "source_references": [
+        "lib/data/app_store_identity_users_authentication.dart:392-449",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-151",
+        "test/runtime_audit_t01c_m02_w3_role_replay_test.dart"
+      ]
     }
   ]
 }
