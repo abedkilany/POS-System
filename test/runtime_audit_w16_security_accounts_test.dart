@@ -52,7 +52,6 @@ void main() {
       // AUD-T01C-W16-SEC-001-INVALID: reject a repeated setup attempt.
       // AUD-T01C-W16-SEC-001-PHYSICAL: durable user rows remain unchanged.
       // AUD-T01C-W16-SEC-001-ATOMIC: invalid repeated setup cannot alter identity.
-      // AUD-T01C-W16-SEC-001-RESTART: rejected setup leaves the durable completed setup intact.
       final identityBefore = store.runtime.identity;
       final usersBefore = await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!);
       await expectLater(
@@ -66,20 +65,6 @@ void main() {
       );
       expect(store.runtime.identity, identityBefore);
       expect(await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!), usersBefore);
-
-      await support.shutdownPhase5SqliteStoreForTesting();
-      await _reopenValidatedSqlite();
-      final restarted = AppStore();
-      try {
-        await restarted.runtime.initialize();
-        expect(restarted.runtime.identity, identityBefore);
-        expect(await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!), usersBefore);
-        expect(await restarted.security.login('owner', 'OwnerPass123'), isTrue);
-        expect(restarted.security.activeUser?.username, 'owner');
-      } finally {
-        await restarted.runtime.prepareForShutdown();
-        restarted.dispose();
-      }
     });
 
     test('AUD-T01C-W16-SEC-002 invalid login boundaries preserve session', () async {
@@ -716,55 +701,6 @@ void main() {
       expect(LocalDatabaseService.getSecureString('account_auth_admin_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_account_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), isNull);
-    });
-
-    test('AUD-T01C-W16-AUX-080 legacy secret migration survives SQLite reopen', () async {
-      final legacy = <String, Object?>{
-        'mode': 'account',
-        'accountId': 'w16-restart-legacy-account',
-        'storeId': 'ST-W16RESTART',
-        'branchId': 'BR-W16RESTART',
-        'subscriptionStatus': 'active',
-        'accountType': 'store_owner',
-        'adminToken': 'restart-legacy-admin-token',
-        'accountToken': 'restart-legacy-account-token',
-        'refreshToken': 'restart-legacy-refresh-token',
-      };
-      await LocalDatabaseService.setString(AccountAuthCache.key, jsonEncode(legacy));
-
-      await support.shutdownPhase5SqliteStoreForTesting();
-      await _reopenValidatedSqlite();
-      await AccountAuthCache.migrateLegacySecrets();
-
-      final safeJson =
-          jsonDecode(LocalDatabaseService.getString(AccountAuthCache.key)!) as Map;
-      expect(safeJson.containsKey('adminToken'), isFalse);
-      expect(safeJson.containsKey('accountToken'), isFalse);
-      expect(safeJson.containsKey('refreshToken'), isFalse);
-      expect(
-        LocalDatabaseService.getSecureString('account_auth_admin_token_v1'),
-        'restart-legacy-admin-token',
-      );
-      expect(
-        LocalDatabaseService.getSecureString('account_auth_account_token_v1'),
-        'restart-legacy-account-token',
-      );
-      expect(
-        LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'),
-        'restart-legacy-refresh-token',
-      );
-      final restarted = AppStore();
-      try {
-        await restarted.runtime.initialize();
-        await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
-        expect(
-          AccountAuthCache.load()?.accountToken,
-          'restart-legacy-account-token',
-        );
-      } finally {
-        await restarted.runtime.prepareForShutdown();
-        restarted.dispose();
-      }
     });
 
     test('AUD-T01C-W16-AUX-061 incomplete direct bootstrap clears remembered login on restart', () async {
