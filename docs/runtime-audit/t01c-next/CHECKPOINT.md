@@ -664,3 +664,19 @@ Latest reviewed gaps: PRD-017's injected failure is the wrong operation (set/cre
 - W2 added SET-001 physical reads of the settings row and `local_key_values` mirror; independent W1 review is pending. W1 independently reviewed SET-015 retry behavior and found two identical durable events without request identity/approved semantics; row remains MISSING/NOT_RUN.
 - Architect local HEAD `d751c02`; W1 `6111ce84125deef5846ac623e25c34941e0d4386`; W2 `2c064d896dacc3d72a266b2278f1ca80ddd09222`; W3 last verified `3cf99c5ccdb0e4e9215d62101270aecc943e880c`.
 - Tests remain `NOT_RUN`. No test/analyzer/build/app/actions. Push unavailable due invalid GitHub auth.
+
+
+### Latest checkpoint after Decision 219
+
+- M02 440 accepted / 204 open (137 PARTIAL, 49 MISSING, 18 BLOCKED). Overall 3,428 mandatory, 2,235 accepted, 1,193 open, 298 historical cells. Execution remains `NOT_RUN` everywhere.
+- Decision 219 accepts SET-001.physical_reads_writes only for same-role local SQLite setup identity/device-state mirrors and specified fields; no role transition or remote sync claim.
+- W1 latest `ea15524191f115d5c785db1ee13acae71776ba15`; W2 `aa07fa6550ddd27487a5d243edbda462a13de857`; W3 `3cf99c5ccdb0e4e9215d62101270aecc943e880c` (still no newer verified worktree commit). Architect HEAD `6548e2a6716d6aaa55d136cdbbb7f3e47fc4a345`.
+- W1 SEC-014.sync note: no test controls host response/apply/ACK and durable suspension state across both Direct/LAN branches. W2 has removed redundant accepted SET-014 candidates from its lane manifest.
+
+
+### Latest checkpoint after Decision 220
+
+- M02: 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED). Overall: 3,428 mandatory, 2,236 accepted, 1,192 open, 298 historical cells. Tests all `NOT_RUN`.
+- Decision 220 accepts only PRD-014 price-list → SalesPage cart transfer for configured retail/wholesale/bulk values; no product editor, bulk adjustment UI or sale posting claim.
+- W1 latest `816818e2a64ec794b292e8164f6ede88d3fea168`; W2 `3ed302bf188dc283045fd46af8f2ae2c95ee8072`; W3 `6957cf060a43c12332d487ead93acd068a6e35c5`. Architect HEAD `579210418744e060f40c903cfb5b400b0757d36f`.
+- W1 review found PRD-002.normal's cited external W10 files absent from the pinned tree; no behavioral Add Product UI witness is available. W2's current PRD-002 cross-module note maps the separate owner calls but no combined Products edit postimage. W3 is continuing on another open row.

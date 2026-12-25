@@ -679,3 +679,9 @@ Latest continuation review: W2's PRD-017 failure candidate is for `setProductPri
 
 
 Current local checkpoint: M02 remains 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W2's SET-001 physical-read candidate now queries both the `settings` row and `local_key_values` mirror after a valid setup identity update. W1 is independently reviewing that candidate. W1 also reviewed SET-015.retry and confirmed duplicate identical profile events with no request identity/approved replay semantics; it remains MISSING/NOT_RUN.
+
+
+Decision 219 accepts SET-001.physical_reads_writes for the bounded same-role local setup identity update: the test compares complete app_identity_v1 settings JSON to the requested identity, both SQLite mirrors, device/branch/host/transport fields and unchanged global/Direct/LAN cursor fields. No role-transition or remote transport assertion is made; execution remains NOT_RUN. M02 is 440 accepted / 204 open (137 PARTIAL, 49 MISSING, 18 BLOCKED). W1 independently mapped SEC-014.sync's absent controlled Host/ACK/persisted suspension witness; it stays MISSING/NOT_RUN.
+
+
+Decision 220 accepts `PRD-014.cross_module` only for price-list tiers reaching the SalesPage cart: the actual retail/wholesale/bulk selectors produce the exact configured values. The test does not cover the Products editor, bulk adjustment UI, or persisted sale posting. M02 is now 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED). W1 reviewed W3's SET-005/SET-008 candidates: malformed-logo parsing adds distinct model-only coverage; the empty documentNumbering case duplicates an existing shared case. W1 also confirmed PRD-002 normal UI remains uncovered in the pinned branch (the cited W10 files are absent), and PRD-014's cart consumer scope is valid but limited.

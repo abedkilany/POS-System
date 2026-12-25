@@ -329,3 +329,9 @@ W1 independently reviewed W2's PRD-017 trigger witness and found it covers `setP
 
 
 Latest open work: SET-001 gained a stronger direct settings/mirror observation for a valid setup identity write; its independent review is pending. SET-015 retry review confirms equal policy updates produce duplicate durable profile events and lack a request identity or approved replay rule. No status changes; both remain open and NOT_RUN.
+
+
+Decision 219 accepts the local dual-mirror physical writes for `SET-001.physical_reads_writes` in a same-role setup identity update, including complete requested identity JSON, identity mirrors, device-state mirrors and unchanged transport cursors. Role-transition and remote transport behavior remain outside that scope. W1 separately documented that SEC-014.sync lacks a controlled host response, applied-state, cursor/ACK and durable suspension witness; it remains MISSING/NOT_RUN. M02 now has 440 accepted / 204 open (137 PARTIAL, 49 MISSING, 18 BLOCKED).
+
+
+Decision 220 accepts PRD-014 cross-module handoff for the SalesPage cart only: seeded retail/wholesale/bulk values 12/9/7 appear after the corresponding UI price-tier selections. Persisted sale posting and product editor/bulk-adjustment routes remain outside scope. W1's source review also found the PRD-002 UI witnesses cited from the old worker note are absent from the pinned branch; direct-owner/source-string tests do not establish Add Product UI behavior. M02 now has 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED).

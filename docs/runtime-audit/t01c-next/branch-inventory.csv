@@ -274,3 +274,11 @@ audit/t01c/next/architect-m02,d751c02,current-next,M02 architect continuation,lo
 audit/t01c/next/m02/w1,6111ce84125deef5846ac623e25c34941e0d4386,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
 audit/t01c/next/m02-w2,2c064d896dacc3d72a266b2278f1ca80ddd09222,current-next,M02-W2 continuation worker,local head; not pushed because GitHub token invalid
 audit/t01c/next/m02-w3,3cf99c5ccdb0e4e9215d62101270aecc943e880c,current-next,M02-W3 continuation worker,last verified local head; no newer update reported
+audit/t01c/next/architect-m02,6548e2a6716d6aaa55d136cdbbb7f3e47fc4a345,current-next,M02 architect continuation,local checkpoint; not pushed because GitHub token invalid
+audit/t01c/next/m02/w1,ea15524191f115d5c785db1ee13acae71776ba15,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w2,aa07fa6550ddd27487a5d243edbda462a13de857,current-next,M02-W2 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w3,3cf99c5ccdb0e4e9215d62101270aecc943e880c,current-next,M02-W3 continuation worker,last verified local head; no newer update reported
+audit/t01c/next/architect-m02,579210418744e060f40c903cfb5b400b0757d36f,current-next,M02 architect continuation,local checkpoint; not pushed because GitHub token invalid
+audit/t01c/next/m02/w1,816818e2a64ec794b292e8164f6ede88d3fea168,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w2,3ed302bf188dc283045fd46af8f2ae2c95ee8072,current-next,M02-W2 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w3,6957cf060a43c12332d487ead93acd068a6e35c5,current-next,M02-W3 continuation worker,local head; no newer local head verified at capture
