@@ -40,6 +40,7 @@
 | `SYS-039.concurrency` | `test/runtime_audit_t01c_m03_w3_database_delete_concurrency_test.dart` | Two independent DatabasePage navigators keep separate key-delete confirmations open; both confirmation callbacks are dispatched before pumping or awaiting either delete, and independent SQLite reads show both values absent with one audit row per key. |
 | `SYS-029.concurrency` | `test/runtime_audit_t01c_m03_w3_drive_backup_settings_concurrency_test.dart` | Two concurrent Drive settings saves complete; each persisted/reloaded field is one of the values from the submitted inputs. This does not claim whole-record atomicity or a winner ordering because `saveSettings` is a sequence of individual writes. |
 | `SYS-036.retry_idempotency` | `test/runtime_audit_t01c_m03_w3_database_sql_retry_idempotency_test.dart` | Replaying the identical `INSERT OR IGNORE` script leaves one exact key/value row, while the SQL write audit count advances twice. This is scoped partial idempotency: the business row is stable but the full audited operation is not side-effect-free on replay. |
+| `AUX-022.normal`, `AUX-022.invalid_boundary` | `test/runtime_audit_t01c_m03_w3_admin_subscriber_delete_boundary_test.dart` | A mocked `AccountAuthService` DELETE request carries the trimmed bearer token and selected account ID and decodes a successful response; a whitespace-only token returns the defined sign-in failure without issuing HTTP. These are service-boundary witnesses only: they do not establish UI confirmation, remote server deletion, or downstream account effects. |
 
 The selected-key cancellation assertion is retained as an additional invariant but is not claimed as an invalid-boundary candidate. No decision has been made here to accept any candidate. Architect review is required.
 
@@ -64,3 +65,4 @@ The all-diagnostics export/reopen test is supplemental only, not an `AUX-039.res
 - No test, analyzer, build, application, or GitHub Actions command was run. Every test remains `NOT_RUN`.
 - Only static source inspection and `git diff --check` were used for review.
 - Commits were pushed to the isolated W3 production branch with `[skip ci]`.
+- The AUX-022 witness is intentionally scoped to the injected HTTP service boundary; no live control-plane request was made.
