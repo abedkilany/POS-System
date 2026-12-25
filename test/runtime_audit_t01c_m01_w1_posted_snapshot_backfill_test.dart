@@ -605,4 +605,89 @@ void main() {
       expect(purchaseRows.read<int>('row_count'), 1);
     },
   );
+
+  test(
+    'snapshot backfill failure keeps SQLite and loaded sales consistent',
+    () async {
+      const customerId = 'm01-w1-snapshot-failure-customer';
+      const productId = 'm01-w1-snapshot-failure-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Failure Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-FAILURE',
+          name: 'M01 W1 Snapshot Failure Product',
+          stock: 0,
+          price: 9,
+          cost: 3,
+        ),
+      );
+      Future<Sale> createSale() => store.commerce.createSale(
+            customerId: customerId,
+            customerName: 'M01 W1 Snapshot Failure Customer',
+            paymentMethod: 'Credit',
+            paymentStatus: 'credit',
+            items: <SaleItem>[
+              SaleItem(
+                productId: productId,
+                productName: 'M01 W1 Snapshot Failure Product',
+                quantity: 1,
+                unitPrice: 9,
+              ),
+            ],
+          );
+      final first = await createSale();
+      final second = await createSale();
+      final db = SqliteMigrationManager.database!;
+      for (final sale in <Sale>[first, second]) {
+        await db.customUpdate(
+          "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+          variables: <Variable<Object>>[Variable<String>(sale.id)],
+        );
+      }
+      await db.customStatement('''
+        CREATE TRIGGER m01_w1_reject_second_snapshot
+        BEFORE UPDATE OF posted_snapshot_json ON sales
+        WHEN OLD.id = '${second.id}'
+        BEGIN
+          SELECT RAISE(ABORT, 'M01 W1 injected second snapshot failure');
+        END
+        ''');
+      addTearDown(() => db.customStatement(
+          'DROP TRIGGER IF EXISTS m01_w1_reject_second_snapshot'));
+
+      final pageLoadStore = AppStore();
+      addTearDown(pageLoadStore.dispose);
+      await expectLater(
+        pageLoadStore.commerce.ensureSalesLoaded(),
+        throwsA(anything),
+      );
+
+      final persisted = await db.customSelect(
+        'SELECT id, posted_snapshot_json FROM sales WHERE id IN (?, ?) '
+        'ORDER BY id',
+        variables: <Variable<Object>>[
+          Variable<String>(first.id),
+          Variable<String>(second.id),
+        ],
+      ).get();
+      final loaded = pageLoadStore.commerce.sales
+          .where((sale) => sale.id == first.id || sale.id == second.id)
+          .toList(growable: false);
+      expect(persisted, hasLength(2));
+      expect(
+        persisted.every((row) => row.read<String>('posted_snapshot_json').isEmpty),
+        isTrue,
+      );
+      expect(loaded, hasLength(2));
+      expect(loaded.every((sale) => sale.postedSnapshot == null), isTrue);
+    },
+  );
 }
