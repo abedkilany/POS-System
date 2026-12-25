@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "958d85c52703689a4b9a22f97f524680da5ec7e2",
+  "scope": "One current-ledger-filtered PUR-002 failure-atomicity witness with an injected SQLite update abort",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-002.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+        "selector": "failed draft line replacement leaves purchase and queue unchanged",
+        "line": 116
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-120",
+      "verification_logic": "Seed a draft and snapshot its persisted header, line rows and purchase sync events. Install a temporary SQLite trigger that aborts the draft header update, attempt a replacement line edit, then verify all snapshots and the hydrated AppStore line/version remain unchanged. Drop the trigger in finally.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

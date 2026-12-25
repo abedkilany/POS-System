@@ -111,4 +111,104 @@ void main() {
       expect((payload['items'] as List<dynamic>).single['quantity'], 3);
     },
   );
+
+  test(
+    'failed draft line replacement leaves purchase and queue unchanged',
+    () async {
+      const productId = 'm01-w1-purchase-draft-failure-product';
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-DRAFT-FAILURE',
+          name: 'M01 W1 draft failure product',
+          stock: 0,
+          price: 9,
+          cost: 4,
+        ),
+      );
+      final draft = await store.commerce.createPurchase(
+        supplierId: 'm01-w1-purchase-draft-failure-supplier',
+        supplierName: 'M01 W1 draft failure supplier',
+        receiveNow: false,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 draft failure product',
+            quantity: 2,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      Future<Map<String, Object?>> purchaseSnapshot() async =>
+          (await db.customSelect(
+            'SELECT status, version, supplier_id, payment_status, paid_amount, '
+            'sync_status FROM purchases WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(draft.id)],
+          ).getSingle())
+              .data;
+      Future<List<Map<String, Object?>>> lineSnapshot() async =>
+          (await db.customSelect(
+            'SELECT product_id, quantity, unit_cost FROM purchase_items '
+            'WHERE purchase_id = ? ORDER BY rowid',
+            variables: <Variable<Object>>[Variable<String>(draft.id)],
+          ).get())
+              .map((row) => Map<String, Object?>.from(row.data))
+              .toList();
+      Future<List<Map<String, Object?>>> eventSnapshot() async =>
+          (await db.customSelect(
+            'SELECT operation, payload_json FROM sync_events '
+            "WHERE entity_type = 'purchase' AND entity_id = ? ORDER BY rowid",
+            variables: <Variable<Object>>[Variable<String>(draft.id)],
+          ).get())
+              .map((row) => Map<String, Object?>.from(row.data))
+              .toList();
+      final beforePurchase = await purchaseSnapshot();
+      final beforeLines = await lineSnapshot();
+      final beforeEvents = await eventSnapshot();
+      await db.customStatement('''
+        CREATE TEMP TRIGGER m01_w1_fail_draft_purchase_update
+        BEFORE UPDATE ON purchases
+        WHEN NEW.id = '${draft.id}'
+        BEGIN SELECT RAISE(ABORT, 'injected draft update failure'); END
+      ''');
+      try {
+        await expectLater(
+          store.commerce.updatePurchaseDraft(
+            purchaseId: draft.id,
+            expectedVersion: draft.version,
+            supplierId: draft.supplierId,
+            supplierName: draft.supplierName,
+            items: const <PurchaseItem>[
+              PurchaseItem(
+                productId: productId,
+                productName: 'M01 W1 draft failure product',
+                quantity: 3,
+                unitCost: 7,
+              ),
+            ],
+            paymentStatus: 'credit',
+            paymentMethod: 'Credit',
+          ),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS m01_w1_fail_draft_purchase_update',
+        );
+      }
+      expect(await purchaseSnapshot(), beforePurchase);
+      expect(await lineSnapshot(), beforeLines);
+      expect(await eventSnapshot(), beforeEvents);
+      final inMemory = store.commerce.purchases.singleWhere(
+        (purchase) => purchase.id == draft.id,
+      );
+      expect(inMemory.version, draft.version);
+      expect(inMemory.items, hasLength(1));
+      expect(inMemory.items.single.quantity, 2);
+      expect(inMemory.items.single.unitCost, 4);
+    },
+  );
 }
