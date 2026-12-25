@@ -788,6 +788,56 @@ void main() {
   );
 
   test(
+    'AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final updated = store.runtime.identity.copyWith(
+        deviceName: 'W14 physical identity witness',
+      );
+      await store.runtime.updateIdentityDuringSetup(updated);
+
+      final db = SqliteMigrationManager.database!;
+      final identitySettings = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final identityMirror = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final persistedIdentity =
+          jsonDecode(identitySettings.read<String>('value'))
+              as Map<String, dynamic>;
+      final mirroredIdentity =
+          jsonDecode(identityMirror.read<String>('value'))
+              as Map<String, dynamic>;
+      expect(persistedIdentity['deviceName'], updated.deviceName);
+      expect(mirroredIdentity, persistedIdentity);
+
+      final deviceStateSettings = await db.customSelect(
+        "SELECT value FROM settings "
+        "WHERE key = 'host_authoritative_sync_device_state_v1'",
+      ).getSingle();
+      final deviceStateMirror = await db.customSelect(
+        "SELECT value FROM local_key_values "
+        "WHERE key = 'host_authoritative_sync_device_state_v1'",
+      ).getSingle();
+      final persistedDeviceState =
+          jsonDecode(deviceStateSettings.read<String>('value'))
+              as Map<String, dynamic>;
+      expect(
+        jsonDecode(deviceStateMirror.read<String>('value')),
+        persistedDeviceState,
+      );
+      expect(persistedDeviceState['deviceId'], updated.deviceId);
+      expect(persistedDeviceState['storeId'], updated.storeId);
+      expect(persistedDeviceState['branchId'], updated.branchId);
+      expect(
+        persistedDeviceState['activeTransport'],
+        updated.activeSyncTransportNormalized,
+      );
+    },
+  );
+
+  test(
     'AUD-T01C-W14-SET-001-FA-01 unsafe setup role transition leaves host identity intact',
     () async {
       final store = await support.readyPhase5SqliteStore();

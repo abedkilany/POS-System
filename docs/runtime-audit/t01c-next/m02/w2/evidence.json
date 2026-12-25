@@ -289,6 +289,12 @@
       "reason": "Repeats the same negative-stock StoreProfile update and independently reads the durable profile and both newest store_profile sync-event payloads. The same logical setting produces two durable update events, so this candidate documents duplicate effects and does not establish idempotency. Keep SET-014.retry_idempotency open pending an approved replay contract or behavior change. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "SET-001.physical_reads_writes",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state",
+      "reason": "After a valid setup identity update, the candidate directly reads the typed settings and local_key_values mirror for app_identity_v1, then independently reads both settings and mirror for host_authoritative_sync_device_state_v1. It compares complete JSON copies and asserts device/store/branch identity plus active transport. This covers the owner’s physical persistence outputs; remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
       "requirement_id": "SET-014.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-014-FA-01 failed stock policy save leaves cache ahead of SQLite",
