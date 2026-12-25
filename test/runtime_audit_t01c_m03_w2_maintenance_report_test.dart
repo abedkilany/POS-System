@@ -82,6 +82,42 @@ void main() {
     expect(jsonDecode(output.readAsStringSync()), report);
   });
 
+  testWidgets('M03 exported report remains available after a fresh app instance',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    final directory = Directory.systemTemp.createTempSync('m03-report-restart-');
+    addTearDown(() => directory.delete(recursive: true));
+    final output = File('${directory.path}/restart-technical-report.json');
+    final picker = M03SavePicker(output.path);
+    m03UsePicker(picker);
+
+    m03UseWideView(tester);
+    await tester.pumpWidget(m03App(MaintenancePage(store: fixture.store)));
+    await tester.pumpAndSettle();
+    final exportButton = find.ancestor(
+      of: find.text('Export technical report'),
+      matching: find.byWidgetPredicate((widget) => widget is OutlinedButton),
+    );
+    expect(exportButton, findsOneWidget);
+    await tester.ensureVisible(exportButton);
+    await tester.tap(exportButton);
+    await tester.pumpAndSettle();
+    final firstReport = jsonDecode(output.readAsStringSync());
+    expect(firstReport, isA<Map<String, dynamic>>());
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await fixture.close();
+    final reopened = (await tester.runAsync(M03Fixture.open))!;
+    await tester.pumpWidget(m03App(MaintenancePage(store: reopened.store)));
+    await tester.pumpAndSettle();
+    final reportAfterRestart = jsonDecode(output.readAsStringSync());
+
+    expect(reportAfterRestart, firstReport);
+    expect(picker.requests, hasLength(1));
+    expect(output.existsSync(), isTrue);
+  });
+
   testWidgets('M03 cancelled technical report save reports cancellation and writes no file',
       (tester) async {
     final fixture = await m03OpenWidgetFixture(tester);
