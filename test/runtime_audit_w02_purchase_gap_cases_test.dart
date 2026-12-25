@@ -2650,6 +2650,28 @@ void main() {
     expect(restoredQuantity.paidAmount, 10);
     expect(restoredQuantity.balanceDue, 14);
     expect(await store.inventory.totalStockFromSqlite(_productId), 4);
+    final restoredOnDisk = await SqliteMigrationManager.database!.customSelect(
+      'SELECT id, status, version, paid_amount FROM purchases WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    final restoredLineOnDisk =
+        await SqliteMigrationManager.database!.customSelect(
+      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    final editHistory = await SqliteMigrationManager.database!.customSelect(
+      "SELECT COUNT(*) AS n FROM sync_events "
+      "WHERE entity_type = 'purchase' AND entity_id = ? "
+      "AND operation = 'edit_repost'",
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
+    expect(restoredOnDisk.read<String>('id'), purchase.id);
+    expect(restoredOnDisk.read<String>('status'), 'Received');
+    expect(restoredOnDisk.read<int>('version'), restoredQuantity.version);
+    expect(restoredOnDisk.read<double>('paid_amount'), 10);
+    expect(restoredLineOnDisk.read<double>('quantity'), 4);
+    expect(restoredLineOnDisk.read<double>('unit_cost'), 6);
+    expect(editHistory.read<int>('n'), 2);
   });
 
   // AUD-T01C-W02-094.
