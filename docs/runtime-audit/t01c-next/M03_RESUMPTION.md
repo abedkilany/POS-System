@@ -21,7 +21,13 @@ The architect reviewed the T01c `HANDOVER.md`, `CHECKPOINT.md`, `BLOCKERS.md`, t
 
 ## Resume state
 
-Three GPT-6 Luna High workers were dispatched on the existing M03 lane ownership. Each is asked to use a separate resume branch, review only current open keys in its lane, keep execution `NOT_RUN`, and submit candidates for independent architect review. No candidate has been accepted in this checkpoint.
+Three GPT-6 Luna High workers were dispatched on the existing M03 lane ownership. Each uses a separate resume branch, reviews only current open keys in its lane, keeps execution `NOT_RUN`, and submits candidates for independent architect review.
 
 The initial structural verifier passed at the requested freeze checkpoint: 3,428 mandatory pairs, 2,076 statically accepted, 1,352 open, 298 historical cells, and all execution states `NOT_RUN`.
+
+## First reviewed disposition
+
+The architect independently reviewed `SYS-009.permissions` against the W1 DatabasePage witness and source gate, then accepted the scoped route denial as `ACCEPTED_NOT_RUN` in `architect-decisions-125.json`. The test and fixture were added to the architect branch; no other W1 claims were accepted. Current ledger: 2,077 accepted, 676 partial, 630 missing, 45 blocked; 1,351 open overall. M03 has 463 open pairs.
+
+The W2 `SYS-021.concurrency` candidate was not accepted. The candidate invokes the same callback twice directly, bypassing the disabled UI button, while the handler does not visibly set `_busy` or serialize the operation. Its assertion of exactly one expiry write is therefore unsupported by static source review. The worker was asked to withdraw the claim and document the mismatch. All execution remains `NOT_RUN`.
 
