@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "as_of_architect_commit": "25e9916d",
+  "reason": "Balance M01 production only. Move coherent expense category/type axes from M01-W2 to M01-W1 after EXP-014.permissions was accepted; preserve all M02/M03 and accepted keys.",
+  "from_lane": "M01-W2",
+  "to_lane": "M01-W1",
+  "requirement_ids": [
+    "EXP-014.retry_idempotency",
+    "EXP-014.concurrency",
+    "EXP-014.failure_atomicity",
+    "EXP-014.restart",
+    "EXP-017.cross_module",
+    "EXP-017.retry_idempotency",
+    "EXP-017.concurrency",
+    "EXP-017.failure_atomicity",
+    "EXP-017.restart"
+  ],
+  "execution": "NOT_RUN",
+  "open_counts_after_reallocation": {
+    "M01-W1": {
+      "MISSING": 25,
+      "PARTIAL": 13,
+      "BLOCKED": 6,
+      "open": 44
+    },
+    "M01-W2": {
+      "MISSING": 23,
+      "PARTIAL": 123,
+      "BLOCKED": 6,
+      "open": 152
+    },
+    "M01-W3": {
+      "MISSING": 57,
+      "PARTIAL": 105,
+      "BLOCKED": 2,
+      "open": 164
+    },
+    "M01-outside-lanes": {
+      "BLOCKED": 1,
+      "open": 1
+    },
+    "M01-total": {
+      "MISSING": 105,
+      "PARTIAL": 241,
+      "BLOCKED": 15,
+      "open": 361
+    }
+  }
+}
