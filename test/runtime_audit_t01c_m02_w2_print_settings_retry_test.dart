@@ -69,7 +69,12 @@ void main() {
     final storedRow = await db.customSelect(
       "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
     ).getSingle();
-    final stored = jsonDecode(storedRow.read<String>('value'))
+    final storedJson = storedRow.read<String>('value');
+    final typedStoredRow = await db.customSelect(
+      "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+    ).getSingle();
+    expect(typedStoredRow.read<String>('value'), storedJson);
+    final stored = jsonDecode(storedJson)
         as Map<String, dynamic>;
     final storedPrint = stored['printSettings'] as Map<String, dynamic>;
     final storedDocuments = storedPrint['documents'] as Map<String, dynamic>;
@@ -80,7 +85,7 @@ void main() {
     expect(storedInvoice['directPrint'], isTrue);
     expect(storedInvoice['copies'], 2);
     final events = await db.customSelect(
-      "SELECT payload_json FROM sync_events "
+      "SELECT id, payload_json, is_synced FROM sync_events "
       "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
       "AND operation = 'update' ORDER BY sequence DESC LIMIT 2",
     ).get();
@@ -96,7 +101,20 @@ void main() {
       expect(eventInvoice['printerId'], document.printerId);
       expect(eventInvoice['directPrint'], isTrue);
       expect(eventInvoice['copies'], 2);
+      final eventId = event.read<String>('id');
+      final pendingRows = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = ?',
+        variables: <Variable<Object>>[Variable<String>(eventId)],
+      ).getSingle();
+      final queueRows = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(eventId)],
+      ).getSingle();
+      final expectedPending = event.read<int>('is_synced') == 0 ? 1 : 0;
+      expect(pendingRows.read<int>('n'), expectedPending);
+      expect(queueRows.read<int>('n'), expectedPending);
     }
+    expect(events.map((event) => event.read<String>('id')).toSet(), hasLength(2));
   });
 
   test(
