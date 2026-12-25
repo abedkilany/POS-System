@@ -341,6 +341,12 @@
       "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
       "selector": "AUD-T01C-W13-MFG-015-N-01 deleting a saved recipe component persists the remaining BOM lines",
       "reason": "Edits a persisted two-component BOM through the Manufacturing UI, independently reads the remaining SQLite BOM line, then starts and finishes production through that BOM and asserts the retained component decreases by its fixture quantity while the removed component remains unchanged in SQLite batch balances. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-005.reversal",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "reason": "Starts a valid unposted manufacturing order, then deletes that open order through the supported owner path. It verifies the durable tombstone retains original status and quantity, no stock movement was created, and outbound history retains both create and delete events for the same order. Candidate execution remains NOT_RUN."
     }
   ]
 }
