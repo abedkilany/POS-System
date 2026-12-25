@@ -185,6 +185,12 @@
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
       "reason": "Reads the stock_movements ID and its product, warehouse, quantity, and reason directly from SQLite, then matches that ID and fields against the application movement projection before opening movement history. The UI shows the same uniquely identified product, quantity, and reason under the required permission. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-003.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "Creates a supplier price for the product, deletes the product through the catalog owner, and independently reads the product tombstone plus the matching supplier-price tombstone and deletion note from SQLite. The in-memory supplier-price projection also reports that exact row as deleted. Candidate execution remains NOT_RUN."
     }
   ]
 }
