@@ -1014,6 +1014,19 @@
         "lib/core/services/accounting_service_inventory_mutations.dart:256-320",
         "test/runtime_audit_w11_stock_expiry_test.dart:1727-1810"
       ]
+    },
+    {
+      "requirement_id": "INV-008.reversal",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate disposes two units from a known expiry batch, then overlaps two reversals of the same original movement. Exactly one call completes; direct SQLite reads show stock restored from 3 to 5, exactly one linked +2 reversal movement with the same product, warehouse and batch, and the original -2 movement still active. One reverse_expiry_batch sync event is observed, and fresh-store restart confirms restored quantity and active batch state. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_batch_reversal.dart:4-24",
+        "lib/data/app_store_inventory_batch_reversal.dart:41-75",
+        "test/runtime_audit_w11_stock_expiry_test.dart:509-626"
+      ]
     }
   ]
 }
