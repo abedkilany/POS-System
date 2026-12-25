@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "666af6e2",
+  "scope": "ACC-018 depreciation sync gap characterization and reversal blocker",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 1,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-018.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_depreciation_permission_test.dart",
+        "selector": "ACC-018 sync delta omits the persisted fixed asset depreciation rows",
+        "line": 85
+      },
+      "verification_logic": "The case posts depreciation through the indexed service action, then captures an accounting sync delta and inspects its actual payload. It verifies that journal entries are delivered while fixed asset and depreciation collections are absent, documenting the observable current gap. This is a negative gap characterization and does not establish the required receiving-device sync behavior.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The current delta collection map omits fixed_assets and fixed_asset_depreciation. The test remains NOT_RUN and cannot establish the required cross-device delivery. Application changes and runtime execution were outside this worker's authorization.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-018.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The inspected depreciation action posts journal and depreciation rows but exposes no corresponding reversal workflow or compensation contract. A test claiming safe reversal would invent behavior unsupported by the current application surface.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

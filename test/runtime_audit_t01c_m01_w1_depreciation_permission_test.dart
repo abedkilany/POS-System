@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -78,6 +79,39 @@ void main() {
       expect(store.security.canManageAccounting, isFalse);
       expect(find.text('M01 W1 restricted depreciation asset'), findsOneWidget);
       expect(find.text(tr.text('depreciate')), findsNothing);
+    },
+  );
+
+  test(
+    'ACC-018 sync delta omits the persisted fixed asset depreciation rows',
+    () async {
+      await store.sync.ensureLoaded();
+      await LocalDatabaseService.setString(
+        'phase8_accounting_sync_cursor_v1',
+        DateTime.utc(2000).toIso8601String(),
+      );
+
+      final posted = await AccountingService.runDepreciationForAsset(
+        assetId: (await AccountingService.listFixedAssets())
+            .singleWhere(
+                (asset) => asset.name == 'M01 W1 restricted depreciation asset')
+            .id,
+        throughDate: DateTime.utc(2026, 6, 30),
+      );
+      expect(posted, greaterThan(0));
+
+      await store.sync.recordPhase8AccountingMutationForSync();
+      final delta = store.sync.changes
+          .where((change) => change.entityType == 'cash_accounting_delta')
+          .last;
+      final collections = delta.payload['collections'] as Map;
+
+      // This records the current delivery gap: depreciation creates durable
+      // fixed_asset_depreciation and journal rows, but the delta has no
+      // fixed asset/depreciation collection for a receiving device to apply.
+      expect(collections.containsKey('fixedAssets'), isFalse);
+      expect(collections.containsKey('fixedAssetDepreciation'), isFalse);
+      expect(collections['journalEntries'], isNotEmpty);
     },
   );
 }
