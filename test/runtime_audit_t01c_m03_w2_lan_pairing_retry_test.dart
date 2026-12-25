@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
@@ -77,6 +79,7 @@ void main() {
     );
     final regenerated = LanSyncSettings.load();
     expect(regenerated.secret, isNotEmpty);
+    expect(regenerated.secret, isNot(first.secret));
     expect(
       DateTime.parse(regeneratedExpiry!).isAtSameMomentAs(
         regenerated.pairingCodeExpiresAt!,
@@ -87,5 +90,19 @@ void main() {
     expect(regenerated.pairingCodeExpiresAt!.isAfter(DateTime.now()), isTrue);
     expect(regenerated.host, lan.host);
     expect(regenerated.port, port);
+    final rawSettings = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString(LanSyncSettings.storageKey),
+      ],
+    ).get();
+    expect(rawSettings, hasLength(1));
+    final persistedSettings =
+        jsonDecode(rawSettings.single.read<String>('value')) as Map<String, dynamic>;
+    expect(persistedSettings['secret'], regenerated.secret);
+    final expiryRowCount = await fixture.database.customSelect(
+      "SELECT COUNT(*) AS row_count FROM settings WHERE key = 'lan_pairing_expires_at_v1'",
+    ).getSingle();
+    expect(expiryRowCount.read<int>('row_count'), 1);
   });
 }

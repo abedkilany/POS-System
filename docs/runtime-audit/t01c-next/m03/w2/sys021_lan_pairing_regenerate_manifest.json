@@ -15,7 +15,7 @@
         "line": 13
       },
       "source_reference": "lib/features/settings/settings_page_sync_pairing_actions.dart#L210-L224; lib/core/sync_unified/lan_sync_transport_adapter.dart#L189-L252",
-      "verification_logic": "Drives Generate and Regenerate through SettingsPage, then independently reads the persisted LAN secret and expiry to verify one current code and its active expiry are stored for the configured Host/port.",
+      "verification_logic": "Drives Generate and Regenerate through SettingsPage, proves the secret changes, independently reads the persisted settings JSON to confirm exactly the current secret, and checks one expiry row matching the active future expiry for the configured Host/port.",
       "execution": "NOT_RUN"
     }
   ]
