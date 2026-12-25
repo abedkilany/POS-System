@@ -272,6 +272,20 @@ void main() {
       await _renameCatalogItem(tester, tr, 'Utilities', 'Utilities W1 Rename B');
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')).first);
       await tester.pumpAndSettle();
+      final afterFirstRename =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('expense_categories_master_v1'),
+        ],
+      ).getSingle();
+      final firstRenameNames =
+          (jsonDecode(afterFirstRename.read<String>('value')) as List)
+              .whereType<Map>()
+              .map((item) => item['en']?.toString() ?? '')
+              .toSet();
+      expect(firstRenameNames, contains('Utilities W1 Rename A'));
+      expect(firstRenameNames, isNot(contains('Utilities W1 Rename B')));
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')).last);
       await tester.pumpAndSettle();
 
@@ -336,6 +350,21 @@ void main() {
       await _renameCatalogItem(tester, tr, 'Rent', 'Rent W1 Rename B');
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')).first);
       await tester.pumpAndSettle();
+      final afterFirstRename =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('expense_types_master_v1'),
+        ],
+      ).getSingle();
+      final firstTypes = jsonDecode(afterFirstRename.read<String>('value'))
+          as Map<String, dynamic>;
+      final firstOfficeNames = (firstTypes['Office'] as List)
+          .whereType<Map>()
+          .map((item) => item['en']?.toString() ?? '')
+          .toSet();
+      expect(firstOfficeNames, contains('Rent W1 Rename A'));
+      expect(firstOfficeNames, isNot(contains('Rent W1 Rename B')));
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')).last);
       await tester.pumpAndSettle();
 

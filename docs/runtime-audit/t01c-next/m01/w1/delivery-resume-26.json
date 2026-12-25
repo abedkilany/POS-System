@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "75a7bcfd",
+  "scope": "EXP-014/017 stale category and type rename outcomes",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "open_gap_characterizations": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-014.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
+        "selector": "EXP-014.concurrency overlapping category renames lose the first stale write"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Two category managers rename Utilities from separate stale copies. Direct SQLite reads after the first and second Done actions prove that rename A was persisted first, then overwritten by later rename B.",
+      "blocker": "The later stale category rename removes the earlier successful rename. This documents a concurrency gap and does not establish safe merge behavior. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-017.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
+        "selector": "EXP-017.concurrency overlapping type renames lose the first stale write"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Two type managers rename Rent from separate stale copies. Direct SQLite reads after the first and second Done actions prove that rename A was persisted first, then overwritten by later rename B.",
+      "blocker": "The later stale type rename removes the earlier successful rename. This documents a concurrency gap and does not establish safe merge behavior. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
