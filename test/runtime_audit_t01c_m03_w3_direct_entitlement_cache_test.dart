@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
+import 'package:ventio/core/services/direct_control_plane_service.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -347,6 +348,10 @@ void main() {
       expect(
         AccountAuthCache.load()?.accountToken,
         'm03-account-after-refresh',
+      );
+      expect(
+        DirectControlPlaneService(fixture.store).directSyncAllowedByPlatform,
+        isTrue,
       );
       client.close();
     },
