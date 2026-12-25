@@ -47753,6 +47753,66 @@
       "line": 12,
       "end_line": 71,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "ecf0a495e598f72a8d471ec9c23fedff65c63d1a",
+      "requirement_id": "SET-007.invalid_boundary",
+      "witness_ref": "ecf0a495e598f72a8d471ec9c23fedff65c63d1a",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_settings_permissions_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-007-I-01 zero exchange rate leaves profile unchanged",
+      "reason": "The public Currency/Pricing Settings dialog receives a zero rate and remains open. The witness compares the in-memory profile and durable SQLite store_profile_v5 row to their pre-submit values and independently verifies no durable store_profile update event was added. Source review confirms the dialog returns before emitting a rate or calling the profile owner for rates <= 0. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 154,
+      "end_line": 202,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "cd89ed37b37d23ed7ddd1715ced5a7e22415cc89",
+      "requirement_id": "INV-024.invalid_boundary",
+      "witness_ref": "cd89ed37b37d23ed7ddd1715ced5a7e22415cc89",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "reason": "The test first establishes a healthy persisted warehouse transfer, then injects a malformed transfer_in quantity into that exact transfer's SQLite movement row. The public inventory integrity audit independently returns unhealthy and reports warehouse_transfer_traceability_mismatch. Source review confirms the auditor compares transfer quantity/value conservation and emits that exact code. This proves a meaningful persisted-data boundary and detection path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 136,
+      "end_line": 210,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "bced8baab01db9555fdf0f6982c360dc637ce1bc",
+      "requirement_id": "INV-014.concurrency",
+      "witness_ref": "bced8baab01db9555fdf0f6982c360dc637ce1bc",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "reason": "The witness starts two same-line reset calls together and requires both to complete. It independently reads the durable count session and exact line postimage (uncounted, null quantity, session still open), verifies warehouse stock is unchanged, then reopens a fresh AppStore and checks the reset and stock again. Source review shows the first call persists the reset and the overlapping second call sees the reset in the shared projection and returns without a second mutation. This covers the concurrent duplicate operation and durable invariant; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 226,
+      "end_line": 347,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "4deca9033f3cbb26611a5fff138e255b04315a4b",
+      "requirement_id": "AUX-008.normal",
+      "witness_ref": "4deca9033f3cbb26611a5fff138e255b04315a4b",
+      "test_path": "test/runtime_audit_t01c_m02_w2_store_account_access_test.dart",
+      "selector": "AUD-T01C-M02-W2-AUX-008 account dashboard requires persisted owner account session",
+      "reason": "The test exercises LoginGatePage itself: without a cached account it shows no dashboard; with the durable AccountAuthCache from an owner login it shows StoreAccountDashboardPage, the expected store name/login, active status, and exact store ID. The persisted account and secure token are checked before rendering. This is the normal owner path through the indexed account dashboard boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 37,
+      "end_line": 88,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81999,6 +82059,82 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 12,
         "end_line": 54,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-007.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The public Currency/Pricing Settings dialog receives a zero rate and remains open. The witness compares the in-memory profile and durable SQLite store_profile_v5 row to their pre-submit values and independently verifies no durable store_profile update event was added. Source review confirms the dialog returns before emitting a rate or calling the profile owner for rates <= 0. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "ecf0a495e598f72a8d471ec9c23fedff65c63d1a",
+        "requirement_id": "SET-007.invalid_boundary",
+        "witness_ref": "ecf0a495e598f72a8d471ec9c23fedff65c63d1a",
+        "test_path": "test/runtime_audit_t01c_m02_w2_negative_settings_permissions_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-007-I-01 zero exchange rate leaves profile unchanged",
+        "reason": "The public Currency/Pricing Settings dialog receives a zero rate and remains open. The witness compares the in-memory profile and durable SQLite store_profile_v5 row to their pre-submit values and independently verifies no durable store_profile update event was added. Source review confirms the dialog returns before emitting a rate or calling the profile owner for rates <= 0. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 154,
+        "end_line": 202,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-024.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test first establishes a healthy persisted warehouse transfer, then injects a malformed transfer_in quantity into that exact transfer's SQLite movement row. The public inventory integrity audit independently returns unhealthy and reports warehouse_transfer_traceability_mismatch. Source review confirms the auditor compares transfer quantity/value conservation and emits that exact code. This proves a meaningful persisted-data boundary and detection path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "cd89ed37b37d23ed7ddd1715ced5a7e22415cc89",
+        "requirement_id": "INV-024.invalid_boundary",
+        "witness_ref": "cd89ed37b37d23ed7ddd1715ced5a7e22415cc89",
+        "test_path": "test/runtime_audit_w12_traceability_test.dart",
+        "selector": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+        "reason": "The test first establishes a healthy persisted warehouse transfer, then injects a malformed transfer_in quantity into that exact transfer's SQLite movement row. The public inventory integrity audit independently returns unhealthy and reports warehouse_transfer_traceability_mismatch. Source review confirms the auditor compares transfer quantity/value conservation and emits that exact code. This proves a meaningful persisted-data boundary and detection path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 136,
+        "end_line": 210,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-014.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness starts two same-line reset calls together and requires both to complete. It independently reads the durable count session and exact line postimage (uncounted, null quantity, session still open), verifies warehouse stock is unchanged, then reopens a fresh AppStore and checks the reset and stock again. Source review shows the first call persists the reset and the overlapping second call sees the reset in the shared projection and returns without a second mutation. This covers the concurrent duplicate operation and durable invariant; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "bced8baab01db9555fdf0f6982c360dc637ce1bc",
+        "requirement_id": "INV-014.concurrency",
+        "witness_ref": "bced8baab01db9555fdf0f6982c360dc637ce1bc",
+        "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+        "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+        "reason": "The witness starts two same-line reset calls together and requires both to complete. It independently reads the durable count session and exact line postimage (uncounted, null quantity, session still open), verifies warehouse stock is unchanged, then reopens a fresh AppStore and checks the reset and stock again. Source review shows the first call persists the reset and the overlapping second call sees the reset in the shared projection and returns without a second mutation. This covers the concurrent duplicate operation and durable invariant; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 226,
+        "end_line": 347,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-008.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test exercises LoginGatePage itself: without a cached account it shows no dashboard; with the durable AccountAuthCache from an owner login it shows StoreAccountDashboardPage, the expected store name/login, active status, and exact store ID. The persisted account and secure token are checked before rendering. This is the normal owner path through the indexed account dashboard boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "4deca9033f3cbb26611a5fff138e255b04315a4b",
+        "requirement_id": "AUX-008.normal",
+        "witness_ref": "4deca9033f3cbb26611a5fff138e255b04315a4b",
+        "test_path": "test/runtime_audit_t01c_m02_w2_store_account_access_test.dart",
+        "selector": "AUD-T01C-M02-W2-AUX-008 account dashboard requires persisted owner account session",
+        "reason": "The test exercises LoginGatePage itself: without a cached account it shows no dashboard; with the durable AccountAuthCache from an owner login it shows StoreAccountDashboardPage, the expected store name/login, active status, and exact store ID. The persisted account and secure token are checked before rendering. This is the normal owner path through the indexed account dashboard boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 37,
+        "end_line": 88,
         "execution": "NOT_RUN"
       }
     }

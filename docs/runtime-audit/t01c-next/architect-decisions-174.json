@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-024.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "cd89ed37b37d23ed7ddd1715ced5a7e22415cc89",
+      "witness_revision": "cd89ed37b37d23ed7ddd1715ced5a7e22415cc89",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 136,
+      "end_line": 210,
+      "selector": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "reason": "The test first establishes a healthy persisted warehouse transfer, then injects a malformed transfer_in quantity into that exact transfer's SQLite movement row. The public inventory integrity audit independently returns unhealthy and reports warehouse_transfer_traceability_mismatch. Source review confirms the auditor compares transfer quantity/value conservation and emits that exact code. This proves a meaningful persisted-data boundary and detection path; execution remains NOT_RUN."
+    }
+  ]
+}

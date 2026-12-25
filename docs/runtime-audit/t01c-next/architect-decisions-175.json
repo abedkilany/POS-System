@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-014.concurrency",
+      "manager": "M02",
+      "manager_head": "bced8baab01db9555fdf0f6982c360dc637ce1bc",
+      "witness_revision": "bced8baab01db9555fdf0f6982c360dc637ce1bc",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 226,
+      "end_line": 347,
+      "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "reason": "The witness starts two same-line reset calls together and requires both to complete. It independently reads the durable count session and exact line postimage (uncounted, null quantity, session still open), verifies warehouse stock is unchanged, then reopens a fresh AppStore and checks the reset and stock again. Source review shows the first call persists the reset and the overlapping second call sees the reset in the shared projection and returns without a second mutation. This covers the concurrent duplicate operation and durable invariant; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-007.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "ecf0a495e598f72a8d471ec9c23fedff65c63d1a",
+      "witness_revision": "ecf0a495e598f72a8d471ec9c23fedff65c63d1a",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_settings_permissions_test.dart",
+      "line": 154,
+      "end_line": 202,
+      "selector": "AUD-T01C-M02-W2-SET-007-I-01 zero exchange rate leaves profile unchanged",
+      "reason": "The public Currency/Pricing Settings dialog receives a zero rate and remains open. The witness compares the in-memory profile and durable SQLite store_profile_v5 row to their pre-submit values and independently verifies no durable store_profile update event was added. Source review confirms the dialog returns before emitting a rate or calling the profile owner for rates <= 0. Execution remains NOT_RUN."
+    }
+  ]
+}

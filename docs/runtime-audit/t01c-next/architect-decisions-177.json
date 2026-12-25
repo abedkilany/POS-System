@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-008.normal",
+      "manager": "M02",
+      "manager_head": "4deca9033f3cbb26611a5fff138e255b04315a4b",
+      "witness_revision": "4deca9033f3cbb26611a5fff138e255b04315a4b",
+      "test_path": "test/runtime_audit_t01c_m02_w2_store_account_access_test.dart",
+      "line": 37,
+      "end_line": 88,
+      "selector": "AUD-T01C-M02-W2-AUX-008 account dashboard requires persisted owner account session",
+      "reason": "The test exercises LoginGatePage itself: without a cached account it shows no dashboard; with the durable AccountAuthCache from an owner login it shows StoreAccountDashboardPage, the expected store name/login, active status, and exact store ID. The persisted account and secure token are checked before rendering. This is the normal owner path through the indexed account dashboard boundary; execution remains NOT_RUN."
+    }
+  ]
+}
