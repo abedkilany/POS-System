@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.physical_reads_writes",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/data/app_store_domains_runtime.dart:55-60",
+    "lib/core/sync_unified/sync_device_state.dart:732-761",
+    "lib/core/services/local_database_service_impl_03.dart:108-117"
+  ],
+  "review": "The LoginGate handler reads the resulting `runtime.isSuspendedByHost` projection after sync returns. That projection is backed by three independent scalar values: `client_suspended_by_host_v1`, `client_suspended_by_host_reason_v1`, and `client_suspended_by_host_updated_at_v1`. ClientSuspensionStateStore writes or clears them sequentially; in SQLite mode LocalDatabaseService saves each scalar and only updates its mirror after that individual save returns.",
+  "technical_limit": "No candidate drives a controlled suspend/unsuspend response through the indexed LoginGate action and independently reads all three durable keys before and after. The concrete active transport has no deterministic response fixture at this route, so a runtime projection assertion alone would not prove the physical SQLite postimage. Sequential scalar writes also mean source structure alone does not establish an all-three-keys atomic boundary.",
+  "recommendation": "Retain MISSING / NOT_RUN pending a route-level controlled response and direct durable-key assertions for the relevant transport path."
+}
