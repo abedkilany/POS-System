@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "INV-025.normal",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w12_printing_test.dart:30-105",
+    "lib/features/inventory/inventory_page_split_02.dart:82-140",
+    "lib/features/inventory/inventory_page_split_03.dart:125-149",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:107-133"
+  ],
+  "review": "The widget test opens InventoryPage as a reader, navigates to Warehouses, and asserts the Print warehouse inventory tooltip is absent. It then calls WarehouseInventoryPdfService.buildWarehouseInventoryPdf directly for empty and populated rows and checks only PDF headers. Thus it has a widget route for denied UI visibility and a direct service success path, but no behaviorally successful Print action through the indexed warehouse row. The owning UI method maps displayed rows and invokes printWarehouseInventory; current evidence does not tap that action under an authorized role or observe its successful print/preview result. Keep PARTIAL/NOT_RUN for the normal owning-path result.",
+  "scope_note": "The direct PDF builder results and absence of UI mutation are covered separately by other axes; no test was executed."
+}
