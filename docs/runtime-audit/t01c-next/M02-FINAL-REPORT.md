@@ -98,3 +98,10 @@ M02 remains 429 accepted / 215 open (148 partial, 49 missing, 18 blocked); repos
 
 
 W3 added `INV-030.reversal` for local transfer-draft inverse behavior: removing a draft line resets the cart while leaving durable transfer and stock unchanged. The evidence is PARTIAL/NOT_RUN and scoped to the unposted draft, not a posted transfer reversal; W2 cross-review is assigned. Latest W3 remote head: `d38a4d0bd6f561ffbd32af7ac37591c96e52f7fe`. M02 and repository counts are unchanged (429 accepted/215 open; 2,224 accepted/1,204 open).
+
+
+## M02 continuation — 2026-12-25 17:48 UTC
+
+Decision 209 accepted `INV-008.reversal` for the inventory-movement reversal scope. The independent W1 review and architect source review confirmed stock restoration, one linked reversal movement, preservation of the original movement, one matching sync event, duplicate-reversal rejection, and reopened state. No separate accounting journal assertion is claimed. M02 now has 430 accepted / 214 open (147 partial, 49 missing, 18 blocked); repository totals are 2,225 accepted / 1,203 open.
+
+W1 also documented `BAR-004.concurrency` as MISSING because generator paths use time-derived seeds and a locally observed set without shared reservation or deterministic seed seam. W3 added `INV-030.restart`: unsubmitted transfer draft state is absent after restart with no durable order or stock change; it remains PARTIAL/NOT_RUN. Latest verified worker heads: W1 `bff8e45aec4c52e134e859a9771690137850fb4f`, W2 `96d952b3656b95862b6569d9695a8dcea941b709`, W3 `98b4241b7a4a5d12c821d4f0d8baf33c3508a042`.

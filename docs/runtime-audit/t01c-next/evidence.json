@@ -48428,6 +48428,21 @@
       "line": 1727,
       "end_line": 1810,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "f18055ab9f94d05a014ade548d885ffb88ec1a59",
+      "requirement_id": "INV-008.reversal",
+      "witness_ref": "f18055ab9f94d05a014ade548d885ffb88ec1a59",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "reason": "The witness disposes two units from a known batch, then overlaps two reversals and observes exactly one success. It reads stock restored from 3 to 5, one linked +2 reversal movement with the same product/warehouse/batch, the original -2 movement still active, one reverse_expiry_batch sync event, and restored active batch state after reopening. Independent W1 review and architect source review found the reversal behavior supported. This accepts the inventory-movement reversal scope only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 388,
+      "end_line": 626,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83480,6 +83495,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 1727,
         "end_line": 1810,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-008.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness disposes two units from a known batch, then overlaps two reversals and observes exactly one success. It reads stock restored from 3 to 5, one linked +2 reversal movement with the same product/warehouse/batch, the original -2 movement still active, one reverse_expiry_batch sync event, and restored active batch state after reopening. Independent W1 review and architect source review found the reversal behavior supported. This accepts the inventory-movement reversal scope only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "f18055ab9f94d05a014ade548d885ffb88ec1a59",
+        "requirement_id": "INV-008.reversal",
+        "witness_ref": "f18055ab9f94d05a014ade548d885ffb88ec1a59",
+        "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+        "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+        "reason": "The witness disposes two units from a known batch, then overlaps two reversals and observes exactly one success. It reads stock restored from 3 to 5, one linked +2 reversal movement with the same product/warehouse/batch, the original -2 movement still active, one reverse_expiry_batch sync event, and restored active batch state after reopening. Independent W1 review and architect source review found the reversal behavior supported. This accepts the inventory-movement reversal scope only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 388,
+        "end_line": 626,
         "execution": "NOT_RUN"
       }
     }

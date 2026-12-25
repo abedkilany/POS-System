@@ -175,3 +175,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `AUX-064.invalid_boundary` is accepted by decision 207 for the GL/physical-valuation mismatch guard and durable `blocked:*` marker only. `AUX-064.sync` remains BLOCKED because the normative sync representation is unspecified. No runtime execution occurred.
+
+
+`INV-008.reversal` was accepted by decision 209 for the inventory-movement reversal scope: one linked reversal and stock restoration, original movement/history preservation, one sync event, duplicate guard and reopened state. No journal-line direction claim is made; execution remains `NOT_RUN`.

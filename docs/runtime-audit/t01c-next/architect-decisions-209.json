@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-008.reversal",
+      "manager": "M02",
+      "manager_head": "f18055ab9f94d05a014ade548d885ffb88ec1a59",
+      "witness_revision": "f18055ab9f94d05a014ade548d885ffb88ec1a59",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 388,
+      "end_line": 626,
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "reason": "The witness disposes two units from a known batch, then overlaps two reversals and observes exactly one success. It reads stock restored from 3 to 5, one linked +2 reversal movement with the same product/warehouse/batch, the original -2 movement still active, one reverse_expiry_batch sync event, and restored active batch state after reopening. Independent W1 review and architect source review found the reversal behavior supported. This accepts the inventory-movement reversal scope only; execution remains NOT_RUN."
+    }
+  ]
+}
