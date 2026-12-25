@@ -51,7 +51,14 @@ void main() {
         currentPassword: 'CurrentOwnerPass123',
         newPassword: 'NextOwnerPass456',
       );
-      await bothStarted.future;
+      var bothCallsReachedTransport = false;
+      try {
+        await bothStarted.future.timeout(const Duration(seconds: 2));
+        bothCallsReachedTransport = true;
+      } finally {
+        if (!releaseResponses.isCompleted) releaseResponses.complete();
+      }
+      expect(bothCallsReachedTransport, isTrue);
       expect(callCount, 2);
       expect(bodies, <Map<String, dynamic>>[
         <String, dynamic>{
@@ -63,7 +70,6 @@ void main() {
           'newPassword': 'NextOwnerPass456',
         },
       ]);
-      releaseResponses.complete();
       final results = await Future.wait(<Future<AccountAuthResult>>[first, second]);
       expect(results, everyElement(isA<AccountAuthResult>()));
       expect(results.map((result) => result.ok), everyElement(isTrue));
