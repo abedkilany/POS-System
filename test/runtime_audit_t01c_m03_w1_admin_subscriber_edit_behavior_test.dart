@@ -170,4 +170,44 @@ void main() {
       expect(find.text('M03 subscriber boundary'), findsOneWidget);
     }, () => client);
   });
+
+  testWidgets('non-admin account token cannot see or edit admin subscribers',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    await AccountAuthCache.save(const AccountAuthCache(
+      mode: 'account',
+      accountId: 'm03-regular-account',
+      storeId: 'ST-M03-REGULAR',
+      branchId: 'BR-M03-REGULAR',
+      subscriptionStatus: 'active',
+      accountToken: 'm03-regular-account-token',
+    ));
+    final requests = <http.Request>[];
+    final client = MockClient((request) async {
+      requests.add(request);
+      return http.Response(
+        '{"ok":false,"error":"Admin access required."}',
+        403,
+      );
+    });
+
+    m03UseWideView(tester);
+    await http.runWithClient(() async {
+      await tester.pumpWidget(m03App(const AdminSubscribersPage()));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AdminSubscribersPage)),
+      );
+
+      expect(requests, hasLength(1));
+      expect(requests.single.method, 'GET');
+      expect(
+        requests.single.headers['Authorization'],
+        'Bearer m03-regular-account-token',
+      );
+      expect(find.byTooltip(tr.text('edit_subscriber')), findsNothing);
+      expect(find.text('M03 subscriber before'), findsNothing);
+      expect(find.text('Admin access required.'), findsOneWidget);
+    }, () => client);
+  });
 }
