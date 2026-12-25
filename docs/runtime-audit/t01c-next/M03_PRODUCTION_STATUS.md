@@ -271,3 +271,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Latest remote heads: W1 `b9cec3a062116a9305e37425a0dced5b93301094`, W2 `44f28301e6a574a923f1646f835c1ac549496107`, W3 `1a57b4571f648f11297c4ae2275e1af1397954b7`. W1 moved to the Direct pairing rollback path; W2 is continuing rebuild/sync boundaries; W3's native update-check witness is supplemental to an existing AUX-031 partial and it is moving to another MISSING key.
 - W3's AUX-031 normal witness confirms stale metadata cleanup on unsupported native platforms, but does not prove a release manifest/artifact; the existing PARTIAL state remains open. W1 noted additional direct-clock and native updater technical limits in source; those remain scoped to their exact open pairs.
 - No tests, analyzer, build, app, or Actions were run. All accepted and partial entries remain `NOT_RUN`; model configuration verification limitations are unchanged.
+
+## Active production checkpoint 30
+
+- Status decision `045` refines the existing SYS-015.failure_atomicity PARTIAL: a mocked Host pull 503 preserves the exact Client cursor, pending identifiers, durable product, sync event IDs, and queue IDs. Remote peer effects and a post-failure recovery are still unobserved, so the key remains open.
+- Counts remain 2,281 accepted and 1,147 open globally; M03 remains 541 accepted and 222 open (157 MISSING, 59 PARTIAL, 6 BLOCKED). Execution remains `NOT_RUN`.
+- Current remote heads: W1 `b9cec3a062116a9305e37425a0dced5b93301094`, W2 `9574f21d5e7eee038cf8aa2b91b04228645bb995`, W3 `1a57b4571f648f11297c4ae2275e1af1397954b7`. W1 is on Direct pairing rollback, W2 moved to a sales-summary calculation over imported backup data, and W3 is producing a SYS-039 delete concurrency witness.
+- No tests, analyzer, build, app, or Actions were run. The AUX-031 permission candidate remains unaccepted because the update check is a read-style action and no role gate or denial was established.

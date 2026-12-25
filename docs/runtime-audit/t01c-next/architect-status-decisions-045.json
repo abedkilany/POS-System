@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-015.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "9574f21d5e7eee038cf8aa2b91b04228645bb995",
+      "witness_revision": "9574f21d5e7eee038cf8aa2b91b04228645bb995",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_invalid_boundary_test.dart",
+      "line": 19,
+      "selector": "SYS-015 failed Sync now preserves durable pending preimage",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "HOST_PULL_503_PRESERVES_DURABLE_CLIENT_PREIMAGE",
+      "reason": "The real Settings Sync now path sends one client /changes/pull request and receives a mocked 503. The test confirms the cursor, in-memory pending change/queue identities, durable product row/value, and exact durable sync_events and sync_queue ID lists remain unchanged. Remote peer state and recovery after the failed pull are not observed, so keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "8cc8953724cc6e67d52068185cd82d7508b7fe98d846b43fd677e015faeee96d"
+    }
+  ]
+}
