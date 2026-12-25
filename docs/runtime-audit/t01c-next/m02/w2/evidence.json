@@ -47,6 +47,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_product_edit_invalid_boundary_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-002-I-01 negative product price leaves saved product unchanged",
       "reason": "Creates a real product, submits an edit with a negative price through the catalog owner, and verifies the validation error leaves the in-memory product, independent SQLite row, and product sync-event count unchanged. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-009.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w2_device_name_cross_module_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-009-X-01 device name reaches the durable identity sync event",
+      "reason": "Changes the device name through the AppStore runtime identity owner, then independently reads the local app_identity_v1 SQLite value and app_identity sync_events payload for the same device. Both durable projections must contain the normalized name. Candidate execution remains NOT_RUN."
     }
   ]
 }
