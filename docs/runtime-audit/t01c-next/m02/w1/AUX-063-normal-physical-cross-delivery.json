@@ -1,0 +1,20 @@
+{
+  "lane": "M02-W1",
+  "requirements": [
+    "AUX-063.normal",
+    "AUX-063.physical_reads_writes",
+    "AUX-063.calculation",
+    "AUX-063.cross_module"
+  ],
+  "status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "candidate": "test/unified_batch_phase4_test.dart",
+  "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
+  "source_refs": [
+    "lib/core/services/unified_batch_phase4_closure_service.dart:34-160",
+    "test/unified_batch_phase4_test.dart:64-115"
+  ],
+  "witness": "The test seeds a persisted product and warehouse quantity, invokes the Phase 4 closure twice, and independently reads inventory_batch_balances, inventory_costing_method_v1, the single active costing_method_history row, and the closure marker. It verifies exactly one cutover and that the resulting durable batch quantity equals the source warehouse quantity.",
+  "disposition": "The existing behavior candidate directly observes normal closure, exact durable writes, quantity transfer, and downstream costing configuration. It remains NOT_RUN and is mapped for independent architect review; no runtime success is claimed.",
+  "verification": "Static source and diff review only; candidate was not executed."
+}
