@@ -1177,12 +1177,25 @@
       "requirement_id": "SET-014.retry_idempotency",
       "status": "MISSING_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "Independent review agrees this characterizes duplicate local effects but does not establish idempotency or a safe-retry contract. updateStoreProfile accepts a profile snapshot but no stable caller request/retry identity; each invocation runs _recordSyncChange and _saveDirty. The authored note describes equal-payload calls creating two update events, which is compatible with either a replay or two deliberate saves. The cited test file is absent from this checkout, so no behavioral witness can be independently inspected here. Keep MISSING until a defined replay identity/contract and durable cardinality assertions exist.",
+      "reason": "Independent review of the actual SET-014-RI-01 test supports keeping MISSING. It calls updateStoreProfile(desired) twice sequentially and independently checks two durable equal-payload store_profile update events plus the final persisted profile. That characterizes duplicate effects; it does not identify whether the second call is a retry or an intentional second save, and no stable request/retry identity or replay contract is present. The repeated calls therefore do not establish idempotency or a safe retry. Keep MISSING / NOT_RUN pending a defined replay contract and stable identity/cardinality assertions.",
       "source_references": [
+        "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart:12-56",
         "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
         "lib/data/app_store_persistence_sync_core_outbox.dart:110-160",
-        "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart (absent in checkout)",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-114.md"
+      ]
+    },
+    {
+      "requirement_id": "SET-015.concurrency",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports keeping the row PARTIAL. The candidate overlaps false/true updateStoreProfile calls, observes both payload values in two new durable update events, then reloads and checks agreement among runtime profile, AccountingService policy and the persisted profile row. That proves both event envelopes and one coherent postimage for this run. It does not define which intent is the required winner, bind the final persisted value to a linearization order, or assert each call\u2019s resulting postimage independently. Keep PARTIAL pending an owner-defined ordering/winner contract and assertions that bind the durable result to it. Execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_w15_device_policy_test.dart:249-292",
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:315-321",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-444",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-111.md"
       ]
     }
   ],
