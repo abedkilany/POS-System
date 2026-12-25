@@ -48173,6 +48173,21 @@
       "line": 519,
       "end_line": 689,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "a09c38d5b17394d85d63d311f1ed5864ce65d51d",
+      "requirement_id": "INV-027.cross_module",
+      "witness_ref": "a09c38d5b17394d85d63d311f1ed5864ce65d51d",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "The test drives the authorized Unified Batch export control through the inventory page and observes the resulting CSV file. It parses the exported header and row, then matches product ID and name, warehouse ID, lot number, and quantity to the seeded inventory fixture. This verifies the report-to-artifact consumer mapping; platform completion beyond the observed local file is not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 24,
+      "end_line": 174,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -82951,6 +82966,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 519,
         "end_line": 689,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-027.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test drives the authorized Unified Batch export control through the inventory page and observes the resulting CSV file. It parses the exported header and row, then matches product ID and name, warehouse ID, lot number, and quantity to the seeded inventory fixture. This verifies the report-to-artifact consumer mapping; platform completion beyond the observed local file is not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "a09c38d5b17394d85d63d311f1ed5864ce65d51d",
+        "requirement_id": "INV-027.cross_module",
+        "witness_ref": "a09c38d5b17394d85d63d311f1ed5864ce65d51d",
+        "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+        "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+        "reason": "The test drives the authorized Unified Batch export control through the inventory page and observes the resulting CSV file. It parses the exported header and row, then matches product ID and name, warehouse ID, lot number, and quantity to the seeded inventory fixture. This verifies the report-to-artifact consumer mapping; platform completion beyond the observed local file is not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 24,
+        "end_line": 174,
         "execution": "NOT_RUN"
       }
     }

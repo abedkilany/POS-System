@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-027.cross_module",
+      "manager": "M02",
+      "manager_head": "a09c38d5b17394d85d63d311f1ed5864ce65d51d",
+      "witness_revision": "a09c38d5b17394d85d63d311f1ed5864ce65d51d",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "line": 24,
+      "end_line": 174,
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "The test drives the authorized Unified Batch export control through the inventory page and observes the resulting CSV file. It parses the exported header and row, then matches product ID and name, warehouse ID, lot number, and quantity to the seeded inventory fixture. This verifies the report-to-artifact consumer mapping; platform completion beyond the observed local file is not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}
