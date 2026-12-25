@@ -1,0 +1,17 @@
+{
+  "worker": "M02-W1",
+  "requirement": "SEC-013.retry_idempotency",
+  "status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-SEC-013-RI-01 repeated registration result retains one local owner",
+  "changed_path": "test/runtime_audit_t01c_m02_w1_registration_retry_idempotency_test.dart",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_02.dart:193-214",
+    "lib/core/services/account_auth_service.dart:705-737",
+    "lib/core/services/account_auth_service.dart:395-413",
+    "lib/data/app_store_access_auth.dart:378-411",
+    "test/runtime_audit_t01c_m02_w1_registration_retry_idempotency_test.dart:15-121"
+  ],
+  "candidate_update": "Each mocked successful response now passes through the same cacheOnlineResult call used by setup UI, with the cached account ID asserted. The repeated local owner recovery also checks the stable owner ID alongside a changed salted password hash and newer updatedAt after a short time separation.",
+  "review_disposition": "Keep MISSING/NOT_RUN. The test now observes request body, local cache account identity, and local owner replay effects. MockClient still returns one fixed account for both identical register requests; the production registration API has no request identity field in its signature or payload. This cannot establish whether the remote control plane deduplicates repeated registration or creates a second account."
+}
