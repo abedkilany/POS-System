@@ -99,6 +99,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `SYS-004.normal` has an exact recovery-identity export witness in the existing `test/runtime_audit_t01c_m03_recovery_test.dart`, but Architect has accepted this pair at the current head. It is excluded from worker claims to avoid duplicate evidence.
 
+`SYS-004.restart` has a new W3 candidate in `test/runtime_audit_t01c_m03_w3_recovery_identity_restart_test.dart`. It stores a known identity in a file-backed fixture, performs the same orderly database shutdown and fresh-fixture reopen pattern already used by `test/runtime_audit_t01c_m03_w3_checkpoint_restart_test.dart`, then drives the Settings recovery-identity export through its confirmation dialog and an isolated save picker. The assertions check persisted store and branch IDs, the exact reopened recovery key in the exported file, and one picker request. The test is not executed; no runtime state is asserted as observed. The route/source was reviewed at `settings_page_backup.dart#L122-L184`; no app code or central ledger was changed.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
