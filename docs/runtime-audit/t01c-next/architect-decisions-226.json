@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-038.reversal",
+      "manager": "M03",
+      "manager_head": "eb6362bf41f3e47735440fecccb54a36a6cad816",
+      "witness_revision": "eb6362bf41f3e47735440fecccb54a36a6cad816",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_reversal_test.dart",
+      "line": 33,
+      "end_line": 123,
+      "selector": "SYS-038 raw JSON write can restore the prior value with audit",
+      "reason": "The actual DatabasePage raw JSON action changes a fixture setting and then writes its exact original value. Independent reads show the restored preimage and two attributable raw_write audit rows; after closing and reopening file-backed SQLite, the value and both audit rows remain intact. This covers the correction and persistence history for this reversal path; execution remains NOT_RUN."
+    }
+  ]
+}

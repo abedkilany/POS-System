@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-052.restart",
+      "manager": "M03",
+      "manager_head": "1260a09599e946f52c144f954bc6916171bfd3a7",
+      "witness_revision": "1260a09599e946f52c144f954bc6916171bfd3a7",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_restart_test.dart",
+      "line": 16,
+      "end_line": 91,
+      "selector": "model refresh preserves selected model and key after store reopen",
+      "reason": "The actual AssistantProviderSettingsPage model refresh succeeds with a fixture response, then the file-backed AppStore is closed and a fresh store is opened. Independent settings-service reads confirm the previously selected Gemini model and API key survive the reopen. This covers the model refresh persistence boundary; execution remains NOT_RUN."
+    }
+  ]
+}

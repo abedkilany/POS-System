@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-009.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "a0819ed0a8bd3df4ce57acd5e7ee882d8a60e079",
+      "witness_revision": "a4001ca487722378330bf0bd03463a448dc79e3c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "line": 186,
+      "end_line": 240,
+      "selector": "M03 replaying subscriber list GET preserves the same local read result",
+      "reason": "Two identical admin subscriber-list GETs return the same account and summary from the mock, while independent snapshots of local settings and local_key_values remain unchanged after replay. This covers the read-only client state boundary for the retry path; execution remains NOT_RUN."
+    }
+  ]
+}

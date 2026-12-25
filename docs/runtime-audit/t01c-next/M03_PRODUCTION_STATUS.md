@@ -213,3 +213,17 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Status decision `022` records the failed snapshot-chunk boundary for `SYS-006.failure_atomicity` as PARTIAL: the client preimage survives a transport failure, but the restore commit stage remains untested. W2's `SYS-006.concurrency` candidate is still under review because it currently asserts only that at least one overlapping repair succeeds.
 - W1 continues on open assistant export and Diagnostics requirements. W2 continues rebuild and backup merge paths. W3 is probing `SYS-040.sync` and `AUX-005` for observable seams before recording any technical limitation. Latest published heads at this checkpoint: W1 `1921a26d793d93aa3f3c338dab24242c860c5b00`, W2 `53fa874f8b8ceac8c22fc53552426d07807042d9`, W3 `6f19ed9f4e0e827c96884320cb970af7be78f7db`.
 - No tests, analyzer, build, app, or CI were run. Worker model settings remain reported as `gpt-6-luna/high`; primary runtime model settings cannot be introspected.
+
+## Active production checkpoint 22
+
+- Decisions `225`–`227` accept AUX-009 physical no-write evidence, SYS-038 raw-row reversal with durable audit history, and AUX-050 Excel artifact reopen. Status decision `025` records SYS-019 approval replay as PARTIAL because it appends a second pair of sync events; remote activation remains unobserved.
+- Current ledger: 2,250 accepted and 1,178 open globally. M03 has 512 accepted and 251 open (200 MISSING, 46 PARTIAL, 5 BLOCKED). All execution remains `NOT_RUN`.
+- W1 is producing selected-backup calculation and model-refresh restart witnesses; W2 is starting the SYS-032 manual Drive backup batch; W3 is extending assistant inventory and admin subscriber boundaries. Latest worker heads: W1 `1260a09599e946f52c144f954bc6916171bfd3a7`, W2 `9f4553db17ce42b1f79d1ff129b98937a2656163`, W3 `cbbfaf792fe2f203035353b7e711d92b7eacdd00`.
+- No test, analyzer, build, app, or CI was run. Workers report `gpt-6-luna/high`; primary runtime model settings cannot be introspected.
+
+## Active production checkpoint 23
+
+- Decisions `228`–`236` accepted the Assistant inventory service's normal path, selected-sales import calculation, Assistant model-refresh reopen, admin subscriber GET replay, manual Drive business archive, and Drive backup restart. Status decisions `026` record SYS-029 settings write failure and SYS-032 duplicate manual uploads as PARTIAL; prior decisions `021`, `022`, `023`, `024`, and `025` keep the other observed failure/replay splits open.
+- Current ledger: 2,259 accepted and 1,169 open globally. M03 has 520 accepted and 243 open (190 MISSING, 48 PARTIAL, 5 BLOCKED). All execution remains `NOT_RUN`.
+- W1 is continuing selected backup physical/calculation and assistant provider settings paths; W2 is expanding Drive backup boundaries; W3 is continuing Drive settings and Assistant tool paths. Latest published heads: W1 `385e79c442a057a2342729df5973fd921564d29e`, W2 `8f35e3ec63b58d9240ce3293a24e06b2493475b5`, W3 `a0819ed0a8bd3df4ce57acd5e7ee882d8a60e079`.
+- No tests, analyzer, build, app, or CI were run. Workers report `gpt-6-luna/high`; primary runtime model settings cannot be introspected.

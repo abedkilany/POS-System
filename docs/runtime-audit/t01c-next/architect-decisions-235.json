@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-032.cross_module",
+      "manager": "M03",
+      "manager_head": "42136cc98f4c30a593b219f908092464f0adbb12",
+      "witness_revision": "42136cc98f4c30a593b219f908092464f0adbb12",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_manual_backup_test.dart",
+      "line": 31,
+      "end_line": 137,
+      "selector": "SYS-032 manual Host backup uploads a generated Drive archive",
+      "reason": "The manual Host backup path creates a product and sale, uploads a multipart archive to the mocked Drive boundary, decrypts backup.json from the uploaded ZIP with the fixture recovery key, and verifies both the product and sale are present. This traces the Settings backup operation into its receiving archive with actual business records; execution remains NOT_RUN."
+    }
+  ]
+}

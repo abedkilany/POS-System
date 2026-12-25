@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-007.restart",
+      "manager": "M03",
+      "manager_head": "445b0deb86a392497b879cff5f348ff896716bff",
+      "witness_revision": "445b0deb86a392497b879cff5f348ff896716bff",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_excel_report_restart_test.dart",
+      "line": 28,
+      "end_line": 79,
+      "selector": "assistant Excel report artifact survives fresh app store reopen",
+      "reason": "The Assistant Excel export service writes a concrete workbook artifact using a file-backed fixture. After the original store is closed and a fresh store is opened on the same database, an independent file read confirms the artifact still exists with byte-identical content and the reopened store has a valid identity. This covers the durable artifact reopen checkpoint; execution remains NOT_RUN."
+    }
+  ]
+}

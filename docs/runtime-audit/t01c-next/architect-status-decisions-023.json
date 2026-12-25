@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-002.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+      "witness_revision": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+      "test_path": "test/runtime_audit_t01c_m03_w1_selected_backup_import_retry_test.dart",
+      "line": 21,
+      "selector": "replaying the same selected-products restore keeps one durable row",
+      "from": "BLOCKED",
+      "to": "PARTIAL",
+      "reason_code": "SELECTED_PRODUCT_REPLAY_HAS_SINGLE_DURABLE_ROW",
+      "reason": "Two separately authorized imports of the same selected-products backup leave one exact product row in memory and in products_v4, showing idempotent cardinality for the selected product subsection. The broader selected-section contract remains only PARTIAL because this witness does not inspect inventory batches, allocations, warehouse inventory, or stock-operation state that the import route writes; keep open for those durable effects. Execution remains NOT_RUN.",
+      "source_sha256": "c5bb6b31d2e52d28317784190bd5a2465d610bb42905a914b1884dab602d117e"
+    }
+  ]
+}

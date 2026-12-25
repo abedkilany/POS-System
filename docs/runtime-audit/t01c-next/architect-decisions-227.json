@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-050.restart",
+      "manager": "M03",
+      "manager_head": "b43687f3e069cb0c39f74a95584b25f00a744c0c",
+      "witness_revision": "b43687f3e069cb0c39f74a95584b25f00a744c0c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_excel_calculation_test.dart",
+      "line": 36,
+      "end_line": 125,
+      "selector": "AUX-050 Excel preserves a fixture-derived sales total",
+      "reason": "The test exports a fixture-derived USD 24 sales report to an XLSX artifact and inspects the workbook. It closes the file-backed store, opens a fresh fixture, and independently decodes the same artifact again, confirming the worksheet remains readable after reopen. This covers the Excel export artifact restart checkpoint; execution remains NOT_RUN."
+    }
+  ]
+}

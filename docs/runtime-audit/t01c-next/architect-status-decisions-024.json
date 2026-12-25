@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-022.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "a81418d1a73c84f7a6b11a304a15f885509fac2e",
+      "witness_revision": "a81418d1a73c84f7a6b11a304a15f885509fac2e",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_code_retry_test.dart",
+      "line": 10,
+      "selector": "failed Direct pairing-code retry generates a fresh one-time code",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "FAILED_CREATE_RETRY_MINTS_DISTINCT_CODE",
+      "reason": "Two Direct pairing-code calls receive 503 and the captured HTTP bodies contain distinct one-time codes at the same endpoint. This is observable fresh-code retry behavior, but the mock does not cover a lost success response or broker-side cardinality/idempotency, so replay outcome remains unresolved. Keep PARTIAL/open; execution remains NOT_RUN.",
+      "source_sha256": "2d0bbc010f87093d0f85fe6e15bacbfaa1e674eae1b9e179ec6f0642cd12a607"
+    }
+  ]
+}

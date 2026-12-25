@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-023.restart",
+      "manager": "M03",
+      "manager_head": "c318b959379fe47a5350355711aa8bd359a5f1b5",
+      "witness_revision": "c318b959379fe47a5350355711aa8bd359a5f1b5",
+      "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_reset_restart_test.dart",
+      "line": 11,
+      "end_line": 84,
+      "selector": "AUX-023 reset issuance keeps only auth cache across file reopen",
+      "reason": "The mocked admin reset action returns a one-time code, then the file-backed fixture is closed and reopened with the same secure-storage backing. A fresh cache read confirms admin identity/token survive, while an independent SQLite query confirms the returned reset code was not persisted. This covers the local restart boundary for reset issuance; execution remains NOT_RUN."
+    }
+  ]
+}

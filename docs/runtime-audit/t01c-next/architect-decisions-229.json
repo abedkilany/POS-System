@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-002.calculation",
+      "manager": "M03",
+      "manager_head": "1260a09599e946f52c144f954bc6916171bfd3a7",
+      "witness_revision": "1260a09599e946f52c144f954bc6916171bfd3a7",
+      "test_path": "test/runtime_audit_t01c_m03_w1_selected_sales_import_calculation_test.dart",
+      "line": 11,
+      "end_line": 83,
+      "selector": "selected sales import preserves calculated invoice totals",
+      "reason": "The test creates a real source sale from three fixture items at USD 12 each, exports a backup, imports only the sales section into a fresh target fixture, and asserts the imported line total, subtotal, total, and invoice total are each exactly USD 36. This is a fixture-derived calculation witness on the selected-sales import path; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-009.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "7048711385b7638fd0dcf156f8ebe18e82b01a4c",
+      "witness_revision": "7048711385b7638fd0dcf156f8ebe18e82b01a4c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "line": 136,
+      "end_line": 184,
+      "selector": "M03 subscriber list HTTP read leaves local SQLite settings unchanged",
+      "reason": "The admin subscriber-list service performs one successful GET, returns the fixture subscriber, and independently snapshots the exact local settings and local_key_values rows before and after the operation. The rows are unchanged, establishing the local no-write boundary for this read path; execution remains NOT_RUN."
+    }
+  ]
+}

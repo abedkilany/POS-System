@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-032.normal",
+      "manager": "M03",
+      "manager_head": "cc98c8a0cda2c7fde0eeb7a9db6317df5b84d597",
+      "witness_revision": "cc98c8a0cda2c7fde0eeb7a9db6317df5b84d597",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_manual_backup_test.dart",
+      "line": 10,
+      "end_line": 82,
+      "selector": "SYS-032 manual Host backup uploads a generated Drive archive",
+      "reason": "The Host manual backup service uses persisted Drive settings and a mocked Drive API, validates the root/manual folders, then uploads a multipart ZIP archive. The witness checks the returned remote file ID, single POST, bearer authorization, manual folder parent, archive content type, and local last-success/status state. This is the successful manual backup route without external service access; execution remains NOT_RUN."
+    }
+  ]
+}

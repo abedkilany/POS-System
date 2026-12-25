@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-002.concurrency",
+      "manager": "M03",
+      "manager_head": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+      "witness_revision": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+      "test_path": "test/runtime_audit_t01c_m03_w1_selected_backup_import_concurrency_test.dart",
+      "line": 10,
+      "end_line": 80,
+      "selector": "overlapping selected product imports leave one complete product set",
+      "reason": "Two separately authorized selected-products backup imports with competing complete product values overlap. The test verifies the resulting in-memory product set contains exactly one complete winner and independently reads the products_v4 SQLite setting to confirm the same single row and value. This is a bounded concurrency oracle for selected product import; execution remains NOT_RUN."
+    }
+  ]
+}

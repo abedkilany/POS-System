@@ -1,0 +1,34 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-029.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "2f8c792bdf04a152a3033270ade33690647fd8af",
+      "witness_revision": "2f8c792bdf04a152a3033270ade33690647fd8af",
+      "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart",
+      "line": 113,
+      "selector": "M03 Drive settings folder-write failure leaves the earlier client ID durable",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DRIVE_SETTINGS_CLIENT_ID_PERSISTS_BEFORE_FOLDER_ABORT",
+      "reason": "The real Settings form save injects a SQLite abort on the later folder-ID write after changing the Drive client ID. The UI shows failure; independent SQL and a service reload show the new client ID persisted while the folder ID remains at its preimage. This is a concrete multi-key partial write, so failure atomicity is PARTIAL/open; execution remains NOT_RUN.",
+      "source_sha256": "234f6e7ff6abb0f2a558b9a4f1cb171c1523af79d8192d3cae2f2dc1f3984f17"
+    },
+    {
+      "requirement_id": "SYS-032.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "6246ee5c34b7ef0d07202e51f2200719d1131a6e",
+      "witness_revision": "6246ee5c34b7ef0d07202e51f2200719d1131a6e",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_backup_replay_test.dart",
+      "line": 11,
+      "selector": "SYS-032 replaying manual Drive backup uploads a second archive",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "MANUAL_DRIVE_REPLAY_CREATES_SECOND_REMOTE_ARCHIVE",
+      "reason": "Two identical manual backup calls issue two multipart uploads to the same folder, obtain different remote file IDs, and send no idempotency key. This shows duplicate artifact creation under replay for the mocked Drive boundary. Because the mock cannot model a dropped successful response or remote listing after uncertainty, retain PARTIAL/open; execution remains NOT_RUN.",
+      "source_sha256": "f7e39962e408520b016535ff36099cf316e12e404de0e1366e498143b4ff8aa8"
+    }
+  ]
+}

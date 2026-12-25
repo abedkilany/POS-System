@@ -48848,6 +48848,276 @@
       "line": 8,
       "end_line": 60,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "c5edadc75aca70fa61c5eae139e57e1e6f10ae7e",
+      "requirement_id": "SYS-006.concurrency",
+      "witness_ref": "c5edadc75aca70fa61c5eae139e57e1e6f10ae7e",
+      "test_path": "test/runtime_audit_t01c_m03_w2_rebuild_snapshot_concurrency_test.dart",
+      "selector": "SYS-006 concurrent Host snapshot rebuilds converge on one Client state",
+      "reason": "Two overlapping real Client snapshot repairs are required to return success. The local Host fixture serves exactly two manifests and both complete chunk streams; the test verifies the Host-authoritative product in both application memory and an independent SQLite read, while the receiving Client identity remains unchanged. This covers the concurrent transfer/apply outcome; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 120,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+      "requirement_id": "SYS-002.concurrency",
+      "witness_ref": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+      "test_path": "test/runtime_audit_t01c_m03_w1_selected_backup_import_concurrency_test.dart",
+      "selector": "overlapping selected product imports leave one complete product set",
+      "reason": "Two separately authorized selected-products backup imports with competing complete product values overlap. The test verifies the resulting in-memory product set contains exactly one complete winner and independently reads the products_v4 SQLite setting to confirm the same single row and value. This is a bounded concurrency oracle for selected product import; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 80,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "c318b959379fe47a5350355711aa8bd359a5f1b5",
+      "requirement_id": "AUX-023.restart",
+      "witness_ref": "c318b959379fe47a5350355711aa8bd359a5f1b5",
+      "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_reset_restart_test.dart",
+      "selector": "AUX-023 reset issuance keeps only auth cache across file reopen",
+      "reason": "The mocked admin reset action returns a one-time code, then the file-backed fixture is closed and reopened with the same secure-storage backing. A fresh cache read confirms admin identity/token survive, while an independent SQLite query confirms the returned reset code was not persisted. This covers the local restart boundary for reset issuance; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 84,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "445b0deb86a392497b879cff5f348ff896716bff",
+      "requirement_id": "AUX-007.restart",
+      "witness_ref": "445b0deb86a392497b879cff5f348ff896716bff",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_excel_report_restart_test.dart",
+      "selector": "assistant Excel report artifact survives fresh app store reopen",
+      "reason": "The Assistant Excel export service writes a concrete workbook artifact using a file-backed fixture. After the original store is closed and a fresh store is opened on the same database, an independent file read confirms the artifact still exists with byte-identical content and the reopened store has a valid identity. This covers the durable artifact reopen checkpoint; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 28,
+      "end_line": 79,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "ceb5b449d75251b4c814f5ff657129a26b9596a0",
+      "requirement_id": "AUX-005.cross_module",
+      "witness_ref": "ceb5b449d75251b4c814f5ff657129a26b9596a0",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_inventory_tool_cross_module_test.dart",
+      "selector": "M03 assistant service supplies a local inventory report to the provider",
+      "reason": "The AssistantConversationService issues the current_stock_balances tool for a fixture-seeded received purchase, sends the resulting product and exact quantity 4.0 in the provider follow-up, and returns a report sourced from BusinessSqliteStore.assistantStockBalances. This is a direct Assistant-to-Inventory receiving-boundary witness; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 117,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "445b0deb86a392497b879cff5f348ff896716bff",
+      "requirement_id": "AUX-007.permissions",
+      "witness_ref": "445b0deb86a392497b879cff5f348ff896716bff",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+      "selector": "reportsExport actor can export an assistant PDF report",
+      "reason": "The actual Assistant UI exposes PDF and Excel export buttons to an actor granted reportsExport. The PDF case opens the real export route and verifies one picker request and a PDF-signature artifact; the second UI case exercises Excel through the same authorized actor and inspects the workbook contents. This provides authorized-access evidence for both grouped export variants; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 39,
+      "end_line": 159,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "7048711385b7638fd0dcf156f8ebe18e82b01a4c",
+      "requirement_id": "AUX-009.physical_reads_writes",
+      "witness_ref": "7048711385b7638fd0dcf156f8ebe18e82b01a4c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "selector": "M03 subscriber list HTTP read leaves local SQLite settings unchanged",
+      "reason": "The admin subscriber-list service performs one successful GET, returns the fixture subscriber, and independently snapshots the exact local settings and local_key_values rows before and after the operation. The rows are unchanged, establishing the local no-write boundary for this read path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 136,
+      "end_line": 184,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "eb6362bf41f3e47735440fecccb54a36a6cad816",
+      "requirement_id": "SYS-038.reversal",
+      "witness_ref": "eb6362bf41f3e47735440fecccb54a36a6cad816",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_reversal_test.dart",
+      "selector": "SYS-038 raw JSON write can restore the prior value with audit",
+      "reason": "The actual DatabasePage raw JSON action changes a fixture setting and then writes its exact original value. Independent reads show the restored preimage and two attributable raw_write audit rows; after closing and reopening file-backed SQLite, the value and both audit rows remain intact. This covers the correction and persistence history for this reversal path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 33,
+      "end_line": 123,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "b43687f3e069cb0c39f74a95584b25f00a744c0c",
+      "requirement_id": "AUX-050.restart",
+      "witness_ref": "b43687f3e069cb0c39f74a95584b25f00a744c0c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_excel_calculation_test.dart",
+      "selector": "AUX-050 Excel preserves a fixture-derived sales total",
+      "reason": "The test exports a fixture-derived USD 24 sales report to an XLSX artifact and inspects the workbook. It closes the file-backed store, opens a fresh fixture, and independently decodes the same artifact again, confirming the worksheet remains readable after reopen. This covers the Excel export artifact restart checkpoint; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 125,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "cbbfaf792fe2f203035353b7e711d92b7eacdd00",
+      "requirement_id": "AUX-005.normal",
+      "witness_ref": "cbbfaf792fe2f203035353b7e711d92b7eacdd00",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_inventory_tool_cross_module_test.dart",
+      "selector": "M03 assistant service supplies a local inventory report to the provider",
+      "reason": "AssistantConversationService completes a successful two-turn current_stock_balances tool exchange: the provider's function request is served from seeded local purchase/inventory data, the follow-up receives product name and exact quantity 4.0, and the service returns the expected answer with one inventory report. This covers the successful assistant business-question service path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 117,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "1260a09599e946f52c144f954bc6916171bfd3a7",
+      "requirement_id": "SYS-002.calculation",
+      "witness_ref": "1260a09599e946f52c144f954bc6916171bfd3a7",
+      "test_path": "test/runtime_audit_t01c_m03_w1_selected_sales_import_calculation_test.dart",
+      "selector": "selected sales import preserves calculated invoice totals",
+      "reason": "The test creates a real source sale from three fixture items at USD 12 each, exports a backup, imports only the sales section into a fresh target fixture, and asserts the imported line total, subtotal, total, and invoice total are each exactly USD 36. This is a fixture-derived calculation witness on the selected-sales import path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 83,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "1260a09599e946f52c144f954bc6916171bfd3a7",
+      "requirement_id": "AUX-052.restart",
+      "witness_ref": "1260a09599e946f52c144f954bc6916171bfd3a7",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_restart_test.dart",
+      "selector": "model refresh preserves selected model and key after store reopen",
+      "reason": "The actual AssistantProviderSettingsPage model refresh succeeds with a fixture response, then the file-backed AppStore is closed and a fresh store is opened. Independent settings-service reads confirm the previously selected Gemini model and API key survive the reopen. This covers the model refresh persistence boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 91,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "cc98c8a0cda2c7fde0eeb7a9db6317df5b84d597",
+      "requirement_id": "SYS-032.normal",
+      "witness_ref": "cc98c8a0cda2c7fde0eeb7a9db6317df5b84d597",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_manual_backup_test.dart",
+      "selector": "SYS-032 manual Host backup uploads a generated Drive archive",
+      "reason": "The Host manual backup service uses persisted Drive settings and a mocked Drive API, validates the root/manual folders, then uploads a multipart ZIP archive. The witness checks the returned remote file ID, single POST, bearer authorization, manual folder parent, archive content type, and local last-success/status state. This is the successful manual backup route without external service access; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 82,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "30438a8d33d08e0bbdfa45c03af329e0a678c046",
+      "requirement_id": "SYS-029.restart",
+      "witness_ref": "30438a8d33d08e0bbdfa45c03af329e0a678c046",
+      "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart",
+      "selector": "M03 enabled automatic Drive backup survives SQLite reopen",
+      "reason": "The actual Settings switch enables automatic Google Drive backup with fixture credentials and confirms the settings service sees it enabled. After closing and reopening file-backed SQLite, the reopened UI switch remains enabled and the persisted Drive client/folder IDs match their pre-reopen values. No Drive request is needed for this local restart checkpoint; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 180,
+      "end_line": 249,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "2f8c792bdf04a152a3033270ade33690647fd8af",
+      "requirement_id": "SYS-029.cross_module",
+      "witness_ref": "2f8c792bdf04a152a3033270ade33690647fd8af",
+      "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart",
+      "selector": "M03 enabled automatic Drive backup survives SQLite reopen",
+      "reason": "The Settings switch writes automatic Drive backup configuration, and the receiving GoogleDriveBackupService.loadSettings consumer observes enabled state plus matching client/folder identifiers both before and after a fresh SQLite reopen. This is a concrete Settings-to-backup-service boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 180,
+      "end_line": 249,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "a0819ed0a8bd3df4ce57acd5e7ee882d8a60e079",
+      "requirement_id": "AUX-009.retry_idempotency",
+      "witness_ref": "a4001ca487722378330bf0bd03463a448dc79e3c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+      "selector": "M03 replaying subscriber list GET preserves the same local read result",
+      "reason": "Two identical admin subscriber-list GETs return the same account and summary from the mock, while independent snapshots of local settings and local_key_values remain unchanged after replay. This covers the read-only client state boundary for the retry path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 186,
+      "end_line": 240,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "42136cc98f4c30a593b219f908092464f0adbb12",
+      "requirement_id": "SYS-032.cross_module",
+      "witness_ref": "42136cc98f4c30a593b219f908092464f0adbb12",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_manual_backup_test.dart",
+      "selector": "SYS-032 manual Host backup uploads a generated Drive archive",
+      "reason": "The manual Host backup path creates a product and sale, uploads a multipart archive to the mocked Drive boundary, decrypts backup.json from the uploaded ZIP with the fixture recovery key, and verifies both the product and sale are present. This traces the Settings backup operation into its receiving archive with actual business records; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 31,
+      "end_line": 137,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "d4d3e83d7fa7f43485165bf51a8cdf6b13e39052",
+      "requirement_id": "SYS-032.restart",
+      "witness_ref": "d4d3e83d7fa7f43485165bf51a8cdf6b13e39052",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_backup_restart_test.dart",
+      "selector": "SYS-032 successful Drive backup survives local store reopen",
+      "reason": "The manual Drive backup service uploads an archive through a stateful mock and receives a concrete remote ID. After a file-backed local store reopen, fresh settings preserve folder/token and lastSuccess; the mock's remote listing then returns the same uploaded file ID. This covers the local restart and remote-listing checkpoint for the backup path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 109,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84342,6 +84612,348 @@
         "end_line": 60,
         "execution": "NOT_RUN"
       }
+    },
+    "SYS-006.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two overlapping real Client snapshot repairs are required to return success. The local Host fixture serves exactly two manifests and both complete chunk streams; the test verifies the Host-authoritative product in both application memory and an independent SQLite read, while the receiving Client identity remains unchanged. This covers the concurrent transfer/apply outcome; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c5edadc75aca70fa61c5eae139e57e1e6f10ae7e",
+        "requirement_id": "SYS-006.concurrency",
+        "witness_ref": "c5edadc75aca70fa61c5eae139e57e1e6f10ae7e",
+        "test_path": "test/runtime_audit_t01c_m03_w2_rebuild_snapshot_concurrency_test.dart",
+        "selector": "SYS-006 concurrent Host snapshot rebuilds converge on one Client state",
+        "reason": "Two overlapping real Client snapshot repairs are required to return success. The local Host fixture serves exactly two manifests and both complete chunk streams; the test verifies the Host-authoritative product in both application memory and an independent SQLite read, while the receiving Client identity remains unchanged. This covers the concurrent transfer/apply outcome; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 120,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-002.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two separately authorized selected-products backup imports with competing complete product values overlap. The test verifies the resulting in-memory product set contains exactly one complete winner and independently reads the products_v4 SQLite setting to confirm the same single row and value. This is a bounded concurrency oracle for selected product import; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+        "requirement_id": "SYS-002.concurrency",
+        "witness_ref": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+        "test_path": "test/runtime_audit_t01c_m03_w1_selected_backup_import_concurrency_test.dart",
+        "selector": "overlapping selected product imports leave one complete product set",
+        "reason": "Two separately authorized selected-products backup imports with competing complete product values overlap. The test verifies the resulting in-memory product set contains exactly one complete winner and independently reads the products_v4 SQLite setting to confirm the same single row and value. This is a bounded concurrency oracle for selected product import; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 80,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-023.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The mocked admin reset action returns a one-time code, then the file-backed fixture is closed and reopened with the same secure-storage backing. A fresh cache read confirms admin identity/token survive, while an independent SQLite query confirms the returned reset code was not persisted. This covers the local restart boundary for reset issuance; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c318b959379fe47a5350355711aa8bd359a5f1b5",
+        "requirement_id": "AUX-023.restart",
+        "witness_ref": "c318b959379fe47a5350355711aa8bd359a5f1b5",
+        "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_reset_restart_test.dart",
+        "selector": "AUX-023 reset issuance keeps only auth cache across file reopen",
+        "reason": "The mocked admin reset action returns a one-time code, then the file-backed fixture is closed and reopened with the same secure-storage backing. A fresh cache read confirms admin identity/token survive, while an independent SQLite query confirms the returned reset code was not persisted. This covers the local restart boundary for reset issuance; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 84,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-007.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Assistant Excel export service writes a concrete workbook artifact using a file-backed fixture. After the original store is closed and a fresh store is opened on the same database, an independent file read confirms the artifact still exists with byte-identical content and the reopened store has a valid identity. This covers the durable artifact reopen checkpoint; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "445b0deb86a392497b879cff5f348ff896716bff",
+        "requirement_id": "AUX-007.restart",
+        "witness_ref": "445b0deb86a392497b879cff5f348ff896716bff",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_excel_report_restart_test.dart",
+        "selector": "assistant Excel report artifact survives fresh app store reopen",
+        "reason": "The Assistant Excel export service writes a concrete workbook artifact using a file-backed fixture. After the original store is closed and a fresh store is opened on the same database, an independent file read confirms the artifact still exists with byte-identical content and the reopened store has a valid identity. This covers the durable artifact reopen checkpoint; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 28,
+        "end_line": 79,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-005.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The AssistantConversationService issues the current_stock_balances tool for a fixture-seeded received purchase, sends the resulting product and exact quantity 4.0 in the provider follow-up, and returns a report sourced from BusinessSqliteStore.assistantStockBalances. This is a direct Assistant-to-Inventory receiving-boundary witness; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ceb5b449d75251b4c814f5ff657129a26b9596a0",
+        "requirement_id": "AUX-005.cross_module",
+        "witness_ref": "ceb5b449d75251b4c814f5ff657129a26b9596a0",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_inventory_tool_cross_module_test.dart",
+        "selector": "M03 assistant service supplies a local inventory report to the provider",
+        "reason": "The AssistantConversationService issues the current_stock_balances tool for a fixture-seeded received purchase, sends the resulting product and exact quantity 4.0 in the provider follow-up, and returns a report sourced from BusinessSqliteStore.assistantStockBalances. This is a direct Assistant-to-Inventory receiving-boundary witness; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 117,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-007.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Assistant UI exposes PDF and Excel export buttons to an actor granted reportsExport. The PDF case opens the real export route and verifies one picker request and a PDF-signature artifact; the second UI case exercises Excel through the same authorized actor and inspects the workbook contents. This provides authorized-access evidence for both grouped export variants; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "445b0deb86a392497b879cff5f348ff896716bff",
+        "requirement_id": "AUX-007.permissions",
+        "witness_ref": "445b0deb86a392497b879cff5f348ff896716bff",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+        "selector": "reportsExport actor can export an assistant PDF report",
+        "reason": "The actual Assistant UI exposes PDF and Excel export buttons to an actor granted reportsExport. The PDF case opens the real export route and verifies one picker request and a PDF-signature artifact; the second UI case exercises Excel through the same authorized actor and inspects the workbook contents. This provides authorized-access evidence for both grouped export variants; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 39,
+        "end_line": 159,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-009.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The admin subscriber-list service performs one successful GET, returns the fixture subscriber, and independently snapshots the exact local settings and local_key_values rows before and after the operation. The rows are unchanged, establishing the local no-write boundary for this read path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "7048711385b7638fd0dcf156f8ebe18e82b01a4c",
+        "requirement_id": "AUX-009.physical_reads_writes",
+        "witness_ref": "7048711385b7638fd0dcf156f8ebe18e82b01a4c",
+        "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+        "selector": "M03 subscriber list HTTP read leaves local SQLite settings unchanged",
+        "reason": "The admin subscriber-list service performs one successful GET, returns the fixture subscriber, and independently snapshots the exact local settings and local_key_values rows before and after the operation. The rows are unchanged, establishing the local no-write boundary for this read path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 136,
+        "end_line": 184,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-038.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual DatabasePage raw JSON action changes a fixture setting and then writes its exact original value. Independent reads show the restored preimage and two attributable raw_write audit rows; after closing and reopening file-backed SQLite, the value and both audit rows remain intact. This covers the correction and persistence history for this reversal path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "eb6362bf41f3e47735440fecccb54a36a6cad816",
+        "requirement_id": "SYS-038.reversal",
+        "witness_ref": "eb6362bf41f3e47735440fecccb54a36a6cad816",
+        "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_reversal_test.dart",
+        "selector": "SYS-038 raw JSON write can restore the prior value with audit",
+        "reason": "The actual DatabasePage raw JSON action changes a fixture setting and then writes its exact original value. Independent reads show the restored preimage and two attributable raw_write audit rows; after closing and reopening file-backed SQLite, the value and both audit rows remain intact. This covers the correction and persistence history for this reversal path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 33,
+        "end_line": 123,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-050.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test exports a fixture-derived USD 24 sales report to an XLSX artifact and inspects the workbook. It closes the file-backed store, opens a fresh fixture, and independently decodes the same artifact again, confirming the worksheet remains readable after reopen. This covers the Excel export artifact restart checkpoint; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "b43687f3e069cb0c39f74a95584b25f00a744c0c",
+        "requirement_id": "AUX-050.restart",
+        "witness_ref": "b43687f3e069cb0c39f74a95584b25f00a744c0c",
+        "test_path": "test/runtime_audit_t01c_m03_w2_assistant_excel_calculation_test.dart",
+        "selector": "AUX-050 Excel preserves a fixture-derived sales total",
+        "reason": "The test exports a fixture-derived USD 24 sales report to an XLSX artifact and inspects the workbook. It closes the file-backed store, opens a fresh fixture, and independently decodes the same artifact again, confirming the worksheet remains readable after reopen. This covers the Excel export artifact restart checkpoint; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 125,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-005.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "AssistantConversationService completes a successful two-turn current_stock_balances tool exchange: the provider's function request is served from seeded local purchase/inventory data, the follow-up receives product name and exact quantity 4.0, and the service returns the expected answer with one inventory report. This covers the successful assistant business-question service path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "cbbfaf792fe2f203035353b7e711d92b7eacdd00",
+        "requirement_id": "AUX-005.normal",
+        "witness_ref": "cbbfaf792fe2f203035353b7e711d92b7eacdd00",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_inventory_tool_cross_module_test.dart",
+        "selector": "M03 assistant service supplies a local inventory report to the provider",
+        "reason": "AssistantConversationService completes a successful two-turn current_stock_balances tool exchange: the provider's function request is served from seeded local purchase/inventory data, the follow-up receives product name and exact quantity 4.0, and the service returns the expected answer with one inventory report. This covers the successful assistant business-question service path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 117,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-002.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test creates a real source sale from three fixture items at USD 12 each, exports a backup, imports only the sales section into a fresh target fixture, and asserts the imported line total, subtotal, total, and invoice total are each exactly USD 36. This is a fixture-derived calculation witness on the selected-sales import path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1260a09599e946f52c144f954bc6916171bfd3a7",
+        "requirement_id": "SYS-002.calculation",
+        "witness_ref": "1260a09599e946f52c144f954bc6916171bfd3a7",
+        "test_path": "test/runtime_audit_t01c_m03_w1_selected_sales_import_calculation_test.dart",
+        "selector": "selected sales import preserves calculated invoice totals",
+        "reason": "The test creates a real source sale from three fixture items at USD 12 each, exports a backup, imports only the sales section into a fresh target fixture, and asserts the imported line total, subtotal, total, and invoice total are each exactly USD 36. This is a fixture-derived calculation witness on the selected-sales import path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 83,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-052.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual AssistantProviderSettingsPage model refresh succeeds with a fixture response, then the file-backed AppStore is closed and a fresh store is opened. Independent settings-service reads confirm the previously selected Gemini model and API key survive the reopen. This covers the model refresh persistence boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "1260a09599e946f52c144f954bc6916171bfd3a7",
+        "requirement_id": "AUX-052.restart",
+        "witness_ref": "1260a09599e946f52c144f954bc6916171bfd3a7",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_restart_test.dart",
+        "selector": "model refresh preserves selected model and key after store reopen",
+        "reason": "The actual AssistantProviderSettingsPage model refresh succeeds with a fixture response, then the file-backed AppStore is closed and a fresh store is opened. Independent settings-service reads confirm the previously selected Gemini model and API key survive the reopen. This covers the model refresh persistence boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 91,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-032.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Host manual backup service uses persisted Drive settings and a mocked Drive API, validates the root/manual folders, then uploads a multipart ZIP archive. The witness checks the returned remote file ID, single POST, bearer authorization, manual folder parent, archive content type, and local last-success/status state. This is the successful manual backup route without external service access; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "cc98c8a0cda2c7fde0eeb7a9db6317df5b84d597",
+        "requirement_id": "SYS-032.normal",
+        "witness_ref": "cc98c8a0cda2c7fde0eeb7a9db6317df5b84d597",
+        "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_manual_backup_test.dart",
+        "selector": "SYS-032 manual Host backup uploads a generated Drive archive",
+        "reason": "The Host manual backup service uses persisted Drive settings and a mocked Drive API, validates the root/manual folders, then uploads a multipart ZIP archive. The witness checks the returned remote file ID, single POST, bearer authorization, manual folder parent, archive content type, and local last-success/status state. This is the successful manual backup route without external service access; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 82,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-029.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Settings switch enables automatic Google Drive backup with fixture credentials and confirms the settings service sees it enabled. After closing and reopening file-backed SQLite, the reopened UI switch remains enabled and the persisted Drive client/folder IDs match their pre-reopen values. No Drive request is needed for this local restart checkpoint; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "30438a8d33d08e0bbdfa45c03af329e0a678c046",
+        "requirement_id": "SYS-029.restart",
+        "witness_ref": "30438a8d33d08e0bbdfa45c03af329e0a678c046",
+        "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart",
+        "selector": "M03 enabled automatic Drive backup survives SQLite reopen",
+        "reason": "The actual Settings switch enables automatic Google Drive backup with fixture credentials and confirms the settings service sees it enabled. After closing and reopening file-backed SQLite, the reopened UI switch remains enabled and the persisted Drive client/folder IDs match their pre-reopen values. No Drive request is needed for this local restart checkpoint; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 180,
+        "end_line": 249,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-029.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Settings switch writes automatic Drive backup configuration, and the receiving GoogleDriveBackupService.loadSettings consumer observes enabled state plus matching client/folder identifiers both before and after a fresh SQLite reopen. This is a concrete Settings-to-backup-service boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "2f8c792bdf04a152a3033270ade33690647fd8af",
+        "requirement_id": "SYS-029.cross_module",
+        "witness_ref": "2f8c792bdf04a152a3033270ade33690647fd8af",
+        "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart",
+        "selector": "M03 enabled automatic Drive backup survives SQLite reopen",
+        "reason": "The Settings switch writes automatic Drive backup configuration, and the receiving GoogleDriveBackupService.loadSettings consumer observes enabled state plus matching client/folder identifiers both before and after a fresh SQLite reopen. This is a concrete Settings-to-backup-service boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 180,
+        "end_line": 249,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-009.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two identical admin subscriber-list GETs return the same account and summary from the mock, while independent snapshots of local settings and local_key_values remain unchanged after replay. This covers the read-only client state boundary for the retry path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a0819ed0a8bd3df4ce57acd5e7ee882d8a60e079",
+        "requirement_id": "AUX-009.retry_idempotency",
+        "witness_ref": "a4001ca487722378330bf0bd03463a448dc79e3c",
+        "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_list_boundary_test.dart",
+        "selector": "M03 replaying subscriber list GET preserves the same local read result",
+        "reason": "Two identical admin subscriber-list GETs return the same account and summary from the mock, while independent snapshots of local settings and local_key_values remain unchanged after replay. This covers the read-only client state boundary for the retry path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 186,
+        "end_line": 240,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-032.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The manual Host backup path creates a product and sale, uploads a multipart archive to the mocked Drive boundary, decrypts backup.json from the uploaded ZIP with the fixture recovery key, and verifies both the product and sale are present. This traces the Settings backup operation into its receiving archive with actual business records; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "42136cc98f4c30a593b219f908092464f0adbb12",
+        "requirement_id": "SYS-032.cross_module",
+        "witness_ref": "42136cc98f4c30a593b219f908092464f0adbb12",
+        "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_manual_backup_test.dart",
+        "selector": "SYS-032 manual Host backup uploads a generated Drive archive",
+        "reason": "The manual Host backup path creates a product and sale, uploads a multipart archive to the mocked Drive boundary, decrypts backup.json from the uploaded ZIP with the fixture recovery key, and verifies both the product and sale are present. This traces the Settings backup operation into its receiving archive with actual business records; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 31,
+        "end_line": 137,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-032.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The manual Drive backup service uploads an archive through a stateful mock and receives a concrete remote ID. After a file-backed local store reopen, fresh settings preserve folder/token and lastSuccess; the mock's remote listing then returns the same uploaded file ID. This covers the local restart and remote-listing checkpoint for the backup path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "d4d3e83d7fa7f43485165bf51a8cdf6b13e39052",
+        "requirement_id": "SYS-032.restart",
+        "witness_ref": "d4d3e83d7fa7f43485165bf51a8cdf6b13e39052",
+        "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_backup_restart_test.dart",
+        "selector": "SYS-032 successful Drive backup survives local store reopen",
+        "reason": "The manual Drive backup service uploads an archive through a stateful mock and receives a concrete remote ID. After a file-backed local store reopen, fresh settings preserve folder/token and lastSuccess; the mock's remote listing then returns the same uploaded file ID. This covers the local restart and remote-listing checkpoint for the backup path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 109,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -84600,6 +85212,52 @@
         "lib/core/services/lan_sync_service_io_methods_01.dart",
         "lib/core/sync_unified/unified_snapshot_lifecycle.dart:31-60",
         "test/test/runtime_audit_t01c_m03_w2_rebuild_snapshot_failure_test.dart"
+      ]
+    },
+    "SYS-002.retry_idempotency": {
+      "status": "PARTIAL",
+      "reason_code": "SELECTED_PRODUCT_REPLAY_HAS_SINGLE_DURABLE_ROW",
+      "reason": "Two separately authorized imports of the same selected-products backup leave one exact product row in memory and in products_v4, showing idempotent cardinality for the selected product subsection. The broader selected-section contract remains only PARTIAL because this witness does not inspect inventory batches, allocations, warehouse inventory, or stock-operation state that the import route writes; keep open for those durable effects. Execution remains NOT_RUN.",
+      "sources": [
+        "lib/data/app_store_recovery_import.dart:4-25",
+        "lib/data/app_store_backup_recovery_import.dart",
+        "test/test/runtime_audit_t01c_m03_w1_selected_backup_import_retry_test.dart"
+      ]
+    },
+    "SYS-022.retry_idempotency": {
+      "status": "PARTIAL",
+      "reason_code": "FAILED_CREATE_RETRY_MINTS_DISTINCT_CODE",
+      "reason": "Two Direct pairing-code calls receive 503 and the captured HTTP bodies contain distinct one-time codes at the same endpoint. This is observable fresh-code retry behavior, but the mock does not cover a lost success response or broker-side cardinality/idempotency, so replay outcome remains unresolved. Keep PARTIAL/open; execution remains NOT_RUN.",
+      "sources": [
+        "lib/core/services/direct_control_plane_service_methods_01.dart:417-486",
+        "test/test/runtime_audit_t01c_m03_w1_direct_pairing_code_retry_test.dart"
+      ]
+    },
+    "SYS-019.retry_idempotency": {
+      "status": "PARTIAL",
+      "reason_code": "HOST_TRANSFER_REPLAY_APPENDS_DUPLICATE_EVENT_PAIR",
+      "reason": "The same Host approval for one requesting device first appends two host_transfer events and appends a second pair on replay, for four total, while the request remains approved_pending_activation and the device remains Host. This directly shows duplicate event side effects on replay. The remote control plane and activation result are not covered, so keep PARTIAL/open; execution remains NOT_RUN.",
+      "sources": [
+        "lib/data/app_store_identity_users.dart:487-532",
+        "test/test/runtime_audit_t01c_m03_w2_host_transfer_approval_replay_test.dart"
+      ]
+    },
+    "SYS-029.failure_atomicity": {
+      "status": "PARTIAL",
+      "reason_code": "DRIVE_SETTINGS_CLIENT_ID_PERSISTS_BEFORE_FOLDER_ABORT",
+      "reason": "The real Settings form save injects a SQLite abort on the later folder-ID write after changing the Drive client ID. The UI shows failure; independent SQL and a service reload show the new client ID persisted while the folder ID remains at its preimage. This is a concrete multi-key partial write, so failure atomicity is PARTIAL/open; execution remains NOT_RUN.",
+      "sources": [
+        "lib/features/settings/settings_page_backup_widgets.dart:456-471",
+        "lib/core/services/google_drive_backup_service_split_02.dart:77-103"
+      ]
+    },
+    "SYS-032.retry_idempotency": {
+      "status": "PARTIAL",
+      "reason_code": "MANUAL_DRIVE_REPLAY_CREATES_SECOND_REMOTE_ARCHIVE",
+      "reason": "Two identical manual backup calls issue two multipart uploads to the same folder, obtain different remote file IDs, and send no idempotency key. This shows duplicate artifact creation under replay for the mocked Drive boundary. Because the mock cannot model a dropped successful response or remote listing after uncertainty, retain PARTIAL/open; execution remains NOT_RUN.",
+      "sources": [
+        "lib/core/services/google_drive_backup_service_split_02.dart:381-477",
+        "test/runtime_audit_t01c_m03_w2_google_drive_backup_replay_test.dart"
       ]
     }
   },
@@ -87981,6 +88639,96 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "8b8f951b9aa38376bbef6acd6e901318a19796f6eab3bfb3346e6d8a3c244192"
+      }
+    },
+    {
+      "requirement_id": "SYS-002.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "SELECTED_PRODUCT_REPLAY_HAS_SINGLE_DURABLE_ROW",
+      "reason": "Two separately authorized imports of the same selected-products backup leave one exact product row in memory and in products_v4, showing idempotent cardinality for the selected product subsection. The broader selected-section contract remains only PARTIAL because this witness does not inspect inventory batches, allocations, warehouse inventory, or stock-operation state that the import route writes; keep open for those durable effects. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+        "requirement_id": "SYS-002.retry_idempotency",
+        "witness_ref": "9a287721b6136ed9bf01fbaacc59d1113db51579",
+        "test_path": "test/runtime_audit_t01c_m03_w1_selected_backup_import_retry_test.dart",
+        "line": 21,
+        "selector": "replaying the same selected-products restore keeps one durable row",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "c5bb6b31d2e52d28317784190bd5a2465d610bb42905a914b1884dab602d117e"
+      }
+    },
+    {
+      "requirement_id": "SYS-022.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "FAILED_CREATE_RETRY_MINTS_DISTINCT_CODE",
+      "reason": "Two Direct pairing-code calls receive 503 and the captured HTTP bodies contain distinct one-time codes at the same endpoint. This is observable fresh-code retry behavior, but the mock does not cover a lost success response or broker-side cardinality/idempotency, so replay outcome remains unresolved. Keep PARTIAL/open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a81418d1a73c84f7a6b11a304a15f885509fac2e",
+        "requirement_id": "SYS-022.retry_idempotency",
+        "witness_ref": "a81418d1a73c84f7a6b11a304a15f885509fac2e",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_code_retry_test.dart",
+        "line": 10,
+        "selector": "failed Direct pairing-code retry generates a fresh one-time code",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "2d0bbc010f87093d0f85fe6e15bacbfaa1e674eae1b9e179ec6f0642cd12a607"
+      }
+    },
+    {
+      "requirement_id": "SYS-019.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "HOST_TRANSFER_REPLAY_APPENDS_DUPLICATE_EVENT_PAIR",
+      "reason": "The same Host approval for one requesting device first appends two host_transfer events and appends a second pair on replay, for four total, while the request remains approved_pending_activation and the device remains Host. This directly shows duplicate event side effects on replay. The remote control plane and activation result are not covered, so keep PARTIAL/open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9f4553db17ce42b1f79d1ff129b98937a2656163",
+        "requirement_id": "SYS-019.retry_idempotency",
+        "witness_ref": "9f4553db17ce42b1f79d1ff129b98937a2656163",
+        "test_path": "test/runtime_audit_t01c_m03_w2_host_transfer_approval_replay_test.dart",
+        "line": 10,
+        "selector": "SYS-019 replayed Host approval records a second pair of events",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "a3f0defaf20b294b402777f5e5aa3854e25bc9dbaa0be5072c7c686118cc67c5"
+      }
+    },
+    {
+      "requirement_id": "SYS-029.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "DRIVE_SETTINGS_CLIENT_ID_PERSISTS_BEFORE_FOLDER_ABORT",
+      "reason": "The real Settings form save injects a SQLite abort on the later folder-ID write after changing the Drive client ID. The UI shows failure; independent SQL and a service reload show the new client ID persisted while the folder ID remains at its preimage. This is a concrete multi-key partial write, so failure atomicity is PARTIAL/open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "2f8c792bdf04a152a3033270ade33690647fd8af",
+        "requirement_id": "SYS-029.failure_atomicity",
+        "witness_ref": "2f8c792bdf04a152a3033270ade33690647fd8af",
+        "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart",
+        "line": 113,
+        "selector": "M03 Drive settings folder-write failure leaves the earlier client ID durable",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "234f6e7ff6abb0f2a558b9a4f1cb171c1523af79d8192d3cae2f2dc1f3984f17"
+      }
+    },
+    {
+      "requirement_id": "SYS-032.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "MANUAL_DRIVE_REPLAY_CREATES_SECOND_REMOTE_ARCHIVE",
+      "reason": "Two identical manual backup calls issue two multipart uploads to the same folder, obtain different remote file IDs, and send no idempotency key. This shows duplicate artifact creation under replay for the mocked Drive boundary. Because the mock cannot model a dropped successful response or remote listing after uncertainty, retain PARTIAL/open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "6246ee5c34b7ef0d07202e51f2200719d1131a6e",
+        "requirement_id": "SYS-032.retry_idempotency",
+        "witness_ref": "6246ee5c34b7ef0d07202e51f2200719d1131a6e",
+        "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_backup_replay_test.dart",
+        "line": 11,
+        "selector": "SYS-032 replaying manual Drive backup uploads a second archive",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "f7e39962e408520b016535ff36099cf316e12e404de0e1366e498143b4ff8aa8"
       }
     }
   ]

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-029.restart",
+      "manager": "M03",
+      "manager_head": "30438a8d33d08e0bbdfa45c03af329e0a678c046",
+      "witness_revision": "30438a8d33d08e0bbdfa45c03af329e0a678c046",
+      "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart",
+      "line": 180,
+      "end_line": 249,
+      "selector": "M03 enabled automatic Drive backup survives SQLite reopen",
+      "reason": "The actual Settings switch enables automatic Google Drive backup with fixture credentials and confirms the settings service sees it enabled. After closing and reopening file-backed SQLite, the reopened UI switch remains enabled and the persisted Drive client/folder IDs match their pre-reopen values. No Drive request is needed for this local restart checkpoint; execution remains NOT_RUN."
+    }
+  ]
+}

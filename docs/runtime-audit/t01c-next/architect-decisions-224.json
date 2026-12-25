@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-007.permissions",
+      "manager": "M03",
+      "manager_head": "445b0deb86a392497b879cff5f348ff896716bff",
+      "witness_revision": "445b0deb86a392497b879cff5f348ff896716bff",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+      "line": 39,
+      "end_line": 159,
+      "selector": "reportsExport actor can export an assistant PDF report",
+      "reason": "The actual Assistant UI exposes PDF and Excel export buttons to an actor granted reportsExport. The PDF case opens the real export route and verifies one picker request and a PDF-signature artifact; the second UI case exercises Excel through the same authorized actor and inspects the workbook contents. This provides authorized-access evidence for both grouped export variants; execution remains NOT_RUN."
+    }
+  ]
+}

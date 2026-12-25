@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-029.cross_module",
+      "manager": "M03",
+      "manager_head": "2f8c792bdf04a152a3033270ade33690647fd8af",
+      "witness_revision": "2f8c792bdf04a152a3033270ade33690647fd8af",
+      "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart",
+      "line": 180,
+      "end_line": 249,
+      "selector": "M03 enabled automatic Drive backup survives SQLite reopen",
+      "reason": "The Settings switch writes automatic Drive backup configuration, and the receiving GoogleDriveBackupService.loadSettings consumer observes enabled state plus matching client/folder identifiers both before and after a fresh SQLite reopen. This is a concrete Settings-to-backup-service boundary; execution remains NOT_RUN."
+    }
+  ]
+}

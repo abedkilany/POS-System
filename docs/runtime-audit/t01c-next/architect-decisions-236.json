@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-032.restart",
+      "manager": "M03",
+      "manager_head": "d4d3e83d7fa7f43485165bf51a8cdf6b13e39052",
+      "witness_revision": "d4d3e83d7fa7f43485165bf51a8cdf6b13e39052",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_backup_restart_test.dart",
+      "line": 12,
+      "end_line": 109,
+      "selector": "SYS-032 successful Drive backup survives local store reopen",
+      "reason": "The manual Drive backup service uploads an archive through a stateful mock and receives a concrete remote ID. After a file-backed local store reopen, fresh settings preserve folder/token and lastSuccess; the mock's remote listing then returns the same uploaded file ID. This covers the local restart and remote-listing checkpoint for the backup path; execution remains NOT_RUN."
+    }
+  ]
+}

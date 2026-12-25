@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-019.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "9f4553db17ce42b1f79d1ff129b98937a2656163",
+      "witness_revision": "9f4553db17ce42b1f79d1ff129b98937a2656163",
+      "test_path": "test/runtime_audit_t01c_m03_w2_host_transfer_approval_replay_test.dart",
+      "line": 10,
+      "selector": "SYS-019 replayed Host approval records a second pair of events",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "HOST_TRANSFER_REPLAY_APPENDS_DUPLICATE_EVENT_PAIR",
+      "reason": "The same Host approval for one requesting device first appends two host_transfer events and appends a second pair on replay, for four total, while the request remains approved_pending_activation and the device remains Host. This directly shows duplicate event side effects on replay. The remote control plane and activation result are not covered, so keep PARTIAL/open; execution remains NOT_RUN.",
+      "source_sha256": "a3f0defaf20b294b402777f5e5aa3854e25bc9dbaa0be5072c7c686118cc67c5"
+    }
+  ]
+}

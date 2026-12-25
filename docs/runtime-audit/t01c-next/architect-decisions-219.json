@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-006.concurrency",
+      "manager": "M03",
+      "manager_head": "c5edadc75aca70fa61c5eae139e57e1e6f10ae7e",
+      "witness_revision": "c5edadc75aca70fa61c5eae139e57e1e6f10ae7e",
+      "test_path": "test/runtime_audit_t01c_m03_w2_rebuild_snapshot_concurrency_test.dart",
+      "line": 14,
+      "end_line": 120,
+      "selector": "SYS-006 concurrent Host snapshot rebuilds converge on one Client state",
+      "reason": "Two overlapping real Client snapshot repairs are required to return success. The local Host fixture serves exactly two manifests and both complete chunk streams; the test verifies the Host-authoritative product in both application memory and an independent SQLite read, while the receiving Client identity remains unchanged. This covers the concurrent transfer/apply outcome; execution remains NOT_RUN."
+    }
+  ]
+}

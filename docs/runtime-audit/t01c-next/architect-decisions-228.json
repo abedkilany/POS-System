@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-005.normal",
+      "manager": "M03",
+      "manager_head": "cbbfaf792fe2f203035353b7e711d92b7eacdd00",
+      "witness_revision": "cbbfaf792fe2f203035353b7e711d92b7eacdd00",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_inventory_tool_cross_module_test.dart",
+      "line": 15,
+      "end_line": 117,
+      "selector": "M03 assistant service supplies a local inventory report to the provider",
+      "reason": "AssistantConversationService completes a successful two-turn current_stock_balances tool exchange: the provider's function request is served from seeded local purchase/inventory data, the follow-up receives product name and exact quantity 4.0, and the service returns the expected answer with one inventory report. This covers the successful assistant business-question service path; execution remains NOT_RUN."
+    }
+  ]
+}
