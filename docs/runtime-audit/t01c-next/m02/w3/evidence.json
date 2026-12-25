@@ -995,7 +995,7 @@
       "selector": "AUD-T01C-W12-AUX064-I-01 classification blocks a ledger valuation mismatch",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "The candidate establishes posted inventory value, lowers the authoritative batch unit cost so the independently computed physical valuation no longer matches GL, and invokes the classification migration. It expects the source-defined false result, directly reads a blocked marker value, and verifies the journal-entry count is unchanged, so the invalid valuation boundary does not create a balancing reclassification entry. Startup\u2019s caller catches migration errors and leaves the app available for repair; execution remains NOT_RUN.",
+      "reason": "The candidate establishes posted inventory value, lowers the authoritative batch unit cost so the independently computed physical valuation no longer matches GL, and invokes the classification migration. It expects the source-defined false result, directly reads a blocked marker value, and verifies the journal-entry count is unchanged, so the invalid valuation boundary does not create a balancing reclassification entry. Startup’s caller catches migration errors and leaves the app available for repair; execution remains NOT_RUN.",
       "source_references": [
         "lib/core/services/accounting_service_inventory_setup.dart:196-284",
         "lib/data/app_store_startup_migrations.dart:111-135",
@@ -1008,7 +1008,7 @@
       "selector": "AUD-T01C-M02-W3-INV009-CALCULATION positive batch adjustment values stock and journal at batch cost",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "The candidate seeds five units at a direct batch unit cost of 4, then applies a positive batch adjustment of 2. It independently checks the durable batch balance is 7, the new movement quantity and unit cost are 2 and 4, and the posted adjustment journal contains two lines whose debit and credit totals are each 8. The expected valuation is fixture-derived (2 \u00d7 4); execution remains NOT_RUN.",
+      "reason": "The candidate seeds five units at a direct batch unit cost of 4, then applies a positive batch adjustment of 2. It independently checks the durable batch balance is 7, the new movement quantity and unit cost are 2 and 4, and the posted adjustment journal contains two lines whose debit and credit totals are each 8. The expected valuation is fixture-derived (2 × 4); execution remains NOT_RUN.",
       "source_references": [
         "lib/data/app_store_inventory_count_reversal_batches.dart:366-510",
         "lib/core/services/accounting_service_inventory_mutations.dart:256-320",
@@ -1189,7 +1189,7 @@
       "requirement_id": "SET-015.concurrency",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "Independent review supports keeping the row PARTIAL. The candidate overlaps false/true updateStoreProfile calls, observes both payload values in two new durable update events, then reloads and checks agreement among runtime profile, AccountingService policy and the persisted profile row. That proves both event envelopes and one coherent postimage for this run. It does not define which intent is the required winner, bind the final persisted value to a linearization order, or assert each call\u2019s resulting postimage independently. Keep PARTIAL pending an owner-defined ordering/winner contract and assertions that bind the durable result to it. Execution remains NOT_RUN.",
+      "reason": "Independent review supports keeping the row PARTIAL. The candidate overlaps false/true updateStoreProfile calls, observes both payload values in two new durable update events, then reloads and checks agreement among runtime profile, AccountingService policy and the persisted profile row. That proves both event envelopes and one coherent postimage for this run. It does not define which intent is the required winner, bind the final persisted value to a linearization order, or assert each call’s resulting postimage independently. Keep PARTIAL pending an owner-defined ordering/winner contract and assertions that bind the durable result to it. Execution remains NOT_RUN.",
       "source_references": [
         "test/runtime_audit_w15_device_policy_test.dart:249-292",
         "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
@@ -1264,7 +1264,7 @@
       "requirement_id": "AUX-072.normal",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "Independent review confirms the existing test directly calls InventoryReconciliationRepository.backfillFromLegacyData twice, closes/reopens the file, and confirms retained quantity/cardinality. It does not enter LocalDatabaseService.initialize\u2019s native startup wrapper, which invokes backfill and then drops the legacy products.stock column. The fixture also does not read the resulting state through the downstream AppStore inventory owner. Keep PARTIAL for the indexed startup operation until the native wrapper and owner postimage are exercised together; execution remains NOT_RUN.",
+      "reason": "Independent review confirms the existing test directly calls InventoryReconciliationRepository.backfillFromLegacyData twice, closes/reopens the file, and confirms retained quantity/cardinality. It does not enter LocalDatabaseService.initialize’s native startup wrapper, which invokes backfill and then drops the legacy products.stock column. The fixture also does not read the resulting state through the downstream AppStore inventory owner. Keep PARTIAL for the indexed startup operation until the native wrapper and owner postimage are exercised together; execution remains NOT_RUN.",
       "source_references": [
         "test/runtime_audit_w12_migrations_test.dart:53-93",
         "test/phase5_manufacturing_transfer_test.dart:84-92",
@@ -1277,7 +1277,7 @@
       "requirement_id": "AUX-072.physical_reads_writes",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "The test independently reads warehouse_inventory and migration/reconciliation row counts after the direct repository call and after file reopen. Those are exact physical reads for the repository path, but the fixture does not cover the production startup wrapper\u2019s subsequent legacy stock column drop. Keep PARTIAL for the full indexed startup write boundary until the retired-column postimage is included; execution remains NOT_RUN.",
+      "reason": "The test independently reads warehouse_inventory and migration/reconciliation row counts after the direct repository call and after file reopen. Those are exact physical reads for the repository path, but the fixture does not cover the production startup wrapper’s subsequent legacy stock column drop. Keep PARTIAL for the full indexed startup write boundary until the retired-column postimage is included; execution remains NOT_RUN.",
       "source_references": [
         "test/runtime_audit_w12_migrations_test.dart:64-90",
         "lib/core/repositories/inventory_reconciliation_repository.dart:197-217",
@@ -1317,7 +1317,7 @@
       "requirement_id": "SEC-014.normal",
       "status": "MISSING_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "Independent review supports the missing successful-resume witness. The LoginGate action awaits UnifiedSyncFactory.activeEngine(store).syncNow() and only shows resumed when the transport result is ok and the local suspension projection clears. activeEngine chooses concrete LAN/Direct implementations from runtime identity; directEngine\u2019s optional settings/client parameters are not forwarded into the cached DirectSyncTransportAdapter, and UnifiedSyncEngine simply delegates syncNow to its adapter. No controlled fake response seam is exposed to drive the UI action to success without live transport. Keep MISSING until a deterministic response seam or controlled transport fixture proves the successful resume postcondition. Execution remains NOT_RUN.",
+      "reason": "Independent review supports the missing successful-resume witness. The LoginGate action awaits UnifiedSyncFactory.activeEngine(store).syncNow() and only shows resumed when the transport result is ok and the local suspension projection clears. activeEngine chooses concrete LAN/Direct implementations from runtime identity; directEngine’s optional settings/client parameters are not forwarded into the cached DirectSyncTransportAdapter, and UnifiedSyncEngine simply delegates syncNow to its adapter. No controlled fake response seam is exposed to drive the UI action to success without live transport. Keep MISSING until a deterministic response seam or controlled transport fixture proves the successful resume postcondition. Execution remains NOT_RUN.",
       "source_references": [
         "lib/features/security/login_gate_page_methods_01.dart:67-92",
         "lib/core/sync_unified/unified_auto_sync_controller.dart:83-132",
@@ -1379,7 +1379,7 @@
       "requirement_id": "PRD-016.failure_atomicity",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "Independent review confirms the injected typed INSERT failure creates a cache/durable divergence: the attempted active LBP override is in the cache while the typed product_price_overrides reader has no matching row. The adjacent successful create/deactivate case proves ordinary postimages and persistence, but does not reconcile the cache left ahead after this failed insert. No rollback or recovery is asserted. The reviewed W1 note\u2019s test filename differs from the committed source path; the actual candidate is in test/runtime_audit_pricing_test.dart. Keep PARTIAL / NOT_RUN pending a defined recovery/atomicity result and coverage of any update/remove failure stages in the bounded operation.",
+      "reason": "Independent review confirms the injected typed INSERT failure creates a cache/durable divergence: the attempted active LBP override is in the cache while the typed product_price_overrides reader has no matching row. The adjacent successful create/deactivate case proves ordinary postimages and persistence, but does not reconcile the cache left ahead after this failed insert. No rollback or recovery is asserted. The reviewed W1 note’s test filename differs from the committed source path; the actual candidate is in test/runtime_audit_pricing_test.dart. Keep PARTIAL / NOT_RUN pending a defined recovery/atomicity result and coverage of any update/remove failure stages in the bounded operation.",
       "source_references": [
         "test/runtime_audit_pricing_test.dart:101-165",
         "test/runtime_audit_pricing_test.dart:71-99",
