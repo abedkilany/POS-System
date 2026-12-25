@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
@@ -9,6 +10,78 @@ import 'package:ventio/core/services/account_auth_service.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
+  testWidgets(
+    'M03 overlapping Direct entitlement refreshes persist one coherent cache',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      await AccountAuthCache.save(
+        const AccountAuthCache(
+          mode: 'login',
+          accountId: 'm03-entitlement-concurrent-account',
+          storeId: 'ST-M03AUDIT',
+          branchId: 'BR-M03AUDIT',
+          subscriptionStatus: 'active',
+          accountToken: 'm03-account-before-concurrent',
+          refreshToken: 'm03-refresh-concurrent',
+          directSyncEnabled: false,
+        ),
+      );
+      final bothRequests = Completer<void>();
+      var requestCount = 0;
+      final client = MockClient((request) async {
+        requestCount++;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/auth/session');
+        if (requestCount == 2) bothRequests.complete();
+        await bothRequests.future;
+        return http.Response(
+          '{"ok":true,"accountId":"m03-entitlement-concurrent-account",'
+          '"storeId":"ST-M03AUDIT","branchId":"BR-M03AUDIT",'
+          '"subscriptionStatus":"active",'
+          '"accountToken":"m03-account-after-concurrent",'
+          '"refreshToken":"m03-refresh-after-concurrent",'
+          '"directSyncEnabled":true}',
+          200,
+        );
+      });
+      final service = AccountAuthService(client: client);
+
+      final results = await Future.wait<AccountAuthResult>([
+        service.refreshSession(
+          accountToken: 'm03-account-before-concurrent',
+          refreshToken: 'm03-refresh-concurrent',
+        ),
+        service.refreshSession(
+          accountToken: 'm03-account-before-concurrent',
+          refreshToken: 'm03-refresh-concurrent',
+        ),
+      ]);
+      await Future.wait<AccountAuthCache>([
+        AccountAuthService.cacheOnlineResult(results[0], mode: 'login'),
+        AccountAuthService.cacheOnlineResult(results[1], mode: 'login'),
+      ]);
+
+      expect(requestCount, 2);
+      expect(results, everyElement(predicate<AccountAuthResult>((r) => r.ok)));
+      final cacheRows = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(AccountAuthCache.key),
+        ],
+      ).get();
+      expect(cacheRows, hasLength(1));
+      final persisted =
+          jsonDecode(cacheRows.single.read<String>('value'))
+              as Map<String, dynamic>;
+      expect(persisted['directSyncEnabled'], isTrue);
+      expect(
+        AccountAuthCache.load()?.accountToken,
+        'm03-account-after-concurrent',
+      );
+      client.close();
+    },
+  );
+
   testWidgets(
     'M03 replayed Direct entitlement refresh reuses the same refresh token',
     (tester) async {
