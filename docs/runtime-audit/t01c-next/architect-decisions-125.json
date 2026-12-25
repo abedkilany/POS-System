@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-009.permissions",
+      "manager": "M01",
+      "manager_head": "78aef01b492657c3231b9509697666f97c2807f0",
+      "witness_revision": "78aef01b492657c3231b9509697666f97c2807f0",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_permissions_test.dart",
+      "line": 69,
+      "end_line": 92,
+      "selector": "supplier aging is visible to an accounting viewer and denied without accounting access",
+      "reason": "The widget witness sets an actor without accountingView and asserts the access-denied message plus absence of the supplier-aging report, then sets accountingView, opens the aging reports tab, and asserts the supplier-aging title and subtitle. Static source review confirms the AccountingPage permission gate and the exact supplier-aging section rendered on the selected report tab."
+    }
+  ]
+}

@@ -258,3 +258,11 @@ The owner requested an immediate temporary pause due to remaining balance. All t
 The architect's already-reviewed SEC-007 role-create and permission decisions are saved with the current ledger changes. Pending on resume: review M02-W3 commit `53dcf14675f0aedc8eac2d9d4b042345e142a54f`, specifically its new `SEC-007.cross_module` candidate; M02 reports no uncommitted work. Existing blockers include SET-012 repeated profile sync events, AUX-051 missing assistant PDF permission gate, and the SYS-022 Direct UI testability seam. No tests were run and no application code was changed.
 
 Resume precisely from `audit/t01c/next/architect-delivery` after fetching origin and using the freeze commit recorded in HANDOVER.md. Reopen workers only after the owner resumes the task; continue the current ownership and keep the final 10-minute closeout reservation. This is a temporary pause, not T01c closure.
+
+## M01 resumption 01 — 2026-12-25
+
+The owner resumed at `4942e1c3a6f4de7e365ba161adbd11267fb25875` and authorized M01-W1/W2/W3 only. The architect branch `audit/t01c/next/m01/architect-resume` starts at the pinned checkpoint. Worker continuation branches start from the recorded lane heads. Baseline structural ledger verification passed.
+
+One W2 candidate, `RPT-009.permissions`, was independently reviewed and accepted from worker commit `78aef01b492657c3231b9509697666f97c2807f0`; the accepted test file alone was applied to the architect branch at `9a37a9ea`. Decision record: `architect-decisions-125.json`. The candidate drives the AccountingPage gate without `accountingView`, then selects Aging Reports and asserts the supplier aging title and subtitle after granting that permission. No other requirement changed.
+
+The current ledger records 2,077 `ACCEPTED_NOT_RUN`, 677 `PARTIAL`, 629 `MISSING`, and 45 `BLOCKED` (1,351 open overall). M01 has 524 open pairs; M02 has 363 and M03 has 464. The assignment manifest covers 523 remaining M01 lane pairs (W1=62, W2=248, W3=213); `ACC-020.failure_atomicity` is the additional M01-tracked blocked row outside those three lanes. Historical scope remains 298 cells with 403 open planning links. Every execution value remains `NOT_RUN`. No M01 blocked finding changed. No tests, Analyzer, Build, app, or Actions ran, and no application code changed.
