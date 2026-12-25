@@ -665,6 +665,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_user_edit_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-005-RI-01 replaying one user edit records two update events",
       "reason": "Replays the same user edit twice and directly queries the durable user row and sync events. The user row remains singular while two matching update events with distinct clientMutationIds are recorded; no stable request identity is supplied to the owner. Candidate is unrun and does not establish retry idempotency; independent review is pending."
+    },
+    {
+      "requirement_id": "SEC-001.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-001-FA-01 failed admin persistence leaves Host identity without an admin",
+      "reason": "Rejects the first admin row insert after setup has durably changed the identity to Host, then checks there is no admin row and no active session. This is a split failure observation without compensation or an approved recovery contract; execution remains NOT_RUN and independent review is pending."
     }
   ]
 }
