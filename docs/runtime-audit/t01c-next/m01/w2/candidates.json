@@ -229,5 +229,12 @@
     "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
     "selector": "dashboard page is hidden without dashboard view permission",
     "reason": "The widget test applies the current role without dashboardView and launches the actual MainShell owner route. After rendering, DashboardPage is absent and the test reports no framework exception. Static source ties the dashboard page entry to AppPermission.dashboardView. This is direct denial evidence for the dashboard view route; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "zero ordinary purchase cash refund is rejected without durable effects",
+    "reason": "The test creates and cancels a received purchase with a USD 6 paid balance, then calls refundPurchaseCash with amount zero and a stable key. The exact service source throws ArgumentError when the requested amount is <= 0 before entering its refund transaction. Independent SQLite queries assert no matching cash ledger refund or journal is created, and the cancelled purchase remains cancelled. Execution remains NOT_RUN."
   }
 ]

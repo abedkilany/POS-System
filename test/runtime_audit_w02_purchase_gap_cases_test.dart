@@ -2878,4 +2878,63 @@ void main() {
       1,
     );
   });
+
+  test('zero ordinary purchase cash refund is rejected without durable effects',
+      () async {
+    final store = await _readyStore();
+    await _openW02RefundDrawer(store);
+    final purchase = await store.commerce.createPurchase(
+      supplierId: _supplierId,
+      supplierName: 'W02 supplier',
+      items: _twoUnits,
+      receiveNow: true,
+      paymentStatus: 'partial',
+      paymentMethod: 'Cash',
+      paidAmount: 6,
+    );
+    expect(
+      await store.security.authorizeSensitiveAction(
+        action: SensitiveAction.purchaseReverse,
+        password: 'OwnerPass123',
+      ),
+      isTrue,
+    );
+    await store.commerce.cancelPurchase(
+      purchase.id,
+      reason: 'Zero refund boundary fixture',
+    );
+
+    const key = 'w02-zero-purchase-refund-boundary';
+    await expectLater(
+      store.commerce.refundPurchaseCash(
+        purchaseId: purchase.id,
+        amount: 0,
+        idempotencyKey: key,
+      ),
+      throwsArgumentError,
+    );
+
+    final db = SqliteMigrationManager.database!;
+    final refundRows = await db.customSelect(
+      'SELECT COUNT(*) AS row_count FROM cash_ledger_transactions '
+      'WHERE idempotency_key = ? AND deleted_at = ?',
+      variables: <Variable<Object>>[
+        Variable<String>('purchase_refund:${purchase.id}:$key'),
+        const Variable<String>(''),
+      ],
+    ).getSingle();
+    final refundJournals = await db.customSelect(
+      'SELECT COUNT(*) AS row_count FROM journal_entries '
+      'WHERE reference_type = ? AND reference_id = ? AND deleted_at = ?',
+      variables: <Variable<Object>>[
+        const Variable<String>('purchase_refund'),
+        Variable<String>('${purchase.id}:$key'),
+        const Variable<String>(''),
+      ],
+    ).getSingle();
+    final persisted = await store.commerce.reloadPurchaseFromSqlite(purchase.id);
+    expect(refundRows.read<int>('row_count'), 0);
+    expect(refundJournals.read<int>('row_count'), 0);
+    expect(persisted!.isCancelled, isTrue);
+  });
 }
