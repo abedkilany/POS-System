@@ -26,6 +26,7 @@ void main() {
       adminToken: 'm03-admin-subscriber-edit-token',
     ));
     var fullName = 'M03 subscriber before';
+    var directSyncEnabled = false;
     final patchBodies = <Map<String, dynamic>>[];
     final client = MockClient((request) async {
       if (request.method == 'GET' &&
@@ -48,7 +49,7 @@ void main() {
                 'account_status': 'active',
                 'devices_limit': 5,
                 'device_count': 1,
-                'direct_sync_enabled': false,
+                'direct_sync_enabled': directSyncEnabled,
               },
             ],
           }),
@@ -60,7 +61,20 @@ void main() {
         final body = jsonDecode(request.body) as Map<String, dynamic>;
         patchBodies.add(body);
         fullName = body['fullName'] as String;
+        directSyncEnabled = body['directSyncEnabled'] == true;
         return http.Response('{"ok":true}', 200);
+      }
+      if (request.method == 'POST' && request.url.path == '/api/auth/login') {
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': true,
+            'accountId': 'm03-subscriber-account-01',
+            'storeId': 'ST-M03-SUB-01',
+            'branchId': 'BR-M03-SUB-01',
+            'directSyncEnabled': directSyncEnabled,
+          }),
+          200,
+        );
       }
       return http.Response('{"ok":false,"error":"unexpected request"}', 404);
     });
@@ -75,6 +89,9 @@ void main() {
       expect(find.text('M03 subscriber before'), findsOneWidget);
       await tester.tap(find.byTooltip(tr.text('edit_subscriber')));
       await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(SwitchListTile, tr.text('direct_sync')),
+      );
 
       await tester.enterText(
         find.byWidgetPredicate(
@@ -93,6 +110,7 @@ void main() {
       expect(patchBodies.single['accountId'], 'm03-subscriber-account-01');
       expect(patchBodies.single['fullName'], 'M03 subscriber updated');
       expect(patchBodies.single['username'], 'm03subscriber');
+      expect(patchBodies.single['directSyncEnabled'], isTrue);
       expect(find.text('M03 subscriber updated'), findsOneWidget);
 
       await tester.tap(find.byTooltip(tr.text('edit_subscriber')));
@@ -110,6 +128,13 @@ void main() {
       await tester.pumpWidget(m03App(const AdminSubscribersPage()));
       await tester.pumpAndSettle();
       expect(find.text('M03 subscriber updated'), findsOneWidget);
+      expect(find.text(tr.text('enabled')), findsOneWidget);
+      final subscriberLogin = await AccountAuthService(client: client).login(
+        username: 'm03subscriber',
+        password: 'isolated-login-password',
+      );
+      expect(subscriberLogin.ok, isTrue);
+      expect(subscriberLogin.directSyncEnabled, isTrue);
     }, () => client);
   });
 
