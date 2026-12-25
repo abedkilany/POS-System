@@ -48593,6 +48593,21 @@
       "line": 803,
       "end_line": 870,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "6957cf060a43c12332d487ead93acd068a6e35c5",
+      "requirement_id": "PRD-014.cross_module",
+      "witness_ref": "6957cf060a43c12332d487ead93acd068a6e35c5",
+      "test_path": "test/runtime_audit_sale_price_list_test.dart",
+      "selector": "sale price selector applies retail and wholesale tiers to the current cart",
+      "reason": "The test seeds retail 12, wholesale 9 and bulk wholesale 7 through the catalog owner, then drives the actual SalesPage tier controls, adds the product, and observes the current cart show 9, 7 and 12 for the selected tiers. W1 independently reviewed the consumer path and exact amounts. This accepts the product price-list to SalesPage cart handoff only; Products editor/bulk-adjustment UI and persisted sale posting/accounting are outside scope. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 21,
+      "end_line": 95,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83854,6 +83869,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 803,
         "end_line": 870,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-014.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test seeds retail 12, wholesale 9 and bulk wholesale 7 through the catalog owner, then drives the actual SalesPage tier controls, adds the product, and observes the current cart show 9, 7 and 12 for the selected tiers. W1 independently reviewed the consumer path and exact amounts. This accepts the product price-list to SalesPage cart handoff only; Products editor/bulk-adjustment UI and persisted sale posting/accounting are outside scope. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "6957cf060a43c12332d487ead93acd068a6e35c5",
+        "requirement_id": "PRD-014.cross_module",
+        "witness_ref": "6957cf060a43c12332d487ead93acd068a6e35c5",
+        "test_path": "test/runtime_audit_sale_price_list_test.dart",
+        "selector": "sale price selector applies retail and wholesale tiers to the current cart",
+        "reason": "The test seeds retail 12, wholesale 9 and bulk wholesale 7 through the catalog owner, then drives the actual SalesPage tier controls, adds the product, and observes the current cart show 9, 7 and 12 for the selected tiers. W1 independently reviewed the consumer path and exact amounts. This accepts the product price-list to SalesPage cart handoff only; Products editor/bulk-adjustment UI and persisted sale posting/accounting are outside scope. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 21,
+        "end_line": 95,
         "execution": "NOT_RUN"
       }
     }
