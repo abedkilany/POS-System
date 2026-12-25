@@ -72,6 +72,48 @@ void main() {
         contains(productId));
   });
 
+  test('AUX-004 persistence failure splits memory from durable product state',
+      () async {
+    final fixture = await M03Fixture.open();
+    const expiredId = 'm03-failed-persist-expired-tombstone';
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: expiredId,
+        name: expiredId,
+        code: expiredId,
+        price: 12,
+        cost: 5,
+        stock: 0,
+        category: 'M03',
+        deletedAt: DateTime.now().subtract(const Duration(days: 31)),
+      ),
+    );
+    await fixture.store.sync.markAllChangesSynced();
+    await fixture.database.customStatement('''
+      CREATE TRIGGER m03_abort_cleanup_sync_sequence
+      BEFORE INSERT ON migration_meta
+      WHEN NEW.key = 'sync_sequence_v1'
+      BEGIN
+        SELECT RAISE(ABORT, 'injected cleanup persistence failure');
+      END;
+    ''');
+
+    await expectLater(
+      fixture.store.sync.cleanupSoftDeletedRecords(),
+      throwsA(anything),
+    );
+    expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
+        isNot(contains(expiredId)));
+    final stored = await fixture.database
+        .customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'products_v4'",
+        )
+        .getSingle();
+    final durableProducts =
+        (jsonDecode(stored.read<String>('value')) as List).cast<Map>();
+    expect(durableProducts.any((row) => row['id'] == expiredId), isTrue);
+  });
+
   test('AUX-004 cleanup state is reconstructed from durable tombstones', () async {
     final directory = Directory.systemTemp.createTempSync(
       'm03-w2-cleanup-restart-',
