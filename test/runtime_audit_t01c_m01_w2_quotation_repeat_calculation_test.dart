@@ -56,6 +56,10 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('M01 W2 quotation repeat item').last);
         await tester.pumpAndSettle();
+        if (count == 0) {
+          expect(find.text('1 x 10.00'), findsOneWidget);
+          expect(find.text('${tr.text('total')}: 10.00 USD'), findsOneWidget);
+        }
       }
 
       expect(find.text('2 x 10.00'), findsOneWidget);
