@@ -1039,6 +1039,18 @@
         "lib/features/inventory/warehouse_transfer_page.dart:144-163",
         "test/runtime_audit_w12_traceability_test.dart:485-651"
       ]
+    },
+    {
+      "requirement_id": "INV-030.restart",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test builds an unsubmitted transfer draft with a tracked product and quantity 2, shuts down the current AppStore, creates a fresh AppStore and transfer page, then checks the new draft starts with zero items and total zero. It independently queries SQLite to confirm there is no transfer-order row and checks source stock remains five. This shows draft state is process-local and that no stock/document effects were committed across restart; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/inventory/warehouse_transfer_page.dart:21-30",
+        "test/runtime_audit_w12_traceability_test.dart:485-622"
+      ]
     }
   ]
 }
