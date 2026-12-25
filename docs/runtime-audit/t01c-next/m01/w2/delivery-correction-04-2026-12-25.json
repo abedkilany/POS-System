@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_basis": "Architect review of commit 8408be44.",
+  "execution": "NOT_RUN",
+  "entries": [
+    {
+      "requirement_id": "RPT-019.permissions",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "disposition": "DUPLICATE_DO_NOT_COUNT",
+      "prior_delivery": "delivery-run-05-2026-12-25.json",
+      "reason": "Canonical accepted RPT-019.permissions from the 8408 witness. The current report test title and manifest are narrowed to the still-open calculation axis."
+    }
+  ]
+}

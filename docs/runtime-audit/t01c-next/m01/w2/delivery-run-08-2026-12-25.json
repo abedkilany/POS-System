@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "50ec05f7",
+  "scope": "Embedded persisted report summary operation-gate witness",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-083.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_embedded_report_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-AUX083-PERM reports viewer rebuilds the persisted summary through the report route",
+        "line": 20
+      },
+      "source_reference": "lib/features/reports/reports_page.dart:70-115; lib/features/reports/reports_snapshot_service.dart:18-64; lib/core/storage/sqlite/business_sqlite_store_queries.dart:577-590",
+      "verification_logic": "The test creates a fixture sale, clears the daily_metrics cache, applies a reports.view-only session, and opens the owning ReportsPage route. It checks the report action is available, the expected sale total is visible, and an independent SQLite query sees the rebuilt daily_metrics row for that fixture.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; report-route permission, persisted summary rebuild, and displayed sale total remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
