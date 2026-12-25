@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "e428d2c368623113d8ef7531cf0275251e376136",
+  "scope": "Current-ledger-filtered CUS-005 allocated customer receipt normal flow and physical SQLite readback",
+  "bundle_summary": {
+    "keys": 2,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-005.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_allocated_receipt_test.dart",
+        "selector": "allocated customer receipt applies the selected invoice balance",
+        "line": 21
+      },
+      "source_reference": "lib/features/accounting/accounting_page_subledgers.dart:343-367; lib/features/accounts/account_ledger_widgets.dart:606-650; lib/data/app_store_warehouse_cash_settlement.dart:68-143",
+      "verification_logic": "Creates a credit sale for a named customer, then calls the accounting account-payment action with one explicit allocation to that sale. It requires the resulting receipt to be posted and fully allocated, the linked sale's paid amount and partial-payment status to reflect the allocation, and the customer's remaining ledger balance to match the invoice remainder.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_allocated_receipt_test.dart",
+        "selector": "allocated customer receipt applies the selected invoice balance",
+        "line": 21
+      },
+      "source_reference": "lib/core/services/payment_voucher_service_methods_01.dart:18-157; lib/core/services/payment_voucher_service_methods_05.dart:285-313",
+      "verification_logic": "After the operation, independent SQLite queries read the receipt voucher by stable idempotency key, its active payment allocation, and the referenced sales row. Assertions reconcile customer and sale IDs, voucher/allocation amounts, persisted paid amount and payment status.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
