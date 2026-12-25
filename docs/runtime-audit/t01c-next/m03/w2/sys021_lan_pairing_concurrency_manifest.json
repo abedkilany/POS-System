@@ -1,7 +1,7 @@
 {
   "bundle_id": "M03-W2-SYS-021-lan-pairing-concurrency-01",
   "worker": "M03-W2",
-  "scope": "Overlapping LAN pairing-code UI callbacks are serialized by the busy guard.",
+  "scope": "Pending app/UI concurrency review for overlapping LAN pairing-code callbacks; execution remains NOT_RUN.",
   "bundle_size": 1,
   "execution": "NOT_RUN",
   "requirements": [
@@ -15,7 +15,7 @@
         "line": 27
       },
       "source_reference": "lib/features/settings/settings_page_sync_pairing_actions.dart#L210-L224; lib/features/settings/settings_page_sync_configuration.dart#L323-L345; lib/core/sync_unified/lan_sync_transport_adapter.dart#L189-L252",
-      "verification_logic": "Invokes the same actual SettingsPage LAN pairing callback twice before yielding to Host startup, counts writes of the persisted pairing expiry with a SQLite trigger, and checks one write and one active LAN code.",
+      "verification_logic": "The unrun widget candidate invokes the SettingsPage LAN pairing callback twice before yielding to Host startup and instruments the persisted expiry write count. Static source review shows the callback does not enter the shared busy wrapper; no runtime duplication or serialization conclusion is made while execution is NOT_RUN.",
       "execution": "NOT_RUN"
     }
   ]
