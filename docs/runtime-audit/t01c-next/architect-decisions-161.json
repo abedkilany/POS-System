@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "MFG-006.sync",
+      "manager": "M02",
+      "manager_head": "b618768281f4faa41d9abad31bf92d5fbb4b81b7",
+      "witness_revision": "b618768281f4faa41d9abad31bf92d5fbb4b81b7",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 742,
+      "end_line": 934,
+      "selector": "open order edit persists exact state, sync payload, replay and concurrency",
+      "reason": "A successful order edit produces one durable update event whose independently read JSON payload is checked against the requested order ID, BOM, quantity, and notes. This directly certifies the successful sync payload for the indexed edit operation; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-006.concurrency",
+      "manager": "M02",
+      "manager_head": "b618768281f4faa41d9abad31bf92d5fbb4b81b7",
+      "witness_revision": "b618768281f4faa41d9abad31bf92d5fbb4b81b7",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 742,
+      "end_line": 934,
+      "selector": "open order edit persists exact state, sync payload, replay and concurrency",
+      "reason": "Two distinct order edits overlap. Both return their requested notes, the independent SQLite row and cached projection agree on one complete edit tuple, the order remains one active durable row, and exactly two update events are appended. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
