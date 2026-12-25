@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "INV-013.cross_module",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory.dart:151-240",
+    "lib/data/app_store_domains_inventory.dart:75-84",
+    "lib/data/app_store_core_loading_projections.dart:124-145",
+    "test/runtime_audit_t01c_m02_w1_counted_quantity_stock_handoff_test.dart:46-70"
+  ],
+  "candidate_review": "The candidate creates/counts an inventory session, approves it through the inventory domain API, then observes the approved session and downstream warehouse stock projection change from 6 to 4. This does exercise the owning count approval into the inventory stock consumer.",
+  "technical_limit": "The downstream stock assertion uses `stockForWarehouse`, an AppStore projection. The candidate does not independently read the exact committed count_adjustment stock_movement, inventory_count journal entry, or durable warehouse inventory row after approval, and it does not drive the UI approval route.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. The API-level handoff is a useful cross-module witness if executed, but independent durable receiver evidence and any indexed UI route remain unverified; no broader physical or UI claim is made.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
