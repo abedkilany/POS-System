@@ -680,3 +680,11 @@ Latest reviewed gaps: PRD-017's injected failure is the wrong operation (set/cre
 - Decision 220 accepts only PRD-014 price-list → SalesPage cart transfer for configured retail/wholesale/bulk values; no product editor, bulk adjustment UI or sale posting claim.
 - W1 latest `816818e2a64ec794b292e8164f6ede88d3fea168`; W2 `3ed302bf188dc283045fd46af8f2ae2c95ee8072`; W3 `6957cf060a43c12332d487ead93acd068a6e35c5`. Architect HEAD `579210418744e060f40c903cfb5b400b0757d36f`.
 - W1 review found PRD-002.normal's cited external W10 files absent from the pinned tree; no behavioral Add Product UI witness is available. W2's current PRD-002 cross-module note maps the separate owner calls but no combined Products edit postimage. W3 is continuing on another open row.
+
+
+### Latest branch capture
+
+- Architect HEAD `4a07234`; M02 remains 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED). Global 3,428 mandatory, 2,236 accepted, 1,192 open, 298 historical cells; execution is `NOT_RUN`.
+- W1 reviewed AUX-063 reversal as missing a post-commit inverse/recovery contract and confirmed PRD-002 needs one combined Products form witness. W2 documented INV-025 PDF content/print-route gap. W3 last reported PRD-014 cart handoff candidate and is on another task.
+- Branch heads at capture: W1 `bcd23ea2846cf4fde14fd61ab2463e28504adc55`; W2 `2cbea338688b1f02b1508741fab1498e12fae43c`; W3 `6957cf060a43c12332d487ead93acd068a6e35c5`. All local/unpublished because GitHub auth is invalid.
+- Structural checks only; no tests/analyzer/build/app/Actions.

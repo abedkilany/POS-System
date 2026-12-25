@@ -282,3 +282,7 @@ audit/t01c/next/architect-m02,579210418744e060f40c903cfb5b400b0757d36f,current-n
 audit/t01c/next/m02/w1,816818e2a64ec794b292e8164f6ede88d3fea168,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
 audit/t01c/next/m02-w2,3ed302bf188dc283045fd46af8f2ae2c95ee8072,current-next,M02-W2 continuation worker,local head; not pushed because GitHub token invalid
 audit/t01c/next/m02-w3,6957cf060a43c12332d487ead93acd068a6e35c5,current-next,M02-W3 continuation worker,local head; no newer local head verified at capture
+audit/t01c/next/architect-m02,4a07234,current-next,M02 architect continuation,local checkpoint; not pushed because GitHub token invalid
+audit/t01c/next/m02/w1,bcd23ea2846cf4fde14fd61ab2463e28504adc55,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w2,2cbea338688b1f02b1508741fab1498e12fae43c,current-next,M02-W2 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w3,6957cf060a43c12332d487ead93acd068a6e35c5,current-next,M02-W3 continuation worker,local head; no newer verified commit at capture

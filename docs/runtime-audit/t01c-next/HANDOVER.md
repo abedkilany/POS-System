@@ -685,3 +685,6 @@ Decision 219 accepts SET-001.physical_reads_writes for the bounded same-role loc
 
 
 Decision 220 accepts `PRD-014.cross_module` only for price-list tiers reaching the SalesPage cart: the actual retail/wholesale/bulk selectors produce the exact configured values. The test does not cover the Products editor, bulk adjustment UI, or persisted sale posting. M02 is now 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED). W1 reviewed W3's SET-005/SET-008 candidates: malformed-logo parsing adds distinct model-only coverage; the empty documentNumbering case duplicates an existing shared case. W1 also confirmed PRD-002 normal UI remains uncovered in the pinned branch (the cited W10 files are absent), and PRD-014's cart consumer scope is valid but limited.
+
+
+Latest local checkpoint: M02 remains 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED). W1 reviewed `AUX-063.reversal` and found successful startup close writes a permanent completed/cost-lock state in one transaction but no post-commit inverse/approved compensation. W2's `INV-025.cross_module` note records that the current PDF candidate verifies only `%PDF-` bytes, not quantity/content or the warehouse row Print action. No status changed.

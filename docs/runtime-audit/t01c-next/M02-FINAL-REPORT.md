@@ -335,3 +335,6 @@ Decision 219 accepts the local dual-mirror physical writes for `SET-001.physical
 
 
 Decision 220 accepts PRD-014 cross-module handoff for the SalesPage cart only: seeded retail/wholesale/bulk values 12/9/7 appear after the corresponding UI price-tier selections. Persisted sale posting and product editor/bulk-adjustment routes remain outside scope. W1's source review also found the PRD-002 UI witnesses cited from the old worker note are absent from the pinned branch; direct-owner/source-string tests do not establish Add Product UI behavior. M02 now has 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED).
+
+
+Latest worker findings: AUX-063 successful cutover writes completed/cost-lock metadata transactionally but has no post-commit inverse or approved recovery contract; PRD-002 lacks a single form-route witness spanning product/price/cost/supplier postimages; INV-025's PDF candidate checks only a header and not encoded inventory content or the warehouse Print route. All remain open/NOT_RUN.
