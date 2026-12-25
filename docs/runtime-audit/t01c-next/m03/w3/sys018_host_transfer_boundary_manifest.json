@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W3-SYS-018-host-transfer-boundary-01",
+  "worker": "M03-W3",
+  "scope": "Host-transfer role boundary in the Settings Sync UI.",
+  "bundle_size": 1,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SYS-018.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w3_host_transfer_boundary_test.dart",
+        "selector": "M03 Host cannot request transfer to become Host",
+        "line": 10
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_pairing_views.dart#L176-L258; lib/features/settings/settings_page_sync_pairing_actions.dart#L227-L239",
+      "verification_logic": "Mounts the actual Sync settings route for an initialized Host and verifies the Client-only request-to-become-Host action is absent while the Host approval action is present.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
