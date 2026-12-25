@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "6deed710184bc3e9a129056b5381b784546a73d7",
+  "requirement": "BAR-001.physical_reads_writes",
+  "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+  "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+  "candidate_status": "ACCEPT_READY_NOT_RUN_FOR_PLATFORM_CAPTURE_TO_ROUTE_RESULT",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/barcode/barcode_scanner_page.dart:85-93",
+    "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart:13-82"
+  ],
+  "review": "The widget candidate installs a fake MobileScannerPlatform, emits a capture containing null/blank values plus a padded decoded barcode and a second value, and observes the actual BarcodeScannerPage route return exactly the first trimmed nonempty string. That is a direct physical-platform abstraction input→page output witness for the scanner's read-only camera boundary. The scanner page has no persistence writes in the reviewed handler; the output is returned to its caller. Recommend accept-ready narrowly for this stream-to-route result and no-write scan scope.",
+  "scope_note": "The fake platform does not certify real camera hardware or the library's symbol decoder, and the candidate does not drive a parent product editor. No test was executed."
+}
