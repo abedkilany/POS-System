@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-019.failure_atomicity",
+      "manager": "M03",
+      "manager_head": "6a79f2aaf02b7862af812a2545a4af89691ac348",
+      "witness_revision": "6a79f2aaf02b7862af812a2545a4af89691ac348",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+      "line": 459,
+      "end_line": 513,
+      "selector": "M03 assistant provider save failure exposes no stored credential",
+      "reason": "The actual Save Provider action runs with platform secure-storage writes configured to fail. The witness checks the platform map remains empty, the provider service cannot read a key, and the UI shows neither save success nor a Remove Key affordance. This covers the failed-save boundary across durable and exposed state. Execution remains NOT_RUN."
+    }
+  ]
+}
