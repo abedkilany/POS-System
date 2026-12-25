@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "reviewed_worker_head": "6bfca462f2ba5a88035b9eb75dd3fd744732f847",
+  "requirement": "SET-001.cross_module",
+  "candidate_status": "ACCEPT_READY_NOT_RUN_FOR_LOCAL_IDENTITY_TO_DEVICE_STATE_HANDOFF",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_identity_users.dart:333-347",
+    "lib/core/sync_unified/sync_device_state.dart:328-368",
+    "lib/core/sync_unified/sync_device_state.dart:438-445",
+    "test/runtime_audit_w14_store_currency_test.dart:826-900"
+  ],
+  "review": "This is a real local cross-module handoff: updateIdentityDuringSetup normalizes and persists AppIdentity, then invokes SyncDeviceStateStore.setActiveTransport with that identity and its active transport. The same-owner candidate directly reads the receiving host_authoritative_sync_device_state_v1 state and compatibility mirror, checks device/store/branch/hostDeviceId/active transport, and verifies cursor/sequence fields remain unchanged. Those receiver postimages are sufficient for the indexed local identity-to-device-state consumer path. They do not show remote synchronization or peer state, which is not the claim in this row's required basis. Recommend accept-ready narrowly for the local handoff; execution remains NOT_RUN.",
+  "scope_note": "This is distinct from the accepted physical write result: it certifies the identity-to-device-state consumer relationship, not only persistence locations. No test was executed."
+}
