@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "17ff4301",
+  "scope": "Quotation repeated-line calculations and durable reopen; invoice PDF calculation evidence review",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 4,
+    "open_no_exact_witness": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "QUO-005.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-QUO005-CALC repeated add increments draft quantity and total",
+        "line": 19
+      },
+      "source_reference": "lib/features/sales/quotations_page.dart:398-435",
+      "verification_logic": "The QuotationsPage test selects one fixture product twice and checks that it remains one draft line at quantity two with an independently derived 20.00 USD total. It also confirms the unsaved draft has not changed durable quotation row count.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the fixture-derived UI assertions remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-005.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-QUO005-CALC repeated add increments draft quantity and total",
+        "line": 19
+      },
+      "source_reference": "lib/features/sales/quotations_page.dart:398-435",
+      "verification_logic": "The same add action is replayed against the same product in the draft. The witness checks the defined repeat behavior: quantity increments to two while the draft retains a single product line and its total becomes 20.00 USD.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the repeated-action behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-005.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-QUO005-RESTART repeated quotation line survives SQLite reopen",
+        "line": 217
+      },
+      "source_reference": "lib/features/sales/quotations_page.dart:398-435; lib/core/storage/sqlite/business_sqlite_store_sales_reads.dart:456-470",
+      "verification_logic": "The owner route repeats a product in a new quotation and saves it. The witness shuts down the app store, reopens the validated SQLite database, creates a fresh AppStore, and checks the same quotation ID and its product quantity and unit price from memory and SQLite.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; durable reopen and restored values have not been observed at runtime.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "QUO-006.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-QUO006-RESTART removing an unsaved line leaves no draft after SQLite reopen",
+        "line": 305
+      },
+      "source_reference": "lib/features/sales/quotations_page.dart:514-522",
+      "verification_logic": "The owner route adds and removes a line from an unsaved quotation draft, checks Save is disabled and the durable quotation table is unchanged, then reopens SQLite into a fresh AppStore and opens a new draft. The line remains absent and no quotation row was created by the removed unsaved draft.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; SQLite reopen and the expected absence have not been observed at runtime.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-013.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "proposed_status": "NO_EXACT_WITNESS",
+      "blocker": "The indexed behavior is monetary content in the printed invoice PDF. Current invoice service returns opaque PDF bytes, and available tests inspect dispatch or the PDF signature only; they do not independently read the rendered line and total values."
+    },
+    {
+      "requirement_id": "SAL-020.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "proposed_status": "NO_EXACT_WITNESS",
+      "blocker": "The indexed behavior is monetary content in the printed credit-note PDF. Current service and print observers expose opaque PDF bytes without a semantic text/output observer, so a fixture-derived credit-note total cannot be asserted from the artifact."
+    }
+  ]
+}

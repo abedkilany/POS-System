@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "historical_delivery_records_preserved": [
+    "docs/runtime-audit/t01c-next/m01/w2/delivery-run-2026-12-25.json",
+    "docs/runtime-audit/t01c-next/m01/w2/delivery-run-02-2026-12-25.json"
+  ],
+  "canonical_reconciliation": {
+    "basis": "Architect reconciliation message received during this continuation; the fetched architect-resume ref was dbdced61c16714b0b4512dbafcb42ffe91dd5f88 and its ledger predates that reconciliation.",
+    "execution": "NOT_RUN",
+    "corrections": [
+      {
+        "requirement_id": "CSH-008.permissions",
+        "canonical_status": "ACCEPTED_NOT_RUN",
+        "disposition": "DUPLICATE_DO_NOT_COUNT",
+        "reason": "The earlier W2 manifest observed this row as MISSING on its older branch ledger. Canonical reconciliation has already accepted it, so the W2 CSH-008 candidate is not new coverage."
+      },
+      {
+        "requirement_id": "EXP-008.cross_module",
+        "canonical_status": "ACCEPTED_NOT_RUN",
+        "disposition": "DUPLICATE_DO_NOT_COUNT",
+        "reason": "The earlier W2 manifest observed this row as PARTIAL on its older branch ledger. Canonical reconciliation has already accepted it, so the W2 EXP-008 cross-module candidate is not new coverage."
+      },
+      {
+        "requirement_id": "EXP-008.normal",
+        "disposition": "WITHDRAW_CANDIDATE",
+        "reason": "The saved witness calls CashOperationService.withdrawal directly. It does not drive the indexed Cash-page _settleExpenseDialog route, its expense eligibility checks, or its UI flow."
+      },
+      {
+        "requirement_id": "EXP-008.calculation",
+        "disposition": "WITHDRAW_CANDIDATE",
+        "reason": "The direct withdrawal service fixture checks arithmetic, but it does not prove the indexed _settleExpenseDialog amount selection and payable-boundary path."
+      },
+      {
+        "requirement_id": "EXP-008.physical_reads_writes",
+        "disposition": "WITHDRAW_CANDIDATE",
+        "reason": "The direct service test reads SQLite state, but it is outside the indexed cash-page settlement route and is not counted as the exact user action witness."
+      },
+      {
+        "requirement_id": "EXP-008.retry_idempotency",
+        "disposition": "WITHDRAW_CANDIDATE",
+        "reason": "The direct service replay does not repeat the indexed cash-page settlement action. Existing accepted retry evidence is also outside this new batch."
+      }
+    ]
+  }
+}
