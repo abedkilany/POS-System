@@ -272,3 +272,6 @@ W2 documented `SET-009.failure_atomicity`: injected `app_identity_v1` insertion 
 
 
 W2 documented `SET-012.retry_idempotency`: repeating a print-profile update writes two durable update events with identical settings, demonstrating duplicate effects rather than idempotent replay. The owner has no replay identity; the row remains MISSING/NOT_RUN. Latest local W2 head: `3581c6e97094b1792de577caa0eee9e137134ed7`; counts unchanged.
+
+
+W2 documented `SET-012.failure_atomicity`: the failed profile save and sync/outbox writes are separate futures under `Future.wait` without a shared transaction, so the unrun candidate's expected unchanged event count is not source-guaranteed. The row remains MISSING/NOT_RUN pending full durable postimage inspection or an approved atomicity contract. Latest local W2 head: `1662455175c378603716e3b2a9a896d8cfb66af0`; counts unchanged.
