@@ -239,78 +239,64 @@ void main() {
             reason: 'Audit correction to collected refund',
             deviceId: store.sync.deviceId,
           );
-      int count;
-      try {
-        count = await reverse();
-      } on StateError {
-        // The cash-history UI does not expose this type. The generic service
-        // may consistently reject it without mutating any subsystem.
-        count = 0;
-      }
+      final count = await reverse();
 
       final after = await _snapshot(drawer, refundId);
       expect(await allocations(), allocated);
       expect(await store.inventory.totalStockFromSqlite(productId), 2);
-      if (count == 0) {
-        expect(after, before);
-        expect(await entitlement(), 0);
-        expect(await balance(journal: false), 0);
-        expect(await balance(journal: true), 0);
-      } else {
-        expect(count, 1);
-        final cash = after['cash rows']! as List<Map<String, Object?>>;
-        final lines = after['journal lines']! as List<Map<String, Object?>>;
-        expect(cash, hasLength(2));
-        expect(cash.first, beforeLedger.single);
-        expect(cash.last['id'], isNot(originalId));
-        expect(
-          cash.last,
-          containsPair('reference_type', 'purchase_return_refund_reversal'),
-        );
-        expect(cash.last['reversal_of_id'], originalId);
-        expect(
-          (
-            cash.last['direction'],
-            cash.last['amount'],
-            cash.last['currency'],
-            cash.last['cash_location_id'],
-            cash.last['cash_drawer_session_id'],
-          ),
-          ('out', 20.0, 'USD', drawer.locationId, drawer.sessionId),
-        );
-        final originalLines = lines.where((row) => row['status'] == 'reversed');
-        final reversingLines = lines.where((row) => row['status'] == 'posted');
-        expect(originalLines, hasLength(2));
-        expect(reversingLines.map((row) => (
+      expect(count, 1);
+      final cash = after['cash rows']! as List<Map<String, Object?>>;
+      final lines = after['journal lines']! as List<Map<String, Object?>>;
+      expect(cash, hasLength(2));
+      expect(cash.first, beforeLedger.single);
+      expect(cash.last['id'], isNot(originalId));
+      expect(
+        cash.last,
+        containsPair('reference_type', 'purchase_return_refund_reversal'),
+      );
+      expect(cash.last['reversal_of_id'], originalId);
+      expect(
+        (
+          cash.last['direction'],
+          cash.last['amount'],
+          cash.last['currency'],
+          cash.last['cash_location_id'],
+          cash.last['cash_drawer_session_id'],
+        ),
+        ('out', 20.0, 'USD', drawer.locationId, drawer.sessionId),
+      );
+      final originalLines = lines.where((row) => row['status'] == 'reversed');
+      final reversingLines = lines.where((row) => row['status'] == 'posted');
+      expect(originalLines, hasLength(2));
+      expect(reversingLines.map((row) => (
               row['account_id'],
               row['debit'],
               row['credit'],
               row['currency'],
               row['reversed_entry_id'],
             )), unorderedEquals([
-          (drawer.accountId, 0.0, 20.0, 'USD', originalLines.first['id']),
-          (payable, 20.0, 0.0, 'USD', originalLines.first['id']),
-        ]));
-        expect(
-          {
-            'cash location': after['location balance'],
-            'drawer': after['drawer expected cash'],
-            'restored refund entitlement': await entitlement(),
-            'supplier compatibility balance': await balance(journal: false),
-            'supplier GL balance': await balance(journal: true),
-          },
-          {
-            'cash location': 40.0,
-            'drawer': 40.0,
-            'restored refund entitlement': 20.0,
-            'supplier compatibility balance': -20.0,
-            'supplier GL balance': -20.0,
-          },
-        );
-        expect(await reverse(), 0);
-        expect(await _snapshot(drawer, refundId), after);
-        expect(await balance(journal: false), -20);
-      }
+        (drawer.accountId, 0.0, 20.0, 'USD', originalLines.first['id']),
+        (payable, 20.0, 0.0, 'USD', originalLines.first['id']),
+      ]));
+      expect(
+        {
+          'cash location': after['location balance'],
+          'drawer': after['drawer expected cash'],
+          'restored refund entitlement': await entitlement(),
+          'supplier compatibility balance': await balance(journal: false),
+          'supplier GL balance': await balance(journal: true),
+        },
+        {
+          'cash location': 40.0,
+          'drawer': 40.0,
+          'restored refund entitlement': 20.0,
+          'supplier compatibility balance': -20.0,
+          'supplier GL balance': -20.0,
+        },
+      );
+      expect(await reverse(), 0);
+      expect(await _snapshot(drawer, refundId), after);
+      expect(await balance(journal: false), -20);
     },
   );
 

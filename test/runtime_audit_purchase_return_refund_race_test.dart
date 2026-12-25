@@ -668,8 +668,31 @@ void main() {
       expect(first, 40);
       expect(retry, 40);
       expect(rows, hasLength(1));
+      expect(
+        rows.single['idempotency_key'],
+        'purchase_return_refund:${returned.id}:$refundKey',
+      );
       expect(await _refundTotal(returned.id), 40);
       expect(await _refundJournalCount(returned.id), 1);
+      final journal = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT je.reference_type, je.reference_id,
+               COALESCE(SUM(jl.debit), 0) AS debit,
+               COALESCE(SUM(jl.credit), 0) AS credit
+        FROM journal_entries je
+        INNER JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reference_type = 'purchase_return_refund'
+          AND je.reference_id = ? AND je.status = 'posted'
+          AND je.deleted_at = ''
+        GROUP BY je.id
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('${returned.id}:$refundKey'),
+        ],
+      ).getSingle();
+      expect(journal.data['reference_id'], '${returned.id}:$refundKey');
+      expect((journal.data['debit'] as num).toDouble(), 40);
+      expect((journal.data['credit'] as num).toDouble(), 40);
     },
   );
 
@@ -704,6 +727,24 @@ void main() {
       expect(await _refundTotal(returned.id), 40);
       expect(rows, hasLength(1));
       expect(await _refundJournalCount(returned.id), 1);
+      final journal = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT COUNT(DISTINCT je.id) AS entries,
+               COALESCE(SUM(jl.debit), 0) AS debit,
+               COALESCE(SUM(jl.credit), 0) AS credit
+        FROM journal_entries je
+        INNER JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reference_type = 'purchase_return_refund'
+          AND je.reference_id LIKE ? AND je.status = 'posted'
+          AND je.deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>('${returned.id}:%'),
+        ],
+      ).getSingle();
+      expect((journal.data['entries'] as num).toInt(), 1);
+      expect((journal.data['debit'] as num).toDouble(), 40);
+      expect((journal.data['credit'] as num).toDouble(), 40);
     },
   );
 
