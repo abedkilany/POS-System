@@ -9,7 +9,7 @@
     "current_status_counts": {
       "MISSING": 1
     },
-    "evidence_update": "Adds an unexecuted local logout-key failure candidate that compares cleared in-memory active user with the still-persisted active-user key after an injected settings write failure. Status remains MISSING / NOT_RUN pending review and execution evidence.",
+    "evidence_update": "Adds a positive remote transport-failure fallback witness: local session/cache keys are cleared and user row plus sync queue remain stable. Existing local active-user-key abort candidate still shows a memory/durable split; retain MISSING pending review of that local commit-stage failure.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -30,8 +30,20 @@
       ],
       "verification_logic": "The candidate starts with an active owner and independently reads active_user_v1, installs a SQLite abort trigger for the logout clear write, invokes logout, then checks the in-memory active user and durable key value. The test is unexecuted and does not claim a particular recovery outcome.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "Worker candidate only and NOT_RUN. Keep MISSING pending independent review and permitted execution evidence for logout state when local persistence fails; owner-defined handling may be required for the active memory/durable-key divergence.",
-      "execution": "NOT_RUN"
+      "blocker": "The remote transport-failure fallback is covered by a second candidate. Keep MISSING pending review and direct evidence for local settings persistence failure, because the existing active-user-key abort candidate leaves in-memory signed out while the durable key remains populated; atomicity or approved recovery is unresolved.",
+      "execution": "NOT_RUN",
+      "supplemental_witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_logout_remote_failure_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-003-FA-02 remote logout transport failure still clears local session",
+        "line_start": 16,
+        "line_end": 79,
+        "source_reference": [
+          "lib/data/app_store_identity_users_authentication.dart:219-237",
+          "lib/core/services/account_auth_service.dart:477-483"
+        ],
+        "verification_logic": "Throws ClientException from the actual /api/auth/logout MockClient request and then checks local session/remember/cache clearing, durable user retention, and unchanged sync event/pending queue cardinality.",
+        "execution": "NOT_RUN"
+      }
     }
   ]
 }

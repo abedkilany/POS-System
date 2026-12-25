@@ -821,6 +821,12 @@
       "test_path": "test/unified_batch_phase4_test.dart",
       "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
       "reason": "For direct UnifiedBatchPhase4ClosureService close and replay, compares sync_events and pending_sync_changes cardinalities before and after cutover and asserts both remain unchanged while batch/costing state is written. This is direct service no-sync evidence; AppStore startup caller remains outside this witness. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-003.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w1_logout_remote_failure_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-003-FA-02 remote logout transport failure still clears local session",
+      "reason": "Injects a control-plane transport failure while a token-backed local session is active, then checks the local active user, remember flag and auth cache are cleared, durable user row is retained, and sync event/pending queue counts are unchanged. This proves the remote-failure fallback path only; a separate local settings-write failure still exposes a memory/durable divergence. Execution remains NOT_RUN."
     }
   ],
   "historical": [
