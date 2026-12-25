@@ -515,6 +515,12 @@
       "test_path": "test/runtime_audit_product_catalog_test.dart",
       "selector": "supplier product price rejects missing references and negative costs",
       "reason": "The candidate brackets both rejected public-owner calls with direct sync_events/pending_sync_changes counts and queries the exact typed table for rejected IDs. It asserts validation occurs without row or outbox side effects; status remains PARTIAL/NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "PRD-023.restart",
+      "test_path": "",
+      "selector": "Source review: selected print artifact has no app-owned durable reopen path",
+      "reason": "The field selection is widget-local and printing delegates to static platform output without a durable artifact or receipt. A fresh AppStore cannot establish external print persistence/delivery; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
