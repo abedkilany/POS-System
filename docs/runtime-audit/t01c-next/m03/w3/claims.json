@@ -30,6 +30,12 @@
     "reason": "Independently queries SQLite local_key_values for the exact persisted sync changes, queue, and sequence before and after the owning sync-domain clear operation; the test also compares the in-memory pending projections. Architect accepted this physical read/write witness with the scoped SYS-023.normal domain-operation evidence. Execution remains NOT_RUN."
   },
   {
+    "requirement_id": "AUX-057.physical_reads_writes",
+    "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+    "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+    "reason": "The indicator reads malformed LAN settings through its normal settings loader; the witness independently reads the same persisted local_key_values entry afterward and confirms the exact malformed bytes remain unchanged. This is limited to local settings I/O for a local-only Client. Static review only; execution remains NOT_RUN."
+  },
+  {
     "requirement_id": "AUX-042.calculation",
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action reports a known invalid stored record",
