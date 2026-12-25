@@ -1376,6 +1376,30 @@
         "lib/data/app_store_inventory_count_reversal_batches.dart:366-455",
         "test/runtime_audit_w11_stock_expiry_test.dart:388-620"
       ]
+    },
+    {
+      "requirement_id": "INV-009.cross_module",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV009-CALCULATION positive batch adjustment values stock and journal at batch cost",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The positive batch adjustment is consumed by accounting: after adding two units to a batch with unit cost 4, the test independently reads the posted inventory_adjustment journal by the movement group reference and checks two balanced lines totaling 8 debit and 8 credit. The test also reads batch balance 7 and movement quantity/cost. This supports the receiving-accounting cross-module axis for the exercised adjustment; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:366-515",
+        "test/runtime_audit_w11_stock_expiry_test.dart:1727-1810"
+      ]
+    },
+    {
+      "requirement_id": "INV-009.reversal",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The batch adjustment test applies a negative two-unit batch adjustment, then races two reversal calls and expects exactly one success. It checks stock returns to 5, one linked reversal movement exists with matching product, warehouse and batch plus quantity 2, the original movement remains active at -2, and one reverse_expiry_batch sync event exists. After SQLite restart it checks stock remains 5 and batch status is active. These are direct compensation and linkage witnesses for batch adjustment reversal; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_batch_reversal.dart:4-230",
+        "test/runtime_audit_w11_stock_expiry_test.dart:485-625"
+      ]
     }
   ]
 }
