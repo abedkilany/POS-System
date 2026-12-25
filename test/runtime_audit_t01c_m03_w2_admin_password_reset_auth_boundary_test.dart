@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/services/account_auth_service.dart';
 
@@ -38,6 +41,67 @@ void main() {
       expect(result.ok, isFalse);
       expect(result.message, 'Please sign in again as admin@ventio.');
       expect(requestCount, 0);
+    },
+  );
+
+  test(
+    'M03 replayed subscriber password reset sends two requests without replay identity',
+    () async {
+      final requests = <http.Request>[];
+      var code = 0;
+      final service = AccountAuthService(
+        client: MockClient((request) async {
+          requests.add(request);
+          code += 1;
+          return http.Response(
+            '{"ok":true,"resetCode":"M03-RESET-$code"}',
+            200,
+            headers: const <String, String>{'content-type': 'application/json'},
+          );
+        }),
+      );
+      const subscriber = AdminSubscriber(
+        accountId: 'm03-w2-replayed-reset-account',
+        storeId: 'ST-M03-REPLAYED-RESET',
+        subscriptionId: 'm03-w2-replayed-reset-subscription',
+        username: 'owner',
+        fullName: 'Store Owner',
+        storeSlug: 'm03-replayed-reset',
+        storeName: 'M03 Replayed Reset',
+        plan: 'standard',
+        subscriptionStatus: 'active',
+        accountStatus: 'active',
+        devicesLimit: 2,
+        deviceCount: 1,
+        directSyncEnabled: false,
+      );
+
+      final first = await service.createAdminPasswordReset(
+        adminToken: 'platform-admin-token',
+        subscriber: subscriber,
+        reason: 'owner requested recovery',
+      );
+      final second = await service.createAdminPasswordReset(
+        adminToken: 'platform-admin-token',
+        subscriber: subscriber,
+        reason: 'owner requested recovery',
+      );
+
+      expect(first.resetCode, 'M03-RESET-1');
+      expect(second.resetCode, 'M03-RESET-2');
+      expect(requests, hasLength(2));
+      expect(requests.map((request) => request.method), everyElement('POST'));
+      expect(requests.map((request) => request.url.path),
+          everyElement('/api/admin/password-reset'));
+      expect(requests.map((request) => jsonDecode(request.body)),
+          everyElement(<String, dynamic>{
+            'accountId': 'm03-w2-replayed-reset-account',
+            'reason': 'owner requested recovery',
+          }));
+      expect(requests.every((request) =>
+          !request.headers.keys.any(
+            (key) => key.toLowerCase() == 'idempotency-key',
+          )), isTrue);
     },
   );
 }
