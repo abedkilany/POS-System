@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-024.normal",
+      "manager": "M03",
+      "manager_head": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "witness_revision": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "line": 16,
+      "end_line": 141,
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "The controller-start witness exercises the exact _runClientSync route: a pending Client identity change is pushed to a local loopback Host, ACKed, and followed by a pull; the pending queue settles. This directly certifies the automatic LAN synchronization success path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-024.sync",
+      "manager": "M03",
+      "manager_head": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "witness_revision": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "line": 16,
+      "end_line": 141,
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "The indexed _runClientSync controller route sends the pending identity change to a local Host, accepts the ACK, performs pull, and clears the pending queue. This directly certifies the scoped LAN sync lifecycle; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-024.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "witness_revision": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "line": 16,
+      "end_line": 141,
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "The witness captures the exact pushed change IDs and identity payload, then independently reads durable SQLite queue JSON after reopening and verifies those same IDs are synced and the identity postimage is present. This certifies physical request and durable read/write effects on the exact controller route; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-024.restart",
+      "manager": "M03",
+      "manager_head": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "witness_revision": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_push_ack_test.dart",
+      "line": 16,
+      "end_line": 141,
+      "selector": "M03 automatic LAN sync pushes a pending identity change and receives its ACK",
+      "reason": "After the controller ACKs the local Host, the file-backed fixture is closed and reopened. The fresh Client store verifies identity and queue status survived with all acknowledged change IDs durably synced. This certifies the automatic LAN route across fixture restart; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-024.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "witness_revision": "f30e469dd7fc8b75b0e12699db4ce3efbcc74d38",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_retry_identity_test.dart",
+      "line": 13,
+      "end_line": 112,
+      "selector": "M03 automatic LAN retry replays the same change identity after failed push",
+      "reason": "The exact automatic controller route first records a failed push, then retries with the same stable change ID set and receives a Host ACK. The witness verifies one durable queue entry settles; it makes no claim about remote duplicate suppression. This certifies local replay identity and settlement; execution remains NOT_RUN."
+    }
+  ]
+}

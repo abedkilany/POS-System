@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-055.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "783b27ea7ca0e90fc91a7bd1ed58e2f639e9d16a",
+      "witness_revision": "783b27ea7ca0e90fc91a7bd1ed58e2f639e9d16a",
+      "test_path": "test/runtime_audit_t01c_m03_w1_shell_refresh_invalid_identity_test.dart",
+      "line": 12,
+      "end_line": 40,
+      "selector": "manual refresh recovers from malformed persisted identity",
+      "reason": "The MainShell refresh toolbar is invoked after replacing persisted app_identity_v1 with malformed text. The widget witness verifies refresh rehydrates a valid default identity while preserving the existing deviceId, leaves the action available for a second refresh, and reports no UI exception. It certifies the malformed-identity recovery boundary of the real refresh route; execution remains NOT_RUN."
+    }
+  ]
+}

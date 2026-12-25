@@ -124,3 +124,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Status decision `architect-status-decisions-012.json` records two new idempotency failures as PARTIAL (AUX-013 checkpoint replay writes two artifacts/audit rows; SYS-018 Host transfer replay creates two change IDs/queue entries) and refines SYS-018.failure_atomicity with its request/outbox split.
 - Worker W1 has a new AUX-055 malformed-identity shell refresh candidate. W2 added AUX-028 read-only evidence. W3 has AUX-013/SYS-018 duplicate-effect evidence and is mapping AUX-011 witnesses to AUX-024 only when the exact shared controller route is proven.
 - Current count at this checkpoint: 2,207 accepted and 1,223 open globally; 303 accepted and 333 open in M03. All test execution remains `NOT_RUN`.
+
+## Active production checkpoint 10
+
+- Decision `architect-decisions-194.json` adds the malformed persisted identity refresh boundary for MainShell.
+- Decision `architect-decisions-195.json` maps five AUX-011 witnesses onto AUX-024, whose source points to the same `_runClientSync` action: normal, sync, physical reads/writes, restart, and retry. AUX-024.failure_atomicity is recorded PARTIAL in status decision 013 with the in-memory/durable ACK split.
+- Current totals: 2,213 accepted and 1,215 open globally. M03 has 309 accepted and 327 open (247 missing, 68 partial, 12 blocked).
+- Latest worker heads: W1 `885215eebe1d17e41ede4c2f7b29928b1b0a17bf`; W2 `0279c809a759f3a1dc307417e64107fb48b8aacb`; W3 `db4f1a45cd20a0685825926e2cc87963d72dfc1d`. W1 has SYS-007 reset concurrency and SYS-005 recovery failures; W2 has SYS-003 restore permission and AUX-028 read-only evidence; W3 has local checkpoint/transfer replay splits and AUX-024 mapping.
+- All workers remain active. No tests, analyzer, build, app, or CI were run. All test statuses are `NOT_RUN`.

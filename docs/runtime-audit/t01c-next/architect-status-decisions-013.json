@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-024.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "witness_revision": "db4f1a45cd20a0685825926e2cc87963d72dfc1d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_auto_sync_ack_failure_split_test.dart",
+      "line": 15,
+      "selector": "M03 ACK persistence failure splits automatic sync memory from SQLite queue",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_ACK_QUEUE_SPLIT_OPEN",
+      "reason": "The unrun controller-route witness gates a valid local Host ACK after the queue is durably inProgress, then injects failure on the final synced queue JSON write. It observes in-memory synced state while SQLite still says inProgress and no follow-up pull. Source review confirms memory mutation precedes separate sync persistence. This is a concrete automatic-sync ACK split, not proof of atomicity; keep PARTIAL and open, execution remains NOT_RUN.",
+      "source_sha256": "a3dc84f417e9bc3ad5116937d699f701dd2950ad89e23dfc4e5b436e556ea3b9"
+    }
+  ]
+}
