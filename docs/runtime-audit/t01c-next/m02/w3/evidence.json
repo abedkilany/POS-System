@@ -1452,6 +1452,19 @@
         "lib/core/sync_unified/lan_sync_transport_adapter.dart:387-409",
         "docs/runtime-audit/t01c-next/m02/w1/cross-lane/SEC-014-retry-source-review.json"
       ]
+    },
+    {
+      "requirement_id": "PRD-023.retry_idempotency",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the selected price-list action calls PriceListPdfService.printPriceList, which builds bytes and delegates to PrintService; PrintService invokes the static Printing.directPrintPdf/layoutPdf platform API. No app-level replay token, dedupe result, injectable output adapter, or completed print receipt is exposed to distinguish/observe a retry. Existing repository source tests inspect route/service presence, not repeated platform output. Source does not prove duplicate printing or safe retry. Keep PARTIAL pending a deterministic print boundary and repeated-output receipt/cardinality witness; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/products/products_page_methods_02.dart:78-211",
+        "lib/core/services/price_list_pdf_service.dart:77-105",
+        "lib/core/services/print_service.dart:91-117",
+        "test/runtime_audit_product_catalog_test.dart:606-618",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-128.md"
+      ]
     }
   ],
   "candidates": [
