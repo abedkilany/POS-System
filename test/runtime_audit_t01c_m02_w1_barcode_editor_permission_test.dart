@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
@@ -131,6 +132,66 @@ void main() {
         ),
       );
       expect(addEntry.onPressed, isNull);
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-M02-W1-BAR-005-P-01 authorized editor copies the existing barcode',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support
+            .phase5Product(
+              id: 'm02-w1-barcode-copy-authorized-product',
+              code: 'M02-W1-BAR-COPY-AUTH',
+              name: 'M02 authorized barcode copy product',
+              stock: 0,
+            )
+            .copyWith(barcode: '5555555555550'),
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w1-barcode-copy-editor',
+          fullName: 'Barcode copy editor',
+          username: 'm02-w1-barcode-copy-editor',
+          passwordHash: '',
+          roleId: 'm02-w1-barcode-copy-editor-role',
+        ),
+        currentRole: 'Barcode copy editor',
+        permissions: const <String>{AppPermission.productsEdit},
+        rememberLogin: false,
+      );
+
+      final copied = <String>[];
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied.add((call.arguments as Map<Object?, Object?>)['text'] as String);
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(
+            SystemChannels.platform,
+            null,
+          ));
+
+      await tester.pumpWidget(_productsPage(store));
+      await tester.pumpAndSettle();
+      final labels = AppLocalizations.of(
+        tester.element(find.byType(ProductsPage)),
+      );
+      await tester.tap(find.byTooltip(labels.text('edit')).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(labels.text('copy_barcode')));
+      await tester.pumpAndSettle();
+
+      expect(copied, <String>['5555555555550']);
+      expect(find.text(labels.text('barcode_copied')), findsOneWidget);
     },
   );
 }
