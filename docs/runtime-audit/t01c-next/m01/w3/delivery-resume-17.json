@@ -18,9 +18,10 @@
       "witness": {
         "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
         "selector": "duplicate purchase creates a separate editable draft",
-        "line": 419
+        "line": 419,
+        "end_line": 490
       },
-      "source_reference": "lib/features/purchases/purchases_page_methods_02.dart:571-605; test/runtime_audit_w02_purchase_gap_cases_test.dart:419-495",
+      "source_reference": "lib/features/purchases/purchases_page_methods_02.dart:571-605; test/runtime_audit_w02_purchase_gap_cases_test.dart:419-490",
       "verification_logic": "The fixture source has two units at USD 6, so its independent subtotal is USD 12. The duplicate draft must retain quantity two and unit cost six, with an independently asserted USD 12 subtotal. A direct SQLite read of the duplicate purchase_items row checks quantity and unit cost and recomputes USD 12 from those persisted values.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Static review confirms the duplicate form seeds from the source items and the independent fixture-derived/SQLite expectations; execution remains NOT_RUN.",
