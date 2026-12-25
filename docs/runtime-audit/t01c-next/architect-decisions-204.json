@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-005.failure_atomicity",
+      "manager": "M02",
+      "manager_head": "41d1d0e7d726643842b3ed09cfe03f0af7bb9d88",
+      "witness_revision": "87f92557946a8ceb042347cfb044535ede84328b",
+      "test_path": "test/runtime_audit_t01c_m02_w2_inventory_adjustment_failure_atomicity_test.dart",
+      "line": 11,
+      "end_line": 120,
+      "selector": "AUD-T01C-M02-W2-INV-005-ATOMICITY injected repost failure rolls back edit",
+      "reason": "The test injects a failure at the replacement journal insert after the posted-document edit transaction has begun reversing and rebuilding stock/accounting effects. It verifies stock and adjustment version remain unchanged, original movement/journal remain active, reversal/replacement rows are absent, and no replacement sync event is persisted. Static source review confirms the operations are inside db.transaction and the post-transaction sync/cache update does not run after failure. This certifies the targeted injected repost boundary only; execution remains NOT_RUN."
+    }
+  ]
+}

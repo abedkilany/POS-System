@@ -369,3 +369,8 @@ Decision 202 accepted `PRD-001.restart` after independent review of a fresh-AppS
 ## M02 continuation — 2026-12-25 19:22 UTC
 
 Decision 203 accepted `AUX-073.invalid_boundary` for deterministic handling of malformed legacy product-cost rows during foundation initialization. M02 now has 424 accepted, 153 partial, 49 missing, and 18 blocked. W1 added an INV-011 correction-failure split review; W2 added an INV-005 accounting-receiver gap; W3’s normalization candidate was accepted. Latest remote worker heads are W1 `c7f18d892fbf34bfc1ef3ddbf3015b6b8b5c3234`, W2 `5044f0bbea2abe75cc7c48abad6283b120df1514`, W3 `05698caea2ad4f7cb2613866d90aee77e5a16151`.
+
+
+## M02 continuation — 2026-12-25 19:25 UTC
+
+Decision 204 accepted `INV-005.failure_atomicity` for the targeted replacement-journal insert failure inside the edit transaction. M02 now has 425 accepted, 152 partial, 49 missing, and 18 blocked; repository totals are 2,220 accepted and 1,208 open. W1 added SEC-011 recovery-failure review; W2 added an injected inventory-adjustment rollback candidate; W3 added an INV-019 negative-transfer boundary candidate. All remain `NOT_RUN` except accepted static dispositions, which also remain NOT_RUN.
