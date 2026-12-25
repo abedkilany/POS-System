@@ -485,6 +485,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_stored_key_test.dart",
       "selector": "provider model refresh reads the saved key and leaves it unchanged",
       "reason": "Replays the same provider-model GET twice using the same securely stored key and deterministic response. It compares request method/URL/key header, resulting selected model, and secure-store value before/after. Scope is the read-only model-list refresh retry; no write idempotency or other assistant operation is claimed. Candidate only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-052.concurrency",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_concurrency_test.dart",
+      "selector": "provider model refresh suppresses overlapping requests while loading",
+      "reason": "Holds the provider-model GET pending, verifies the refresh control is disabled, taps again, and asserts only one GET, the first response model in UI, and the same securely stored key afterward. Scope is overlapping input within one provider-settings widget. Candidate only; execution remains NOT_RUN."
     }
   ]
 }
