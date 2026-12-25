@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_branch_head": "93332841",
+  "correction_type": "architect_acceptance_reconciliation",
+  "execution": "NOT_RUN",
+  "note": "Architect decision 209 accepted the lower supported trial-balance report date boundary candidate statically. The report remains NOT_RUN.",
+  "accepted_not_run": [
+    {
+      "requirement_id": "RPT-019.invalid_boundary",
+      "witness": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart :: accounting report custom date range honors the supported lower boundary",
+      "source_delivery": "delivery-run-22-2026-12-25.json"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "3e96e6e4",
+  "scope": "Purchase creation rejects invalid quantity atomically",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-004.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase creation rejects a zero-quantity line without writes",
+        "line": 482
+      },
+      "source_reference": "lib/data/app_store_purchases_create.dart:4-45; lib/core/services/purchase_draft_service.dart:10-28",
+      "verification_logic": "Attempts to create and receive a purchase with a fixture product line whose quantity is zero. It expects the domain validation error, then independently checks purchase and purchase-item rows are absent and fixture inventory remains unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; validation result and no-write invariants remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

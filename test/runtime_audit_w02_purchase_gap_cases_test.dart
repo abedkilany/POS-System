@@ -479,6 +479,42 @@ void main() {
     expect(saved.subtotal, persistedSubtotal);
   });
 
+  test('purchase creation rejects a zero-quantity line without writes',
+      () async {
+    final store = await _readyStore();
+    await store.commerce.addOrUpdateSupplier(
+      const Supplier(
+        id: _supplierId,
+        name: 'W02 supplier',
+        phone: '555-0200',
+        address: 'Audit address',
+        notes: '',
+      ),
+    );
+
+    await expectLater(
+      store.commerce.createPurchase(
+        supplierId: _supplierId,
+        supplierName: 'W02 supplier',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: _productId,
+            productName: 'W02 fixture product',
+            quantity: 0,
+            unitCost: 6,
+          ),
+        ],
+        receiveNow: true,
+        paymentStatus: 'paid',
+        paymentMethod: 'Cash',
+      ),
+      throwsA(isA<ArgumentError>()),
+    );
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+  });
+
   // AUD-T01C-W02-041 through AUD-T01C-W02-043, AUD-T01C-W02-112,
   // and AUD-T01C-W02-122.
   testWidgets('duplicate purchase creates a separate editable draft',
