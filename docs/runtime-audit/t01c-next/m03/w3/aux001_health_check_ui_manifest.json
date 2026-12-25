@@ -1,0 +1,48 @@
+{
+  "bundle_id": "M03-W3-AUX-001-health-check-ui-01",
+  "worker": "M03-W3",
+  "scope": "Behavioral MaintenancePage health-check candidate for invalid linked price references, physical SQLite reads, and cross-module reporting without mutation.",
+  "bundle_size": 3,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-001.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+        "selector": "M03 MaintenancePage recheck reports missing linked rows without changing SQLite",
+        "line": 141
+      },
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart#L15-L29; lib/features/maintenance/maintenance_service.dart",
+      "verification_logic": "Seeds a persisted supplier-price row whose product and supplier IDs are absent, invokes the actual MaintenancePage Quick Recheck action, and asserts both missing references appear in the reported health output while the source row remains available and unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-001.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+        "selector": "M03 MaintenancePage recheck reports missing linked rows without changing SQLite",
+        "line": 141
+      },
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart#L15-L29; lib/features/maintenance/maintenance_service.dart",
+      "verification_logic": "Uses a file-backed SQLite fixture, directly reads the supplier-price row before and after the UI health check, and compares the full persisted identity/reference/cost projection.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-001.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+        "selector": "M03 MaintenancePage recheck reports missing linked rows without changing SQLite",
+        "line": 141
+      },
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart#L15-L29; lib/features/maintenance/maintenance_service.dart",
+      "verification_logic": "Checks the MaintenancePage health result names the absent product and supplier linked from the persisted supplier-product-price row, demonstrating the report joins maintenance health with both source domains.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

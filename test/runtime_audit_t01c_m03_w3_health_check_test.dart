@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/app_logging_service.dart';
+import 'package:ventio/features/maintenance/maintenance_page.dart';
 import 'package:ventio/features/maintenance/maintenance_service.dart';
 import 'package:ventio/features/maintenance/maintenance_models.dart';
 import 'package:ventio/models/product.dart';
@@ -132,4 +136,49 @@ void main() {
       'supplier_id': 'm03-absent-supplier',
     });
   });
+
+  testWidgets(
+    'M03 MaintenancePage recheck reports missing linked rows without changing SQLite',
+    (tester) async {
+      final directory =
+          await Directory.systemTemp.createTemp('m03-health-ui-');
+      addTearDown(() => directory.delete(recursive: true));
+      final fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: File('${directory.path}/health.sqlite'),
+        ),
+      ))!;
+      m03UseWideView(tester);
+      await fixture.store.commerce.addOrUpdateSupplierProductPrice(
+        SupplierProductPrice(
+          id: 'm03-health-ui-invalid-price',
+          productId: 'm03-health-ui-absent-product',
+          supplierId: 'm03-health-ui-absent-supplier',
+          cost: 9,
+        ),
+      );
+      final before = await fixture.database.customSelect(
+        "SELECT id, product_id, supplier_id, cost FROM supplier_product_prices "
+        "WHERE id = 'm03-health-ui-invalid-price'",
+      ).getSingle();
+
+      await tester.pumpWidget(
+        m03App(MaintenancePage(store: fixture.store)),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(MaintenancePage)));
+      await tester.tap(
+        find.widgetWithText(FilledButton, tr.text('quick_recheck')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('m03-health-ui-absent-product'), findsOneWidget);
+      expect(find.textContaining('m03-health-ui-absent-supplier'), findsOneWidget);
+      final after = await fixture.database.customSelect(
+        "SELECT id, product_id, supplier_id, cost FROM supplier_product_prices "
+        "WHERE id = 'm03-health-ui-invalid-price'",
+      ).getSingle();
+      expect(after.data, before.data);
+    },
+  );
 }
