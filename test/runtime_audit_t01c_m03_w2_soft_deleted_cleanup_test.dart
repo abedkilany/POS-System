@@ -47,7 +47,6 @@ void main() {
     expect(durableProducts.any((row) => row['id'] == expiredId), isTrue,
         reason: 'Cleanup writes sync state only; the business key remains stale.');
   });
-}
 
   test('AUX-004 overlapping cleanup calls remove a tombstone once', () async {
     final fixture = await M03Fixture.open();
@@ -74,3 +73,4 @@ void main() {
     expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
         isNot(contains(expiredId)));
   });
+}
