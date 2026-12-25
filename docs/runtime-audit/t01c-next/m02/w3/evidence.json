@@ -1,0 +1,100 @@
+{
+  "claims": [
+    {
+      "requirement_id": "MFG-005.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
+      "selector": "M02-W3 overlapping manufacturing starts preserve both independent orders",
+      "reason": "Overlaps two intentional start requests with distinct quantities and notes, then independently reads both SQLite order rows and checks both matching in-memory create envelopes by generated order identity."
+    },
+    {
+      "requirement_id": "SET-013.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
+      "selector": "M02-W3 edited sale shortcut survives a fresh local store",
+      "reason": "In the scoped test preference fixture, changes the sale search-product action to F6 through SaleShortcutSettings.save, closes and reopens the SQLite-backed store with a fresh AppStore, and reads that exact action binding through SaleShortcutSettings.load."
+    },
+    {
+      "requirement_id": "SET-018.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_feedback_restart_test.dart",
+      "selector": "AUD-T01C-M02-W3-SET-018-R-01 barcode feedback preferences survive SQLite and AppStore reopen",
+      "reason": "Saves sound/vibration/volume settings through BarcodeFeedbackService, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and checks all three settings through the service loader after reopen."
+    },
+    {
+      "requirement_id": "SEC-007.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_invalid_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-I-01 blank role name is rejected before state or sync mutation",
+      "reason": "Authorizes roles.manage, submits a blank role name, checks the validation error, and verifies the role does not appear in in-memory roles, SQLite role rows, or pending sync changes. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-014.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-014-N-01 set product price persists selected list and history",
+      "reason": "Creates a product and sets its wholesale price through the catalog owner, then checks the exact normalized price in memory and an independent SQLite product_prices row. A separate product_price_history query verifies product/list identity, old and new amounts, and normalized currency. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-005.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-005-N-01 category rename persists and updates linked product",
+      "reason": "Creates a category and linked product, renames the category through the catalog owner, then checks localized category fields and the propagated product category in memory and independent SQLite rows. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-008.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-008-N-01 brand rename persists and updates linked product",
+      "reason": "Creates a brand and linked product, renames the brand through the catalog owner, then checks localized brand values and the propagated product brand in memory and independent SQLite rows. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-012.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
+      "reason": "Creates old and replacement units plus a product using the old unit, then uses the catalog owner to replace and delete the old unit. Checks the product reference, old deletion marker, and active replacement in memory and independent SQLite rows. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-028.normal",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "reason": "Creates a real stock adjustment, verifies its product/warehouse/quantity/reason directly in SQLite, then checks authorized movement-history UI exposes that movement and supports filtering. Existing case remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-009.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_batch_adjust_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-009-N-01 expiry batch quantity adjustment persists movement",
+      "reason": "Seeds an active warehouse batch, applies a positive adjustment through the inventory owner, and independently checks the batch-balance quantity/version and matching durable stock movement. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-012.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-012-I-01 used unit cannot be deleted without replacement",
+      "reason": "Attempts to delete a unit still referenced by a product without a replacement, checks the expected rejection, and verifies the linked product and active unit remain unchanged in memory and SQLite. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-003.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "Creates an unreferenced product, deletes it through the catalog owner, and checks absence from the active in-memory catalog, the durable product deletion marker, and the matching product delete sync event. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-005.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-005-I-01 duplicate category name is rejected without insert",
+      "reason": "Attempts to create a category whose name differs only by case, surrounding whitespace, and repeated internal whitespace, then checks the rejected ID has no in-memory or direct SQLite row, and verifies active-name row count and sync-event cardinality did not change. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-007.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-N-01 authorized role create persists role and sync change",
+      "reason": "Authorizes the sensitive role-management action, creates a named role through the security owner, and checks its permissions in memory, independently reloaded SQLite roles, and the pending create sync change. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-007.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-P-01 role create without roles permission has no effects",
+      "reason": "Uses a session with roles.view but no roles.manage, attempts role creation, checks the permission rejection, and verifies no in-memory role, durable role, or pending sync change was created. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-007.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-N-01 authorized role create persists role and sync change",
+      "reason": "Creates a role, then creates an authorized user assigned to that role and independently reloads the user from SQLite to verify the cross-module role reference. Candidate execution remains NOT_RUN."
+    }
+  ]
+}
