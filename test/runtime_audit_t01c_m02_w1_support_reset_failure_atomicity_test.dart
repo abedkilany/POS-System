@@ -19,6 +19,7 @@ void main() {
       final durableBefore = (await BusinessSqliteStore.readUsers(database))
           .singleWhere((user) => user.id == cachedBefore.id);
       expect(cachedBefore.passwordHash, durableBefore.passwordHash);
+      await Future<void>.delayed(const Duration(milliseconds: 2));
 
       const trigger = 'audit_m02_w1_reject_support_reset_user_write';
       await database.customStatement('''
@@ -46,6 +47,8 @@ void main() {
             .singleWhere((user) => user.id == cachedBefore.id);
         expect(cachedAfter.passwordHash, isNot(cachedBefore.passwordHash));
         expect(durableAfter.passwordHash, durableBefore.passwordHash);
+        expect(cachedAfter.updatedAt.isAfter(cachedBefore.updatedAt), isTrue);
+        expect(durableAfter.updatedAt, durableBefore.updatedAt);
       } finally {
         await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
       }
