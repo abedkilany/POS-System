@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "b712fe81",
+  "scope": "ACC-013 bounced cheque receiving-side sync gap",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "open_gap_characterizations": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-013.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_cheque_sync_gap_test.dart",
+        "selector": "ACC-013.sync remote apply restores bounce audit but not cheque state"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Create and bounce a cheque through AccountingService, then capture the real accounting delta. Assert the delta carries the bounce audit record but has no cheque collection. Apply it through the owning remote sync route to a receiver-side pending cheque and absent audit row; direct SQLite reads show the audit returns while the cheque remains pending with its original note.",
+      "blocker": "The current accounting snapshot omits cheques, so the remote apply route cannot deliver the bounced status or appended note. This characterizes the current synchronization gap and does not establish positive cross-device cheque-state delivery. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
