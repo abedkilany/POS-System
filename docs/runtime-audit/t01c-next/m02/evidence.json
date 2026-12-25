@@ -803,6 +803,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart",
       "selector": "AUD-T01C-M02-W1-SEC-013-C-01 pending registration disables duplicate submission",
       "reason": "Holds the first mocked registration response pending, verifies the actual LoginGate submit button becomes disabled, taps the disabled action, and asserts exactly one remote request and no local owner/cache side effects before and after the denied response. This establishes UI-level duplicate-submit serialization only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-010.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_permission_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-010-C-01 pending support reset disables duplicate submission",
+      "reason": "Holds the exact mocked password-reset POST pending, verifies the LoginGate forgot-password action is disabled, taps it again, and asserts only one request was sent and the local password remains unchanged after a denied response. This certifies UI-level duplicate-submit serialization only; it does not assert remote replay semantics. Execution remains NOT_RUN."
     }
   ],
   "historical": [

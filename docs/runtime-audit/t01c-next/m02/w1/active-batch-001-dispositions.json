@@ -18,14 +18,6 @@
       ]
     },
     {
-      "requirement_id": "SEC-010.concurrency",
-      "reason": "Concurrent reset submissions share no local operation lock or stable reset-request identity, while authorization and code-consumption occur at the remote service. Without a remote concurrency contract, a deterministic expected account/code outcome cannot be selected.",
-      "code_refs": [
-        "lib/features/security/login_gate_page_methods_02.dart:118-140",
-        "lib/core/services/account_auth_service.dart:456-470"
-      ]
-    },
-    {
       "requirement_id": "SEC-010.failure_atomicity",
       "reason": "The UI awaits remote reset confirmation before changing the local user password. There is no distributed transaction or compensation API between the remote account endpoint and the local SQLite update, so an injected local write failure can leave remote and local credentials split.",
       "code_refs": [
