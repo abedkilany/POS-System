@@ -6,11 +6,11 @@
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/data/app_store_inventory.dart:67-110",
-    "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:390-437",
-    "test/runtime_audit_t01c_m02_w1_inventory_count_line_failure_atomicity_test.dart:11-79"
+    "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:394-447",
+    "test/runtime_audit_t01c_m02_w1_inventory_count_line_failure_atomicity_test.dart:11-94"
   ],
   "source_observation": "countInventoryLine replaces the session and line in `_inventoryCounts`, remembers the dirty row, and only then awaits `_saveDirty`. The method has no catch/rollback that restores the previous line if the durable write fails.",
-  "candidate_review": "The unexecuted candidate creates a durable open count session, rejects both insert and update for that session ID, invokes countInventoryLine, then reads the live session and the durable inventory_counts row independently. It checks the live counted quantity/note against the still-uncounted durable line.",
-  "review_disposition": "Keep PARTIAL/NOT_RUN. This is a source-aligned failure-split witness, not proof of atomic behavior; the candidate must be executed and the required recovery/consistency behavior resolved before acceptance.",
+  "candidate_review": "The strengthened unexecuted candidate creates a durable open count session and installs INSERT and UPDATE triggers on inventory_counts for its ID. Since the session already exists, the countInventoryLine save attempts an UPDATE and aborts at the parent row upsert; in the typed writer the child-line DELETE/INSERT follows only after that parent upsert. The test then confirms the live cached line is counted at 3 with the requested note, while both the reconstructed durable session and direct inventory_count_lines query still show the original zero/empty values. The trigger names mention count-line writes but their actual target is the inventory_counts parent table.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. This is a clear cache-versus-durable failure split at the parent upsert boundary, not atomic behavior or recovery. It does not inject a failure after the parent row succeeds during child-line replacement, and no compensation/reload contract is shown. The candidate must remain unexecuted and open.",
   "scope": "Independent source/candidate review only; no test or application code changed."
 }
