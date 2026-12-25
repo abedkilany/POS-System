@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "60ad33d7db61db171b523c785732acd3c391f2e6",
+  "scope": "One current-ledger-filtered SAL-017 invalid-index boundary candidate",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-017.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
+        "selector": "a stale sale-line index is ignored after its draft line is removed",
+        "line": 136
+      },
+      "source_reference": "lib/features/sales/sales_page_cart_panel.dart:45-105; lib/features/sales/sales_page_shortcuts_cart.dart:138-174",
+      "verification_logic": "The test captures the UI delete callback for the sole draft cart line, invokes it to remove index 0, then invokes the same captured callback after that index is outside the current cart. It asserts the cart remains empty, no widget exception occurs, and SQLite sales, sale_items, stock_movements and sync_events counts remain unchanged.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
