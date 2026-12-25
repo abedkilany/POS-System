@@ -1102,5 +1102,19 @@
         "lib/data/app_store_warehouse_cash_transfers_refunds.dart:168-182"
       ]
     }
+  ],
+  "candidates": [
+    {
+      "requirement_id": "SET-002.invalid_boundary",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-I-01 invalid persisted profile values fall back safely",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test supplies unsupported base/currency codes and a negative legacy USD-to-LBP rate to StoreProfile.fromJson, then asserts the decoded base and legacy currency fall back to USD, the USD currency is marked base, and the rate falls back to 89500. These assertions witness the model decode boundary for malformed persisted currency settings. The test does not drive the settings UI or verify a database write/reload, so those indexed scenarios remain open; execution is NOT_RUN.",
+      "source_references": [
+        "lib/models/store_profile_split_02.dart:495-563",
+        "test/runtime_audit_w14_store_currency_test.dart:561-598"
+      ]
+    }
   ]
 }
