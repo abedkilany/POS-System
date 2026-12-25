@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-022.normal",
+      "manager": "M02",
+      "manager_head": "eae2d5b6c502ad04ed8f74732520be26b60753eb",
+      "witness_revision": "eae2d5b6c502ad04ed8f74732520be26b60753eb",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 276,
+      "end_line": 359,
+      "selector": "AUD-T01C-W12-015 transfer history displays the persisted order on the inventory route",
+      "reason": "The witness creates a durable transfer, checks its persisted order identity, endpoint IDs and item payload, then opens the authorized WarehouseTransferPage, expands Recent transfer orders, and observes the exact order number and source/destination names. W1 independently reviewed the owning history-route assertions. This accepts successful history UI display for the witnessed transfer only; execution remains NOT_RUN."
+    }
+  ]
+}

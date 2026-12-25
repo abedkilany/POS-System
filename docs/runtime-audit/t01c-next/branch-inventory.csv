@@ -155,3 +155,5 @@ audit/t01c/next/m02-w3,584c82d2a5584340417911781a73929567d7526a,current-next,M02
 
 audit/t01c/next/m02/w1,7ddfd93184b491f692199fce61273cbfb6973a6d,current-next,M02-W1 continuation worker,remote verified; SEC-011 replay limitations strengthened
 audit/t01c/next/m02-w3,584c82d2a5584340417911781a73929567d7526a,current-next,M02-W3 continuation worker,remote verified; INV-017 cancel failure split candidate
+
+audit/t01c/next/m02/w3,5688fff6df3324c8958c244561922917e3a95501,current-next,M02-W3 continuation worker,remote verified; SET-002 profile decode invalid boundary candidate
