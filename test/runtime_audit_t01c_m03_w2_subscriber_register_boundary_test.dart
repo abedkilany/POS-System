@@ -112,6 +112,19 @@ void main() {
       expect(find.text('M03 Subscriber Store'), findsOneWidget);
       expect(find.text('0/0'), findsOneWidget);
       expect(find.text(tr.text('no_trial_date')), findsOneWidget);
+      for (final entry in <String, String>{
+        'accounts': '1',
+        'stores': '1',
+        'trial_status': '0',
+        'active': '1',
+        'expired_trials': '0',
+      }.entries) {
+        final card = find.widgetWithText(Card, tr.text(entry.key));
+        expect(
+          find.descendant(of: card, matching: find.text(entry.value)),
+          findsOneWidget,
+        );
+      }
     },
   );
 }
