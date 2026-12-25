@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-013.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "4c8d5b8ab83b098bcfec4449c4802233bee9e2cc",
+      "witness_revision": "4c8d5b8ab83b098bcfec4449c4802233bee9e2cc",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_identity_failure_test.dart",
+      "line": 12,
+      "selector": "LAN pairing identity write failure stops before snapshot requests",
+      "from": "ACCEPTED_NOT_RUN",
+      "to": "PARTIAL",
+      "reason_code": "PAIRING_MEMORY_IDENTITY_ADVANCES_BEFORE_DURABLE_WRITE",
+      "reason": "After the loopback Host accepts pairing, an injected SQLite abort at app_identity_v1 makes the pairing call fail and prevents the snapshot request. Independent observations show runtime identity has the new token while persisted identity remains the pre-attempt value. This is a concrete memory/durable-state split on an internal commit failure, so the failure-atomicity axis remains PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "e8b1bc516da31c194d2dbdb78102e6a58959751092b44110bb5dccafe127d3a5"
+    }
+  ]
+}

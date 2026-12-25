@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-003.sync",
+      "manager": "M03",
+      "manager_head": "e332c4642b9b3644974909f125840486884a1c6c",
+      "witness_revision": "e332c4642b9b3644974909f125840486884a1c6c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_backup_merge_sync_test.dart",
+      "line": 8,
+      "end_line": 60,
+      "selector": "SYS-003 merging Host backup marks its change synced on the Client",
+      "reason": "The witness exports a Host backup carrying a concrete product and its sync change, merges it into a fresh Client, and independently asserts the product materialized, the matching imported change is marked synced and absent from the pending queue, and the receiving Client identity is preserved. This gives a receiving application state oracle for the backup-merge sync boundary; execution remains NOT_RUN."
+    }
+  ]
+}

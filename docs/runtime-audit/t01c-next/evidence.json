@@ -48818,6 +48818,36 @@
       "line": 39,
       "end_line": 92,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "14da1565ade0b8c2aedfc5fd0f70027cf58b3050",
+      "requirement_id": "AUX-007.calculation",
+      "witness_ref": "14da1565ade0b8c2aedfc5fd0f70027cf58b3050",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+      "selector": "reportsExport actor receives exact assistant Excel report totals",
+      "reason": "The assistant UI export is driven with a fixture-seeded sales_summary report whose explicit totals are gross 125 and count 3. The chosen XLSX artifact is opened as a ZIP workbook and its worksheet content is checked for the report name, gross, 125, count, and 3. This is an isolated artifact-level calculation witness for the exported report; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 96,
+      "end_line": 159,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e332c4642b9b3644974909f125840486884a1c6c",
+      "requirement_id": "SYS-003.sync",
+      "witness_ref": "e332c4642b9b3644974909f125840486884a1c6c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_backup_merge_sync_test.dart",
+      "selector": "SYS-003 merging Host backup marks its change synced on the Client",
+      "reason": "The witness exports a Host backup carrying a concrete product and its sync change, merges it into a fresh Client, and independently asserts the product materialized, the matching imported change is marked synced and absent from the pending queue, and the receiving Client identity is preserved. This gives a receiving application state oracle for the backup-merge sync boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 8,
+      "end_line": 60,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84274,6 +84304,44 @@
         "end_line": 92,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-007.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The assistant UI export is driven with a fixture-seeded sales_summary report whose explicit totals are gross 125 and count 3. The chosen XLSX artifact is opened as a ZIP workbook and its worksheet content is checked for the report name, gross, 125, count, and 3. This is an isolated artifact-level calculation witness for the exported report; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "14da1565ade0b8c2aedfc5fd0f70027cf58b3050",
+        "requirement_id": "AUX-007.calculation",
+        "witness_ref": "14da1565ade0b8c2aedfc5fd0f70027cf58b3050",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+        "selector": "reportsExport actor receives exact assistant Excel report totals",
+        "reason": "The assistant UI export is driven with a fixture-seeded sales_summary report whose explicit totals are gross 125 and count 3. The chosen XLSX artifact is opened as a ZIP workbook and its worksheet content is checked for the report name, gross, 125, count, and 3. This is an isolated artifact-level calculation witness for the exported report; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 96,
+        "end_line": 159,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-003.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness exports a Host backup carrying a concrete product and its sync change, merges it into a fresh Client, and independently asserts the product materialized, the matching imported change is marked synced and absent from the pending queue, and the receiving Client identity is preserved. This gives a receiving application state oracle for the backup-merge sync boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e332c4642b9b3644974909f125840486884a1c6c",
+        "requirement_id": "SYS-003.sync",
+        "witness_ref": "e332c4642b9b3644974909f125840486884a1c6c",
+        "test_path": "test/runtime_audit_t01c_m03_w2_backup_merge_sync_test.dart",
+        "selector": "SYS-003 merging Host backup marks its change synced on the Client",
+        "reason": "The witness exports a Host backup carrying a concrete product and its sync change, merges it into a fresh Client, and independently asserts the product materialized, the matching imported change is marked synced and absent from the pending queue, and the receiving Client identity is preserved. This gives a receiving application state oracle for the backup-merge sync boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 8,
+        "end_line": 60,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -84513,6 +84581,26 @@
         "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-836"
       ],
       "status": "BLOCKED"
+    },
+    "SYS-013.failure_atomicity": {
+      "status": "PARTIAL",
+      "reason_code": "PAIRING_MEMORY_IDENTITY_ADVANCES_BEFORE_DURABLE_WRITE",
+      "reason": "After the loopback Host accepts pairing, an injected SQLite abort at app_identity_v1 makes the pairing call fail and prevents the snapshot request. Independent observations show runtime identity has the new token while persisted identity remains the pre-attempt value. This is a concrete memory/durable-state split on an internal commit failure, so the failure-atomicity axis remains PARTIAL and open; execution remains NOT_RUN.",
+      "sources": [
+        "lib/core/services/lan_sync_service_io_methods_02.dart:487-559",
+        "lib/data/app_store_identity_users.dart:93-140",
+        "test/test/runtime_audit_t01c_m03_w1_lan_pairing_identity_failure_test.dart"
+      ]
+    },
+    "SYS-006.failure_atomicity": {
+      "status": "PARTIAL",
+      "reason_code": "SNAPSHOT_TRANSFER_FAILURE_PRESERVES_CLIENT_PREIMAGE",
+      "reason": "The real Client repair route receives a valid Host manifest and then an injected 503 for the first snapshot chunk. It returns failure, requests no subsequent path, and independent product, identity, and persisted pull-cursor assertions remain at their preimages. This proves failure safety before snapshot application; it does not inject a failure inside the multi-table restore commit, so keep the axis PARTIAL/open for that untested stage. Execution remains NOT_RUN.",
+      "sources": [
+        "lib/core/services/lan_sync_service_io_methods_01.dart",
+        "lib/core/sync_unified/unified_snapshot_lifecycle.dart:31-60",
+        "test/test/runtime_audit_t01c_m03_w2_rebuild_snapshot_failure_test.dart"
+      ]
     }
   },
   "authored_declarations": [
@@ -87857,6 +87945,42 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "624e16b4ce0467a40146f3cbed5d75ca9ac6d1748479344b61cb1c5d335c9620"
+      }
+    },
+    {
+      "requirement_id": "SYS-013.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "PAIRING_MEMORY_IDENTITY_ADVANCES_BEFORE_DURABLE_WRITE",
+      "reason": "After the loopback Host accepts pairing, an injected SQLite abort at app_identity_v1 makes the pairing call fail and prevents the snapshot request. Independent observations show runtime identity has the new token while persisted identity remains the pre-attempt value. This is a concrete memory/durable-state split on an internal commit failure, so the failure-atomicity axis remains PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "4c8d5b8ab83b098bcfec4449c4802233bee9e2cc",
+        "requirement_id": "SYS-013.failure_atomicity",
+        "witness_ref": "4c8d5b8ab83b098bcfec4449c4802233bee9e2cc",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_identity_failure_test.dart",
+        "line": 12,
+        "selector": "LAN pairing identity write failure stops before snapshot requests",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "e8b1bc516da31c194d2dbdb78102e6a58959751092b44110bb5dccafe127d3a5"
+      }
+    },
+    {
+      "requirement_id": "SYS-006.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "SNAPSHOT_TRANSFER_FAILURE_PRESERVES_CLIENT_PREIMAGE",
+      "reason": "The real Client repair route receives a valid Host manifest and then an injected 503 for the first snapshot chunk. It returns failure, requests no subsequent path, and independent product, identity, and persisted pull-cursor assertions remain at their preimages. This proves failure safety before snapshot application; it does not inject a failure inside the multi-table restore commit, so keep the axis PARTIAL/open for that untested stage. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "bf9fdb12a87128fd0b05a61214956e556ef0b3fb",
+        "requirement_id": "SYS-006.failure_atomicity",
+        "witness_ref": "bf9fdb12a87128fd0b05a61214956e556ef0b3fb",
+        "test_path": "test/runtime_audit_t01c_m03_w2_rebuild_snapshot_failure_test.dart",
+        "line": 14,
+        "selector": "SYS-006 failed Host snapshot chunk leaves the Client preimage intact",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "8b8f951b9aa38376bbef6acd6e901318a19796f6eab3bfb3346e6d8a3c244192"
       }
     }
   ]

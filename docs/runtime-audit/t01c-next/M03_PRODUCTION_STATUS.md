@@ -198,3 +198,18 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Decision `architect-decisions-213.json` and `214.json` remain the most recent W1 backup concurrency and W2 report calculation decisions. Each witness is static-only and NOT_RUN.
 - Current global and M03 counts are reported by the structural verifier; all three workers are active and continue on their lanes. Latest branch heads are recorded below after fetch.
 - No tests/analyzer/build/app/CI were run. Continue producing and reviewing distinct MISSING/PARTIAL axes.
+
+## Active production checkpoint 20
+
+- Accepted `AUX-007.calculation` from the assistant Excel UI artifact witness in `architect-decisions-217.json`. Status decision `021` records `SYS-013.failure_atomicity`: W1's injected app-identity write failure shows the live pairing identity advanced while durable identity stayed at its preimage, so this axis is PARTIAL/open.
+- Current ledger: 2,240 accepted and 1,188 open globally. M03 has 502 accepted, 213 MISSING, 43 PARTIAL, and 5 BLOCKED (261 open). All execution remains `NOT_RUN`.
+- W1 produced `SYS-013.failure_atomicity` and is continuing Diagnostics copy coverage; W2 is continuing backup merge/sync and reset paths; W3 is continuing the remaining sync and support paths. Current pushed worker heads: W1 `8312074a126e113b76fd2f99761bdee79add9f6a`, W2 `e332c4642b9b3644974909f125840486884a1c6c`, W3 `d6de85d0bcc921786356deecec9c79198189dfeb`.
+- Workers report `gpt-6-luna/high`; the primary agent's runtime model settings cannot be introspected. No tests, analyzer, build, app, or CI were run.
+
+## Active production checkpoint 21
+
+- `architect-decisions-218.json` accepts `SYS-003.sync`: a fresh Client receives the Host backup's product and sync change, records the change as synced with no pending duplicate, and retains its Client identity. `SYS-013.failure_atomicity` stays PARTIAL/open under status decision `021` after the injected local identity write failure revealed a memory/durable split.
+- Current ledger: 2,241 accepted and 1,187 open globally. M03 has 503 accepted and 260 open (213 MISSING, 42 PARTIAL, 5 BLOCKED). All tests remain `NOT_RUN`.
+- Status decision `022` records the failed snapshot-chunk boundary for `SYS-006.failure_atomicity` as PARTIAL: the client preimage survives a transport failure, but the restore commit stage remains untested. W2's `SYS-006.concurrency` candidate is still under review because it currently asserts only that at least one overlapping repair succeeds.
+- W1 continues on open assistant export and Diagnostics requirements. W2 continues rebuild and backup merge paths. W3 is probing `SYS-040.sync` and `AUX-005` for observable seams before recording any technical limitation. Latest published heads at this checkpoint: W1 `1921a26d793d93aa3f3c338dab24242c860c5b00`, W2 `53fa874f8b8ceac8c22fc53552426d07807042d9`, W3 `6f19ed9f4e0e827c96884320cb970af7be78f7db`.
+- No tests, analyzer, build, app, or CI were run. Worker model settings remain reported as `gpt-6-luna/high`; primary runtime model settings cannot be introspected.

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-007.calculation",
+      "manager": "M03",
+      "manager_head": "14da1565ade0b8c2aedfc5fd0f70027cf58b3050",
+      "witness_revision": "14da1565ade0b8c2aedfc5fd0f70027cf58b3050",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+      "line": 96,
+      "end_line": 159,
+      "selector": "reportsExport actor receives exact assistant Excel report totals",
+      "reason": "The assistant UI export is driven with a fixture-seeded sales_summary report whose explicit totals are gross 125 and count 3. The chosen XLSX artifact is opened as a ZIP workbook and its worksheet content is checked for the report name, gross, 125, count, and 3. This is an isolated artifact-level calculation witness for the exported report; execution remains NOT_RUN."
+    }
+  ]
+}
