@@ -1256,6 +1256,19 @@
         "lib/models/store_profile_split_02.dart:495-563",
         "test/runtime_audit_w14_store_currency_test.dart:603-636"
       ]
+    },
+    {
+      "requirement_id": "PRD-014.cross_module",
+      "test_path": "test/runtime_audit_sale_price_list_test.dart",
+      "selector": "sale price selector applies retail and wholesale tiers to the current cart",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The widget test persists explicit retail, wholesale, and wholesale_bulk price rows for one product, opens SalesPage, selects each tier, adds the product, and checks the formatted cart price changes to 9, 7, and 12 respectively. This directly witnesses the product-price to sales-cart consumer path for the set price-list values. It does not drive the Products price editor or the historical bulk-adjustment action named by the existing W10 locator; those remain open. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/sales/sales_page_customer_shift.dart:1-25",
+        "lib/features/sales/sales_page_quick_products.dart:560-585",
+        "test/runtime_audit_sale_price_list_test.dart:21-95"
+      ]
     }
   ]
 }
