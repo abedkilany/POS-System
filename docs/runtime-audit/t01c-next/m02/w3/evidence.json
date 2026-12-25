@@ -838,6 +838,21 @@
         "lib/data/app_store_persistence_sync_core_outbox.dart:196-220",
         "test/runtime_audit_w15_device_policy_test.dart:522-557"
       ]
+    },
+    {
+      "requirement_id": "SET-002.cross_module",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-008 AUD-T01C-W15-SET-002-X-01 profile setting changes AccountingService cash policy",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate changes allowNegativeCashBalance through updateStoreProfile, observes the setting in the profile sync payload, reloads the store, and asserts AccountingService.allowNegativeCashBalance follows the persisted policy. It then exercises ensureCashOutflowAllowed against a cash drawer to show the receiving accounting policy denies and permits the same outflow according to the profile setting. Execution remains NOT_RUN; the Settings widget tap is not asserted.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+        "lib/core/services/accounting_service_inventory_setup.dart:27-36",
+        "lib/core/services/accounting_service_cash_drawers.dart:1-35",
+        "lib/features/settings/settings_page_cash_widgets.dart:141-168",
+        "test/runtime_audit_w15_device_policy_test.dart:206-233"
+      ]
     }
   ]
 }

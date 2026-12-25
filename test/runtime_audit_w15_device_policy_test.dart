@@ -203,7 +203,7 @@ void main() {
     expect((await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle()).data['device_id'], '');
   });
 
-  test('AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook',
+  test('AUD-T01C-W15-008 AUD-T01C-W15-SET-002-X-01 profile setting changes AccountingService cash policy',
     // Pair case IDs: AUD-T01C-W15-029, AUD-T01C-W15-030, AUD-T01C-W15-031, AUD-T01C-W15-032, AUD-T01C-W15-071, AUD-T01C-W15-072
     () async {
     await store.sync.ensureLoaded();
