@@ -49,6 +49,13 @@
       "selector": "AUD-T01C-M02-W3-SET-018-R-01 barcode feedback preferences survive SQLite and AppStore reopen",
       "reason": "Saves sound/vibration/volume settings through BarcodeFeedbackService, closes the scoped SQLite store, initializes a fresh AppStore against the validated database, and checks all three settings through the service loader after reopen.",
       "status": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-007.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_invalid_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-I-01 blank role name is rejected before state or sync mutation",
+      "reason": "Authorizes roles.manage, submits a blank role name, checks the validation error, and verifies the role does not appear in in-memory roles, SQLite role rows, or pending sync changes. Candidate execution remains NOT_RUN.",
+      "status": "NOT_RUN"
     }
   ]
 }
