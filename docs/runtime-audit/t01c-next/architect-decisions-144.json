@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-023.permissions",
+      "manager": "M03",
+      "manager_head": "71937902ced13c908e519a679bf5f4c56b292eca",
+      "witness_revision": "71937902ced13c908e519a679bf5f4c56b292eca",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_permissions_test.dart",
+      "line": 23,
+      "end_line": 51,
+      "selector": "M03 actor without sync management cannot clear local pending sync changes",
+      "reason": "Invokes the exact local pending-sync clear method used by the dashboard action as an actor with no sync.manage permission. The witness expects a StateError and snapshots the sync changes, queue, sequence keys and pending count before/after. The denied operation cannot proceed to mutation; execution remains NOT_RUN."
+    }
+  ]
+}

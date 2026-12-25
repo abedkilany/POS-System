@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-022.cross_module",
+      "manager": "M03",
+      "manager_head": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "witness_revision": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "line": 20,
+      "end_line": 119,
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "Traces the Settings Sync action through UnifiedSyncFactory.directEngine to the Direct pairing-create endpoint, asserts the Direct transport request, and verifies the server-returned code and expiry reach the local Direct settings/storage/UI boundary. It does not claim a client consumes or completes pairing with the code; execution remains NOT_RUN."
+    }
+  ]
+}

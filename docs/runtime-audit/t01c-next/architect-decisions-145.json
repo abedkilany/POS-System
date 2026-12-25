@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-005.permissions",
+      "manager": "M03",
+      "manager_head": "87fb501a271568b86b2d406d6503eaf9acff0eb7",
+      "witness_revision": "87fb501a271568b86b2d406d6503eaf9acff0eb7",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_report_permissions_test.dart",
+      "line": 12,
+      "end_line": 73,
+      "selector": "M03 assistant denies a configured question to an actor without report access",
+      "reason": "Configures the provider and consent so the real assistant send action reaches the report-access gate, then submits as an actor with no business report permissions. It asserts the localized denial, no navigation away, and zero durable assistant conversations. This covers the restricted actor report-access boundary; execution remains NOT_RUN."
+    }
+  ]
+}

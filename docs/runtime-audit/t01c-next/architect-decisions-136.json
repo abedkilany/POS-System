@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-026.permissions",
+      "manager": "M03",
+      "manager_head": "332c06f56db89bd1ede3d65cc28b2503b3e06af1",
+      "witness_revision": "332c06f56db89bd1ede3d65cc28b2503b3e06af1",
+      "test_path": "test/runtime_audit_t01c_m03_w1_device_delete_permission_test.dart",
+      "line": 15,
+      "end_line": 79,
+      "selector": "sync viewer cannot permanently delete a host registry device without sync-manage permission",
+      "reason": "Drives the real Settings > Sync > Monitoring permanent-delete action as a settings.view/sync.view actor without sync.manage, against a seeded host registry device and pending-wipe state. It observes the permission exception before confirmation and independently verifies the persisted registry and pending-wipe set are unchanged. This covers only the restricted actor permission boundary; execution remains NOT_RUN."
+    }
+  ]
+}

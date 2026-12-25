@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-022.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "witness_revision": "6c07dfb6dba5c19fb94764ef33310bed57d870e4",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "line": 20,
+      "end_line": 119,
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "Drives the Settings Sync Direct pairing-code action through a deterministic mock entitlement and pairing-create HTTP response. It checks the POST method and Direct transport payload, then independently reads persisted Direct settings, pairing code, expiry, and visible result. This covers the local durable write and returned artifact, not downstream client consumption; execution remains NOT_RUN."
+    }
+  ]
+}

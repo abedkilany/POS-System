@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-042.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "005be86f7160212a9c4a24de16ac858b7fa5b5d4",
+      "witness_revision": "005be86f7160212a9c4a24de16ac858b7fa5b5d4",
+      "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_permissions_test.dart",
+      "line": 12,
+      "end_line": 64,
+      "selector": "M03 connected Drive settings omit folder-link copy when folder ID is blank",
+      "reason": "Drives the authorized backup settings route with a connected account and a blank folder ID. It asserts the copy-link action is absent and the persisted folder ID remains blank. This covers the empty-folder boundary without issuing a Drive request; execution remains NOT_RUN."
+    }
+  ]
+}

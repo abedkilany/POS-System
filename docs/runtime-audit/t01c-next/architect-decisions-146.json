@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-029.permissions",
+      "manager": "M03",
+      "manager_head": "dc69244e7ca1e5fca6cc50425fc6ad9a9047fb01",
+      "witness_revision": "dc69244e7ca1e5fca6cc50425fc6ad9a9047fb01",
+      "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_permissions_test.dart",
+      "line": 12,
+      "end_line": 76,
+      "selector": "M03 actor without backup grants cannot open automatic Drive backup settings",
+      "reason": "Seeds a complete automatic Drive backup settings snapshot, mounts SettingsPage as an actor without backup.export/backup.restore/backup.manage, and asserts the backup route and save control are absent. It then compares every persisted backup setting before/after. This covers route-level restricted access without external Drive activity; execution remains NOT_RUN."
+    }
+  ]
+}
