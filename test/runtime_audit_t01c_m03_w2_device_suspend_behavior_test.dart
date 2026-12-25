@@ -339,4 +339,29 @@ void main() {
     );
     expect(find.text(tr.text('sync_device_permanently_deleted')), findsOneWidget);
   });
+
+  test('M03 wipe-pending token write failure leaves split durable state',
+      () async {
+    final fixture = await M03Fixture.open();
+    const clientId = 'm03-w2-delete-failure-client';
+    const clientToken = 'm03-w2-delete-failure-token';
+    await fixture.database.customStatement('''
+      CREATE TRIGGER m03_fail_wipe_token_insert
+      BEFORE INSERT ON settings
+      WHEN NEW.key = 'sync_monitoring_wipe_pending_device_tokens_v1'
+      BEGIN
+        SELECT RAISE(ABORT, 'injected wipe token settings failure');
+      END
+    ''');
+
+    await expectLater(
+      SyncDeviceAccessStore.markWipePending(
+        clientId,
+        deviceToken: clientToken,
+      ),
+      throwsA(anything),
+    );
+    expect(SyncDeviceAccessStore.wipePendingDeviceIds(), contains(clientId));
+    expect(SyncDeviceAccessStore.wipePendingDeviceTokens(), isNot(contains(clientId)));
+  });
 }

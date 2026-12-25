@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-025-delete-failure-state-01",
+  "worker": "M03-W2",
+  "scope": "Failure injection during durable wipe-pending token persistence.",
+  "bundle_size": 1,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SYS-025.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "M03 wipe-pending token write failure leaves split durable state",
+        "line": 343
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L234-L272; lib/core/sync_unified/sync_device_state.dart#L819-L832",
+      "verification_logic": "Injects a SQLite failure at the wipe-pending token write after the ID-set write, observes the thrown operation, then independently reads the durable pending-ID set and token map to record the partial state for architect/owner review.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
