@@ -44,6 +44,26 @@ void main() {
         durableOpenIds.map((row) => row.read<String>('id')).toSet(),
         results.map((session) => session.id).toSet(),
       );
+      final durableSessions = await SqliteMigrationManager.database!.customSelect(
+        '''SELECT id, notes, status FROM inventory_counts
+           WHERE id IN (?, ?) ORDER BY notes''',
+        variables: <Variable<Object>>[
+          Variable<String>(results[0].id),
+          Variable<String>(results[1].id),
+        ],
+      ).get();
+      expect(durableSessions, hasLength(2));
+      expect(
+        durableSessions.map((row) => row.read<String>('notes')).toList(),
+        <String>[
+          'first overlapping count create',
+          'second overlapping count create',
+        ],
+      );
+      expect(
+        durableSessions.every((row) => row.read<String>('status') == 'open'),
+        isTrue,
+      );
     },
   );
 }
