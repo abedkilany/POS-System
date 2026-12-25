@@ -105,3 +105,5 @@ The existing `test/runtime_audit_t01c_m03_w1_lan_host_revocation_behavior_test.d
 ## SYS-010.restart candidate (NOT_RUN)
 
 Added a separate selector, `M03 SQL result export remains readable after a fresh app store reopen`, in `test/runtime_audit_t01c_m03_database_test.dart`. It runs the SQL result export to a chosen JSON artifact from a file-backed fixture, disposes the DatabasePage and first AppStore/database, reopens the same SQLite file through a fresh M03Fixture/AppStore, then independently reads the artifact and source table. It checks exact exported row values and the reopened table rows. Candidate only; central status unchanged and execution remains `NOT_RUN`.
+
+The count paragraph near the top is historical for its stated earlier checkpoint. After that paragraph, the architect accepted `SYS-005.permissions`, `SYS-013.permissions`, and `SYS-026.permissions`; use the architect's current ledger for all current totals.
