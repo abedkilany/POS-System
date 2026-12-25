@@ -54,6 +54,12 @@
     "reason": "Drives runtime store reload and observes the sync subsystem restore a host/pending queue row from the persisted unsynced change. The witness checks the same change ID in the outbox and queue in memory and SQLite, with no sequence change. Architect accepted the scoped runtime-reload to sync-queue boundary; execution remains NOT_RUN."
   },
   {
+    "requirement_id": "AUX-047.restart",
+    "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_restart_test.dart",
+    "selector": "M03 assistant history rename survives a fresh database reopen",
+    "reason": "Creates a saved conversation in a file-backed fixture, drives the actual AssistantChatPage history rename dialog, closes the original fixture cleanly, and reopens the same SQLite file with a fresh fixture. It checks the renamed title and two saved turns through a new history-store instance. No provider request is made; execution remains NOT_RUN."
+  },
+  {
     "requirement_id": "AUX-042.calculation",
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action reports a known invalid stored record",
