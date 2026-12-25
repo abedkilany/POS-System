@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/permission_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
-import 'package:ventio/core/services/permission_service.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sensitive_action.dart';
@@ -183,6 +183,84 @@ void main() {
         isFalse,
       );
       expect(durableRole.permissions, <String>{AppPermission.inventoryView});
+    },
+  );
+
+  test(
+    'AUD-T01C-M02-W3-SEC-005-P-01 user edit without manage permission has no effects',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      const target = AppUser(
+        id: 'm02-w3-user-edit-denied',
+        fullName: 'M02 User Before',
+        username: 'm02-w3-user-edit-denied',
+        passwordHash: '',
+        roleId: 'admin',
+      );
+      await store.security.addOrUpdateUser(target, password: 'StaffPass123');
+      final db = SqliteMigrationManager.database!;
+      final beforeSync = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM pending_sync_changes "
+        "WHERE entity_type = 'user' AND entity_id = ?",
+        variables: <Variable<Object>>[Variable<String>(target.id)],
+      ).getSingle();
+      final beforeSyncCount = beforeSync.read<int>('n');
+
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      const readerRole = UserRole(
+        id: 'm02-w3-user-edit-reader-role',
+        name: 'M02 User Edit Reader',
+        permissions: <String>{AppPermission.usersView},
+      );
+      await store.security.addOrUpdateRole(readerRole);
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w3-user-edit-reader',
+          fullName: 'M02 User Reader',
+          username: 'm02-w3-user-edit-reader',
+          passwordHash: '',
+          roleId: 'm02-w3-user-edit-reader-role',
+        ),
+        currentRole: 'M02 User Reader',
+        permissions: const <String>{AppPermission.usersView},
+        rememberLogin: false,
+      );
+      expect(store.security.hasPermission(AppPermission.usersManage), isFalse);
+      await expectLater(
+        store.security.addOrUpdateUser(
+          target.copyWith(fullName: 'M02 Unauthorized Change'),
+        ),
+        throwsA(isA<StateError>()),
+      );
+
+      expect(
+        store.security.users
+            .singleWhere((user) => user.id == target.id)
+            .fullName,
+        target.fullName,
+      );
+      final persisted = (await BusinessSqliteStore.readUsers(db))
+          .singleWhere((user) => user.id == target.id);
+      expect(persisted.fullName, target.fullName);
+      final afterSync = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM pending_sync_changes "
+        "WHERE entity_type = 'user' AND entity_id = ?",
+        variables: <Variable<Object>>[Variable<String>(target.id)],
+      ).getSingle();
+      expect(afterSync.read<int>('n'), beforeSyncCount);
     },
   );
 }
