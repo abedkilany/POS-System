@@ -15,7 +15,7 @@ void _registerCashPhase6TestsPart1() {
       amount: 20,
       idempotencyKey: 'p6-deposit',
     );
-    await operations.withdrawal(
+    final withdrawal = await operations.withdrawal(
       cashLocationId: 'drawer-p6',
       cashDrawerSessionId: 'shift-p6',
       counterpartAccountId: 'acc_owner_capital',
@@ -25,6 +25,12 @@ void _registerCashPhase6TestsPart1() {
 
     expect(await AccountingService.calculateCashDrawerExpectedCash('shift-p6'),
         115);
+    final withdrawalLedger = await db.customSelect(
+      'SELECT direction, amount FROM cash_ledger_transactions WHERE reference_id = ?',
+      variables: <Variable<Object>>[Variable<String>(withdrawal.id)],
+    ).getSingle();
+    expect(withdrawalLedger.read<String>('direction'), 'out');
+    expect(withdrawalLedger.read<double>('amount'), 5);
   });
 
   test('shortage close writes immutable ledger, journal and reconciles balance',

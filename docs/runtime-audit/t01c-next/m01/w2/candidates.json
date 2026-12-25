@@ -418,5 +418,26 @@
     "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
     "selector": "purchase dialog adds edits and removes draft lines",
     "reason": "The witness removes the USD 12 draft line and observes USD 4 remaining, then re-adds the same product with the original quantity 2 and unit cost 6 and asserts both lines and the original USD 16 total are restored. It removes that restored line again and confirms the USD 4 remaining state before removing the final line. This directly checks reversible draft-line removal and restoration of the prior values; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-004.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_01.dart",
+    "selector": "expected cash is opening balance plus current-session Cash Ledger only",
+    "reason": "The test performs a successful USD 5 cash withdrawal after a USD 20 deposit and asserts the drawer's expected cash is USD 115 from the USD 100 opening balance. It also queries the withdrawal's cash ledger row and asserts direction=out and amount=USD 5. This is the normal withdrawal path; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-004.calculation",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_01.dart",
+    "selector": "expected cash is opening balance plus current-session Cash Ledger only",
+    "reason": "From the fixture's USD 100 opening balance, USD 20 deposit, and USD 5 withdrawal, the witness asserts expected drawer cash is USD 115; it separately asserts the withdrawal's outflow amount is USD 5. The expected value follows the session cash equation exactly; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-004.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_01.dart",
+    "selector": "expected cash is opening balance plus current-session Cash Ledger only",
+    "reason": "The test captures the successful withdrawal result identity and directly queries SQLite cash_ledger_transactions by reference_id, asserting the persisted direction is out and amount is USD 5. This is an independent physical read of the withdrawal write; execution remains NOT_RUN."
   }
 ]
