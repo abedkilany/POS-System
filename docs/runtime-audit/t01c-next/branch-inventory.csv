@@ -28,7 +28,7 @@ audit/t01c/m03/w21,6f4f9b3535ea04b7b0e79d8bc794dac8bc61ee75,original-T01c,origin
 audit/t01c/m03/w22,f6f20c023cd8758afff9414361019055f18b729c,original-T01c,original worker,frozen legacy checkpoint; session ended
 audit/t01c/m03/w23,e9e31f637269eea4b04c181827812cebc61d0a51,original-T01c,original worker,frozen legacy checkpoint; session ended
 audit/t01c/m03/w24,278c1817e2d00c033791f2012d8916238db357e2,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/next/architect-delivery,a8c16517a63aedcc860d93c3fdfc43c357f6eaf6,current-next,architect,architect active; checkpoint and lane refs recorded in this inventory
+audit/t01c/next/architect-delivery,See HANDOVER.md temporary pause exact resume ref,current-next,architect,architect paused; all workers stopped; temporary checkpoint published
 audit/t01c/next/m01/integration,beb5efd7140c6a46b83bfaec94a0fac63dced8f7,current-next,manager integration,published checkpoint; manager session ended
 audit/t01c/next/m01/w1,6f20a2fbb0eab8237244361781764288b17c135a,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
 audit/t01c/next/m01/w2,805b864d4057062f53cc6018be88fdda0388561f,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
