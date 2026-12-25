@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.failure_atomicity",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/sync_unified/unified_sync_orchestration.dart:19-126"
+  ],
+  "review": "The LoginGate catches thrown sync errors and presents them to the user. The shared orchestration awaits push before pull; a failed pull returns a result retaining the successful pushed count, and eligible pull failures can enter snapshot repair. There is no transaction or compensating operation in this orchestration function that reverses a completed push if pull/repair fails.",
+  "technical_limit": "This maps a multi-stage remote/local failure boundary but does not show a controlled stage failure, exact push/pull/repair postimage, durable queue/cursor state, or the receiving Host result. The UI error handling alone proves no recovery. An injected transport/interleaving seam and owner-approved expected outcome are needed before classifying the split as acceptable or recoverable.",
+  "recommendation": "Retain MISSING / NOT_RUN pending stage-specific failure evidence and a defined reconciliation or compensation result across the already-completed push and subsequent failed stage."
+}
