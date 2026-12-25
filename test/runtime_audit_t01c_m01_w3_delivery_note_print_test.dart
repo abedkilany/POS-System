@@ -24,6 +24,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 class _DeliveryPrintObserver extends PrintingPlatform {
   int calls = 0;
   final outputs = <Uint8List>[];
+  Completer<void>? barrier;
 
   @override
   Future<bool> layoutPdf(
@@ -38,6 +39,8 @@ class _DeliveryPrintObserver extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     calls += 1;
+    final held = barrier;
+    if (held != null) await held.future;
     outputs.add(await onLayout(format));
     return true;
   }
@@ -67,6 +70,7 @@ void main() {
   // AUD-T01C-M01-W3-DLV004-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-DLV004-CROSS_MODULE
   // AUD-T01C-M01-W3-DLV004-RETRY_IDEMPOTENCY
+  // AUD-T01C-M01-W3-DLV004-CONCURRENCY
   testWidgets(
     'AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note',
     (tester) async {
@@ -193,6 +197,16 @@ void main() {
       // A repeated print intent launches a second external output.
       expect(observer.calls, 2);
       expect(observer.outputs, hasLength(2));
+
+      observer.barrier = Completer<void>();
+      await tester.tap(printButton);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(printButton);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(observer.calls, 4);
+      observer.barrier!.complete();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.outputs, hasLength(4));
 
       final persisted = await tester.runAsync(() async =>
           SqliteMigrationManager.database!.customSelect(
