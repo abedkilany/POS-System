@@ -1,0 +1,27 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "50a2297",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "AUX-014.calculation",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_backup_verification_calculation_test.dart",
+    "selector": "M03 backup verification reports the file-derived version and time",
+    "test_line": 13,
+    "assertions": [
+      44,
+      56,
+      60,
+      61,
+      62,
+      63
+    ],
+    "source_reference": "lib/features/maintenance/disaster_recovery_service_io.dart#L118-L148; lib/features/maintenance/disaster_recovery_service_io.dart#L225-L244; lib/data/app_store_backup.dart#L215-L247",
+    "rationale": "From a fixture-created checkpoint, the test independently decodes the local archive and derives its BackupSummary. `verifyLatestBackup()` must return the exact file path, parsed version and generated timestamp, with one fixture product in the expected summary. This is a derived-value witness; unlike the existing broad W24 test it checks equality to the serialized input summary rather than only that a version is positive.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": []
+}
