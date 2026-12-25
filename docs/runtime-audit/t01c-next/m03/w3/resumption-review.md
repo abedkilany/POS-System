@@ -113,7 +113,7 @@ Architect accepted `SYS-023.normal` and `SYS-023.physical_reads_writes` at the c
 
 `AUX-057.invalid_boundary` was accepted by Architect at `a15619e`. The witness in `test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart` seeds malformed LAN settings for a local-only Client and mounts the actual `HostConnectionIndicator`. Static source review confirms `LanSyncSettings.load` falls back on malformed JSON (`lan_sync_service_io.dart#L390-L411`), and `_readLanStatus` presents disabled status because the Client identity is not configured for LAN (`app_split_03.dart#L190-L224`). Since the fixture transport is local-only, the indicator does not call LAN or Direct status services. The test checks the Client role, exact LAN-disabled menu row, and unchanged malformed setting. Execution remains `NOT_RUN`.
 
-`AUX-057.physical_reads_writes` uses the same narrow witness: the indicator reads the raw LAN configuration via `LanSyncSettings.load`, and the test independently queries `LocalDatabaseService.getString` afterward to check the exact persisted value was left unchanged. No network or transport state is claimed.
+`AUX-057.physical_reads_writes` uses the same narrow witness: the indicator reads the LAN configuration via `LanSyncSettings.load`, and the test independently queries `fixture.database` directly for the exact `local_key_values` row afterward. This avoids relying on the LocalDatabaseService in-memory mirror for the physical-state assertion. No network or transport state is claimed.
 
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
