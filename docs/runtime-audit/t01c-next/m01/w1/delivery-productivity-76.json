@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "96f247d1bb3ec1a1fc2d6868a1b6c2259f6f7b06",
+  "scope": "One current-ledger-filtered SUP-006 supplier statement concurrency witness",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-006.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+        "selector": "supplier statement action prints the selected supplier ledger as a PDF",
+        "line": 183
+      },
+      "source_reference": "lib/features/suppliers/suppliers_page.dart; lib/features/accounts/account_statement_actions.dart:26-51; lib/core/services/account_statement_pdf_service.dart:52-80",
+      "verification_logic": "Capture the supplier ledger rows, then dispatch two account-statement PDF prints concurrently through the statement service using the same selected supplier snapshot. Assert both platform layouts complete and the persisted supplier account-transaction snapshot is unchanged.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

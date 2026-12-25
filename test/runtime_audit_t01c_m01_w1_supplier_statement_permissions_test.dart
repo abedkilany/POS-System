@@ -10,6 +10,7 @@ import 'package:printing/src/callback.dart';
 import 'package:printing/src/interface.dart';
 import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
+import 'package:ventio/core/services/account_statement_pdf_service.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
@@ -28,6 +29,7 @@ class _StatementPrintObserver extends PrintingPlatform {
   PdfPageFormat? format;
   final output = Completer<Uint8List>();
   final secondOutput = Completer<Uint8List>();
+  final fourthOutput = Completer<Uint8List>();
 
   @override
   Future<bool> layoutPdf(
@@ -48,6 +50,7 @@ class _StatementPrintObserver extends PrintingPlatform {
     final bytes = await onLayout(format);
     if (!output.isCompleted) output.complete(bytes);
     if (calls == 2 && !secondOutput.isCompleted) secondOutput.complete(bytes);
+    if (calls == 4 && !fourthOutput.isCompleted) fourthOutput.complete(bytes);
     return true;
   }
 
@@ -278,6 +281,52 @@ void main() {
       expect(observer.calls, 2);
       expect(observer.name, 'account-statement-M01 W1 statement ledger supplier');
       expect(String.fromCharCodes(retriedBytes!), startsWith('%PDF-'));
+
+      final statementTransactions =
+          setup.store.accounting.transactionsForAccount(
+        'supplier',
+        setup.supplierId,
+      );
+      final ledgerSnapshotBeforeConcurrentPrint =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT id, reference_id, debit, credit FROM account_transactions '
+        "WHERE account_type = 'supplier' AND account_id = ? "
+        'ORDER BY rowid',
+        variables: <Variable<Object>>[Variable<String>(setup.supplierId)],
+      ).get();
+      await tester.runAsync(() async {
+        await Future.wait(<Future<void>>[
+          AccountStatementPdfService.printAccountStatement(
+            accountType: 'supplier',
+            accountName: 'M01 W1 statement ledger supplier',
+            transactions: statementTransactions,
+            from: DateTime.utc(2000),
+            to: DateTime.utc(2100),
+            profile: setup.store.runtime.profile,
+          ),
+          AccountStatementPdfService.printAccountStatement(
+            accountType: 'supplier',
+            accountName: 'M01 W1 statement ledger supplier',
+            transactions: statementTransactions,
+            from: DateTime.utc(2000),
+            to: DateTime.utc(2100),
+            profile: setup.store.runtime.profile,
+          ),
+        ]);
+        await observer.fourthOutput.future.timeout(const Duration(seconds: 10));
+      });
+      expect(observer.calls, 4);
+      final ledgerSnapshotAfterConcurrentPrint =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT id, reference_id, debit, credit FROM account_transactions '
+        "WHERE account_type = 'supplier' AND account_id = ? "
+        'ORDER BY rowid',
+        variables: <Variable<Object>>[Variable<String>(setup.supplierId)],
+      ).get();
+      expect(
+        ledgerSnapshotAfterConcurrentPrint.map((row) => row.data),
+        ledgerSnapshotBeforeConcurrentPrint.map((row) => row.data),
+      );
     },
   );
 }
