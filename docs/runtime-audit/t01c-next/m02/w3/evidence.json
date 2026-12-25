@@ -1871,6 +1871,19 @@
         "lib/data/app_store_access_auth.dart:268-295",
         "test/runtime_audit_t01c_m02_w1_initial_admin_replay_test.dart:7-50"
       ]
+    },
+    {
+      "requirement_id": "SEC-005.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent static review confirms the candidate repeats the same saved user edit object twice, verifies one SQLite user row with the requested final fields, and finds two durable update events with matching user payload fields and distinct clientMutationIds. The owner creates a fresh SyncChange for each call; the caller supplies no replay ID. This demonstrates duplicate local events for the repeated mutation but does not establish the approved replay response or remote application/deduplication behavior. Retain MISSING / NOT_RUN; no idempotency acceptance.",
+      "source_references": [
+        "lib/data/app_store_identity_users_credentials_persistence.dart:62-165",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-155",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart:86-145",
+        "test/runtime_audit_t01c_m02_w2_user_edit_retry_test.dart:15-75",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-153.md"
+      ]
     }
   ],
   "candidates": [
