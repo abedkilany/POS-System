@@ -212,8 +212,16 @@ void main() {
       final inMemory = store.commerce.purchases.singleWhere(
         (purchase) => purchase.id == draft.id,
       );
+      expect(inMemory.isDraft, isTrue);
       expect(inMemory.version, draft.version);
+      expect(inMemory.supplierId, draft.supplierId);
+      expect(inMemory.paymentStatus, draft.paymentStatus);
+      expect(inMemory.paymentMethod, draft.paymentMethod);
+      expect(inMemory.paidAmount, draft.paidAmount);
+      expect(inMemory.subtotal, draft.subtotal);
+      expect(inMemory.syncStatus, draft.syncStatus);
       expect(inMemory.items, hasLength(1));
+      expect(inMemory.items.single.productId, productId);
       expect(inMemory.items.single.quantity, 2);
       expect(inMemory.items.single.unitCost, 4);
     },
