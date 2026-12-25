@@ -26,6 +26,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 class _CashReceiptPrintObserver extends PrintingPlatform {
   int calls = 0;
   final outputs = <Uint8List>[];
+  Completer<void>? barrier;
 
   @override
   Future<bool> layoutPdf(
@@ -40,6 +41,8 @@ class _CashReceiptPrintObserver extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     calls += 1;
+    final held = barrier;
+    if (held != null) await held.future;
     outputs.add(await onLayout(format));
     return true;
   }
@@ -99,6 +102,8 @@ void main() {
   // AUD-T01C-M01-W3-CSH012-PERMISSIONS
   // AUD-T01C-M01-W3-CSH012-CALCULATION
   // AUD-T01C-M01-W3-CSH012-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-CSH012-RETRY_IDEMPOTENCY
+  // AUD-T01C-M01-W3-CSH012-CONCURRENCY
   testWidgets(
     'customer ledger receipt prints the selected cash voucher without changing the persisted cash ledger',
     (tester) async {
@@ -214,6 +219,21 @@ void main() {
       expect(observer.outputs, hasLength(1));
       expect(String.fromCharCodes(observer.outputs.single), startsWith('%PDF-'));
       expect(observer.outputs.single.length, greaterThan(400));
+
+      await tester.tap(receiptButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 2);
+      expect(observer.outputs, hasLength(2));
+
+      observer.barrier = Completer<void>();
+      await tester.tap(receiptButton);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(receiptButton);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(observer.calls, 4);
+      observer.barrier!.complete();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.outputs, hasLength(4));
       expect(await tester.runAsync(
           () => _cashReceiptsForCustomer('m01-w3-csh012-customer')), 1);
       expect(tester.takeException(), isNull);
