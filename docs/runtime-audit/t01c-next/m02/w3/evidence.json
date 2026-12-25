@@ -531,6 +531,18 @@
         "lib/data/app_store_domains_inventory.dart:506-507",
         "test/runtime_audit_w12_traceability_test.dart:137-209"
       ]
+    },
+    {
+      "requirement_id": "INV-014.concurrency",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The case launches two resetInventoryCountLine calls for the same counted line with Future.wait and checks both complete. It independently reads the persisted count session and verifies the target line is uncounted, the session remains open, and the warehouse quantity is unchanged; after a fresh AppStore reopen, the reset state and stock quantity remain. This is the existing same-line overlap witness for this axis; execution is NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory.dart:113-149",
+        "test/runtime_audit_w12_counts_transfers_test.dart:226-347"
+      ]
     }
   ]
 }
