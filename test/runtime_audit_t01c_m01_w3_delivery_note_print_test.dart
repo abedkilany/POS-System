@@ -120,6 +120,46 @@ void main() {
       PrintingPlatform.instance = observer;
       addTearDown(() => PrintingPlatform.instance = previous);
 
+      await tester.runAsync(() async {
+        await store.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'm01-w3-dlv004-denied',
+            fullName: 'W3 Unprivileged User',
+            username: 'm01-w3-dlv004-denied',
+            roleId: 'm01-w3-dlv004-denied',
+            passwordHash: '',
+            extraPermissions: <String>{},
+          ),
+          currentRole: 'W3 Unprivileged User',
+          permissions: <String>{},
+          rememberLogin: false,
+        );
+      });
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(
+        find.text(AppLocalizations.of(
+          tester.element(find.byType(DeliveryNotesPage)),
+        ).text('no_access_current_role')),
+        findsOneWidget,
+      );
+      expect(observer.calls, 0);
+
+      await tester.runAsync(() async {
+        await store.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'm01-w3-dlv004-operator',
+            fullName: 'W3 Delivery Operator',
+            username: 'm01-w3-dlv004-operator',
+            roleId: 'm01-w3-dlv004-operator',
+            passwordHash: '',
+            extraPermissions: <String>{AppPermission.deliveryNotesManage},
+          ),
+          currentRole: 'W3 Delivery Operator',
+          permissions: <String>{AppPermission.deliveryNotesManage},
+          rememberLogin: false,
+        );
+      });
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final note = store.commerce.deliveryNotes.single;
@@ -130,6 +170,12 @@ void main() {
       final printButton = find.text('Print');
       expect(printButton, findsOneWidget);
 
+      final before = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT sale_id, status, deleted_at FROM delivery_notes WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(note.id)],
+          ).getSingle());
+
       await tester.tap(printButton);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(observer.calls, 1);
@@ -139,11 +185,10 @@ void main() {
 
       final persisted = await tester.runAsync(() async =>
           SqliteMigrationManager.database!.customSelect(
-            'SELECT sale_id, status FROM delivery_notes WHERE id = ?',
+            'SELECT sale_id, status, deleted_at FROM delivery_notes WHERE id = ?',
             variables: <Variable<Object>>[Variable<String>(note.id)],
           ).getSingle());
-      expect(persisted!.data['sale_id'], note.saleId);
-      expect(persisted.data['status'], note.status);
+      expect(persisted!.data, before!.data);
       expect(tester.takeException(), isNull);
     },
   );
