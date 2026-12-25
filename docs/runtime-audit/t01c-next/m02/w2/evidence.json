@@ -671,6 +671,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-001-FA-01 failed admin persistence leaves Host identity without an admin",
       "reason": "Rejects the first admin row insert after setup has durably changed the identity to Host, then checks there is no admin row and no active session. This is a split failure observation without compensation or an approved recovery contract; execution remains NOT_RUN and independent review is pending."
+    },
+    {
+      "requirement_id": "INV-009.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_expiry_adjust_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-INV-009-RI-01 replayed batch adjustment creates a second movement",
+      "reason": "Replays the same expiry-batch stock adjustment twice and directly checks two distinct movement/idempotency IDs, two matching sync events, and the resulting stock decrement of two units. This characterizes repeated side effects rather than a deduplicated retry; execution remains NOT_RUN and independent review is pending."
     }
   ]
 }
