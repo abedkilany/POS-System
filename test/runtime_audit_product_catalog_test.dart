@@ -606,8 +606,11 @@ void main() {
     );
 
     test(
-      'quick-grid addition persists twelve slots, skips duplicates, and truncates labels',
+      'AUD-T01C-M02-W3-PRD-001-X-01 product editor routes quick add to the sales grid store',
       () {
+        expect(source, contains('await widget.store.catalog.addOrUpdateProduct(result.product);'));
+        expect(source, contains('if (result.addToQuickProducts)'));
+        expect(source, contains('await _addProductToQuickProducts(result.product, tr);'));
         expect(source, contains("sale_quick_product_pages_v1"));
         expect(source, contains('List.generate(12'));
         expect(source, contains("slot['productId'] == product.id"));
