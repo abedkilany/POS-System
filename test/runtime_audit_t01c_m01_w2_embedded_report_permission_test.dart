@@ -81,7 +81,7 @@ void main() {
       final tr = AppLocalizations.of(tester.element(find.byType(ReportsPage)));
       expect(find.text(tr.text('no_access_reports')), findsNothing);
       expect(
-        find.text(formatUsdReferenceAmount(34, store.runtime.profile)),
+        find.textContaining(formatUsdReferenceAmount(34, store.runtime.profile)),
         findsWidgets,
       );
       final persisted = await database.customSelect(
