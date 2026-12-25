@@ -587,6 +587,15 @@ void main() {
     expect(find.text(product.name), findsWidgets);
     expect(find.textContaining('(1)'), findsOneWidget);
     expect(find.textContaining('Total: 5'), findsOneWidget);
+    // AUD-T01C-W12-INV031-NORMAL: adding the rendered product creates one
+    // visible draft line while leaving the durable transfer and source stock
+    // untouched until the user submits the transfer.
+    expect(await _matchingRows(
+      'warehouse_transfer_orders',
+      "deleted_at = ''",
+      const <Variable<Object>>[],
+    ), 0);
+    expect(await _warehouseQuantity(store, product.id, source.id), 5);
     await tester.enterText(find.byType(TextField).at(1), '2');
     await tester.pumpAndSettle();
     expect(find.textContaining('Total: 2'), findsOneWidget);
