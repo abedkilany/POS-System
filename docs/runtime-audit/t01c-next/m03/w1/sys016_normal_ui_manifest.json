@@ -1,0 +1,30 @@
+{
+  "bundle_id": "M03-W1-SYS-016-normal-ui-01",
+  "lane": "M03-W1",
+  "scope": "Behavioral SettingsPage witness for a successful LAN test connection through the indexed parent route.",
+  "summary": {
+    "pairs": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-016.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w1_test_connection_ui_test.dart",
+        "selector": "M03 SettingsPage LAN test connection reports host health",
+        "line": 13
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_dashboard.dart#L57-L67; lib/features/settings/settings_page_sync_configuration.dart#L186-L200; lib/features/settings/settings_page_sync_operations.dart#L241-L260; lib/core/sync_unified/lan_sync_transport_adapter.dart#L112-L135",
+      "verification_logic": "Mounts SettingsPage as a LAN client, invokes the visible Test connection control, serves a successful response from a local HTTP health endpoint, and asserts that the request reached /health and the UI reported connection_ok. This exercises the indexed parent route and observes a successful result without asserting unrelated state writes.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Candidate is unexecuted and requires independent static review. The server interaction and UI result are asserted, while runtime behavior remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
