@@ -1400,6 +1400,28 @@
         "lib/data/app_store_inventory_batch_reversal.dart:4-230",
         "test/runtime_audit_w11_stock_expiry_test.dart:485-625"
       ]
+    },
+    {
+      "requirement_id": "INV-010.cross_module",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test sets the batch to blocked, then drives sale creation for the associated product. It expects sale rejection and independently checks total stock remains 5 and no sale stock_movement was written. This is a direct inventory-batch-to-sales consumer witness for the blocked status. It does not establish broader accounting effects; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:286-310",
+        "test/runtime_audit_w11_stock_expiry_test.dart:456-481"
+      ]
+    },
+    {
+      "requirement_id": "INV-010.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The existing status test covers permission denial and an invalid status, but injects no failure during persistence. setExpiryBatchStatus awaits a SQLite transaction for setBatchStatusInTransaction and records the sync change only after that transaction returns; the test does not force the transaction to fail and compare durable status with the sync queue. The code structure alone cannot establish the failure outcome. Keep this axis open pending a deterministic transaction-stage failure trigger and independent status/sync assertions.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:286-310",
+        "test/runtime_audit_w11_stock_expiry_test.dart:388-510"
+      ]
     }
   ]
 }
