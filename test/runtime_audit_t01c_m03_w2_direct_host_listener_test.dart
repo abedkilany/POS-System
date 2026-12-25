@@ -23,9 +23,13 @@ void main() {
     final listenerConnected = Completer<void>();
     final listenerRestarted = Completer<void>();
     final signalingSockets = <WebSocket>[];
+    final requestPaths = <String>[];
+    final hostRoles = <String>[];
     var signalingConnections = 0;
     server.listen((request) async {
+      requestPaths.add(request.uri.path);
       if (request.uri.path == '/api/sync/ice-config') {
+        hostRoles.add(request.headers.value('X-Device-Role') ?? '');
         request.response.statusCode = HttpStatus.notFound;
         await request.response.close();
         return;
@@ -68,6 +72,13 @@ void main() {
     );
     expect(signalingConnections, 2);
     expect(fixture.store.runtime.identity.isHost, isTrue);
+    expect(requestPaths, <String>[
+      '/api/sync/ice-config',
+      '/api/sync/realtime',
+      '/api/sync/ice-config',
+      '/api/sync/realtime',
+    ]);
+    expect(hostRoles, <String>['host', 'host']);
 
     await tester.runAsync(adapter.stopHostIfSupported);
   });
