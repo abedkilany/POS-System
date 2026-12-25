@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "2ff508613b4eabed13438f5d6721676f954ee11a",
+  "scope": "Homogeneous draft-purchase edit: normal result, durable replacement rows, and update sync payload",
+  "bundle_summary": {
+    "keys": 3,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 3,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-002.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+        "selector": "editing a draft purchase persists replacement lines and update sync payload",
+        "line": 21
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-120",
+      "verification_logic": "The AppStore edit of a valid draft replaces the purchase line and returns the same purchase ID as a Draft with a new version, revised total of 21, and paid amount of 5.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-002.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+        "selector": "editing a draft purchase persists replacement lines and update sync payload",
+        "line": 21
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-120",
+      "verification_logic": "After editing, independent SQLite reads verify the exact purchases header fields and replacement purchase_items product, quantity, and unit cost for the same purchase ID.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-002.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+        "selector": "editing a draft purchase persists replacement lines and update sync payload",
+        "line": 21
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-120",
+      "verification_logic": "The test independently reads the persisted purchase sync_status and the purchase/update sync event, then checks the event payload has the updated purchase ID, incremented version, pending state, and replacement line quantity.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
