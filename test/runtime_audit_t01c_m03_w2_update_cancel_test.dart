@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/app_update_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -16,6 +18,18 @@ void main() {
     'M03 updater cancellation aborts a local installer download',
     (tester) async {
       final fixture = await m03OpenWidgetFixture(tester);
+      await fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm03-update-cancel-view-only',
+          fullName: 'M03 update cancel view-only actor',
+          username: 'm03-update-cancel-view-only',
+          passwordHash: '',
+          roleId: 'm03-update-cancel-view-only',
+        ),
+        currentRole: 'M03 update cancel view-only actor',
+        permissions: const <String>{AppPermission.settingsView},
+        rememberLogin: false,
+      );
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
       final downloadRequested = Completer<void>();
@@ -64,6 +78,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      expect(fixture.store.security.hasPermission(AppPermission.settingsView), isTrue);
+      expect(fixture.store.security.hasPermission(AppPermission.settingsManage), isFalse);
       await tester.tap(find.text(tr.text('about_ventio')).first);
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, tr.text('install_update')));
