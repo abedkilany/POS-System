@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W3",
+  "requirement": "PRD-021.cross_module",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_methods_02.dart:575-596",
+    "lib/features/products/products_page_methods_03.dart:145-146,264-275",
+    "lib/data/app_store_supplier_insights.dart:212-351",
+    "test/runtime_audit_product_catalog_test.dart:484-558"
+  ],
+  "review": "The product editor can hand back a supplierPriceSave callback, and _saveSupplierPriceDrafts routes active drafts to the commerce owner and omitted IDs to deleteSupplierProductPrice. The indexed candidate selector at test/runtime_audit_product_catalog_test.dart:535 is inside a test that directly calls store.commerce.addOrUpdateSupplierProductPrice; its assertions cover owner state/history, not the Product edit dialog or draft callback. The nearby UI flow in products_page_methods_02.dart awaits result.supplierPriceSave, but this candidate does not drive it.",
+  "technical_limit": "No evidence shows an edit-dialog removal gesture or submitted supplier drafts reaching commerce persistence. Therefore this source path plus a separate direct-owner test does not establish the indexed cross-module handoff from Product editor to supplier-price persistence. The normal supplier-price CRUD and deletion witnesses remain separate coverage.",
+  "recommendation": "Keep PARTIAL / NOT_RUN. A suitable witness must submit the Product editor's supplier-price draft/removal action, then independently inspect the supplier_product_prices row/tombstone and the receiving commerce projection."
+}
