@@ -281,3 +281,6 @@ W2 documented `SET-014.retry_idempotency`: repeating the same negative-stock pro
 
 
 W2 documented `SET-014.failure_atomicity`: the rejected profile save does not inspect durable sync events or pending queue rows, while `_saveDirty` schedules profile and sync writes separately with `Future.wait` and no encompassing transaction. The failed-save sync postimage is unverified; row remains MISSING/NOT_RUN. Latest local W2 head: `68bed14aa4a7151eb163143c7b3eee5c1af295a8`; counts unchanged.
+
+
+W2 documented `SET-015.failure_atomicity`: the saved candidate checks cached/durable profile divergence but not sync/outbox or accounting-policy postimages. The owner configures the accounting cash policy before profile persistence and schedules sync writes separately, so the failure postimage is incomplete; row remains MISSING/NOT_RUN. Latest local W2 head: `dc97e417eae16ddc2c249f0831860a48d5861aef`; counts unchanged.
