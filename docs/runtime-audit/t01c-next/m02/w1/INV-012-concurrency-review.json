@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "INV-012.concurrency",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory.dart:22-63",
+    "lib/data/app_store_core_loading.dart:494-505",
+    "test/runtime_audit_t01c_m02_w1_inventory_count_concurrent_create_test.dart:12-49"
+  ],
+  "source_observation": "createInventoryCountSession checks `_activeInventoryCountSession` before awaiting a per-product warehouse-stock read loop. It appends the session to `_inventoryCounts` only after that loop and has no reservation spanning the check and append. The exposed AppStore method therefore allows overlapping calls to pass the initial open-session check before either creates a session.",
+  "candidate_review": "The unexecuted candidate invokes two createInventoryCountSession calls in Future.wait and compares returned IDs, open in-memory session IDs, and durable open inventory_counts IDs. Its assertions directly observe the cardinality outcome at both memory and SQLite layers if the overlap is established by execution.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN pending execution and architect review of the observed interleaving. This exercises the owning AppStore API, not the UI submit route; no claim is made about user-interface serialization or a reserved single-open-session contract being satisfied.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
