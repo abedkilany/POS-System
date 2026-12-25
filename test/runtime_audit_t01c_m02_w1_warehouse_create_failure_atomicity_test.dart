@@ -82,6 +82,12 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(memoryWarehouse.id)],
       ).get();
       expect(durableEvents, isEmpty);
+      final durablePendingChanges = await database.customSelect(
+        '''SELECT event_id FROM pending_sync_changes
+           WHERE entity_type = 'warehouse' AND entity_id = ?''',
+        variables: <Variable<Object>>[Variable<String>(memoryWarehouse.id)],
+      ).get();
+      expect(durablePendingChanges, isEmpty);
     },
   );
 }
