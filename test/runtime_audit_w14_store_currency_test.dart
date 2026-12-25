@@ -459,7 +459,7 @@ void main() {
 
 
   test(
-    'AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads',
+    'AUD-T01C-W14-SET-002-S-01 AUD-T01C-W14-SET-003-S-01 AUD-T01C-W14-SET-004-S-01 AUD-T01C-W14-SET-005-S-01 AUD-T01C-W14-SET-008-S-01 AUD-T01C-W14-SET-022-S-01 store profile sync includes all settings payloads',
     () async {
       final store = await support.readyPhase5SqliteStore();
       await store.sync.ensureLoaded();
@@ -499,6 +499,22 @@ void main() {
       expect(change.payload['baseCurrency'], 'USD');
       expect(change.payload['defaultSaleInvoiceCurrency'], 'LBP');
       expect(change.payload['defaultSalePaymentCurrency'], 'USD');
+      final persistedEvent = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT operation, payload_json FROM sync_events
+        WHERE entity_type = 'store_profile' AND entity_id = 'store'
+        ORDER BY sequence DESC LIMIT 1
+        ''',
+      ).getSingle();
+      expect(persistedEvent.read<String>('operation'), 'update');
+      final persistedPayload = jsonDecode(
+        persistedEvent.read<String>('payload_json'),
+      ) as Map<String, dynamic>;
+      expect((persistedPayload['branches'] as List).single['code'], 'S-02');
+      expect(persistedPayload['legalName'], 'W14 Sync Legal');
+      expect(persistedPayload['logoFileName'], 'sync-logo.png');
+      expect(persistedPayload['logoDataBase64'], 'c3luYy1sb2dv');
+      expect(persistedPayload['defaultSaleInvoiceCurrency'], 'LBP');
     },
   );
 

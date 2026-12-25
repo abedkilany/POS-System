@@ -695,6 +695,19 @@
         "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
         "test/runtime_audit_w14_store_currency_test.dart:424-457"
       ]
+    },
+    {
+      "requirement_id": "SET-002.sync",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-S-01 store profile sync includes all settings payloads",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate saves a store profile and checks both the in-memory store_profile change and an independently queried durable sync_events row. It asserts the update operation and persisted branch code, legal name, logo filename/data, and default sale-invoice currency. This directly covers selected payload fields at the local durable queue boundary; no delivery acknowledgement or remote receiver behavior is claimed. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
+        "test/runtime_audit_w14_store_currency_test.dart:461-520"
+      ]
     }
   ]
 }
