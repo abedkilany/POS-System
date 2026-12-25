@@ -142,6 +142,31 @@ void main() {
         jsonDecode(events.single.read<String>('payload_json'))['deletedAt'],
         isNotNull,
       );
+      final accounting = await tester.runAsync(() async {
+        final db = SqliteMigrationManager.database!;
+        final rows = await db.customSelect(
+          'SELECT '
+          '(SELECT COUNT(*) FROM journal_entries '
+          ' WHERE reference_id = ? OR reversed_entry_id IN '
+          ' (SELECT id FROM journal_entries WHERE reference_id = ?)) '
+          ' AS journal_count, '
+          '(SELECT COUNT(*) FROM stock_movements WHERE reference_id = ?) '
+          ' AS movement_count, '
+          '(SELECT COUNT(*) FROM account_transactions WHERE reference_id = ?) '
+          ' AS account_count',
+          variables: <Variable<Object>>[
+            Variable<String>(expenseId),
+            Variable<String>(expenseId),
+            Variable<String>(expenseId),
+            Variable<String>(expenseId),
+          ],
+        ).getSingle();
+        return rows;
+      });
+      expect(accounting, isNotNull);
+      expect(accounting!.read<int>('journal_count'), 0);
+      expect(accounting.read<int>('movement_count'), 0);
+      expect(accounting.read<int>('account_count'), 0);
       expect(find.text('M01 W1 removable draft expense'), findsNothing);
       expect(store.commerce.expenses.any((expense) => expense.id == expenseId),
           isFalse);

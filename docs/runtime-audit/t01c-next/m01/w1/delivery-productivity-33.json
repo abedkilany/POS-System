@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "5bd7d0ab01b12d26828eef859ef2ddf63b9f21b3",
+  "scope": "One current-ledger-filtered EXP-003 reversal witness for deleting an unposted draft expense",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-003.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "deleting a draft expense soft-deletes and records one sync event",
+        "line": 83
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:481-528; lib/data/app_store_catalog_parties_expenses_expense_posting.dart:616-700",
+      "verification_logic": "Delete the unposted draft through its owning Expenses menu and confirm one durable soft-delete plus delete sync event. Independently assert there is no journal referencing the draft or linked reversal, no stock movement, and no account transaction for the deleted draft.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
