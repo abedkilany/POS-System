@@ -35,6 +35,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_normal_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-012-N-01 print setting from Settings persists and syncs",
       "reason": "Uses the Settings printer page and print-settings dialog to disable automatic sales-invoice printing, then checks the in-memory setting, independently stored profile JSON, and latest store-profile sync payload. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-015.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_setting_normal_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-015-N-01 Settings enables negative cash balance policy",
+      "reason": "Uses the General Settings page to enable the negative cash balance policy, then checks the in-memory profile, durable profile JSON, and latest store-profile sync payload. Candidate execution remains NOT_RUN."
     }
   ]
 }
