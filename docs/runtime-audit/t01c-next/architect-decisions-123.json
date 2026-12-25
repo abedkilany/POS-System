@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-015.sync",
+      "manager": "M03",
+      "manager_head": "9a88eaecf011e54df202dcfbf28f36292cf47572",
+      "witness_revision": "9a88eaecf011e54df202dcfbf28f36292cf47572",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_cross_module_test.dart",
+      "line": 18,
+      "end_line": 108,
+      "selector": "M03 Sync now applies a pulled Host customer to the client store",
+      "reason": "The witness exercises SettingsPage Sync now against a local LAN Host that returns one serialized customer-create event. It verifies the receiving commerce customer has the exact ID/name/phone and checks the client LAN last-applied sequence advances to 1, matching the one delivered event. This covers the sync result and the receiving application state. Execution remains NOT_RUN."
+    }
+  ]
+}

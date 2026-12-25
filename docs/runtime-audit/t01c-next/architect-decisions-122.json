@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-018.permissions",
+      "manager": "M01",
+      "manager_head": "e27a6f758c01dbcf215a8c73325ae19d35dd7da6",
+      "witness_revision": "e27a6f758c01dbcf215a8c73325ae19d35dd7da6",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_migration_permissions_test.dart",
+      "line": 49,
+      "end_line": 71,
+      "selector": "Cash Phase 7 migration button is gated by maintenance permission",
+      "reason": "The real MaintenancePage is mounted under a view-only actor; the witness verifies the migration button exists but has no callback, taps it, and confirms no confirmation dialog or action occurs. It then grants maintenanceManage and verifies the same action becomes enabled. The permission boundary is exact and the migration is not launched. Execution remains NOT_RUN."
+    }
+  ]
+}

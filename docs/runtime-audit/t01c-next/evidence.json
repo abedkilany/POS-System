@@ -46148,6 +46148,36 @@
       "line": 102,
       "end_line": 162,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "e27a6f758c01dbcf215a8c73325ae19d35dd7da6",
+      "requirement_id": "AUX-018.permissions",
+      "witness_ref": "e27a6f758c01dbcf215a8c73325ae19d35dd7da6",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_migration_permissions_test.dart",
+      "selector": "Cash Phase 7 migration button is gated by maintenance permission",
+      "reason": "The real MaintenancePage is mounted under a view-only actor; the witness verifies the migration button exists but has no callback, taps it, and confirms no confirmation dialog or action occurs. It then grants maintenanceManage and verifies the same action becomes enabled. The permission boundary is exact and the migration is not launched. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 49,
+      "end_line": 71,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "9a88eaecf011e54df202dcfbf28f36292cf47572",
+      "requirement_id": "SYS-015.sync",
+      "witness_ref": "9a88eaecf011e54df202dcfbf28f36292cf47572",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_cross_module_test.dart",
+      "selector": "M03 Sync now applies a pulled Host customer to the client store",
+      "reason": "The witness exercises SettingsPage Sync now against a local LAN Host that returns one serialized customer-create event. It verifies the receiving commerce customer has the exact ID/name/phone and checks the client LAN last-applied sequence advances to 1, matching the one delivered event. This covers the sync result and the receiving application state. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 108,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78410,6 +78440,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 102,
         "end_line": 162,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-018.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real MaintenancePage is mounted under a view-only actor; the witness verifies the migration button exists but has no callback, taps it, and confirms no confirmation dialog or action occurs. It then grants maintenanceManage and verifies the same action becomes enabled. The permission boundary is exact and the migration is not launched. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e27a6f758c01dbcf215a8c73325ae19d35dd7da6",
+        "requirement_id": "AUX-018.permissions",
+        "witness_ref": "e27a6f758c01dbcf215a8c73325ae19d35dd7da6",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_migration_permissions_test.dart",
+        "selector": "Cash Phase 7 migration button is gated by maintenance permission",
+        "reason": "The real MaintenancePage is mounted under a view-only actor; the witness verifies the migration button exists but has no callback, taps it, and confirms no confirmation dialog or action occurs. It then grants maintenanceManage and verifies the same action becomes enabled. The permission boundary is exact and the migration is not launched. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 49,
+        "end_line": 71,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-015.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness exercises SettingsPage Sync now against a local LAN Host that returns one serialized customer-create event. It verifies the receiving commerce customer has the exact ID/name/phone and checks the client LAN last-applied sequence advances to 1, matching the one delivered event. This covers the sync result and the receiving application state. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9a88eaecf011e54df202dcfbf28f36292cf47572",
+        "requirement_id": "SYS-015.sync",
+        "witness_ref": "9a88eaecf011e54df202dcfbf28f36292cf47572",
+        "test_path": "test/runtime_audit_t01c_m03_w2_sync_cross_module_test.dart",
+        "selector": "M03 Sync now applies a pulled Host customer to the client store",
+        "reason": "The witness exercises SettingsPage Sync now against a local LAN Host that returns one serialized customer-create event. It verifies the receiving commerce customer has the exact ID/name/phone and checks the client LAN last-applied sequence advances to 1, matching the one delivered event. This covers the sync result and the receiving application state. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 108,
         "execution": "NOT_RUN"
       }
     }
