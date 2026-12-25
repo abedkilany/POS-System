@@ -45578,6 +45578,21 @@
       "line": 356,
       "end_line": 449,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "5338e7c307d7f5684252e81723ce32f116240733",
+      "requirement_id": "EXP-006.failure_atomicity",
+      "witness_ref": "5338e7c307d7f5684252e81723ce32f116240733",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+      "reason": "A temporary SQLite trigger aborts the versioned repost journal insert during edit of an already posted credit expense and is removed in finally. Before/after snapshots of the expense row, journal/reversal family, and account transactions are compared; AppStore remains at the original Posted version and amount. The test then continues through a separate valid edit. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 356,
+      "end_line": 507,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -77204,6 +77219,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 356,
         "end_line": 449,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-006.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A temporary SQLite trigger aborts the versioned repost journal insert during edit of an already posted credit expense and is removed in finally. Before/after snapshots of the expense row, journal/reversal family, and account transactions are compared; AppStore remains at the original Posted version and amount. The test then continues through a separate valid edit. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "5338e7c307d7f5684252e81723ce32f116240733",
+        "requirement_id": "EXP-006.failure_atomicity",
+        "witness_ref": "5338e7c307d7f5684252e81723ce32f116240733",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+        "reason": "A temporary SQLite trigger aborts the versioned repost journal insert during edit of an already posted credit expense and is removed in finally. Before/after snapshots of the expense row, journal/reversal family, and account transactions are compared; AppStore remains at the original Posted version and amount. The test then continues through a separate valid edit. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 356,
+        "end_line": 507,
         "execution": "NOT_RUN"
       }
     }
