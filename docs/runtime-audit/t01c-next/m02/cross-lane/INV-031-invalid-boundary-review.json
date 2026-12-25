@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W2",
+  "requirement": "INV-031.invalid_boundary",
+  "current_status": "BLOCKED",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:144-148",
+    "lib/features/inventory/warehouse_transfer_page.dart:620-624",
+    "test/runtime_audit_w12_traceability_test.dart:462-660"
+  ],
+  "review_finding": "The normal UI row binds onPressed to _removeItem(index). _removeItem removes by the captured index and schedules a rebuild with setState. Before that rebuild, a second invocation of the same rendered callback can act on the stale index; with at least two cart rows, it can remove the next row, while a single-row cart can throw RangeError.",
+  "deterministic_test_seam": "A widget test can obtain the rendered IconButton callback and invoke it twice synchronously before pumping the scheduled rebuild, then inspect the cart's visible rows. This does not expose a public numerical-index API, but it is a concrete stale-rendered-row interaction seam.",
+  "contract_gap": "The expected outcome for repeated activation after the first removal is not established. Keep BLOCKED until the owner approves stale-callback semantics; the current blocker should cite this reachable duplicate activation instead of claiming no reachable stale-row interaction exists.",
+  "scope": "Audit note only; no W2-owned test or application code was changed."
+}
