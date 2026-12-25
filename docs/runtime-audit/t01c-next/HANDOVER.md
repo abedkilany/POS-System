@@ -330,3 +330,25 @@ Current counts are 2,089 accepted, 669 partial, 625 missing, 45 blocked, and 1,3
 رؤوس الفروع المنشورة للعمال وقت هذا التسليم: W1 `547159fddb0df2c9342da2414b0a41fa9d10ef7e`، W2 `0c8e6743caddf6b5230f0054f43e68cd31362093`، W3 `a1017d64d641e79805305cb3d76a121fc6255594`. إعداد جلسات العمل الحالية `gpt-6-luna`/`high`؛ لا تتوفر metadata لإثبات نموذج الجلسات السابقة. crosswalkات العمال الثلاثة مكتملة؛ W2 crosswalk يثبت لقطة HEAD المعماري 7f8d0d4، ثم أُغلقت محاور إضافية بقرارات 158–163.
 
 **نقطة الاستئناف:** فرع المعماري `audit/t01c/next/m01/architect-resume` عند HEAD المحلي الحالي؛ آخر HEAD يمكن قراءته عبر `git log -1`. أُلغيت محاولة دفع المعماري من جهة المستخدم ولم تُعاد المحاولة؛ رؤوس فروع العمال منشورة. راجع `requirements.csv` و`gaps.csv` و`BLOCKERS.md` ثم قرارات 158–163. التحقق المسموح به هو `verify_ledger.py` و`git diff --check` فقط؛ لا اختبارات/Analyzer/Build/التطبيق.
+
+## M01 active test production — 2026-12-25
+
+استؤنف التنفيذ من الرأس المنشور `c4df51b6a1d176e19158f3fcf198467c2a21c1e2`، بعد التحقق من رأس المعماري وفروع الاستئناف السابقة. شُغّل ثلاثة عمال مستقلين بإعداد `gpt-6-luna` / `high` على الملكيات M01-W1 وM01-W2 وM01-W3، مع فروع جديدة مبنية من checkpoint المعماري. يعمل كل عامل على دفعات جديدة متتابعة، والأولوية للمفقود ثم الجزئي.
+
+حتى هذه المراجعة، قبل المعماري أحد عشر شاهداً سلوكياً جديداً. تغطي `QUO-005.physical_reads_writes` بقراءة مستقلة لصفوف `sale_quotations` قبل/بعد تعديل مسودة، و`AUX-068.concurrency` بتداخل تحميل المبيعات والمشتريات والتحميل الثقيل والتحقق من اللقطات الدائمة، و`CUS-007.normal/invalid_boundary/physical_reads_writes/cross_module` لمسار كشف الحساب من SQLite عبر إسقاط الحسابات إلى الطباعة ونافذة التاريخ الفعلية، و`QUO-006.permissions` لمنع حذف سطر المسودة عند غياب صلاحية الإدارة، و`DLV-004.normal/permissions/physical_reads_writes` لطلب طباعة إشعار تسليم مع مقارنة صف SQLite قبل/بعد وفحص منع وصول الدور المقيّد، و`CUS-008.permissions` لبوابة طباعة أرصدة العملاء. لم تُعتمد ادعاءات محتوى PDF أو حساب كشف الحساب لأن الاختبارات لا تستخرج محتوى التقرير الفعلي.
+
+ملفات الاختبارات المقبولة/المعدّلة هي `test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart`، و`test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart`، و`test/runtime_audit_t01c_m01_w2_account_statement_date_bounds_test.dart`، و`test/runtime_audit_t01c_m01_w2_account_statement_print_test.dart`، و`test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart`، و`test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart`. كل ما قُبل يبقى `ACCEPTED_NOT_RUN`.
+
+| القياس | عند الاستئناف من c4df51b | بعد القبولين المراجَعين |
+| --- | ---: | ---: |
+| `ACCEPTED_NOT_RUN` | 2,175 | 2,186 |
+| `PARTIAL` | 607 | 606 |
+| `MISSING` | 601 | 591 |
+| `BLOCKED` | 45 | 45 |
+| الأزواج المفتوحة | 1,253 | 1,242 |
+| المتبقي ضمن M01 | 426 | 415 |
+| M01-W1 / W2 / W3 المفتوح | 39 / 193 / 193 | 38 / 187 / 189 |
+
+رؤوس العمال المنشورة المتحققة: W1 `97722286be9417f645c01b884223740748322386`، W2 `a5884fc147f3aa3fc2454a84d92184b445e2a32c`، W3 `b50efb161e573b36d7a4a69cbeab2a66a1c60cf3`. سلّم W2 مرشحين إضافيين لم يُعتمدا لأن إعادة فتح مسودة ليست إعادة تشغيل/إعادة طلب، ولأن شاهد الإجمالي لا يستخرج المبلغ الفعلي من PDF؛ تبقى المحاور غير المثبتة مفتوحة. عيّن المعماري لكل عامل الدفعات التالية فور وصول تسليماته.
+
+التحقق البنيوي أعاد احتساب 3,428 زوجاً إلزامياً و298 خانة تاريخية، وظلت كل حالات التنفيذ `NOT_RUN`. نجح `git diff --check`. لم تُشغّل Tests أو Analyzer أو Build أو التطبيق أو Actions، ولم يتغير أي ملف تطبيق. لا دمج إلى `main` أو الفرع المركزي. يبقى العمل جارياً.

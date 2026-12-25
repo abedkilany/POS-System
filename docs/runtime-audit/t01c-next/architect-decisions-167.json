@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "DLV-004.normal",
+      "manager": "M01",
+      "manager_head": "64f6cd254729018016caa65eeab3e493fffe0225",
+      "witness_revision": "64f6cd254729018016caa65eeab3e493fffe0225",
+      "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+      "line": 50,
+      "end_line": 194,
+      "selector": "AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note",
+      "reason": "The test creates a sale-linked delivery note, opens that note through DeliveryNotesPage, and observes one platform print layout callback producing a PDF artifact. It also independently reads the persisted note before and after dispatch. This establishes the indexed print action's normal dispatch path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "DLV-004.permissions",
+      "manager": "M01",
+      "manager_head": "64f6cd254729018016caa65eeab3e493fffe0225",
+      "witness_revision": "64f6cd254729018016caa65eeab3e493fffe0225",
+      "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+      "line": 123,
+      "end_line": 171,
+      "selector": "AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note",
+      "reason": "A session without delivery-note or sales permission is denied access to DeliveryNotesPage and the print observer records zero dispatches. A deliveryNotesManage actor can open the persisted note and invoke its print action. This covers the indexed print action's page access boundary. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "DLV-004.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "64f6cd254729018016caa65eeab3e493fffe0225",
+      "witness_revision": "64f6cd254729018016caa65eeab3e493fffe0225",
+      "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+      "line": 173,
+      "end_line": 191,
+      "selector": "AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note",
+      "reason": "The test directly reads the delivery_notes SQLite row immediately before and after the print action and compares sale_id, status, and deleted_at exactly, while separately observing one PDF dispatch. This establishes the persisted-state boundary of the indexed print operation. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CUS-008.permissions",
+      "manager": "M01",
+      "manager_head": "64f6cd254729018016caa65eeab3e493fffe0225",
+      "witness_revision": "e70669bc914d80e1fe18d9447b8394db9aa21a87",
+      "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+      "line": 111,
+      "end_line": 162,
+      "selector": "AUD-T01C-M01-W3-CUS008: ledger permission gates receivable report dispatch and prints a PDF from the customer ledger",
+      "reason": "A customersView-only actor has no unpaid-customer print action and causes zero print dispatches. After granting customersLedgerView, the action becomes available and one PDF dispatch is observed. This directly checks the indexed receivables print permission boundary. Execution remains NOT_RUN."
+    }
+  ]
+}

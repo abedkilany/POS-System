@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-007.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "d4947f40c96f88a9a94b29787d5591f3fc5eca55",
+      "witness_revision": "a2b3fd24c98e60765cc066a1a4c5e5edb215fceb",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_statement_date_bounds_test.dart",
+      "line": 6,
+      "end_line": 34,
+      "selector": "customer statement date picker rejects dates outside its supported interval",
+      "reason": "The test opens the production account-statement date-range picker helper and inspects its actual DateRangePickerDialog configuration: firstDate is 2000-01-01, lastDate is December 31 ten years ahead, and the initial interval is the current month start through today. This covers the indexed picker boundary contract. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "QUO-006.permissions",
+      "manager": "M01",
+      "manager_head": "d4947f40c96f88a9a94b29787d5591f3fc5eca55",
+      "witness_revision": "a2b3fd24c98e60765cc066a1a4c5e5edb215fceb",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+      "line": 82,
+      "end_line": 137,
+      "selector": "quotation draft add and remove actions are unavailable without management permission",
+      "reason": "A salesView-only actor can view the quotation page but cannot manage quotations. The test asserts the new-quotation controls have null callbacks, no dialog opens, and no remove-item action is present. This establishes denial of access to the indexed draft-line removal action at its parent permission boundary. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CUS-007.normal",
+      "manager": "M01",
+      "manager_head": "d4947f40c96f88a9a94b29787d5591f3fc5eca55",
+      "witness_revision": "d4947f40c96f88a9a94b29787d5591f3fc5eca55",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_statement_print_test.dart",
+      "line": 44,
+      "end_line": 92,
+      "selector": "customer account statement builds and dispatches a PDF for the requested period",
+      "reason": "The test calls the production AccountStatementPdfService.printAccountStatement with a fixture statement and observes the real PrintingPlatform layout callback. It asserts exactly one dispatch and a generated PDF artifact. It establishes the indexed normal print-dispatch path; statement amount and date-filter correctness are not claimed by this decision. Execution remains NOT_RUN."
+    }
+  ]
+}

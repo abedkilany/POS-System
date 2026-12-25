@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-007.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "4f308b6b7ed7d699f44b23ba70dcd6ab1a41bd12",
+      "witness_revision": "4f308b6b7ed7d699f44b23ba70dcd6ab1a41bd12",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_statement_print_test.dart",
+      "line": 72,
+      "end_line": 110,
+      "selector": "customer account statement builds and dispatches a PDF for the requested period",
+      "reason": "The test inserts two exact account_transactions rows in SQLite, refreshes the accounting store from SQLite, and asserts both persisted references are present in the account projection before passing those rows through the production statement print service. This directly verifies the statement operation's physical accounting read path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CUS-007.cross_module",
+      "manager": "M01",
+      "manager_head": "4f308b6b7ed7d699f44b23ba70dcd6ab1a41bd12",
+      "witness_revision": "4f308b6b7ed7d699f44b23ba70dcd6ab1a41bd12",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_statement_print_test.dart",
+      "line": 97,
+      "end_line": 128,
+      "selector": "customer account statement builds and dispatches a PDF for the requested period",
+      "reason": "The witness traces exact persisted customer account rows through the accounting projection into AccountStatementPdfService and observes one real PrintingPlatform PDF dispatch. This establishes the required persistence-to-accounting-to-print handoff; statement amount/date-filter correctness is not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}

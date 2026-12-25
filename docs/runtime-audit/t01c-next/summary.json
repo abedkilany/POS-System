@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 2175,
-    "PARTIAL": 607,
-    "MISSING": 601,
+    "ACCEPTED_NOT_RUN": 2186,
+    "PARTIAL": 606,
+    "MISSING": 591,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 63.4481,
-  "newly_accepted": 863,
+  "accepted_percent_after": 63.769,
+  "newly_accepted": 874,
   "reopened_or_unanchored": 11,
-  "net_change": 852,
-  "open_mandatory": 1253,
-  "open_historical_planning": 364,
+  "net_change": 863,
+  "open_mandatory": 1242,
+  "open_historical_planning": 363,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 442,
+    "M01": 453,
     "M02": 196,
     "M03": 158
   },
   "remaining_by_responsibility": {
-    "M01": 426,
+    "M01": 415,
     "M02": 363,
     "M03": 464
   },
@@ -618,8 +618,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 3,
-  "final_checkpoint": "continuation checkpoint pending publication",
-  "round_status": "T01c continuation in progress; no runtime execution authorized.",
+  "final_checkpoint": "M01 active test production; architect report records the current branch HEAD in HANDOVER.md",
+  "round_status": "M01 continuation in progress under gpt-6-luna/high workers; no runtime execution authorized.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",

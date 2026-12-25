@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-068.concurrency",
+      "manager": "M01",
+      "manager_head": "9b1204949fb0a6e9cf582425afdd987eb4b4cc3a",
+      "witness_revision": "9b1204949fb0a6e9cf582425afdd987eb4b4cc3a",
+      "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+      "line": 495,
+      "end_line": 607,
+      "selector": "overlapping sales and purchases loads persist one snapshot per document",
+      "reason": "The test clears persisted snapshots for one sale and one purchase, then overlaps Sales loading, Purchases loading, and heavy-data loading through a fresh AppStore. Independent SQLite reads assert each operation leaves the correct document identity/type, legacyBackfill marker, fixture-derived total, and exactly one durable document row. This directly checks the indexed concurrent load/backfill boundary. Execution remains NOT_RUN."
+    }
+  ]
+}

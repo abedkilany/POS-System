@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "QUO-005.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "d3d797e3bf65955953de4a3d437a2f318f020b87",
+      "witness_revision": "d3d797e3bf65955953de4a3d437a2f318f020b87",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+      "line": 33,
+      "end_line": 80,
+      "selector": "reselecting a quotation product increments quantity and total",
+      "reason": "The QuotationsPage draft flow independently reads sale_quotations row count from SQLite before and after adding the same product twice. It asserts the draft line and fixture-derived USD 10/20 totals while the durable quotation row count remains unchanged until Save, establishing the indexed draft operation's physical persistence boundary. Execution remains NOT_RUN."
+    }
+  ]
+}
