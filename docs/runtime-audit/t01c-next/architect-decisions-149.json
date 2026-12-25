@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-013.permissions",
+      "manager": "M02",
+      "manager_head": "d6f3c51788c79d65e2b809bc3244bf7b0e516283",
+      "witness_revision": "d6f3c51788c79d65e2b809bc3244bf7b0e516283",
+      "test_path": "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart",
+      "line": 70,
+      "end_line": 144,
+      "selector": "AUD-T01C-M02-W1-SEC-013-P-01 denied online registration does not provision a local owner",
+      "reason": "The LoginGate registration form submits to the mocked control plane, which rejects the request with 403. The UI test checks the normalized store request and confirms no local owner, account cache, or store-identity change is applied. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
