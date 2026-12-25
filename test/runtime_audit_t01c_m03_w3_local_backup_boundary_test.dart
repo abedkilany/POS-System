@@ -25,6 +25,7 @@ void main() {
         weeklyCount: 1,
         monthlyCount: 1,
       ));
+      final lastSuccessBefore = LocalAutoBackupService.lastSuccessAt();
       await tester.pumpWidget(m03App(SettingsPage(
         onLocaleChanged: (_) {},
         onThemeModeChanged: (_) {},
@@ -47,6 +48,7 @@ void main() {
       expect(find.textContaining('Local backup failed'), findsOneWidget);
       expect(blockedPath.readAsStringSync(), 'preserve this fixture file');
       expect(directory.listSync(), hasLength(1));
+      expect(LocalAutoBackupService.lastSuccessAt(), lastSuccessBefore);
     },
   );
 }

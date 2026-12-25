@@ -105,6 +105,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `AUX-013.retry_idempotency` remains open after reviewing `DisasterRecoveryService.createVerifiedCheckpoint` (`disaster_recovery_service_io.dart#L82-L117`) and `LocalAutoBackupService.createBackupNow` (`local_auto_backup_service_io.dart#L140-L205`). The service has a process-local running guard for concurrent requests, but a later replay after completion creates a new timestamp-based artifact, updates verification/checkpoint metadata, and appends another `recovery_checkpoint_created` audit row. No stable request identity or same-operation replay contract is present, so a second-call artifact count or final metadata assertion would not establish idempotency.
 
+`SYS-028.failure_atomicity` is a narrow candidate on the existing manual-backup destination-boundary test. It configures a regular file as the destination root; the first `Directory.create(recursive: true)` in `LocalAutoBackupService.createBackupNow` fails before backup bytes are generated or written (`local_auto_backup_service_io.dart#L160-L184`). The test checks the Settings failure feedback, unchanged blocker-file bytes, no created artifacts, and an unchanged durable last-success timestamp. It claims only this early destination-creation failure path, not failures after backup serialization or during artifact writes. Execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point

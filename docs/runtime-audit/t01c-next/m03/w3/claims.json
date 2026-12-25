@@ -6,6 +6,12 @@
     "reason": "Persists the fixture identity in a file-backed store, closes the original store through the fixture's orderly shutdown/dispose/database reset path, then reopens SQLite through a fresh fixture. It drives the Settings recovery-identity export through confirmation and an isolated save picker, checking reopened store and branch IDs, the exact recovery key in the exported recovery file, and one picker request. Static review only; execution remains NOT_RUN."
   },
   {
+    "requirement_id": "SYS-028.failure_atomicity",
+    "test_path": "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
+    "selector": "M03 Settings manual backup reports a file used as its destination folder",
+    "reason": "Exercises the manual Settings backup with a regular file where its destination directory must be. It checks the failure feedback, preserved blocker file, absence of created backup artifacts, and unchanged last-success metadata. Scope is this early destination-creation failure only; execution remains NOT_RUN."
+  },
+  {
     "requirement_id": "AUX-042.calculation",
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action reports a known invalid stored record",
