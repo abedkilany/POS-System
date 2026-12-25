@@ -363,6 +363,30 @@
       "source_references": [
         "lib/core/services/account_auth_service.dart:263-284"
       ]
+    },
+    {
+      "requirement_id": "AUX-015.reversal",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Repair overwrites inventory_batches.unit_cost and related product/product_cost rows, updates manufacturing movements/orders, and may post a batch revaluation journal. The journal is keyed by cost-repair-<batchId> and records valueDelta, but the service has no compensating operation or retained prior-value snapshot for restoring batch, product, product-cost, and manufacturing projections together. A journal reversal alone would not restore those projections; no approved reversal contract was found.",
+      "source_references": [
+        "lib/features/maintenance/product_cost_repair_service.dart:116-145",
+        "lib/features/maintenance/product_cost_repair_service.dart:375-405",
+        "lib/features/maintenance/product_cost_repair_service.dart:546-577"
+      ]
+    },
+    {
+      "requirement_id": "AUX-015.sync",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The repair mutates typed rows directly and marks product/batch/manufacturing movement/order rows pending. It does not enqueue SyncChange/SyncQueueItem records or define a repair event, payload identity, receiver state, or ACK. The generic snapshot exporter includes product and productCosts sections (and inventory data), but no operation-specific normative representation says how peers should reconcile the repair. Existing normal repair evidence stops at local cache and SQLite costs.",
+      "source_references": [
+        "lib/features/maintenance/product_cost_repair_service.dart:116-145",
+        "lib/features/maintenance/product_cost_repair_service.dart:375-405",
+        "lib/features/maintenance/product_cost_repair_service.dart:546-577",
+        "lib/data/app_store_backup_recovery.dart:451-503",
+        "test/runtime_audit_t01c_m02_w3_cost_repair_normal_test.dart:29-89"
+      ]
     }
   ]
 }
