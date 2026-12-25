@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-005.normal",
+      "manager": "M01",
+      "manager_head": "86eb8b477a95a78959c4fd53041bb6aba47ef4f9",
+      "witness_revision": "86eb8b477a95a78959c4fd53041bb6aba47ef4f9",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_bulk_post_test.dart",
+      "line": 13,
+      "end_line": 132,
+      "selector": "bulk expense post records both cash settlements and exact journal values",
+      "reason": "With a funded open drawer, the supported bulk-post service receives two draft expenses. The test verifies both reach Posted in memory and in SQLite, each with a linked posted journal and cash operation. This covers the normal bulk-post path. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-005.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "86eb8b477a95a78959c4fd53041bb6aba47ef4f9",
+      "witness_revision": "86eb8b477a95a78959c4fd53041bb6aba47ef4f9",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_bulk_post_test.dart",
+      "line": 13,
+      "end_line": 132,
+      "selector": "bulk expense post records both cash settlements and exact journal values",
+      "reason": "Independent SQLite reads check both expense status rows, each posted journal and ordered lines, cash operation identity/session fields, and final drawer balance. This traces the physical persistence effects of the batch. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-005.cross_module",
+      "manager": "M01",
+      "manager_head": "86eb8b477a95a78959c4fd53041bb6aba47ef4f9",
+      "witness_revision": "86eb8b477a95a78959c4fd53041bb6aba47ef4f9",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_bulk_post_test.dart",
+      "line": 13,
+      "end_line": 132,
+      "selector": "bulk expense post records both cash settlements and exact journal values",
+      "reason": "For each expense, the test resolves the office-expense and drawer cash accounts, verifies the exact debit/credit journal rows and matching cash operation for the same drawer and open session, then confirms the aggregate drawer balance falls from $100 to $80. This covers coordination across expense, accounting, cash operations, and the drawer. Execution remains NOT_RUN."
+    }
+  ]
+}
