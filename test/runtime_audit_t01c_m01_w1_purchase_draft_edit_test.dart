@@ -211,4 +211,94 @@ void main() {
       expect(inMemory.items.single.unitCost, 4);
     },
   );
+
+  test(
+    'zero-quantity draft replacement is rejected without writes',
+    () async {
+      const productId = 'm01-w1-purchase-draft-boundary-product';
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-DRAFT-BOUNDARY',
+          name: 'M01 W1 draft boundary product',
+          stock: 0,
+          price: 9,
+          cost: 4,
+        ),
+      );
+      final draft = await store.commerce.createPurchase(
+        supplierId: 'm01-w1-purchase-draft-boundary-supplier',
+        supplierName: 'M01 W1 draft boundary supplier',
+        receiveNow: false,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 draft boundary product',
+            quantity: 2,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final db = SqliteMigrationManager.database!;
+      final beforePurchase = await db.customSelect(
+        'SELECT status, version, payment_status, sync_status '
+        'FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).getSingle();
+      final beforeLines = await db.customSelect(
+        'SELECT product_id, quantity, unit_cost FROM purchase_items '
+        'WHERE purchase_id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).get();
+      final beforeEvents = await db.customSelect(
+        "SELECT COUNT(*) AS row_count FROM sync_events "
+        "WHERE entity_type = 'purchase' AND entity_id = ?",
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).getSingle();
+      await expectLater(
+        store.commerce.updatePurchaseDraft(
+          purchaseId: draft.id,
+          expectedVersion: draft.version,
+          supplierId: draft.supplierId,
+          supplierName: draft.supplierName,
+          items: const <PurchaseItem>[
+            PurchaseItem(
+              productId: productId,
+              productName: 'M01 W1 draft boundary product',
+              quantity: 0,
+              unitCost: 4,
+            ),
+          ],
+        ),
+        throwsArgumentError,
+      );
+      final afterPurchase = await db.customSelect(
+        'SELECT status, version, payment_status, sync_status '
+        'FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).getSingle();
+      final afterLines = await db.customSelect(
+        'SELECT product_id, quantity, unit_cost FROM purchase_items '
+        'WHERE purchase_id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).get();
+      final afterEvents = await db.customSelect(
+        "SELECT COUNT(*) AS row_count FROM sync_events "
+        "WHERE entity_type = 'purchase' AND entity_id = ?",
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).getSingle();
+      expect(afterPurchase.data, beforePurchase.data);
+      expect(afterLines, hasLength(1));
+      expect(afterLines.single.data, beforeLines.single.data);
+      expect(afterEvents.data, beforeEvents.data);
+      final inMemory = store.commerce.purchases.singleWhere(
+        (purchase) => purchase.id == draft.id,
+      );
+      expect(inMemory.version, draft.version);
+      expect(inMemory.items.single.quantity, 2);
+      expect(inMemory.items.single.unitCost, 4);
+    },
+  );
 }

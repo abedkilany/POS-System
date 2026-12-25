@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "98cf25f15ed2ebf997112afb8387ef51628445eb",
+  "scope": "One current-ledger-filtered PUR-002 invalid-boundary witness through the draft update service",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "modified_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-002.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_test.dart",
+        "selector": "zero-quantity draft replacement is rejected without writes",
+        "line": 216
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-40; lib/core/services/purchase_draft_service.dart:11-30",
+      "verification_logic": "Seed a durable draft, attempt direct service replacement with quantity zero, and assert the ArgumentError boundary. Compare purchase header, purchase line, sync-event count, and in-memory version/line to pre-attempt observations.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
