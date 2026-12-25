@@ -1247,6 +1247,18 @@
         "lib/features/inventory/inventory_page_split_03.dart:198-207",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-112.md"
       ]
+    },
+    {
+      "requirement_id": "AUX-061.failure_atomicity",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms a failure-split witness, not an atomicity/recovery outcome. The trigger rejects the second durable flag write; the test observes active_user_v1 cleared in both settings and local_key_values, remember_login_v1 still true in both, in-memory active user null/remember false, and unchanged sync-event/pending counts. The path therefore fails closed for the current in-memory session while leaving a mixed durable pair. It does not prove the durable flags are restored/cleared together, or that a subsequent restart/connection-gate recovery remains safe. Keep MISSING pending an approved durable recovery contract and assertions after retry/restart. Execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart:182-247",
+        "lib/data/app_store_startup_migrations.dart:59-69",
+        "lib/core/services/local_database_service_impl_03.dart:79-117",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-120.md"
+      ]
     }
   ],
   "candidates": [
