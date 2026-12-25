@@ -69,6 +69,8 @@ void main() {
           isTrue);
       expect(store.runtime.identity.syncMode, SyncMode.localOnly);
       expect(store.security.activeUser, isNull);
+      expect(store.runtime.profile.name, storeName);
+      expect(LocalDatabaseService.getString('active_user_v1'), isEmpty);
       expect(await store.security.login(username, password), isTrue);
 
       final matchingDurableOwners = (await BusinessSqliteStore.readUsers(
