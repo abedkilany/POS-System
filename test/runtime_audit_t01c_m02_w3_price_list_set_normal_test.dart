@@ -90,4 +90,85 @@ void main() {
       expect(snapshotPrices.single['baseAmount'], 8.5);
     },
   );
+
+  test(
+    'AUD-T01C-M02-W3-PRD-014-I-01 invalid price values leave list row and history unchanged',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const productId = 'm02-w3-price-list-invalid';
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: productId,
+        code: 'M02-W3-PRICE-INVALID',
+        stock: 0,
+        price: 12,
+      ));
+      await store.catalog.setProductBasePriceForList(
+        productId: productId,
+        priceListId: 'wholesale',
+        amount: 8.5,
+        currencyCode: 'USD',
+      );
+      final db = SqliteMigrationManager.database!;
+      final before = await db.customSelect(
+        'SELECT base_amount, base_currency_code FROM product_prices '
+        'WHERE product_id = ? AND price_list_id = ? AND unit_id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('wholesale'),
+          Variable<String>('base'),
+        ],
+      ).getSingle();
+      final historyBefore = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM product_price_history '
+        'WHERE product_id = ? AND price_list_id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('wholesale'),
+        ],
+      ).getSingle();
+
+      for (final amount in <double>[-0.01, double.nan, double.infinity]) {
+        await expectLater(
+          store.catalog.setProductBasePriceForList(
+            productId: productId,
+            priceListId: 'wholesale',
+            amount: amount,
+            currencyCode: 'USD',
+          ),
+          throwsArgumentError,
+        );
+      }
+      await expectLater(
+        store.catalog.setProductBasePriceForList(
+          productId: productId,
+          priceListId: 'wholesale',
+          amount: 9,
+          currencyCode: '  ',
+        ),
+        throwsArgumentError,
+      );
+
+      final after = await db.customSelect(
+        'SELECT base_amount, base_currency_code FROM product_prices '
+        'WHERE product_id = ? AND price_list_id = ? AND unit_id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('wholesale'),
+          Variable<String>('base'),
+        ],
+      ).getSingle();
+      final historyAfter = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM product_price_history '
+        'WHERE product_id = ? AND price_list_id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('wholesale'),
+        ],
+      ).getSingle();
+      expect(after.read<double>('base_amount'), before.read<double>('base_amount'));
+      expect(after.read<String>('base_currency_code'),
+          before.read<String>('base_currency_code'));
+      expect(historyAfter.read<int>('n'), historyBefore.read<int>('n'));
+    },
+  );
 }
