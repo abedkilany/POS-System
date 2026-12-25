@@ -7,6 +7,59 @@ import 'package:ventio/core/services/account_auth_service.dart';
 
 void main() {
   test(
+    'AUX-023 subscriber password reset returns the requested reset code',
+    () async {
+      http.Request? captured;
+      final service = AccountAuthService(
+        client: MockClient((request) async {
+          captured = request;
+          return http.Response(
+            '{"ok":true,"resetCode":"M03-RESET-SUCCESS",'
+            '"expiresAt":"2026-08-06T12:00:00Z"}',
+            200,
+            headers: const <String, String>{
+              'content-type': 'application/json',
+            },
+          );
+        }),
+      );
+      const subscriber = AdminSubscriber(
+        accountId: 'm03-w2-reset-success-account',
+        storeId: 'ST-M03-RESET-SUCCESS',
+        subscriptionId: 'm03-w2-reset-success-subscription',
+        username: 'owner',
+        fullName: 'Store Owner',
+        storeSlug: 'm03-reset-success',
+        storeName: 'M03 Reset Success',
+        plan: 'standard',
+        subscriptionStatus: 'active',
+        accountStatus: 'active',
+        devicesLimit: 2,
+        deviceCount: 1,
+        directSyncEnabled: false,
+      );
+
+      final result = await service.createAdminPasswordReset(
+        adminToken: ' platform-admin-token ',
+        subscriber: subscriber,
+        reason: '  owner requested recovery  ',
+      );
+
+      expect(result.ok, isTrue);
+      expect(result.resetCode, 'M03-RESET-SUCCESS');
+      expect(captured, isNotNull);
+      expect(captured!.method, 'POST');
+      expect(captured!.url.path, '/api/admin/password-reset');
+      expect(captured!.headers['Authorization'],
+          'Bearer platform-admin-token');
+      expect(jsonDecode(captured!.body), <String, String>{
+        'accountId': 'm03-w2-reset-success-account',
+        'reason': 'owner requested recovery',
+      });
+    },
+  );
+
+  test(
     'M03 subscriber password reset rejects a missing admin token before HTTP',
     () async {
       var requestCount = 0;
