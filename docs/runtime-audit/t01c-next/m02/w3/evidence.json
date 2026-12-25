@@ -593,6 +593,20 @@
         "lib/features/maintenance/product_cost_repair_service.dart:47-159",
         "test/runtime_audit_w11_stock_expiry_test.dart:1341-1428"
       ]
+    },
+    {
+      "requirement_id": "INV-024.normal",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Before injecting a persisted transfer mismatch, the test creates a transfer with source and destination batches and calls verifyTraceabilityIntegrity. It asserts the clean durable dataset produces healthy=true, issueCount=0, and expected movement/warehouse coverage. This establishes the positive baseline of the exact integrity audit path; the same candidate separately covers the invalid boundary. Execution is NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_domains_inventory.dart:506-507",
+        "lib/core/services/inventory_traceability_service.dart:365-380",
+        "lib/core/services/inventory_traceability_service.dart:543-572",
+        "test/runtime_audit_w12_traceability_test.dart:137-176"
+      ]
     }
   ]
 }
