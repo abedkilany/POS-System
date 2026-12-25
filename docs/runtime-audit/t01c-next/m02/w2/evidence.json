@@ -359,6 +359,12 @@
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "Restricted actor sees transfer access denial; authorized manager can open the draft route",
       "reason": "The candidate applies a session without inventoryWarehousesManage, opens WarehouseTransferPage, asserts the explicit denial message and absence of draft fields/products, then applies a manager session with the permission and successfully adds the tracked product to the draft. This covers denied and authorized access for the exact local draft action; it does not claim server-side permission enforcement or posted-transfer authorization. Remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "INV-031.cross_module",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "Warehouse transfer list renders catalog product with source warehouse availability and adds it to the draft",
+      "reason": "The rendered warehouse transfer page consumes the seeded stock-tracked catalog product and source-warehouse balance. The test asserts the item row shows Available: 5, selects it, and observes one local draft line with total 5. The preceding row reads directly from warehouse_inventory and confirms no durable order or stock mutation before submission. This is scoped to the catalog/inventory-to-transfer UI consumer; no posted transfer is claimed. Remains PARTIAL / NOT_RUN pending independent review."
     }
   ]
 }

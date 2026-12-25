@@ -609,6 +609,7 @@ void main() {
       home: Scaffold(body: WarehouseTransferPage(store: store)),
     ));
     await tester.pumpAndSettle();
+    expect(find.textContaining('Available: 5'), findsOneWidget);
     await tester.tap(find.text(product.name));
     await tester.pumpAndSettle();
     expect(find.text(product.name), findsWidgets);
