@@ -83,7 +83,7 @@ void main() {
   );
 
   testWidgets(
-    'sales-view-only actor cannot remove a draft cart line',
+    'SAL-017.permissions sales-view-only actor cannot remove a draft cart line',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -129,6 +129,10 @@ void main() {
       expect(store.security.canViewSales, isTrue);
       expect(store.security.canSell, isFalse);
       expect(tester.widget<IconButton>(delete).onPressed, isNull);
+      expect(find.byTooltip(tr.text('delete')), findsOneWidget);
+      await tester.tap(delete);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('invoice_empty')), findsNothing);
       expect(find.byTooltip(tr.text('delete')), findsOneWidget);
     },
   );

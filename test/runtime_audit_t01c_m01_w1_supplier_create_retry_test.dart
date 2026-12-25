@@ -16,7 +16,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'SUP-001 retry after transient supplier row failure leaves one durable create',
+    'SUP-001.retry_idempotency retry after transient supplier row failure leaves one durable create and sync event',
     () async {
       final database = SqliteMigrationManager.database!;
       const supplierId = 'm01-w1-sup001-retry';
@@ -62,15 +62,15 @@ void main() {
         store.commerce.suppliers.where((item) => item.id == supplierId),
         hasLength(1),
       );
-      final creates = await database.customSelect(
+      final events = await database.customSelect(
         "SELECT operation FROM sync_events WHERE entity_type = 'supplier' "
-        'AND entity_id = ? AND operation = ?',
+        'AND entity_id = ?',
         variables: <Variable<Object>>[
           Variable<String>(supplierId),
-          const Variable<String>('create'),
         ],
       ).get();
-      expect(creates, hasLength(1));
+      expect(events, hasLength(1));
+      expect(events.single.read<String>('operation'), 'create');
     },
   );
 }

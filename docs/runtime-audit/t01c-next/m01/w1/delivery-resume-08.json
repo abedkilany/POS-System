@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "9598fb93",
+  "scope": "SUP-001 stable supplier create replay after a transient insert failure",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-001.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_create_retry_test.dart",
+        "selector": "SUP-001.retry_idempotency retry after transient supplier row failure leaves one durable create and sync event",
+        "line": 19
+      },
+      "verification_logic": "The first create with a stable supplier ID is rejected by a SQLite trigger before row insertion. The identical supplier intent is replayed after removing the trigger. Independent reads assert one supplier row, one in-memory supplier, and exactly one persisted sync event for that supplier, with operation=create.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It covers replay after a known pre-insert failure and exact persisted create-event cardinality; it does not claim ambiguous post-commit retry behavior.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
