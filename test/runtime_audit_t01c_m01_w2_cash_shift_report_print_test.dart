@@ -94,7 +94,9 @@ void main() {
 
     expect(observer.calls, 1);
     expect(observer.name, 'shift-M01-W2-DRAWER-01');
+    expect(observer.document, isNotNull);
     expect(String.fromCharCodes(observer.document!), startsWith('%PDF-'));
+    expect(observer.document!.length, greaterThan(1000));
   });
 
   test('empty cash shift report still dispatches a valid summary PDF',

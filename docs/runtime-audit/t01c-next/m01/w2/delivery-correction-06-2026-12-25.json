@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_branch_head": "b2c4fd0b",
+  "correction_type": "architect_acceptance_reconciliation",
+  "execution": "NOT_RUN",
+  "note": "The later empty-movement print observer is supporting evidence for the already accepted invalid-boundary axis; it is not a second claim for that key.",
+  "accepted_not_run": [
+    {
+      "requirement_id": "CSH-011.invalid_boundary",
+      "witness": "test/runtime_audit_w04_cash_cheque_behavior_test.dart :: shift report PDF summary and detail outputs follow requested mode",
+      "supporting_witness": "test/runtime_audit_t01c_m01_w2_cash_shift_report_print_test.dart :: empty cash shift report still dispatches a valid summary PDF",
+      "source_delivery": "delivery-run-13-2026-12-25.json"
+    }
+  ]
+}

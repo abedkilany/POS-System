@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "92a790d2",
+  "scope": "Shift report print dispatch artifact observation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-011.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_shift_report_print_test.dart",
+        "selector": "closed cash shift report dispatches the requested summary PDF",
+        "line": 46
+      },
+      "source_reference": "lib/core/services/cash_shift_report_pdf_service.dart:13-40; lib/core/services/cash_shift_report_pdf_service.dart:43-80",
+      "verification_logic": "A test printing observer receives the exact PDF bytes supplied by the print layout callback. The test checks one dispatch, the expected shift document name, a nonnull captured artifact, its PDF signature, and nontrivial byte length. No semantic claim is made about text inside the PDF.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the printing observer's captured artifact remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
