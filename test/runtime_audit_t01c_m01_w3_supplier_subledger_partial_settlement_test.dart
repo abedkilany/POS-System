@@ -30,6 +30,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   // AUD-T01C-M01-W3-SUP005-CALCULATION-PARTIAL-SETTLEMENT
+  // AUD-T01C-M01-W3-SUP005-CROSS-MODULE-PARTIAL-SETTLEMENT
   testWidgets(
     'supplier subledger recomputes the due balance after a partial payment',
     (tester) async {
