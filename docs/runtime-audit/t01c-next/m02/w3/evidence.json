@@ -293,6 +293,20 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_cost_repair_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-AUX-015-N-01 maintenance UI repairs product cost from positive batch valuation",
       "reason": "Seeds a positive-cost inventory batch, makes the product cost stale, then drives the MaintenancePage repair action and confirmation. It verifies the in-memory and independently reloaded SQLite product costs are rebuilt from the batch valuation. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-063.reversal",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Static source review found no bounded reversal, compensation, or recovery operation for Unified Batch Phase 4 cutover. close() creates cutover balances and batch state, locks costing history to batch, and writes completed/read_only closure metadata within its transaction. The only failure helper markBlocked() writes blocked/error metadata and does not reverse inventory batches, cutovers, costing history, or the costing setting. The startup and recovery-reset call sites both retry close(); they do not provide an inverse. A safe behavioral reversal witness cannot be specified without an owner-approved compensation contract defining which post-cutover inventory and history must be preserved or restored. Keep MISSING / NOT_RUN with this technical blocker.",
+      "source_references": [
+        "lib/core/services/unified_batch_phase4_closure_service.dart:46-155",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:157-172",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:379-440",
+        "lib/data/app_store_startup_migrations.dart:73-104",
+        "lib/data/app_store_recovery_reset.dart:404-420",
+        "test/unified_batch_phase4_test.dart:64-115"
+      ]
     }
   ],
   "candidate_reviews": [
