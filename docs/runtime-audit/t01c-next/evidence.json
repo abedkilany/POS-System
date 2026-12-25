@@ -47423,6 +47423,21 @@
       "line": 742,
       "end_line": 934,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "d9efe84d57a35e88b57c717a404bc10bab47f809",
+      "requirement_id": "PRD-017.concurrency",
+      "witness_ref": "6fa5de05b2da46594337bf0290201214624cabd9",
+      "test_path": "test/runtime_audit_pricing_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-017 concurrent same-currency override updates stay coherent",
+      "reason": "Two same-product, normalized same-currency price override writes overlap with different submitted amounts. The test independently reads cache and SQLite and proves one active row with the same stable override ID and one of the requested amounts in both projections. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 140,
+      "end_line": 184,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81300,6 +81315,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 742,
         "end_line": 934,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-017.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two same-product, normalized same-currency price override writes overlap with different submitted amounts. The test independently reads cache and SQLite and proves one active row with the same stable override ID and one of the requested amounts in both projections. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "d9efe84d57a35e88b57c717a404bc10bab47f809",
+        "requirement_id": "PRD-017.concurrency",
+        "witness_ref": "6fa5de05b2da46594337bf0290201214624cabd9",
+        "test_path": "test/runtime_audit_pricing_test.dart",
+        "selector": "AUD-T01C-M02-W2-PRD-017 concurrent same-currency override updates stay coherent",
+        "reason": "Two same-product, normalized same-currency price override writes overlap with different submitted amounts. The test independently reads cache and SQLite and proves one active row with the same stable override ID and one of the requested amounts in both projections. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 140,
+        "end_line": 184,
         "execution": "NOT_RUN"
       }
     }

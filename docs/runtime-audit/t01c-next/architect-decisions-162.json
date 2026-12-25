@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-017.concurrency",
+      "manager": "M02",
+      "manager_head": "d9efe84d57a35e88b57c717a404bc10bab47f809",
+      "witness_revision": "6fa5de05b2da46594337bf0290201214624cabd9",
+      "test_path": "test/runtime_audit_pricing_test.dart",
+      "line": 140,
+      "end_line": 184,
+      "selector": "AUD-T01C-M02-W2-PRD-017 concurrent same-currency override updates stay coherent",
+      "reason": "Two same-product, normalized same-currency price override writes overlap with different submitted amounts. The test independently reads cache and SQLite and proves one active row with the same stable override ID and one of the requested amounts in both projections. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
