@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
@@ -12,7 +13,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('SYS-037 add record accepts a blank catalog identity',
+  testWidgets('SYS-037 blank catalog add is reversible with audit history',
       (tester) async {
     m03UseWideView(tester);
     final fixture = await m03OpenWidgetFixture(tester);
@@ -100,5 +101,26 @@ void main() {
     expect(added['id'], '');
     expect(added['nameEn'], '');
     expect(added['nameAr'], '');
+
+    await tester.tap(find.byTooltip(tr.text('delete_record')).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('delete')));
+    await tester.pumpAndSettle();
+    final reversedRows = jsonDecode(
+      await LocalDatabaseService.getString(tableKey) ?? '[]',
+    ) as List<dynamic>;
+    expect(reversedRows, hasLength(1));
+    expect((reversedRows.single as Map<String, dynamic>)['id'],
+        'm03-boundary-seed-category');
+    final rawWriteAudits = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS count FROM audit_logs '
+      'WHERE entity_type = ? AND entity_id = ? AND action = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('database'),
+        Variable.withString(tableKey),
+        Variable.withString('raw_write'),
+      ],
+    ).getSingle();
+    expect(rawWriteAudits.read<int>('count'), 2);
   });
 }
