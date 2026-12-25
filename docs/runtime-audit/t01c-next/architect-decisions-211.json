@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-075.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "ce5335fec53874c18838aa57eb746c3df79e08d1",
+      "witness_revision": "ce5335fec53874c18838aa57eb746c3df79e08d1",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+      "line": 10,
+      "end_line": 71,
+      "selector": "M03 Host sync monitoring renders its active LAN registry device",
+      "reason": "The witness independently reads the persisted LanSyncSettings row before and after the actual Sync Monitoring route is opened. It asserts the raw settings bytes are unchanged while the registry UI renders the active device and controls. It certifies the physical read-only effect for this monitoring route; execution remains NOT_RUN."
+    }
+  ]
+}

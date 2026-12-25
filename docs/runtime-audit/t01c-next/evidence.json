@@ -48728,6 +48728,36 @@
       "line": 111,
       "end_line": 175,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "ce5335fec53874c18838aa57eb746c3df79e08d1",
+      "requirement_id": "AUX-075.physical_reads_writes",
+      "witness_ref": "ce5335fec53874c18838aa57eb746c3df79e08d1",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+      "selector": "M03 Host sync monitoring renders its active LAN registry device",
+      "reason": "The witness independently reads the persisted LanSyncSettings row before and after the actual Sync Monitoring route is opened. It asserts the raw settings bytes are unchanged while the registry UI renders the active device and controls. It certifies the physical read-only effect for this monitoring route; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 71,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "d07b9beeba7c42ee6f27725b44865eb0b895ea14",
+      "requirement_id": "AUX-012.cross_module",
+      "witness_ref": "d07b9beeba7c42ee6f27725b44865eb0b895ea14",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_recovery_flow_test.dart",
+      "selector": "local auto archive payload is accepted by the Recovery domain",
+      "reason": "The local automatic backup service creates a real encrypted archive containing a product. The Recovery domain extracts its encrypted payload from the archive, decrypts it with the store recovery key, validates the backup JSON, and the witness independently confirms the product ID exists in the recovered payload. This certifies the backup-to-Recovery cross-module handoff; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 58,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84068,6 +84098,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 111,
         "end_line": 175,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-075.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness independently reads the persisted LanSyncSettings row before and after the actual Sync Monitoring route is opened. It asserts the raw settings bytes are unchanged while the registry UI renders the active device and controls. It certifies the physical read-only effect for this monitoring route; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ce5335fec53874c18838aa57eb746c3df79e08d1",
+        "requirement_id": "AUX-075.physical_reads_writes",
+        "witness_ref": "ce5335fec53874c18838aa57eb746c3df79e08d1",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+        "selector": "M03 Host sync monitoring renders its active LAN registry device",
+        "reason": "The witness independently reads the persisted LanSyncSettings row before and after the actual Sync Monitoring route is opened. It asserts the raw settings bytes are unchanged while the registry UI renders the active device and controls. It certifies the physical read-only effect for this monitoring route; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 71,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-012.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The local automatic backup service creates a real encrypted archive containing a product. The Recovery domain extracts its encrypted payload from the archive, decrypts it with the store recovery key, validates the backup JSON, and the witness independently confirms the product ID exists in the recovered payload. This certifies the backup-to-Recovery cross-module handoff; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "d07b9beeba7c42ee6f27725b44865eb0b895ea14",
+        "requirement_id": "AUX-012.cross_module",
+        "witness_ref": "d07b9beeba7c42ee6f27725b44865eb0b895ea14",
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_recovery_flow_test.dart",
+        "selector": "local auto archive payload is accepted by the Recovery domain",
+        "reason": "The local automatic backup service creates a real encrypted archive containing a product. The Recovery domain extracts its encrypted payload from the archive, decrypts it with the store recovery key, validates the backup JSON, and the witness independently confirms the product ID exists in the recovered payload. This certifies the backup-to-Recovery cross-module handoff; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 58,
         "execution": "NOT_RUN"
       }
     }

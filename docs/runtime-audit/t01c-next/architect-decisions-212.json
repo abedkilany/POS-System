@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-012.cross_module",
+      "manager": "M03",
+      "manager_head": "d07b9beeba7c42ee6f27725b44865eb0b895ea14",
+      "witness_revision": "d07b9beeba7c42ee6f27725b44865eb0b895ea14",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_recovery_flow_test.dart",
+      "line": 13,
+      "end_line": 58,
+      "selector": "local auto archive payload is accepted by the Recovery domain",
+      "reason": "The local automatic backup service creates a real encrypted archive containing a product. The Recovery domain extracts its encrypted payload from the archive, decrypts it with the store recovery key, validates the backup JSON, and the witness independently confirms the product ID exists in the recovered payload. This certifies the backup-to-Recovery cross-module handoff; execution remains NOT_RUN."
+    }
+  ]
+}

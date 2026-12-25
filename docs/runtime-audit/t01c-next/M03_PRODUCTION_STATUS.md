@@ -177,3 +177,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current totals: 2,234 accepted; 682 partial; 468 missing; 44 blocked. M03 has 330 accepted and 306 open (221 missing, 74 partial, 11 blocked). All tests remain NOT_RUN.
 - Latest fetched heads: W1 `aeec0906c2172a6e49a06a4b9e740983fd27b557`; W2 `b30f26fb9bccc150ca8864353d337561f6ecf5ab`; W3 `ce5335fec53874c18838aa57eb746c3df79e08d1`. Work remains active on all three lanes.
 - No tests/analyzer/build/app/CI were run. All new commits use `[skip ci]`; architect model cannot be introspected, workers remain on requested gpt-6-luna/high.
+
+## Active production checkpoint 17
+
+- Decisions `architect-decisions-211.json` and `212.json` add AUX-075.physical_reads_writes and AUX-012.cross_module. The former compares raw LAN settings bytes before/after Monitoring; the latter extracts/decrypts/validates the produced archive through Recovery and checks a seeded product.
+- Current totals: 2,236 accepted, 682 partial, 466 missing, 44 blocked globally (1,192 open). M03 has 336 accepted and 300 open (215 missing, 74 partial, 11 blocked).
+- W1 is producing automatic-backup/recovery and LAN-revocation cases; W2 is working direct pairing, backup merge and SYS-027 save cases; W3 is working monitoring and AUX-075 remaining axes. All are still on their isolated M03 branches.
+- Latest fetched branch heads are recorded below. No test, analyzer, build, app, or CI was run; execution remains NOT_RUN.
