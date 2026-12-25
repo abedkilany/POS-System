@@ -1,0 +1,18 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "AUX-081.sync",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_manufacturing_completion.dart:592-605",
+    "lib/data/app_store_sync_apply_remote_changes.dart:4-20",
+    "lib/data/app_store_sync_apply_payload_ack.dart:294-309",
+    "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart:290-333",
+    "test/runtime_audit_sync_entity_families_test.dart:1-100"
+  ],
+  "existing_witness": "The AUX-081 candidate independently reads the durable sync_events row and verifies its entity type, entity ID, complete operation, and JSON payload against the returned completed manufacturing order. It does not pass that emitted change through another store's remote apply path.",
+  "receiver_review": "A receiver seam exists: AppStore.sync.applyRemoteChanges dispatches manufacturing_order payloads to the owning-state upsert in _applyRemoteSyncChanges. The existing sync entity-family test exercises a warehouse transfer receiver, but does not include a manufacturing_order change or assert its durable receiver row.",
+  "technical_limit": "No current AUX-081 witness connects the completion outbox event to independently observed receiving AppStore state or an acknowledgement. The code seam appears testable, so this is a missing downstream witness rather than an absent receiver implementation. Keep PARTIAL until a candidate applies the exact emitted completion change to an independent receiver and checks its durable manufacturing order state.",
+  "scope": "Review note only; no test or application code changed."
+}
