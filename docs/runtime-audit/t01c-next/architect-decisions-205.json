@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-029.concurrency",
+      "manager": "M01",
+      "manager_head": "5ba83da695f58ac02da1f79ecb324031d2fa3826",
+      "witness_revision": "5ba83da695f58ac02da1f79ecb324031d2fa3826",
+      "test_path": "test/runtime_audit_t01c_m01_w1_accounting_sync_recovery_concurrency_test.dart",
+      "line": 15,
+      "end_line": 134,
+      "selector": "AUX-029.concurrency overlapping startup recovery captures one accounting delta",
+      "reason": "Four recovery calls overlap, and a test-only SQLite trigger records persisted cursor writes. The bounded wait observes the awaited and follow-up capture writes before checking exactly one in-memory and serialized delta, its account identity, one linked pending queue row, and the durable cursor. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "manager": "M01",
+      "manager_head": "07576d83ab675a281f59a6037c32bea9bd53963c",
+      "witness_revision": "07576d83ab675a281f59a6037c32bea9bd53963c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+      "line": 73,
+      "end_line": 205,
+      "selector": "AUD-T01C-M01-W3-DLV004-CONCURRENCY",
+      "reason": "The test holds two print layout callbacks for the same selected delivery note behind a barrier, dispatches both while held, then releases them and checks both outputs complete. An independent SQLite read confirms the persisted note row is unchanged. The witness does not claim PDF semantic content. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-019.sync",
+      "manager": "M01",
+      "manager_head": "3575699c975b5229a04922186cd7453b3f4652ef",
+      "witness_revision": "3575699c975b5229a04922186cd7453b3f4652ef",
+      "test_path": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart",
+      "line": 13,
+      "end_line": 135,
+      "selector": "AUD-T01C-M01-W2-ACC019-REVERSAL all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+      "reason": "The test exports the cash/accounting snapshot and finds the exact posted depreciation journal linked to the durable schedule row, then reconciles the serialized debit and credit lines to the schedule amount. This directly observes the accounting sync snapshot payload; static review only and execution remains NOT_RUN."
+    }
+  ]
+}

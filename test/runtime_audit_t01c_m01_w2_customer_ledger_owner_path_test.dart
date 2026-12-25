@@ -209,4 +209,76 @@ void main() {
       );
     },
   );
+
+  testWidgets('empty customer ledger shows zero balance without transaction rows',
+      (tester) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final store = await support.readyPhase5SqliteStore();
+    const customerId = 'm01-w2-cus006-empty-ledger-customer';
+    const customerName = 'M01 W2 CUS006 empty ledger customer';
+    await store.commerce.addOrUpdateCustomer(
+      const Customer(
+        id: customerId,
+        name: customerName,
+        phone: '',
+        address: '',
+      ),
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'm01-w2-cus006-empty-ledger-viewer',
+        fullName: 'M01 W2 empty ledger viewer',
+        username: 'm01-w2-cus006-empty-ledger-viewer',
+        roleId: 'm01-w2-cus006-empty-ledger-viewer-role',
+        passwordHash: '',
+      ),
+      currentRole: 'M01 W2 empty ledger viewer',
+      permissions: const <AppPermission>{AppPermission.customersLedgerView},
+      rememberLogin: false,
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('ar')],
+      home: Scaffold(body: CustomersPage(store: store)),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(CustomersPage)));
+    final row = find.ancestor(
+      of: find.text(customerName),
+      matching: find.byType(ListTile),
+    );
+    final ledgerButton = find.descendant(
+      of: row,
+      matching: find.byTooltip(tr.text('account_ledger')),
+    );
+    expect(ledgerButton, findsOneWidget);
+    await tester.tap(ledgerButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text(tr.text('current_balance')), findsOneWidget);
+    expect(
+      find.text(formatUsdReferenceAmount(0, store.runtime.profile)),
+      findsOneWidget,
+    );
+    expect(find.text(tr.text('no_account_transactions')), findsOneWidget);
+    expect(
+      await SqliteMigrationManager.database!.customSelect(
+        "SELECT COUNT(*) AS n FROM account_transactions "
+        "WHERE account_type = 'customer' AND account_id = ? AND deleted_at = ''",
+        variables: const <Variable<Object>>[Variable<String>(customerId)],
+      ).getSingle().then((result) => result.read<int>('n')),
+      0,
+    );
+  });
 }

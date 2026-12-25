@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-014.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "69b3902e7ef3d7973cc8cc60eb2e35af5782dab0",
+      "witness_revision": "9746a8269680fe8873265698c82b506e66e1112b",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "line": 19,
+      "end_line": 132,
+      "selector": "AUD-T01C-M01-W2-EXP014-XMOD-RETRY-RESTART category edit feeds expense form after replay and SQLite reopen",
+      "reason": "The category editor performs a rename, reopens the renamed item, submits the same rename again, and checks one matching manager row plus persisted settings with the new value and without the old value. This is an explicit UI replay model with cardinality and durable-state checks; static review only, execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-014.restart",
+      "manager": "M01",
+      "manager_head": "69b3902e7ef3d7973cc8cc60eb2e35af5782dab0",
+      "witness_revision": "9746a8269680fe8873265698c82b506e66e1112b",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "line": 19,
+      "end_line": 132,
+      "selector": "AUD-T01C-M01-W2-EXP014-XMOD-RETRY-RESTART category edit feeds expense form after replay and SQLite reopen",
+      "reason": "The witness closes the original SQLite store, initializes a fresh database-backed AppStore, mounts ExpensesPage, and verifies the renamed category is present in the new expense form. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-017.cross_module",
+      "manager": "M01",
+      "manager_head": "69b3902e7ef3d7973cc8cc60eb2e35af5782dab0",
+      "witness_revision": "9598fb93def9dfaa5f4a3f5263d93c73e44d3dfa",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_edit_lifecycle_test.dart",
+      "line": 176,
+      "end_line": 255,
+      "selector": "EXP-017.cross_module renamed expense type is consumed by an expense record",
+      "reason": "The witness renames the Office expense type, selects the renamed value in the expense form, saves an expense, and independently reads the persisted expense title/category/amount and type catalog. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-017.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "69b3902e7ef3d7973cc8cc60eb2e35af5782dab0",
+      "witness_revision": "9746a8269680fe8873265698c82b506e66e1112b",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+      "line": 21,
+      "end_line": 151,
+      "selector": "AUD-T01C-M01-W2-EXP017-RETRY-RESTART type edit persists once across replay and SQLite reopen",
+      "reason": "The type editor performs a rename, reopens the renamed item, submits the same rename again, and checks one matching manager row plus persisted settings with the new value and without the old value. This is an explicit UI replay model with cardinality and durable-state checks; static review only, execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-017.restart",
+      "manager": "M01",
+      "manager_head": "69b3902e7ef3d7973cc8cc60eb2e35af5782dab0",
+      "witness_revision": "9746a8269680fe8873265698c82b506e66e1112b",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+      "line": 21,
+      "end_line": 151,
+      "selector": "AUD-T01C-M01-W2-EXP017-RETRY-RESTART type edit persists once across replay and SQLite reopen",
+      "reason": "The witness closes the original SQLite store, initializes a fresh database-backed AppStore, selects Office in the new expense form, and verifies the renamed type is available. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

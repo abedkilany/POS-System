@@ -389,7 +389,7 @@ Current counts are 2,089 accepted, 669 partial, 625 missing, 45 blocked, and 1,3
 
 ## استئناف M01 بعد إلغاء الإغلاق — 2026-12-25 21:15 UTC
 
-**هذا القسم يلغي تعليمات التوقف في إغلاق الجلسة وإعادة تحقق التسليم أعلاه.** استأنف المالك إنتاج M01 فوراً من `audit/t01c/next/m01/architect-resume`. رأس المعماري الحالي `b2c4fd0b808b307da9204dc5367e6c3429a3fcf7`، مع قرارات 188–195 محلياً قيد النشر. تحقق `verify_ledger.py`: 3,428 زوجاً إلزامياً، 2,265 مقبولاً ساكناً، 1,163 مفتوحاً، و298 خانة تاريخية؛ الحالات كلها `NOT_RUN`.
+**هذا القسم يلغي تعليمات التوقف في إغلاق الجلسة وإعادة تحقق التسليم أعلاه.** استأنف المالك إنتاج M01 فوراً من `audit/t01c/next/m01/architect-resume`. رأس المعماري الحالي `eb4ff79cce16e446e9ec63d823342eab74a6a1cc` مع قرارات 196–202 محلياً قيد النشر. تحقق `verify_ledger.py`: 3,428 زوجاً إلزامياً، 2,275 مقبولاً ساكناً، 1,153 مفتوحاً، و298 خانة تاريخية؛ الحالات كلها `NOT_RUN`.
 
 ### العمال والفروع
 
@@ -403,7 +403,7 @@ Current counts are 2,089 accepted, 669 partial, 625 missing, 45 blocked, and 1,3
 
 ### ما أُنجز وما بقي
 
-منذ إعادة الاستئناف اعتُمد 21 محوراً عبر قرارات 188–195: `ACC-019.reversal`; محاور RPT-010/011/014/019/020/021/022؛ `ACC-012.permissions`, `SAL-011.reversal`, `PUR-014.permissions/physical_reads_writes`; محاور AUX-071 الثلاثة؛ و`AUX-083.permissions` وEXP-012/015/018.restart. الحصيلة المحلية: 2,265 `ACCEPTED_NOT_RUN`، 573 `PARTIAL`، 545 `MISSING`، و45 `BLOCKED`. مجموع المفتوح 1,163. في حارات M01 المفتوح 335 (88 مفقود، 233 جزئي، 14 محجوب). يبقى `ACC-020.failure_atomicity` خارج تلك الحارات وفق السجل. اقرأ `requirements.csv` و`gaps.csv` لاختيار الدفعة التالية، ولا تكرر أي صف قبل مطابقة حالة ledger الحالية.
+منذ إعادة الاستئناف اعتُمد 31 محوراً عبر قرارات 188–202: `ACC-019.reversal`; محاور RPT-010/011/014/019/020/021/022؛ `ACC-012.permissions`, `SAL-011.reversal`, `PUR-012.reversal`, `PUR-014.permissions/physical_reads_writes`, `PUR-017.invalid_boundary/calculation`, `CSH-011.invalid_boundary/physical_reads_writes`; محاور AUX-071 الثلاثة؛ `AUX-079.normal`, `AUX-083.permissions`, `PUR-017.physical_reads_writes` وEXP-012/015/018.restart. الحصيلة المحلية: 2,275 `ACCEPTED_NOT_RUN`، 563 `PARTIAL`، 545 `MISSING`، و45 `BLOCKED`. مجموع المفتوح 1,153. في حارات M01 المفتوح 325 (88 مفقود، 223 جزئي، 14 محجوب). يبقى `ACC-020.failure_atomicity` خارج تلك الحارات وفق السجل. اقرأ `requirements.csv` و`gaps.csv` لاختيار الدفعة التالية، ولا تكرر أي صف قبل مطابقة حالة ledger الحالية.
 
 مرشحات W1 لمفاتيح EXP-014/017 موجودة في commit `9598fb93`، وتعيد استخدام bodies W2 المحفوظة للتكرار/إعادة التشغيل بدلاً من إنشاء نسخ. فشل تحرير الفئات/الأنواع والتزامن يسجلان كعيوب مفتوحة ولا يثبتان سلامة الذرّية أو التزامن. W3 batch 13 للـRPT-021/022 محفوظ عند `cc9a6b5a`؛ لم يُقبل لأن assertions الحالية تتحقق من ظهور أسماء الأقسام فقط، لا من فتح التقريرين. W2 commit `50ec05f7` يضيف شاهد ACC-019 القابل للمراجعة؛ RPT-019 الحسابي ما زال مفتوحاً لضعف ربط الرقم بالحساب/الاتجاه.
 
@@ -412,3 +412,25 @@ Current counts are 2,089 accepted, 669 partial, 625 missing, 45 blocked, and 1,3
 القيود الحقيقية: PDF محتوى مبهم لا يتيح فحصاً دلالياً موثوقاً؛ عمليات retry/restart لا تحتوي دائماً هوية replay أو أثر durable؛ بعض مسارات التزامن تفقد تحديثاً؛ وبعض فشل SQLite يكشف اختلافاً بين الحالة المؤقتة والحالة المحفوظة. إصلاح تلك السلوكيات يتطلب تعديل التطبيق وهو ممنوع هنا. وثّقت الحارات المرشحات غير الكافية بدلاً من قبولها. لا تشغّل tests أو Analyzer أو Build أو التطبيق أو Actions. لا تعدل كود التطبيق ولا تدمج إلى main أو الفرع المركزي؛ استخدم worktrees مستقلة و`[skip ci]` في كل commits، وأبقِ كل الحالات `NOT_RUN`.
 
 **نقطة الاستئناف:** المعماري من `89061713d2844cb51bbd767955986c5def37ca0f` بعد نشر دفعات 188–192، مع فروع العمال المنشورة أعلاه. يستمر العمل داخل M01 وتُراجع الدفعات أثناء إنتاجها. في أي محادثة جديدة، أعد أولاً مطابقة الرؤوس المحلية والبعيدة، اقرأ هذا القسم و`CHECKPOINT.md`، ثم أعد توزيع المفاتيح المفتوحة من `requirements.csv`/`gaps.csv` حسب `tracking_lane`. لا تتبع تعليمات الإغلاق الأقدم في هذا الملف؛ ألغاها تكليف الاستئناف الصريح.
+
+
+## M01 active continuation — 2026-12-25 21:44 UTC
+
+The active resume is on `audit/t01c/next/m01/architect-resume`, currently based at `eb4ff79cce16e446e9ec63d823342eab74a6a1cc`; worker refs and worktrees were verified. Static architect decision 204 reused five saved EXP witnesses from W1/W2 commits: `EXP-014.retry_idempotency`, `EXP-014.restart`, `EXP-017.cross_module`, `EXP-017.retry_idempotency`, and `EXP-017.restart`. No execution was performed; all remain `NOT_RUN`. `verify_ledger.py` now reports 3,428 mandatory pairs, 2,282 `ACCEPTED_NOT_RUN`, 563 `PARTIAL`, 538 `MISSING`, 45 `BLOCKED`, 1,146 open, and 298 historical cells. M01 lane ownership has 318 open: W1 33 (20 missing, 7 partial, 6 blocked), W2 137 (18 missing, 113 partial, 6 blocked), W3 148 (45 missing, 101 partial, 2 blocked).
+
+All three workers were reactivated on isolated worktrees and are producing new bundles from `requirements.csv`/`gaps.csv`, prioritizing MISSING then PARTIAL and excluding accepted keys and other lanes. Each is assigned `gpt-6-luna` / `high`; the available record shows assigned settings, not independent runtime metadata. Published refs at this checkpoint: W1 `69b3902e7ef3d7973cc8cc60eb2e35af5782dab0`, W2 `b9c03198f485c9f59fe885f7ab7fb60fdc0970d0`, W3 `3939eded742af3708d215672d7ed6dbfb5c79ea3`.
+
+Known technical blockers remain: opaque PDF output prevents semantic content assertions; certain retry/restart flows lack a stable replay identity or durable behavior; source-observed concurrency can lose a stale catalog write; rejected SQLite writes can leave in-memory state changed. These stay open because app edits are prohibited. No tests, Analyzer, Build, app, or Actions were run; no app code changed and no central branch was merged.
+
+**Exact continuation point:** architect branch `audit/t01c/next/m01/architect-resume` after decision 204 is committed and pushed; recheck worker heads, then continue reviewing worker deliveries and issue each worker the next open, owned bundle. Preserve `NOT_RUN` and `[skip ci]`. This is active production, not a closeout.
+
+
+## M01 active checkpoint — 2026-12-25 21:50 UTC
+
+Architect decisions 204–206 reviewed and reconciled five saved EXP-014/017 witnesses, then three new candidates (`AUX-029.concurrency`, `DLV-004.concurrency`, `ACC-019.sync`), then `CUS-006.invalid_boundary`. `verify_ledger.py` reports 3,428 mandatory pairs: 2,286 `ACCEPTED_NOT_RUN`, 560 `PARTIAL`, 537 `MISSING`, 45 `BLOCKED`, 1,142 open and 298 historical cells. M01 has 314 open: W1=32 (19 missing, 7 partial, 6 blocked), W2=135 (17 missing, 112 partial, 6 blocked), W3=147 (44 missing, 101 partial, 2 blocked). Every execution state remains `NOT_RUN`.
+
+Published worker heads last checked: W1 `5ba83da695f58ac02da1f79ecb324031d2fa3826`, W2 `da9cd2d6ce1bd98dc71955fbaf01d31d7f69c6a1`, W3 `0931fe15f002322f13580c6da5c10aeab2ea94ed`; assigned model/effort is `gpt-6-luna` / `high`. All are on distinct worktrees. W2’s current ACC-019.cross_module candidate is awaiting review. W3’s `SUP-004` and `DLV-004` deliveries include duplicate references to keys already accepted in the central ledger; those are being reconciled as duplicates. W3’s DLV-004 retry witness documents a second actual output and remains a gap characterization unless an owner idempotency contract supports acceptance.
+
+Technical blockers remain opaque PDF semantics, retry operations without a durable replay identity, stale concurrent writes, and state left in memory after rejected SQLite writes; resolving those requires application changes. Continue active production, review saved candidates, then assign the next owned open bundle to every finished worker. No tests, Analyzer, Build, application, or Actions; no app edits or central merge.
+
+**Continuation:** after publishing this checkpoint, resume at the updated architect branch HEAD. Recheck remote/local worker refs before importing any witness, then continue architect reviews and work allocation.

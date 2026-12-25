@@ -5,7 +5,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -14,7 +16,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'expense category editor rejects blank names and persists a valid rename',
+    'AUD-T01C-M01-W2-EXP014-XMOD-RETRY-RESTART category edit feeds expense form after replay and SQLite reopen',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -78,6 +80,19 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Utilities W2'), findsOneWidget);
 
+      final renamedCategory = find.widgetWithText(ListTile, 'Utilities W2');
+      final renameAgain = find.descendant(
+        of: renamedCategory,
+        matching: find.byTooltip(tr.text('edit')),
+      );
+      expect(renameAgain, findsOneWidget);
+      await tester.tap(renameAgain);
+      await tester.pumpAndSettle();
+      await tester.enterText(englishName, 'Utilities W2');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ListTile, 'Utilities W2'), findsOneWidget);
+
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')));
       await tester.pumpAndSettle();
       final persisted = await SqliteMigrationManager.database!.customSelect(
@@ -93,6 +108,51 @@ void main() {
         categories.whereType<Map>().map((item) => item['en']),
         isNot(contains('Utilities')),
       );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final foundation =
+          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+      expect(foundation.sqliteFoundationReady, isTrue);
+      final reopenedDatabase = SqliteMigrationManager.database!;
+      await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+      await LocalDatabaseService.initialize();
+      final reopenedStore = AppStore();
+      addTearDown(() async {
+        await reopenedStore.runtime.prepareForShutdown();
+        reopenedStore.dispose();
+      });
+      await reopenedStore.runtime.initialize();
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: ExpensesPage(store: reopenedStore)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedTranslations =
+          AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      await tester.tap(find.widgetWithText(
+        FilledButton,
+        reopenedTranslations.text('add_expense'),
+      ));
+      await tester.pumpAndSettle();
+      final categoryDropdown = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText ==
+                reopenedTranslations.text('expense_category'),
+      );
+      expect(categoryDropdown, findsOneWidget);
+      final categoryItems = tester
+          .widget<DropdownButtonFormField<String>>(categoryDropdown)
+          .items;
+      expect(categoryItems?.map((item) => item.value), contains('Utilities W2'));
     },
   );
 }

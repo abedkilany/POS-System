@@ -340,6 +340,13 @@ void main() {
 
     await addLine('0', '6');
     expect(find.byTooltip(tr.text('edit')), findsNothing);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(0, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
     await addLine('2', '6');
     expect(find.text('W02 fixture product'), findsOneWidget);
     await tester.tap(find.byTooltip(tr.text('edit')).last);
@@ -360,6 +367,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(tr.text('edit_purchase_line')), findsOneWidget);
     expect(find.text('W02 fixture product'), findsOneWidget);
+    expect(
+      find.text(
+        '${tr.text('total')}: ${formatUsdReferenceAmount(12, store.runtime.profile)}',
+      ),
+      findsOneWidget,
+    );
     await tester.enterText(editQty, '3');
     await tester.enterText(editCost, '7');
     await tester.tap(find.text(tr.text('save')).last);
@@ -432,6 +445,8 @@ void main() {
       ),
       findsOneWidget,
     );
+    expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
     expect(
       await store.inventory.totalStockFromSqlite('audit-w02-other-product'),
@@ -448,12 +463,20 @@ void main() {
     expect(saved.subtotal, 12);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
     final persistedLines = await SqliteMigrationManager.database!.customSelect(
-      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      'SELECT product_id, quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
       variables: <Variable<Object>>[Variable<String>(saved.id)],
     ).get();
     expect(persistedLines, hasLength(1));
+    expect(persistedLines.single.read<String>('product_id'), _productId);
     expect(persistedLines.single.read<double>('quantity'), 2);
     expect(persistedLines.single.read<double>('unit_cost'), 6);
+    final persistedSubtotal = persistedLines.fold<double>(
+      0,
+      (subtotal, line) => subtotal +
+          line.read<double>('quantity') * line.read<double>('unit_cost'),
+    );
+    expect(persistedSubtotal, 12);
+    expect(saved.subtotal, persistedSubtotal);
   });
 
   // AUD-T01C-W02-041 through AUD-T01C-W02-043, AUD-T01C-W02-112,
@@ -907,6 +930,7 @@ void main() {
         AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
     expect(find.text(reopenedTr.text('no_purchases_yet')), findsOneWidget);
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await _rowCount('purchase_items', '1 = 1', const []), 0);
     expect(await reopened.inventory.totalStockFromSqlite(_productId), 0);
   });
 

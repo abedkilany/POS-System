@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-006.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "bbc7a3366246124c2fd0344a5c3dda5cf60d4fa2",
+      "witness_revision": "bbc7a3366246124c2fd0344a5c3dda5cf60d4fa2",
+      "test_path": "test/runtime_audit_t01c_m01_w2_customer_ledger_owner_path_test.dart",
+      "line": 213,
+      "end_line": 281,
+      "selector": "empty customer ledger shows zero balance without transaction rows",
+      "reason": "The actual customer ledger opens for a customer with no account transactions and visibly shows zero balance and the empty-ledger state. An independent SQLite query confirms there are no active customer account-transaction rows for that customer. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
