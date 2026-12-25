@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "a2ac5381",
+  "scope": "M01-W3 received purchase edit calculation review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-020.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "received purchase edit retains payment and blocks underfunded reduction",
+        "line": 2538
+      },
+      "source_reference": "lib/data/app_store_purchases_draft_edit.dart:4-120; test/runtime_audit_w02_purchase_gap_cases_test.dart:2538-2575",
+      "verification_logic": "The fixture creates a received purchase at 4 × 6 with 10 paid, then edits it to 5 × 6. The test asserts the edited document remains received, paidAmount is 10, balanceDue is 20, and SQLite-backed stock is 5. These expected values follow directly from the fixture and edited quantity; it then verifies an underfunded reduction is rejected without changing the accepted quantity or stock.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Fixture-derived values, edit result and persisted stock assertion are offered for independent review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
