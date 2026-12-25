@@ -25,7 +25,7 @@ void main() {
     });
 
     test(
-      'editing category, brand, and unit renames matching product references',
+      'AUD-T01C-M02-W3-PRD-008-I-01 catalog names reject blank and normalized brand duplicates',
       () async {
         final category =
             CatalogItem(id: 'cat-old', nameEn: 'Audit Category', nameAr: '');
@@ -117,6 +117,30 @@ void main() {
           ),
           throwsArgumentError,
         );
+        await expectLater(
+          store.catalog.addOrUpdateBrand(
+            CatalogItem(
+              id: 'brand-normalized-duplicate',
+              nameEn: ' audit brand updated ',
+              nameAr: '',
+            ),
+          ),
+          throwsArgumentError,
+        );
+        expect(
+          store.catalog.brands.any(
+            (item) => item.id == 'brand-normalized-duplicate',
+          ),
+          isFalse,
+        );
+        final rejectedBrandRow = await SqliteMigrationManager.database!
+            .customSelect(
+          'SELECT COUNT(*) AS n FROM catalog_brands WHERE id = ?',
+          variables: const <Variable<Object>>[
+            Variable<String>('brand-normalized-duplicate'),
+          ],
+        ).getSingle();
+        expect(rejectedBrandRow.read<int>('n'), 0);
       },
     );
 
