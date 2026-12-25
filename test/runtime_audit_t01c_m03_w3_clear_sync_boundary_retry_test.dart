@@ -1,9 +1,12 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
+import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_identity.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -45,6 +48,54 @@ Future<M03Fixture> _pendingIdentityFixture() async {
 }
 
 void main() {
+  testWidgets(
+    'M03 Settings clear action updates persisted sync changes and queue',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture =
+          (await tester.runAsync(_pendingIdentityFixture))!;
+      addTearDown(fixture.close);
+      await tester.pumpWidget(
+        m03App(SettingsPage(
+          store: fixture.store,
+          onLocaleChanged: (_) {},
+          onThemeModeChanged: (_) {},
+          themeMode: ThemeMode.light,
+        )),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('sync')));
+      await tester.pumpAndSettle();
+
+      final clearAction =
+          find.widgetWithText(OutlinedButton, tr.text('clear_invalid_pending'));
+      expect(clearAction, findsOneWidget);
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      await tester.tap(clearAction);
+      await tester.pumpAndSettle();
+      expect(find.text(tr.text('clear_sync_settings_pending')), findsOneWidget);
+      await tester.tap(find.text(tr.text('clear')).last);
+      await tester.pumpAndSettle();
+
+      expect(fixture.store.sync.pendingChanges, isEmpty);
+      expect(fixture.store.sync.pendingQueue, isEmpty);
+      expect(find.text(tr.text('sync_settings_pending_cleared').replaceAll(
+        '{count}',
+        '1',
+      )), findsOneWidget);
+      final durable = await _syncStateRows(fixture);
+      expect(
+        jsonDecode(durable[SyncSqliteStore.syncChangesKey]! as String),
+        isEmpty,
+      );
+      expect(
+        jsonDecode(durable[SyncSqliteStore.syncQueueKey]! as String),
+        isEmpty,
+      );
+    },
+  );
+
   test(
     'M03 clearing with no eligible pending identity updates is a no-op',
     () async {
