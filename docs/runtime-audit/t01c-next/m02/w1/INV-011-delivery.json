@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "Clarified failure-axis scope: denial/wrong-type precondition cases and later success/replay do not inject persistence failure; source mutates live movement and sync before save. PARTIAL/NOT_RUN preserved.",
+    "evidence_update": "Adds an unexecuted injected SQLite review-write failure candidate comparing the live movement and sync change with independent durable reviewed fields and event reads. Status remains PARTIAL / NOT_RUN pending review and owner recovery guidance.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -19,21 +19,18 @@
       "axis": "failure_atomicity",
       "current_status": "PARTIAL",
       "witness": {
-        "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
-        "selector": "AUD-T01C-W11-INV011-REVIEW: correction review is authorized and idempotent",
-        "line_start": 1435,
-        "line_end": 1489,
-        "source_commit": "637081c527aded0938d048648c3e806bc5574b68",
-        "source_branch": "audit/t01c/m02/w11",
-        "line": 1435
+        "test_path": "test/runtime_audit_t01c_m02_w1_auto_correction_review_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-011-FA-01 review write failure compares live and durable correction",
+        "line_start": 15,
+        "line_end": 94
       },
       "source_reference": [
         "lib/data/app_store_inventory_count_reversal_batches.dart:248-284",
-        "test/runtime_audit_w11_stock_expiry_test.dart:1435-1530"
+        "test/runtime_audit_t01c_m02_w1_auto_correction_review_failure_atomicity_test.dart:15-94"
       ],
-      "verification_logic": "Witness lines 1448-1457 verify permission denial leaves reviewed_at empty/version 1; lines 1481-1490 verify wrong movement type refusal leaves the same persisted values. Later successful concurrent review/replay checks a single transition/event, but no failure is injected during persistence. Source updates the live movement and records sync change at 275-281 before awaiting `_saveDirty` at 282.",
+      "verification_logic": "The candidate installs a SQLite abort trigger on the reviewed_at update, calls reviewAutoCorrection, records the injected persistence exception, then checks the live reviewed movement and sync change against independent durable stock_movement and sync_events reads. The test is unexecuted and makes no observed-outcome claim.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Precondition refusals are not persistence-failure coverage. No injected write failure compares in-memory movement, durable reviewed fields, and sync queue after the source mutation order at 275-282. Keep PARTIAL; do not infer rollback behavior.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep PARTIAL pending independent review, permitted execution evidence, and owner-defined recovery/compensation behavior for any live, durable, or queue divergence.",
       "execution": "NOT_RUN"
     }
   ]
