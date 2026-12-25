@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "SEC-013.concurrency",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page.dart:178-185",
+    "lib/features/security/login_gate_page.dart:514-600",
+    "lib/features/security/login_gate_page_methods_02.dart:154-194",
+    "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart:72-153"
+  ],
+  "source_observation": "The registration form disables fields and the submit button while `_savingSetup` is true, and the LoginGate page sets that flag before awaiting the register POST. The private submit method itself has no early `_savingSetup` guard, so the source establishes UI disabling after rebuild but not serialization for direct or same-frame duplicate callback invocation.",
+  "candidate_review": "The unexecuted widget candidate holds the POST response pending, verifies the rendered submit button has a null callback, taps again, and checks one request plus no local owner before and after the denied response. This is a concrete pending-response UI witness if executed.",
+  "review_disposition": "Keep MISSING/NOT_RUN. The candidate covers rendered UI serialization for the observed pending interval; it does not establish server-side duplicate suppression or all direct callback interleavings. No broader concurrency result is claimed without an executed witness and a defined scope.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
