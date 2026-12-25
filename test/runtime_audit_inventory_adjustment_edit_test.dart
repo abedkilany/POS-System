@@ -100,6 +100,61 @@ void main() {
     expect(replacement.read<String>('movement_type'), 'inventory_adjustment');
     expect(replacement.read<double>('quantity'), 2);
 
+    // The inventory edit also crosses into the accounting ledger: the first
+    // posted adjustment must be reversed and the v2 replacement must carry
+    // the value of the edited two-unit adjustment.
+    final originalJournal = await db.customSelect(
+      '''SELECT id FROM journal_entries
+         WHERE reference_type = 'inventory_adjustment'
+           AND reference_id = ? AND deleted_at = ''
+         ORDER BY created_at, id LIMIT 1''',
+      variables: const <Variable<Object>>[Variable<String>(operationId)],
+    ).getSingle();
+    final originalJournalId = originalJournal.read<String>('id');
+    final reversalJournal = await db.customSelect(
+      '''SELECT id FROM journal_entries
+         WHERE reference_type = 'inventory_adjustment_reversal'
+           AND reversed_entry_id = ? AND status = 'posted' AND deleted_at = ''
+         LIMIT 1''',
+      variables: <Variable<Object>>[Variable<String>(originalJournalId)],
+    ).getSingle();
+    final replacementJournal = await db.customSelect(
+      '''SELECT id FROM journal_entries
+         WHERE reference_type = 'inventory_adjustment'
+           AND reference_id = ? AND status = 'posted' AND deleted_at = ''
+         LIMIT 1''',
+      variables: const <Variable<Object>>[
+        Variable<String>('$operationId:inventory_adjustment_edit:v2'),
+      ],
+    ).getSingle();
+    Future<void> expectBalancedJournalValue(String entryId, double value) async {
+      final rows = await db.customSelect(
+        '''SELECT debit, credit FROM journal_lines
+           WHERE entry_id = ? ORDER BY line_no''',
+        variables: <Variable<Object>>[Variable<String>(entryId)],
+      ).get();
+      expect(rows, hasLength(2));
+      final debit = rows.fold<double>(
+        0,
+        (sum, row) => sum + row.read<double>('debit'),
+      );
+      final credit = rows.fold<double>(
+        0,
+        (sum, row) => sum + row.read<double>('credit'),
+      );
+      expect(debit, value);
+      expect(credit, value);
+    }
+
+    await expectBalancedJournalValue(
+      reversalJournal.read<String>('id'),
+      20,
+    );
+    await expectBalancedJournalValue(
+      replacementJournal.read<String>('id'),
+      8,
+    );
+
     await expectLater(
       store.inventory.editStockAdjustment(
         operationReferenceId: operationId,

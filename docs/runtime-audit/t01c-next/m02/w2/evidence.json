@@ -329,6 +329,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_waste_reversal_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-INV-007-ATOMICITY injected journal failure rolls back waste reversal",
       "reason": "Injects failure on insertion of the reversal journal, which occurs within reverseWasteLossGroup’s SQLite transaction after batch restore and reversal movement insertion. The candidate checks direct durable stock, absence of reversal movement/journal, continued active original journal, and absence of the owner’s post-transaction reverse_waste sync event. Candidate remains PARTIAL and NOT_RUN pending independent review; this does not certify the successful reversal axis."
+    },
+    {
+      "requirement_id": "INV-005.cross_module",
+      "test_path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
+      "selector": "Posted adjustment edit reverses original journal and posts balanced v2 journal lines for edited amount",
+      "reason": "After the public posted-adjustment edit, the test directly queries the original journal, its posted reversal link, the v2 replacement journal and each journal’s durable debit/credit lines. For the seeded five units at unit cost four edited to two units, it expects reversal totals of 20/20 and replacement totals of 8/8. This is a cross-module accounting observation; candidate remains PARTIAL and NOT_RUN pending independent review."
     }
   ]
 }
