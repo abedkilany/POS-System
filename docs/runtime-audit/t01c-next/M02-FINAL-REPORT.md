@@ -12,11 +12,11 @@ Three workers were dispatched in parallel with requested configuration `gpt-6-lu
 
 | Worker | Branch head | Test files changed | Evidence claims recorded | Current assigned lane (accepted / partial / missing / blocked) |
 | --- | --- | ---: | ---: | --- |
-| M02-W1 | `dd9ee7a3859ea9f93b42c5d5b838db2bbd6c336b` | 4 new or strengthened | 0 acceptance claims | 152 / 24 / 9 / 6 |
-| M02-W2 | `334562b9ffa17f40a94ce51f8da8534d2830071f` | 5 new or strengthened | 1 accepted after independent review | 72 / 91 / 22 / 5 |
-| M02-W3 | `4193bca0f17b02cf1fea0a393d1d10560b3e8457` | 3 new or strengthened | 0 acceptance claims | 86 / 80 / 18 / 6 |
+| M02-W1 | `70338d274ab94f7cc81991b44747df4ef0096006` | 5 new or strengthened | 0 acceptance claims | 152 / 24 / 9 / 6 |
+| M02-W2 | `a9a503031b1befddbd2dfbd690d3080dba5c7cc3` | 5 new or strengthened | 1 accepted after independent review | 72 / 91 / 22 / 5 |
+| M02-W3 | `d4f9464cb3ea005a792a6e3200c1fe025efa4e7f` | 3 new or strengthened | 0 acceptance claims | 86 / 80 / 18 / 6 |
 
-W1's candidates record injected support password-reset and registration persistence failures, an owner-recovery replay candidate with durable identity/profile/session checks, and a barcode-label batch failure; BAR-004 and AUX-063 were documented as lacking a deterministic clock/reservation boundary and inverse operation. W2 added a direct SQLite read to the concurrent setup identity witness, then added negative settings/user/role failure candidates and duplicate profile sync effects. W2 documented that `SEC-014` calls a live sync engine without an injectable transport seam. W3 added a legacy-secret migration failure candidate and a scanner platform-stream witness, and documented that the scanner candidate does not exercise hardware decode or a calculation; W3 also retained same-warehouse transfer assertions and an adjustment replay candidate. No unrun failure or replay candidate was accepted from its expected result alone.
+W1's candidates record injected support password-reset and registration persistence failures, an owner-recovery replay candidate with durable identity/profile/session checks, and a barcode-label batch failure; BAR-004 and AUX-063 were documented as lacking a deterministic clock/reservation boundary and inverse operation. W2 added negative settings/user/role failure candidates, duplicate profile sync effects, print-profile failure, and incomplete-bootstrap failure/sync boundary notes. Its scoped review maps all 22 W2 missing rows and found no deterministic seam for PRD-024 overlap or a replay identity for barcode printing. W3 documented retry side effects for SEC-005/007/008: stable entity IDs do not prevent fresh timestamps, sync/audit effects, or salted hashes; no request key or approved retry contract exists. W3 also retained legacy-secret and scanner boundary findings, cost-repair sync/reversal gaps, same-warehouse transfer assertions, and an adjustment replay candidate. No unrun failure or replay candidate was accepted from its expected result alone.
 
 Persisted audit metadata identifies the architect session's requested model as `gpt-6-luna` with `high` reasoning. Orchestration accepted that exact configuration for all three worker launches. Neither architect nor worker sessions exposed a separate runtime receipt that independently verifies the active model and effort.
 
@@ -38,9 +38,9 @@ Other `PARTIAL` and `MISSING` items remain open because the current record lacks
 ## Branches and verification
 
 - Architect branch: `audit/t01c/next/architect-m02`; current review checkpoint includes decision 171 for `SET-001.concurrency`.
-- M02-W1 continuation: `audit/t01c/next/m02-w1` at `dd9ee7a3859ea9f93b42c5d5b838db2bbd6c336b`.
-- M02-W2 continuation: `audit/t01c/next/m02-w2` at `334562b9ffa17f40a94ce51f8da8534d2830071f`.
-- M02-W3 continuation: `audit/t01c/next/m02-w3` at `4193bca0f17b02cf1fea0a393d1d10560b3e8457`.
+- M02-W1 continuation: `audit/t01c/next/m02-w1` at `70338d274ab94f7cc81991b44747df4ef0096006`.
+- M02-W2 continuation: `audit/t01c/next/m02-w2` at `a9a503031b1befddbd2dfbd690d3080dba5c7cc3`.
+- M02-W3 continuation: `audit/t01c/next/m02-w3` at `d4f9464cb3ea005a792a6e3200c1fe025efa4e7f`.
 
 No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,175 statically accepted, 1,253 open, 298 historical cells; execution remains `NOT_RUN`. `git diff --check` passes. No changes were merged to `main` or the central branch.
 

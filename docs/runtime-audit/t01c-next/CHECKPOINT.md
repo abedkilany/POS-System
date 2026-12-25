@@ -283,3 +283,10 @@ Decision 141 accepted `MFG-015.permissions` after source review confirmed Manufa
 ## M02 secure handover checkpoint
 
 Stopped M02 production at the owner's request and secured all existing work. Current architect source was `e8706813c247dbd267ba4efa1dacaab3ca668670`; W1/W2/W3 heads are `9a135ed9e82eb371e012f6eb0c93090b70e2711c`, `d9b4dff74c1bedd2409a87c1c89bc4427d69eb34`, and `5c40779d4d20581f4cd461c70d2e76e67fb0c007`. Local/remote heads matched at verification. M02 moved from 310 open (71 missing, 221 partial, 18 blocked) to 265 (49 missing, 198 partial, 18 blocked); accepted count is 379. All execution remains `NOT_RUN`. No application code changed and no tests/analyzer/build/app/Actions were run. Resume on `audit/t01c/next/architect-m02` at the commit containing this checkpoint, review `M02-FINAL-REPORT.md`, `M02-remaining.csv`, and `BLOCKERS.md`, and continue only M02 after checking all branch heads.
+
+
+## M02 continuation checkpoint — 2026-12-25
+
+Resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23`. Architect decision 171 accepted `SET-001.concurrency`; M02 now has 380 accepted, 197 partial, 49 missing, 18 blocked (264 open). Repository-wide ledger totals are 2,175 accepted and 1,253 open, verified structurally; all evidence remains `NOT_RUN`.
+
+W1 current reviewed head is `70338d274ab94f7cc81991b44747df4ef0096006`; W2 is `a9a503031b1befddbd2dfbd690d3080dba5c7cc3`; W3 is `d4f9464cb3ea005a792a6e3200c1fe025efa4e7f`. All three branches were pushed and remote heads checked. Worker requests used `gpt-6-luna` / `high`; independent runtime receipts were not available. Current outputs include failure/replay candidates and source blockers; no additional claim was accepted in this checkpoint. No app code or runtime tooling was used.
