@@ -1,0 +1,87 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:ventio/core/services/account_auth_service.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+void main() {
+  testWidgets(
+    'M03 successful Direct entitlement refresh persists account cache result',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      await AccountAuthCache.save(
+        const AccountAuthCache(
+          mode: 'login',
+          accountId: 'm03-entitlement-account',
+          storeId: 'ST-M03AUDIT',
+          branchId: 'BR-M03AUDIT',
+          subscriptionStatus: 'active',
+          adminToken: 'm03-admin-before-refresh',
+          accountToken: 'm03-account-before-refresh',
+          refreshToken: 'm03-refresh-before-refresh',
+          directSyncEnabled: false,
+        ),
+      );
+      var requests = 0;
+      final client = MockClient((request) async {
+        requests++;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/auth/session');
+        expect(
+          jsonDecode(request.body),
+          <String, Object?>{'refreshToken': 'm03-refresh-before-refresh'},
+        );
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'ok': true,
+            'accountId': 'm03-entitlement-account',
+            'storeId': 'ST-M03AUDIT',
+            'branchId': 'BR-M03AUDIT',
+            'subscriptionStatus': 'active',
+            'accountToken': 'm03-account-after-refresh',
+            'refreshToken': 'm03-refresh-after-refresh',
+            'directSyncEnabled': true,
+          }),
+          200,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      final service = AccountAuthService(client: client);
+
+      final refreshed = await service.refreshSession(
+        accountToken: 'm03-account-before-refresh',
+        refreshToken: 'm03-refresh-before-refresh',
+      );
+      final cache = await AccountAuthService.cacheOnlineResult(
+        refreshed,
+        mode: 'login',
+      );
+
+      expect(requests, 1);
+      expect(refreshed.ok, isTrue);
+      expect(cache.directSyncEnabled, isTrue);
+      expect(cache.accountToken, 'm03-account-after-refresh');
+      expect(cache.refreshToken, 'm03-refresh-after-refresh');
+      expect(cache.adminToken, 'm03-admin-before-refresh');
+      final cacheRow = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(AccountAuthCache.key),
+        ],
+      ).getSingle();
+      final persisted =
+          jsonDecode(cacheRow.read<String>('value')) as Map<String, dynamic>;
+      expect(persisted['directSyncEnabled'], isTrue);
+      expect(persisted.containsKey('accountToken'), isFalse);
+      expect(
+        AccountAuthCache.load()?.accountToken,
+        'm03-account-after-refresh',
+      );
+      client.close();
+    },
+  );
+}
