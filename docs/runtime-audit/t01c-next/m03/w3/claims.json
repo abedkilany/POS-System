@@ -226,5 +226,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_concurrency_test.dart",
     "selector": "M03 overlapping recovery checkpoint requests produce one artifact",
     "reason": "Starts two verified checkpoint requests concurrently against an isolated Host and temporary backup directory, expects one successful verification and one running-state rejection, then verifies exactly one nonempty artifact and one recovery_checkpoint_created audit row."
+  },
+  {
+    "requirement_id": "SYS-004.permissions",
+    "test_path": "test/runtime_audit_t01c_m03_w3_recovery_identity_permissions_test.dart",
+    "selector": "M03 backup-export-only actor cannot download the recovery identity file",
+    "reason": "Applies an actor with backupExport but without backupRestore or backupManage, opens the exact Settings backup section, verifies the recovery-file download control is disabled, taps it, and confirms the save picker receives no request."
   }
 ]

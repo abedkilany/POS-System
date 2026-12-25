@@ -90,6 +90,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `AUX-013.concurrency` is a deterministic checkpoint overlap candidate. It starts two `createVerifiedCheckpoint` calls on the isolated Host fixture, expects one verified result and one running-state `StateError`, then asserts exactly one nonempty checkpoint artifact and one `recovery_checkpoint_created` audit row. Static review of `local_auto_backup_service_io.dart#L140-L157` confirms the first call sets the process-local running guard before asynchronous backup work; `disaster_recovery_service_io.dart#L82-L100` confirms both calls enter through the indexed verified-checkpoint service. Execution remains `NOT_RUN`.
 
+`SYS-004.permissions` is a restricted-role candidate for the recovery identity download. A session with `backupExport` only can enter Settings backups, but cannot use the `download_recovery_file` action, which requires `backupRestore` or `backupManage`. The test verifies the rendered button is disabled and no file-picker request is emitted. Static source review covers `settings_page.dart#L113-L116`, `#L198-L205`, and `settings_page_sections.dart#L748-L759`. Execution remains `NOT_RUN`.
+
 `AUX-042.permissions` uses the same restricted Maintenance Diagnostics route witness as `AUX-039.permissions`. The test now explicitly asserts the audit-integrity verification control is absent in addition to the DiagnosticsPage route being inaccessible. The scope is only route denial for the restricted actor; there is no claim about integrity-action authorization after page access. Execution remains `NOT_RUN`.
 
 The other reviewed routes remain open. No central ledger status was changed in this scan.
