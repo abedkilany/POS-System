@@ -105,4 +105,44 @@ void main() {
       expect(deleteEvent.read<String>('operation'), 'delete');
     },
   );
+
+  test(
+    'AUD-T01C-M02-W3-PRD-012-FA-01 failed product delete exposes cache and SQLite divergence',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const productId = 'm02-w3-product-delete-failure';
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: productId,
+        code: 'M02-W3-DELETE-FAILURE',
+        stock: 0,
+      ));
+      final db = SqliteMigrationManager.database!;
+      await db.customStatement('''
+        CREATE TEMP TRIGGER w3_reject_product_delete
+        BEFORE INSERT ON products
+        WHEN NEW.id = '$productId' AND NEW.deleted_at <> ''
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W3 product delete write failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.catalog.deleteProduct(productId),
+          throwsA(anything),
+        );
+
+        expect(store.catalog.productById(productId), isNull);
+        final persistedProduct = await db.customSelect(
+          'SELECT id, deleted_at FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(productId)],
+        ).getSingle();
+        expect(persistedProduct.read<String>('id'), productId);
+        expect(persistedProduct.read<String>('deleted_at'), isEmpty);
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS w3_reject_product_delete',
+        );
+      }
+    },
+  );
 }
