@@ -243,6 +243,11 @@ void main() {
         (item) => item.id == first.id,
       );
       expect(cancelled.isCancelled, isTrue);
+      final persistedCancelled = await db.customSelect(
+        'SELECT expense_status FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(first.id)],
+      ).getSingle();
+      expect(persistedCancelled.read<String>('expense_status'), 'Cancelled');
       final originalJournal = await db.customSelect(
         "SELECT id FROM journal_entries WHERE reference_type = 'expense' "
         "AND reference_id = ? AND deleted_at = ''",
@@ -265,6 +270,38 @@ void main() {
         ),
         isTrue,
       );
+      final reversalJournal = journalHistory.singleWhere(
+        (row) =>
+            row.read<String>('reversed_entry_id') ==
+            originalJournal.read<String>('id'),
+      );
+      expect(reversalJournal.read<String>('status'), 'posted');
+      final reversalLines = await db.customSelect(
+        'SELECT account_id, debit, credit FROM journal_lines '
+        'WHERE entry_id = ? ORDER BY line_no',
+        variables: <Variable<Object>>[
+          Variable<String>(reversalJournal.read<String>('id')),
+        ],
+      ).get();
+      expect(reversalLines, hasLength(2));
+      expect(
+        reversalLines.first.read<String>('account_id'),
+        officeExpenseAccount,
+      );
+      expect(reversalLines.first.read<double>('debit'), 0);
+      expect(reversalLines.first.read<double>('credit'), 7.5);
+      expect(reversalLines.last.read<String>('account_id'), cashAccount);
+      expect(reversalLines.last.read<double>('debit'), 7.5);
+      expect(reversalLines.last.read<double>('credit'), 0);
+      final survivingBulkMember = store.commerce.expenses.singleWhere(
+        (item) => item.id == second.id,
+      );
+      expect(survivingBulkMember.isPosted, isTrue);
+      final persistedSurvivor = await db.customSelect(
+        'SELECT expense_status FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(second.id)],
+      ).getSingle();
+      expect(persistedSurvivor.read<String>('expense_status'), 'Posted');
       final reversedOperation = await db.customSelect(
         'SELECT status FROM cash_operations WHERE idempotency_key = ?',
         variables: <Variable<Object>>[
