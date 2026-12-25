@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-016.permissions",
+      "manager": "M01",
+      "manager_head": "bd6e34d8d810f507d70ab618f083bc95dceed67f",
+      "witness_revision": "bd6e34d8d810f507d70ab618f083bc95dceed67f",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 276,
+      "end_line": 318,
+      "selector": "expenses viewer cannot open category creation controls",
+      "reason": "The view-only actor cannot activate Add Expense and cannot reach the category manager; the embedded type manager is reachable only from the disabled Add Expense form. An independent SQLite read confirms the master category catalog remains absent. This covers the type-management access boundary at its parent route. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -45173,6 +45173,21 @@
       "line": 220,
       "end_line": 370,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "bd6e34d8d810f507d70ab618f083bc95dceed67f",
+      "requirement_id": "EXP-016.permissions",
+      "witness_ref": "bd6e34d8d810f507d70ab618f083bc95dceed67f",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expenses viewer cannot open category creation controls",
+      "reason": "The view-only actor cannot activate Add Expense and cannot reach the category manager; the embedded type manager is reachable only from the disabled Add Expense form. An independent SQLite read confirms the master category catalog remains absent. This covers the type-management access boundary at its parent route. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 276,
+      "end_line": 318,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -76286,6 +76301,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 220,
         "end_line": 370,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-016.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The view-only actor cannot activate Add Expense and cannot reach the category manager; the embedded type manager is reachable only from the disabled Add Expense form. An independent SQLite read confirms the master category catalog remains absent. This covers the type-management access boundary at its parent route. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "bd6e34d8d810f507d70ab618f083bc95dceed67f",
+        "requirement_id": "EXP-016.permissions",
+        "witness_ref": "bd6e34d8d810f507d70ab618f083bc95dceed67f",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expenses viewer cannot open category creation controls",
+        "reason": "The view-only actor cannot activate Add Expense and cannot reach the category manager; the embedded type manager is reachable only from the disabled Add Expense form. An independent SQLite read confirms the master category catalog remains absent. This covers the type-management access boundary at its parent route. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 276,
+        "end_line": 318,
         "execution": "NOT_RUN"
       }
     }
