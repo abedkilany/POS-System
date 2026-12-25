@@ -103,6 +103,18 @@
       "reason": "Creates an authorized role and assigned user, edits the role's permissions, then independently reloads the role and user from SQLite. PermissionService resolves the updated inventory permission and rejects the removed sales permission for that user. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "SEC-012.normal",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "reason": "Drives the owner password form through successful validation and a mock control-plane success, verifies the exact request credentials, and confirms the old local owner password fails while the new password succeeds. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-012.invalid_boundary",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "reason": "Submits a wrong current owner password through the UI and verifies no remote request is sent and the existing local owner password remains valid before the successful-path attempt. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "PRD-005.cross_module",
       "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-005-N-01 category rename persists and updates linked product",
