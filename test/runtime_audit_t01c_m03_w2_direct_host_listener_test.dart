@@ -66,6 +66,14 @@ void main() {
     expect(signalingConnections, 1);
     expect(fixture.store.runtime.identity.isHost, isTrue);
 
+    final replayResult = await tester.runAsync(() => adapter.syncNow());
+    expect(replayResult?.ok, isTrue);
+    expect(signalingConnections, 1);
+    expect(requestPaths, <String>[
+      '/api/sync/ice-config',
+      '/api/sync/realtime',
+    ]);
+
     await tester.runAsync(() => signalingSockets.first.close());
     await tester.runAsync(
       () => listenerRestarted.future.timeout(const Duration(seconds: 6)),
