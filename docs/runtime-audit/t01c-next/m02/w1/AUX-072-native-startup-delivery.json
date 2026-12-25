@@ -1,0 +1,22 @@
+{
+  "lane": "M02-W1",
+  "requirements": [
+    "AUX-072.normal",
+    "AUX-072.physical_reads_writes",
+    "AUX-072.cross_module"
+  ],
+  "status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "candidate": "test/runtime_audit_t01c_m02_w1_startup_inventory_backfill_owner_test.dart",
+  "selector": "AUD-T01C-M02-W1-AUX-072-N-01 native startup backfill persists inventory and retires legacy stock",
+  "source_refs": [
+    "lib/core/storage/sqlite/sqlite_database_connection_io.dart:10-30",
+    "lib/core/services/local_database_service_impl_01.dart:151-220",
+    "lib/core/repositories/inventory_reconciliation_repository.dart:172-333",
+    "lib/data/app_store_core_loading_projections.dart:120-145",
+    "test/runtime_audit_t01c_m02_w1_startup_inventory_backfill_owner_test.dart"
+  ],
+  "witness": "The fixture creates a validated legacy database using the same default NativeDatabase file path that the Flutter-test connection resolves per isolate, closes it, and invokes AppStore.runtime.initialize without attaching a test database override. The candidate then checks that production startup removed products.stock, independently reads the exact warehouse_inventory row, and queries the resulting quantity through the AppStore inventory owner.",
+  "disposition": "This candidate covers the production startup wrapper and downstream inventory owner missing from the direct-repository fixture. Keep PARTIAL pending independent review; all assertions remain NOT_RUN and no runtime success is claimed.",
+  "verification": "Static source and diff review only; candidate was not executed."
+}
