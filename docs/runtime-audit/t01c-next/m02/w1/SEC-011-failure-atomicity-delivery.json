@@ -1,0 +1,31 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SEC-011-FAILURE-ATOMICITY",
+  "checkpoint": "70338d274ab94f7cc81991b44747df4ef0096006",
+  "current_status_counts": {
+    "PARTIAL": 1
+  },
+  "evidence_update": "Adds a NOT_RUN failure-stage candidate for owner identity recovery. A SQLite abort at app_identity_v1 persistence compares the changed in-memory AppIdentity against the unchanged durable identity and verifies that later profile/user persistence has not occurred.",
+  "acceptance_claims": 0,
+  "execution": "NOT_RUN",
+  "items": [
+    {
+      "requirement_id": "SEC-011.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_owner_recovery_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-011-FA-01 identity write failure leaves recovered cache ahead of durable identity"
+      },
+      "source_reference": [
+        "lib/data/app_store_access_auth.dart:336-370",
+        "lib/core/services/local_database_service_impl_03.dart:79-115",
+        "lib/data/app_store_access_auth.dart:372-411"
+      ],
+      "verification_logic": "The candidate reads the durable app_identity_v1 row, injects an abort on the next identity settings insert, and invokes owner recovery. It then compares the new in-memory store/branch identity against the unchanged durable identity, checks profile state remains unchanged, and verifies the preexisting owner row remains singular. The method assigns _appIdentity before awaiting the settings write, while profile/user changes occur only after that await.",
+      "proposed_status": "PARTIAL_RETAIN",
+      "blocker": "This is an unexecuted failure-state assertion, not successful failure atomicity or an approved partial-failure contract. The concrete cache/durable split requires a behavior resolution or application compensation before acceptance.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
