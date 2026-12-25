@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.cross_module",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/services/direct_control_plane_service_methods_03.dart:194-203",
+    "lib/core/services/lan_sync_service_io_methods_03.dart:199-206,304-314",
+    "lib/core/services/lan_sync_service_io_methods_04.dart:140-160"
+  ],
+  "review": "The UI invokes a sync engine and then reads a local suspension projection. Direct transport can decode Host access fields and clear or set local state; LAN applies pulled changes, saves cursor metadata, sends an ACK to the Host, and clears local suspension after the successful pull path.",
+  "technical_limit": "The local runtime projection is not a receiving Host state or acknowledgment. Source references show possible cross-module pathways, but no behavior candidate drives the LoginGate operation and asserts the exact receiving-side Host result/ACK plus corresponding local state. The Direct access check and LAN push/pull acknowledgment are distinct flows and cannot serve as interchangeable evidence.",
+  "recommendation": "Retain MISSING / NOT_RUN pending a transport-specific receiver fixture that drives the LoginGate action and observes the named cross-module handoff and local consequence."
+}
