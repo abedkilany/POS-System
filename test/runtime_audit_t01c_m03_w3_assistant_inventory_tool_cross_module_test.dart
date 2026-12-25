@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:ventio/features/assistant/assistant_chat_history_store.dart';
 import 'package:ventio/features/assistant/assistant_conversation_service.dart';
 import 'package:ventio/features/assistant/assistant_provider.dart';
 import 'package:ventio/features/assistant/assistant_provider_settings_service.dart';
@@ -117,7 +119,7 @@ void main() {
   );
 
   testWidgets(
-    'M03 assistant service provider failure leaves no service-owned history rows',
+    'M03 provider failure can be stored as a failed assistant turn',
     (tester) async {
       final fixture = await m03OpenWidgetFixture(tester);
       const provider = AssistantProvider.openAi;
@@ -145,18 +147,98 @@ void main() {
         transport: AssistantProviderTransport(client: client),
       );
       addTearDown(service.close);
+      final history = AssistantChatHistoryStore();
+      const userQuestion = 'M03 provider failure boundary question';
+      final pending = await history.beginExchange(
+        fixture.store,
+        userContent: userQuestion,
+      );
 
       await expectLater(
         service.ask(
           store: fixture.store,
           provider: provider,
           model: 'gpt-4o-mini',
-          question: 'M03 provider failure boundary question',
+          question: userQuestion,
         ),
         throwsA(anything),
       );
+      await history.failExchange(
+        fixture.store,
+        exchangeId: pending.exchangeId,
+        friendlyMessage: 'M03 provider failure was saved',
+      );
 
       expect(requestCount, 1);
+      final conversations = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM assistant_conversations',
+      ).getSingle();
+      final turns = await fixture.database.customSelect(
+        'SELECT user_content, assistant_content, assistant_status '
+        'FROM assistant_chat_turns WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(pending.exchangeId),
+        ],
+      ).getSingle();
+      expect(conversations.read<int>('row_count'), 1);
+      expect(turns.read<String>('user_content'), userQuestion);
+      expect(turns.read<String>('assistant_content'),
+          'M03 provider failure was saved');
+      expect(turns.read<String>('assistant_status'), 'failed');
+    },
+  );
+
+  testWidgets(
+    'M03 replaying the same assistant service question repeats no local writes',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      const provider = AssistantProvider.openAi;
+      await AssistantProviderSettingsService.saveApiKey(
+        store: fixture.store,
+        provider: provider,
+        apiKey: 'M03-replay-test-key',
+      );
+      await AssistantProviderSettingsService.setBusinessDataConsent(
+        store: fixture.store,
+        provider: provider,
+        granted: true,
+      );
+      var requestCount = 0;
+      final client = MockClient((request) async {
+        requestCount++;
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        expect(body['store'], isFalse);
+        expect(request.body, contains('M03 replayed service question'));
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'status': 'completed',
+            'output_text': 'M03 replayed service answer',
+            'output': <Object?>[],
+          }),
+          200,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      final service = AssistantConversationService(
+        transport: AssistantProviderTransport(client: client),
+      );
+      addTearDown(service.close);
+
+      final first = await service.ask(
+        store: fixture.store,
+        provider: provider,
+        model: 'gpt-4o-mini',
+        question: 'M03 replayed service question',
+      );
+      final replay = await service.ask(
+        store: fixture.store,
+        provider: provider,
+        model: 'gpt-4o-mini',
+        question: 'M03 replayed service question',
+      );
+
+      expect(requestCount, 2);
+      expect(first.answer, replay.answer);
       final conversations = await fixture.database.customSelect(
         'SELECT COUNT(*) AS row_count FROM assistant_conversations',
       ).getSingle();
