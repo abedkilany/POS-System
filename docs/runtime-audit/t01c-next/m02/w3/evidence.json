@@ -869,6 +869,22 @@
         "test/runtime_audit_product_catalog_test.dart:257-359",
         "test/runtime_audit_product_catalog_test.dart:535-558"
       ]
+    },
+    {
+      "requirement_id": "PRD-001.cross_module",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-001-X-01 product editor routes quick add to the sales grid store",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The source-contract candidate checks that product creation completes before the optional quick-add callback runs and that the callback persists sale_quick_product_pages_v1. A separate SalesPage source contract checks that the consumer loads and saves that same key and its twelve-slot page model. This maps the catalog-to-sales storage wiring, but neither product-editor widget interaction nor a resulting sale-cart insertion is exercised, so status remains partial; execution is NOT_RUN.",
+      "source_references": [
+        "lib/features/products/products_page_methods_02.dart:575-615",
+        "lib/features/products/products_page_methods_03.dart:118-146",
+        "lib/features/sales/sales_page.dart:113-119",
+        "lib/features/sales/sales_page_quick_products.dart:202-228",
+        "test/runtime_audit_product_catalog_test.dart:502-517",
+        "test/runtime_audit_sales_documents_test.dart:209-233"
+      ]
     }
   ]
 }
