@@ -130,16 +130,30 @@ void main() {
     test('AUD-T01C-W16-SEC-002 remembered login persists normalized credentials', () async {
       // AUD-T01C-W16-SEC-002-CROSS: account authentication updates session/user state.
       // AUD-T01C-W16-SEC-002-PHYSICAL: the SQLite row is read after login.
+      // AUD-T01C-W16-SEC-002-RESTART: fresh AppStore restores remembered user.
       await store.security.logout();
       expect(await store.security.login(' OWNER ', 'OwnerPass123', remember: true), isTrue);
       expect(store.security.activeUser?.username, 'owner');
+      final rememberedUserId = store.security.activeUser!.id;
       final row = (await BusinessSqliteStore.readUsers(
         SqliteMigrationManager.database!,
       )).singleWhere((user) => user.id == store.security.activeUser!.id);
       expect(row.lastLoginAt, isNotNull);
       expect(row.passwordHash, isNot('OwnerPass123'));
-      await store.security.logout();
-      expect(store.security.activeUser, isNull);
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      final restarted = AppStore();
+      try {
+        await restarted.runtime.initialize();
+        expect(restarted.security.activeUser?.id, rememberedUserId);
+        expect(restarted.security.rememberLogin, isTrue);
+        expect(LocalDatabaseService.getString('active_user_v1'), rememberedUserId);
+        expect(LocalDatabaseService.getString('remember_login_v1'), 'true');
+      } finally {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      }
     });
 
     test('AUD-T01C-W16-SEC-002 concurrent and repeated logins keep one account', () async {
