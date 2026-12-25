@@ -228,6 +228,14 @@ void main() {
         ).getSingle();
         expect(persistedActiveUser.read<String>('value'), '');
         expect(persistedRememberLogin.read<String>('value'), 'true');
+        final mirroredActiveUser = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'active_user_v1'",
+        ).getSingle();
+        final mirroredRememberLogin = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'remember_login_v1'",
+        ).getSingle();
+        expect(mirroredActiveUser.read<String>('value'), '');
+        expect(mirroredRememberLogin.read<String>('value'), 'true');
         expect(await _syncEventCount(), eventsBeforeRestart);
         expect(await _pendingSyncChangeCount(), pendingChangesBeforeRestart);
       } finally {
