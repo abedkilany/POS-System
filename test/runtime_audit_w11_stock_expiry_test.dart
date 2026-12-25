@@ -1722,4 +1722,91 @@ void main() {
     ).getSingle();
     expect((balances.data['quantity'] as num).toDouble(), 5);
   });
+
+
+  // AUD-T01C-M02-W3-INV009-CALCULATION
+  test('AUD-T01C-M02-W3-INV009-CALCULATION positive batch adjustment values stock and journal at batch cost',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    const productId = 'm02-w3-inv009-calc-product';
+    const openingOperationId = 'm02-w3-inv009-calc-opening';
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(
+        id: productId,
+        code: 'M02-INV009-CALC',
+        stock: 0,
+        cost: 4,
+      ),
+    );
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'M02 INV009 calculation warehouse',
+      code: 'M02-INV009-CALC',
+    );
+    await store.inventory.adjustStock(
+      productId: productId,
+      warehouseId: warehouse.id,
+      quantityDelta: 5,
+      reason: 'calculation baseline',
+      operationReferenceId: openingOperationId,
+    );
+    final db = SqliteMigrationManager.database!;
+    final batch = await db.customSelect(
+      "SELECT id, unit_cost FROM inventory_batches WHERE source_id = ? AND deleted_at = ''",
+      variables: const <Variable<Object>>[
+        Variable<String>(openingOperationId),
+      ],
+    ).getSingle();
+    final batchId = batch.read<String>('id');
+    expect(batch.read<double>('unit_cost'), 4);
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'm02-w3-inv009-calc-manager',
+        fullName: 'M02 INV009 Calculation Manager',
+        username: 'm02-w3-inv009-calc-manager',
+        passwordHash: '',
+        roleId: 'm02-w3-inv009-calc-manager',
+        extraPermissions: <String>{AppPermission.inventoryCorrectionsManage},
+      ),
+      currentRole: 'M02 INV009 Calculation Manager',
+      permissions: <String>{AppPermission.inventoryCorrectionsManage},
+      rememberLogin: false,
+    );
+
+    await store.inventory.adjustExpiryBatchStock(
+      productId: productId,
+      warehouseId: warehouse.id,
+      batchId: batchId,
+      quantityDelta: 2,
+      reason: 'add two counted units',
+    );
+
+    final balance = await db.customSelect(
+      'SELECT quantity FROM inventory_batch_balances WHERE batch_id = ? AND warehouse_id = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(batchId),
+        Variable<String>(warehouse.id),
+      ],
+    ).getSingle();
+    expect(balance.read<double>('quantity'), 7);
+    final movement = await db.customSelect(
+      "SELECT movement_group_id, quantity, unit_cost FROM stock_movements WHERE batch_id = ? AND movement_type = 'count_adjustment' AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(batchId)],
+    ).getSingle();
+    expect(movement.read<double>('quantity'), 2);
+    expect(movement.read<double>('unit_cost'), 4);
+    final journal = await db.customSelect(
+      "SELECT id FROM journal_entries WHERE reference_type = 'inventory_adjustment' AND reference_id = ? AND status = 'posted' AND deleted_at = ''",
+      variables: <Variable<Object>>[
+        Variable<String>(movement.read<String>('movement_group_id')),
+      ],
+    ).getSingle();
+    final lines = await db.customSelect(
+      'SELECT debit, credit FROM journal_lines WHERE entry_id = ?',
+      variables: <Variable<Object>>[Variable<String>(journal.read<String>('id'))],
+    ).get();
+    expect(lines, hasLength(2));
+    expect(lines.fold<double>(0, (sum, row) => sum + row.read<double>('debit')), 8);
+    expect(lines.fold<double>(0, (sum, row) => sum + row.read<double>('credit')), 8);
+  });
+
 }

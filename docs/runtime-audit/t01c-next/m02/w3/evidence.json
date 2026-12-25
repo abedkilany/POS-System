@@ -1001,6 +1001,19 @@
         "lib/data/app_store_startup_migrations.dart:111-135",
         "test/runtime_audit_w12_accounting_migration_test.dart:62-101"
       ]
+    },
+    {
+      "requirement_id": "INV-009.calculation",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV009-CALCULATION positive batch adjustment values stock and journal at batch cost",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate seeds five units at a direct batch unit cost of 4, then applies a positive batch adjustment of 2. It independently checks the durable batch balance is 7, the new movement quantity and unit cost are 2 and 4, and the posted adjustment journal contains two lines whose debit and credit totals are each 8. The expected valuation is fixture-derived (2 \u00d7 4); execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:366-510",
+        "lib/core/services/accounting_service_inventory_mutations.dart:256-320",
+        "test/runtime_audit_w11_stock_expiry_test.dart:1727-1810"
+      ]
     }
   ]
 }
