@@ -61,6 +61,7 @@ void main() {
       ).getSingle();
       final oldIdentity = jsonDecode(oldIdentityRow.read<String>('value'))
           as Map<String, dynamic>;
+      final oldIdentityModel = AppIdentity.fromJson(oldIdentity);
       const trigger = 'audit_m02_w1_reject_registration_identity_write';
       await database.customStatement('''
         CREATE TRIGGER $trigger
@@ -72,6 +73,7 @@ void main() {
       ''');
 
       try {
+        await Future<void>.delayed(const Duration(milliseconds: 2));
         await http.runWithClient(() async {
           final result = await AccountAuthService().register(
             username: 'register_failure_owner',
@@ -112,8 +114,13 @@ void main() {
         expect(registrationRequests, 1);
         expect(store.runtime.identity.storeId, newStoreId);
         expect(store.runtime.identity.branchId, newBranchId);
+        expect(
+          store.runtime.identity.updatedAt.isAfter(oldIdentityModel.updatedAt),
+          isTrue,
+        );
         expect(durableIdentity['storeId'], oldIdentity['storeId'] ?? oldStoreId);
         expect(durableIdentity['branchId'], oldIdentity['branchId']);
+        expect(durableIdentity['updatedAt'], oldIdentity['updatedAt']);
         expect(
           durableUsers.any((user) => user.username == 'register_failure_owner'),
           isFalse,
