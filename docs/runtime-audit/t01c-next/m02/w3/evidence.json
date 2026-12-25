@@ -251,12 +251,6 @@
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
       "reason": "Selects a catalog product in the warehouse-transfer UI and checks the line's displayed available quantity against the seeded source-warehouse stock before editing the draft line. Candidate execution remains NOT_RUN."
-    },
-    {
-      "requirement_id": "INV-030.reversal",
-      "test_path": "test/runtime_audit_w12_traceability_test.dart",
-      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
-      "reason": "Adds a product to a transfer draft and later removes that same line, then checks the displayed line count and total return to zero and source warehouse stock remains unchanged. Candidate execution remains NOT_RUN."
     }
   ]
 }
