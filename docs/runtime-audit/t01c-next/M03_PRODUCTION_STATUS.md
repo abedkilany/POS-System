@@ -139,3 +139,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Status decision `architect-status-decisions-014.json` keeps AUX-023.physical_reads_writes PARTIAL: the UI and local account-auth cache are observable, while remote reset persistence is not observable through the mocked endpoint.
 - Current counts: 2,216 accepted and 1,212 open globally; M03 has 312 accepted and 324 open (244 missing, 68 partial, 12 blocked). Tests remain `NOT_RUN`.
 - W1 candidates now include AUX-051 PDF export reopen and SYS-007 factory reset concurrency; W2 added AUX-023 UI concurrency and SYS-003 backup permission; W3 mapped AUX-024 invalid-host and added a local transfer failure split. Current fetched heads are listed below after fetch.
+
+## Active production checkpoint 12
+
+- Decision `architect-decisions-200.json` accepts AUX-004.cross_module using a posted sale reference that prevents tombstone cleanup after sync acknowledgement. The duplicate AUX-006.restart candidate was not counted because an earlier file-backed witness already covers that requirement.
+- Latest ledger: 2,217 accepted and 1,211 open globally. Current M03 totals are recorded by `requirements.csv`; all accepted tests remain `NOT_RUN`.
+- W1 is back on distinct keys after removing the duplicate restart test; W2 has started more AUX-004 cleanup coverage; W3 has been directed to continue outside AUX-024 after documenting its open limits.
+- Continue active production until the remaining feasible M03 axes have witnesses or technical blockers with source references. No tests/analyzer/build/app/CI were run.

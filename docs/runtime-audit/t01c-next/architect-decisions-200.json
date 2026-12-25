@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-004.cross_module",
+      "manager": "M03",
+      "manager_head": "523367d091ffe252131a103a32fa633470d81626",
+      "witness_revision": "523367d091ffe252131a103a32fa633470d81626",
+      "test_path": "test/runtime_audit_t01c_m03_w2_cleanup_referenced_sale_test.dart",
+      "line": 8,
+      "end_line": 51,
+      "selector": "AUX-004 cleanup preserves a tombstone referenced by a posted sale",
+      "reason": "The domain witness creates a posted sale referencing a product, marks that product as an expired tombstone, confirms its sync changes are acknowledged, and invokes public cleanup. It verifies cleanup retains both the tombstone and the exact sale line, so retention follows a cross-module sales reference rather than pending sync. Execution remains NOT_RUN."
+    }
+  ]
+}
