@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "AUX-073.retry_idempotency",
+  "candidate_status": "ACCEPT_READY_NOT_RUN_FOR_FOUNDATION_NORMALIZATION_RETRY",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:197-210",
+    "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:711-737",
+    "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:55-148",
+    "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:153-211"
+  ],
+  "review": "The successful normalization case seeds duplicate active rows plus a tombstone and blank-ID rows, runs initializeFoundation, checks deterministic newest/tie-break winner and preservation of history/blanks, then runs initializeFoundation again and checks one active row and the same repository-visible cost after reload. The second case injects a delete abort inside _normalizeProductCostRows transaction, verifies both active rows and missing unique index remain after rollback, drops the trigger, then invokes two overlapping foundation retries and verifies one active row remains. Source shows normalization deletes all but one active nonblank product row and creates a partial unique index in one transaction. Together these observations support idempotent replay after success and retry after rollback for this migration boundary. Recommend accept-ready for this specific database normalization operation; no app/API request identity is needed for the deterministic migration. Execution remains NOT_RUN.",
+  "scope_note": "This does not certify other startup migration effects or broader repository restart behavior. No test was executed."
+}
