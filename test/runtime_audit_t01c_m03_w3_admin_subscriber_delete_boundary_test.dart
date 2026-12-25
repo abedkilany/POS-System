@@ -50,6 +50,36 @@ void main() {
     client.close();
   });
 
+  test('M03 successful subscriber delete decodes its endpoint result',
+      () async {
+    var requests = 0;
+    final client = MockClient((request) async {
+      requests++;
+      expect(request.method, 'DELETE');
+      expect(request.url.path, '/api/admin/subscribers');
+      expect(jsonDecode(request.body), <String, Object?>{
+        'accountId': _subscriber.accountId,
+      });
+      return http.Response(
+        '{"ok":true,"message":"M03 account removed",'
+        '"accountId":"${_subscriber.accountId}"}',
+        200,
+      );
+    });
+    final service = AccountAuthService(client: client);
+
+    final result = await service.deleteAdminSubscriber(
+      adminToken: 'm03-admin-token',
+      subscriber: _subscriber,
+    );
+
+    expect(requests, 1);
+    expect(result.ok, isTrue);
+    expect(result.message, 'M03 account removed');
+    expect(result.accountId, _subscriber.accountId);
+    client.close();
+  });
+
   test('M03 subscriber delete rejects a blank admin token before HTTP',
       () async {
     var requests = 0;
