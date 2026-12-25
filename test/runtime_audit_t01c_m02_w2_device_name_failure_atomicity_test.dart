@@ -17,8 +17,14 @@ void main() {
       final beforeRow = await db.customSelect(
         "SELECT value FROM settings WHERE key = 'app_identity_v1'",
       ).getSingle();
+      final beforeMirrorRow = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle();
       final beforeIdentity =
           jsonDecode(beforeRow.read<String>('value')) as Map<String, dynamic>;
+      final beforeMirror =
+          jsonDecode(beforeMirrorRow.read<String>('value'))
+              as Map<String, dynamic>;
       final beforeEventCount = await db.customSelect(
         "SELECT COUNT(*) AS n FROM sync_events "
         "WHERE entity_type = 'app_identity' AND entity_id = ? "
@@ -53,6 +59,13 @@ void main() {
         final afterIdentity =
             jsonDecode(afterRow.read<String>('value')) as Map<String, dynamic>;
         expect(afterIdentity, beforeIdentity);
+        final afterMirrorRow = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+        ).getSingle();
+        expect(
+          jsonDecode(afterMirrorRow.read<String>('value')),
+          beforeMirror,
+        );
         final afterEventCount = await db.customSelect(
           "SELECT COUNT(*) AS n FROM sync_events "
           "WHERE entity_type = 'app_identity' AND entity_id = ? "
