@@ -228,3 +228,10 @@ At the final checkpoint, three workers were active on their existing lanes using
 This is an in-progress checkpoint, not final closeout. The team resumed at 1,950 accepted mandatory pairs and now records 1,986 accepted, 732 partial, 665 missing, and 45 blocked (1,442 open; M01=567, M02=385, M03=490). Net gain is 36 accepted pairs in approximately 38 minutes (~57/hour). Accepted in the latest interval: `PUR-002.invalid_boundary`, `AUX-003.permissions`, `PUR-002.reversal`, `PUR-003.failure_atomicity`, and `AUX-013.cross_module`. All evidence remains `NOT_RUN`; the structural ledger verifier passed after reconciliation.
 
 Three workers remain active with `gpt-6-luna` / `high` in their prior M01, M02, and M03 ownership. See the current checkpoint and `summary.json` for reconciled counts. No app code changes or runtime/build/analysis/CI execution occurred. Continue to the scheduled final 10-minute closeout and publish a fresh handover then.
+
+
+## Continuation 23 — 2026-12-25 09:40 UTC — active checkpoint
+
+This is a continuing checkpoint, not closeout. The 09:36 review boundary was 2,027 accepted; the latest central state at 09:40 is 2,029 `ACCEPTED_NOT_RUN` (59.19%), 715 `PARTIAL`, 639 `MISSING`, and 45 `BLOCKED`. There are 1,399 open mandatory pairs: M01=539, M02=382, M03=478. Net progress is +79 accepted against the requested 1,950 start baseline, about 68 accepted/hour over approximately 70 minutes; the 09:06→09:36 slice was +41 (~82/hour). All evidence remains `NOT_RUN`.
+
+The three workers remain active on their existing manager ownership. Interval case counts and approximate effort splits are documented in CHECKPOINT.md; tests were not run. Worker lane refs were queried with `git ls-remote` and recorded in `branch-inventory.csv`. `verify_ledger.py` passed at this checkpoint. No app source changed, no analyzer/build/app/Actions ran, and no merge to main occurred. The 298 historical cells remain unresolved; keep T01c open and reserve the final ten minutes for orderly closeout.

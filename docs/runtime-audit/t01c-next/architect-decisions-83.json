@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "MFG-011.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "9dd2d961a3c492f8b532525d0a9ce8cac652db10",
+      "witness_revision": "9dd2d961a3c492f8b532525d0a9ce8cac652db10",
+      "test_path": "test/runtime_audit_w13_manufacturing_print_test.dart",
+      "line": 65,
+      "end_line": 87,
+      "selector": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
+      "reason": "The indexed estimate is tested at both zero and negative output quantities and returns zero unit cost. The linked print builder still produces a PDF for both invalid quantities, and an independent SQLite read confirms the stored BOM line count is unchanged. This supplies the bounded invalid-output behavior required by the source contract. Execution remains NOT_RUN."
+    }
+  ]
+}

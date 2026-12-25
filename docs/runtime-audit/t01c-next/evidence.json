@@ -45473,6 +45473,36 @@
       "line": 13,
       "end_line": 229,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "06d9e3537390e0bb3baccdc4883ab455151164cd",
+      "requirement_id": "EXP-004.permissions",
+      "witness_ref": "06d9e3537390e0bb3baccdc4883ab455151164cd",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "expense viewer cannot access draft posting action",
+      "reason": "An actor with expenses.view only opens a persisted draft's actual action menu. The Post action is absent, and independent SQLite reads confirm the expense remains Draft with no linked journal. This covers the posting permission boundary and its durable effect. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 118,
+      "end_line": 217,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "9dd2d961a3c492f8b532525d0a9ce8cac652db10",
+      "requirement_id": "MFG-011.invalid_boundary",
+      "witness_ref": "9dd2d961a3c492f8b532525d0a9ce8cac652db10",
+      "test_path": "test/runtime_audit_w13_manufacturing_print_test.dart",
+      "selector": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
+      "reason": "The indexed estimate is tested at both zero and negative output quantities and returns zero unit cost. The linked print builder still produces a PDF for both invalid quantities, and an independent SQLite read confirms the stored BOM line count is unchanged. This supplies the bounded invalid-output behavior required by the source contract. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 65,
+      "end_line": 87,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -76966,6 +76996,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 229,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-004.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An actor with expenses.view only opens a persisted draft's actual action menu. The Post action is absent, and independent SQLite reads confirm the expense remains Draft with no linked journal. This covers the posting permission boundary and its durable effect. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "06d9e3537390e0bb3baccdc4883ab455151164cd",
+        "requirement_id": "EXP-004.permissions",
+        "witness_ref": "06d9e3537390e0bb3baccdc4883ab455151164cd",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "expense viewer cannot access draft posting action",
+        "reason": "An actor with expenses.view only opens a persisted draft's actual action menu. The Post action is absent, and independent SQLite reads confirm the expense remains Draft with no linked journal. This covers the posting permission boundary and its durable effect. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 118,
+        "end_line": 217,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-011.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The indexed estimate is tested at both zero and negative output quantities and returns zero unit cost. The linked print builder still produces a PDF for both invalid quantities, and an independent SQLite read confirms the stored BOM line count is unchanged. This supplies the bounded invalid-output behavior required by the source contract. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "9dd2d961a3c492f8b532525d0a9ce8cac652db10",
+        "requirement_id": "MFG-011.invalid_boundary",
+        "witness_ref": "9dd2d961a3c492f8b532525d0a9ce8cac652db10",
+        "test_path": "test/runtime_audit_w13_manufacturing_print_test.dart",
+        "selector": "recipe print preparation refreshes catalog costs and builds valid PDF without business writes",
+        "reason": "The indexed estimate is tested at both zero and negative output quantities and returns zero unit cost. The linked print builder still produces a PDF for both invalid quantities, and an independent SQLite read confirms the stored BOM line count is unchanged. This supplies the bounded invalid-output behavior required by the source contract. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 65,
+        "end_line": 87,
         "execution": "NOT_RUN"
       }
     }
