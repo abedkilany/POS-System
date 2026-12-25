@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_basis": "Architect M01-W2 open-key list at commit 163f9fac, with later accepted-key reconciliation from Architect.",
+  "execution": "NOT_RUN",
+  "bundle_summary": {
+    "keys": 13,
+    "review_candidates": 0,
+    "open_no_exact_witness": 13,
+    "acceptance_claimed": false
+  },
+  "open_requirements_without_exact_witness": [
+    {
+      "requirement_id": "CUS-007.calculation",
+      "current_status": "MISSING",
+      "reason": "The indexed output is a customer account statement PDF. Current print observers expose opaque bytes and do not allow independent reading of statement line amounts, signs, or totals."
+    },
+    {
+      "requirement_id": "CUS-007.retry_idempotency",
+      "current_status": "MISSING",
+      "reason": "Printing has no stable statement-generation identity or supported replay contract. Repeating a physical print dispatch is a second expected side effect, so a duplicate dispatch does not prove idempotency."
+    },
+    {
+      "requirement_id": "CUS-007.concurrency",
+      "current_status": "MISSING",
+      "reason": "Concurrent print dispatches are external side effects and the current statement print API exposes no deterministic overlap barrier or stable request identity for independently checking all output artifacts."
+    },
+    {
+      "requirement_id": "SAL-013.calculation",
+      "current_status": "MISSING",
+      "reason": "The indexed output is a monetary sales invoice PDF. Available print observers expose PDF bytes or dispatch metadata without a semantic reader for the rendered line and total values."
+    },
+    {
+      "requirement_id": "SAL-020.calculation",
+      "current_status": "MISSING",
+      "reason": "The indexed output is a monetary credit-note PDF. Available print observers expose PDF bytes or dispatch metadata without a semantic reader for the rendered line and total values."
+    },
+    {
+      "requirement_id": "PUR-014.calculation",
+      "current_status": "MISSING",
+      "reason": "The indexed output is a purchase PDF and no current test surface independently reads the rendered amount and currency values from that artifact."
+    },
+    {
+      "requirement_id": "CSH-011.calculation",
+      "current_status": "MISSING",
+      "reason": "The indexed output is a shift-summary/detail PDF. The current observer can confirm dispatch and PDF signature but cannot read or assert rendered expected, counted, difference, and movement totals."
+    },
+    {
+      "requirement_id": "ACC-019.sync",
+      "current_status": "MISSING",
+      "reason": "The all-assets depreciation posting writes journal and audit records, but no exact serialized depreciation sync payload, receiver state, or ACK witness is available in the current owner route."
+    },
+    {
+      "requirement_id": "RPT-019.invalid_boundary",
+      "current_status": "MISSING",
+      "reason": "Existing date-picker bounds assertions do not drive a threshold or rejected input through a selected accounting report and assert the resulting report or output."
+    },
+    {
+      "requirement_id": "AUX-030.retry_idempotency",
+      "current_status": "MISSING",
+      "reason": "The Direct supplier trace is process-local diagnostic output after a conditional direct sync. The current tests have no deterministic Direct-mode trace producer or replay identity with which to verify a same-intent retry."
+    },
+    {
+      "requirement_id": "AUX-030.concurrency",
+      "current_status": "MISSING",
+      "reason": "No deterministic Direct-mode transport seam is available to overlap supplier-save trace producers and independently observe the complete output ordering."
+    },
+    {
+      "requirement_id": "AUX-030.failure_atomicity",
+      "current_status": "MISSING",
+      "reason": "The diagnostic trace display/copy route is conditional on live Direct transport. No local test seam injects a failure at a relevant trace or supplier-save commit boundary and verifies all durable, visible, and queue state."
+    },
+    {
+      "requirement_id": "AUX-030.restart",
+      "current_status": "MISSING",
+      "reason": "The Direct trace is held in SyncDiagnosticsLog process memory. There is no evidence that this diagnostic view/copy operation has durable state to reopen, and no supported persistence contract is exposed."
+    }
+  ]
+}
