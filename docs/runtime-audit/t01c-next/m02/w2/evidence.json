@@ -467,6 +467,12 @@
       "test_path": "test/runtime_audit_w15_device_policy_test.dart",
       "selector": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
       "reason": "After the profile update, directly reads sync_events by change ID and checks entity type, store identity, update operation, and the exact durable allowNegativeCashBalance=false payload. This proves the local persisted outbox envelope only; remote receiver application and ACK remain unobserved. Candidate execution remains NOT_RUN and the row stays PARTIAL."
+    },
+    {
+      "requirement_id": "INV-025.permissions",
+      "test_path": "test/runtime_audit_w12_printing_test.dart",
+      "selector": "AUD-T01C-W12-024 warehouse inventory report builds without changing stock",
+      "reason": "The widget candidate checks the Print warehouse inventory action is visible for a user granted inventoryView and inventoryWarehousesManage, then absent for an inventoryView-only restricted user. It does not invoke the print callback or assert platform acceptance. Candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
     }
   ]
 }
