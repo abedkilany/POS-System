@@ -7,6 +7,54 @@ import 'package:ventio/core/services/account_auth_service.dart';
 
 void main() {
   test(
+    'AUX-023 empty subscriber account ID returns server validation error',
+    () async {
+      http.Request? captured;
+      final service = AccountAuthService(
+        client: MockClient((request) async {
+          captured = request;
+          return http.Response(
+            '{"ok":false,"error":"accountId is required"}',
+            400,
+            headers: const <String, String>{
+              'content-type': 'application/json',
+            },
+          );
+        }),
+      );
+      const subscriber = AdminSubscriber(
+        accountId: '',
+        storeId: 'ST-M03-EMPTY-ACCOUNT',
+        subscriptionId: 'm03-w2-empty-account-subscription',
+        username: 'owner',
+        fullName: 'Store Owner',
+        storeSlug: 'm03-empty-account',
+        storeName: 'M03 Empty Account',
+        plan: 'standard',
+        subscriptionStatus: 'active',
+        accountStatus: 'active',
+        devicesLimit: 2,
+        deviceCount: 1,
+        directSyncEnabled: false,
+      );
+
+      final result = await service.createAdminPasswordReset(
+        adminToken: 'platform-admin-token',
+        subscriber: subscriber,
+        reason: 'owner requested recovery',
+      );
+
+      expect(result.ok, isFalse);
+      expect(result.message, 'accountId is required');
+      expect(captured, isNotNull);
+      expect(jsonDecode(captured!.body), <String, String>{
+        'accountId': '',
+        'reason': 'owner requested recovery',
+      });
+    },
+  );
+
+  test(
     'AUX-023 subscriber password reset returns the requested reset code',
     () async {
       http.Request? captured;
