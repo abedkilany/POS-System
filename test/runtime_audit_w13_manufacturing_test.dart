@@ -790,6 +790,32 @@ void main() {
       ),
       1,
     );
+    await store.inventory.deleteManufacturingOrder(order.id);
+    final reversedStart = await db.customSelect(
+      'SELECT deleted_at, status, quantity FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(order.id)],
+    ).getSingle();
+    expect(reversedStart.data['deleted_at'], isNotEmpty);
+    expect(reversedStart.data['status'], 'in_progress');
+    expect(reversedStart.read<double>('quantity'), 4);
+    expect(
+      await _rowCount(
+        'stock_movements',
+        'reference_id = ? AND deleted_at = ?',
+        <Variable<Object>>[Variable<String>(order.id), const Variable<String>('')],
+      ),
+      0,
+    );
+    final startAndDeleteExport =
+        jsonDecode(store.sync.exportChangesJson()) as Map;
+    final startAndDeleteEvents = (startAndDeleteExport['changes'] as List)
+        .whereType<Map>()
+        .where((change) => change['entityId'] == order.id)
+        .toList();
+    expect(
+      startAndDeleteEvents.map((change) => change['operation']),
+      containsAll(<String>['create', 'delete']),
+    );
   });
 
   // AUD-T01C-W13-MFG-006-INVALID_BOUNDARY

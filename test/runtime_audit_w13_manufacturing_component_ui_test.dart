@@ -187,6 +187,52 @@ void main() {
     expect(persistedLines, hasLength(1));
     expect(persistedLines.single.read<String>('product_id'), 'w13-delete-raw-a');
     expect(persistedLines.single.read<double>('quantity'), 2);
+
+    final rawWarehouse = await store.inventory.createWarehouse(
+      name: 'W13 Cross Module Raw',
+    );
+    final finishedWarehouse = await store.inventory.createWarehouse(
+      name: 'W13 Cross Module Finished',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w13-delete-raw-a',
+      warehouseId: rawWarehouse.id,
+      quantityDelta: 10,
+      reason: 'Seed retained BOM component for cross-module edit behavior',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w13-delete-raw-b',
+      warehouseId: rawWarehouse.id,
+      quantityDelta: 10,
+      reason: 'Seed removed BOM component for cross-module edit behavior',
+    );
+    final order = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: rawWarehouse.id,
+      finishedGoodsWarehouseId: finishedWarehouse.id,
+    );
+    await store.inventory.finishManufacturingOrder(
+      orderId: order.id,
+      actualQuantity: 1,
+    );
+    final rawBalances = await SqliteMigrationManager.database!.customSelect(
+      'SELECT product_id, SUM(quantity) AS quantity '
+      'FROM inventory_batch_balances WHERE store_id = ? AND warehouse_id = ? '
+      'AND product_id IN (?, ?) GROUP BY product_id',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(rawWarehouse.id),
+        const Variable<String>('w13-delete-raw-a'),
+        const Variable<String>('w13-delete-raw-b'),
+      ],
+    ).get();
+    final quantityByProduct = <String, double>{
+      for (final row in rawBalances)
+        row.read<String>('product_id'): row.read<double>('quantity'),
+    };
+    expect(quantityByProduct['w13-delete-raw-a'], 8);
+    expect(quantityByProduct['w13-delete-raw-b'], 10);
   });
 
   // AUD-T01C-W13-MFG-014-PERMISSIONS

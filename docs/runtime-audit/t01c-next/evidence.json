@@ -47648,6 +47648,36 @@
       "line": 959,
       "end_line": 1167,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "5a9c3fbac1ab122ac0dfd950cc805ab4fddcaaae",
+      "requirement_id": "MFG-005.reversal",
+      "witness_ref": "5a9c3fbac1ab122ac0dfd950cc805ab4fddcaaae",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "reason": "A valid open manufacturing order is cancelled through the owning delete operation. The test verifies the durable row retains its in-progress status and quantity with a tombstone, no stock movement was posted, and the public sync export preserves both the create and delete history for that ID. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 611,
+      "end_line": 756,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "5a9c3fbac1ab122ac0dfd950cc805ab4fddcaaae",
+      "requirement_id": "MFG-015.cross_module",
+      "witness_ref": "bf4da126a88d5c94f429ff5893eef9b4622202e9",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "selector": "AUD-T01C-W13-MFG-015-N-01 deleting a saved recipe component persists the remaining BOM lines",
+      "reason": "After removing a persisted BOM component through the UI and independently verifying the remaining SQLite line, the test completes a manufacturing order. Batch-balance queries show the retained component falls from 10 to 8 while the removed component stays at 10, proving downstream inventory consumption follows the edited recipe. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 109,
+      "end_line": 236,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81810,6 +81840,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 959,
         "end_line": 1167,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-005.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A valid open manufacturing order is cancelled through the owning delete operation. The test verifies the durable row retains its in-progress status and quantity with a tombstone, no stock movement was posted, and the public sync export preserves both the create and delete history for that ID. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "5a9c3fbac1ab122ac0dfd950cc805ab4fddcaaae",
+        "requirement_id": "MFG-005.reversal",
+        "witness_ref": "5a9c3fbac1ab122ac0dfd950cc805ab4fddcaaae",
+        "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+        "selector": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+        "reason": "A valid open manufacturing order is cancelled through the owning delete operation. The test verifies the durable row retains its in-progress status and quantity with a tombstone, no stock movement was posted, and the public sync export preserves both the create and delete history for that ID. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 611,
+        "end_line": 756,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-015.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After removing a persisted BOM component through the UI and independently verifying the remaining SQLite line, the test completes a manufacturing order. Batch-balance queries show the retained component falls from 10 to 8 while the removed component stays at 10, proving downstream inventory consumption follows the edited recipe. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "5a9c3fbac1ab122ac0dfd950cc805ab4fddcaaae",
+        "requirement_id": "MFG-015.cross_module",
+        "witness_ref": "bf4da126a88d5c94f429ff5893eef9b4622202e9",
+        "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+        "selector": "AUD-T01C-W13-MFG-015-N-01 deleting a saved recipe component persists the remaining BOM lines",
+        "reason": "After removing a persisted BOM component through the UI and independently verifying the remaining SQLite line, the test completes a manufacturing order. Batch-balance queries show the retained component falls from 10 to 8 while the removed component stays at 10, proving downstream inventory consumption follows the edited recipe. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 109,
+        "end_line": 236,
         "execution": "NOT_RUN"
       }
     }
