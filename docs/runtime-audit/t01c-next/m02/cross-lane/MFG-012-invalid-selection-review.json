@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W2",
+  "requirement": "MFG-012.invalid_boundary",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/manufacturing_page_methods_01.dart:135-143",
+    "lib/features/inventory/manufacturing_page_methods_01.dart:352-358",
+    "test/runtime_audit_w13_manufacturing_component_ui_test.dart:415-429"
+  ],
+  "existing_witness": "The selected-order print button is disabled while no orders are selected. The handler independently filters visible orders by selected ID and returns when that selection is empty. The W13 widget candidate asserts the disabled control before selecting an order, then verifies selection opens the options dialog and cancel leaves the durable movement/sync counts unchanged.",
+  "review_disposition": "This is an exact empty-selection boundary witness for the indexed print action, pending independent review. Keep PARTIAL because the test is NOT_RUN and does not cover successful print output.",
+  "scope": "Audit note only; no W2 test or application code was changed."
+}
