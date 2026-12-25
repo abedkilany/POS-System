@@ -64,6 +64,15 @@ void main() {
       });
 
       await fixture.store.runtime.updateDeviceName('M03 automatic sync payload');
+      final persistedIdentityEvents = await fixture.database.customSelect(
+        "SELECT payload_json FROM sync_events "
+        "WHERE entity_type = 'app_identity' ORDER BY sequence",
+      ).get();
+      expect(persistedIdentityEvents, isNotEmpty);
+      expect(
+        persistedIdentityEvents.last.read<String>('payload_json'),
+        contains('M03 automatic sync payload'),
+      );
       final expectedChanges = fixture.store.sync.pendingChangesForTarget('host');
       expect(expectedChanges, isNotEmpty);
       await LanSyncSettings(
