@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-013.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "84d02537d6388a2482fa9a85b318797ec37c1224",
+      "witness_revision": "84d02537d6388a2482fa9a85b318797ec37c1224",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 219,
+      "end_line": 318,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "After the first successful category create, the test replays the same category name through the manager's Add flow. It then counts the matching category in the in-memory manager and independently decoded SQLite master catalog and expects exactly one, covering duplicate retry behavior. Execution remains NOT_RUN."
+    }
+  ]
+}
