@@ -103,4 +103,40 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'M03 overlapping diagnostics integrity reads return the same chain result',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      await AuditLogger.record(
+        entityType: 'm03_fixture',
+        entityId: 'm03-concurrent-integrity',
+        action: 'integrity_fixture',
+        summary: 'Concurrent audit integrity fixture',
+      );
+      await AuditLogger.flushPending();
+      final before = await fixture.database.customSelect(
+        'SELECT id, previous_hash, record_hash FROM audit_logs ORDER BY rowid',
+      ).get();
+
+      final results = await Future.wait<AuditIntegrityResult>([
+        AuditLogger.verifyIntegrity(),
+        AuditLogger.verifyIntegrity(),
+      ]);
+
+      expect(results, hasLength(2));
+      expect(results.every((result) => result.ok), isTrue);
+      expect(
+        results.map((result) => result.checkedRows).toSet(),
+        <int>{before.length},
+      );
+      final after = await fixture.database.customSelect(
+        'SELECT id, previous_hash, record_hash FROM audit_logs ORDER BY rowid',
+      ).get();
+      expect(
+        after.map((row) => row.data).toList(),
+        before.map((row) => row.data).toList(),
+      );
+    },
+  );
 }

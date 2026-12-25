@@ -32,6 +32,7 @@
 | `SYS-029.restart`, `SYS-029.failure_atomicity` | `test/runtime_audit_t01c_m03_w3_drive_backup_settings_restart_test.dart` | Settings saved through the actual Drive backup card reload after SQLite reopen. A folder-ID failure trigger also exposes earlier client-ID durability while the folder value remains old; this is a split, not an atomicity claim. |
 | `AUX-082.restart` | `test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart` | A file-backed Client fixture reopens with one durable unsynced local change and its queue row deliberately absent; startup reload reconstructs exactly one pending Host queue row for that same change, verified in memory and by SQLite join. |
 | `AUX-047.concurrency` | `test/runtime_audit_t01c_m03_w3_assistant_history_reopen_retry_test.dart` | Two simultaneous rename calls for one saved conversation both complete; SQLite retains one conversation row with one of the submitted titles, and its saved turn rows are unchanged. No winner ordering is claimed. |
+| `AUX-042.concurrency` | `test/runtime_audit_t01c_m03_w3_integrity_test.dart` | Two overlapping audit-chain verification reads return the same valid checked-row count; the ordered audit IDs and chain hashes are unchanged. This is scoped to reads after the audit queue is flushed. |
 
 The selected-key cancellation assertion is retained as an additional invariant but is not claimed as an invalid-boundary candidate. No decision has been made here to accept any candidate. Architect review is required.
 
