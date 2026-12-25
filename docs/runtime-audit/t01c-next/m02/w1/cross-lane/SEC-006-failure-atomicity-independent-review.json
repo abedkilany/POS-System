@@ -1,17 +1,17 @@
 {
   "reviewer_lane": "M02-W1 independent review",
   "candidate_lane": "M02-W2",
-  "candidate_head": "57970667f296493e0b1bac42fb84bc0e066823d7",
+  "candidate_head": "a288255f30361f040fb34ff916a46a297bf9da21",
   "requirement": "SEC-006.failure_atomicity",
-  "candidate_status": "PARTIAL_RETAIN",
+  "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
-    "test/runtime_audit_w16_security_accounts_test.dart:560-619",
+    "test/runtime_audit_w16_security_accounts_test.dart:620-699",
     "lib/data/app_store_domains_security.dart:268-269",
     "lib/data/app_store_identity_users_credentials_persistence.dart:193-215",
     "lib/data/app_store_persistence_sync_core_dirty_writes.dart:463-475"
   ],
-  "review": "The candidate creates and persists a non-system user, reauthorizes the sensitive action, injects an SQLite abort on that user's soft-delete row update, then invokes the public security.deleteUser route. It observes the error, absent user in the in-memory cache, one staged in-memory delete intent, unchanged durable user active state, and zero durable pending_sync_changes delete rows. This separates cache and sync-intent staging from durable deletion/outbox effects.",
-  "scope_limit": "This witness demonstrates divergent failure state: the user is removed from the live projection and a delete is staged, while SQLite still has the active user and no durable delete intent. It does not demonstrate rollback/recovery or establish that divergence as the approved failure behavior. Keep PARTIAL/NOT_RUN pending a defined outcome and evidence for it.",
-  "recommendation": "Accept only as scoped evidence of the injected delete failure split; do not claim atomicity or successful recovery."
+  "review": "The strengthened candidate creates and persists a non-system user, injects a trigger rejecting its typed app_users soft-delete, and invokes public deleteUser. It observes the user absent from cache and one staged in-memory delete intent; BusinessSqliteStore still reads an active user, and a direct query confirms an app_users row with deleted_at IS NULL. Durable delete-event count is unchanged and pending_sync_changes has no delete entry.",
+  "scope_limit": "This is an explicit cache/intent versus database/outbox divergence postimage, not rollback or recovery evidence. It does not establish a queue reconciliation or reopen outcome, and no approved failure contract defines the desired user-visible result. Keep MISSING/NOT_RUN.",
+  "recommendation": "Accept only as evidence of this injected failure split; do not claim atomicity or successful recovery."
 }
