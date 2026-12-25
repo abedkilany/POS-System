@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/data/app_store.dart';
@@ -191,6 +192,96 @@ void main() {
 
       expect(find.text('${tr.text('items')}: 0'), findsOneWidget);
       expect(await tester.runAsync(_durableMutationCounts), persistedBefore);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'removed sale cart line remains absent after SQLite reopen',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.catalog.addOrUpdateProduct(
+          support.phase5Product(
+            id: 'm01-w1-sale-line-restart-product',
+            code: 'M01-W1-REMOVE-RESTART',
+            name: 'M01 W1 restart sale line',
+            stock: 6,
+            price: 12,
+            cost: 5,
+          ).copyWith(barcode: '211444000033'),
+        );
+        return ready;
+      }))!;
+
+      await tester.pumpWidget(_wrapSalesPage(SalesPage(store: store)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final scanner = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.labelText == tr.text('scan_barcode'),
+      );
+      await tester.enterText(scanner, '211444000033');
+      await tester.runAsync(
+        () => tester.testTextInput.receiveAction(TextInputAction.done),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final quantity = find.byKey(
+        const ValueKey('cart_quantity_m01-w1-sale-line-restart-product_pcs_1'),
+      );
+      expect(quantity, findsOneWidget);
+      await tester.tap(find.byTooltip(tr.text('delete')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('${tr.text('items')}: 0'), findsOneWidget);
+      final beforeRestart = await tester.runAsync(_durableMutationCounts);
+      expect(beforeRestart, isNotNull);
+      final stableBeforeRestart = beforeRestart!;
+      expect(stableBeforeRestart['sales'], 0);
+      expect(stableBeforeRestart['sale_items'], 0);
+      expect(stableBeforeRestart['stock_movements'], 0);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      final reopened = await tester.runAsync(() async {
+        await support.shutdownPhase5SqliteStoreForTesting();
+        final foundation =
+            await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+        expect(foundation.sqliteFoundationReady, isTrue);
+        final reopenedDatabase = SqliteMigrationManager.database!;
+        await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+        await LocalDatabaseService.initialize();
+        final next = AppStore();
+        addTearDown(() async {
+          await next.runtime.prepareForShutdown();
+          next.dispose();
+        });
+        await next.runtime.initialize();
+        return next;
+      });
+      expect(reopened, isNotNull);
+      final restartedStore = reopened!;
+      await tester.pumpWidget(_wrapSalesPage(SalesPage(store: restartedStore)));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedTr =
+          AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      expect(find.text('${reopenedTr.text('items')}: 0'), findsOneWidget);
+      expect(
+        _totalValue(
+          tester,
+          reopenedTr.text('total'),
+        ),
+        formatCurrency(
+          0,
+          currency: restartedStore.runtime.profile.defaultSaleInvoiceCurrency,
+          profile: restartedStore.runtime.profile,
+        ),
+      );
+      final afterRestart = await tester.runAsync(_durableMutationCounts);
+      expect(afterRestart, stableBeforeRestart);
       expect(tester.takeException(), isNull);
     },
   );
