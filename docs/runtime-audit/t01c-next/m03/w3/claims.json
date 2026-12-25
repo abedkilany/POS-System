@@ -1,11 +1,5 @@
 [
   {
-    "requirement_id": "SYS-004.normal",
-    "test_path": "test/runtime_audit_t01c_m03_recovery_test.dart",
-    "selector": "M03 recovery identity export requires confirmation and writes only the owning identity",
-    "reason": "Drives the Settings recovery-identity export action through its confirmation dialog and isolated save picker, then parses the written JSON and checks the exact store ID, branch ID, recovery key, recovery-file format, and absence of product data. Static route/source review only; execution remains NOT_RUN."
-  },
-  {
     "requirement_id": "AUX-042.calculation",
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action reports a known invalid stored record",

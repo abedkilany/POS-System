@@ -97,7 +97,7 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `AUX-042.permissions` uses the same restricted Maintenance Diagnostics route witness as `AUX-039.permissions`. The test now explicitly asserts the audit-integrity verification control is absent in addition to the DiagnosticsPage route being inaccessible. The scope is only route denial for the restricted actor; there is no claim about integrity-action authorization after page access. Execution remains `NOT_RUN`.
 
-`SYS-004.normal` has an existing exact Settings recovery-identity export witness in `test/runtime_audit_t01c_m03_recovery_test.dart`, selector “M03 recovery identity export requires confirmation and writes only the owning identity.” Static review confirms the owner action is `SettingsBackupActions.downloadRecoveryFile` (`settings_page_backup.dart#L122-L184`): the save picker is reached only after explicit confirmation, and the export is generated from the active identity. The test reads the produced file and verifies the recovery format, exact store and branch IDs, exact recovery key, and absence of catalog data; the fixture also starts with an unrelated product row to ensure the identity export remains scoped. This is a candidate claim only, with no central ledger change and execution `NOT_RUN`.
+`SYS-004.normal` has an exact recovery-identity export witness in the existing `test/runtime_audit_t01c_m03_recovery_test.dart`, but Architect has accepted this pair at the current head. It is excluded from worker claims to avoid duplicate evidence.
 
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
