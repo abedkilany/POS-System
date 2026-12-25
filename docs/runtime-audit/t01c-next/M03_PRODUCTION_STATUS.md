@@ -64,3 +64,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Workers confirmed requested `gpt-6-luna` / `high`; active architect model/reasoning is not inspectable and remains explicitly unverified.
 - No tests, analyzer, build, app, or CI were run. Structural ledger verification and Git diff checks only; all accepted tests remain `NOT_RUN`.
 - All three workers were assigned distinct follow-up M03 queues. Continue with MISSING then PARTIAL and document source-specific blockers for any axes that are not testable under the constraints.
+
+## Active production checkpoint 2
+
+- Architect ledger checkpoint: 2,184 `ACCEPTED_NOT_RUN`, 671 `PARTIAL`, 528 `MISSING`, and 45 `BLOCKED` globally (1,244 open). M03 has 280 accepted and 356 open: 281 `MISSING`, 63 `PARTIAL`, 12 `BLOCKED`.
+- Decision `architect-decisions-184.json` records 11 newly reviewed W2 witnesses: AUX-038 empty-export and view/export permission, AUX-040 overlap/failure/reopen, AUX-043 timing-copy permission, AUX-077 expiry and durable deletion, SYS-037 duplicate-ID and explicit reversal, SYS-038 concurrent raw write.
+- Status decision `architect-status-decisions-006.json` moves AUX-040.permissions and SYS-038.failure_atomicity from MISSING to PARTIAL. AUX-040 demonstrates that a view-only session can delete an eligible log because the route lacks a manage gate. SYS-038 demonstrates settings.value persisted while its compatibility mirror write failed. Both remain open with these source-backed splits.
+- Latest fetched worker heads: W1 `7c65d03dd45495fb9b36a86dc5e03a6bc5732903`; W2 `92693f27639d08157af427002969104f2086e756`; W3 `b92b21d382fe2b72114032c9a59c4cd0d1c0100f`. W1 adds AUX-021 edit behavior and validation/permission/replay candidates; W2 adds AUX-023 and AUX-028 behavior; W3 adds positive auto-sync and retry candidates. These new witnesses await review.
+- Worker requested settings remain `gpt-6-luna` / `high` by their confirmation. Architect runtime configuration is not inspectable. Tests remain `NOT_RUN`; no test, analyzer, build, app, or CI command was run.

@@ -1,0 +1,125 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-038.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "2a94f5c8561b53e402c82d0e8bb9d81a824fd033",
+      "test_path": "test/runtime_audit_t01c_m03_w2_diagnostics_empty_export_test.dart",
+      "line": 10,
+      "end_line": 58,
+      "selector": "AUX-038 displayed export preserves an empty filtered result",
+      "reason": "The DiagnosticsPage witness applies a search that yields no records, downloads the displayed JSON through the injected save picker, and verifies both technical and audit result arrays are empty while the filter remains in place. It certifies the empty displayed-result export boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-038.permissions",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "8b739b70e05b336cbcc6ad45f75d11a6903ba82c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_diagnostics_export_permission_test.dart",
+      "line": 15,
+      "end_line": 80,
+      "selector": "AUX-038 maintenance-view actor can export displayed diagnostics",
+      "reason": "The actual DiagnosticsPage export control is driven by a session with maintenance.view and without maintenance.manage. The injected picker captures the generated JSON and the witness verifies the visible diagnostic log is included. It certifies viewing/export of the displayed diagnostics for this role; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-040.concurrency",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "008d8130b87052b9c31e749385362deccfc69e7b",
+      "test_path": "test/runtime_audit_t01c_m03_w2_diagnostics_cleanup_concurrency_test.dart",
+      "line": 8,
+      "end_line": 50,
+      "selector": "AUX-040 overlapping cleanup calls delete an eligible log once",
+      "reason": "Two calls to the same cleanup service used by DiagnosticsPage overlap against one eligible log. The witness verifies the combined deletion count is one and independently confirms the SQLite row is absent. It certifies the single-row concurrent cleanup boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-040.failure_atomicity",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "da2c4163adcda3c020cbb425910c4b13751345fb",
+      "test_path": "test/runtime_audit_t01c_m03_w2_diagnostics_cleanup_failure_test.dart",
+      "line": 8,
+      "end_line": 55,
+      "selector": "AUX-040 failed cleanup preserves the eligible log row",
+      "reason": "A SQLite trigger aborts the eligible log DELETE. The witness observes the error and independently verifies the eligible row remains present, so this single-statement failure leaves durable state unchanged. It certifies this injected delete failure boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-040.restart",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "4c8962baf0743b458851d955173219dad0d42019",
+      "test_path": "test/runtime_audit_t01c_m03_w2_diagnostics_cleanup_restart_test.dart",
+      "line": 10,
+      "end_line": 62,
+      "selector": "AUX-040 cleaned technical log remains absent after file reopen",
+      "reason": "The witness uses a file-backed fixture, inserts an eligible technical log, calls the public cleanup method, closes and reopens the same database, then independently verifies the row remains absent. It certifies durable cleanup across fixture reopen; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-043.permissions",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "cb5a319383064f523437e6746055b5c2cc90f257",
+      "test_path": "test/runtime_audit_t01c_m03_w2_startup_timing_permission_test.dart",
+      "line": 14,
+      "end_line": 80,
+      "selector": "AUX-043 maintenance-view actor can copy startup timing report",
+      "reason": "The actual DiagnosticsPage startup timing copy control is driven under maintenance.view without maintenance.manage. The captured clipboard value is nonempty and represents the displayed startup report. It certifies the visible report copy action for this view role; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-077.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "9380e95e4a1e4a37f3427d3a3c472a4e7010e641",
+      "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+      "line": 11,
+      "end_line": 68,
+      "selector": "AUX-077 expired Direct pairing code is cleared on Sync settings mount",
+      "reason": "The Settings > Sync witness seeds an expired Direct pairing code, mounts the section, and verifies the stale code is no longer displayed and its persisted code/expiry settings are removed. It certifies the expiry boundary on the real settings route; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-077.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "9380e95e4a1e4a37f3427d3a3c472a4e7010e641",
+      "test_path": "test/runtime_audit_t01c_m03_w2_pairing_expired_code_cleanup_test.dart",
+      "line": 11,
+      "end_line": 68,
+      "selector": "AUX-077 expired Direct pairing code is cleared on Sync settings mount",
+      "reason": "The witness independently queries SQLite settings after the actual Sync settings mount and verifies both persisted pairing-code keys were deleted. It certifies the physical durable cleanup effect for the expired-code path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-037.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "0a45b92385c842fa7060dafdb4dda12d5138c240",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_duplicate_catalog_id_test.dart",
+      "line": 35,
+      "end_line": 113,
+      "selector": "SYS-037 database add accepts a duplicate catalog ID",
+      "reason": "The DatabasePage Add record route submits an existing category ID and the witness observes two matching IDs in both the durable key payload and refreshed catalog. It certifies the current duplicate-ID invalid-input behavior and observable downstream state; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-037.reversal",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "238b043e6fbd9493d79e481f2cceab6acf1b6495",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_duplicate_catalog_id_test.dart",
+      "line": 115,
+      "end_line": 213,
+      "selector": "SYS-037 added catalog row can be removed with audit history",
+      "reason": "The DatabasePage adds a catalog row, selects that exact new row, and removes it through the actual delete action. The witness verifies the catalog no longer contains it and that append-only raw-write audit entries record the add and removal. It certifies this explicit admin reversal path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-038.concurrency",
+      "manager": "M03",
+      "manager_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "e57ad03554ce314c6671ae1e46337881be2f9a3f",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_concurrency_test.dart",
+      "line": 10,
+      "end_line": 55,
+      "selector": "SYS-038 overlapping raw-key writes leave one complete JSON value",
+      "reason": "Two overlapping writes target one raw key through the LocalDatabaseService primitive used by DatabasePage. An independent compatibility-mirror query decodes a complete value from one writer rather than a malformed/interleaved JSON value. It certifies the scoped single-key concurrent write outcome; execution remains NOT_RUN."
+    }
+  ]
+}

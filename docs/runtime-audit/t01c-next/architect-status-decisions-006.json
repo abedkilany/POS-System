@@ -1,0 +1,34 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-040.permissions",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "64f3f6dff692444b931ba6694202d72dbff3abdf",
+      "test_path": "test/runtime_audit_t01c_m03_w2_diagnostics_cleanup_permission_test.dart",
+      "line": 12,
+      "selector": "AUX-040 view-only maintenance session can trigger log cleanup",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_UNAUTHORIZED_SIDE_EFFECT",
+      "reason": "The unrun Settings/Diagnostics widget witness applies maintenance.view without maintenance.manage, invokes the actual cleanup control, and independently observes the eligible app_logs row deleted. The route at diagnostics_page.dart:156-169 directly calls AppLogger.cleanup without an authorization gate. This is concrete evidence of an unauthorized destructive side effect, not proof of permitted access or enforcement. Keep PARTIAL and open until the action is denied or an explicit authorization contract is established; execution remains NOT_RUN.",
+      "source_sha256": "b3a97ff871a708d76334385486c412c8b5a281539f2f2fe358f87fa88bec1c6f"
+    },
+    {
+      "requirement_id": "SYS-038.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "witness_revision": "b94b67e1c29132cfba58e16b2cd8adb1673a1033",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_raw_failure_test.dart",
+      "line": 8,
+      "selector": "SYS-038 mirror failure exposes the raw-key write split",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun witness seeds a raw key, injects a SQLite abort in the local_key_values mirror insert, and observes LocalDatabaseService.setString throw after the primary settings.value write persisted. An independent SQLite query sees the primary postimage and stale mirror value. Static source review confirms the primary settings insert precedes a separate mirror write without a transaction spanning both. This is a concrete durable failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "11ee7a59b3da0562aaa403aacfcd9899a4b9f3c74ff8f493d7932980c57b9f0e"
+    }
+  ]
+}
