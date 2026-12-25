@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "85d6eb3573ad570b1b4c275734e70fe31a3fdc00",
+  "scope": "Current-ledger-filtered CUS-004 unallocated receipt normal operation and SQLite observer witness",
+  "bundle_summary": {
+    "keys": 2,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-004.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_sync_test.dart",
+        "selector": "unallocated customer receipt persists its amount and pending sync state",
+        "line": 35
+      },
+      "source_reference": "lib/features/accounts/account_ledger_widgets.dart:63-123; lib/data/app_store_warehouse_cash_settlement.dart:68-165",
+      "verification_logic": "As a customer-payment actor, the test drives the unallocated customer account-payment route and requires one persisted receipt with the selected customer and amount, the full amount remaining unallocated, and its corresponding posted customer ledger credit.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-004.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_sync_test.dart",
+        "selector": "unallocated customer receipt persists its amount and pending sync state",
+        "line": 35
+      },
+      "source_reference": "lib/core/services/payment_voucher_service_methods_01.dart:18-157",
+      "verification_logic": "Direct SQLite queries read receipt_vouchers by the operation's idempotency key and join its exact ID to account_transactions. Assertions reconcile customer identity, receipt amount, unallocated amount, transaction type, receipt reference, credit sign and amount.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
