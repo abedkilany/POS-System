@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "bec92467c82533a12c0620517747bc894e477668",
+  "requirement": "PRD-020.calculation",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_supplier_insights.dart:246-265",
+    "lib/data/app_store_supplier_insights.dart:305-331",
+    "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:373-400",
+    "test/runtime_audit_product_catalog_test.dart:368-431"
+  ],
+  "review": "The test applies supplier cost changes 2→2.5→3 through the owning public AppStore API, checks the in-memory history, then directly queries supplier_product_prices for durable cost 3, version 3 and the persisted two-entry history with exact old/new values 2→2.5 and 2.5→3. The numeric values derive from the fixture and the typed reader parses the stored history JSON. This supports the price/history arithmetic axis statically.",
+  "scope_limit": "Keep PARTIAL/NOT_RUN pending execution and architect disposition; this does not establish other supplier-price axes or independent UI behavior."
+}
