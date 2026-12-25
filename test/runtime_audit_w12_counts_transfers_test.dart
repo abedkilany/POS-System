@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -848,6 +850,44 @@ void main() {
       ),
       greaterThan(1),
     );
+    final reversalMovement = await SqliteMigrationManager.database!.customSelect(
+      "SELECT id, quantity, reversal_of_movement_id FROM stock_movements "
+      "WHERE reference_id = ? AND reversal_of_movement_id <> '' "
+      "AND deleted_at = ''",
+      variables: <Variable<Object>>[Variable<String>(empty.id)],
+    ).getSingle();
+    final movementEvent = await SqliteMigrationManager.database!.customSelect(
+      "SELECT operation, payload_json FROM sync_events "
+      "WHERE entity_type = 'stock_movement' AND entity_id = ?",
+      variables: <Variable<Object>>[
+        Variable<String>(reversalMovement.data['id'] as String),
+      ],
+    ).getSingle();
+    expect(movementEvent.data['operation'], 'inventory_count_reversal');
+    final movementPayload =
+        jsonDecode(movementEvent.data['payload_json'] as String)
+            as Map<String, dynamic>;
+    expect(movementPayload['id'], reversalMovement.data['id']);
+    expect(
+      movementPayload['reversalOfMovementId'],
+      reversalMovement.data['reversal_of_movement_id'],
+    );
+    expect(
+      (movementPayload['quantity'] as num).toDouble(),
+      (reversalMovement.data['quantity'] as num).toDouble(),
+    );
+    expect(movementPayload['syncStatus'], 'pending');
+    final reversedCountEvents = await SqliteMigrationManager.database!.customSelect(
+      "SELECT payload_json FROM sync_events "
+      "WHERE entity_type = 'inventory_count' AND entity_id = ?",
+      variables: <Variable<Object>>[Variable<String>(empty.id)],
+    ).get();
+    final reversedCountPayload = reversedCountEvents
+        .map((row) => jsonDecode(row.data['payload_json'] as String)
+            as Map<String, dynamic>)
+        .singleWhere((payload) => payload['status'] == 'reversed');
+    expect(reversedCountPayload['id'], empty.id);
+    expect(reversedCountPayload['status'], 'reversed');
     await store.runtime.prepareForShutdown();
     store.dispose();
     final restarted = AppStore();
