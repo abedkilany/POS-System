@@ -575,3 +575,6 @@ W2 documented `SEC-014.failure_atomicity`: the sync routine can complete push, t
 
 
 W2 documented `SEC-014.restart`: reopening the three local suspension keys would test persistence but not the resume-status action; a requirement-specific restart witness needs a controlled sync response, unavailable through the concrete Direct/LAN transport selection. The row remains MISSING/NOT_RUN. Latest local W2 head: `43263b6e69a9bfa720cf830ce39b8510c5713612`; counts unchanged.
+
+
+W2 documented `SEC-014.sync`: source review maps Direct and LAN suspended-response paths, including successful pull, cursor persistence, Host ACK and local suspension clear, but no LoginGate behavioral witness observes the exact decoded response and durable local keys. The row remains MISSING/NOT_RUN. Latest local W2 head: `7c53d9dc3523f3dd395ded893df661de59d7178f`; counts unchanged.
