@@ -543,6 +543,90 @@ void main() {
       );
     });
 
+    test('AUD-T01C-M02-W2-SEC-006-FA-01 failed user delete leaves cache ahead of SQLite', () async {
+      await _authorize(store, SensitiveAction.usersManage);
+      const user = AppUser(
+        id: 'w2-failed-delete-user',
+        fullName: 'Failure Candidate User',
+        username: 'w2_failed_delete_user',
+        passwordHash: '',
+        roleId: 'admin',
+      );
+      await store.security.addOrUpdateUser(user, password: 'StaffPass123');
+      await _authorize(store, SensitiveAction.usersManage);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w2_reject_user_soft_delete
+        BEFORE UPDATE OF deleted_at ON app_users
+        WHEN OLD.id = 'w2-failed-delete-user'
+          AND NEW.deleted_at <> OLD.deleted_at
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W2 user delete failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.security.deleteUser(user.id),
+          throwsA(anything),
+        );
+        expect(store.security.users.any((item) => item.id == user.id), isFalse);
+        final persisted = (await BusinessSqliteStore.readUsers(database))
+            .singleWhere((item) => item.id == user.id);
+        expect(persisted.isActive, isTrue);
+        final durableDelete = await database.customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes "
+          "WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+          variables: <Variable<Object>>[Variable<String>(user.id)],
+        ).getSingle();
+        expect(durableDelete.read<int>('n'), 0);
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS w2_reject_user_soft_delete',
+        );
+      }
+    });
+
+    test('AUD-T01C-M02-W2-SEC-009-FA-01 failed role delete leaves cache ahead of SQLite', () async {
+      await _authorize(store, SensitiveAction.rolesManage);
+      const role = UserRole(
+        id: 'w2-failed-delete-role',
+        name: 'Failure Candidate Role',
+        permissions: {AppPermission.salesView},
+      );
+      await store.security.addOrUpdateRole(role);
+      await _authorize(store, SensitiveAction.rolesManage);
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TRIGGER w2_reject_role_soft_delete
+        BEFORE UPDATE OF deleted_at ON user_roles
+        WHEN OLD.id = 'w2-failed-delete-role'
+          AND NEW.deleted_at <> OLD.deleted_at
+        BEGIN
+          SELECT RAISE(ABORT, 'injected W2 role delete failure');
+        END
+      ''');
+      try {
+        await expectLater(
+          store.security.deleteRole(role.id),
+          throwsA(anything),
+        );
+        expect(store.security.roleById(role.id), isNull);
+        final persisted = (await BusinessSqliteStore.readRoles(database))
+            .singleWhere((item) => item.id == role.id);
+        expect(persisted.id, role.id);
+        final durableDelete = await database.customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes "
+          "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'delete'",
+          variables: <Variable<Object>>[Variable<String>(role.id)],
+        ).getSingle();
+        expect(durableDelete.read<int>('n'), 0);
+      } finally {
+        await database.customStatement(
+          'DROP TRIGGER IF EXISTS w2_reject_role_soft_delete',
+        );
+      }
+    });
+
     test('AUD-T01C-W16 security records rehydrate after a new AppStore initialize', () async {
       // AUD-T01C-W16-SEC-004-RESTART: newly created staff account rehydrates.
       // AUD-T01C-W16-SEC-005-RESTART: edited user fields rehydrate from SQLite.
