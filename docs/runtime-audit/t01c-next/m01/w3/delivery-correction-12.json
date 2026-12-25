@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Narrow AUX-060 failure atomicity observation to a gap characterization",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "AUX-060.failure_atomicity",
+      "source_batch": "delivery-batch-32.json",
+      "action": "WITHDRAW_CANDIDATE",
+      "reason": "The injected failure demonstrates a gap: the business cash location is durable while the accounting delta event and cursor are unchanged. This is useful characterization but does not establish a successful failure-atomicity contract, so the key remains open."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
