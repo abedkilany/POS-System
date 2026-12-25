@@ -18,11 +18,15 @@ void main() {
       final store = await support.readyPhase5SqliteStore();
       final database = SqliteMigrationManager.database!;
       var registrationCalls = 0;
+      final registrationBodies = <Map<String, dynamic>>[];
       final service = AccountAuthService(
         client: MockClient((request) async {
           expect(request.method, 'POST');
           expect(request.url.path, '/api/auth/register');
           registrationCalls += 1;
+          registrationBodies.add(
+            jsonDecode(request.body) as Map<String, dynamic>,
+          );
           return http.Response(
             jsonEncode(<String, dynamic>{
               'ok': true,
@@ -65,6 +69,22 @@ void main() {
       );
       await submitAndApply();
       expect(registrationCalls, 2);
+      expect(registrationBodies, <Map<String, dynamic>>[
+        <String, dynamic>{
+          'username': 'retry_owner',
+          'password': 'RetryOwnerPass123',
+          'fullName': 'Retry Owner',
+          'storeName': 'retry registration shop',
+          'trialDays': 14,
+        },
+        <String, dynamic>{
+          'username': 'retry_owner',
+          'password': 'RetryOwnerPass123',
+          'fullName': 'Retry Owner',
+          'storeName': 'retry registration shop',
+          'trialDays': 14,
+        },
+      ]);
       expect(store.runtime.identity.storeId, 'ST-RETRYREG01');
       expect(
         store.security.users.where((user) => user.username == 'retry_owner'),
