@@ -322,7 +322,7 @@ void main() {
     );
 
     test(
-      'supplier product price edits normalize fields, append history, and enforce one preferred supplier',
+      'AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active',
       () async {
         final product = support.phase5Product(
           id: 'supplier-price-product',
@@ -419,6 +419,23 @@ void main() {
           ),
           isNull,
         );
+        final persistedPrices = await SqliteMigrationManager.database!
+            .customSelect(
+          'SELECT id, deleted_at, sync_status FROM supplier_product_prices '
+          'WHERE id IN (?, ?) ORDER BY id',
+          variables: <Variable<Object>>[
+            Variable<String>(preferred.id),
+            Variable<String>(other.id),
+          ],
+        ).get();
+        expect(persistedPrices, hasLength(2));
+        final persistedById = <String, Map<String, dynamic>>{
+          for (final row in persistedPrices)
+            row.read<String>('id'): row.data,
+        };
+        expect(persistedById[other.id]!['deleted_at'], isNotEmpty);
+        expect(persistedById[other.id]!['sync_status'], 'pending');
+        expect(persistedById[preferred.id]!['deleted_at'], isEmpty);
       },
     );
 
