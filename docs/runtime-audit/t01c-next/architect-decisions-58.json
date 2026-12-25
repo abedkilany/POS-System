@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-013.cross_module",
+      "manager": "M01",
+      "manager_head": "7e03c556c92357983c5e734d1d7668e81ba1f63a",
+      "witness_revision": "7e03c556c92357983c5e734d1d7668e81ba1f63a",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 219,
+      "end_line": 297,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The category manager creates and persists a category, then the owning expense form closes the manager, opens its category dropdown, and selects the newly created category. An independent SQLite query confirms the master catalog entry. This covers the category-management-to-expense-form relationship. Execution remains NOT_RUN."
+    }
+  ]
+}

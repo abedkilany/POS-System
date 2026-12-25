@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-013.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "a6a8bdaa4103038a6ddb205e32fbdac2316acbbd",
+      "witness_revision": "a6a8bdaa4103038a6ddb205e32fbdac2316acbbd",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 219,
+      "end_line": 284,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The UI creates the category, then an independent SQLite settings query decodes the master catalog value and finds the exact category entry. The same direct storage observer compares the setting before and after the rejected blank Save. This provides a physical read/write witness at the owning path. Execution remains NOT_RUN."
+    }
+  ]
+}

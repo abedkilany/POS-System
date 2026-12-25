@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-013.permissions",
+      "manager": "M01",
+      "manager_head": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+      "witness_revision": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 276,
+      "end_line": 318,
+      "selector": "expenses viewer cannot open category creation controls",
+      "reason": "A view-only expense actor is applied and the owning Expenses page is mounted. The test verifies the Add Expense action is disabled, the category manager control is absent, and no category-master setting is present in SQLite. This demonstrates the permission boundary and absence of a durable creation path. Execution remains NOT_RUN."
+    }
+  ]
+}

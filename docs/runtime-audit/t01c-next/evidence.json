@@ -44963,6 +44963,81 @@
       "line": 201,
       "end_line": 255,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+      "requirement_id": "EXP-013.invalid_boundary",
+      "witness_ref": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The actual category editor rejects a blank English name with required-field validation. The witness snapshots the SQLite master-catalog setting before the rejected Save and compares it afterward, confirming the invalid attempt leaves persisted catalog state unchanged, then separately exercises a valid creation. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 219,
+      "end_line": 284,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+      "requirement_id": "EXP-013.permissions",
+      "witness_ref": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expenses viewer cannot open category creation controls",
+      "reason": "A view-only expense actor is applied and the owning Expenses page is mounted. The test verifies the Add Expense action is disabled, the category manager control is absent, and no category-master setting is present in SQLite. This demonstrates the permission boundary and absence of a durable creation path. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 276,
+      "end_line": 318,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "a6a8bdaa4103038a6ddb205e32fbdac2316acbbd",
+      "requirement_id": "EXP-013.physical_reads_writes",
+      "witness_ref": "a6a8bdaa4103038a6ddb205e32fbdac2316acbbd",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The UI creates the category, then an independent SQLite settings query decodes the master catalog value and finds the exact category entry. The same direct storage observer compares the setting before and after the rejected blank Save. This provides a physical read/write witness at the owning path. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 219,
+      "end_line": 284,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "ca05586321fcb4a6c3911f60eddae3d3f78c5a62",
+      "requirement_id": "BAR-003.concurrency",
+      "witness_ref": "ca05586321fcb4a6c3911f60eddae3d3f78c5a62",
+      "test_path": "test/runtime_audit_t01c_m02_w1_batch_barcode_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W1-BAR-003-C-01 overlapping confirmed batches preserve unique durable barcodes",
+      "reason": "The test invokes the actual generation callback twice before either confirmation is resolved, creating overlapping confirmation flows. It confirms both, then checks the two target products receive distinct nonempty barcodes in AppStore and independent SQLite reads, with no uncaught error. This covers duplicate in-flight request handling at the owning batch UI. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 29,
+      "end_line": 89,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "7e03c556c92357983c5e734d1d7668e81ba1f63a",
+      "requirement_id": "EXP-013.cross_module",
+      "witness_ref": "7e03c556c92357983c5e734d1d7668e81ba1f63a",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The category manager creates and persists a category, then the owning expense form closes the manager, opens its category dropdown, and selects the newly created category. An independent SQLite query confirms the master catalog entry. This covers the category-management-to-expense-form relationship. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 219,
+      "end_line": 297,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -75810,6 +75885,101 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 201,
         "end_line": 255,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-013.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual category editor rejects a blank English name with required-field validation. The witness snapshots the SQLite master-catalog setting before the rejected Save and compares it afterward, confirming the invalid attempt leaves persisted catalog state unchanged, then separately exercises a valid creation. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+        "requirement_id": "EXP-013.invalid_boundary",
+        "witness_ref": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "reason": "The actual category editor rejects a blank English name with required-field validation. The witness snapshots the SQLite master-catalog setting before the rejected Save and compares it afterward, confirming the invalid attempt leaves persisted catalog state unchanged, then separately exercises a valid creation. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 219,
+        "end_line": 284,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-013.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A view-only expense actor is applied and the owning Expenses page is mounted. The test verifies the Add Expense action is disabled, the category manager control is absent, and no category-master setting is present in SQLite. This demonstrates the permission boundary and absence of a durable creation path. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+        "requirement_id": "EXP-013.permissions",
+        "witness_ref": "ca1fe079e2678d121eba0fc91ce403d753cdc0e6",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expenses viewer cannot open category creation controls",
+        "reason": "A view-only expense actor is applied and the owning Expenses page is mounted. The test verifies the Add Expense action is disabled, the category manager control is absent, and no category-master setting is present in SQLite. This demonstrates the permission boundary and absence of a durable creation path. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 276,
+        "end_line": 318,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-013.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The UI creates the category, then an independent SQLite settings query decodes the master catalog value and finds the exact category entry. The same direct storage observer compares the setting before and after the rejected blank Save. This provides a physical read/write witness at the owning path. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a6a8bdaa4103038a6ddb205e32fbdac2316acbbd",
+        "requirement_id": "EXP-013.physical_reads_writes",
+        "witness_ref": "a6a8bdaa4103038a6ddb205e32fbdac2316acbbd",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "reason": "The UI creates the category, then an independent SQLite settings query decodes the master catalog value and finds the exact category entry. The same direct storage observer compares the setting before and after the rejected blank Save. This provides a physical read/write witness at the owning path. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 219,
+        "end_line": 284,
+        "execution": "NOT_RUN"
+      }
+    },
+    "BAR-003.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test invokes the actual generation callback twice before either confirmation is resolved, creating overlapping confirmation flows. It confirms both, then checks the two target products receive distinct nonempty barcodes in AppStore and independent SQLite reads, with no uncaught error. This covers duplicate in-flight request handling at the owning batch UI. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "ca05586321fcb4a6c3911f60eddae3d3f78c5a62",
+        "requirement_id": "BAR-003.concurrency",
+        "witness_ref": "ca05586321fcb4a6c3911f60eddae3d3f78c5a62",
+        "test_path": "test/runtime_audit_t01c_m02_w1_batch_barcode_concurrency_test.dart",
+        "selector": "AUD-T01C-M02-W1-BAR-003-C-01 overlapping confirmed batches preserve unique durable barcodes",
+        "reason": "The test invokes the actual generation callback twice before either confirmation is resolved, creating overlapping confirmation flows. It confirms both, then checks the two target products receive distinct nonempty barcodes in AppStore and independent SQLite reads, with no uncaught error. This covers duplicate in-flight request handling at the owning batch UI. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 29,
+        "end_line": 89,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-013.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The category manager creates and persists a category, then the owning expense form closes the manager, opens its category dropdown, and selects the newly created category. An independent SQLite query confirms the master catalog entry. This covers the category-management-to-expense-form relationship. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "7e03c556c92357983c5e734d1d7668e81ba1f63a",
+        "requirement_id": "EXP-013.cross_module",
+        "witness_ref": "7e03c556c92357983c5e734d1d7668e81ba1f63a",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "reason": "The category manager creates and persists a category, then the owning expense form closes the manager, opens its category dropdown, and selects the newly created category. An independent SQLite query confirms the master catalog entry. This covers the category-management-to-expense-form relationship. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 219,
+        "end_line": 297,
         "execution": "NOT_RUN"
       }
     }

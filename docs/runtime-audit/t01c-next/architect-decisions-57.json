@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "BAR-003.concurrency",
+      "manager": "M02",
+      "manager_head": "ca05586321fcb4a6c3911f60eddae3d3f78c5a62",
+      "witness_revision": "ca05586321fcb4a6c3911f60eddae3d3f78c5a62",
+      "test_path": "test/runtime_audit_t01c_m02_w1_batch_barcode_concurrency_test.dart",
+      "line": 29,
+      "end_line": 89,
+      "selector": "AUD-T01C-M02-W1-BAR-003-C-01 overlapping confirmed batches preserve unique durable barcodes",
+      "reason": "The test invokes the actual generation callback twice before either confirmation is resolved, creating overlapping confirmation flows. It confirms both, then checks the two target products receive distinct nonempty barcodes in AppStore and independent SQLite reads, with no uncaught error. This covers duplicate in-flight request handling at the owning batch UI. Execution remains NOT_RUN."
+    }
+  ]
+}
