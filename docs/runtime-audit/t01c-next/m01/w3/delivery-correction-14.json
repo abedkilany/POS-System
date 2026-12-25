@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile AUX-079 failure atomicity after decision211",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "AUX-079.failure_atomicity",
+      "source_batch": "delivery-batch-31.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "Decision211 marks this key ACCEPTED_NOT_RUN."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
