@@ -47513,6 +47513,21 @@
       "line": 113,
       "end_line": 133,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "ec5b528a939b0f0bb5afc4cccdffc10dcc3e2ebf",
+      "requirement_id": "SET-012.restart",
+      "witness_ref": "ec5b528a939b0f0bb5afc4cccdffc10dcc3e2ebf",
+      "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_restart_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-012-R print setting survives SQLite and AppStore reopen",
+      "reason": "The test changes the invoice auto-print preference to false through the runtime profile owner, closes/reopens validated SQLite, initializes a fresh AppStore, and asserts the exact print setting remains false after hydration. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 43,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81504,6 +81519,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 113,
         "end_line": 133,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-012.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test changes the invoice auto-print preference to false through the runtime profile owner, closes/reopens validated SQLite, initializes a fresh AppStore, and asserts the exact print setting remains false after hydration. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "ec5b528a939b0f0bb5afc4cccdffc10dcc3e2ebf",
+        "requirement_id": "SET-012.restart",
+        "witness_ref": "ec5b528a939b0f0bb5afc4cccdffc10dcc3e2ebf",
+        "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_restart_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-012-R print setting survives SQLite and AppStore reopen",
+        "reason": "The test changes the invoice auto-print preference to false through the runtime profile owner, closes/reopens validated SQLite, initializes a fresh AppStore, and asserts the exact print setting remains false after hydration. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 43,
         "execution": "NOT_RUN"
       }
     }

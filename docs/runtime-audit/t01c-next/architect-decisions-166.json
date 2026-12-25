@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-012.restart",
+      "manager": "M02",
+      "manager_head": "ec5b528a939b0f0bb5afc4cccdffc10dcc3e2ebf",
+      "witness_revision": "ec5b528a939b0f0bb5afc4cccdffc10dcc3e2ebf",
+      "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_restart_test.dart",
+      "line": 11,
+      "end_line": 43,
+      "selector": "AUD-T01C-M02-W2-SET-012-R print setting survives SQLite and AppStore reopen",
+      "reason": "The test changes the invoice auto-print preference to false through the runtime profile owner, closes/reopens validated SQLite, initializes a fresh AppStore, and asserts the exact print setting remains false after hydration. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
