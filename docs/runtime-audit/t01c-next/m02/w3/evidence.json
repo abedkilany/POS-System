@@ -682,6 +682,19 @@
         "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
         "test/runtime_audit_w14_store_currency_test.dart:855-917"
       ]
+    },
+    {
+      "requirement_id": "SET-002.concurrency",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-C-01 concurrent profile writes do not persist a hybrid profile",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test overlaps two distinct full StoreProfile snapshots and directly reads settings.value from SQLite after both calls. It decodes the persisted profile and asserts it is exactly one of the complete submitted snapshots, never a hybrid; after reload it asserts the runtime profile matches the same complete-snapshot invariant. This adds an independent durable observer for the concurrency boundary; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
+        "test/runtime_audit_w14_store_currency_test.dart:424-457"
+      ]
     }
   ]
 }
