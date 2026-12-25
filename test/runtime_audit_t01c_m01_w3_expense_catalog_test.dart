@@ -1,10 +1,12 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -55,6 +57,7 @@ void main() {
   // AUD-T01C-M01-W3-EXP015-INVALID_BOUNDARY
   // AUD-T01C-M01-W3-EXP015-PERMISSIONS
   // AUD-T01C-M01-W3-EXP015-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-EXP015-CROSS_MODULE
   // AUD-T01C-M01-W3-EXP012-NORMAL
   // AUD-T01C-M01-W3-EXP012-INVALID_BOUNDARY
   // AUD-T01C-M01-W3-EXP012-PERMISSIONS
@@ -163,6 +166,15 @@ void main() {
             .category,
         'Office',
       );
+      final persistedExpense = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT title, category FROM expenses WHERE id = ?',
+            variables: <Variable<Object>>[
+              const Variable<String>('m01-w3-exp015-used-category'),
+            ],
+          ).getSingle());
+      expect(persistedExpense!.data['title'], 'W3 Office Cost');
+      expect(persistedExpense.data['category'], 'Office');
       expect(tester.takeException(), isNull);
     },
   );
@@ -171,6 +183,7 @@ void main() {
   // AUD-T01C-M01-W3-EXP018-INVALID_BOUNDARY
   // AUD-T01C-M01-W3-EXP018-PERMISSIONS
   // AUD-T01C-M01-W3-EXP018-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-EXP018-CROSS_MODULE
   testWidgets(
     'type manager removes an unused type and archives a type referenced by a saved expense',
     (tester) async {
@@ -262,6 +275,15 @@ void main() {
             .title,
         'Water',
       );
+      final persistedExpense = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT title, category FROM expenses WHERE id = ?',
+            variables: <Variable<Object>>[
+              const Variable<String>('m01-w3-exp018-used-type'),
+            ],
+          ).getSingle());
+      expect(persistedExpense!.data['title'], 'Water');
+      expect(persistedExpense.data['category'], 'Utilities');
       expect(tester.takeException(), isNull);
     },
   );
