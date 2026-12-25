@@ -344,4 +344,55 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'M03 retrying assistant provider save keeps one stable credential',
+    (tester) async {
+      final secureStorage = <String, String>{};
+      final fixture = (await tester.runAsync(
+        () => M03Fixture.open(secureStorageValues: secureStorage),
+      ))!;
+      const provider = AssistantProvider.gemini;
+      const key = 'M03-idempotent-provider-key';
+      await AssistantProviderSettingsService.savePreferredProvider(
+        store: fixture.store,
+        provider: provider,
+      );
+
+      await tester.pumpWidget(
+        m03App(AssistantProviderSettingsPage(store: fixture.store)),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AssistantProviderSettingsPage)),
+      );
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.at(0), 'gemini-2.0-flash');
+      await tester.enterText(fields.at(1), key);
+      final save = find.widgetWithText(
+        FilledButton,
+        tr.text('assistant_save_provider'),
+      );
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+
+      expect(secureStorage.values, [key]);
+      expect(
+        await AssistantProviderSettingsService.readApiKey(
+          store: fixture.store,
+          provider: provider,
+        ),
+        key,
+      );
+      expect(
+        await AssistantProviderSettingsService.readSelectedModel(
+          store: fixture.store,
+          provider: provider,
+        ),
+        'gemini-2.0-flash',
+      );
+    },
+  );
 }
