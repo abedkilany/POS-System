@@ -1446,18 +1446,6 @@
       ]
     },
     {
-      "requirement_id": "AUX-073.retry_idempotency",
-      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
-      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
-      "status": "PARTIAL_RETAIN",
-      "execution": "NOT_RUN",
-      "reason": "After inserting two active rows for one product, the test calls initializeFoundation and reads one retained active row with deterministic winning ID/value. It calls initializeFoundation a second time and again asserts exactly one active row, then verifies the same product cost through the repository read. This directly covers repeated normalization effects for the fixture; execution remains NOT_RUN.",
-      "source_references": [
-        "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:716-735",
-        "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:55-138"
-      ]
-    },
-    {
       "requirement_id": "AUX-073.restart",
       "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
       "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
@@ -1467,6 +1455,29 @@
       "source_references": [
         "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:716-735",
         "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:111-138"
+      ]
+    },
+    {
+      "requirement_id": "INV-024.cross_module",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test creates a warehouse transfer, reads its persisted outgoing and incoming stock movement rows, checks each warehouse and quantity, then calls verifyTraceabilityIntegrity and asserts the resulting audit is healthy with zero issues and expected movement/warehouse counts. This exercises the inventory-to-warehouse/batch trace consumer at the service boundary. It does not drive the inventory page widget; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/inventory_traceability_service.dart:543-572",
+        "lib/data/app_store_domains_inventory.dart:506-507",
+        "test/runtime_audit_w12_traceability_test.dart:137-199"
+      ]
+    },
+    {
+      "requirement_id": "AUX-073.reversal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The normalizer transaction deletes duplicate active product_cost rows by product_id and keeps the newest row before creating a unique partial index. The implementation records no deleted-row snapshot or compensating operation, and the existing test only checks selection/retention plus repeated initialization. A reversal witness cannot be established from this cleanup path without a defined restore contract and preserved source rows. Keep this axis open; the deletion is not a reversible adjustment merely because the test fixture originally inserted duplicates.",
+      "source_references": [
+        "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart:716-735",
+        "test/runtime_audit_w13_cost_snapshot_normalization_test.dart:55-138"
       ]
     }
   ]
