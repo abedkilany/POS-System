@@ -82,6 +82,10 @@ void main() {
       expect(find.byType(StoreAccountDashboardPage), findsOneWidget);
       expect(find.text('M02 W2 Account Store'), findsOneWidget);
       expect(find.text('m02_owner@example.test'), findsOneWidget);
+      // AUD-T01C-M02-W2-AUX-008-NORMAL: the owning LoginGate exposes the cached
+      // active account and matching store identity in its dashboard overview.
+      expect(find.text('ACTIVE'), findsOneWidget);
+      expect(find.text('M02-W2-STORE'), findsOneWidget);
     },
   );
 }
