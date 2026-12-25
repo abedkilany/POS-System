@@ -88,4 +88,64 @@ void main() {
       expect(counts.read<int>('row_count'), 1);
     },
   );
+  testWidgets(
+    'M03 concurrent assistant conversation renames keep one saved conversation',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      final history = AssistantChatHistoryStore();
+      final exchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'M03 concurrent rename source conversation',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: exchange.exchangeId,
+        assistantContent: 'M03 concurrent rename saved response',
+        reports: const <AssistantJsonMap>[],
+      );
+      final beforeTurns = await fixture.database.customSelect(
+        'SELECT id, user_content, assistant_content FROM assistant_chat_turns '
+        'WHERE conversation_id = ? ORDER BY id',
+        variables: <Variable<Object>>[
+          Variable<String>(exchange.conversationId),
+        ],
+      ).get();
+
+      await Future.wait<void>([
+        history.renameConversation(
+          fixture.store,
+          conversationId: exchange.conversationId,
+          title: 'M03 concurrent rename A',
+        ),
+        history.renameConversation(
+          fixture.store,
+          conversationId: exchange.conversationId,
+          title: 'M03 concurrent rename B',
+        ),
+      ]);
+
+      final rows = await fixture.database.customSelect(
+        'SELECT id, title, updated_at FROM assistant_conversations '
+        'WHERE id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(exchange.conversationId),
+        ],
+      ).get();
+      expect(rows, hasLength(1));
+      expect(
+        <String>{'M03 concurrent rename A', 'M03 concurrent rename B'},
+        contains(rows.single.read<String>('title')),
+      );
+      expect(rows.single.read<String>('updated_at'), isNotEmpty);
+      final afterTurns = await fixture.database.customSelect(
+        'SELECT id, user_content, assistant_content FROM assistant_chat_turns '
+        'WHERE conversation_id = ? ORDER BY id',
+        variables: <Variable<Object>>[
+          Variable<String>(exchange.conversationId),
+        ],
+      ).get();
+      expect(afterTurns.map((row) => row.data).toList(),
+          beforeTurns.map((row) => row.data).toList());
+    },
+  );
 }
