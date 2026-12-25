@@ -268,6 +268,17 @@ void main() {
       expect(find.text('M01 W1 Audit Category'), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final categoryField = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration?.labelText == tr.text('expense_category'),
+      );
+      expect(categoryField, findsOneWidget);
+      await tester.tap(categoryField);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('M01 W1 Audit Category'), findsOneWidget);
+      await tester.tap(find.text('M01 W1 Audit Category').last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       final persistedCatalog = await tester.runAsync(() async {
         final row = await SqliteMigrationManager.database!.customSelect(
