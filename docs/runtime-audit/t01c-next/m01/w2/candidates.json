@@ -320,5 +320,40 @@
     "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
     "selector": "accounting records survive a real SQLite close and reopen",
     "reason": "The witness initializes defaults in a real SQLite file, closes and reopens that file through a fresh database instance, reruns foundation initialization, then checks the seeded acc_cash row, sales_revenue role binding, and empty role validation alongside durable accounting state. This exercises default foundation state across a process-style database restart; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_02.dart",
+    "selector": "supplier cash refund posts cash-in ledger and is idempotent",
+    "reason": "The service accepts an eligible USD 30 purchase refund and the witness asserts the returned refund amount, cash balance increase, supplier_refund cash-in row, and one purchase_refund journal entry. This is direct normal-path coverage of the indexed supplier cash refund; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.calculation",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_02.dart",
+    "selector": "supplier cash refund posts cash-in ledger and is idempotent",
+    "reason": "The fixture has a USD 30 purchase and a fully allocated USD 30 supplier payment. The refund returns 30, records a USD 30 cash-in, raises drawer balance from 100 to 130, and creates an account transaction with credit 30; the values are derived from the fixture and direction of refund. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.retry_idempotency",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_02.dart",
+    "selector": "supplier cash refund posts cash-in ledger and is idempotent",
+    "reason": "The exact same refundPurchaseCash arguments are submitted twice. Both calls return USD 30 while the balance stays USD 130; the test also requires one matching journal row and uses getSingle for the exact original cash refund row. This supports same-intent retry idempotency; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_02.dart",
+    "selector": "supplier cash refund posts cash-in ledger and is idempotent",
+    "reason": "After refund submission, the witness independently queries SQLite for the exact supplier_refund direction, amount, and sync_status, the purchase_refund journal cardinality, and the linked account_transactions row and debit/credit values. These direct reads verify durable rows and values written by the refund operation; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-011.cross_module",
+    "status": "NOT_RUN",
+    "test_path": "test/cash_phase6_test_registration_02.dart",
+    "selector": "supplier cash refund posts cash-in ledger and is idempotent",
+    "reason": "The supplier purchase refund updates the cash drawer balance and supplier refund entitlement, inserts the cash ledger row and purchase_refund journal, and asserts the linked account_transactions paymentReversal entry with credit USD 30. The witness checks the observable cash and accounting outcomes of this cross-module posting; execution remains NOT_RUN."
   }
 ]
