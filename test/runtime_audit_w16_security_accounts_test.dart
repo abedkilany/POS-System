@@ -940,6 +940,23 @@ void main() {
         expect(receivedBody?['newPassword'], 'OwnerChanged987');
         expect(await store.security.login('owner', 'OwnerPass123'), isFalse);
         expect(await store.security.login('owner', 'OwnerChanged987'), isTrue);
+
+        await support.shutdownPhase5SqliteStoreForTesting();
+        await _reopenValidatedSqlite();
+        final restarted = AppStore();
+        try {
+          await restarted.runtime.initialize();
+          await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
+          expect(await restarted.security.login('owner', 'OwnerPass123'), isFalse);
+          expect(await restarted.security.login('owner', 'OwnerChanged987'), isTrue);
+          final durableOwner = (await BusinessSqliteStore.readUsers(
+            SqliteMigrationManager.database!,
+          )).singleWhere((user) => user.username == 'owner');
+          expect(durableOwner.passwordHash, isNot('OwnerChanged987'));
+        } finally {
+          await restarted.runtime.prepareForShutdown();
+          restarted.dispose();
+        }
       }, () => client);
     });
   });
