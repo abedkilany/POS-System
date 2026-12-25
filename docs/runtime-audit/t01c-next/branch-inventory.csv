@@ -286,3 +286,12 @@ audit/t01c/next/architect-m02,4a07234,current-next,M02 architect continuation,lo
 audit/t01c/next/m02/w1,bcd23ea2846cf4fde14fd61ab2463e28504adc55,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
 audit/t01c/next/m02-w2,2cbea338688b1f02b1508741fab1498e12fae43c,current-next,M02-W2 continuation worker,local head; not pushed because GitHub token invalid
 audit/t01c/next/m02-w3,6957cf060a43c12332d487ead93acd068a6e35c5,current-next,M02-W3 continuation worker,local head; no newer verified commit at capture
+audit/t01c/next/architect-m02,85ff13d,current-next,M02 architect continuation,local checkpoint; not pushed because GitHub token invalid
+audit/t01c/next/m02/w1,47d04c0992aa0b1fc63da4fb769ce9b2de082b64,current-next,M02-W1 continuation worker,local head; not pushed because GitHub token invalid
+audit/t01c/next/m02-w2,9acaff288b75db8a5a67ea79064a31eac79d831f,current-next,M02-W2 continuation worker,local head; no newer commit reported
+audit/t01c/next/m02-w3,36d3c1700b761c0a8fd22a1cff129288495c5925,current-next,M02-W3 continuation worker,local head; no newer commit at capture
+
+audit/t01c/next/architect-m02,30df8bc4882328410c8e490ad317f5b5239efcf4,current-next,M02 architect continuation,local head before decision 222 checkpoint; remote was ea746e08bba05c7da93cc09484511519f0fb0470
+audit/t01c/next/m02/w1,92b5526b797e724d1ccd60c9e228d04c396ac1dc,current-next,M02-W1 continuation worker,local review commit; INV-025 calculation remains PARTIAL/NOT_RUN
+audit/t01c/next/m02-w2,758330fccb7d8a7d7e4d4fb30000b8863809f4d1,current-next,M02-W2 continuation worker,local head; SET-001 sync candidate
+audit/t01c/next/m02-w3,e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4,current-next,M02-W3 continuation worker,local head; INV-014 cross-module candidate

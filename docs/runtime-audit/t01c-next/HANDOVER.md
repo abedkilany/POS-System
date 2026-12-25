@@ -688,3 +688,9 @@ Decision 220 accepts `PRD-014.cross_module` only for price-list tiers reaching t
 
 
 Latest local checkpoint: M02 remains 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED). W1 reviewed `AUX-063.reversal` and found successful startup close writes a permanent completed/cost-lock state in one transaction but no post-commit inverse/approved compensation. W2's `INV-025.cross_module` note records that the current PDF candidate verifies only `%PDF-` bytes, not quantity/content or the warehouse row Print action. No status changed.
+
+
+M02 checkpoint remains 441 accepted / 203 open (136 PARTIAL, 49 MISSING, 18 BLOCKED). W3 documented PRD-021 failure ordering: the delete mutates the cached supplier-price row and stages a sync change before the durable write; the existing witness checks only successful deletion, so failure postimage/recovery remains open. W1 review is pending.
+
+
+Resume checkpoint: Decision 222 accepts SET-001.cross_module narrowly for the same-role local identity-to-device-state handoff after W1 independent review; remote delivery is not claimed. M02 is 442 accepted / 202 open (135 PARTIAL, 49 MISSING, 18 BLOCKED). All remain NOT_RUN. W1 is reviewing W3 INV-014.cross_module; W2 has a new SET-015.sync payload witness; W3 has been assigned the next distinct open row. Architect cannot independently verify its runtime model/effort receipt; each worker reported requested gpt-6-luna/high but no independent runtime receipt. Latest remote head checked: ea746e08bba05c7da93cc09484511519f0fb0470, ancestor of local work.

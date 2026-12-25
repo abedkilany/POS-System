@@ -338,3 +338,9 @@ Decision 220 accepts PRD-014 cross-module handoff for the SalesPage cart only: s
 
 
 Latest worker findings: AUX-063 successful cutover writes completed/cost-lock metadata transactionally but has no post-commit inverse or approved recovery contract; PRD-002 lacks a single form-route witness spanning product/price/cost/supplier postimages; INV-025's PDF candidate checks only a header and not encoded inventory content or the warehouse Print route. All remain open/NOT_RUN.
+
+
+W3's PRD-021.failure_atomicity note maps the supplier-price delete order: cache and sync intent mutate before `_saveDirty`; current successful deletion test has no injected failure or durable failure postimage. It remains PARTIAL/NOT_RUN pending a relevant failure witness and recovery outcome. No counts changed.
+
+
+Decision 222 accepts SET-001.cross_module for a same-role local identity-to-device-state handoff, based on W1 independent review and receiver-state/mirror assertions. This is distinct from the earlier physical-write and normal-path decisions; it does not claim remote synchronization. M02 now has 442 accepted and 202 open (135 PARTIAL, 49 MISSING, 18 BLOCKED), all NOT_RUN. Worker productivity at checkpoint: W1 completed an independent INV-025.calculation review and is assigned INV-014.cross_module review; W2 produced SET-015.sync durable payload evidence after SET-001.sync mapping; W3 has an INV-014.cross_module candidate and is assigned another distinct open row. Requested worker model/effort is gpt-6-luna/high; workers cannot independently verify runtime receipts. Architect configuration cannot be independently verified.

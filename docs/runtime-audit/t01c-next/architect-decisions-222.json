@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-001.cross_module",
+      "manager": "M02",
+      "manager_head": "758330fccb7d8a7d7e4d4fb30000b8863809f4d1",
+      "witness_revision": "80909cad5170e4d05f11ef1546cbb426c2fc7c45",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "line": 826,
+      "end_line": 900,
+      "selector": "AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state",
+      "reason": "W1 independently confirms that updateIdentityDuringSetup persists normalized AppIdentity and hands its local identity/transport to SyncDeviceStateStore.setActiveTransport. The witness reads the receiver host_authoritative_sync_device_state_v1 row and compatibility mirror, checks device/store/branch/hostDeviceId/active transport, and verifies cursors/sequences remain unchanged. Accepts only the same-role local identity-to-device-state consumer handoff; no remote peer/event delivery is claimed. Execution remains NOT_RUN."
+    }
+  ]
+}

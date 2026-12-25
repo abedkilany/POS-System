@@ -688,3 +688,9 @@ Latest reviewed gaps: PRD-017's injected failure is the wrong operation (set/cre
 - W1 reviewed AUX-063 reversal as missing a post-commit inverse/recovery contract and confirmed PRD-002 needs one combined Products form witness. W2 documented INV-025 PDF content/print-route gap. W3 last reported PRD-014 cart handoff candidate and is on another task.
 - Branch heads at capture: W1 `bcd23ea2846cf4fde14fd61ab2463e28504adc55`; W2 `2cbea338688b1f02b1508741fab1498e12fae43c`; W3 `6957cf060a43c12332d487ead93acd068a6e35c5`. All local/unpublished because GitHub auth is invalid.
 - Structural checks only; no tests/analyzer/build/app/Actions.
+
+
+Latest PRD-021 notes: normal supplier-price delete witness remains PARTIAL because its current test is owner-level and does not drive the product editor removal gesture. Failure atomicity is still open: the owner mutates cache and stages sync intent before persistence; no injected failure witness checks the required durable state. W3 has documented this gap. Counts remain 441/203 (136 PARTIAL, 49 MISSING, 18 BLOCKED). Architect HEAD `85ff13d`; worker W1 `47d04c0992aa0b1fc63da4fb769ce9b2de082b64`, W2 `9acaff288b75db8a5a67ea79064a31eac79d831f`, W3 `36d3c1700b761c0a8fd22a1cff129288495c5925`.
+
+
+Resume checkpoint after Decision 222: M02 442 accepted / 202 open (135 PARTIAL, 49 MISSING, 18 BLOCKED). W1 independently reviewed SET-001.cross_module as a valid local receiving-state handoff; no remote peer claim. W1 continues review of INV-014.cross_module; W2 added direct durable SET-015 sync-event payload observation; W3 assigned the next distinct open item. No execution beyond structural ledger verification and git diff checks. All tests remain NOT_RUN. GitHub branch was at ea746e08bba05c7da93cc09484511519f0fb0470, an ancestor of the local branch.
