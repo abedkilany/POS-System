@@ -77,5 +77,18 @@ void main() {
     expect(find.text('2/3'), findsOneWidget);
     expect(find.textContaining('2026-09-10'), findsOneWidget);
     expect(find.text(tr.text('no_trial_date')), findsNothing);
+    for (final entry in <String, String>{
+      'accounts': '2',
+      'stores': '1',
+      'trial_status': '1',
+      'active': '1',
+      'expired_trials': '0',
+    }.entries) {
+      final card = find.widgetWithText(Card, tr.text(entry.key));
+      expect(
+        find.descendant(of: card, matching: find.text(entry.value)),
+        findsOneWidget,
+      );
+    }
   });
 }
