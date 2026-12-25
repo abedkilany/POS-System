@@ -307,6 +307,12 @@
       "reason": "The setup identity owner calls SyncDeviceStateStore.setActiveTransport and the candidate independently verifies that receiver's durable host_authoritative_sync_device_state_v1 row and mirror, including device/store/branch/hostDeviceId/active transport and unchanged cursor/sequence fields. This is local identity-to-device-state propagation, not remote delivery. Candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
     },
     {
+      "requirement_id": "SET-001.sync",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-001-PW-01 setup identity persists typed and compatibility rows plus device sync state",
+      "reason": "Checks the durable active sync transport and unchanged global/Direct/LAN cursor and sequence fields after the same-role identity update. This is local transport configuration only and does not claim event delivery or receiver ACK. Candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
+    },
+    {
       "requirement_id": "SET-014.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-014-FA-01 failed stock policy save leaves cache ahead of SQLite",
