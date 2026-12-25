@@ -58,4 +58,46 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'accounting report custom date range is bounded to supported calendar dates',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: AccountingPage(store: store),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      await tester.tap(find.text('Financial reports').last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final rangeSelector = find.byType(DropdownButton).first;
+      await tester.tap(rangeSelector);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Custom range').last);
+      await tester.pumpAndSettle();
+
+      final picker = tester.widget<DateRangePickerDialog>(
+        find.byType(DateRangePickerDialog),
+      );
+      expect(picker.firstDate, DateTime(2000));
+      expect(picker.lastDate, DateTime(DateTime.now().year + 5, 12, 31));
+      final initialRange = picker.initialDateRange;
+      expect(initialRange, isNotNull);
+      expect(initialRange!.start.isBefore(picker.firstDate), isFalse);
+      expect(initialRange.end.isAfter(picker.lastDate), isFalse);
+    },
+  );
 }
