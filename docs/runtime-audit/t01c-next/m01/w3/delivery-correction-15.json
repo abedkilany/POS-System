@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile AUX-060 retry candidate against current central ledger",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "AUX-060.retry_idempotency",
+      "source_batch": "delivery-batch-34.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current central ledger at 1c3afcea marks this key ACCEPTED_NOT_RUN."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
