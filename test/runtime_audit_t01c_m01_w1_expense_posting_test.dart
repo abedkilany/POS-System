@@ -87,6 +87,39 @@ void main() {
       );
       expect(posted.isPosted, isTrue);
       final db = SqliteMigrationManager.database!;
+      Future<Map<String, int>> sideEffectCounts() async {
+        final row = await db.customSelect(
+          '''
+          SELECT
+            (SELECT COUNT(*) FROM journal_entries
+             WHERE reference_type = 'expense' AND reference_id = ?
+               AND deleted_at = '') AS journal_count,
+            (SELECT COUNT(*) FROM account_transactions
+             WHERE reference_id = ? AND deleted_at = '') AS account_count,
+            (SELECT COUNT(*) FROM cash_operations
+             WHERE idempotency_key = ? AND deleted_at = '') AS operation_count,
+            (SELECT COUNT(*) FROM cash_ledger_transactions
+             WHERE reference_type = 'expense' AND reference_id = ?
+               AND deleted_at = '') AS cash_ledger_count
+          ''',
+          variables: <Variable<Object>>[
+            Variable<String>(expenseId),
+            Variable<String>(expenseId),
+            Variable<String>('expense:$expenseId'),
+            Variable<String>(expenseId),
+          ],
+        ).getSingle();
+        return <String, int>{
+          'journal': row.read<int>('journal_count'),
+          'account': row.read<int>('account_count'),
+          'operation': row.read<int>('operation_count'),
+          'cash_ledger': row.read<int>('cash_ledger_count'),
+        };
+      }
+
+      final beforeRetry = await sideEffectCounts();
+      await store.commerce.postExpense(expenseId, paidInCash: false);
+      expect(await sideEffectCounts(), beforeRetry);
       final persisted = await db.customSelect(
         'SELECT expense_status, payload_json FROM expenses WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(expenseId)],
