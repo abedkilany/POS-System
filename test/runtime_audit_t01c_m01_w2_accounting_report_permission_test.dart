@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,8 +11,10 @@ import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/journal_entry.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -204,6 +207,91 @@ void main() {
       expect(report.costOfSalesLines, isEmpty);
       expect(report.expenseLines, isEmpty);
       expect(report.otherRevenueLines, isEmpty);
+    },
+  );
+
+  test(
+    'income statement reflects posted SQLite revenue visible through independent query',
+    () async {
+      await support.readyPhase5SqliteStore();
+      final cashAccount = await AccountingService.resolveAccountRole('cash');
+      final salesAccount =
+          await AccountingService.resolveAccountRole('sales_revenue');
+      final date = DateTime.utc(2041, 3, 14, 10);
+      await AccountingService.createPostedEntry(JournalEntryDraft(
+        entryDate: date,
+        referenceType: 'm01_w2_income_statement_physical',
+        referenceId: 'm01-w2-income-statement-physical-row',
+        referenceNo: 'M01-W2-INCOME-PHYSICAL-ROW',
+        description: 'M01 W2 persisted income statement fixture',
+        lines: <JournalLineDraft>[
+          JournalLineDraft(accountId: cashAccount, debit: 44, credit: 0),
+          JournalLineDraft(accountId: salesAccount, debit: 0, credit: 44),
+        ],
+      ));
+
+      final persistedRows = await SqliteMigrationManager.database!
+          .customSelect(
+            "SELECT COUNT(*) AS count FROM journal_entries "
+            "WHERE reference_id = ? AND status = 'posted' AND deleted_at = ''",
+            variables: const <Variable<Object>>[
+              Variable<String>('m01-w2-income-statement-physical-row'),
+            ],
+          )
+          .getSingle();
+      final report = await AccountingService.incomeStatementReport(
+        from: DateTime.utc(2041, 3, 14),
+        to: DateTime.utc(2041, 3, 14, 23, 59, 59, 999),
+      );
+
+      expect(persistedRows.read<int>('count'), 1);
+      expect(report.grossSales, 44);
+      expect(report.netSales, 44);
+      expect(report.grossProfit, 44);
+      expect(report.netProfit, 44);
+    },
+  );
+
+  test(
+    'balance sheet includes persisted cash and reconciles its linked revenue',
+    () async {
+      await support.readyPhase5SqliteStore();
+      final cashAccount = await AccountingService.resolveAccountRole('cash');
+      final salesAccount =
+          await AccountingService.resolveAccountRole('sales_revenue');
+      final date = DateTime.utc(2042, 9, 8, 11);
+      await AccountingService.createPostedEntry(JournalEntryDraft(
+        entryDate: date,
+        referenceType: 'm01_w2_balance_sheet_cross_module',
+        referenceId: 'm01-w2-balance-sheet-revenue-row',
+        referenceNo: 'M01-W2-BALANCE-REVENUE-ROW',
+        description: 'M01 W2 balance sheet and revenue fixture',
+        lines: <JournalLineDraft>[
+          JournalLineDraft(accountId: cashAccount, debit: 31, credit: 0),
+          JournalLineDraft(accountId: salesAccount, debit: 0, credit: 31),
+        ],
+      ));
+
+      final persistedLines = await SqliteMigrationManager.database!
+          .customSelect(
+            'SELECT account_id AS accountId, debit, credit '
+            'FROM journal_lines WHERE entry_id IN '
+            '(SELECT id FROM journal_entries WHERE reference_id = ?)',
+            variables: const <Variable<Object>>[
+              Variable<String>('m01-w2-balance-sheet-revenue-row'),
+            ],
+          )
+          .get();
+      final report = await AccountingService.balanceSheetReport(
+        asOf: DateTime.utc(2042, 9, 8, 23, 59, 59, 999),
+      );
+
+      expect(persistedLines, hasLength(2));
+      expect(report.assets, 31);
+      expect(report.liabilities, 0);
+      expect(report.retainedEarnings, 31);
+      expect(report.liabilitiesAndEquity, 31);
+      expect(report.difference, 0);
     },
   );
 }
