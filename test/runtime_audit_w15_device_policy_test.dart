@@ -216,6 +216,21 @@ void main() {
     await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(allowNegativeCashBalance: false));
     final firstSync = store.sync.changes.lastWhere((c) => c.entityType == 'store_profile');
     expect(firstSync.payload['allowNegativeCashBalance'], isFalse);
+    // AUD-T01C-M02-W2-SET-015-SYNC: verify the durable local sync envelope,
+    // separately from the in-memory change projection.
+    final durableSync = await SqliteMigrationManager.database!.customSelect(
+      'SELECT entity_type, entity_id, operation, payload_json '
+      'FROM sync_events WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(firstSync.id)],
+    ).getSingle();
+    expect(durableSync.read<String>('entity_type'), 'store_profile');
+    expect(durableSync.read<String>('entity_id'), 'store');
+    expect(durableSync.read<String>('operation'), 'update');
+    expect(
+      (jsonDecode(durableSync.read<String>('payload_json'))
+          as Map<String, dynamic>)['allowNegativeCashBalance'],
+      isFalse,
+    );
     final durablePolicyRow = await SqliteMigrationManager.database!.customSelect(
       "SELECT value FROM settings WHERE key = 'store_profile_v5'",
     ).getSingle();

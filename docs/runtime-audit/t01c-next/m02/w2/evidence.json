@@ -463,6 +463,12 @@
       "reason": "Changes the shared profile setting through the runtime owner, checks the independent durable profile and update payload, reloads the AccountingService policy consumer, then observes denial when disabled and passage through the guard when enabled for an outflow larger than the drawer balance. This proves settings-to-accounting policy propagation without claiming a posted cash transaction. Candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
     },
     {
+      "requirement_id": "SET-015.sync",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
+      "reason": "After the profile update, directly reads sync_events by change ID and checks entity type, store identity, update operation, and the exact durable allowNegativeCashBalance=false payload. This proves the local persisted outbox envelope only; remote receiver application and ACK remain unobserved. Candidate execution remains NOT_RUN and the row stays PARTIAL."
+    },
+    {
       "requirement_id": "PRD-017.failure_atomicity",
       "test_path": "test/runtime_audit_pricing_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite",
