@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W2",
+  "requirement": "MFG-012.normal",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/manufacturing_page_methods_01.dart:352-428",
+    "lib/core/services/manufacturing_pdf_service.dart:295-322",
+    "lib/core/services/print_service.dart:61-115",
+    "test/runtime_audit_w13_manufacturing_component_ui_test.dart:351-444"
+  ],
+  "existing_witness": "The W13 widget test verifies that Print selected is disabled with no selection, opens the options dialog after selection, and that cancel preserves stock-movement and manufacturing-order sync-event counts.",
+  "gap": "The test stops at cancellation. The normal path proceeds through ManufacturingPdfService.printManufacturingOrders, builds PDF bytes, then crosses the Printing.layoutPdf or directPrintPdf plugin boundary. No current test in the reviewed source captures that output artifact or proves the selected order reaches the print callback.",
+  "review_disposition": "Keep PARTIAL. A focused Flutter widget test can potentially capture the print plugin boundary and assert generated PDF bytes/selection, but no existing repository-level print adapter or capture helper was found in this review. Do not treat cancellation-only behavior as normal print success.",
+  "scope": "Audit note only; no W13 test or application code was changed."
+}
