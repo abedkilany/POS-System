@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.concurrency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page.dart:221-235",
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/core/sync_unified/unified_sync_orchestration.dart:19-126",
+    "lib/core/sync_unified/unified_auto_sync_controller.dart:121-132"
+  ],
+  "review": "The LoginGate button disables itself while this widget instance's `_checkingSuspension` is true. The shared orchestration then performs push, pull, and sometimes snapshot repair as sequential stages, but the function has no shared in-flight mutex or request identity. The active engine can also be invoked from other sync entry points or another page/store instance.",
+  "technical_limit": "A single-widget disabled button does not establish exclusion across other sync initiators. No test overlaps this resume action with another sync operation using a controlled transport/scheduler and asserts push/pull/cursor/suspension invariants. Concrete transport selection further prevents a deterministic interleaving witness at this route.",
+  "recommendation": "Retain MISSING / NOT_RUN pending a shared synchronization overlap contract and a controlled interleaving witness covering all relevant outcomes."
+}
