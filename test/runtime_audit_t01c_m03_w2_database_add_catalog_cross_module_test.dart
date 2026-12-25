@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +14,17 @@ void main() {
   testWidgets('SYS-037 database add refreshes the catalog domain',
       (tester) async {
     m03UseWideView(tester);
-    final fixture = (await tester.runAsync(() => M03Fixture.open()))!;
+    final directory = Directory.systemTemp.createTempSync(
+      'm03-w2-database-add-restart-',
+    );
+    final databaseFile = File('${directory.path}/database.sqlite');
+    var fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    addTearDown(() async {
+      await fixture.close();
+      directory.deleteSync(recursive: true);
+    });
     const tableKey = 'product_categories_v1';
     const seededId = 'm03-database-add-seed-category';
     const addedId = 'm03-database-added-category';
@@ -103,5 +114,13 @@ void main() {
           (row as Map<String, dynamic>)['id'] == addedId),
       isTrue,
     );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.runAsync(fixture.close);
+    fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    expect(fixture.store.catalog.categories.any((item) => item.id == addedId),
+        isTrue);
   });
 }
