@@ -76,6 +76,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `AUX-005.permissions` is a new candidate. Its UI test seeds valid provider configuration and consent, applies a session with no report-view permission, submits a question, checks all six `_hasReportAccess` inputs are false, and asserts the explicit denial message plus zero persisted conversations. Static review of `assistant_chat_page_split_02.dart#L26-L32` and `#L291-L337` confirms the permission gate returns before history creation or provider invocation. The worker claim is recorded; execution remains `NOT_RUN`.
 
+`SYS-023.permissions` is another candidate. The new test applies an actor with no `syncManage` grant and directly invokes `clearLocalOnlyPendingSyncChanges`, the exact domain operation called by `_clearInvalidPendingChanges`. It expects the source-defined `StateError` and compares SQLite rows for the sync changes, queue and sequence keys plus in-memory pending count before and after. Static review confirms the permission check is the first statement in the UI route and underlying domain operation. The test avoids relying on the dashboard button, which is only present for a client with a nonzero active pending queue. Execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point

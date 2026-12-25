@@ -178,5 +178,11 @@
     "test_path": "test/runtime_audit_t01c_m03_w3_assistant_report_permissions_test.dart",
     "selector": "M03 assistant denies a configured question to an actor without report access",
     "reason": "Seeds a valid provider key, selected model and explicit consent, applies a session with no report-view grants, submits a question through AssistantChatPage, checks all report access gates are false, and verifies the denial message with zero persisted conversations."
+  },
+  {
+    "requirement_id": "SYS-023.permissions",
+    "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_permissions_test.dart",
+    "selector": "M03 actor without sync management cannot clear local pending sync changes",
+    "reason": "Applies an actor with no syncManage permission, invokes the same clearLocalOnlyPendingSyncChanges domain operation called by the indexed Settings action, expects StateError, and compares the exact sync changes, queue and sequence SQLite key rows plus in-memory pending count before and after."
   }
 ]
