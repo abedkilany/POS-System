@@ -2,10 +2,10 @@
   "schema_version": 1,
   "worker": "M01-W3",
   "base_commit": "f5090ea38168481268431a81657ba95dad1b66d5",
-  "scope": "M01-W3 opening cash balance and cash transfer failure atomicity",
+  "scope": "M01-W3 opening cash balance, cash transfer, and direct cash expense failure atomicity",
   "bundle_summary": {
-    "keys": 2,
-    "review_candidates": 2,
+    "keys": 3,
+    "review_candidates": 3,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
@@ -37,6 +37,21 @@
       },
       "source_reference": "lib/core/services/accounting_service_cash_transfers.dart:160-383; lib/core/services/cash_ledger_service.dart:1-120",
       "verification_logic": "The witness injects a SQLite ABORT on the first cash_transfer ledger insertion after the transaction has attempted to create the posted journal and transfer row. It checks the injected failure reaches the caller, then reads both cash locations, cash_transfers, journal_entries and cash_ledger_transactions directly. Both balances remain at their pre-call values and no transfer, journal or ledger rows remain. The post-transaction mutation callback is also not called. This is scoped to CSH-005.failure_atomicity.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Static transaction/source mapping and exact assertions are offered for independent review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-006.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_expense_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH006-FA cash expense rolls back when ledger insertion fails",
+        "line": 23
+      },
+      "source_reference": "lib/core/services/cash_operation_service.dart:134-378",
+      "verification_logic": "The witness injects a SQLite ABORT on the cash expense ledger insertion inside CashOperationService._post's transaction. It then directly reads the drawer balance, cash_operations, journal_entries and cash_ledger_transactions and checks that the previous balance remains 100 and no operation, journal or ledger rows remain. The post-transaction mutation callback is also not called. This is scoped to CSH-006.failure_atomicity.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "The witness was not executed. Static transaction/source mapping and exact assertions are offered for independent review only; execution remains NOT_RUN.",
       "execution": "NOT_RUN"
