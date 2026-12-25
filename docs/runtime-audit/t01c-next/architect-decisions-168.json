@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-014.permissions",
+      "manager": "M02",
+      "manager_head": "381849db048f6b24898bcfd3b4baca4335d6455f",
+      "witness_revision": "381849db048f6b24898bcfd3b4baca4335d6455f",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_settings_permissions_test.dart",
+      "line": 35,
+      "end_line": 108,
+      "selector": "AUD-T01C-M02-W2 negative stock and cash controls deny restricted settings edits",
+      "reason": "A session without settings permissions sees the real negative-stock switch disabled, and a direct policy mutation throws. The test independently verifies profile JSON, in-memory state, and store-profile event count remain unchanged for this setting. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-015.permissions",
+      "manager": "M02",
+      "manager_head": "381849db048f6b24898bcfd3b4baca4335d6455f",
+      "witness_revision": "381849db048f6b24898bcfd3b4baca4335d6455f",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_settings_permissions_test.dart",
+      "line": 35,
+      "end_line": 108,
+      "selector": "AUD-T01C-M02-W2 negative stock and cash controls deny restricted settings edits",
+      "reason": "A session without settings permissions sees the real negative-cash switch disabled, and a direct policy mutation throws. The test independently verifies profile JSON, in-memory state, and store-profile event count remain unchanged for this setting. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
