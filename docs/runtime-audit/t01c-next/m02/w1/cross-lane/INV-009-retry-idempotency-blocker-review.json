@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "INV-009.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory_count_reversal_batches.dart:366-416",
+    "lib/data/app_store_inventory_count_reversal_batches.dart:509-545",
+    "test/runtime_audit_w11_stock_expiry_test.dart:1187-1228"
+  ],
+  "technical_blocker": "Each adjustExpiryBatchStock call derives a fresh operationId from DateTime.now().microsecondsSinceEpoch and the batch ID; the resulting movement, journal references, and sync entity use that new ID. There is no caller-supplied request identity or lookup that recognizes a retry of an earlier successful adjustment. Repeating the same delta/reason can therefore mean either another intentional adjustment or a transport/UI retry, and current source does not define which semantics should apply. The existing concurrent test's loser is rejected because remaining stock is insufficient; it does not replay an already successful operation with stable identity or verify dedupe of journal/movement/sync effects. No safe-retry witness can be authored without an approved replay contract or stable identity seam.",
+  "next_evidence_needed": "Define the retry identity and whether a repeated adjustment returns the original result or applies a second movement. Then test a successful adjustment replay and directly compare batch balance, journal, movement, and sync event cardinality. No test was run."
+}
