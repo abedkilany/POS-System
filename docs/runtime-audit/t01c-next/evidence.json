@@ -47528,6 +47528,36 @@
       "line": 11,
       "end_line": 43,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+      "requirement_id": "SEC-006.permissions",
+      "witness_ref": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-006 restricted actor cannot delete a user",
+      "reason": "An owner creates the target user, then a session with no permissions attempts deletion. The test asserts `StateError`, retains the target in cache and independently read SQLite, and finds zero user-delete sync events. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 148,
+      "end_line": 199,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+      "requirement_id": "SEC-009.permissions",
+      "witness_ref": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-009 restricted actor cannot delete a role",
+      "reason": "An owner creates the target role, then a session with no permissions attempts deletion. The test asserts `StateError`, retains the role in cache and independently read SQLite, and finds zero role-delete sync events. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 146,
+      "end_line": 195,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81538,6 +81568,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 11,
         "end_line": 43,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-006.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An owner creates the target user, then a session with no permissions attempts deletion. The test asserts `StateError`, retains the target in cache and independently read SQLite, and finds zero user-delete sync events. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+        "requirement_id": "SEC-006.permissions",
+        "witness_ref": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+        "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
+        "selector": "AUD-T01C-M02-W2-SEC-006 restricted actor cannot delete a user",
+        "reason": "An owner creates the target user, then a session with no permissions attempts deletion. The test asserts `StateError`, retains the target in cache and independently read SQLite, and finds zero user-delete sync events. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 148,
+        "end_line": 199,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-009.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "An owner creates the target role, then a session with no permissions attempts deletion. The test asserts `StateError`, retains the role in cache and independently read SQLite, and finds zero role-delete sync events. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+        "requirement_id": "SEC-009.permissions",
+        "witness_ref": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+        "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+        "selector": "AUD-T01C-M02-W2-SEC-009 restricted actor cannot delete a role",
+        "reason": "An owner creates the target role, then a session with no permissions attempts deletion. The test asserts `StateError`, retains the role in cache and independently read SQLite, and finds zero role-delete sync events. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 146,
+        "end_line": 195,
         "execution": "NOT_RUN"
       }
     }

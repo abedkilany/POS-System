@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-006.permissions",
+      "manager": "M02",
+      "manager_head": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+      "witness_revision": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
+      "line": 148,
+      "end_line": 199,
+      "selector": "AUD-T01C-M02-W2-SEC-006 restricted actor cannot delete a user",
+      "reason": "An owner creates the target user, then a session with no permissions attempts deletion. The test asserts `StateError`, retains the target in cache and independently read SQLite, and finds zero user-delete sync events. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-009.permissions",
+      "manager": "M02",
+      "manager_head": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+      "witness_revision": "112589de47f5d88ecb794f2d9d613da67382d4c0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+      "line": 146,
+      "end_line": 195,
+      "selector": "AUD-T01C-M02-W2-SEC-009 restricted actor cannot delete a role",
+      "reason": "An owner creates the target role, then a session with no permissions attempts deletion. The test asserts `StateError`, retains the role in cache and independently read SQLite, and finds zero role-delete sync events. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
