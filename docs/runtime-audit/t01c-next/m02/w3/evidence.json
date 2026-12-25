@@ -1248,6 +1248,19 @@
         "lib/core/services/local_database_service_impl_03.dart:79-117",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-119.md"
       ]
+    },
+    {
+      "requirement_id": "INV-025.permissions",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports only the UI permission-affordance claim. The test renders the Warehouses view as a manager and sees the Print warehouse inventory tooltip, then renders it as an inventoryView-only reader and sees no tooltip. The route action is bound to _printWarehouseInventory through the IconButton, but the test never taps it or observes platform print dispatch/result as either actor. The test separately builds an empty PDF directly, which does not exercise the permission-gated action. Keep PARTIAL pending an authorized callback/dispatch witness and denied-actor side-effect assertion; execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_w12_printing_test.dart:65-136",
+        "lib/features/inventory/inventory_page_split_03.dart:125-150",
+        "lib/features/inventory/inventory_page_split_03.dart:153-160",
+        "lib/features/inventory/inventory_page_split_03.dart:198-207",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-112.md"
+      ]
     }
   ],
   "candidates": [
