@@ -215,5 +215,12 @@
     "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
     "selector": "AUD-T01C-W07-RPT020-RETRY repeated dashboard builds preserve the persisted summary",
     "reason": "The witness independently reads the persisted dashboard_snapshot_summary_v2 string through LocalDatabaseService after a build, repeats the build, reads the stored payload again, and compares its summary and revision fields. This traces the cache payload read/write path; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "RPT-020.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+    "selector": "AUD-T01C-W07-AUX079-EMPTY empty dashboard builds zero totals safely",
+    "reason": "The dashboard is built against a database with no sales, purchases or expenses, exercising the zero-activity boundary. The witness requires zero sales total, zero profit and zero invoice count rather than stale or fabricated nonzero metrics. Execution remains NOT_RUN."
   }
 ]
