@@ -191,6 +191,24 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
       "reason": "Creates a supplier price for the product, deletes the product through the catalog owner, and independently reads the product tombstone plus the matching supplier-price tombstone and deletion note from SQLite. The in-memory supplier-price projection also reports that exact row as deleted. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-001.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-001-N-01 product creation persists normalized catalog data",
+      "reason": "Creates a new product through the catalog owner and checks its in-memory identity, code, and name plus an independently read SQLite row containing the exact price, cost, and active deletion state. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-001.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-001-N-01 product creation persists normalized catalog data",
+      "reason": "Reads the created product's exact products row directly from SQLite and verifies ID, code, name, price, cost, and active deletion marker against the catalog result. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-001.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-001-P-01 create without product permission has no effect",
+      "reason": "Switches to a session with products.view but without products.create/manage, attempts product creation, and checks the permission rejection plus absence from both the in-memory catalog and the direct SQLite row count. Candidate execution remains NOT_RUN."
     }
   ]
 }
