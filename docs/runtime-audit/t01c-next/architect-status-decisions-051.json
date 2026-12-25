@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-032.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "92e2b7ad70f26a31ccccb0568d17803e60610787",
+      "witness_revision": "92e2b7ad70f26a31ccccb0568d17803e60610787",
+      "test_path": "test/runtime_audit_t01c_m03_w1_update_windows_boundary_test.dart",
+      "line": 11,
+      "selector": "unsupported platform cannot fetch or download a Windows update",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "UPDATE_DOWNLOAD_UNSUPPORTED_PLATFORM_SKIPS_TRANSPORT",
+      "reason": "On a non-Windows host, the injected-client updater reports unsupported, returns null from fetchLatest, throws UnsupportedError from downloadUpdate, and makes zero HTTP requests. This proves only the unsupported-platform guard; the supported Windows manifest/download boundary remains open. Execution remains NOT_RUN.",
+      "source_sha256": "86c4753a999b4a0d3d1a2c636dcbe91bb9447e34c09c6cf04638ccf696e33d0a"
+    }
+  ]
+}

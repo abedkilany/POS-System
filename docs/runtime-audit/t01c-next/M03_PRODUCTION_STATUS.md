@@ -306,3 +306,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,283 accepted, 703 partial, 399 missing, and 43 blocked (1,145 open) globally. M03: 543 accepted and 220 open (152 MISSING, 62 PARTIAL, 6 BLOCKED). All remain `NOT_RUN`.
 - Latest remote heads: W1 `f54ca3ef677e678c81f8a01dde02084435bebd0d`, W2 `f5997e9affba15b28d684fd013c25dada37d6574`, W3 `255cd8146f758f3bbbdffabc7040e90996f09048`. W1 continues from the LAN blank-code boundary, W2's Host listener witness does not cover the indexed automatic restart trigger and remains uncredited, and W3's empty-repair boundary duplicates an already accepted AUX-075.invalid_boundary key.
 - Workers have been asked to continue to distinct MISSING keys. No tests, analyzer, build, app, or Actions were run.
+
+## Active production checkpoint 35
+
+- Decision `256` accepts AUX-067.normal: a Host starts its Direct signaling listener, the loopback server closes the socket, and the adapter automatically reconnects while the Host role remains active.
+- Status decision `050` records AUX-075.failure_atomicity as PARTIAL because a mocked repair POST 503 leaves all local SQLite key/value rows unchanged while remote atomicity remains unknown. Status decision `051` records AUX-032.invalid_boundary as PARTIAL: the unsupported non-Windows path skips transport and rejects download; Windows manifest/download behavior remains open.
+- Current ledger: 2,284 accepted, 705 partial, 397 missing, 43 blocked (1,144 open) globally. M03: 544 accepted, 149 MISSING, 64 PARTIAL, 6 BLOCKED (219 open). Tests remain `NOT_RUN`.
+- Latest remote heads: W1 `92e2b7ad70f26a31ccccb0568d17803e60610787`, W2 `07107fbf41d68fefed64be10776791d88570a4e9`, W3 `db3e3d943837083e9b52a1a1570d47c6baede181`. W1 continues on another MISSING key; W2's AUX-067 witness is accepted and it is moving on; W3's AUX-075.normal service result is supplemental to the already accepted local monitoring route.
+- No tests, analyzer, build, app, or Actions were run. Every new decision remains `NOT_RUN`.

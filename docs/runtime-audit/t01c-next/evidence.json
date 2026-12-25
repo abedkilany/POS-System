@@ -49478,6 +49478,21 @@
       "line": 15,
       "end_line": 67,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "07107fbf41d68fefed64be10776791d88570a4e9",
+      "requirement_id": "AUX-067.normal",
+      "witness_ref": "07107fbf41d68fefed64be10776791d88570a4e9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+      "selector": "M03 Direct Host sync starts a loopback signaling listener",
+      "reason": "A Host Direct sync starts the loopback signaling WebSocket, the server closes that accepted socket, and the adapter automatically reconnects to a second WebSocket while the device remains Host. This exercises the indexed Host-listener restart trigger with a loopback observer; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 74,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85770,6 +85785,25 @@
         "end_line": 67,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-067.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A Host Direct sync starts the loopback signaling WebSocket, the server closes that accepted socket, and the adapter automatically reconnects to a second WebSocket while the device remains Host. This exercises the indexed Host-listener restart trigger with a loopback observer; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "07107fbf41d68fefed64be10776791d88570a4e9",
+        "requirement_id": "AUX-067.normal",
+        "witness_ref": "07107fbf41d68fefed64be10776791d88570a4e9",
+        "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+        "selector": "M03 Direct Host sync starts a loopback signaling listener",
+        "reason": "A Host Direct sync starts the loopback signaling WebSocket, the server closes that accepted socket, and the adapter automatically reconnects to a second WebSocket while the device remains Host. This exercises the indexed Host-listener restart trigger with a loopback observer; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 74,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -89288,6 +89322,24 @@
       }
     },
     {
+      "requirement_id": "AUX-032.invalid_boundary",
+      "status": "PARTIAL",
+      "reason_code": "UPDATE_DOWNLOAD_UNSUPPORTED_PLATFORM_SKIPS_TRANSPORT",
+      "reason": "On a non-Windows host, the injected-client updater reports unsupported, returns null from fetchLatest, throws UnsupportedError from downloadUpdate, and makes zero HTTP requests. This proves only the unsupported-platform guard; the supported Windows manifest/download boundary remains open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "92e2b7ad70f26a31ccccb0568d17803e60610787",
+        "requirement_id": "AUX-032.invalid_boundary",
+        "witness_ref": "92e2b7ad70f26a31ccccb0568d17803e60610787",
+        "test_path": "test/runtime_audit_t01c_m03_w1_update_windows_boundary_test.dart",
+        "line": 11,
+        "selector": "unsupported platform cannot fetch or download a Windows update",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "86c4753a999b4a0d3d1a2c636dcbe91bb9447e34c09c6cf04638ccf696e33d0a"
+      }
+    },
+    {
       "requirement_id": "AUX-040.permissions",
       "status": "PARTIAL",
       "reason_code": "OBSERVED_UNAUTHORIZED_SIDE_EFFECT",
@@ -89393,6 +89445,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "10106f66d9524633e4bebd6e2025718f39e3aaf33e7008a7af218f30926a00a8"
+      }
+    },
+    {
+      "requirement_id": "AUX-075.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "DIRECT_REPAIR_503_LEAVES_LOCAL_SQLITE_PREIMAGE",
+      "reason": "The Host-side repair POST receives a mocked 503 and returns failure; an independent ordered query of all local_key_values key/value rows is identical before and after the operation. This proves no local SQLite mutation on the failed service response, but cannot establish remote atomicity or partial server repair state; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a865a13c9f4600fe81f33eebb0267b25efc5d9b6",
+        "requirement_id": "AUX-075.failure_atomicity",
+        "witness_ref": "a865a13c9f4600fe81f33eebb0267b25efc5d9b6",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart",
+        "line": 14,
+        "selector": "M03 failed Direct legacy-link repair leaves local SQLite unchanged",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "c2cb582d1e5f091661f11a20449a53827c8cea91f6c9262b799e6d725920dbe7"
       }
     },
     {

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-067.normal",
+      "manager": "M03",
+      "manager_head": "07107fbf41d68fefed64be10776791d88570a4e9",
+      "witness_revision": "07107fbf41d68fefed64be10776791d88570a4e9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_host_listener_test.dart",
+      "line": 14,
+      "end_line": 74,
+      "selector": "M03 Direct Host sync starts a loopback signaling listener",
+      "reason": "A Host Direct sync starts the loopback signaling WebSocket, the server closes that accepted socket, and the adapter automatically reconnects to a second WebSocket while the device remains Host. This exercises the indexed Host-listener restart trigger with a loopback observer; execution remains NOT_RUN."
+    }
+  ]
+}

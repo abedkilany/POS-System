@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-075.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "a865a13c9f4600fe81f33eebb0267b25efc5d9b6",
+      "witness_revision": "a865a13c9f4600fe81f33eebb0267b25efc5d9b6",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart",
+      "line": 14,
+      "selector": "M03 failed Direct legacy-link repair leaves local SQLite unchanged",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_REPAIR_503_LEAVES_LOCAL_SQLITE_PREIMAGE",
+      "reason": "The Host-side repair POST receives a mocked 503 and returns failure; an independent ordered query of all local_key_values key/value rows is identical before and after the operation. This proves no local SQLite mutation on the failed service response, but cannot establish remote atomicity or partial server repair state; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "c2cb582d1e5f091661f11a20449a53827c8cea91f6c9262b799e6d725920dbe7"
+    }
+  ]
+}
