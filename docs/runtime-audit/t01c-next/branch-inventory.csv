@@ -306,3 +306,7 @@ audit/t01c/next/architect-m02,553253a,current-next,M02 architect continuation,la
 audit/t01c/next/m02/w1,b682166acb66bed832fd0b0f57e91c5ea805ac29,current-next,M02-W1 continuation worker,BAR-002 retry identity review
 audit/t01c/next/m02-w2,209576ac8af0f211d4805f720aba26485c0de55f,current-next,M02-W2 continuation worker,INV-003 accounting receiver gap
 audit/t01c/next/m02-w3,881961de072dd28041df137cd1ad43d6e8431365,current-next,M02-W3 continuation worker,INV-003 invalid-boundary review
+audit/t01c/next/architect-m02,fcdbc58,current-next,M02 architect continuation,local structural checkpoint pending publication
+audit/t01c/next/m02/w1,b682166acb66bed832fd0b0f57e91c5ea805ac29,current-next,M02-W1 continuation worker,BAR-002 retry identity review
+audit/t01c/next/m02-w2,b54e869b3462d292cda70bead4106f08ac5ec91d,current-next,M02-W2 continuation worker,SET-009 failure mirror witness
+audit/t01c/next/m02-w3,f2428c91f4658969417b6bfdf890c9255af6a1ab,current-next,M02-W3 continuation worker,INV-003 normal review
