@@ -46073,6 +46073,51 @@
       "line": 69,
       "end_line": 109,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "70343e5403476f8044bed4c671f0d11b8fabd176",
+      "requirement_id": "SYS-015.retry_idempotency",
+      "witness_ref": "70343e5403476f8044bed4c671f0d11b8fabd176",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_retry_test.dart",
+      "selector": "M03 retrying Sync now does not resend an acknowledged change",
+      "reason": "The witness seeds one stable sync change and its pending host queue item, then drives SettingsPage Sync now twice against a local fake Host. The Host acknowledges the exact change ID on the first push. The test verifies the queue transitions to synced, the second sync performs another pull, the captured push IDs contain only the original single ID, and one queue row remains synced. This exercises replay through the UI path and checks stable identity/cardinality after acknowledgment. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 139,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0acefdf159eee606568a17edd41e8168eb3270d9",
+      "requirement_id": "SAL-002.retry_idempotency",
+      "witness_ref": "0acefdf159eee606568a17edd41e8168eb3270d9",
+      "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+      "selector": "holding a sale cart persists its item and empties the active cart",
+      "reason": "After the actual SalesPage hold action stores one named cart and empties the active cart, the witness replays the captured hold callback twice before awaiting either return. It verifies the durable held-cart list remains exactly one item with the original name/product. Source review confirms `_holdCurrentCart` returns immediately when the active cart is empty, so replay cannot create a second cart. The same test later reopens the SQLite database and restores the one saved cart. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 126,
+      "end_line": 145,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "25c7186cf44bfa7cb683fcb4a0e2bb89fc24af92",
+      "requirement_id": "PRD-003.normal",
+      "witness_ref": "25c7186cf44bfa7cb683fcb4a0e2bb89fc24af92",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "The witness creates an unreferenced product and deletes it through the catalog owner. It checks the product is absent from the active in-memory catalog, the independent SQLite product row has a non-empty deletion marker, and a durable product delete sync event exists for the exact product ID. This establishes the normal delete/soft-delete path and its sync effect. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 39,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78240,6 +78285,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 69,
         "end_line": 109,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-015.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness seeds one stable sync change and its pending host queue item, then drives SettingsPage Sync now twice against a local fake Host. The Host acknowledges the exact change ID on the first push. The test verifies the queue transitions to synced, the second sync performs another pull, the captured push IDs contain only the original single ID, and one queue row remains synced. This exercises replay through the UI path and checks stable identity/cardinality after acknowledgment. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "70343e5403476f8044bed4c671f0d11b8fabd176",
+        "requirement_id": "SYS-015.retry_idempotency",
+        "witness_ref": "70343e5403476f8044bed4c671f0d11b8fabd176",
+        "test_path": "test/runtime_audit_t01c_m03_w2_sync_retry_test.dart",
+        "selector": "M03 retrying Sync now does not resend an acknowledged change",
+        "reason": "The witness seeds one stable sync change and its pending host queue item, then drives SettingsPage Sync now twice against a local fake Host. The Host acknowledges the exact change ID on the first push. The test verifies the queue transitions to synced, the second sync performs another pull, the captured push IDs contain only the original single ID, and one queue row remains synced. This exercises replay through the UI path and checks stable identity/cardinality after acknowledgment. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 139,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-002.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the actual SalesPage hold action stores one named cart and empties the active cart, the witness replays the captured hold callback twice before awaiting either return. It verifies the durable held-cart list remains exactly one item with the original name/product. Source review confirms `_holdCurrentCart` returns immediately when the active cart is empty, so replay cannot create a second cart. The same test later reopens the SQLite database and restores the one saved cart. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0acefdf159eee606568a17edd41e8168eb3270d9",
+        "requirement_id": "SAL-002.retry_idempotency",
+        "witness_ref": "0acefdf159eee606568a17edd41e8168eb3270d9",
+        "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
+        "selector": "holding a sale cart persists its item and empties the active cart",
+        "reason": "After the actual SalesPage hold action stores one named cart and empties the active cart, the witness replays the captured hold callback twice before awaiting either return. It verifies the durable held-cart list remains exactly one item with the original name/product. Source review confirms `_holdCurrentCart` returns immediately when the active cart is empty, so replay cannot create a second cart. The same test later reopens the SQLite database and restores the one saved cart. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 126,
+        "end_line": 145,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-003.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates an unreferenced product and deletes it through the catalog owner. It checks the product is absent from the active in-memory catalog, the independent SQLite product row has a non-empty deletion marker, and a durable product delete sync event exists for the exact product ID. This establishes the normal delete/soft-delete path and its sync effect. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "25c7186cf44bfa7cb683fcb4a0e2bb89fc24af92",
+        "requirement_id": "PRD-003.normal",
+        "witness_ref": "25c7186cf44bfa7cb683fcb4a0e2bb89fc24af92",
+        "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+        "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+        "reason": "The witness creates an unreferenced product and deletes it through the catalog owner. It checks the product is absent from the active in-memory catalog, the independent SQLite product row has a non-empty deletion marker, and a durable product delete sync event exists for the exact product ID. This establishes the normal delete/soft-delete path and its sync effect. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 39,
         "execution": "NOT_RUN"
       }
     }

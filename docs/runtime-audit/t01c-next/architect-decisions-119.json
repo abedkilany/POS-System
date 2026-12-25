@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-003.normal",
+      "manager": "M02",
+      "manager_head": "25c7186cf44bfa7cb683fcb4a0e2bb89fc24af92",
+      "witness_revision": "25c7186cf44bfa7cb683fcb4a0e2bb89fc24af92",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "line": 11,
+      "end_line": 39,
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "The witness creates an unreferenced product and deletes it through the catalog owner. It checks the product is absent from the active in-memory catalog, the independent SQLite product row has a non-empty deletion marker, and a durable product delete sync event exists for the exact product ID. This establishes the normal delete/soft-delete path and its sync effect. Execution remains NOT_RUN."
+    }
+  ]
+}
