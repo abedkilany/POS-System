@@ -12,8 +12,8 @@
   },
   "after": {
     "ACCEPTED_NOT_RUN": 2243,
-    "PARTIAL": 539,
-    "MISSING": 601,
+    "PARTIAL": 541,
+    "MISSING": 599,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
