@@ -47,3 +47,9 @@ This is a reconciliation aid for the architect. It does not alter `M02-remaining
 ## Existing negative candidates
 
 The SET-009/SET-012/SET-015 and SEC-006/SEC-009/AUX-061 failure candidates in the W2 lane continue to document divergence or duplicate effects only. None proves safe idempotency or successful failure atomicity; no row is promoted by this note.
+
+## SET-014 negative-stock policy
+
+The public Settings `SwitchListTile` for `allowNegativeStock` invokes `store.runtime.updateStoreProfile(profile.copyWith(allowNegativeStock: value))` (`lib/features/settings/settings_page_sections.dart:178-194`). The public runtime owner reaches `updateStoreProfile`, which mutates `_storeProfile`, records a profile sync change, then awaits dirty persistence (`lib/data/app_store_persistence_sync_core_maintenance.dart:343-357`). Added two `NOT_RUN` candidates in `test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart`: identical values generate two durable `store_profile` events, and a settings-row trigger leaves cache changed while the SQLite profile row stays unchanged. These are negative behavior findings; `SET-014.retry_idempotency` and `.failure_atomicity` remain open pending a replay contract and rollback/compensation behavior.
+
+The reference map above is tied to the current M02-W2 `MISSING` inventory snapshot (22 rows); its references are source locators for architect reconciliation, not proof that any requirement is covered.
