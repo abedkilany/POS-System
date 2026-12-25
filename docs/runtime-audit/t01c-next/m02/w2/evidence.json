@@ -575,6 +575,12 @@
       "test_path": "test/runtime_audit_product_catalog_test.dart",
       "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
       "reason": "Two independently queried layers (4 at 7, 2 at 13) derive carrying value 54 and weighted cost 9, distinct from either layer and the product reference cost. The owner snapshot is compared to this arithmetic; status remains PARTIAL/NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "PRD-023.restart",
+      "test_path": "",
+      "selector": "Source review: selected print artifact has no app-owned durable reopen path",
+      "reason": "The field selection is widget-local and printing delegates to static platform output without a durable artifact or receipt. A fresh AppStore cannot establish external print persistence/delivery; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
