@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-051.restart",
+      "manager": "M03",
+      "manager_head": "4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68",
+      "witness_revision": "4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_restart_test.dart",
+      "line": 33,
+      "end_line": 98,
+      "selector": "assistant PDF artifact remains readable after store restart",
+      "reason": "The real AssistantChatPage PDF button writes the report to a controlled file path and the test checks the PDF signature. After unmounting the page, closing the store and opening a fresh fixture, an independent read confirms the same PDF bytes remain readable. This covers the exported PDF artifact across a fresh store lifecycle; execution remains NOT_RUN."
+    }
+  ]
+}

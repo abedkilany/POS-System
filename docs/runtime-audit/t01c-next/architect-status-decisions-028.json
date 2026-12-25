@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-025.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "4ded21055350e5301b0dc88111f36b03c0bafc61",
+      "witness_revision": "4ded21055350e5301b0dc88111f36b03c0bafc61",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_delete_remote_failure_test.dart",
+      "line": 20,
+      "selector": "SYS-025 failed remote revoke leaves durable wipe pending state",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "REMOTE_REVOKE_FAILURE_RETAINS_WIPE_PENDING_PREIMAGE",
+      "reason": "The real Settings Delete/revoke route receives 503. The paired device and Host registry stay present, while persisted wipe-pending device/token records remain available for retry and the device is not marked deleted. This is a safe staged state after remote failure, but no successful revoke or client wipe completion is observed; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "138a8aa4c8a157cc2c202ab9f9fedd457e382aa6182997455b9207b17ad03bda"
+    }
+  ]
+}

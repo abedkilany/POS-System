@@ -49163,6 +49163,21 @@
       "line": 11,
       "end_line": 55,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68",
+      "requirement_id": "AUX-051.restart",
+      "witness_ref": "4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_restart_test.dart",
+      "selector": "assistant PDF artifact remains readable after store restart",
+      "reason": "The real AssistantChatPage PDF button writes the report to a controlled file path and the test checks the PDF signature. After unmounting the page, closing the store and opening a fresh fixture, an independent read confirms the same PDF bytes remain readable. This covers the exported PDF artifact across a fresh store lifecycle; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 33,
+      "end_line": 98,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85056,6 +85071,25 @@
         "end_line": 55,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-051.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real AssistantChatPage PDF button writes the report to a controlled file path and the test checks the PDF signature. After unmounting the page, closing the store and opening a fresh fixture, an independent read confirms the same PDF bytes remain readable. This covers the exported PDF artifact across a fresh store lifecycle; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68",
+        "requirement_id": "AUX-051.restart",
+        "witness_ref": "4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_restart_test.dart",
+        "selector": "assistant PDF artifact remains readable after store restart",
+        "reason": "The real AssistantChatPage PDF button writes the report to a controlled file path and the test checks the PDF signature. After unmounting the page, closing the store and opening a fresh fixture, an independent read confirms the same PDF bytes remain readable. This covers the exported PDF artifact across a fresh store lifecycle; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 33,
+        "end_line": 98,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -85369,6 +85403,16 @@
       "sources": [
         "lib/features/admin/admin_subscribers_page_split_01.dart:122-357",
         "test/test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_failure_atomicity_test.dart"
+      ]
+    },
+    "SYS-025.failure_atomicity": {
+      "status": "PARTIAL",
+      "reason_code": "REMOTE_REVOKE_FAILURE_RETAINS_WIPE_PENDING_PREIMAGE",
+      "reason": "The real Settings Delete/revoke route receives 503. The paired device and Host registry stay present, while persisted wipe-pending device/token records remain available for retry and the device is not marked deleted. This is a safe staged state after remote failure, but no successful revoke or client wipe completion is observed; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "sources": [
+        "lib/features/settings/settings_page_sync_monitoring.dart:248-273",
+        "lib/core/services/direct_control_plane_service_methods_03.dart:249-281",
+        "test/test/runtime_audit_t01c_m03_w2_device_delete_remote_failure_test.dart"
       ]
     }
   },
@@ -88858,6 +88902,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "db0e2be5bf81e6f4f692259b90f363c0b69c1f04111de405e7e105890d15b83a"
+      }
+    },
+    {
+      "requirement_id": "SYS-025.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "REMOTE_REVOKE_FAILURE_RETAINS_WIPE_PENDING_PREIMAGE",
+      "reason": "The real Settings Delete/revoke route receives 503. The paired device and Host registry stay present, while persisted wipe-pending device/token records remain available for retry and the device is not marked deleted. This is a safe staged state after remote failure, but no successful revoke or client wipe completion is observed; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "4ded21055350e5301b0dc88111f36b03c0bafc61",
+        "requirement_id": "SYS-025.failure_atomicity",
+        "witness_ref": "4ded21055350e5301b0dc88111f36b03c0bafc61",
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_delete_remote_failure_test.dart",
+        "line": 20,
+        "selector": "SYS-025 failed remote revoke leaves durable wipe pending state",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "138a8aa4c8a157cc2c202ab9f9fedd457e382aa6182997455b9207b17ad03bda"
       }
     }
   ]

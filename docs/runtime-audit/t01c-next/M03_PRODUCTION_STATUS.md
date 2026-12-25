@@ -234,3 +234,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,262 accepted and 1,166 open globally. M03 has 523 accepted and 240 open (187 MISSING, 48 PARTIAL, 5 BLOCKED). All execution remains `NOT_RUN`.
 - W1 is producing Assistant PDF restart and admin subscriber failure evidence; W2 continues Drive backup invalid/replay boundaries; W3 continues Assistant history and Drive settings paths. Latest published heads: W1 `4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68`, W2 `ca5f146cfb6f179c2180394cd3ec6a1afd7e7694`, W3 `2d98f3b0e503efb14eb27d1350aea27ae2d01302`.
 - No test, analyzer, build, app, or CI was run. Workers report `gpt-6-luna/high`; primary runtime model settings cannot be introspected.
+
+## Active production checkpoint 25
+
+- Decision `240` accepts the Assistant PDF export artifact after fresh store reopen. Decision `239` already accepts the Drive Client role boundary. Status decision `028` records SYS-025 remote revoke failure as PARTIAL with durable wipe-pending markers retained for retry; completion of the remote revoke and client wipe remains open.
+- Current ledger: 2,263 accepted and 1,165 open globally. M03 has 524 accepted and 239 open (186 MISSING, 48 PARTIAL, 5 BLOCKED). All execution remains `NOT_RUN`.
+- W1 is producing Direct recovery cross-module and selected backup behavior; W2 is moving to another W2-owned open key after Drive backup work; W3 is producing SYS-029 settings concurrency evidence. Latest published heads: W1 `4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68`, W2 `4ded21055350e5301b0dc88111f36b03c0bafc61`, W3 `2d98f3b0e503efb14eb27d1350aea27ae2d01302`.
+- No tests, analyzer, build, app, or CI were run. Workers report `gpt-6-luna/high`; primary runtime model settings cannot be introspected.
