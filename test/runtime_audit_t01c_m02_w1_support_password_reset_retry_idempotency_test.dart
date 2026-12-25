@@ -87,6 +87,10 @@ void main() {
           matchingOwners.single.passwordHash,
           isNot(firstOwner.passwordHash),
         );
+        expect(
+          matchingOwners.single.updatedAt.isAfter(firstOwner.updatedAt),
+          isTrue,
+        );
 
         final durableOwners = (await BusinessSqliteStore.readUsers(database))
             .where((user) => user.username == 'owner')
@@ -97,6 +101,7 @@ void main() {
           durableOwners.single.passwordHash,
           matchingOwners.single.passwordHash,
         );
+        expect(durableOwners.single.updatedAt, matchingOwners.single.updatedAt);
       }, () => client);
     },
   );
