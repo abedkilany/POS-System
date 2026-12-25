@@ -1,0 +1,30 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "df3ed0a",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "SYS-006.failure_atomicity",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
+    "selector": "LAN snapshot row failure rolls back earlier business rows",
+    "test_line": 155,
+    "assertions": [
+      195,
+      196,
+      197,
+      198
+    ],
+    "source_reference": "lib/data/app_store_recovery_import.dart#L481-L501; lib/data/app_store_recovery_reset.dart#L33-L75; lib/core/sync_unified/lan_sync_transport_adapter.dart#L351-L373",
+    "rationale": "A SQLite trigger aborts the later customers_v4 insert during host snapshot import after the products write has started. The actual adapter reports a failed rebuild; an independent SQL read confirms the old product row survives. Source wraps snapshot business writes in runSqliteAuthoritativeTransaction. The adapter then records device sync state after the import result, which may still write metadata, so the witness is limited to business-row transaction rollback and cannot establish complete rebuild atomicity.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "SYS-006.concurrency",
+      "reason": "The actual Settings route is guarded by its busy runner, while directly overlapping adapter callbacks would bypass that UI lifecycle. No independently reviewed user-reachable overlapping service seam is established here."
+    }
+  ]
+}

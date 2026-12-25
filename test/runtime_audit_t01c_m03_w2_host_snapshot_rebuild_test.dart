@@ -152,6 +152,57 @@ void main() {
     );
   });
 
+  test('LAN snapshot row failure rolls back earlier business rows', () async {
+    final fixture = await M03Fixture.open(role: DeviceRole.client);
+    addTearDown(fixture.close);
+    await fixture.store.catalog.addOrUpdateProduct(
+      _product('Client preimage before row failure', price: 8),
+    );
+    await fixture.database.customStatement('''
+      CREATE TRIGGER m03_w2_fail_customer_snapshot_insert
+      BEFORE INSERT ON settings
+      WHEN NEW.key = 'customers_v4'
+      BEGIN
+        SELECT RAISE(ABORT, 'M03 injected customer snapshot failure');
+      END;
+    ''');
+    final snapshot = jsonEncode({
+      'products': [
+        _product('Host replacement before failure', price: 19).toJson(),
+      ],
+      'customers': [
+        {'id': 'm03-snapshot-customer', 'name': 'Injected customer'}
+      ],
+    });
+    final service = _LocalSnapshotLanService(fixture.store, snapshot);
+    final adapter = LanSyncTransportAdapter(
+      service: service,
+      settings: const LanSyncSettings(
+        host: 'm03-local-host',
+        port: 8787,
+        autoSyncEnabled: true,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'm03-fixture-token',
+      ),
+    );
+
+    final result = await adapter.rebuildFromHostSnapshot();
+    final row = await fixture.database.customSelect('''
+      SELECT name, price FROM products
+       WHERE id = 'm03-host-snapshot-product'
+    ''').getSingle();
+
+    expect(service.rebuildCalls, 1);
+    expect(result.ok, isFalse);
+    expect(result.message, contains('M03 injected customer snapshot failure'));
+    expect(row.data, {
+      'name': 'Client preimage before row failure',
+      'price': 8.0,
+    });
+  });
+
   test('replaying the same LAN host snapshot keeps one identical product row',
       () async {
     final fixture = await M03Fixture.open(role: DeviceRole.client);
