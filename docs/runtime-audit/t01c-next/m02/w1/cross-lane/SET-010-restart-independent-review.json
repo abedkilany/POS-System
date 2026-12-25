@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "7ef04aa",
+  "requirement": "SET-010.restart",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_t01c_m02_w3_local_locale_restart_test.dart:12-29",
+    "lib/data/app_store_domains_runtime.dart:25-29",
+    "lib/data/app_store_access_auth.dart:181-190",
+    "test/runtime_audit_t01c_m02_w1_language_change_test.dart:13-61"
+  ],
+  "review": "The W3 candidate saves Arabic through AppStore.runtime.saveLocale, closes the test store, reinitializes a fresh SQLite-backed AppStore, and reads Arabic through runtime.loadLocale. It supports persistence across a fresh service/store instance.",
+  "scope_gap": "The candidate bypasses the Settings language interaction and uses the test process's shared local string backend across store reinitialization. The separate W1 Settings test selects Arabic but only observes its onLocaleChanged callback; it does not persist and reopen the selected locale. The W3 candidate description also records that its mocked preference backend remains in-process, so this is not a process or OS preference-service restart witness.",
+  "next_evidence_needed": "Keep MISSING/NOT_RUN until the indexed settings-to-persistence route is exercised and the required restart boundary is represented. Do not generalize fresh AppStore reinitialization into killed-process persistence."
+}
