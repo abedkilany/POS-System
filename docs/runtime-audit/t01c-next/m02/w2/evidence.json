@@ -59,6 +59,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_device_name_cross_module_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-009-R-01 device name and sync event survive SQLite and AppStore reopen",
       "reason": "Changes the device name, closes the SQLite-backed AppStore, reopens the validated SQLite database, initializes a fresh AppStore, and checks the restored identity plus its durable app_identity sync payload. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-009.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w2_device_name_cross_module_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-009-X-01 device name reaches the durable identity sync event",
+      "reason": "Checks the exact app_identity update payload written to SQLite for the same device after changing its name, including the updated deviceName field. This proves the local sync event projection only; remote delivery and ACK remain untested. Candidate execution remains NOT_RUN."
     }
   ]
 }
