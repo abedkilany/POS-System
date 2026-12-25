@@ -45878,6 +45878,21 @@
       "line": 11,
       "end_line": 48,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "86a8eebd21d5599b6318ddd5f4725f9843bdfcdb",
+      "requirement_id": "AUX-017.restart",
+      "witness_ref": "86a8eebd21d5599b6318ddd5f4725f9843bdfcdb",
+      "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+      "selector": "M03 exported report remains available after a fresh app instance",
+      "reason": "The witness exports the technical report through MaintenancePage to an isolated file, unmounts the page, closes the original fixture/store, opens a fresh M03Fixture, mounts a new MaintenancePage, and independently reads the same file. It verifies the JSON artifact is byte-semantically identical, still exists, and the save picker was invoked once. The external artifact survives the fresh application instance. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 85,
+      "end_line": 119,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -66354,89 +66369,22 @@
       }
     },
     "AUX-017.restart": {
-      "status": "PARTIAL",
-      "reason": "The export artifact remains identical after unmounting and remounting a fresh MaintenancePage/service and reading the saved path through a new File instance. The same AppStore/process remains alive, so this is partial artifact-persistence evidence but does not prove survival across an application/process restart.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness exports the technical report through MaintenancePage to an isolated file, unmounts the page, closes the original fixture/store, opens a fresh M03Fixture, mounts a new MaintenancePage, and independently reads the same file. It verifies the JSON artifact is byte-semantically identical, still exists, and the save picker was invoked once. The external artifact survives the fresh application instance. Execution remains NOT_RUN.",
       "case": {
         "manager": "M03",
-        "head": "804aa232fe46e14043c2e6f044dd986147fe75e7",
+        "head": "86a8eebd21d5599b6318ddd5f4725f9843bdfcdb",
         "requirement_id": "AUX-017.restart",
-        "witness_ref": "804aa232fe46e14043c2e6f044dd986147fe75e7",
+        "witness_ref": "86a8eebd21d5599b6318ddd5f4725f9843bdfcdb",
         "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
-        "selector": "M03 maintenance exports the diagnostic report to the selected file",
-        "reason": "After export, disposes the original MaintenancePage/service, mounts a fresh MaintenancePage/service, reopens the same selected file through a new File instance, and verifies the complete report artifact is unchanged.",
+        "selector": "M03 exported report remains available after a fresh app instance",
+        "reason": "The witness exports the technical report through MaintenancePage to an isolated file, unmounts the page, closes the original fixture/store, opens a fresh M03Fixture, mounts a new MaintenancePage, and independently reads the same file. It verifies the JSON artifact is byte-semantically identical, still exists, and the save picker was invoked once. The external artifact survives the fresh application instance. Execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 15,
-        "end_line": 83,
-        "assertions": [
-          {
-            "line": 31,
-            "expression": "expect(exportButton, findsOneWidget)"
-          },
-          {
-            "line": 32,
-            "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull)"
-          },
-          {
-            "line": 41,
-            "expression": "expect(picker.requests, hasLength(1))"
-          },
-          {
-            "line": 42,
-            "expression": "expect(picker.requests.single, startsWith('ventio_technical_report_'))"
-          },
-          {
-            "line": 43,
-            "expression": "expect(picker.requests.single, endsWith('.json'))"
-          },
-          {
-            "line": 44,
-            "expression": "expect(report, isA<Map<String, dynamic>>())"
-          },
-          {
-            "line": 45,
-            "expression": "expect((report as Map<String, dynamic>).keys, containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']))"
-          },
-          {
-            "line": 47,
-            "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
-          },
-          {
-            "line": 48,
-            "expression": "expect(fixture.store.security.canManageMaintenance, isTrue)"
-          },
-          {
-            "line": 57,
-            "expression": "expect(jsonDecode(reopenedReport!), report)"
-          },
-          {
-            "line": 75,
-            "expression": "expect(fixture.store.security.canViewMaintenance, isTrue)"
-          },
-          {
-            "line": 76,
-            "expression": "expect(fixture.store.security.canManageMaintenance, isFalse)"
-          },
-          {
-            "line": 77,
-            "expression": "expect(exportButton, findsOneWidget)"
-          },
-          {
-            "line": 78,
-            "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNull)"
-          },
-          {
-            "line": 81,
-            "expression": "expect(picker.requests, hasLength(1))"
-          },
-          {
-            "line": 82,
-            "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
-          }
-        ],
-        "declaration_sha256": "b549460ef1398e846c0d32aeb7c48c2fdac3457a6eeabf2e9f1b3fea8d428664",
-        "worker": "M03-W2"
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 85,
+        "end_line": 119,
+        "execution": "NOT_RUN"
       }
     },
     "SYS-027.restart": {

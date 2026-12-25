@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-017.restart",
+      "manager": "M03",
+      "manager_head": "86a8eebd21d5599b6318ddd5f4725f9843bdfcdb",
+      "witness_revision": "86a8eebd21d5599b6318ddd5f4725f9843bdfcdb",
+      "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
+      "line": 85,
+      "end_line": 119,
+      "selector": "M03 exported report remains available after a fresh app instance",
+      "reason": "The witness exports the technical report through MaintenancePage to an isolated file, unmounts the page, closes the original fixture/store, opens a fresh M03Fixture, mounts a new MaintenancePage, and independently reads the same file. It verifies the JSON artifact is byte-semantically identical, still exists, and the save picker was invoked once. The external artifact survives the fresh application instance. Execution remains NOT_RUN."
+    }
+  ]
+}
