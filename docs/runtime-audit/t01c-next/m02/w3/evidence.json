@@ -1374,6 +1374,19 @@
         "lib/data/app_store_access_auth.dart:378-410",
         "docs/runtime-audit/t01c-next/m02/w1/SEC-011-013-recovery-registration-delivery.json"
       ]
+    },
+    {
+      "requirement_id": "PRD-016.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the injected typed INSERT failure creates a cache/durable divergence: the attempted active LBP override is in the cache while the typed product_price_overrides reader has no matching row. The adjacent successful create/deactivate case proves ordinary postimages and persistence, but does not reconcile the cache left ahead after this failed insert. No rollback or recovery is asserted. The reviewed W1 note\u2019s test filename differs from the committed source path; the actual candidate is in test/runtime_audit_pricing_test.dart. Keep PARTIAL / NOT_RUN pending a defined recovery/atomicity result and coverage of any update/remove failure stages in the bounded operation.",
+      "source_references": [
+        "test/runtime_audit_pricing_test.dart:101-165",
+        "test/runtime_audit_pricing_test.dart:71-99",
+        "lib/data/app_store_pricing_costing.dart:520-580",
+        "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:291-304",
+        "docs/runtime-audit/t01c-next/m02/w1/PRD-016-failure-atomicity-review.json"
+      ]
     }
   ],
   "candidates": [
