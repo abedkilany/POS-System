@@ -46118,6 +46118,21 @@
       "line": 11,
       "end_line": 39,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "232218c763347d669e290a35c6bf346262a28150",
+      "requirement_id": "SYS-015.cross_module",
+      "witness_ref": "232218c763347d669e290a35c6bf346262a28150",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_cross_module_test.dart",
+      "selector": "M03 Sync now applies a pulled Host customer to the client store",
+      "reason": "The witness mounts the actual SettingsPage Sync now route for an isolated LAN client, returns a serialized Host customer-create event from a local fake endpoint, and observes the receiving AppStore commerce customer collection contain the exact customer ID, name, and phone from that event. This directly verifies the sync-to-commerce module handoff and its observable consumer state. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 103,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78342,6 +78357,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 11,
         "end_line": 39,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-015.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness mounts the actual SettingsPage Sync now route for an isolated LAN client, returns a serialized Host customer-create event from a local fake endpoint, and observes the receiving AppStore commerce customer collection contain the exact customer ID, name, and phone from that event. This directly verifies the sync-to-commerce module handoff and its observable consumer state. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "232218c763347d669e290a35c6bf346262a28150",
+        "requirement_id": "SYS-015.cross_module",
+        "witness_ref": "232218c763347d669e290a35c6bf346262a28150",
+        "test_path": "test/runtime_audit_t01c_m03_w2_sync_cross_module_test.dart",
+        "selector": "M03 Sync now applies a pulled Host customer to the client store",
+        "reason": "The witness mounts the actual SettingsPage Sync now route for an isolated LAN client, returns a serialized Host customer-create event from a local fake endpoint, and observes the receiving AppStore commerce customer collection contain the exact customer ID, name, and phone from that event. This directly verifies the sync-to-commerce module handoff and its observable consumer state. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 103,
         "execution": "NOT_RUN"
       }
     }
