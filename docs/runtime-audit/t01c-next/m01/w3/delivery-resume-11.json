@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "7ed687876ff9a8ad270fe73c2b3b6bb19608d059",
+  "scope": "M01-W3 purchase dialog draft line reversal review",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-015.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "line": 260
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_ui.dart:667-703; test/runtime_audit_w02_purchase_gap_cases_test.dart:260-415",
+      "verification_logic": "The owner purchase dialog adds a 2 x 6 draft line, changes it to 3 x 7, then explicitly restores the original 2 x 6 values and observes the USD 12 line amount. It then adds and removes lines and checks the removed draft item is absent, the dialog contains no line-removal control, no purchase row was posted before save, and stock remains unchanged. This supports reversible draft-line edits/removal while keeping the operation inside an unsaved form.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. The test demonstrates inverse edit/removal in the transient draft UI, but does not claim durable event-history preservation for an unposted line; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
