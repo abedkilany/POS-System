@@ -19,13 +19,16 @@ import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/app_identity.dart';
 
 class M03Fixture {
-  M03Fixture._(this.store, this.database);
+  M03Fixture._(this.store, this.database, this._close);
 
   static const ownerPassword = 'M03FixturePass123';
   static const _storage = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
 
   final AppStore store;
   final VentioDriftDatabase database;
+  final Future<void> Function() _close;
+
+  Future<void> close() => _close();
 
   static Future<M03Fixture> open({
     File? file,
@@ -63,7 +66,10 @@ class M03Fixture {
       file == null ? NativeDatabase.memory() : NativeDatabase(file),
     );
     final store = AppStore();
-    addTearDown(() async {
+    var closed = false;
+    Future<void> close() async {
+      if (closed) return;
+      closed = true;
       try {
         await store.runtime.prepareForShutdown();
       } finally {
@@ -71,7 +77,9 @@ class M03Fixture {
         await LocalDatabaseService.resetForTesting();
         messenger.setMockMethodCallHandler(_storage, null);
       }
-    });
+    }
+
+    addTearDown(close);
     await database.initializeFoundation();
     await BusinessSqliteStore.markFreshInstallValidated(database);
     await SyncSqliteStore.markSyncMigrationCompleted(database);
@@ -89,7 +97,7 @@ class M03Fixture {
     );
     expect(await store.security.login('owner', ownerPassword), isTrue);
     await store.runtime.ensureHeavyDataLoaded(failOnError: true);
-    return M03Fixture._(store, database);
+    return M03Fixture._(store, database, close);
   }
 }
 

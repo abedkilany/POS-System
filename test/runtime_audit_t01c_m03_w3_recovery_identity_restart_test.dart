@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
-import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -23,8 +22,7 @@ void main() {
         original.store.runtime.identity.copyWith(recoveryKey: recoveryKey),
       );
 
-      await original.store.runtime.prepareForShutdown();
-      await LocalDatabaseService.resetForTesting();
+      await original.close();
       final reopened = await M03Fixture.open(file: databaseFile);
       expect(reopened.store.runtime.identity.storeId, 'ST-M03AUDIT');
       expect(reopened.store.runtime.identity.branchId, 'BR-M03AUDIT');

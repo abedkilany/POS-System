@@ -3,7 +3,7 @@
     "requirement_id": "SYS-004.restart",
     "test_path": "test/runtime_audit_t01c_m03_w3_recovery_identity_restart_test.dart",
     "selector": "M03 recovery identity export uses the persisted identity after database reopen",
-    "reason": "Persists the fixture identity in a file-backed store, shuts down and reopens SQLite through a fresh fixture, then drives the Settings recovery-identity export through confirmation and an isolated save picker. It checks the reopened store and branch IDs, exact recovery key in the exported recovery file, and one picker request. Static review only; execution remains NOT_RUN."
+    "reason": "Persists the fixture identity in a file-backed store, closes the original store through the fixture's orderly shutdown/dispose/database reset path, then reopens SQLite through a fresh fixture. It drives the Settings recovery-identity export through confirmation and an isolated save picker, checking reopened store and branch IDs, the exact recovery key in the exported recovery file, and one picker request. Static review only; execution remains NOT_RUN."
   },
   {
     "requirement_id": "AUX-042.calculation",
