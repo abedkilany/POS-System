@@ -47273,6 +47273,21 @@
       "line": 148,
       "end_line": 174,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "0a2813d7dc060fad768d8457e27a7d343b18dec1",
+      "requirement_id": "SYS-023.failure_atomicity",
+      "witness_ref": "0a2813d7dc060fad768d8457e27a7d343b18dec1",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart",
+      "selector": "M03 failed change persistence exposes the separate queue clear boundary",
+      "reason": "The unrun test installs a trigger that aborts the persisted pending change deletion during clearLocalOnlyPendingSyncChanges. It observes the thrown failure, confirms the app in-memory change and queue are empty, and independently queries SQLite to find the pending change still durable while its sync_queue row has been removed. Static review confirms _saveSyncStateOnly launches separate change, queue, and sequence writes with Future.wait after the in-memory mutation. This is a concrete failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+      "disposition": "OPEN_PARTIAL",
+      "line": 176,
+      "execution": "NOT_RUN",
+      "source_sha256": "4895ee27e2a974bd5215da2cd3511f855000d26af845402b3623799365623b19"
     }
   ],
   "architect_decisions": {
@@ -83917,6 +83932,27 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "a702d7f49dba5d9dc2db5ec3abec96a6ffb005dfa9220d0b7b3ef88bfa073243"
+      }
+    },
+    {
+      "requirement_id": "SYS-023.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun test installs a trigger that aborts the persisted pending change deletion during clearLocalOnlyPendingSyncChanges. It observes the thrown failure, confirms the app in-memory change and queue are empty, and independently queries SQLite to find the pending change still durable while its sync_queue row has been removed. Static review confirms _saveSyncStateOnly launches separate change, queue, and sequence writes with Future.wait after the in-memory mutation. This is a concrete failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "0a2813d7dc060fad768d8457e27a7d343b18dec1",
+        "requirement_id": "SYS-023.failure_atomicity",
+        "witness_ref": "0a2813d7dc060fad768d8457e27a7d343b18dec1",
+        "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart",
+        "selector": "M03 failed change persistence exposes the separate queue clear boundary",
+        "reason": "The unrun test installs a trigger that aborts the persisted pending change deletion during clearLocalOnlyPendingSyncChanges. It observes the thrown failure, confirms the app in-memory change and queue are empty, and independently queries SQLite to find the pending change still durable while its sync_queue row has been removed. Static review confirms _saveSyncStateOnly launches separate change, queue, and sequence writes with Future.wait after the in-memory mutation. This is a concrete failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+        "disposition": "OPEN_PARTIAL",
+        "line": 176,
+        "execution": "NOT_RUN",
+        "source_sha256": "4895ee27e2a974bd5215da2cd3511f855000d26af845402b3623799365623b19"
       }
     }
   ]
