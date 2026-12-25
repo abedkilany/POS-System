@@ -37,10 +37,10 @@ audit/t01c/next/m02/integration,34284ad55ac0aa5ae508ea1730bae77930c98a6e,current
 audit/t01c/next/m02/w1,3d4e169a1b2cb8971155405dd4e1dae2c86c39a5,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
 audit/t01c/next/m02/w2,f2c1297ba3444455e20f554b029cd00ea2b0d121,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
 audit/t01c/next/m02/w3,53dcf14675f0aedc8eac2d9d4b042345e142a54f,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/architect-m02,152f1be,current-next,M02 architect,active; reviewed witness ledger and reports; architect-only continuation branch
+audit/t01c/next/architect-m02,b71c2af,current-next,M02 architect,active; reviewed witness ledger and reports; architect-only continuation branch
 audit/t01c/next/m02/w1,3264cc3fda345fd3b961c52671f20847f200c02d,current-next,M02-W1 worker lane,published; scoped scan found no additional accept-ready claim
-audit/t01c/next/m02/w2,b9991e5190baddc6373bd7c86fd1080bfafc48cd,current-next,M02-W2 worker lane,published; export UI witness strengthened; NOT_RUN
-audit/t01c/next/m02/w3,299481f30d423c6caed15eebde8b540e1094ec08,current-next,M02-W3 worker lane,published; further M02-owned scan in progress; NOT_RUN
+audit/t01c/next/m02/w2,f13274f9d6a692d9a6b122724772b710d807a681,current-next,M02-W2 worker lane,published; export UI and price override witnesses strengthened; NOT_RUN
+audit/t01c/next/m02/w3,51087b268969922013def75348e25cd446851cad,current-next,M02-W3 worker lane,published; SEC-012 UI witnesses reviewed; final scan pending; NOT_RUN
 audit/t01c/next/m03/integration,0b06fe65a98cacf3655322107dd71ae35c5c075b,current-next,manager integration,published checkpoint; manager session ended
 audit/t01c/next/m03/w1,c64420691bfa90beab656769956b6ea97363d322,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
 audit/t01c/next/m03/w2,c92f0cbbcce6ce01e18b5aaf8d174ec11309b004,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC

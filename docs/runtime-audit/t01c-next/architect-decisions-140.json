@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-012.normal",
+      "manager": "M02",
+      "manager_head": "51087b268969922013def75348e25cd446851cad",
+      "witness_revision": "51087b268969922013def75348e25cd446851cad",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 851,
+      "end_line": 943,
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "reason": "The widget path authorizes a valid current owner password, sends the exact current/new credential pair to the mocked account endpoint, then verifies the old local credential fails and the new credential succeeds. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-012.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "51087b268969922013def75348e25cd446851cad",
+      "witness_revision": "51087b268969922013def75348e25cd446851cad",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 926,
+      "end_line": 934,
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "reason": "The UI submits a wrong current owner password, asserts no request reaches the mock endpoint, and verifies the existing local owner password remains valid before the successful attempt. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

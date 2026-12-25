@@ -46943,6 +46943,51 @@
       "line": 75,
       "end_line": 114,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "f13274f9d6a692d9a6b122724772b710d807a681",
+      "requirement_id": "PRD-017.normal",
+      "witness_ref": "f13274f9d6a692d9a6b122724772b710d807a681",
+      "test_path": "test/runtime_audit_pricing_test.dart",
+      "selector": "currency overrides are isolated and removal deactivates the override",
+      "reason": "The test sets a currency override, independently reloads and checks the active durable row, removes the override, then checks the application projection is inactive and independently verifies the durable row is inactive while retaining its amount. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 73,
+      "end_line": 98,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "51087b268969922013def75348e25cd446851cad",
+      "requirement_id": "SEC-012.normal",
+      "witness_ref": "51087b268969922013def75348e25cd446851cad",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "reason": "The widget path authorizes a valid current owner password, sends the exact current/new credential pair to the mocked account endpoint, then verifies the old local credential fails and the new credential succeeds. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 851,
+      "end_line": 943,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "51087b268969922013def75348e25cd446851cad",
+      "requirement_id": "SEC-012.invalid_boundary",
+      "witness_ref": "51087b268969922013def75348e25cd446851cad",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+      "reason": "The UI submits a wrong current owner password, asserts no request reaches the mock endpoint, and verifies the existing local owner password remains valid before the successful attempt. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 926,
+      "end_line": 934,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80212,6 +80257,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 75,
         "end_line": 114,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-017.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test sets a currency override, independently reloads and checks the active durable row, removes the override, then checks the application projection is inactive and independently verifies the durable row is inactive while retaining its amount. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "f13274f9d6a692d9a6b122724772b710d807a681",
+        "requirement_id": "PRD-017.normal",
+        "witness_ref": "f13274f9d6a692d9a6b122724772b710d807a681",
+        "test_path": "test/runtime_audit_pricing_test.dart",
+        "selector": "currency overrides are isolated and removal deactivates the override",
+        "reason": "The test sets a currency override, independently reloads and checks the active durable row, removes the override, then checks the application projection is inactive and independently verifies the durable row is inactive while retaining its amount. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 73,
+        "end_line": 98,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-012.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget path authorizes a valid current owner password, sends the exact current/new credential pair to the mocked account endpoint, then verifies the old local credential fails and the new credential succeeds. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "51087b268969922013def75348e25cd446851cad",
+        "requirement_id": "SEC-012.normal",
+        "witness_ref": "51087b268969922013def75348e25cd446851cad",
+        "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+        "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+        "reason": "The widget path authorizes a valid current owner password, sends the exact current/new credential pair to the mocked account endpoint, then verifies the old local credential fails and the new credential succeeds. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 851,
+        "end_line": 943,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-012.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The UI submits a wrong current owner password, asserts no request reaches the mock endpoint, and verifies the existing local owner password remains valid before the successful attempt. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "51087b268969922013def75348e25cd446851cad",
+        "requirement_id": "SEC-012.invalid_boundary",
+        "witness_ref": "51087b268969922013def75348e25cd446851cad",
+        "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+        "selector": "AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update",
+        "reason": "The UI submits a wrong current owner password, asserts no request reaches the mock endpoint, and verifies the existing local owner password remains valid before the successful attempt. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 926,
+        "end_line": 934,
         "execution": "NOT_RUN"
       }
     }

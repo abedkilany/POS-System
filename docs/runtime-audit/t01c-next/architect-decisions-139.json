@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-017.normal",
+      "manager": "M02",
+      "manager_head": "f13274f9d6a692d9a6b122724772b710d807a681",
+      "witness_revision": "f13274f9d6a692d9a6b122724772b710d807a681",
+      "test_path": "test/runtime_audit_pricing_test.dart",
+      "line": 73,
+      "end_line": 98,
+      "selector": "currency overrides are isolated and removal deactivates the override",
+      "reason": "The test sets a currency override, independently reloads and checks the active durable row, removes the override, then checks the application projection is inactive and independently verifies the durable row is inactive while retaining its amount. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
