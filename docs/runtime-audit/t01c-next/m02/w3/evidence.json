@@ -518,6 +518,19 @@
         "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
         "test/runtime_audit_settings_test.dart:215-267"
       ]
+    },
+    {
+      "requirement_id": "INV-024.invalid_boundary",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "selector": "AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate first creates a valid two-warehouse transfer and confirms the integrity report is healthy. It then mutates the persisted transfer_in quantity for that exact movement group through SQLite and verifies the audit reports unhealthy with issue code warehouse_transfer_traceability_mismatch. This is a direct invalid durable-state boundary witness; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/inventory_traceability_service.dart:543-572",
+        "lib/data/app_store_domains_inventory.dart:506-507",
+        "test/runtime_audit_w12_traceability_test.dart:137-209"
+      ]
     }
   ]
 }
