@@ -455,6 +455,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_device_delete_cross_module_test.dart",
       "selector": "permanent device delete updates the host registry and Direct control plane",
       "reason": "Drives the confirmed permanent-delete row action with a deterministic Direct control-plane client. It asserts the DELETE consumer request carries the target device ID and independently checks the removed host-registry/pairing rows plus the local deleted and cleared wipe-pending sets. This covers only the named local-registry ↔ Direct control-plane boundary; no client wipe completion is claimed. Candidate only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-033.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_download_artifact_test.dart",
+      "selector": "Google Drive download writes the selected remote backup bytes to the chosen file",
+      "reason": "Drives the SettingsPage Google Drive download route with deterministic Drive folder/file/media responses and an explicit FilePicker destination. It independently reads the selected output file and compares exact media bytes; it also confirms the media endpoint was requested. This is the selected-file artifact witness for the download action; candidate only and NOT_RUN."
     }
   ]
 }
