@@ -21,6 +21,9 @@ import 'package:ventio/models/product.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
 class _ReceivablePrintObserver extends PrintingPlatform {
+  _ReceivablePrintObserver({this.hold});
+
+  final Completer<void>? hold;
   int calls = 0;
   final output = Completer<Uint8List>();
 
@@ -37,6 +40,7 @@ class _ReceivablePrintObserver extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     calls += 1;
+    if (hold != null) await hold!.future;
     final bytes = await onLayout(format);
     if (!output.isCompleted) output.complete(bytes);
     return true;
@@ -81,6 +85,10 @@ Widget _page(AppStore store) => MaterialApp(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-M01-W3-CUS008-NORMAL
+  // AUD-T01C-M01-W3-CUS008-PERMISSIONS
+  // AUD-T01C-M01-W3-CUS008-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-CUS008-CONCURRENCY
   testWidgets(
     'AUD-T01C-M01-W3-CUS008: ledger permission gates receivable report dispatch and prints a PDF from the customer ledger',
     (tester) async {
@@ -128,7 +136,8 @@ void main() {
         return ready;
       }))!;
 
-      final observer = _ReceivablePrintObserver();
+      final releasePrint = Completer<void>();
+      final observer = _ReceivablePrintObserver(hold: releasePrint);
       final previous = PrintingPlatform.instance;
       PrintingPlatform.instance = observer;
       addTearDown(() => PrintingPlatform.instance = previous);
@@ -144,6 +153,12 @@ void main() {
       final printButton = find.text('Print unpaid customer accounts');
       expect(printButton, findsOneWidget);
       await tester.tap(printButton);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(observer.calls, 1);
+      await tester.tap(printButton);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(observer.calls, 1);
+      releasePrint.complete();
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       final bytes = await tester.runAsync(
