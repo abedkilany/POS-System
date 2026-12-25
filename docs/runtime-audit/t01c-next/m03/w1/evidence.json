@@ -509,6 +509,24 @@
       "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
       "selector": "M03 SQL result export remains readable after a fresh app store reopen",
       "reason": "Exports a selected SQL result to a chosen JSON file from a file-backed database fixture, closes the DatabasePage/AppStore/database, reopens the same SQLite file through a fresh M03Fixture/AppStore, then independently reads the exported artifact and confirms its exact rows plus the durable source table. Candidate only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-013.normal",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+      "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+      "reason": "Drives the SettingsPage Sync > LAN Connect to Store action with a loopback Host for exact pairing claim and fixture-generated snapshot manifest/chunks. It asserts claim and snapshot requests, then checks the receiving client identity, LAN client setup, and active LAN transport. This is an owning UI path normal witness; candidate only and NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-013.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+      "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+      "reason": "After the SettingsPage LAN pairing route, independently reads persisted app_identity_v1 and LanSyncSettings and verifies device token/host identity plus client mode, setup, host and port. It also asserts the snapshot manifest/chunk exchange. Candidate only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-013.cross_module",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_settings_flow_test.dart",
+      "selector": "Settings LAN connect claims the Host pairing code and saves client transport state",
+      "reason": "Drives the SettingsPage initiating action through LanSyncService claim and snapshot pull to the receiving client state. The loopback Host captures the exact pairing code/device claim and serves the fixture-derived snapshot manifest/chunks; assertions check the receiving identity/settings/active transport. No M01/M02 work is included. Candidate only; NOT_RUN."
     }
   ]
 }
