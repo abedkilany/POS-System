@@ -56,4 +56,12 @@ Added `AUD-T01C-M02-W2-SET-014-I-01` to the Settings widget test. It persists th
 
 The replay candidate also makes independent direct SQLite reads for `SET-014.physical_reads_writes` and `SET-014.sync`: it queries the `store_profile_v5` setting and both exact persisted sync-event payloads. It only claims local event serialization, not remote delivery or ACK. The manifest records these candidate axes for independent architect review; no central status was changed.
 
+## SET-007 exchange-rate policy
+
+The indexed public route is `_editExchangeRate` in `lib/features/settings/settings_page_financial_actions.dart:448-572`, opened by the currency/pricing settings card at `lib/features/settings/settings_page_sections.dart:624-665`. Save parses the rate and returns without closing or persisting when the rate is `<= 0` or the selected currencies match (`financial_actions.dart:533-550`). Added `AUD-T01C-M02-W2-SET-007-I-01` to the Settings widget test; it submits zero through this dialog and directly checks the cached profile, durable `store_profile_v5` row, and durable event count remain unchanged.
+
+Added a separate `SET-007-C-01` exchange-rate concurrency candidate in `test/runtime_audit_t01c_m02_w2_exchange_rate_concurrency_test.dart`. It overlaps two different rate edits, directly reads the reloaded SQLite profile, requires the final rate ID/value and legacy rate to match one complete writer, and checks both exact durable sync payloads remain internally consistent. This is distinct from SET-014's negative-stock field, but remains `NOT_RUN` for independent review.
+
+`SET-007.failure_atomicity` remains unresolved. The broad W14 candidate `test/runtime_audit_w14_store_currency_test.dart:871-924` expects the cached profile to remain unchanged after an injected store-profile insert failure, but source order assigns `_storeProfile` and records a sync change before `_saveDirty` (`lib/data/app_store_persistence_sync_core_maintenance.dart:343-357`). The unrun expectation does not prove rollback for an exchange-rate edit. Leave the status open until a rate-specific post-failure state is established or the owner path implements/defines rollback or compensation.
+
 The reference map above is tied to the current M02-W2 `MISSING` inventory snapshot (22 rows); its references are source locators for architect reconciliation, not proof that any requirement is covered.
