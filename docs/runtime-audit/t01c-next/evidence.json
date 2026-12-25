@@ -47003,6 +47003,21 @@
       "line": 113,
       "end_line": 133,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "ee8a5dbd91e174e011cd8a4119f857cdea738036",
+      "requirement_id": "SEC-010.permissions",
+      "witness_ref": "ee8a5dbd91e174e011cd8a4119f857cdea738036",
+      "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_permission_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-010-P-01 rejected support reset code preserves local credential",
+      "reason": "The LoginGate support-reset UI submits a normalized reset code to the mocked endpoint, receives an authorization rejection, and the test then verifies the prior local owner password still authenticates while the proposed password does not. This proves the rejected support-code path did not replace the local credential; static acceptance only, execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 82,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80348,6 +80363,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 113,
         "end_line": 133,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-010.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The LoginGate support-reset UI submits a normalized reset code to the mocked endpoint, receives an authorization rejection, and the test then verifies the prior local owner password still authenticates while the proposed password does not. This proves the rejected support-code path did not replace the local credential; static acceptance only, execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "ee8a5dbd91e174e011cd8a4119f857cdea738036",
+        "requirement_id": "SEC-010.permissions",
+        "witness_ref": "ee8a5dbd91e174e011cd8a4119f857cdea738036",
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_permission_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-010-P-01 rejected support reset code preserves local credential",
+        "reason": "The LoginGate support-reset UI submits a normalized reset code to the mocked endpoint, receives an authorization rejection, and the test then verifies the prior local owner password still authenticates while the proposed password does not. This proves the rejected support-code path did not replace the local credential; static acceptance only, execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 82,
         "execution": "NOT_RUN"
       }
     }
