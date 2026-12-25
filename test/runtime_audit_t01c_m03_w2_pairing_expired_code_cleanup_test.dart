@@ -61,6 +61,23 @@ void main() {
       ],
     ).getSingle();
     expect(persisted.read<int>('count'), 0);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      m03App(SettingsPage(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      )),
+    );
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+    await tester.tap(find.text(tr.text('sync')));
+    await tester.pumpAndSettle();
+    expect(LocalDatabaseService.getString('direct_pairing_code_v1'), isNull);
+    expect(LocalDatabaseService.getString('direct_pairing_expires_at_v1'), isNull);
   });
 
   testWidgets('AUX-077 active Direct pairing code survives Sync settings mount',
