@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-053.permissions",
+      "manager": "M03",
+      "manager_head": "c245c8df6041b41fc69f152f8b667de37d6ee66f",
+      "witness_revision": "c245c8df6041b41fc69f152f8b667de37d6ee66f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+      "line": 260,
+      "end_line": 292,
+      "selector": "M03 restricted session cannot open assistant provider key settings",
+      "reason": "The test applies a session with no permissions, mounts the actual SettingsPage, and verifies both the AssistantProviderSettingsPage route and its settings navigation entry are absent. This establishes that the actor cannot reach the sensitive provider-key settings route. Execution remains NOT_RUN."
+    }
+  ]
+}
