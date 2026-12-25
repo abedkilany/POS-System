@@ -1161,6 +1161,29 @@
         "lib/data/app_store_inventory_count_reversal_batches.dart:441-545",
         "test/runtime_audit_w11_stock_expiry_test.dart:1148-1262"
       ]
+    },
+    {
+      "requirement_id": "SET-015.sync",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports the current PARTIAL scope. The W15 test reads the local AppStore sync change payload and proves AccountingService consumes allowNegativeCashBalance, but it does not observe transport delivery, a remote receiver applying the setting, or an ACK. The required sync criterion is an exact event payload/serialized section/receiving state/ACK, and the current W15 transport-scope reason correctly says local policy behavior is insufficient for remote-sync credit. Keep PARTIAL pending a deterministic transport/receiver witness for the exact setting change.",
+      "source_references": [
+        "test/runtime_audit_w15_device_policy_test.dart:192-222",
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:337-356",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:110-160"
+      ]
+    },
+    {
+      "requirement_id": "SET-014.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review agrees this characterizes duplicate local effects but does not establish idempotency or a safe-retry contract. updateStoreProfile accepts a profile snapshot but no stable caller request/retry identity; each invocation runs _recordSyncChange and _saveDirty. The authored note describes equal-payload calls creating two update events, which is compatible with either a replay or two deliberate saves. The cited test file is absent from this checkout, so no behavioral witness can be independently inspected here. Keep MISSING until a defined replay identity/contract and durable cardinality assertions exist.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:110-160",
+        "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart (absent in checkout)",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-114.md"
+      ]
     }
   ],
   "candidates": [
