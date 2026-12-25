@@ -287,3 +287,6 @@ W2 documented `SET-015.failure_atomicity`: the saved candidate checks cached/dur
 
 
 W2 documented `BAR-002.retry_idempotency`: barcode printing calls `Printing.layoutPdf` without a stable job ID or dedupe token, and the owner discards the platform result, so printer-side cardinality/replay behavior cannot be certified. It remains MISSING/NOT_RUN. Latest local W2 head: `72ebfbb656b8f5f39c756dd06964d976190830b9`; counts unchanged.
+
+
+W2 documented `SEC-014.normal`: the expected owning-UI outcome is a successful resume response, local suspension flag clear and resume-detected screen, but the active Direct/LAN engine has no injectable response fixture. No normal behavioral witness is available, so it remains MISSING/NOT_RUN. Latest local W2 head: `cec046d6b11ab37155fc8263e6749375dbf3245f`; counts unchanged.
