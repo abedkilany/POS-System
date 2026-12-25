@@ -1,0 +1,13 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "dcb5c85",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "withdrawn_duplicate": {
+    "requirement_id": "SYS-006.permissions",
+    "status_at_source": "ACCEPTED_NOT_RUN",
+    "reason": "The architect ledger already accepts the W2 Host-role rebuild denial witness in test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart:201. The new proposed settings-view UI witness added in commit 08a8aec duplicates a closed key; its test and manifest were removed from the worker branch."
+  },
+  "candidate": null
+}
