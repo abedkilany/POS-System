@@ -659,6 +659,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_barcode_feedback_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-018-FA-01 second feedback setting write failure preserves a split",
       "reason": "Injects failure on the vibration setting after the sound setting has been saved, then checks all three exact values in the service and SQLite. The candidate records a partial multi-key write, not successful atomicity; execution remains NOT_RUN and independent review is pending."
+    },
+    {
+      "requirement_id": "SEC-005.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_user_edit_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-005-RI-01 replaying one user edit records two update events",
+      "reason": "Replays the same user edit twice and directly queries the durable user row and sync events. The user row remains singular while two matching update events with distinct clientMutationIds are recorded; no stable request identity is supplied to the owner. Candidate is unrun and does not establish retry idempotency; independent review is pending."
     }
   ]
 }
