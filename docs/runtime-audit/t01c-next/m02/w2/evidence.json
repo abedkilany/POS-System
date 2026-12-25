@@ -521,6 +521,12 @@
       "test_path": "",
       "selector": "Source review: price-list print route exposes no replay identity or output receipt",
       "reason": "The indexed route calls a PDF service that delegates directly to static platform printing. No app-level request identity, dedupe result, injectable output adapter, or completion receipt is available to distinguish and observe a retry. No duplicate-output behavior is claimed; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-014.permissions",
+      "test_path": "",
+      "selector": "Source review: suspended-client recovery actor contract is unspecified",
+      "reason": "The button invokes a handler gated only on client identity and has no session-principal permission check. Since this may be a recovery path while login is blocked, the absence of a gate does not define the correct result; no approved allowed/denied actor contract exists. No permission behavior is claimed, and status remains MISSING/NOT_RUN."
     }
   ]
 }
