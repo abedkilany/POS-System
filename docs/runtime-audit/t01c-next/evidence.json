@@ -44903,6 +44903,21 @@
       "line": 10,
       "end_line": 41,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5e967f42adffc834f81970690791de35f9e1887a",
+      "requirement_id": "AUX-053.restart",
+      "witness_ref": "5e967f42adffc834f81970690791de35f9e1887a",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+      "selector": "M03 removed assistant key remains absent after a fresh store restart",
+      "reason": "The witness saves a provider key, removes it through the Assistant settings UI, preserves the secure-storage backend, shuts down the store, and opens a fresh store. It verifies both the service lookup and independent platform storage observer remain empty after restart. This directly establishes removal persistence across a new session. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 97,
+      "end_line": 142,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -75674,6 +75689,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 10,
         "end_line": 41,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-053.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness saves a provider key, removes it through the Assistant settings UI, preserves the secure-storage backend, shuts down the store, and opens a fresh store. It verifies both the service lookup and independent platform storage observer remain empty after restart. This directly establishes removal persistence across a new session. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5e967f42adffc834f81970690791de35f9e1887a",
+        "requirement_id": "AUX-053.restart",
+        "witness_ref": "5e967f42adffc834f81970690791de35f9e1887a",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+        "selector": "M03 removed assistant key remains absent after a fresh store restart",
+        "reason": "The witness saves a provider key, removes it through the Assistant settings UI, preserves the secure-storage backend, shuts down the store, and opens a fresh store. It verifies both the service lookup and independent platform storage observer remain empty after restart. This directly establishes removal persistence across a new session. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 97,
+        "end_line": 142,
         "execution": "NOT_RUN"
       }
     }
