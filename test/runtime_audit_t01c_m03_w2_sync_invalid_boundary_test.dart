@@ -8,6 +8,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_identity.dart';
+import 'package:ventio/models/product.dart';
 
 import 'runtime_audit_t01c_m03_fixture.dart';
 
@@ -49,6 +50,22 @@ void main() {
       secret: 'm03-w2-sync-invalid-boundary-token',
       lastPullCursor: cursor,
     ).save();
+    const localProductId = 'm03-sync-failed-pull-local-product';
+    await fixture.store.catalog.addOrUpdateProduct(
+      Product(
+        id: localProductId,
+        name: 'M03 pending local value',
+        code: 'M03-SYNC-FAILED-PULL',
+        price: 9,
+        cost: 3,
+        stock: 1,
+        category: 'M03',
+      ),
+    );
+    final pendingChangeIds =
+        fixture.store.sync.pendingChanges.map((change) => change.id).toList();
+    final pendingQueueIds =
+        fixture.store.sync.pendingQueue.map((item) => item.id).toList();
 
     await tester.pumpWidget(
       m03App(SettingsPage(
@@ -74,5 +91,30 @@ void main() {
     expect(find.textContaining('503'), findsOneWidget);
     expect(find.textContaining(tr.text('sync_completed')), findsNothing);
     expect(LanSyncSettings.load().lastPullCursor, cursor);
+    expect(
+      fixture.store.sync.pendingChanges.map((change) => change.id).toList(),
+      pendingChangeIds,
+    );
+    expect(
+      fixture.store.sync.pendingQueue.map((item) => item.id).toList(),
+      pendingQueueIds,
+    );
+    expect(
+      fixture.store.catalog.allProductsForDiagnostics
+          .singleWhere((product) => product.id == localProductId)
+          .name,
+      'M03 pending local value',
+    );
+    final storedProducts = await fixture.database
+        .customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'products_v4'",
+        )
+        .getSingle();
+    final durableProducts =
+        (jsonDecode(storedProducts.read<String>('value')) as List).cast<Map>();
+    expect(
+      durableProducts.singleWhere((row) => row['id'] == localProductId)['name'],
+      'M03 pending local value',
+    );
   });
 }
