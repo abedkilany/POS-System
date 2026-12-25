@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-016.permissions",
+      "manager": "M01",
+      "manager_head": "9a06bd8298e58546360d30a4d027a5e2b6f2c3cd",
+      "witness_revision": "9a06bd8298e58546360d30a4d027a5e2b6f2c3cd",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_draft_edit_ui_test.dart",
+      "line": 279,
+      "end_line": 367,
+      "selector": "view-only actor cannot launch the purchase duplicate dialog",
+      "reason": "An actor with purchases.view only opens a persisted purchase draft. The test verifies edit is absent, exercises the visible duplicate action, and confirms the guarded route does not open a new purchase form or create a second durable purchase. This directly covers the duplicate permission boundary. Execution remains NOT_RUN."
+    }
+  ]
+}
