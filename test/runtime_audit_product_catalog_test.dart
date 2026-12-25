@@ -405,6 +405,26 @@ void main() {
         expect(secondUpdate.priceHistory.last.newCost, 3);
         expect(secondUpdate.isPreferred, isTrue);
         expect(supplierB.isPreferred, isFalse);
+        // AUD-T01C-M02-W2-PRD-020-CALCULATION: verify the persisted numeric
+        // transition and both history steps independently from the AppStore.
+        final persistedSupplierPrice = await SqliteMigrationManager.database!
+            .customSelect(
+          '''SELECT cost, version, price_history_json
+             FROM supplier_product_prices WHERE id = ? AND deleted_at = '' ''',
+          variables: const <Variable<Object>>[
+            Variable<String>('supplier-price-a'),
+          ],
+        ).getSingle();
+        expect(persistedSupplierPrice.read<double>('cost'), 3);
+        expect(persistedSupplierPrice.read<int>('version'), 3);
+        final persistedHistory =
+            jsonDecode(persistedSupplierPrice.read<String>('price_history_json'))
+                as List<dynamic>;
+        expect(persistedHistory, hasLength(2));
+        expect((persistedHistory[0] as Map<String, dynamic>)['oldCost'], 2);
+        expect((persistedHistory[0] as Map<String, dynamic>)['newCost'], 2.5);
+        expect((persistedHistory[1] as Map<String, dynamic>)['oldCost'], 2.5);
+        expect((persistedHistory[1] as Map<String, dynamic>)['newCost'], 3);
 
         await store.commerce.deleteSupplierProductPrice(other.id);
         expect(
