@@ -80,6 +80,8 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `SYS-029.permissions` is a third candidate. The test seeds automatic Drive backup settings, applies an actor with no backup grants, mounts SettingsPage, and asserts the backup settings section and save action are absent. It reloads every persisted setting field and compares it with the pre-route snapshot. Static review of `settings_page.dart#L113-L116` and `#L198-L205` shows the backup section is only constructed for `backupExport`, `backupRestore`, or `backupManage`; no Drive connection is needed to exercise this route gate. Execution remains `NOT_RUN`.
 
+`AUX-019.permissions` is another candidate. A `settingsView`-only actor with no provider configuration submits a question in AssistantChatPage; the exact `_sendQuestion` branch opens AssistantProviderSettingsPage before the report-access check. The test asserts that route appears and no conversation was persisted. This follows the existing SettingsPage route contract, where `settingsView` grants access to assistant settings. Static review covers `assistant_chat_page_split_02.dart#L249-L264` and `#L291-L303`, and `settings_page.dart#L102-L135`. Execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
