@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "f18055ab9f94d05a014ade548d885ffb88ec1a59",
+  "requirement": "INV-008.reversal",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory_batch_reversal.dart:14-24",
+    "lib/data/app_store_inventory_batch_reversal.dart:41-75",
+    "test/runtime_audit_w11_stock_expiry_test.dart:509-601"
+  ],
+  "review": "The reviewed owner-path test creates a -2 expiry batch movement from a stock baseline of 5, then reverses it. It checks the resulting stock is 5, exactly one non-deleted movement links reversal_of_movement_id to the original, the reverse-expiry sync event count is one, a subsequent reversal is rejected, and reopened SQLite retains the restored quantity and active batch status. The source uses the original movement ID for the reversal ID/link and restores the original batch allocation in a transaction. These assertions are directly relevant to reversal/compensation and attributable history; the cross-lane candidate is semantically adequate for that axis pending permitted execution and architect disposition. The commit only added an assigned-case comment to this existing test; it did not add the queried reversal assertions, which were already present at the reviewed head.",
+  "scope_limit": "This review does not establish execution success or acceptance of other INV-008 axes."
+}
