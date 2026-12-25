@@ -1,0 +1,16 @@
+{
+  "lane": "M02-W1",
+  "requirement": "INV-012.failure_atomicity",
+  "status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "candidate": "test/runtime_audit_t01c_m02_w1_inventory_count_session_failure_atomicity_test.dart",
+  "selector": "AUD-T01C-M02-W1-INV-012-FA-01 failed session insert leaves a cached session without a durable row",
+  "source_refs": [
+    "lib/data/app_store_inventory.dart:22-63",
+    "lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:357-390",
+    "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:651-690"
+  ],
+  "witness": "The session-creation path appends the new session to the in-memory list before awaiting persistence. A trigger aborts the matching inventory_counts insert; the candidate observes the cached session and independently reads no durable row for its ID.",
+  "disposition": "The candidate characterizes a cache/durable split on write failure and does not establish required failure atomicity. Keep PARTIAL pending a consistency-preserving implementation and independent acceptance witness.",
+  "verification": "Static source and diff review only; candidate was not executed."
+}
