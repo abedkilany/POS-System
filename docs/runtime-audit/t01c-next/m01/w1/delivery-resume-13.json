@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "52d35682",
+  "scope": "Remaining unsupported M01-W1 partial restart and reversal axes",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "open_no_exact_witness": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-017.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "The indexed remove-cart-line callback only mutates the SalesPageState `_saleCart` list. Static inspection found no persistent write or stable durable cart identity at this boundary. A fresh AppStore showing an empty cart cannot establish that the specific removed line's state survived restart; the saved candidate remains partial.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-003.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": null,
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "Draft expense deletion sets deletedAt and records a delete sync change. Static repository search found no restore/undelete workflow for this deleted draft, so there is no supported compensating behavior to exercise for the reversal axis.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
