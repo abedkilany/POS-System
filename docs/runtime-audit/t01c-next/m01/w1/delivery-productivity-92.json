@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "09b5042670c57d5c10dcf832a4770ac7d950ec75",
+  "scope": "M01-W1 RPT-012 transfer audit amount calculation",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-012.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
+        "selector": "AUD-T01C-W07-RPT012-RESTART transfer audit row survives SQLite reopen",
+        "line": 1770
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_operations.dart:303-330; test/runtime_audit_w07_assets_reports_test.dart:1770-1829",
+      "verification_logic": "The fixture records an opening balance and posts one cash transfer for USD 20. The transfer audit report must expose exactly one row with balance 20, directly matching the independently fixed transfer amount, and the same computed amount after SQLite reopen.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
