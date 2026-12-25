@@ -331,6 +331,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_owner_password_concurrency_test.dart",
       "selector": "AUD-T01C-M02-W3-SEC-012-C-01 overlapping password reset calls reach transport before responses",
       "reason": "A completer barrier proves two mocked HTTP calls overlap and records two request bodies. The mock replies bypass owner/cache/server state and the route-level saving guard; there is no credential postimage or supported multi-caller contract. Candidate remains MISSING/NOT_RUN pending observable credential outcome."
+    },
+    {
+      "requirement_id": "SEC-014.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w3_suspension_restart_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-014-R-01 suspended client projection survives SQLite AppStore restarts",
+      "reason": "Directly persists suspension and client identity through owner runtime methods, reopens validated SQLite in fresh AppStore instances, and checks settings/mirror and cleared state after a second reopen. This demonstrates local projection persistence only; it does not invoke LoginGate resume-status syncNow or observe transport result. Candidate remains MISSING/NOT_RUN pending route-level restart boundary."
     }
   ],
   "candidate_reviews": [
