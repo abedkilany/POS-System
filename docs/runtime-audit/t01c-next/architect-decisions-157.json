@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-009.retry_idempotency",
+      "manager": "M02",
+      "manager_head": "247421dedf58593e4f56c2a26e23754feefb1677",
+      "witness_revision": "2b8c54c5502cc9a175ab545ec0aac9952bfbc5e7",
+      "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+      "line": 14,
+      "end_line": 81,
+      "selector": "AUD-T01C-M02-W2-SEC-009 replayed role deletion has no duplicate durable effects",
+      "reason": "The same role-ID delete is replayed after a successful deletion. The second call's current StateError is explicit, and the test proves no second or mutated pending delete payload was produced while cache and an independent SQLite role read remain absent. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-009.concurrency",
+      "manager": "M02",
+      "manager_head": "247421dedf58593e4f56c2a26e23754feefb1677",
+      "witness_revision": "8f44b91be3ae9e23306816387741c862c6d2ddc3",
+      "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+      "line": 82,
+      "end_line": 144,
+      "selector": "AUD-T01C-M02-W2-SEC-009 concurrent role deletion produces one durable delete",
+      "reason": "Two same-ID role deletions overlap; the test asserts exactly one success and one absent-role StateError, confirms cache and SQLite both lack the role, and independently finds exactly one delete payload with the expected role ID and name. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
