@@ -639,9 +639,14 @@ void main() {
     );
 
     test(
-      'supplier price cards edit and remove drafts before AppStore persistence',
+      'AUD-T01C-W10-PRD-021-X-01 product editor supplier drafts reach commerce persistence',
       () {
         expect(source, contains('_buildSupplierPriceCard'));
+        expect(
+          source,
+          contains('supplierPriceSave: () => _saveSupplierPriceDrafts(_productId)'),
+        );
+        expect(source, contains('await result.supplierPriceSave!();'));
         expect(
           source,
           contains('onChanged(prices.where((row) => row.id != item.id).toList());'),
