@@ -178,3 +178,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `INV-008.reversal` was accepted by decision 209 for the inventory-movement reversal scope: one linked reversal and stock restoration, original movement/history preservation, one sync event, duplicate guard and reopened state. No journal-line direction claim is made; execution remains `NOT_RUN`.
+
+
+`INV-030.reversal` was accepted by decision 210 for local transfer-draft line inverse/edit-back only. The witness does not post a transfer or assert accounting reversal. Execution remains `NOT_RUN`.

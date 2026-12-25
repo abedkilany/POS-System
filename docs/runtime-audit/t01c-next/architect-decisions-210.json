@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-030.reversal",
+      "manager": "M02",
+      "manager_head": "d38a4d0bd6f561ffbd32af7ac37591c96e52f7fe",
+      "witness_revision": "d38a4d0bd6f561ffbd32af7ac37591c96e52f7fe",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 485,
+      "end_line": 651,
+      "selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated",
+      "reason": "The widget witness adds a tracked product to the local transfer draft, edits its quantity, rejects an over-available quantity without creating a durable transfer or changing stock, then removes the line and observes the cart count and total return to zero while availability and durable order count remain unchanged. Independent W2 review confirms this is an adequate inverse/edit-back witness for the local draft scope. This does not certify reversal of a posted transfer or accounting effects; execution remains NOT_RUN."
+    }
+  ]
+}
