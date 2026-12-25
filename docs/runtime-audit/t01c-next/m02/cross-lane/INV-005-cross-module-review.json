@@ -1,0 +1,19 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W2",
+  "requirement": "INV-005.cross_module",
+  "current_status": "PARTIAL",
+  "execution": "NOT_RUN",
+  "reviewed_commit": "1acdcb46a74997abe592187157fa59afe737eb3f",
+  "source_refs": [
+    "lib/data/app_store_inventory_adjustment_edit.dart:221-230",
+    "lib/data/app_store_inventory_adjustment_edit.dart:396-417",
+    "lib/data/app_store_inventory_adjustment_edit.dart:465-486",
+    "lib/core/services/accounting_service_inventory_mutations.dart:256-320",
+    "test/runtime_audit_inventory_adjustment_edit_test.dart:103-156"
+  ],
+  "candidate_review": "The added assertions query the original inventory_adjustment journal, the posted reversal linked by reversed_entry_id, and the v2 replacement journal. They directly read each journal's persisted debit/credit lines and expect balanced 20 reversal and 8 replacement for the seeded five-unit-to-two-unit edit at unit cost four.",
+  "source_alignment": "The edit pipeline reverses accounting for the original reference inside the edit transaction and reposts the v2 adjustment using the recalculated value. The added journal queries independently observe those downstream accounting rows rather than relying on the edit pipeline's internal integrity guard.",
+  "review_disposition": "The candidate materially adds the named accounting consumer witness. Keep PARTIAL/NOT_RUN pending permitted execution and architect review; no broader accounting or sync behavior is inferred.",
+  "scope": "Review note only; no W2 test or application code changed."
+}
