@@ -42,9 +42,16 @@ void main() {
         final cached = store.inventory.inventoryCountSessions.single;
         expect(cached.notes, 'attempted session');
         expect(cached.lines.single.productId, 'audit-count-session-failure');
+        expect(store.inventory.activeInventoryCountSession?.id, cached.id);
         final durable =
             await BusinessSqliteStore.readInventoryCounts(database);
         expect(durable.any((row) => row.id == cached.id), isFalse);
+        final durableLineCount = await database.customSelect(
+          'SELECT COUNT(*) AS row_count FROM inventory_count_lines '
+          'WHERE inventory_count_id = ?',
+          variables: <Variable<Object>>[Variable<String>(cached.id)],
+        ).getSingle();
+        expect(durableLineCount.read<int>('row_count'), 0);
       } finally {
         await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
       }
