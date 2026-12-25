@@ -110,6 +110,56 @@ void main() {
       );
       expect(find.text('M01-W2-CUS006-REF'), findsOneWidget);
       expect(find.text('fixture ledger debit'), findsOneWidget);
+
+      const restrictedId = 'm01-w2-cus006-ledger-denied';
+      const restrictedGrants = <AppPermission>{AppPermission.customersView};
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: restrictedId,
+          fullName: 'M01 W2 customer-only viewer',
+          username: restrictedId,
+          roleId: 'm01-w2-cus006-ledger-denied-role',
+          passwordHash: '',
+        ),
+        currentRole: 'M01 W2 customer-only viewer',
+        permissions: restrictedGrants,
+        rememberLogin: false,
+      );
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: Scaffold(body: CustomersPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final restrictedTranslations =
+          AppLocalizations.of(tester.element(find.byType(CustomersPage)));
+      final restrictedRow = find.ancestor(
+        of: find.text(customerName),
+        matching: find.byType(ListTile),
+      );
+      final statementButton = find.descendant(
+        of: restrictedRow,
+        matching: find.byTooltip(
+          restrictedTranslations.text('print_account_statement'),
+        ),
+      );
+      expect(statementButton, findsOneWidget);
+      expect(tester.widget<IconButton>(statementButton).onPressed, isNull);
+      final restrictedLedgerButton = find.descendant(
+        of: restrictedRow,
+        matching: find.byTooltip(restrictedTranslations.text('account_ledger')),
+      );
+      expect(restrictedLedgerButton, findsOneWidget);
+      expect(
+        tester.widget<IconButton>(restrictedLedgerButton).onPressed,
+        isNull,
+      );
     },
   );
 }
