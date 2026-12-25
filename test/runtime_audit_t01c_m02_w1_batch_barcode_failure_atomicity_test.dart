@@ -94,12 +94,19 @@ void main() {
         '''
         SELECT id, barcode FROM products
         WHERE id IN ('m02-w1-barcode-batch-a', 'm02-w1-barcode-batch-b')
-        ORDER BY id
         ''',
       ).get();
       expect(durableRows, hasLength(2));
-      expect(durableRows.first.read<String>('barcode'), isNotEmpty);
-      expect(durableRows.last.read<String>('barcode'), isEmpty);
+      final durableBarcodeById = <String, String>{
+        for (final row in durableRows)
+          row.read<String>('id'): row.read<String>('barcode'),
+      };
+      expect(durableBarcodeById['m02-w1-barcode-batch-a'], memoryA.barcode);
+      expect(durableBarcodeById['m02-w1-barcode-batch-b'], isEmpty);
+      expect(
+        memoryB.barcode,
+        isNot(durableBarcodeById['m02-w1-barcode-batch-b']),
+      );
     },
   );
 }
