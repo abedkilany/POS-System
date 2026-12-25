@@ -1,15 +1,16 @@
 {
-  "reviewer_lane": "M02-W1 independent review",
+  "reviewer_lane": "M02-W1 independent source review",
   "candidate_lane": "M02-W3",
   "requirement": "SEC-008.retry_idempotency",
+  "candidate_commit": "6f341b78c1325660937233b98b1920fcc0bf655c",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/data/app_store_identity_users_authentication.dart:392-448",
     "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
-    "test/runtime_audit_w16_security_accounts_test.dart:487-520"
+    "test/runtime_audit_t01c_m02_w3_role_replay_test.dart"
   ],
-  "review": "The W16 candidate creates a role and then invokes the same edit payload twice. It checks the latest durable role fields, one role row, and that update payloads exist and match the latest name/permissions. The owner computes a fresh updatedAt and records a new sync envelope for every invocation; it has no request identity to classify the repeated edit as a retry.",
-  "technical_limit": "The candidate does not assert exact update event or pending-queue cardinality, stable timestamps, same-intent replay identity, or whether a second identical edit should be deduplicated versus treated as a new edit. Its existence proves latest payload application, not idempotency of all repeated side effects.",
-  "recommendation": "Retain MISSING / NOT_RUN pending an approved retry contract and exact repeated-edit side-effect assertions."
+  "review": "The SEC-008 case first creates a role, updates it to the requested postimage, then invokes the exact same role ID/name/permission update again. It checks the single durable role's fields and directly queries two update pending_sync_changes rows whose payloads match the requested role. Source selects create/update from in-memory role presence and records a fresh sync envelope for each invocation; it has no retry identity.",
+  "technical_limit": "The witness is unrun. The same role update can be a retry or a later intentional save, and the source exposes no request identity or declared policy to distinguish these. Two update envelopes may be expected for two user actions. The test establishes repeated-call postimages and cardinality, not whether the repeated call should deduplicate. An unused PermissionService import is present but is not material to the test's stated assertions.",
+  "recommendation": "Retain MISSING / NOT_RUN pending an approved role-edit replay contract. The new direct row and outbox assertions are structurally aligned but do not warrant idempotency acceptance."
 }
