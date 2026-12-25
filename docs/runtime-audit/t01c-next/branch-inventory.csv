@@ -162,3 +162,7 @@ audit/t01c/next/m02-w2,00341e082d3f8697625b852c4a6e60dee825d20b,current-next,M02
 
 audit/t01c/next/m02/w1,8e2cd1b3dcef66cf8575bd2b5aab5cc9191c9a77,current-next,M02-W1 continuation worker,remote verified; SEC-010 failure split and INV-022 permission review
 audit/t01c/next/m02-w3,75721b5794053fdbe6d32258b4d32c376b9850ab,current-next,M02-W3 continuation worker,remote verified; SET-005 profile concurrency candidate
+
+audit/t01c/next/m02-w2,be173a019bb8571c2d05cc737a59c579f5f9c64e,current-next,M02-W2 continuation worker,remote verified; INV-025 PDF physical-input candidate; printer dispatch gap
+audit/t01c/next/m02-w3,afc06a6ca82ed7852d5bfcde7f558e42b4b0891f,current-next,M02-W3 continuation worker,remote verified; SET-005 profile-write failure candidate
+audit/t01c/next/m02/w1,918cc2af9d2a54b5103aa30c4ab162b43f8ca79c,current-next,M02-W1 continuation worker,remote verified; SEC-003 second logout-write failure candidate

@@ -526,3 +526,10 @@ Latest verified worker heads: W1 `60457c19e5bc812113c492fbda212e1e42d00779`, W2 
 Decision 214 accepted `INV-022.permissions` for the transfer-history page gate: an unauthorized session sees the denial and not the persisted order; an authorized manager can view the order and endpoints. W1 independently reviewed the page-level boundary. No backend/edit/print/posting authorization is claimed. M02 now has 435 accepted / 209 open (142 partial, 49 missing, 18 blocked); repository totals 2,230 accepted / 1,198 open.
 
 W1 strengthened the SEC-010 failure candidate with cached/durable owner timestamp comparisons; it remains MISSING/NOT_RUN. W3 added `SET-005.concurrency` for shared profile snapshot consistency but does not cover the branding editor or logo asset merge; it remains PARTIAL/NOT_RUN. Latest remote worker heads: W1 `8e2cd1b3dcef66cf8575bd2b5aab5cc9191c9a77`, W2 `00341e082d3f8697625b852c4a6e60dee825d20b`, W3 `75721b5794053fdbe6d32258b4d32c376b9850ab`.
+
+
+## M02 continuation — 2026-12-25 18:18 UTC
+
+W2 strengthened `INV-025.physical_reads_writes`: the PDF data uses a direct SQLite stock quantity, the returned bytes have the PDF signature, and movement count is unchanged. External print dispatch remains unobserved, so the row stays PARTIAL/NOT_RUN. W3 added `SET-005.failure_atomicity`: an injected profile write failure leaves the original logo filename in memory and durable settings and emits no sync event; it remains PARTIAL/NOT_RUN and does not cover the branding UI or asset replacement. W1 added a second-write logout failure candidate for `SEC-003`; it remains MISSING/NOT_RUN because it observes a split rather than approved recovery.
+
+Counts remain M02 435 accepted / 209 open and repository 2,230 accepted / 1,198 open. Latest observed worker heads: W1 `918cc2af9d2a54b5103aa30c4ab162b43f8ca79c`, W2 `be173a019bb8571c2d05cc737a59c579f5f9c64e`, W3 `afc06a6ca82ed7852d5bfcde7f558e42b4b0891f`.
