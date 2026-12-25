@@ -281,3 +281,13 @@ Six additional M02-W2 witnesses were accepted after inspection: `MFG-003.normal`
 ### M02 reviewed batch 130
 
 `INV-028.physical_reads_writes` was accepted only after the candidate was strengthened: it now reads the exact movement ID and physical fields from SQLite and matches them against the same-ID application projection before checking the authorized history view. Central counts are 2,103 accepted, 652 partial, 628 missing, and 45 blocked; 1,325 open. M02 has 336 open (246 partial, 72 missing, 18 blocked). Historical planning links open: 385. All execution remains `NOT_RUN`; decision 130 records the pinned witness.
+
+### M02 reviewed batches 131–133
+
+Decision 131 accepted `AUX-081.sync` after the witness added an exact `manufacturing_order` completion event payload read from SQLite and compared it to the returned completed order. Decision 132 accepted six witnesses: `PRD-003.cross_module`, `INV-005.normal`, `INV-005.physical_reads_writes`, `INV-023.normal`, `MFG-014.normal`, and `MFG-014.cross_module`. `INV-023.physical_reads_writes` remains open because the witness selects a batch ID independently but does not independently read back the exact trace balance fields. Decision 133 accepted `PRD-001.normal`, `PRD-001.physical_reads_writes`, and `PRD-001.permissions` from direct create, row-read, and denied-create assertions.
+
+Central counts are now 2,113 accepted, 642 partial, 628 missing, and 45 blocked; 1,315 remain open. M02 has 326 open pairs (236 partial, 72 missing, 18 blocked). There are 298 unresolved historical cells and 376 open historical planning links. Every execution status remains `NOT_RUN`. `verify_ledger.py` passed structurally after the three decisions; decision files 131–133 hold the witness pins.
+
+### M02 reviewed batch 134
+
+`PRD-014.sync` was accepted after static review of the new serialized snapshot-section assertion. It checks one exact `productPrices` payload item by ID and verifies product, list, unit, currency and amount. No network delivery or acknowledgement is claimed. Central counts: 2,114 accepted, 642 partial, 627 missing, and 45 blocked; 1,314 open. M02: 325 open (236 partial, 71 missing, 18 blocked). All statuses remain `NOT_RUN`; the historical figures remain 298 cells and 376 open planning links. Decision 134 records the pinned test witness.

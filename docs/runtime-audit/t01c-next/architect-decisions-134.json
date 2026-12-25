@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-014.sync",
+      "manager": "M02",
+      "manager_head": "83b73e595a8dbe6edf6e1ffa2ef65ca6b69407fe",
+      "witness_revision": "f73ed6a8a10bbbc8e6ce73550d72bda34b6f7d01",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "line": 13,
+      "end_line": 93,
+      "selector": "AUD-T01C-M02-W3-PRD-014-N-01 set product price persists selected list and history",
+      "reason": "After setting the product's wholesale price, the test exports the products/customers/suppliers snapshot section, decodes its payload and asserts exactly one matching productPrices item with the expected ID, product, list, unit, currency and amount. This proves the serialized sync-section projection; it does not claim delivery or receiver acknowledgement. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

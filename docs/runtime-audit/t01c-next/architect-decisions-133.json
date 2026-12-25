@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-001.normal",
+      "manager": "M02",
+      "manager_head": "f9243a3104b86a8bb88c1d1c8c7b7df61b35b76b",
+      "witness_revision": "63cd4bd6f95b0927a54ab7f0b581edf87269546c",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "line": 13,
+      "end_line": 45,
+      "selector": "AUD-T01C-M02-W3-PRD-001-N-01 product creation persists normalized catalog data",
+      "reason": "Creates the indexed product through the catalog owner, checks the in-memory catalog result and independently reads the SQLite products row for exact ID, code, name, price, cost and active status. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-001.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "f9243a3104b86a8bb88c1d1c8c7b7df61b35b76b",
+      "witness_revision": "63cd4bd6f95b0927a54ab7f0b581edf87269546c",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "line": 13,
+      "end_line": 45,
+      "selector": "AUD-T01C-M02-W3-PRD-001-N-01 product creation persists normalized catalog data",
+      "reason": "The test independently queries the physical products row and compares its persisted ID, code, name, price, cost and deletion marker with the created product. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-001.permissions",
+      "manager": "M02",
+      "manager_head": "f9243a3104b86a8bb88c1d1c8c7b7df61b35b76b",
+      "witness_revision": "63cd4bd6f95b0927a54ab7f0b581edf87269546c",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_create_test.dart",
+      "line": 47,
+      "end_line": 84,
+      "selector": "AUD-T01C-M02-W3-PRD-001-P-01 create without product permission has no effect",
+      "reason": "Applies a products.view-only session, attempts the product create, asserts the permission rejection and verifies the product is absent from both the in-memory catalog and SQLite. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

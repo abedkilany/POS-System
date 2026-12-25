@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-081.sync",
+      "manager": "M02",
+      "manager_head": "3264cc3fda345fd3b961c52671f20847f200c02d",
+      "witness_revision": "c454a4a40ac53dfc785de85aa088244df9e479f3",
+      "test_path": "test/runtime_audit_w13_zero_cost_manufacturing_repair_test.dart",
+      "line": 152,
+      "end_line": 343,
+      "selector": "zero-cost input repair rolls back on failure, repairs once, and reverses stock once",
+      "reason": "The test reads the durable manufacturing_order complete event for the exact order and compares its decoded payload with the completed order returned by the owner operation. It also checks one event for the concurrent completion path. This establishes the exact local sync-event payload required by the scoped axis; no remote receipt is claimed. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
