@@ -94,6 +94,23 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(originalJournalId)],
       ).get();
       expect(originalLines, hasLength(2));
+      final scheduledAmount = (schedule.first.read<num>('amount')).toDouble();
+      expect(
+        originalLines.any(
+          (line) =>
+              (line.read<num>('debit')).toDouble() == scheduledAmount &&
+              (line.read<num>('credit')).toDouble() == 0,
+        ),
+        isTrue,
+      );
+      expect(
+        originalLines.any(
+          (line) =>
+              (line.read<num>('debit')).toDouble() == 0 &&
+              (line.read<num>('credit')).toDouble() == scheduledAmount,
+        ),
+        isTrue,
+      );
 
       await AccountingService.reverseEntryForReference(
         referenceType: 'fixed_asset_depreciation',

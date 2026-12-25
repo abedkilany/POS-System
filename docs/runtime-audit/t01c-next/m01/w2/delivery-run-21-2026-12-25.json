@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "bbc7a336",
+  "scope": "Depreciation schedule posts its ledger journal lines",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-019.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_all_asset_depreciation_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC019-REVERSAL all-assets depreciation reversal preserves linked equal-and-opposite journal history",
+        "line": 13
+      },
+      "source_reference": "lib/core/services/accounting_service_fixed_assets.dart:382-448; lib/core/services/accounting_service_voucher_posting.dart:336-454",
+      "verification_logic": "After all-assets depreciation, reads the generated schedule row and its linked journal lines through SQLite. Asserts two balanced journal legs have opposite debit/credit signs and each amount equals the schedule's fixture-derived depreciation amount, proving the depreciation operation reaches the accounting ledger.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the linked ledger rows and fixture-derived sign/amount reconciliation remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
