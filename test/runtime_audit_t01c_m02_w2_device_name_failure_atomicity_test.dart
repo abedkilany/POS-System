@@ -71,6 +71,11 @@ void main() {
           'DROP TRIGGER IF EXISTS w2_reject_device_name_write',
         );
       }
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(
+        store.runtime.identity.deviceName,
+        beforeIdentity['deviceName'],
+      );
     },
   );
 }

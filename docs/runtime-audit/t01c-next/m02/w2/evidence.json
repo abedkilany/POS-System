@@ -238,7 +238,7 @@
       "requirement_id": "SET-009.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_device_name_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-009-FA-01 failed device-name write leaves cache ahead of SQLite",
-      "reason": "Injects a rejection on the settings-table insert for app_identity_v1, then independently compares the runtime identity with the durable settings row and sync-event count. The candidate specifies the observed split between cached and persisted device names; this is evidence that the current path is not failure-atomic and does not satisfy successful atomicity. Keep SET-009.failure_atomicity open until the behavior is fixed or an owner-approved failure contract is witnessed. Candidate execution remains NOT_RUN."
+      "reason": "Injects an app_identity_v1 persistence failure during a valid device-name update, then observes cache/outbox vs durable identity split; after trigger removal and full reload, the cache returns to the durable device-name preimage. This is a later reload outcome, not atomic rollback/compensation or an approved recovery contract; MISSING/NOT_RUN pending review."
     },
     {
       "requirement_id": "SET-015.retry_idempotency",
