@@ -19,6 +19,7 @@ void main() {
       final database = SqliteMigrationManager.database!;
       var registrationCalls = 0;
       final registrationBodies = <Map<String, dynamic>>[];
+      final registrationHeaders = <Map<String, String>>[];
       final service = AccountAuthService(
         client: MockClient((request) async {
           expect(request.method, 'POST');
@@ -27,6 +28,7 @@ void main() {
           registrationBodies.add(
             jsonDecode(request.body) as Map<String, dynamic>,
           );
+          registrationHeaders.add(request.headers);
           return http.Response(
             jsonEncode(<String, dynamic>{
               'ok': true,
@@ -76,6 +78,12 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 2));
       await submitAndApply();
       expect(registrationCalls, 2);
+      expect(registrationHeaders, hasLength(2));
+      for (final headers in registrationHeaders) {
+        expect(headers.keys, isNot(contains('idempotency-key')));
+        expect(headers.keys, isNot(contains('x-idempotency-key')));
+        expect(headers.keys, isNot(contains('x-request-id')));
+      }
       expect(registrationBodies, <Map<String, dynamic>>[
         <String, dynamic>{
           'username': 'retry_owner',
