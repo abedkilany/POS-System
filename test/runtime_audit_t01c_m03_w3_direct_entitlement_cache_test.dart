@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,78 @@ import 'package:ventio/core/services/account_auth_service.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
+  testWidgets(
+    'M03 refreshed Direct entitlement cache survives SQLite reopen',
+    (tester) async {
+      final root =
+          Directory.systemTemp.createTempSync('m03-entitlement-reopen-');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final databaseFile = File('${root.path}/store.sqlite');
+      final secureValues = <String, String>{};
+      var fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureValues,
+        ),
+      ))!;
+      await AccountAuthCache.save(
+        const AccountAuthCache(
+          mode: 'login',
+          accountId: 'm03-entitlement-restart-account',
+          storeId: 'ST-M03AUDIT',
+          branchId: 'BR-M03AUDIT',
+          subscriptionStatus: 'active',
+          accountToken: 'm03-account-before-restart',
+          refreshToken: 'm03-refresh-before-restart',
+          directSyncEnabled: false,
+        ),
+      );
+      final client = MockClient((request) async {
+        expect(request.url.path, '/api/auth/session');
+        return http.Response(
+          '{"ok":true,"accountId":"m03-entitlement-restart-account",'
+          '"storeId":"ST-M03AUDIT","branchId":"BR-M03AUDIT",'
+          '"subscriptionStatus":"active",'
+          '"accountToken":"m03-account-after-restart",'
+          '"refreshToken":"m03-refresh-after-restart",'
+          '"directSyncEnabled":true}',
+          200,
+        );
+      });
+      final service = AccountAuthService(client: client);
+      final refreshed = await service.refreshSession(
+        accountToken: 'm03-account-before-restart',
+        refreshToken: 'm03-refresh-before-restart',
+      );
+      await AccountAuthService.cacheOnlineResult(refreshed, mode: 'login');
+      client.close();
+      await fixture.close();
+
+      fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureValues,
+        ),
+      ))!;
+      final reopened = AccountAuthCache.load();
+      final persistedRow = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(AccountAuthCache.key),
+        ],
+      ).getSingle();
+      final persisted =
+          jsonDecode(persistedRow.read<String>('value')) as Map<String, dynamic>;
+
+      expect(refreshed.ok, isTrue);
+      expect(reopened?.accountToken, 'm03-account-after-restart');
+      expect(reopened?.refreshToken, 'm03-refresh-after-restart');
+      expect(reopened?.directSyncEnabled, isTrue);
+      expect(persisted['directSyncEnabled'], isTrue);
+      expect(persisted.containsKey('accountToken'), isFalse);
+    },
+  );
+
   testWidgets(
     'M03 overlapping Direct entitlement refreshes persist one coherent cache',
     (tester) async {
