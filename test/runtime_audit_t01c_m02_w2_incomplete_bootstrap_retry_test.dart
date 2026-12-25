@@ -26,6 +26,19 @@ Future<int> _syncEventCount() async => (await SqliteMigrationManager.database!
         .getSingle())
     .read<int>('count');
 
+Future<int> _pendingSyncChangeCount() async =>
+    (await SqliteMigrationManager.database!
+            .customSelect('SELECT COUNT(*) AS count FROM pending_sync_changes')
+            .getSingle())
+        .read<int>('count');
+
+Future<String> _persistedSessionValue(String key) async =>
+    (await SqliteMigrationManager.database!.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: <Variable<Object>>[Variable<String>(key)],
+    ).getSingle())
+        .read<String>('value');
+
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
@@ -37,6 +50,7 @@ void main() {
       await LocalDatabaseService.setString('active_user_v1', ownerId);
       await LocalDatabaseService.setString('remember_login_v1', 'true');
       final eventsBeforeRestart = await _syncEventCount();
+      final pendingChangesBeforeRestart = await _pendingSyncChangeCount();
       final clientIdentity = setup.runtime.identity.copyWith(
         deviceRole: DeviceRole.client,
         syncMode: SyncMode.directConnected,
@@ -63,6 +77,8 @@ void main() {
         expect(firstStartup.security.rememberLogin, isFalse);
         expect(LocalDatabaseService.getString('active_user_v1'), '');
         expect(LocalDatabaseService.getString('remember_login_v1'), 'false');
+        expect(await _persistedSessionValue('active_user_v1'), '');
+        expect(await _persistedSessionValue('remember_login_v1'), 'false');
         expect(
           (await BusinessSqliteStore.readUsers(
             SqliteMigrationManager.database!,
@@ -70,6 +86,7 @@ void main() {
           isTrue,
         );
         expect(await _syncEventCount(), eventsBeforeRestart);
+        expect(await _pendingSyncChangeCount(), pendingChangesBeforeRestart);
       } finally {
         await firstStartup.runtime.prepareForShutdown();
         firstStartup.dispose();
@@ -85,7 +102,10 @@ void main() {
         expect(replayedStartup.security.rememberLogin, isFalse);
         expect(LocalDatabaseService.getString('active_user_v1'), '');
         expect(LocalDatabaseService.getString('remember_login_v1'), 'false');
+        expect(await _persistedSessionValue('active_user_v1'), '');
+        expect(await _persistedSessionValue('remember_login_v1'), 'false');
         expect(await _syncEventCount(), eventsBeforeRestart);
+        expect(await _pendingSyncChangeCount(), pendingChangesBeforeRestart);
         expect(
           (await BusinessSqliteStore.readUsers(
             SqliteMigrationManager.database!,
@@ -107,6 +127,7 @@ void main() {
       await LocalDatabaseService.setString('active_user_v1', ownerId);
       await LocalDatabaseService.setString('remember_login_v1', 'true');
       final eventsBeforeRestart = await _syncEventCount();
+      final pendingChangesBeforeRestart = await _pendingSyncChangeCount();
       final clientIdentity = setup.runtime.identity.copyWith(
         deviceRole: DeviceRole.client,
         syncMode: SyncMode.directConnected,
@@ -139,7 +160,10 @@ void main() {
         }
         expect(LocalDatabaseService.getString('active_user_v1'), '');
         expect(LocalDatabaseService.getString('remember_login_v1'), 'false');
+        expect(await _persistedSessionValue('active_user_v1'), '');
+        expect(await _persistedSessionValue('remember_login_v1'), 'false');
         expect(await _syncEventCount(), eventsBeforeRestart);
+        expect(await _pendingSyncChangeCount(), pendingChangesBeforeRestart);
         expect(
           (await BusinessSqliteStore.readUsers(
             SqliteMigrationManager.database!,
@@ -163,6 +187,7 @@ void main() {
       await LocalDatabaseService.setString('active_user_v1', ownerId);
       await LocalDatabaseService.setString('remember_login_v1', 'true');
       final eventsBeforeRestart = await _syncEventCount();
+      final pendingChangesBeforeRestart = await _pendingSyncChangeCount();
       final clientIdentity = setup.runtime.identity.copyWith(
         deviceRole: DeviceRole.client,
         syncMode: SyncMode.directConnected,
@@ -204,6 +229,7 @@ void main() {
         expect(persistedActiveUser.read<String>('value'), '');
         expect(persistedRememberLogin.read<String>('value'), 'true');
         expect(await _syncEventCount(), eventsBeforeRestart);
+        expect(await _pendingSyncChangeCount(), pendingChangesBeforeRestart);
       } finally {
         await db.customStatement(
           'DROP TRIGGER IF EXISTS w2_reject_remember_login_clear',
