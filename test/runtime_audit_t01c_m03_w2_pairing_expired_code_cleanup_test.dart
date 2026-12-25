@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
@@ -35,5 +36,13 @@ void main() {
     expect(LocalDatabaseService.getString('direct_pairing_code_v1'), isNull);
     expect(LocalDatabaseService.getString('direct_pairing_expires_at_v1'), isNull);
     expect(find.text('M03-EXPIRED'), findsNothing);
+    final persisted = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS count FROM settings WHERE key IN (?, ?)',
+      variables: const <Variable<Object>>[
+        Variable.withString('direct_pairing_code_v1'),
+        Variable.withString('direct_pairing_expires_at_v1'),
+      ],
+    ).getSingle();
+    expect(persisted.read<int>('count'), 0);
   });
 }
