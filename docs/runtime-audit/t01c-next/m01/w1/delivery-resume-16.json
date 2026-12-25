@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "4691266c",
+  "scope": "AUX-029 startup accounting sync recovery failure atomicity",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "open_gap_characterizations": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_accounting_sync_recovery_atomicity_test.dart",
+        "selector": "AUX-029.failure_atomicity cursor failure persists delta then retry duplicates it"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Inject failure on the durable cursor write after recovery has saved its accounting delta. Independently observe the old cursor and one persisted pending queue row after failure, then retry the owning startup recovery and observe a second delta and one durable queue row for each event, both carrying the seeded account.",
+      "blocker": "The recovery operation writes the sync event and queue before advancing the cursor. When cursor persistence fails, the old cursor remains and the next recovery captures the same accounting rows again. This candidate documents the split durable state and duplicate replay; it does not establish failure atomicity. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "related_open_keys": [
+    {
+      "requirement_id": "AUX-029.concurrency",
+      "note": "The candidate in delivery-resume-15 remains open. The follow-up capture is launched with unawaited from the recovery finally block, so a zero-duration yield does not deterministically prove persisted completion."
+    }
+  ]
+}

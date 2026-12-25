@@ -10,7 +10,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'startup recovery retry does not enqueue a duplicate delta after cursor failure',
+    'AUX-029.failure_atomicity cursor failure persists delta then retry duplicates it',
     () async {
       final store = await support.readyPhase5SqliteStore();
       await store.sync.ensureLoaded();
@@ -53,21 +53,54 @@ void main() {
           'DROP TRIGGER IF EXISTS m01_w1_reject_sync_cursor_insert');
       await database.customStatement(
           'DROP TRIGGER IF EXISTS m01_w1_reject_sync_cursor_update');
+
+      final afterFailure = store.sync.changes
+          .where((change) => change.entityType == 'cash_accounting_delta')
+          .toList(growable: false);
+      expect(afterFailure, hasLength(initialDeltaCount + 1));
+      final cursorAfterFailure = await database.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('phase8_accounting_sync_cursor_v1'),
+        ],
+      ).getSingle();
+      expect(
+        cursorAfterFailure.read<String>('value'),
+        DateTime.utc(2000).toIso8601String(),
+      );
+      final queueAfterFailure = await database.customSelect(
+        'SELECT change_id, status FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(afterFailure.last.id),
+        ],
+      ).get();
+      expect(queueAfterFailure, hasLength(1));
+      expect(queueAfterFailure.single.read<String>('status'), 'pending');
+
       await store.sync.recoverPhase8AccountingSyncAfterStartup();
 
       final deltas = store.sync.changes
           .where((change) => change.entityType == 'cash_accounting_delta')
           .toList(growable: false);
-      expect(deltas.length, initialDeltaCount + 1);
-      final accountRows =
-          (deltas.last.payload['collections'] as Map)['accountingAccounts']
-              as List<dynamic>;
-      expect(
-        accountRows.whereType<Map>().any(
-          (row) => row['id'] == account.id && row['code'] == account.code,
-        ),
-        isTrue,
-      );
+      expect(deltas.length, initialDeltaCount + 2);
+      final retryEvents = deltas.skip(initialDeltaCount).toList();
+      expect(retryEvents, hasLength(2));
+      for (final event in retryEvents) {
+        final accountRows =
+            (event.payload['collections'] as Map)['accountingAccounts']
+                as List<dynamic>;
+        expect(
+          accountRows.whereType<Map>().any(
+            (row) => row['id'] == account.id && row['code'] == account.code,
+          ),
+          isTrue,
+        );
+        final queue = await database.customSelect(
+          'SELECT change_id FROM sync_queue WHERE change_id = ?',
+          variables: <Variable<Object>>[Variable<String>(event.id)],
+        ).get();
+        expect(queue, hasLength(1));
+      }
     },
   );
 }
