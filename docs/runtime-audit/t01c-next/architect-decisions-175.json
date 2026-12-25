@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-005.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "ecf445ecb8662289eed4d0464180bb83ee447db1",
+      "witness_revision": "ecf445ecb8662289eed4d0464180bb83ee447db1",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_missing_session_test.dart",
+      "line": 13,
+      "end_line": 40,
+      "selector": "Direct business recovery without an account token stops before confirmation or writes",
+      "reason": "The widget witness invokes the Direct business recovery action with the fixture's empty account-auth cache, observes the localized missing-session prompt, verifies no confirmation dialog appears, and compares local recovery identity and Direct settings before and after the action. The inspected implementation returns at the account-token guard before confirmation or downstream recovery work. This certifies only the missing-session invalid boundary; execution remains NOT_RUN."
+    }
+  ]
+}
