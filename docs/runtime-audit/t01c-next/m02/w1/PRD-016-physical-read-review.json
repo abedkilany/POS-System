@@ -2,7 +2,7 @@
   "reviewer_lane": "M02-W1 independent review",
   "owner_lane": "M02-W1",
   "requirement": "PRD-016.physical_reads_writes",
-  "current_status": "PARTIAL",
+  "current_status": "ALREADY_ACCEPTED_NOT_RUN",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/data/app_store_pricing_costing.dart:520-579",
@@ -12,6 +12,6 @@
   ],
   "source_observation": "The owning API normalizes the currency code, creates or updates the override in memory, then awaits a typed SQLite business-row upsert. Removal is a soft deactivation that preserves row identity and amount while updating `isActive` and `updatedAt`. The independent reader selects typed columns directly from product_price_overrides and reconstructs ProductPriceOverride rows.",
   "candidate_review": "The successful-path candidate creates an LBP override, independently reads the typed row and checks product-price ID, normalized currency, amount, active state, and stable ID, then deactivates it and checks the same durable row now has `isActive=false` with amount/ID preserved. The assertions map to the source and the physical-read axis.",
-  "review_disposition": "Keep PARTIAL/NOT_RUN pending execution and architect review. This is a suitable durable-row witness if observed; it does not establish UI-dialog or downstream pricing consumer behavior, so no cross-module claim is made.",
+  "review_disposition": "The architect central ledger already marks PRD-016.physical_reads_writes ACCEPTED_NOT_RUN from a prior witness; this candidate is a duplicate axis and does not create a new decision. No further review or acceptance is recorded.",
   "scope": "Independent source/candidate review only; no test or application code changed."
 }
