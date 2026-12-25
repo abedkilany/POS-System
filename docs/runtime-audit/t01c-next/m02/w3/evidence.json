@@ -1327,6 +1327,30 @@
         "lib/data/app_store_inventory.dart:113-148",
         "test/runtime_audit_w12_counts_transfers_test.dart:224-340"
       ]
+    },
+    {
+      "requirement_id": "BAR-001.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+      "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The available behavioral widget test mounts BarcodeScannerPage directly and verifies a fake platform capture returns one trimmed value. It does not mount a product editor or vary the current user permissions, so it cannot establish that barcode-triggering controls are hidden or denied for a user without product-management permission. The previously indexed test/runtime_audit_w10_barcode_test.dart path is absent from this checkout. Keep the permission axis open pending an owning editor route test with denied and allowed users.",
+      "source_references": [
+        "lib/features/products/products_page_methods_01.dart:178-247",
+        "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart:13-88"
+      ]
+    },
+    {
+      "requirement_id": "BAR-001.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+      "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The available widget test verifies that the isolated scanner returns a trimmed string through a test-owned Navigator callback. The sale dialog has a scanner route, but this test does not mount that consumer or assert that scan output reaches and updates the owning product editor field or persisted product. The previously indexed test/runtime_audit_w10_barcode_test.dart path is absent from this checkout. Keep the cross-module axis open until the actual editor consumer is driven and its resulting field or durable product value is asserted.",
+      "source_references": [
+        "lib/features/sales/sales_page_product_dialogs.dart:343-357",
+        "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart:13-88"
+      ]
     }
   ]
 }
