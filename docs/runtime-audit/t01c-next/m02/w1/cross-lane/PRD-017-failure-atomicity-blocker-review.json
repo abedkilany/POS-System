@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "PRD-017.failure_atomicity",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w10_pricing_test.dart:199-240",
+    "lib/data/app_store_pricing_costing.dart:520-559",
+    "lib/data/app_store_pricing_costing.dart:562-580"
+  ],
+  "review": "The cited W10 witness covers successful currency-override updates, concurrent successful removals, missing-target no-op behavior and direct SQLite postimages. It does not inject a persistence failure into the indexed removeProductPriceOverride operation.",
+  "technical_blocker": "removeProductPriceOverride first replaces the matching in-memory override with isActive=false, then awaits _upsertSqliteBusinessRows. No rollback is visible in this path. If that write fails, the in-memory active flag may diverge from the durable row; the current witness does not observe that failure boundary or establish a recovery policy.",
+  "next_evidence_needed": "Inject a typed SQLite override-row write failure through the public removal operation and compare the in-memory active flag, durable amount/is_active row, and any sync effects. Keep PARTIAL/NOT_RUN until the failure outcome and recovery rule are resolved."
+}
