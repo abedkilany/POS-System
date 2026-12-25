@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-004.reversal",
+      "manager": "M01",
+      "manager_head": "568acd96d08a8bd6c0da4058a2bff51625bc849e",
+      "witness_revision": "568acd96d08a8bd6c0da4058a2bff51625bc849e",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "line": 574,
+      "end_line": 636,
+      "selector": "credit expense cancellation retains the linked accounting reversal",
+      "reason": "The service posts an expense to credit and cancels it. The witness checks the source becomes Cancelled, a posted reversal links to the original journal through `reversed_entry_id`, and exact office-expense/payable reversal lines offset the original $18.75. It also verifies no cash operation exists for the credit posting. This proves the indexed reversal behavior. Execution remains NOT_RUN."
+    }
+  ]
+}
