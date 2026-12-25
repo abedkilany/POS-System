@@ -578,3 +578,6 @@ W2 documented `SEC-014.restart`: reopening the three local suspension keys would
 
 
 W2 documented `SEC-014.sync`: source review maps Direct and LAN suspended-response paths, including successful pull, cursor persistence, Host ACK and local suspension clear, but no LoginGate behavioral witness observes the exact decoded response and durable local keys. The row remains MISSING/NOT_RUN. Latest local W2 head: `7c53d9dc3523f3dd395ded893df661de59d7178f`; counts unchanged.
+
+
+W2 documented `AUX-061.sync`: its saved startup witness observes no `sync_events` or `pending_sync_changes` changes during local session invalidation, while source clears only local identity keys and defines no payload, receiver state or ACK. The local no-sync-effects observation does not resolve the indexed sync contract, so it remains MISSING/NOT_RUN. Latest local W2 head: `128fbae10b0431df40f5fe7c93e289edc59ff677`; counts unchanged.
