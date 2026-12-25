@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "a09bbdf4",
+  "scope": "Persisted selected purchase draft line after removal edits",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-017.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase dialog adds edits and removes draft lines",
+        "line": 261
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_01.dart; lib/features/purchases/purchases_page_dialog_actions_02.dart",
+      "verification_logic": "Exercises add, edit, and remove interactions in the owning purchase dialog, then saves the selected fixture line. Independently reads product ID, quantity, and unit cost from the purchase_items row and reconciles the persisted subtotal with the saved purchase subtotal.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; owning dialog and persisted selected line remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

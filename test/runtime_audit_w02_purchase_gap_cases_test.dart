@@ -463,10 +463,11 @@ void main() {
     expect(saved.subtotal, 12);
     expect(await store.inventory.totalStockFromSqlite(_productId), 0);
     final persistedLines = await SqliteMigrationManager.database!.customSelect(
-      'SELECT quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
+      'SELECT product_id, quantity, unit_cost FROM purchase_items WHERE purchase_id = ?',
       variables: <Variable<Object>>[Variable<String>(saved.id)],
     ).get();
     expect(persistedLines, hasLength(1));
+    expect(persistedLines.single.read<String>('product_id'), _productId);
     expect(persistedLines.single.read<double>('quantity'), 2);
     expect(persistedLines.single.read<double>('unit_cost'), 6);
     final persistedSubtotal = persistedLines.fold<double>(
