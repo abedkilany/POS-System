@@ -64,4 +64,49 @@ void main() {
       expect(rememberAfter.read<String>('value'), 'true');
     },
   );
+
+  test(
+    'AUD-T01C-M02-W1-SEC-003-FA-02 remember-login write failure follows durable active-user clear',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w1-logout-remember-failure-user',
+          fullName: 'M02-W1 Logout Remember Failure User',
+          username: 'm02-w1-logout-remember-failure-user',
+          passwordHash: '',
+          roleId: 'admin',
+        ),
+        currentRole: 'admin',
+        permissions: const <String>{},
+        rememberLogin: true,
+      );
+      final database = SqliteMigrationManager.database!;
+      const trigger = 'w1_reject_logout_remember_key';
+      await database.customStatement('''
+        CREATE TRIGGER $trigger
+        BEFORE INSERT ON settings
+        WHEN NEW.key = 'remember_login_v1' AND NEW.value = 'false'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected M02-W1 remember-login persistence failure');
+        END
+      ''');
+      addTearDown(() async {
+        await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      });
+
+      await expectLater(store.security.logout(), throwsA(isNotNull));
+
+      expect(store.security.activeUser, isNull);
+      expect(store.security.rememberLogin, isFalse);
+      final durableSession = await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'active_user_v1'",
+      ).getSingle();
+      expect(durableSession.read<String>('value'), isEmpty);
+      final durableRememberLogin = await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'remember_login_v1'",
+      ).getSingle();
+      expect(durableRememberLogin.read<String>('value'), 'true');
+    },
+  );
 }
