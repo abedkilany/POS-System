@@ -773,6 +773,19 @@
         "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:278-301",
         "test/runtime_audit_product_catalog_test.dart:25-111"
       ]
+    },
+    {
+      "requirement_id": "PRD-014.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-014-I-01 invalid price values leave list row and history unchanged",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "After establishing a durable wholesale price baseline, the candidate submits a negative amount, NaN, positive infinity, and whitespace-only currency. Each call is expected to throw ArgumentError. Direct SQLite reads then compare the product_prices amount/currency and product_price_history row count with their pre-attempt values. This covers the indexed invalid scalar boundaries and their durable invariants; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_pricing_costing.dart:186-220",
+        "lib/data/app_store_pricing_costing.dart:291-304",
+        "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart:94-173"
+      ]
     }
   ]
 }
