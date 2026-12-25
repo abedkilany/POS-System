@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SET-001.failure_atomicity",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_identity_users.dart:333-346",
+    "test/runtime_audit_w14_store_currency_test.dart:775-797"
+  ],
+  "review": "The candidate passes an unsafe client/direct-connected role combination to updateIdentityDuringSetup and confirms the preexisting Host identity survives in memory and after reload. Source validates role transitions before assigning _appIdentity or writing app_identity_v1, so this is a useful pre-mutation rejection witness.",
+  "technical_limit": "This path throws before any mutation and does not inject failure at either persistence stage. The accepted path mutates _appIdentity, awaits app_identity_v1 persistence, then awaits SyncDeviceStateStore.setActiveTransport; the candidate observes neither a failure in those stages nor partial live/durable/platform state. It therefore does not establish the failure-atomicity axis.",
+  "next_evidence_needed": "Inject an app_identity_v1 or active-transport persistence failure on an otherwise valid transition and compare in-memory identity, durable identity JSON, and transport state. Keep PARTIAL/NOT_RUN pending that exact failure witness and execution."
+}
