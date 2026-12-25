@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "reviewed_worker_head": "459534a4235429042604df129055f23e68376158",
+  "requirement": "PRD-025.sync",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_components_03.dart:369-449",
+    "lib/features/products/products_page_methods_03.dart:264-276",
+    "lib/data/app_store_supplier_insights.dart:212-331",
+    "lib/data/app_store_persistence_sync_core_outbox.dart:145-160",
+    "test/runtime_audit_w10_pricing_test.dart:387-467"
+  ],
+  "review": "The test drives FilePicker-backed CSV draft import within the ProductDialog, saves the product, reads the resulting supplier_product_prices row, checks imported amount/currency/SKU/minimum/lead-time/notes, and verifies one durable sync_events operation='create' for that supplier-price ID. It also checks the Purchase comparison projection and a fresh AppStore reload. This is strong local persistence and consumer-path evidence. For the indexed sync contract, however, the test does not inspect the sync_events payload_json, pending_sync_changes or queue target envelope, nor apply the change at a receiving store or observe ACK. The saved CSV import note's direct claim of an exact payload/receiver gap is valid. Keep PARTIAL/NOT_RUN.",
+  "scope_note": "The present W1 checkout does contain this test, despite the W2 continuation note describing it as absent from that worker checkout; the review is bounded to the exact test and source refs above. No test was executed."
+}
