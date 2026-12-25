@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -40,6 +42,18 @@ void main() {
       expect(row.read<double>('price'), 12.5);
       expect(row.read<double>('cost'), 7.25);
       expect(row.read<String>('deleted_at'), isEmpty);
+      final syncRow = await SqliteMigrationManager.database!.customSelect(
+        "SELECT entity_id, operation, payload_json FROM pending_sync_changes "
+        "WHERE entity_type = 'product' AND entity_id = ?",
+        variables: <Variable<Object>>[Variable<String>(productId)],
+      ).getSingle();
+      expect(syncRow.read<String>('entity_id'), productId);
+      expect(syncRow.read<String>('operation'), 'create');
+      final syncPayload =
+          jsonDecode(syncRow.read<String>('payload_json')) as Map;
+      expect(syncPayload['id'], productId);
+      expect(syncPayload['code'], 'M02-W3-PRODUCT-CREATE');
+      expect(syncPayload['name'], 'M02 W3 Created Product');
     },
   );
 
