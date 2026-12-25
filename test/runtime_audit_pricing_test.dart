@@ -97,4 +97,41 @@ void main() {
     expect(persistedInactive.isActive, isFalse);
     expect(persistedInactive.amount, 900000);
   });
+
+  test(
+    'AUD-T01C-M02-W2-PRD-017-SYNC removed price override is serialized in the store snapshot',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'm02-w2-override-sync-product',
+        code: 'M02-W2-OVERRIDE-SYNC',
+        stock: 0,
+        price: 10,
+        cost: 2,
+      ));
+      final price = store.catalog.productPriceFor(
+        'm02-w2-override-sync-product',
+        'retail',
+      )!;
+      await store.catalog.setProductPriceOverride(
+        productPriceId: price.id,
+        currencyCode: ' lbp ',
+        amount: 900000,
+      );
+      await store.catalog.removeProductPriceOverride(price.id, 'lbp');
+
+      final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+      final payload = store.sync.snapshotPayloadFromChunks(chunks);
+      final overrides = (payload['productPriceOverrides'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+      final serializedOverride = overrides.singleWhere(
+        (row) => row['productPriceId'] == price.id,
+      );
+      expect(serializedOverride['id'], isNotEmpty);
+      expect(serializedOverride['productPriceId'], price.id);
+      expect(serializedOverride['currencyCode'], 'LBP');
+      expect(serializedOverride['amount'], 900000);
+      expect(serializedOverride['isActive'], isFalse);
+    },
+  );
 }
