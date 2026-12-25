@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_basis": "Architect update at canonical commit 163f9fac; these tracking_lane changes supersede the older lane ledger in this worktree.",
+  "execution": "NOT_RUN",
+  "entries": [
+    {
+      "requirement_id": "EXP-014.cross_module",
+      "canonical_status": "MISSING",
+      "tracking_lane": "M01-W2",
+      "disposition": "RETAIN_W2_CANDIDATE",
+      "witness": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart:19",
+      "reason": "The category edit is visible in the consumer expense-entry form after an actual validated SQLite reopen."
+    },
+    {
+      "requirement_ids": [
+        "EXP-014.retry_idempotency",
+        "EXP-014.concurrency",
+        "EXP-014.failure_atomicity",
+        "EXP-014.restart",
+        "EXP-017.cross_module",
+        "EXP-017.retry_idempotency",
+        "EXP-017.concurrency",
+        "EXP-017.failure_atomicity",
+        "EXP-017.restart"
+      ],
+      "canonical_status": "MISSING",
+      "tracking_lane": "M01-W1",
+      "disposition": "DO_NOT_CLAIM_ON_W2",
+      "reason": "The pushed delivery-run-06 manifest predates the reassignment and remains as history only. Its category/type retry and restart candidate claims are withdrawn from W2; the category test title and run-04 selector are narrowed to EXP-014.cross_module, the only listed key retained on this lane."
+    }
+  ]
+}

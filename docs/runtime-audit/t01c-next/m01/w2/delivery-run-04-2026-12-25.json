@@ -17,7 +17,7 @@
       "current_status": "MISSING",
       "witness": {
         "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
-        "selector": "AUD-T01C-M01-W2-EXP014-XMOD category rename appears in expense entry form",
+        "selector": "AUD-T01C-M01-W2-EXP014-XMOD category rename appears in expense entry form after SQLite reopen",
         "line": 17
       },
       "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-482; lib/features/expenses/expenses_page_split_03.dart:177-218",

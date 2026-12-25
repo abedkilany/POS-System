@@ -16,7 +16,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'AUD-T01C-M01-W2-EXP014-XMOD-RETRY-RESTART category edit feeds expense form after replay and SQLite reopen',
+    'AUD-T01C-M01-W2-EXP014-XMOD category rename appears in expense entry form after SQLite reopen',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
