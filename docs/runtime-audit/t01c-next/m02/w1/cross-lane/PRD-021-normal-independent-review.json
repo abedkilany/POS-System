@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "a33fbc7cd136330ae26a0be64b4720852384d898",
+  "requirement": "PRD-021.normal",
+  "test_path": "test/runtime_audit_product_catalog_test.dart",
+  "selector": "AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_methods_03.dart:264-276",
+    "lib/data/app_store_supplier_insights.dart:335-351",
+    "test/runtime_audit_product_catalog_test.dart:367-483"
+  ],
+  "review": "The owner-level case creates two supplier-price rows, updates one row's cost/currency/SKU and price history, confirms preferred status and competing supplier state, deletes the other row, and directly queries supplier_product_prices to verify the tombstone, pending sync status, and still-active preferred row. This is meaningful normal-path persistence evidence for supplier-price create/update/delete. However, the test calls commerce owner methods directly. The indexed Product editor route reaches deletion by omitting a draft and calling deleteSupplierProductPrice from _saveSupplierPriceDrafts; no widget interaction removes a draft and observes the resulting product-form save. Keep PARTIAL/NOT_RUN pending that UI gesture/route witness if required by the indexed parent-route basis.",
+  "scope_note": "No broader purchase consumer or post-delete receiver outcome is claimed. No test was executed."
+}
