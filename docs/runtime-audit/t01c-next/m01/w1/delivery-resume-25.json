@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "ba3b929e",
+  "scope": "EXP-013/016 editor stale-write concurrency outcomes",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 0,
+    "open_gap_characterizations": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-013.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
+        "selector": "EXP-013.concurrency overlapping category editors lose the first stale write"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Two category managers edit independently from stale copies. A direct SQLite read immediately after the first manager closes confirms Category A persisted before the second save; a second read confirms the later stale write persists Category B and loses Category A.",
+      "blocker": "The second stale category save overwrites the first successful update. This demonstrates a concurrency gap rather than safe serialization. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-016.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
+        "selector": "EXP-016.concurrency overlapping type editors lose the first stale write"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Two type managers edit independently from stale copies. A direct SQLite read immediately after the first manager closes confirms Type A persisted before the second save; a second read confirms the later stale write persists Type B and loses Type A.",
+      "blocker": "The second stale type save overwrites the first successful update. This demonstrates a concurrency gap rather than safe serialization. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

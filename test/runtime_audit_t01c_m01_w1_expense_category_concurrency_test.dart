@@ -101,6 +101,20 @@ void main() {
 
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')).first);
       await tester.pumpAndSettle();
+      final afterFirstCategorySave =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('expense_categories_master_v1'),
+        ],
+      ).getSingle();
+      final firstCategoryNames =
+          (jsonDecode(afterFirstCategorySave.read<String>('value')) as List)
+              .whereType<Map>()
+              .map((item) => item['en']?.toString() ?? '')
+              .toSet();
+      expect(firstCategoryNames, contains('M01 W1 Concurrent Category A'));
+      expect(firstCategoryNames, isNot(contains('M01 W1 Concurrent Category B')));
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')).last);
       await tester.pumpAndSettle();
 
@@ -188,6 +202,21 @@ void main() {
 
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')).first);
       await tester.pumpAndSettle();
+      final afterFirstTypeSave =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT value FROM settings WHERE key = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('expense_types_master_v1'),
+        ],
+      ).getSingle();
+      final firstTypes = jsonDecode(afterFirstTypeSave.read<String>('value'))
+          as Map<String, dynamic>;
+      final firstOfficeTypeNames = (firstTypes['Office'] as List<dynamic>)
+          .whereType<Map>()
+          .map((item) => item['en']?.toString() ?? '')
+          .toSet();
+      expect(firstOfficeTypeNames, contains('M01 W1 Concurrent Type A'));
+      expect(firstOfficeTypeNames, isNot(contains('M01 W1 Concurrent Type B')));
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')).last);
       await tester.pumpAndSettle();
 
