@@ -89,6 +89,8 @@ void main() {
     test(
       'used categories and units require a valid replacement before deletion',
       () async {
+        // AUD-T01C-M02-W2-PRD-009-INVALID: reject missing, self, and unknown
+        // replacement targets without changing the product reference.
         final category =
             CatalogItem(id: 'cat-replace-old', nameEn: 'Old Category', nameAr: '');
         final categoryReplacement = CatalogItem(
@@ -121,6 +123,30 @@ void main() {
           store.catalog.replaceAndDeleteCatalogItem(
             type: 'category',
             item: category,
+          ),
+          throwsStateError,
+        );
+        expect(
+          store.catalog.productById(product.id)!.category,
+          category.nameEn,
+        );
+        await expectLater(
+          store.catalog.replaceAndDeleteCatalogItem(
+            type: 'category',
+            item: category,
+            replacement: category,
+          ),
+          throwsStateError,
+        );
+        await expectLater(
+          store.catalog.replaceAndDeleteCatalogItem(
+            type: 'category',
+            item: category,
+            replacement: CatalogItem(
+              id: 'cat-no-longer-active',
+              nameEn: 'Inactive Replacement',
+              nameAr: '',
+            ),
           ),
           throwsStateError,
         );
@@ -161,6 +187,7 @@ void main() {
     test(
       'brand replace and delete is rejected because the manager exposes no delete action',
       () async {
+        // AUD-T01C-M02-W2-PRD-009-INVALID: unsupported catalog types are rejected.
         final brand =
             CatalogItem(id: 'brand-no-delete', nameEn: 'Brand No Delete', nameAr: '');
         await store.catalog.addOrUpdateBrand(brand);
