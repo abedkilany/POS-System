@@ -13,7 +13,7 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('SYS-037 blank catalog add is reversible with audit history',
+  testWidgets('SYS-037 stale concurrent add loses a row, then reverses blank row',
       (tester) async {
     m03UseWideView(tester);
     final fixture = await m03OpenWidgetFixture(tester);
@@ -90,6 +90,39 @@ void main() {
       );
       await tester.enterText(field, '');
     }
+    await LocalDatabaseService.setString(
+      tableKey,
+      jsonEncode(<Map<String, String>>[
+        <String, String>{
+          'id': 'm03-boundary-seed-category',
+          'nameEn': 'Seed category',
+          'nameAr': 'M03 seed',
+          'code': 'M03-SEED',
+          'createdAt': '',
+          'updatedAt': '',
+          'deletedAt': '',
+          'deviceId': '',
+          'syncStatus': 'synced',
+          'storeId': '',
+          'branchId': '',
+          'lastModifiedByDeviceId': '',
+        },
+        <String, String>{
+          'id': 'm03-interleaved-category',
+          'nameEn': 'Concurrent category',
+          'nameAr': 'M03 concurrent',
+          'code': 'M03-CONCURRENT',
+          'createdAt': '',
+          'updatedAt': '',
+          'deletedAt': '',
+          'deviceId': '',
+          'syncStatus': 'synced',
+          'storeId': '',
+          'branchId': '',
+          'lastModifiedByDeviceId': '',
+        },
+      ]),
+    );
     await tester.tap(find.widgetWithText(FilledButton, tr.text('add_record')));
     await tester.pumpAndSettle();
 
@@ -97,10 +130,17 @@ void main() {
       await LocalDatabaseService.getString(tableKey) ?? '[]',
     ) as List<dynamic>;
     expect(rows, hasLength(2));
+    expect(
+      (rows.first as Map<String, dynamic>)['id'],
+      'm03-boundary-seed-category',
+    );
     final added = rows.last as Map<String, dynamic>;
     expect(added['id'], '');
     expect(added['nameEn'], '');
     expect(added['nameAr'], '');
+    expect(rows.any((row) =>
+        (row as Map<String, dynamic>)['id'] == 'm03-interleaved-category'),
+        isFalse);
 
     await tester.tap(find.byTooltip(tr.text('delete_record')).last);
     await tester.pumpAndSettle();
