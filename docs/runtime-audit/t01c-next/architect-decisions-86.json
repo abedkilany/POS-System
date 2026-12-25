@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-006.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "4d2735c3ea26d752fa78e2924a33d725ff239890",
+      "witness_revision": "4d2735c3ea26d752fa78e2924a33d725ff239890",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "line": 356,
+      "end_line": 449,
+      "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+      "reason": "The posted-expense edit service is called with amount zero and must raise ArgumentError. Independent before/after SQLite snapshots show the expense status, version, and amount remain unchanged and the original/edit-family journal count does not change; AppStore remains at its original Posted version before a separate valid edit. Execution remains NOT_RUN."
+    }
+  ]
+}

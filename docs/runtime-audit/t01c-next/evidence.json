@@ -45563,6 +45563,21 @@
       "line": 388,
       "end_line": 445,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "4d2735c3ea26d752fa78e2924a33d725ff239890",
+      "requirement_id": "EXP-006.invalid_boundary",
+      "witness_ref": "4d2735c3ea26d752fa78e2924a33d725ff239890",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+      "reason": "The posted-expense edit service is called with amount zero and must raise ArgumentError. Independent before/after SQLite snapshots show the expense status, version, and amount remain unchanged and the original/edit-family journal count does not change; AppStore remains at its original Posted version before a separate valid edit. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 356,
+      "end_line": 449,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -77170,6 +77185,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 388,
         "end_line": 445,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-006.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The posted-expense edit service is called with amount zero and must raise ArgumentError. Independent before/after SQLite snapshots show the expense status, version, and amount remain unchanged and the original/edit-family journal count does not change; AppStore remains at its original Posted version before a separate valid edit. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "4d2735c3ea26d752fa78e2924a33d725ff239890",
+        "requirement_id": "EXP-006.invalid_boundary",
+        "witness_ref": "4d2735c3ea26d752fa78e2924a33d725ff239890",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+        "reason": "The posted-expense edit service is called with amount zero and must raise ArgumentError. Independent before/after SQLite snapshots show the expense status, version, and amount remain unchanged and the original/edit-family journal count does not change; AppStore remains at its original Posted version before a separate valid edit. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 356,
+        "end_line": 449,
         "execution": "NOT_RUN"
       }
     }
