@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -31,6 +34,16 @@ void main() {
           .singleWhere((user) => user.username == 'replayed_owner');
       final database = SqliteMigrationManager.database!;
       final firstIdentity = store.runtime.identity;
+      final firstIdentitySettingsRow = await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final firstIdentityMirrorRow = await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      expect(
+        firstIdentityMirrorRow.read<String>('value'),
+        firstIdentitySettingsRow.read<String>('value'),
+      );
       final firstProfile = LocalDatabaseService.getString('store_profile_v5');
       final firstSyncChanges = store.sync.changes.length;
       final firstPendingSyncCount = (await database.customSelect(
@@ -67,6 +80,25 @@ void main() {
       expect(store.runtime.identity.branchId, branchId);
       expect(store.runtime.identity.updatedAt.isAfter(firstIdentity.updatedAt),
           isTrue);
+      final secondIdentitySettingsRow = await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final secondIdentityMirrorRow = await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final secondIdentitySettings = jsonDecode(
+        secondIdentitySettingsRow.read<String>('value'),
+      ) as Map<String, dynamic>;
+      expect(
+        secondIdentityMirrorRow.read<String>('value'),
+        secondIdentitySettingsRow.read<String>('value'),
+      );
+      expect(secondIdentitySettings['storeId'], storeId);
+      expect(secondIdentitySettings['branchId'], branchId);
+      expect(
+        secondIdentitySettings['updatedAt'],
+        store.runtime.identity.updatedAt.toIso8601String(),
+      );
       expect(store.runtime.identity.syncMode, SyncMode.localOnly);
       expect(store.security.activeUser, isNull);
       expect(store.runtime.profile.name, storeName);
