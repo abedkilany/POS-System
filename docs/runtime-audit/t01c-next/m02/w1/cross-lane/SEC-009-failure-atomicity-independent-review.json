@@ -1,7 +1,7 @@
 {
   "reviewer_lane": "M02-W1 independent review",
   "candidate_lane": "M02-W2",
-  "candidate_head": "b1d67b7f5a6d91e3f92f8e7be4cf7cd5bf821c92",
+  "candidate_head": "b1d67b7857afb6239c608638581f5baf01e67ec5",
   "requirement": "SEC-009.failure_atomicity",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
