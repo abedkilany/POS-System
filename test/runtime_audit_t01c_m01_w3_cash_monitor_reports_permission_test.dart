@@ -49,6 +49,8 @@ void main() {
 
   // AUD-T01C-M01-W3-RPT021-PERMISSIONS
   // AUD-T01C-M01-W3-RPT022-PERMISSIONS
+  // AUD-T01C-M01-W3-RPT011-PERMISSIONS
+  // AUD-T01C-M01-W3-RPT010-PERMISSIONS
   testWidgets(
     'accounting reader can view cash monitoring and open drawer reports',
     (tester) async {
@@ -81,6 +83,43 @@ void main() {
         storeId: store.runtime.identity.storeId,
         branchId: store.runtime.identity.branchId,
         deviceId: store.sync.deviceId,
+      );
+      await AccountingService.createCashLocation(
+        name: 'M01 W3 variance report drawer',
+        type: 'cash_drawer',
+        code: 'M01-W3-RPT011-DRAWER',
+        isDefault: false,
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+        createdBy: 'M01 W3 variance report fixture',
+      );
+      final varianceLocation =
+          await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM cash_locations WHERE code = 'M01-W3-RPT011-DRAWER' "
+        "AND deleted_at = ''",
+      ).getSingle();
+      await AccountingService.openCashDrawer(
+        authorization: store,
+        drawerNo: 'M01 W3 variance report drawer',
+        openingBalance: 30,
+        cashLocationId: varianceLocation.read<String>('id'),
+        openedBy: 'M01 W3 variance report fixture',
+        openedByUserId: store.security.activeUser!.id,
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+        deviceId: store.sync.deviceId,
+      );
+      final varianceSession =
+          await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM cash_drawer_sessions "
+        "WHERE drawer_no = 'M01 W3 variance report drawer' AND status = 'open'",
+      ).getSingle();
+      await AccountingService.closeCashDrawer(
+        authorization: store,
+        sessionId: varianceSession.read<String>('id'),
+        countedCash: 25,
+        closedBy: 'M01 W3 variance report fixture',
+        closedByUserId: store.security.activeUser!.id,
       );
 
       await _setActor(store, canViewAccounting: false);
@@ -137,6 +176,42 @@ void main() {
         ),
         findsOneWidget,
       );
+
+      final varianceHeading = find.text(tr.text('cash_drawer_variance_report'));
+      expect(varianceHeading, findsOneWidget);
+      final varianceSection = find.ancestor(
+        of: varianceHeading,
+        matching: find.byType(ExpansionTile),
+      );
+      await tester.ensureVisible(varianceHeading);
+      await tester.tap(varianceHeading);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(
+        find.descendant(
+          of: varianceSection,
+          matching: find.text('M01 W3 variance report drawer'),
+        ),
+        findsOneWidget,
+      );
+
+      final cashBankRows = await tester.runAsync(
+        () => AccountingService.cashBankMovementReport(),
+      );
+      await tester.tap(find.text('Cash & banks'));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('cash_bank')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      if (cashBankRows!.isEmpty) {
+        expect(
+          find.text(tr.text('no_cash_or_bank_movements_found')),
+          findsOneWidget,
+        );
+      } else {
+        expect(
+          find.textContaining(cashBankRows.first.accountCode),
+          findsOneWidget,
+        );
+      }
       expect(tester.takeException(), isNull);
     },
   );
