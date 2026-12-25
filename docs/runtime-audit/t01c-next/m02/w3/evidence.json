@@ -281,6 +281,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_cost_repair_permissions_test.dart",
       "selector": "AUD-T01C-M02-W3-AUX-015-P-01 maintenance viewer cannot start product cost repair",
       "reason": "Seeds a tracked product so repair is otherwise applicable, then renders MaintenancePage with maintenanceView but without maintenanceManage and asserts the specific product-cost-repair button is disabled. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-015.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_cost_repair_database_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W3-AUX-015-I-01 cost repair rejects a missing authoritative database before changing cache",
+      "reason": "After closing the authoritative SQLite fixture, asserts the database/authority preconditions are absent, the repair service throws StateError, and the cached product cost, update time, and version remain unchanged. This exercises the source's explicit null-database boundary. Candidate execution remains NOT_RUN."
     }
   ]
 }
