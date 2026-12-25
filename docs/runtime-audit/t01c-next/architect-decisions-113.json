@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SUP-006.concurrency",
+      "manager": "M01",
+      "manager_head": "62082dbe07d9120443e387a19bfdfb238e0f1630",
+      "witness_revision": "62082dbe07d9120443e387a19bfdfb238e0f1630",
+      "test_path": "test/runtime_audit_t01c_m01_w1_supplier_statement_permissions_test.dart",
+      "line": 285,
+      "end_line": 329,
+      "selector": "supplier statement action prints the selected supplier ledger as a PDF",
+      "reason": "The witness snapshots the supplier account ledger, dispatches two AccountStatementPdfService prints concurrently using the same supplier snapshot, and waits for both captured platform layouts to complete. It asserts the observer reaches four total layouts after the two earlier successful UI prints and compares the complete durable supplier account-transaction snapshot before and after the concurrent print pair. This covers concurrent output completion without ledger mutation. Execution remains NOT_RUN."
+    }
+  ]
+}
