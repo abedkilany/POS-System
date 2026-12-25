@@ -1,0 +1,125 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/google_drive_backup_service.dart';
+import 'package:ventio/features/settings/settings_page.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+class _CredentialsPicker extends FilePicker {
+  _CredentialsPicker(this.result);
+
+  final FilePickerResult result;
+  var requests = 0;
+
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    bool allowCompression = true,
+    int compressionQuality = 30,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+  }) async {
+    requests += 1;
+    return result;
+  }
+}
+
+void main() {
+  testWidgets(
+    'M03 imported Google credentials remain after a fresh app fixture reopen',
+    (tester) async {
+      m03UseWideView(tester);
+      final directory = Directory.systemTemp.createTempSync(
+        'm03-w2-google-credentials-restart-',
+      );
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final databaseFile = File('${directory.path}/settings.sqlite');
+      final secureValues = <String, String>{};
+      final originalPicker = FilePicker.platform;
+      final picker = _CredentialsPicker(
+        FilePickerResult(<PlatformFile>[
+          PlatformFile(
+            name: 'm03-client.json',
+            size: utf8.encode(
+              '{"installed":{"client_id":"m03-client-id.apps.googleusercontent.com",'
+              '"client_secret":"m03-client-secret"}}',
+            ).length,
+            bytes: Uint8List.fromList(utf8.encode(
+              '{"installed":{"client_id":"m03-client-id.apps.googleusercontent.com",'
+              '"client_secret":"m03-client-secret"}}',
+            )),
+          ),
+        ]),
+      );
+      FilePicker.platform = picker;
+      addTearDown(() => FilePicker.platform = originalPicker);
+
+      var fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureValues,
+        ),
+      ))!;
+      addTearDown(() => fixture.close());
+      await tester.pumpWidget(m03App(SettingsPage(
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+        store: fixture.store,
+      )));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('settings_backups')));
+      await tester.pumpAndSettle();
+      final driveHeader = find.text(tr.text('google_drive_backup'));
+      await tester.ensureVisible(driveHeader);
+      await tester.pumpAndSettle();
+      await tester.tap(driveHeader);
+      await tester.pumpAndSettle();
+      for (var tap = 0; tap < 5; tap += 1) {
+        await tester.longPress(driveHeader);
+        await tester.pumpAndSettle();
+      }
+      final importButton = find.widgetWithText(
+        OutlinedButton,
+        tr.text('import_google_credentials_file'),
+      );
+      expect(importButton, findsOneWidget);
+      await tester.tap(importButton);
+      await tester.pumpAndSettle();
+      expect(picker.requests, 1);
+
+      final beforeReopen = await GoogleDriveBackupService.loadSettings();
+      expect(beforeReopen.clientId, 'm03-client-id.apps.googleusercontent.com');
+      expect(beforeReopen.clientSecret, 'm03-client-secret');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await tester.runAsync(fixture.close);
+      fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureValues,
+        ),
+      ))!;
+
+      final afterReopen = await GoogleDriveBackupService.loadSettings();
+      expect(afterReopen.clientId, beforeReopen.clientId);
+      expect(afterReopen.clientSecret, beforeReopen.clientSecret);
+      expect(afterReopen.clientId, 'm03-client-id.apps.googleusercontent.com');
+      expect(afterReopen.clientSecret, 'm03-client-secret');
+    },
+  );
+}
