@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-013.normal",
+      "manager": "M01",
+      "manager_head": "ffc28de4c6e9efcaff1088ab7a17e6626737b8f7",
+      "witness_revision": "ffc28de4c6e9efcaff1088ab7a17e6626737b8f7",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+      "line": 219,
+      "end_line": 270,
+      "selector": "expense form creates a category and persists the master catalog",
+      "reason": "The actual Expenses form opens its category manager, creates a named category, returns to the form, and independently reads the SQLite settings master catalog. The test decodes the persisted value and asserts the new category is present. This covers the normal category creation path and durable catalog result. Execution remains NOT_RUN."
+    }
+  ]
+}
