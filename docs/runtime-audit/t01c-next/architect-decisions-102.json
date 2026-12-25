@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-012.normal",
+      "manager": "M02",
+      "manager_head": "1a160fceb5f44e117e5beb7eb9490a92545d3325",
+      "witness_revision": "1a160fceb5f44e117e5beb7eb9490a92545d3325",
+      "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_normal_test.dart",
+      "line": 36,
+      "end_line": 82,
+      "selector": "AUD-T01C-M02-W2-SET-012-N-01 print setting from Settings persists and syncs",
+      "reason": "The witness drives the Settings printer page and print-settings dialog, changes automatic sales-invoice printing from true to false, and asserts the saved value in AppStore memory, the independently read durable profile JSON, and the latest store-profile sync payload. This covers the successful UI path and its persistence/sync effects. Execution remains NOT_RUN."
+    }
+  ]
+}

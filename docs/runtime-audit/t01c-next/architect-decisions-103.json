@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-015.normal",
+      "manager": "M02",
+      "manager_head": "bd7051e72b7634f5ab5b4c9d92d0c74f0f8363fe",
+      "witness_revision": "bd7051e72b7634f5ab5b4c9d92d0c74f0f8363fe",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_setting_normal_test.dart",
+      "line": 36,
+      "end_line": 75,
+      "selector": "AUD-T01C-M02-W2-SET-015-N-01 Settings enables negative cash balance policy",
+      "reason": "The Settings General page starts with the negative-cash policy disabled; the witness toggles it on and verifies the resulting AppStore profile, independently stored durable profile JSON, and latest store-profile sync payload all contain true. This directly covers the successful setting update path and its persisted/sync effects. Execution remains NOT_RUN."
+    }
+  ]
+}

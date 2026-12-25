@@ -45818,6 +45818,36 @@
       "line": 447,
       "end_line": 507,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "1a160fceb5f44e117e5beb7eb9490a92545d3325",
+      "requirement_id": "SET-012.normal",
+      "witness_ref": "1a160fceb5f44e117e5beb7eb9490a92545d3325",
+      "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_normal_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-012-N-01 print setting from Settings persists and syncs",
+      "reason": "The witness drives the Settings printer page and print-settings dialog, changes automatic sales-invoice printing from true to false, and asserts the saved value in AppStore memory, the independently read durable profile JSON, and the latest store-profile sync payload. This covers the successful UI path and its persistence/sync effects. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 82,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "bd7051e72b7634f5ab5b4c9d92d0c74f0f8363fe",
+      "requirement_id": "SET-015.normal",
+      "witness_ref": "bd7051e72b7634f5ab5b4c9d92d0c74f0f8363fe",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_setting_normal_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-015-N-01 Settings enables negative cash balance policy",
+      "reason": "The Settings General page starts with the negative-cash policy disabled; the witness toggles it on and verifies the resulting AppStore profile, independently stored durable profile JSON, and latest store-profile sync payload all contain true. This directly covers the successful setting update path and its persisted/sync effects. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 75,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -77748,6 +77778,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 447,
         "end_line": 507,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-012.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness drives the Settings printer page and print-settings dialog, changes automatic sales-invoice printing from true to false, and asserts the saved value in AppStore memory, the independently read durable profile JSON, and the latest store-profile sync payload. This covers the successful UI path and its persistence/sync effects. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "1a160fceb5f44e117e5beb7eb9490a92545d3325",
+        "requirement_id": "SET-012.normal",
+        "witness_ref": "1a160fceb5f44e117e5beb7eb9490a92545d3325",
+        "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_normal_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-012-N-01 print setting from Settings persists and syncs",
+        "reason": "The witness drives the Settings printer page and print-settings dialog, changes automatic sales-invoice printing from true to false, and asserts the saved value in AppStore memory, the independently read durable profile JSON, and the latest store-profile sync payload. This covers the successful UI path and its persistence/sync effects. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 82,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-015.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Settings General page starts with the negative-cash policy disabled; the witness toggles it on and verifies the resulting AppStore profile, independently stored durable profile JSON, and latest store-profile sync payload all contain true. This directly covers the successful setting update path and its persisted/sync effects. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "bd7051e72b7634f5ab5b4c9d92d0c74f0f8363fe",
+        "requirement_id": "SET-015.normal",
+        "witness_ref": "bd7051e72b7634f5ab5b4c9d92d0c74f0f8363fe",
+        "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_setting_normal_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-015-N-01 Settings enables negative cash balance policy",
+        "reason": "The Settings General page starts with the negative-cash policy disabled; the witness toggles it on and verifies the resulting AppStore profile, independently stored durable profile JSON, and latest store-profile sync payload all contain true. This directly covers the successful setting update path and its persisted/sync effects. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 75,
         "execution": "NOT_RUN"
       }
     }
