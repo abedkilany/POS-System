@@ -66,6 +66,7 @@ void main() {
   // AUD-T01C-M01-W3-DLV004-PERMISSIONS
   // AUD-T01C-M01-W3-DLV004-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-DLV004-CROSS_MODULE
+  // AUD-T01C-M01-W3-DLV004-RETRY_IDEMPOTENCY
   testWidgets(
     'AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note',
     (tester) async {
@@ -186,6 +187,12 @@ void main() {
       expect(observer.outputs, hasLength(1));
       expect(String.fromCharCodes(observer.outputs.single), startsWith('%PDF-'));
       expect(observer.outputs.single.length, greaterThan(400));
+
+      await tester.tap(printButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      // A repeated print intent launches a second external output.
+      expect(observer.calls, 2);
+      expect(observer.outputs, hasLength(2));
 
       final persisted = await tester.runAsync(() async =>
           SqliteMigrationManager.database!.customSelect(

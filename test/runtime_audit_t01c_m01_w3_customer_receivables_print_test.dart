@@ -91,6 +91,7 @@ void main() {
   // AUD-T01C-M01-W3-CUS008-PERMISSIONS
   // AUD-T01C-M01-W3-CUS008-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-CUS008-CONCURRENCY
+  // AUD-T01C-M01-W3-CUS008-RETRY_IDEMPOTENCY
   testWidgets(
     'AUD-T01C-M01-W3-CUS008: ledger permission gates receivable report dispatch and prints a PDF from the customer ledger',
     (tester) async {
@@ -179,6 +180,10 @@ void main() {
       expect(observer.calls, 1);
       expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
       expect(bytes.length, greaterThan(500));
+      await tester.tap(printButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      // A replay is a second external print dispatch; it is not deduplicated.
+      expect(observer.calls, 2);
       expect(
         store.accounting.accountBalance('customer', 'm01-w3-cus008-customer'),
         40,
