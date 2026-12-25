@@ -1,24 +1,26 @@
 # M02 Handover Report — T01c Active Test Production
 
-## Final secured state
+## Current continuation checkpoint — active work
 
-The active continuation resumed from the supplied checkpoint `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. The starting M02 inventory contained 379 `ACCEPTED_NOT_RUN` and 265 open pairs: 198 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. Independent review accepted `SET-001.concurrency`, `SET-014.invalid_boundary`, `SET-014.physical_reads_writes`, `SET-014.sync`, and `INV-018.invalid_boundary`. M02 now has 384 `ACCEPTED_NOT_RUN` and 260 open pairs: 193 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed; all execution fields remain `NOT_RUN`. Decisions 171–172 pin the reviews. The full open inventory, reason code, technical basis, lane, and available code/evidence references are in [M02-remaining.csv](M02-remaining.csv).
+The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–192 independently accepted 32 M02 pairs. M02 now has 411 `ACCEPTED_NOT_RUN` and 233 open pairs: 166 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
 
-The central ledger reports 3,428 mandatory pairs, 2,179 statically accepted, 1,249 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
+The central ledger reports 3,428 mandatory pairs, 2,206 statically accepted, 1,222 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
 
 ## Worker status and output
 
-Three workers were dispatched in parallel with requested configuration `gpt-6-luna` / `high`; each reports that the dispatch configuration is known but no independent runtime receipt is available. The workers were assigned follow-up batches. Worker productivity below is output since this continuation began; test file counts describe authored test files, not tests executed.
+Three workers are active in parallel on M02-only ownership. Dispatch requests specified `gpt-6-luna` / `high`; no worker runtime receipt was exposed for independent verification, and the architect runtime model/effort cannot be queried independently. Worker output remains `NOT_RUN`; no test was run.
 
-| Worker | Branch head | Test files changed | Evidence claims recorded | Current assigned lane (accepted / partial / missing / blocked) |
-| --- | --- | ---: | ---: | --- |
-| M02-W1 | `ce598f55d02d775f4864a8597df92ba4d3a95c43` | 6 new | 0 acceptance claims | 152 / 24 / 9 / 6 |
-| M02-W2 | `54e76f5501292024c39350b72dfec73c401dba32` | 8 new or strengthened | 1 accepted after independent review | 72 / 91 / 22 / 5 |
-| M02-W3 | `e2901d4477437343202fb14c0843c7b8687b0d9c` | 3 new or strengthened | 1 accepted after independent review | 87 / 79 / 18 / 6 |
+| Worker | Latest published head | Latest reviewed output |
+| --- | --- | --- |
+| M02-W1 | `fd575ba75f1a6c6950d90ee3e7ad4fdc929e6c8c` on `audit/t01c/next/m02/w1` | SET-003 and SET-006 write-failure candidates, SET-020 map, BAR-004/005 permission boundaries; earlier INV/PRD/AUX batches. Candidates stay PARTIAL/NOT_RUN where a failure split or missing authorized action is unresolved. |
+| M02-W2 | `964a01a4065e25bf5bd662094f63b72840edb655` on `audit/t01c/next/m02-w2` | PRD-019 normal/calculation/physical snapshot evidence, MFG-012 physical output, PRD-020 invalid boundary; INV-025 remains partial pending indexed print-route evidence. |
+| M02-W3 | `58a6ab62afd89e1a5fd8551be5bca6d07db1a32a` on `audit/t01c/next/m02-w3` | MFG-008 linked reversal and PRD-021 durable supplier-price deletion candidates; MFG-008 was independently reviewed and accepted. |
+
+Workers were dispatched with requested `gpt-6-luna` / `high`; no independent runtime receipt was exposed. The architect runtime model/effort also cannot be queried independently. Worker files and all accepted evidence remain `NOT_RUN`; no tests, analyzer, build, app, or Actions were run.
 
 W1's candidates record injected support password-reset and registration persistence failures, an owner-recovery replay candidate with durable identity/profile/session checks, barcode-label batch failure, and logout cross-boundary failure; these remain open when they demonstrate split failure states. W2 added negative settings/user/role failure candidates, duplicate profile sync effects, print-profile failure, and incomplete-bootstrap failure/sync boundary notes. Its scoped review maps all 22 W2 missing rows and found no deterministic seam for PRD-024 overlap or a replay identity for barcode printing. W3 documented retry side effects for SEC-005/007/008: stable entity IDs do not prevent fresh timestamps, sync/audit effects, or salted hashes; no request key or approved retry contract exists. W3's SEC-012 UI candidate only checks in-flight submit gating. W3 also retained legacy-secret and scanner boundary findings, cost-repair sync/reversal gaps, same-warehouse transfer assertions, and an adjustment replay candidate. No unrun failure or replay candidate was accepted from its expected result alone.
 
-Persisted audit metadata identifies the architect session's requested model as `gpt-6-luna` with `high` reasoning. Orchestration accepted that exact configuration for all three worker launches. Neither architect nor worker sessions exposed a separate runtime receipt that independently verifies the active model and effort.
+All three workers are still being assigned M02-only follow-up batches. Requested worker configuration was `gpt-6-luna` / `high`. The architect's own active model/effort could not be independently verified from runtime metadata. W1 reports the dispatch config; W2 and W3 report no independent runtime receipt.
 
 ## Open technical blockers
 
@@ -37,12 +39,12 @@ Other `PARTIAL` and `MISSING` items remain open because the current record lacks
 
 ## Branches and verification
 
-- Architect branch: `audit/t01c/next/architect-m02`; current review checkpoint includes decision 171 for `SET-001.concurrency`.
-- M02-W1 continuation: `audit/t01c/next/m02-w1` at `ce598f55d02d775f4864a8597df92ba4d3a95c43`.
-- M02-W2 continuation: `audit/t01c/next/m02-w2` at `54e76f5501292024c39350b72dfec73c401dba32`.
-- M02-W3 continuation: `audit/t01c/next/m02-w3` at `e2901d4477437343202fb14c0843c7b8687b0d9c`.
+- Architect branch: `audit/t01c/next/architect-m02`; latest decisions are 171–192; the current local checkpoint is maintained on this branch.
+- M02-W1: `audit/t01c/next/m02/w1` at `fd575ba75f1a6c6950d90ee3e7ad4fdc929e6c8c`.
+- M02-W2: `audit/t01c/next/m02-w2` at `964a01a4065e25bf5bd662094f63b72840edb655`.
+- M02-W3: `audit/t01c/next/m02-w3` at `58a6ab62afd89e1a5fd8551be5bca6d07db1a32a`.
 
-No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,179 statically accepted, 1,249 open, 298 historical cells; execution remains `NOT_RUN`. `git diff --check` passes. No changes were merged to `main` or the central branch.
+No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,206 statically accepted, 1,222 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
 
 ## Exact resume point
 

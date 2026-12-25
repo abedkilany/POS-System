@@ -48068,6 +48068,96 @@
       "line": 232,
       "end_line": 271,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "964a01a4065e25bf5bd662094f63b72840edb655",
+      "requirement_id": "PRD-019.normal",
+      "witness_ref": "964a01a4065e25bf5bd662094f63b72840edb655",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+      "reason": "The AppStore cost-snapshot operation is exercised for both stocked and empty warehouses. The test independently derives quantity, carrying value, and batch count from SQLite batch tables, then compares the snapshot values to those source rows. This supports the successful snapshot result and durable read boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 248,
+      "end_line": 322,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "964a01a4065e25bf5bd662094f63b72840edb655",
+      "requirement_id": "PRD-019.calculation",
+      "witness_ref": "964a01a4065e25bf5bd662094f63b72840edb655",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+      "reason": "Fixture-derived expected quantity and carrying value are independently queried from inventory batch balances and unit costs. The test computes the expected unit cost from those values and checks snapshot quantity, unit cost, and batch count, including an empty warehouse. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 268,
+      "end_line": 312,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "964a01a4065e25bf5bd662094f63b72840edb655",
+      "requirement_id": "PRD-019.physical_reads_writes",
+      "witness_ref": "964a01a4065e25bf5bd662094f63b72840edb655",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+      "reason": "The operation is called through the AppStore catalog owner and the test independently reads the exact persisted inventory batch balances and batch unit costs used to derive its result. It compares the returned quantity and unit-cost snapshot against that SQLite state. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 268,
+      "end_line": 312,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "964a01a4065e25bf5bd662094f63b72840edb655",
+      "requirement_id": "PRD-020.invalid_boundary",
+      "witness_ref": "8018eac4d1feae118cb7d1692f542ec9fb6e30e0",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "supplier product price rejects missing references and negative costs",
+      "reason": "The supplier-price owner rejects a missing product reference and a negative cost. The test asserts both calls fail and independently queries SQLite to confirm neither rejected ID has a live durable row. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 443,
+      "end_line": 477,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "58a6ab62afd89e1a5fd8551be5bca6d07db1a32a",
+      "requirement_id": "PRD-021.physical_reads_writes",
+      "witness_ref": "58a6ab62afd89e1a5fd8551be5bca6d07db1a32a",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active",
+      "reason": "The test deletes one supplier-price row through the commerce owner, confirms the neighboring supplier row remains active in memory, and independently reads both persisted rows. It checks the deleted row has a durable deletion marker and pending sync state while the adjacent row remains undeleted. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 325,
+      "end_line": 350,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "0b0305fc5d9acde9fc113f47600fe8828701677e",
+      "requirement_id": "MFG-008.reversal",
+      "witness_ref": "0b0305fc5d9acde9fc113f47600fe8828701677e",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "AUD-T01C-W13-MFG-008-R-01 completion reverses with linked compensating movements and journal",
+      "reason": "The completed-order reversal test independently reads original and compensation rows and verifies both reversal links, same product and warehouse, and exact inverse quantities. It also checks the accounting reversal, restored stock, compensation cardinality, and reversed state after reopening. Source/schema review confirms the queried link fields exist. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1320,
+      "end_line": 1607,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -82713,6 +82803,120 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 232,
         "end_line": 271,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-019.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The AppStore cost-snapshot operation is exercised for both stocked and empty warehouses. The test independently derives quantity, carrying value, and batch count from SQLite batch tables, then compares the snapshot values to those source rows. This supports the successful snapshot result and durable read boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "964a01a4065e25bf5bd662094f63b72840edb655",
+        "requirement_id": "PRD-019.normal",
+        "witness_ref": "964a01a4065e25bf5bd662094f63b72840edb655",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+        "reason": "The AppStore cost-snapshot operation is exercised for both stocked and empty warehouses. The test independently derives quantity, carrying value, and batch count from SQLite batch tables, then compares the snapshot values to those source rows. This supports the successful snapshot result and durable read boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 248,
+        "end_line": 322,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-019.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Fixture-derived expected quantity and carrying value are independently queried from inventory batch balances and unit costs. The test computes the expected unit cost from those values and checks snapshot quantity, unit cost, and batch count, including an empty warehouse. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "964a01a4065e25bf5bd662094f63b72840edb655",
+        "requirement_id": "PRD-019.calculation",
+        "witness_ref": "964a01a4065e25bf5bd662094f63b72840edb655",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+        "reason": "Fixture-derived expected quantity and carrying value are independently queried from inventory batch balances and unit costs. The test computes the expected unit cost from those values and checks snapshot quantity, unit cost, and batch count, including an empty warehouse. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 268,
+        "end_line": 312,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-019.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The operation is called through the AppStore catalog owner and the test independently reads the exact persisted inventory batch balances and batch unit costs used to derive its result. It compares the returned quantity and unit-cost snapshot against that SQLite state. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "964a01a4065e25bf5bd662094f63b72840edb655",
+        "requirement_id": "PRD-019.physical_reads_writes",
+        "witness_ref": "964a01a4065e25bf5bd662094f63b72840edb655",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "product cost snapshot reads warehouse quantity and unit cost from SQLite batches",
+        "reason": "The operation is called through the AppStore catalog owner and the test independently reads the exact persisted inventory batch balances and batch unit costs used to derive its result. It compares the returned quantity and unit-cost snapshot against that SQLite state. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 268,
+        "end_line": 312,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-020.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The supplier-price owner rejects a missing product reference and a negative cost. The test asserts both calls fail and independently queries SQLite to confirm neither rejected ID has a live durable row. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "964a01a4065e25bf5bd662094f63b72840edb655",
+        "requirement_id": "PRD-020.invalid_boundary",
+        "witness_ref": "8018eac4d1feae118cb7d1692f542ec9fb6e30e0",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "supplier product price rejects missing references and negative costs",
+        "reason": "The supplier-price owner rejects a missing product reference and a negative cost. The test asserts both calls fail and independently queries SQLite to confirm neither rejected ID has a live durable row. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 443,
+        "end_line": 477,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-021.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test deletes one supplier-price row through the commerce owner, confirms the neighboring supplier row remains active in memory, and independently reads both persisted rows. It checks the deleted row has a durable deletion marker and pending sync state while the adjacent row remains undeleted. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "58a6ab62afd89e1a5fd8551be5bca6d07db1a32a",
+        "requirement_id": "PRD-021.physical_reads_writes",
+        "witness_ref": "58a6ab62afd89e1a5fd8551be5bca6d07db1a32a",
+        "test_path": "test/runtime_audit_product_catalog_test.dart",
+        "selector": "AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active",
+        "reason": "The test deletes one supplier-price row through the commerce owner, confirms the neighboring supplier row remains active in memory, and independently reads both persisted rows. It checks the deleted row has a durable deletion marker and pending sync state while the adjacent row remains undeleted. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 325,
+        "end_line": 350,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-008.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The completed-order reversal test independently reads original and compensation rows and verifies both reversal links, same product and warehouse, and exact inverse quantities. It also checks the accounting reversal, restored stock, compensation cardinality, and reversed state after reopening. Source/schema review confirms the queried link fields exist. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "0b0305fc5d9acde9fc113f47600fe8828701677e",
+        "requirement_id": "MFG-008.reversal",
+        "witness_ref": "0b0305fc5d9acde9fc113f47600fe8828701677e",
+        "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+        "selector": "AUD-T01C-W13-MFG-008-R-01 completion reverses with linked compensating movements and journal",
+        "reason": "The completed-order reversal test independently reads original and compensation rows and verifies both reversal links, same product and warehouse, and exact inverse quantities. It also checks the accounting reversal, restored stock, compensation cardinality, and reversed state after reopening. Source/schema review confirms the queried link fields exist. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1320,
+        "end_line": 1607,
         "execution": "NOT_RUN"
       }
     }

@@ -63,3 +63,7 @@ audit/t01c/next/m02-w3,d4f9464cb3ea005a792a6e3200c1fe025efa4e7f,current-next,M02
 audit/t01c/next/m02-w1,ce598f55d02d775f4864a8597df92ba4d3a95c43,current-next,M02-W1 continuation worker,published; follow-up active
 audit/t01c/next/m02-w2,54e76f5501292024c39350b72dfec73c401dba32,current-next,M02-W2 continuation worker,published; follow-up active
 audit/t01c/next/m02-w3,e2901d4477437343202fb14c0843c7b8687b0d9c,current-next,M02-W3 continuation worker,published; follow-up active
+audit/t01c/next/architect-m02,LOCAL_HEAD,current-next,M02 architect continuation,decisions 178-192 reconciled; pending push
+audit/t01c/next/m02/w1,fd575ba75f1a6c6950d90ee3e7ad4fdc929e6c8c,current-next,M02-W1 continuation worker,remote head verified; SET-003 candidate
+audit/t01c/next/m02-w2,964a01a4065e25bf5bd662094f63b72840edb655,current-next,M02-W2 continuation worker,remote head verified; PRD-019 candidate
+audit/t01c/next/m02-w3,58a6ab62afd89e1a5fd8551be5bca6d07db1a32a,current-next,M02-W3 continuation worker,remote head verified; PRD-021 candidate

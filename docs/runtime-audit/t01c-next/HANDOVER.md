@@ -334,3 +334,12 @@ See [M02-FINAL-REPORT.md](M02-FINAL-REPORT.md) and [M02-remaining.csv](M02-remai
 Resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Decisions 171–172 independently accepted `SET-001.concurrency`, `SET-014.invalid_boundary`, `SET-014.physical_reads_writes`, `SET-014.sync`, and `INV-018.invalid_boundary`. M02 now has 384 accepted, 193 partial, 49 missing, and 18 blocked (260 open). Repository totals are 2,179 accepted and 1,249 open; all evidence stays `NOT_RUN`.
 
 Three isolated worker branches were created and published: W1 `audit/t01c/next/m02-w1` at `ce598f55d02d775f4864a8597df92ba4d3a95c43`, W2 `audit/t01c/next/m02-w2` at `54e76f5501292024c39350b72dfec73c401dba32`, W3 `audit/t01c/next/m02-w3` at `e2901d4477437343202fb14c0843c7b8687b0d9c`. Worker and architect model settings were dispatched/requested as `gpt-6-luna` / `high`; no separate runtime receipt was exposed for independent verification. W1/W2 failure and replay candidates remain open; W3 documented scanner, local sync, and cost-repair reversal boundaries. No app code or runtime tools were used.
+
+
+## M02 continuation — 2026-12-25 16:50 UTC
+
+Resumed at the approved `163d964d3bed19ce13aacba0e2def5c6d3708f23` baseline on `audit/t01c/next/architect-m02`. Decisions 178–192 now reconcile 32 newly accepted pairs total since the prior 379/265 checkpoint: 411 accepted, 166 partial, 49 missing, 18 blocked (233 open). Central ledger: 2,206 accepted, 1,222 open of 3,428. Every status remains `NOT_RUN`. Structural verification only; no application code or runtime command was used.
+
+Latest worker heads checked against origin: W1 `fd575ba75f1a6c6950d90ee3e7ad4fdc929e6c8c`, W2 `964a01a4065e25bf5bd662094f63b72840edb655`, W3 `58a6ab62afd89e1a5fd8551be5bca6d07db1a32a`. Recent authored/strengthened coverage: W1 SET-003, SET-006 and permission-gate maps; W2 PRD-019, PRD-020 and MFG-012; W3 MFG-008 reversal and PRD-021 durable deletion. Independent review accepted PRD-019.normal/calculation/physical, PRD-020.invalid_boundary, PRD-021.physical_reads_writes, and MFG-008.reversal. Model dispatch requested `gpt-6-luna/high`; architect runtime and worker receipts are not independently exposed.
+
+Resume from the current architect branch head and continue reviewing worker branches; update remaining inventory after each acceptance, then push the architect branch. Do not run tests, analyzer, build, app, or GitHub Actions.
