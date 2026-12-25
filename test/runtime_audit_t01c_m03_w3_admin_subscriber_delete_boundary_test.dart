@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -66,6 +67,53 @@ void main() {
     expect(result.ok, isFalse);
     expect(result.message, 'Please sign in again as admin@ventio.');
     expect(requests, 0);
+    client.close();
+  });
+
+  test('M03 overlapping subscriber deletes preserve both request identities',
+      () async {
+    final bothRequestsReceived = Completer<void>();
+    final accountIds = <String>[];
+    final client = MockClient((request) async {
+      final body = jsonDecode(request.body) as Map<String, dynamic>;
+      accountIds.add(body['accountId'] as String);
+      if (accountIds.length == 2) bothRequestsReceived.complete();
+      await bothRequestsReceived.future;
+      return http.Response('{"ok":true,"message":"deleted"}', 200);
+    });
+    final service = AccountAuthService(client: client);
+    final otherSubscriber = AdminSubscriber(
+      accountId: 'm03-subscriber-account-23',
+      storeId: _subscriber.storeId,
+      subscriptionId: 'm03-subscriber-subscription-23',
+      username: 'm03-subscriber-23',
+      fullName: 'M03 subscriber 23',
+      storeSlug: _subscriber.storeSlug,
+      storeName: _subscriber.storeName,
+      plan: _subscriber.plan,
+      subscriptionStatus: _subscriber.subscriptionStatus,
+      accountStatus: _subscriber.accountStatus,
+      devicesLimit: _subscriber.devicesLimit,
+      deviceCount: _subscriber.deviceCount,
+      directSyncEnabled: _subscriber.directSyncEnabled,
+    );
+
+    final results = await Future.wait<AccountAuthResult>([
+      service.deleteAdminSubscriber(
+        adminToken: 'm03-admin-token',
+        subscriber: _subscriber,
+      ),
+      service.deleteAdminSubscriber(
+        adminToken: 'm03-admin-token',
+        subscriber: otherSubscriber,
+      ),
+    ]);
+
+    expect(accountIds.toSet(), <String>{
+      _subscriber.accountId,
+      otherSubscriber.accountId,
+    });
+    expect(results, everyElement(predicate<AccountAuthResult>((result) => result.ok)));
     client.close();
   });
 }
