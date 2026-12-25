@@ -11,6 +11,14 @@
     "test/unified_batch_phase4_test.dart:64-125",
     "test/runtime_audit_app_lifecycle_test.dart:122-140"
   ],
-  "technical_blocker": "Startup invokes close only after SQLite authority and testing guards pass. A failed close is marked blocked and leaves the runtime migration flag unset; this is retry/recovery from an uncommitted closure attempt. Successful close writes unified batch cutovers, locks costing to batch, and persists a first-success closure timestamp and completed/read-only metadata inside its transaction. The timestamp is explicitly treated as a permanent safety boundary. Inspected source exposes no post-commit compensation API for reverting a completed closure, and the current fixtures test successful idempotent close or startup blocking rather than restoration of pre-cutover inventory/costing state after an already committed close. Treating failed-transaction rollback as reversal would cover the wrong boundary.",
+  "technical_blocker": "Startup invokes close only after SQLite authority and production-not-testing guards pass. A failed close is marked blocked and leaves the runtime migration flag unset; this is retry/recovery from an uncommitted closure attempt. Successful close writes unified batch cutovers, locks costing to batch, and persists a first-success closure timestamp and completed/read-only metadata inside its transaction. The source calls that first successful timestamp a permanent safety boundary. Inspected source exposes no post-commit compensation API for reverting a completed closure, and the current fixtures test successful idempotent close or startup blocking rather than restoration of pre-cutover inventory/costing state after an already committed close. Treating failed-transaction rollback as reversal would cover the wrong boundary. No approved post-commit inverse contract is present in the reviewed source or current M02 row guidance.",
+  "technical_references": [
+    "lib/data/app_store_startup_migrations.dart:73-104",
+    "lib/core/services/unified_batch_phase4_closure_service.dart:46-67",
+    "lib/core/services/unified_batch_phase4_closure_service.dart:82-155",
+    "lib/core/services/unified_batch_phase4_closure_service.dart:157-172",
+    "test/unified_batch_phase4_test.dart:64-125",
+    "test/runtime_audit_app_lifecycle_test.dart:122-140"
+  ],
   "next_evidence_needed": "An owner-approved post-commit recovery/reversal contract for an accidental or invalid successful closure, followed by a direct durable witness over batch/cutover rows, costing state/history, metadata, and affected inventory values. Keep the row open until that contract and witness exist."
 }

@@ -1,0 +1,19 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "reviewed_worker_head": "3ed302bf188dc283045fd46af8f2ae2c95ee8072",
+  "requirement": "PRD-002.cross_module",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_methods_02.dart:567-600",
+    "lib/features/products/products_page_methods_03.dart:121-145",
+    "lib/features/products/products_page_methods_03.dart:207-260",
+    "lib/data/app_store_catalog_parties_expenses.dart:78-177",
+    "lib/data/app_store_pricing_costing.dart:79-121",
+    "lib/data/app_store_pricing_costing_policy.dart:186-210",
+    "test/runtime_audit_product_catalog_test.dart:325-455"
+  ],
+  "review": "The gap is supported by the route and owner boundaries. The ProductDialog route first calls catalog.addOrUpdateProduct and then awaits separate optional price and supplier-price closures. The catalog owner seeds product price/cost projections; the later closures apply base/override/sale-unit price writes and supplier add/update/delete writes. Existing W2 test cases exercise catalog and supplier owners separately and do not drive this form route while asserting the combined postimage. Thus no current candidate verifies the product row plus all requested price, cost, and supplier projections from one indexed edit. Keep PARTIAL/NOT_RUN.",
+  "scope_note": "This is distinct from PRD-002.normal form success, calculation/conversion values, and sync receiver/ACK behavior. No tests were run."
+}
