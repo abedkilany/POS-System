@@ -6,6 +6,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/inventory/manufacturing_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/manufacturing.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -103,6 +104,89 @@ void main() {
     expect(saved.components, hasLength(1));
     expect(saved.components.single.productId, 'w13-ui-raw-a');
     expect(saved.components.single.quantity, 2);
+  });
+
+  testWidgets(
+      'AUD-T01C-W13-MFG-015-N-01 deleting a saved recipe component persists the remaining BOM lines',
+      (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final store = await support.readyPhase5SqliteStore();
+    for (final product in <(String, String, String)>[
+      ('w13-delete-fg', 'W13-DELETE-FG', 'W13 Delete Finished'),
+      ('w13-delete-raw-a', 'W13-DELETE-RAW-A', 'W13 Delete Raw A'),
+      ('w13-delete-raw-b', 'W13-DELETE-RAW-B', 'W13 Delete Raw B'),
+    ]) {
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: product.$1,
+        code: product.$2,
+        name: product.$3,
+        stock: 0,
+        cost: 2,
+      ));
+    }
+    final bom = await store.inventory.createBillOfMaterials(
+      name: 'W13 persisted delete recipe',
+      outputProductId: 'w13-delete-fg',
+      outputQuantity: 1,
+      components: const <BillOfMaterialsLine>[
+        BillOfMaterialsLine(
+          productId: 'w13-delete-raw-a',
+          productName: 'W13 Delete Raw A',
+          quantity: 2,
+          unitCost: 2,
+        ),
+        BillOfMaterialsLine(
+          productId: 'w13-delete-raw-b',
+          productName: 'W13 Delete Raw B',
+          quantity: 5,
+          unitCost: 2,
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(_wrap(ManufacturingPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ManufacturingPage)));
+    final editButtons = find.byTooltip(tr.text('edit'));
+    expect(editButtons, findsOneWidget);
+    await tester.tap(editButtons);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final removeButtons = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byIcon(Icons.delete_outline),
+    );
+    expect(removeButtons, findsNWidgets(2));
+    await tester.tap(removeButtons.last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byIcon(Icons.delete_outline),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text(tr.text('save')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final saved = store.inventory.billsOfMaterials.singleWhere(
+      (item) => item.id == bom.id,
+    );
+    expect(saved.components, hasLength(1));
+    expect(saved.components.single.productId, 'w13-delete-raw-a');
+    expect(saved.components.single.quantity, 2);
+    final persistedLines = await SqliteMigrationManager.database!.customSelect(
+      'SELECT product_id, quantity FROM bill_of_materials_lines '
+      'WHERE bill_of_material_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[Variable<String>(bom.id)],
+    ).get();
+    expect(persistedLines, hasLength(1));
+    expect(persistedLines.single.read<String>('product_id'), 'w13-delete-raw-a');
+    expect(persistedLines.single.read<double>('quantity'), 2);
   });
 
   // AUD-T01C-W13-MFG-014-PERMISSIONS

@@ -47243,6 +47243,36 @@
       "line": 82,
       "end_line": 145,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "76097266840041c6b83b339d601c63f75fcc78a6",
+      "requirement_id": "SEC-013.normal",
+      "witness_ref": "aff76577b7d6232278c214023c0329d318939e1e",
+      "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_login_gate_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-013-N-02 LoginGate registration provisions a durable owner without session",
+      "reason": "Drives the LoginGate registration UI through a mocked successful API response, asserts the normalized request, resulting store/branch identity and local-only mode, confirms the session remains inactive, then logs in and independently reads the durable SQLite owner and password hash. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 21,
+      "end_line": 150,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "ff9c45b63b9891151b3a0e02529e8e3f110b82b3",
+      "requirement_id": "MFG-015.normal",
+      "witness_ref": "ae67ed6cbe8f8e627a29edf95b91aa4b5f8b6056",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "selector": "AUD-T01C-W13-MFG-015-N-01 deleting a saved recipe component persists the remaining BOM lines",
+      "reason": "Seeds a saved two-component BOM, removes a persisted component through the edit UI, saves, then checks both the owning BOM projection and an independent SQLite query for exactly the remaining product ID and quantity. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 109,
+      "end_line": 190,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80892,6 +80922,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 82,
         "end_line": 145,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-013.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the LoginGate registration UI through a mocked successful API response, asserts the normalized request, resulting store/branch identity and local-only mode, confirms the session remains inactive, then logs in and independently reads the durable SQLite owner and password hash. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "76097266840041c6b83b339d601c63f75fcc78a6",
+        "requirement_id": "SEC-013.normal",
+        "witness_ref": "aff76577b7d6232278c214023c0329d318939e1e",
+        "test_path": "test/runtime_audit_t01c_m02_w1_online_registration_login_gate_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-013-N-02 LoginGate registration provisions a durable owner without session",
+        "reason": "Drives the LoginGate registration UI through a mocked successful API response, asserts the normalized request, resulting store/branch identity and local-only mode, confirms the session remains inactive, then logs in and independently reads the durable SQLite owner and password hash. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 21,
+        "end_line": 150,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-015.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds a saved two-component BOM, removes a persisted component through the edit UI, saves, then checks both the owning BOM projection and an independent SQLite query for exactly the remaining product ID and quantity. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "ff9c45b63b9891151b3a0e02529e8e3f110b82b3",
+        "requirement_id": "MFG-015.normal",
+        "witness_ref": "ae67ed6cbe8f8e627a29edf95b91aa4b5f8b6056",
+        "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+        "selector": "AUD-T01C-W13-MFG-015-N-01 deleting a saved recipe component persists the remaining BOM lines",
+        "reason": "Seeds a saved two-component BOM, removes a persisted component through the edit UI, saves, then checks both the owning BOM projection and an independent SQLite query for exactly the remaining product ID and quantity. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 109,
+        "end_line": 190,
         "execution": "NOT_RUN"
       }
     }
