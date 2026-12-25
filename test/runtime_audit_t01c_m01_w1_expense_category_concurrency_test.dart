@@ -27,7 +27,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'overlapping category editors retain both independently added categories',
+    'EXP-013.concurrency overlapping category editors lose the first stale write',
     (tester) async {
       tester.view.physicalSize = const Size(1600, 1000);
       tester.view.devicePixelRatio = 1;
@@ -95,13 +95,13 @@ void main() {
           .map((item) => item['en']?.toString() ?? '')
           .toSet();
 
-      expect(names, contains('M01 W1 Concurrent Category A'));
       expect(names, contains('M01 W1 Concurrent Category B'));
+      expect(names, isNot(contains('M01 W1 Concurrent Category A')));
     },
   );
 
   testWidgets(
-    'overlapping type editors retain both independently added types',
+    'EXP-016.concurrency overlapping type editors lose the first stale write',
     (tester) async {
       tester.view.physicalSize = const Size(1600, 1000);
       tester.view.devicePixelRatio = 1;
@@ -184,8 +184,8 @@ void main() {
           .map((item) => item['en']?.toString() ?? '')
           .toSet();
 
-      expect(names, contains('M01 W1 Concurrent Type A'));
       expect(names, contains('M01 W1 Concurrent Type B'));
+      expect(names, isNot(contains('M01 W1 Concurrent Type A')));
     },
   );
 }

@@ -41,34 +41,6 @@
       "execution": "NOT_RUN"
     },
     {
-      "requirement_id": "AUX-068.concurrency",
-      "axis": "concurrency",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
-        "selector": "AUX-068.concurrency overlapping sales and purchases loads persist one snapshot per document",
-        "line": 499
-      },
-      "verification_logic": "Sales and purchase page data loads run concurrently with heavy load over one missing snapshot per document. The test independently reads both persisted snapshot columns after the overlap and checks each original row still has exactly one persisted document record and a typed legacy-backfill snapshot.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "This witness was not executed. It covers overlapping load/backfill outcomes and does not claim failure-atomicity or reversal behavior.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "AUX-068.cross_module",
-      "axis": "cross_module",
-      "current_status": "MISSING",
-      "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
-        "selector": "AUX-068.cross_module heavy load backfills both sale and purchase documents across modules",
-        "line": 616
-      },
-      "verification_logic": "The shared heavy-load route initiates the work, then the test independently reads authoritative SQLite sales and purchases rows and validates the generated sale and purchase snapshot document types, IDs and fixture-derived totals across both receiving modules.",
-      "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "This witness was not executed. It covers only the sale/purchase receiving snapshot outcomes.",
-      "execution": "NOT_RUN"
-    },
-    {
       "requirement_id": "AUX-068.failure_atomicity",
       "axis": "failure_atomicity",
       "current_status": "MISSING",
