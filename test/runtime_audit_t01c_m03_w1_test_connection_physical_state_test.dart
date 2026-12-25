@@ -71,4 +71,54 @@ void main() {
     expect(durableState['lastSyncTransport'], 'lan');
     expect(durableState['lastSeenAt'], isA<String>());
   });
+
+  test('repeated LAN test connection keeps one durable device-state row',
+      () async {
+    final fixture = await M03Fixture.open(
+      role: DeviceRole.client,
+      syncMode: SyncMode.lanOnly,
+    );
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    var requestCount = 0;
+    server.listen((request) async {
+      requestCount += 1;
+      request.response.statusCode = HttpStatus.ok;
+      request.response.write('healthy');
+      await request.response.close();
+    });
+
+    final engine = UnifiedSyncFactory.lanEngine(
+      fixture.store,
+      settings: LanSyncSettings(
+        host: '127.0.0.1',
+        port: server.port,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'm03-replay-token',
+      ),
+    );
+    final first = await engine.testConnection();
+    final firstSeenAt = SyncDeviceStateStore.load(
+      fixture.store.runtime.identity,
+    ).lastSeenAt;
+    final replay = await engine.testConnection();
+
+    expect(first.ok, isTrue);
+    expect(replay.ok, isTrue);
+    expect(requestCount, 2);
+    final rows = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('host_authoritative_sync_device_state_v1'),
+      ],
+    ).get();
+    expect(rows, hasLength(1));
+    final state = SyncDeviceStateStore.load(fixture.store.runtime.identity);
+    expect(state.lastSyncTransport, 'lan');
+    expect(state.lastSeenAt, isNotNull);
+    expect(state.lastSeenAt!.isBefore(firstSeenAt!), isFalse);
+  });
 }

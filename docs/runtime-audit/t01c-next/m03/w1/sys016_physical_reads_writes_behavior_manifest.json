@@ -2,7 +2,7 @@
   "bundle_id": "M03-W1-SYS-016-physical-reads-writes-behavior-01",
   "worker": "M03-W1",
   "scope": "Behavioral candidate for the LAN Test Connection operation: observe the actual health request and independently read its persisted per-device sync state from SQLite.",
-  "bundle_size": 1,
+  "bundle_size": 2,
   "execution": "NOT_RUN",
   "requirements": [
     {
@@ -18,6 +18,20 @@
       "verification_logic": "A loopback HTTP host captures the GET /health request and the client's device ID/token headers, then replies 200. The test invokes the LAN unified engine's Test Connection operation, checks success and the received request, reads the client SyncDeviceState, and queries the SQLite settings row independently to confirm the durable LAN transport and last-seen fields.",
       "execution": "NOT_RUN",
       "worker_review_note": "Candidate only. The settings UI delegates to the same unified engine testConnection call; the central status remains unchanged pending independent review."
+    },
+    {
+      "requirement_id": "SYS-016.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w1_test_connection_physical_state_test.dart",
+        "selector": "repeated LAN test connection keeps one durable device-state row",
+        "line": 72
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_operations.dart#L218-L245; lib/core/sync_unified/lan_sync_transport_adapter.dart#L112-L124; lib/core/sync_unified/sync_device_state.dart#L328-L360",
+      "verification_logic": "Invokes the same LAN Test Connection operation twice against one local health endpoint, confirms two requests both succeed, then independently reads the SQLite settings row and verifies the per-device state remains one row with the LAN transport marker and a non-regressing last-seen timestamp.",
+      "execution": "NOT_RUN",
+      "worker_review_note": "Candidate only. This demonstrates safe repeat of the read-only connection check and bounded durable state cardinality; the central status remains unchanged pending independent review."
     }
   ]
 }
