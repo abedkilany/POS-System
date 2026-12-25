@@ -41,15 +41,36 @@ void main() {
       engine.createPairingCode(ttlMinutes: 5),
       engine.createPairingCode(ttlMinutes: 5),
     ]);
+    expect(results, hasLength(2));
+    for (final result in results) {
+      if (result.ok) {
+        expect(result.code, isNotEmpty);
+        expect(result.expiresAt, isNotNull);
+        expect(result.expiresAt!.isAfter(DateTime.now()), isTrue);
+        expect(result.contract?.code, result.code);
+      } else {
+        expect(result.message, isNotEmpty);
+        expect(result.error, isNotNull);
+      }
+    }
     final successfulCodes = results
         .where((result) => result.ok)
         .map((result) => result.code)
         .toList();
 
     expect(successfulCodes, isNotEmpty);
+    expect(
+      successfulCodes.length,
+      results.where((result) => result.ok).length,
+    );
     expect(successfulCodes.toSet(), hasLength(successfulCodes.length));
-    expect(successfulCodes, contains(LanSyncSettings.load().secret));
-    expect(LanSyncSettings.load().setupComplete, isTrue);
-    expect(LanSyncSettings.load().isHost, isTrue);
+    final saved = LanSyncSettings.load();
+    expect(successfulCodes, contains(saved.secret));
+    expect(
+      results.where((result) => result.ok).map((result) => result.expiresAt),
+      contains(saved.pairingCodeExpiresAt),
+    );
+    expect(saved.setupComplete, isTrue);
+    expect(saved.isHost, isTrue);
   });
 }
