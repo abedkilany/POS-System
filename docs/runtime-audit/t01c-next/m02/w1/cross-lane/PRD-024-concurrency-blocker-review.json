@@ -1,16 +1,17 @@
 {
-  "reviewer_lane": "M02-W1 independent review",
+  "reviewer_lane": "M02-W1 independent source review",
   "candidate_lane": "M02-W2",
   "requirement": "PRD-024.concurrency",
+  "candidate_commit": "806555e2a0eb3b7e0d32ec7e1a1c8561d326e13a",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/features/products/products_page_methods_02.dart:567-585",
     "lib/features/products/products_page_methods_02.dart:606-679",
-    "lib/core/services/local_database_service_impl_03.dart:79-119",
-    "test/runtime_audit_w10_pricing_test.dart:1107-1140"
+    "lib/core/services/local_database_service_impl_03.dart:108-119",
+    "test/runtime_audit_t01c_m02_w2_quick_product_concurrency_test.dart"
   ],
-  "source_observation": "After a product form returns, _openProductForm awaits _addProductToQuickProducts. That helper synchronously reads and decodes the shared sale_quick_product_pages_v1 value, scans for an existing product/empty slot, mutates its local pages copy, then awaits one setString write. No in-flight reservation or merge is visible in this caller path. The existing W10 witness drives one add through one product form and reads the saved slot; it does not overlap two calls.",
-  "technical_blocker": "The shared JSON preference is updated through a read-modify-write sequence. If two reachable invocations overlap before either setString completes, both can derive a slot assignment from the same prior document and the later write can replace the earlier caller's change. However, the method is private and reached after a modal product form; the required user-reachable overlap and intended collision outcome are not established by the current single-call witness or owner contract.",
-  "next_evidence_needed": "Keep MISSING/NOT_RUN until the applicable overlap boundary is specified and a deterministic witness drives that real boundary, then assert both resulting product slots and persisted JSON. Do not infer a race from the single-call test or assert an unreachable direct private-method call."
+  "candidate_review": "The widget candidate opens two product forms under separate ProductsPage navigators, marks each product for the quick grid, submits both forms, and directly observes both product IDs in the durable quick-grid setting and its compatibility mirror. The source path awaits product persistence before calling the quick-grid read/modify/write helper. The helper snapshots the current JSON, mutates a local copy, and awaits a scalar persistence call, with no shared reservation or merge in this caller.",
+  "technical_limit": "There is no barrier or read/write instrumentation proving that both quick-grid helpers read the same preimage before either persists. The UI taps can be serialized by product writes or scheduling; a passing final state may therefore reflect sequential updates. The candidate is unrun and does not assert that the two read/modify/write calls overlapped.",
+  "recommendation": "Retain MISSING / NOT_RUN. The UI route and final durable assertions are useful, but without a controlled interleaving this does not witness the indexed lost-update boundary or a deterministic concurrency outcome."
 }
