@@ -1,0 +1,18 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "BAR-004.concurrency",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_methods_03.dart:85-105",
+    "lib/features/products/products_page_components_04.dart:15-32",
+    "lib/features/purchases/purchases_page_dialog_actions_01.dart:195-217",
+    "test/runtime_audit_security_barcode_test.dart:434-455",
+    "test/runtime_audit_t01c_m02_w1_purchase_barcode_cross_module_test.dart:1-100"
+  ],
+  "source_observation": "The product editor and purchase quick-product generator derive their used set from persisted catalog product barcodes, while the sale-unit generator derives its set from the captured existing-barcode set plus its own local sale-unit draft. These routes generate values independently and expose no shared reservation or cross-draft coordination in the inspected code.",
+  "existing_witness_limit": "The older barcode test inspects source text for used-value loops. The purchase widget candidate checks one quick-product route and repeated draft replacement, not overlapping product/unit/purchase generation or reservation across routes.",
+  "review_disposition": "Keep MISSING/NOT_RUN. Source shows separate route-local used sets, but does not demonstrate an actual collision. A behavioral witness must overlap distinct generation routes and inspect the resulting persisted/catalog and draft values before this concurrency axis can be assessed.",
+  "scope": "Independent source/test review only; no test or application code changed."
+}
