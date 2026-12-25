@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "reviewed_blocker_head": "99550aa23019aa19d0c3144873c665fd594a4930",
+  "requirement": "PRD-002.normal",
+  "candidate_status": "CANDIDATE_FOR_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w10_barcode_test.dart:188-225",
+    "test/runtime_audit_w10_pricing_test.dart:406-449",
+    "lib/features/products/products_page_methods_01.dart:239-252",
+    "lib/features/products/products_page_methods_02.dart:567-604"
+  ],
+  "review": "The blocker note's claim that current witnesses only call catalog.addOrUpdateProduct directly or inspect source is not accurate across the repository. The W10 barcode test pumps ProductsPage, taps the Add Product control, fills the real product dialog, saves, observes the created product, reads its barcode from SQLite, and reopens AppStore to check persistence. The W10 pricing test also pumps ProductsPage, uses Add Product and Save, then observes the saved product plus supplier-price data and exact SQLite rows. Both routes reach _openProductForm through the public Add Product control.",
+  "scope_limit": "The cited witnesses are NOT_RUN and exercise the product dialog with focused barcode or supplier-price scenarios. The base product successful creation path and durable row are observed; they do not cover every optional dialog field or permission-denied state (separate axes).",
+  "recommendation": "The specific missing-UI-witness rationale should be corrected. These are scoped behavioral candidates for PRD-002.normal; retain NOT_RUN and let the architect independently assess whether the focused saved fields satisfy the normal operation oracle."
+}
