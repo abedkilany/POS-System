@@ -602,3 +602,6 @@ W2 documented `SET-014.failure_atomicity`: the rejected profile save does not in
 
 
 W2 documented `SET-015.failure_atomicity`: the saved candidate checks cached/durable profile divergence but not sync/outbox or accounting-policy postimages. The owner configures the accounting cash policy before profile persistence and schedules sync writes separately, so the failure postimage is incomplete; row remains MISSING/NOT_RUN. Latest local W2 head: `dc97e417eae16ddc2c249f0831860a48d5861aef`; counts unchanged.
+
+
+W2 documented `BAR-002.retry_idempotency`: barcode printing calls `Printing.layoutPdf` without a stable job ID or dedupe token, and the owner discards the platform result, so printer-side cardinality/replay behavior cannot be certified. It remains MISSING/NOT_RUN. Latest local W2 head: `72ebfbb656b8f5f39c756dd06964d976190830b9`; counts unchanged.
