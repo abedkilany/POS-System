@@ -35,6 +35,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
       "selector": "AUD-T01C-M02-W3-PRD-005-N-01 category rename persists and updates linked product",
       "reason": "Creates a category and linked product, renames the category through the catalog owner, then checks localized category fields and the propagated product category in memory and independent SQLite rows. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-008.normal",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-008-N-01 brand rename persists and updates linked product",
+      "reason": "Creates a brand and linked product, renames the brand through the catalog owner, then checks localized brand values and the propagated product brand in memory and independent SQLite rows. Candidate execution remains NOT_RUN."
     }
   ]
 }
