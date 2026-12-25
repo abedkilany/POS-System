@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W3",
+  "requirement": "MFG-006.failure_atomicity",
+  "current_status": "BLOCKED",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_manufacturing_order_lifecycle.dart:61-86",
+    "test/runtime_audit_w13_manufacturing_test.dart:1023-1092"
+  ],
+  "review_finding": "A deterministic persistence-failure seam exists: a TEMP trigger aborts the typed manufacturing_orders insert for the edited order. The existing witness then observes the live order and in-memory sync payload at the attempted quantity while SQLite retains the old quantity and durable update-event count remains unchanged.",
+  "contract_disposition": "The witness confirms the implementation's cache/outbox-before-write split, so it cannot establish the required failure-atomic behavior. BLOCKED remains appropriate until implementation support or an owner-approved recovery contract defines the expected rollback/recovery outcome.",
+  "scope": "Independent source/evidence review only; no W13 test or application code was changed."
+}
