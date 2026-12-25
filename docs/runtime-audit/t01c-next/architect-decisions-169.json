@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-057.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "a15619eea87d892e4a4d7f5f1050f007a4f31c2f",
+      "witness_revision": "a15619eea87d892e4a4d7f5f1050f007a4f31c2f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+      "line": 10,
+      "end_line": 51,
+      "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+      "reason": "Stores malformed LAN settings, mounts the actual HostConnectionIndicator for a local-only client, and drives its connection menu. It asserts the client role and the exact disabled LAN state while independently confirming the malformed setting remains unchanged. The local-only fixture keeps the invalid-boundary outcome scoped to indicator parsing/display; execution remains NOT_RUN."
+    }
+  ]
+}

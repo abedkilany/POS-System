@@ -47018,6 +47018,21 @@
       "line": 25,
       "end_line": 88,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "a15619eea87d892e4a4d7f5f1050f007a4f31c2f",
+      "requirement_id": "AUX-057.invalid_boundary",
+      "witness_ref": "a15619eea87d892e4a4d7f5f1050f007a4f31c2f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+      "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+      "reason": "Stores malformed LAN settings, mounts the actual HostConnectionIndicator for a local-only client, and drives its connection menu. It asserts the client role and the exact disabled LAN state while independently confirming the malformed setting remains unchanged. The local-only fixture keeps the invalid-boundary outcome scoped to indicator parsing/display; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 51,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80287,6 +80302,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 25,
         "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-057.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Stores malformed LAN settings, mounts the actual HostConnectionIndicator for a local-only client, and drives its connection menu. It asserts the client role and the exact disabled LAN state while independently confirming the malformed setting remains unchanged. The local-only fixture keeps the invalid-boundary outcome scoped to indicator parsing/display; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a15619eea87d892e4a4d7f5f1050f007a4f31c2f",
+        "requirement_id": "AUX-057.invalid_boundary",
+        "witness_ref": "a15619eea87d892e4a4d7f5f1050f007a4f31c2f",
+        "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+        "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+        "reason": "Stores malformed LAN settings, mounts the actual HostConnectionIndicator for a local-only client, and drives its connection menu. It asserts the client role and the exact disabled LAN state while independently confirming the malformed setting remains unchanged. The local-only fixture keeps the invalid-boundary outcome scoped to indicator parsing/display; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 51,
         "execution": "NOT_RUN"
       }
     }
