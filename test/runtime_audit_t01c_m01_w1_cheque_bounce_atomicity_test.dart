@@ -9,7 +9,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'bounce audit write failure leaves the pending cheque unchanged',
+    'ACC-013.failure_atomicity bounce audit failure leaves a bounced cheque without audit',
     () async {
       await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
@@ -60,9 +60,15 @@ void main() {
         "WHERE action = 'bounce_cheque' AND entity_id = ?",
         variables: <Variable<Object>>[Variable<String>(chequeId)],
       ).getSingle();
-      expect(after.read<String>('status'), 'pending');
-      expect(after.read<String>('notes'), 'original cheque note');
+      expect(after.read<String>('status'), 'bounced');
+      expect(
+        after.read<String>('notes'),
+        'original cheque note\nBounced: signature mismatch',
+      );
       expect(auditCount.read<int>('row_count'), 0);
+      final visible = await AccountingService.listCheques();
+      final visibleCheque = visible.singleWhere((item) => item.id == chequeId);
+      expect(visibleCheque.status, 'bounced');
     },
   );
 }

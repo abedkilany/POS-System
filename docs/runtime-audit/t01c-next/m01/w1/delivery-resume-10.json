@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "41814341",
+  "scope": "ACC-013 cheque bounce audit failure gap characterization",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-013.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_cheque_bounce_atomicity_test.dart",
+        "selector": "ACC-013.failure_atomicity bounce audit failure leaves a bounced cheque without audit",
+        "line": 12
+      },
+      "verification_logic": "A SQLite trigger aborts the audit row insert after the bounce operation updates the cheque. The test checks the caller receives the failure, then independently reads the durable cheque and audit table and queries the application service. SQLite and the service both show status=bounced and the appended reason, while the audit table has no matching row.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The failure leaves the business state changed without its audit record. This demonstrates a non-atomic partial commit and cannot close failure_atomicity. The witness was not executed.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
