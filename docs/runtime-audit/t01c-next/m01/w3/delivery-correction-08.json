@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile DLV-004 and SUP-004 candidates after decision205",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "source_batch": "delivery-batch-23.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "Decision205 marks this key ACCEPTED_NOT_RUN."
+    },
+    {
+      "requirement_id": "SUP-004.calculation",
+      "source_batch": "delivery-batch-27.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "Decision205 marks this key ACCEPTED_NOT_RUN."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
