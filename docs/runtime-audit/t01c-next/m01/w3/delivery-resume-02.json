@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+  "scope": "M01-W3 review of the existing duplicate purchase UI witness",
+  "bundle_summary": {
+    "keys": 4,
+    "review_candidates": 3,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-019.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "duplicate purchase creates a separate editable draft",
+        "line": 419
+      },
+      "source_reference": "lib/features/purchases/purchases_page.dart:793-811; lib/features/purchases/purchases_page_methods_01.dart:602-610; lib/features/purchases/purchases_page_dialog_actions_02.dart:480-510; test/runtime_audit_w02_purchase_gap_cases_test.dart:88-98",
+      "verification_logic": "The widget test creates a source draft, opens its purchase row, selects the indexed Duplicate action, and saves the duplicate through the purchase dialog. It asserts two purchases exist, the duplicate has a distinct ID and purchase number, and it retains the source supplier, warehouse and product while staying editable as a draft.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness is NOT_RUN. The candidate covers duplicating a saved draft and does not claim behavior for every source purchase lifecycle state.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-019.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "duplicate purchase creates a separate editable draft",
+        "line": 419
+      },
+      "source_reference": "lib/features/purchases/purchases_page.dart:793-811; lib/features/purchases/purchases_page_methods_01.dart:602-610; lib/features/purchases/purchases_page_dialog_actions_02.dart:480-510",
+      "verification_logic": "After the duplicate action returns, the test independently reads SQLite row counts: the purchases table contains two rows and the duplicate ID owns one purchase_items row. The independent stock query also remains zero, matching the unreceived draft state.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness is NOT_RUN. SQLite assertions establish persisted row cardinality but do not independently compare every persisted duplicate field.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-019.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "duplicate purchase creates a separate editable draft",
+        "line": 419
+      },
+      "source_reference": "lib/features/purchases/purchases_page.dart:793-811; lib/features/purchases/purchases_page_methods_01.dart:602-610; lib/features/purchases/purchases_page_dialog_actions_02.dart:480-510",
+      "verification_logic": "The test drives the purchase duplicate action and independently checks the receiving Inventory module's SQLite-backed stock query remains zero. Both source and duplicate are editable drafts and the duplicate is not received into inventory.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness is NOT_RUN and its cross-module assertion covers the expected no-stock effect for an unreceived draft only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-019.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "duplicate purchase creates a separate editable draft",
+        "line": 419
+      },
+      "source_reference": "test/runtime_audit_w02_purchase_gap_cases_test.dart:88-98,439-476",
+      "verification_logic": "The fixture uses two units at a unit cost of 6, but the duplicate assertion compares its subtotal to the source subtotal and does not assert the fixture-derived amount 12 or the copied unit cost directly.",
+      "proposed_status": "OPEN_NO_EXACT_WITNESS",
+      "blocker": "No independent expected amount or unit-cost assertion is present in the candidate witness. Keep calculation PARTIAL.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
