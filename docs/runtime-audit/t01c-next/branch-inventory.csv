@@ -73,3 +73,6 @@ audit/t01c/next/m02-w3,da0d2d48544031a00d26fbef2e08f2690a93f090,current-next,M02
 audit/t01c/next/m02/w1,7246307f4ef00621f70c762ce0ac8dc54ab7b8aa,current-next,M02-W1 continuation worker,remote verified; MFG-012 output boundary
 audit/t01c/next/m02-w2,e4706c7b03feb04227a6124dfb92fb1cacbcd4c4,current-next,M02-W2 continuation worker,remote verified; SEC-002 restart candidate
 audit/t01c/next/m02-w3,ea77ff98b9b48dbe49f96b246599c2a84df6da45,current-next,M02-W3 continuation worker,remote verified; PRD-014 permission candidate
+audit/t01c/next/m02/w1,b2f336bc80b29f66f660f8cb53c521478f7b61c8,current-next,M02-W1 continuation worker,remote verified; MFG-012 print boundary
+audit/t01c/next/m02-w2,d263df817ff9e84f99be071eaa8eafe53c74c409,current-next,M02-W2 continuation worker,remote verified; INV-016 sync candidate
+audit/t01c/next/m02-w3,c5430c5217ed47d60309fccf6989c1ed0f1d9d54,current-next,M02-W3 continuation worker,remote verified; INV-018 duplicate candidate not integrated

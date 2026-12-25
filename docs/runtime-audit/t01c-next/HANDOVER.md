@@ -358,3 +358,8 @@ Decisions 195–196 accepted PRD-008.invalid_boundary, PRD-014.invalid_boundary,
 ## M02 continuation — 2026-12-25 16:59 UTC
 
 Decision 197 accepted the injected inventory-count reversal failure boundary. M02 now has 416 accepted, 161 partial, 49 missing, and 18 blocked; all remain `NOT_RUN`. The test’s final audit insert is inside the SQLite transaction; after the injected abort, it checks cached and durable count state, stock, reversal movement, sync, and audit rows. W1 has continued with MFG-012 print-route and INV-031 UI reviews; W2 added SEC-002 restart and INV-016 rollback evidence; W3 added PRD-014 permission evidence. As of this entry the latest worker heads are recorded in the branch inventory.
+
+
+## M02 continuation — 2026-12-25 19:02 UTC
+
+Current ledger totals: M02 418 accepted, 159 partial, 49 missing, 18 blocked (226 open); repository 2,213 accepted and 1,215 open. W2 added local sync payload checks for count reversal; this remains partial pending a remote consumer/ack boundary. W1 documented MFG-012’s lack of deterministic print capture; selected-order PDF bytes do not prove the public static print action completed. W3’s latest branch includes a duplicate INV-018.invalid_boundary candidate; that axis was accepted in decision 181, so the duplicate was not cherry-picked. Latest remote heads verified: W1 `b2f336bc80b29f66f660f8cb53c521478f7b61c8`, W2 `d263df817ff9e84f99be071eaa8eafe53c74c409`, W3 `c5430c5217ed47d60309fccf6989c1ed0f1d9d54`.
