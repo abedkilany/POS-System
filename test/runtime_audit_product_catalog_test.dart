@@ -378,6 +378,23 @@ void main() {
         expect(persistedInitialPrice.read<String>('supplier_id'), 'supplier-a');
         expect(persistedInitialPrice.read<double>('cost'), 2);
         expect(persistedInitialPrice.read<int>('version'), 1);
+        final initialCreateEvent = await SqliteMigrationManager.database!
+            .customSelect(
+          '''SELECT operation, payload_json FROM sync_events
+             WHERE entity_type = 'supplier_product_price'
+               AND entity_id = ? ORDER BY sequence DESC LIMIT 1''',
+          variables: const <Variable<Object>>[
+            Variable<String>('supplier-price-a'),
+          ],
+        ).getSingle();
+        expect(initialCreateEvent.read<String>('operation'), 'create');
+        final initialPayload =
+            jsonDecode(initialCreateEvent.read<String>('payload_json'))
+                as Map<String, dynamic>;
+        expect(initialPayload['id'], 'supplier-price-a');
+        expect(initialPayload['productId'], product.id);
+        expect(initialPayload['supplierId'], 'supplier-a');
+        expect((initialPayload['cost'] as num).toDouble(), 2);
 
         await store.commerce.addOrUpdateSupplierProductPrice(
           preferred.copyWith(

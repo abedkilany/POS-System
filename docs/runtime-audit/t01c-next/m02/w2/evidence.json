@@ -563,6 +563,12 @@
       "test_path": "test/runtime_audit_product_catalog_test.dart",
       "selector": "supplier product price rejects missing references and negative costs",
       "reason": "The candidate brackets both rejected public-owner calls with direct sync_events/pending_sync_changes counts and queries the exact typed table for rejected IDs. It asserts validation occurs without row or outbox side effects; status remains PARTIAL/NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "PRD-020.normal",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "Successful supplier-price save persists exact typed row and initial cost",
+      "reason": "The public save's typed row and durable create event are independently read; the event operation and exact price/product/supplier/cost payload are asserted. No remote delivery or accounting effect is claimed; status remains PARTIAL/NOT_RUN."
     }
   ]
 }
