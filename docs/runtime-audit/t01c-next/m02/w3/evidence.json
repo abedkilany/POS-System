@@ -95,6 +95,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
       "selector": "AUD-T01C-M02-W3-SEC-007-N-01 authorized role create persists role and sync change",
       "reason": "Creates a role, then creates an authorized user assigned to that role and independently reloads both rows from SQLite. It verifies the saved role reference and resolves the role's inventory-view permission for the reloaded user through PermissionService. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-008.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-008-X-01 edited role permissions reach assigned user",
+      "reason": "Creates an authorized role and assigned user, edits the role's permissions, then independently reloads the role and user from SQLite. PermissionService resolves the updated inventory permission and rejects the removed sales permission for that user. Candidate execution remains NOT_RUN."
     }
   ]
 }

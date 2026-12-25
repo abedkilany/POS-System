@@ -115,4 +115,74 @@ void main() {
       expect(syncCount.read<int>('n'), 0);
     },
   );
+
+  test(
+    'AUD-T01C-M02-W3-SEC-008-X-01 edited role permissions reach assigned user',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      const role = UserRole(
+        id: 'm02-w3-role-edit-cross-module',
+        name: 'M02 Cross Module Role',
+        permissions: <String>{AppPermission.salesView},
+      );
+      await store.security.addOrUpdateRole(role);
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.usersManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      const staff = AppUser(
+        id: 'm02-w3-role-edit-linked-user',
+        fullName: 'M02 Role Edit Linked User',
+        username: 'm02-w3-role-edit-linked',
+        passwordHash: '',
+        roleId: 'm02-w3-role-edit-cross-module',
+      );
+      await store.security.addOrUpdateUser(staff, password: 'StaffPass123');
+
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateRole(
+        role.copyWith(permissions: <String>{AppPermission.inventoryView}),
+      );
+
+      final db = SqliteMigrationManager.database!;
+      final durableRoles = await BusinessSqliteStore.readRoles(db);
+      final durableRole = durableRoles.singleWhere((item) => item.id == role.id);
+      final durableUsers = await BusinessSqliteStore.readUsers(db);
+      final linkedUser = durableUsers.singleWhere((user) => user.id == staff.id);
+      expect(linkedUser.roleId, role.id);
+      expect(
+        const PermissionService().hasPermission(
+          user: linkedUser,
+          roles: durableRoles,
+          permission: AppPermission.inventoryView,
+        ),
+        isTrue,
+      );
+      expect(
+        const PermissionService().hasPermission(
+          user: linkedUser,
+          roles: durableRoles,
+          permission: AppPermission.salesView,
+        ),
+        isFalse,
+      );
+      expect(durableRole.permissions, <String>{AppPermission.inventoryView});
+    },
+  );
 }
