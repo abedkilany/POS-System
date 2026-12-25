@@ -46223,6 +46223,21 @@
       "line": 133,
       "end_line": 166,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "8206a506e0b3c56441becfdeac6d87a0ab3af284",
+      "requirement_id": "SYS-012.permissions",
+      "witness_ref": "8206a506e0b3c56441becfdeac6d87a0ab3af284",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_delete_permission_test.dart",
+      "selector": "M03 database-view actor cannot invoke selected-row deletion",
+      "reason": "Drives the real DatabasePage with a database.view-only actor, selects an actual fixture row, and inspects the exact deleteSelected menu item as disabled. It confirms the destructive confirmation dialog is absent and independently reads the same SQLite settings row to verify both records remain unchanged. Source review confirms the menu item and handler both require database management. This covers the selected-row deletion permission boundary only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 104,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78580,6 +78595,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 133,
         "end_line": 166,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-012.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the real DatabasePage with a database.view-only actor, selects an actual fixture row, and inspects the exact deleteSelected menu item as disabled. It confirms the destructive confirmation dialog is absent and independently reads the same SQLite settings row to verify both records remain unchanged. Source review confirms the menu item and handler both require database management. This covers the selected-row deletion permission boundary only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "8206a506e0b3c56441becfdeac6d87a0ab3af284",
+        "requirement_id": "SYS-012.permissions",
+        "witness_ref": "8206a506e0b3c56441becfdeac6d87a0ab3af284",
+        "test_path": "test/runtime_audit_t01c_m03_w2_database_delete_permission_test.dart",
+        "selector": "M03 database-view actor cannot invoke selected-row deletion",
+        "reason": "Drives the real DatabasePage with a database.view-only actor, selects an actual fixture row, and inspects the exact deleteSelected menu item as disabled. It confirms the destructive confirmation dialog is absent and independently reads the same SQLite settings row to verify both records remain unchanged. Source review confirms the menu item and handler both require database management. This covers the selected-row deletion permission boundary only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 104,
         "execution": "NOT_RUN"
       }
     }
