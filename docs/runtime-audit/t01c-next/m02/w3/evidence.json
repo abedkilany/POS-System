@@ -1643,6 +1643,18 @@
         "test/runtime_audit_w14_store_currency_test.dart:361-432",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-146.md"
       ]
+    },
+    {
+      "requirement_id": "SET-012.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the candidate repeats the same print-profile update twice and observes two durable store_profile update events, each carrying the exact same sales-invoice print settings. The final scalar row matches the requested profile, but the public owner accepts only a profile value and records a fresh sync event on each call; it exposes no retry/request identity or dedupe contract. This is duplicate-effect evidence, not idempotent replay proof. Retain MISSING / NOT_RUN pending a defined replay identity and outcome contract.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+        "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:14-100",
+        "docs/runtime-audit/t01c-next/M02-remaining.csv:SET-012.retry_idempotency"
+      ]
     }
   ],
   "candidates": [
