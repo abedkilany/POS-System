@@ -347,6 +347,12 @@
       "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
       "selector": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
       "reason": "Starts a valid unposted manufacturing order, then deletes that open order through the supported owner path. It verifies the durable tombstone retains original status and quantity, no stock movement was created, and outbound history retains both create and delete events for the same order. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-018.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w3_transfer_same_warehouse_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-018-I-01 same-warehouse transfer is rejected without durable effects",
+      "reason": "Attempts a real transfer order with identical source and destination warehouse IDs, checks the validation error, and independently verifies order count, transfer movement count and recent transfer orders are unchanged. Candidate execution remains NOT_RUN."
     }
   ]
 }
