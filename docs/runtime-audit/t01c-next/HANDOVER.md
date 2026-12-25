@@ -433,3 +433,10 @@ Decision 206 accepted `INV-020.failure_atomicity` for the tested late transfer-o
 ## M02 continuation — 2026-12-25 17:36 UTC
 
 Decision 207 accepted `AUX-064.invalid_boundary` only for rejecting the source-defined GL/valuation mismatch and persisting the blocked marker without a new journal entry. `AUX-064.sync` remains blocked. Repository totals: 3,428 mandatory pairs, 2,223 accepted, 1,205 open; M02: 428 accepted, 149 partial, 49 missing, 18 blocked. All execution remains `NOT_RUN`. Latest verified worker heads: W1 `26efc1b495bcb72504fb721c539643a4bf6da4e4`, W2 `7148c228e6e691be5e7f0588c8b8f71fa723a098`, W3 `bb9aa89b4ef426967c623412df370776180302ae`. W2's PRD-020 failure candidate remains partial; worker follow-ups continue.
+
+
+## M02 continuation — 2026-12-25 17:39 UTC
+
+W3 independently reviewed W2 `INV-005.cross_module`: original reversal and v2 replacement journals are observed, but per-account debit/credit orientation is not asserted, so the row remains PARTIAL/NOT_RUN. W3 added `INV-009.calculation`, checking the persisted batch balance, movement quantity/unit cost, and balanced journal totals for a +2 adjustment at unit cost 4; it remains PARTIAL/NOT_RUN pending independent review. W1's `INV-012.failure_atomicity` candidate records a cached session after failed insert with no durable session/lines and remains PARTIAL/NOT_RUN. W2's `PRD-020.failure_atomicity` candidate records cache ahead of durable supplier price after injected failure and remains PARTIAL/NOT_RUN. M02 counts stay 428 accepted, 149 partial, 49 missing, 18 blocked; repository totals 2,223 accepted / 1,205 open.
+
+Latest worker heads observed: W1 `349623bc568f55a124b4360b74cff3c172d49dda`, W2 `7148c228e6e691be5e7f0588c8b8f71fa723a098`, W3 `339b9b6602c5fe75515b50b374fc9b1116aeadbc`. All changes remain test/audit only, with execution `NOT_RUN`. Requested worker config is gpt-6-luna/high; no independent runtime receipt is available.
