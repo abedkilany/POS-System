@@ -390,5 +390,19 @@
     "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
     "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
     "reason": "The same owner-path witness exercises the authorized Direct save and trace path, then removes supplier-management permission and asserts the add-supplier FilledButton has no action, save-call count stays unchanged, and no clipboard artifact is produced. The production SuppliersPage gates the add action on canManageSuppliers; this checks the denied outcome against that exact gate. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-017.permissions",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "restricted purchase actor cannot open draft line controls",
+    "reason": "The test logs in a purchasesView-only actor and asserts canManagePurchases is false. The owner PurchasesPage's new-purchase control is disabled for that actor, no draft line delete control is mounted, and no purchase is created. Source gates the dialog entry on canManagePurchases, so the actor cannot reach the exact draft-line removal action; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "PUR-017.cross_module",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+    "selector": "purchase dialog adds edits and removes draft lines",
+    "reason": "After removing the first and then last unsaved purchase lines, the witness independently queries SQLite-backed inventory for both fixture products and asserts each stock quantity remains zero. It also confirms no purchase row was created during removal. This checks the inventory boundary of the purchase draft-line action; execution remains NOT_RUN."
   }
 ]

@@ -398,6 +398,11 @@ void main() {
       findsOneWidget,
     );
     expect(await _rowCount('purchases', '1 = 1', const []), 0);
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await store.inventory.totalStockFromSqlite('audit-w02-other-product'),
+      0,
+    );
     // AUD-T01C-W02-100.
     await tester.tap(find.byIcon(Icons.delete_outline).last);
     await tester.pumpAndSettle();
@@ -407,6 +412,11 @@ void main() {
         '${tr.text('total')}: ${formatUsdReferenceAmount(0, store.runtime.profile)}',
       ),
       findsOneWidget,
+    );
+    expect(await store.inventory.totalStockFromSqlite(_productId), 0);
+    expect(
+      await store.inventory.totalStockFromSqlite('audit-w02-other-product'),
+      0,
     );
 
     await addLine('2', '6');
@@ -2949,5 +2959,56 @@ void main() {
     expect(refundRows.read<int>('row_count'), 0);
     expect(refundJournals.read<int>('row_count'), 0);
     expect(persisted!.isCancelled, isTrue);
+  });
+
+  testWidgets(
+      'restricted purchase actor cannot open draft line controls',
+      (tester) async {
+    final store = await _readyStore();
+    await store.security.addOrUpdateRole(
+      const UserRole(
+        id: 'audit-w02-line-read-only-role',
+        name: 'W02 line read only',
+        permissions: <String>{AppPermission.purchasesView},
+      ),
+    );
+    await store.security.addOrUpdateUser(
+      const AppUser(
+        id: 'audit-w02-line-reader',
+        fullName: 'W02 line reader',
+        username: 'audit_w02_line_reader',
+        passwordHash: '',
+        roleId: 'audit-w02-line-read-only-role',
+      ),
+      password: 'AuditW02LineRead123',
+    );
+    expect(
+      await store.security.login(
+        'audit_w02_line_reader',
+        'AuditW02LineRead123',
+      ),
+      isTrue,
+    );
+    expect(store.security.canManagePurchases, isFalse);
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: PurchasesPage(store: store),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
+    final newPurchase = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, tr.text('new_purchase')),
+    );
+    expect(newPurchase.onPressed, isNull);
+    expect(find.byIcon(Icons.delete_outline), findsNothing);
+    expect(store.commerce.purchases, isEmpty);
   });
 }
