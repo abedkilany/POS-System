@@ -550,7 +550,7 @@
       "requirement_id": "SET-004.failure_atomicity",
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "injected store-profile persistence failure leaves profile unchanged",
-      "reason": "After injected store_profile_v5 settings insert failure, the candidate compares settings and local_key_values rows to preimages, checks durable store_profile event count unchanged, and retains existing cache/in-memory no-change assertions. Partial failure postimage only; status remains PARTIAL/NOT_RUN."
+      "reason": "Candidate remains NOT_RUN. Its durable settings/local_key_values preimage and unchanged sync-event count are useful, but it expects unchanged runtime profile and no in-memory sync changes despite updateStoreProfile assigning _storeProfile and recording a sync change before _saveDirty. Source/test postimage conflict must be corrected or explained before this can be independently certified."
     },
     {
       "requirement_id": "SET-007.cross_module",

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-015.cross_module",
+      "manager": "M02",
+      "manager_head": "987a4a5d259e88fe3af262fb728f24925502364e",
+      "witness_revision": "58a15130e259e4b8793204ca0b3ed2ecf1d87f21",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "line": 206,
+      "end_line": 245,
+      "selector": "AUD-T01C-W15-008 AUD-T01C-W15-SET-002-X-01 profile setting changes AccountingService cash policy",
+      "reason": "W1 independently reviewed the local profile-to-AccountingService consumer path. The witness writes a durable StoreProfile policy, reads the persisted profile and sync event, reloads the AppStore, then verifies AccountingService's cash guard denies an outflow when disabled and allows the guard check when enabled. Accepts only this settings-to-accounting policy handoff; no SettingsPage gesture or posted cash transaction is claimed. Execution remains NOT_RUN."
+    }
+  ]
+}

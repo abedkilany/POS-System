@@ -370,3 +370,8 @@ Checkpoint: M02 remains 446 accepted / 197 open (132 PARTIAL, 47 MISSING, 18 BLO
 
 
 Checkpoint: 446 accepted / 197 open (132 PARTIAL, 47 MISSING, 18 BLOCKED), all NOT_RUN. W2 added specific PDF inventory gaps for semantic content, retry identity, and overlapping print calls; W3 independently reviewed retry/concurrency and confirms no app receipt or adapter exposes platform results. W1 reviewed PRD-021 cross-module and SET-012 physical/concurrency gaps. Several supplemental PRD-020/PRD-019 assertions were observed against already accepted rows and did not change counts. Worker commits captured: W1 20cd3e5c03ee9c26ab29398beb6472000d3a46bc, W2 c0c3336c0195bc3b52086d5010e6d61c311a1cb5, W3 73446cbbc704e79dd61d8ffc922827876ab489f5. No app code changes; only structural ledger/diff checks, no tests/analyzer/build/app/Actions. Requested gpt-6-luna/high config remains independently unverifiable for workers and architect.
+
+
+### Active continuation (resumed)
+
+Decision 226 accepted `SET-015.cross_module` for the narrow persisted-profile-to-AccountingService policy handoff. M02 has 447 accepted and 196 open (131 PARTIAL, 47 MISSING, 18 BLOCKED); the structural ledger reports 2,243 accepted and 1,185 open overall. Execution remains `NOT_RUN`. Current work includes a fresh independent review of corrected `SET-004.failure_atomicity` and distinct MISSING-row batches. W1, W2, and W3 replacement agents were launched with explicit `gpt-6-luna` / `high`; configuration receipts are pending. Architect runtime model/effort is not independently observable. No application code changed and no runtime commands were run.

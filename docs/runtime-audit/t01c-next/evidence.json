@@ -48698,6 +48698,21 @@
       "line": 13,
       "end_line": 82,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "987a4a5d259e88fe3af262fb728f24925502364e",
+      "requirement_id": "SET-015.cross_module",
+      "witness_ref": "58a15130e259e4b8793204ca0b3ed2ecf1d87f21",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-008 AUD-T01C-W15-SET-002-X-01 profile setting changes AccountingService cash policy",
+      "reason": "W1 independently reviewed the local profile-to-AccountingService consumer path. The witness writes a durable StoreProfile policy, reads the persisted profile and sync event, reloads the AppStore, then verifies AccountingService's cash guard denies an outflow when disabled and allows the guard check when enabled. Accepts only this settings-to-accounting policy handoff; no SettingsPage gesture or posted cash transaction is claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 206,
+      "end_line": 245,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84092,6 +84107,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 82,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-015.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "W1 independently reviewed the local profile-to-AccountingService consumer path. The witness writes a durable StoreProfile policy, reads the persisted profile and sync event, reloads the AppStore, then verifies AccountingService's cash guard denies an outflow when disabled and allows the guard check when enabled. Accepts only this settings-to-accounting policy handoff; no SettingsPage gesture or posted cash transaction is claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "987a4a5d259e88fe3af262fb728f24925502364e",
+        "requirement_id": "SET-015.cross_module",
+        "witness_ref": "58a15130e259e4b8793204ca0b3ed2ecf1d87f21",
+        "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+        "selector": "AUD-T01C-W15-008 AUD-T01C-W15-SET-002-X-01 profile setting changes AccountingService cash policy",
+        "reason": "W1 independently reviewed the local profile-to-AccountingService consumer path. The witness writes a durable StoreProfile policy, reads the persisted profile and sync event, reloads the AppStore, then verifies AccountingService's cash guard denies an outflow when disabled and allows the guard check when enabled. Accepts only this settings-to-accounting policy handoff; no SettingsPage gesture or posted cash transaction is claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 206,
+        "end_line": 245,
         "execution": "NOT_RUN"
       }
     }
