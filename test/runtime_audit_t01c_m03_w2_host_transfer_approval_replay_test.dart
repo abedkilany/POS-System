@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -41,5 +42,21 @@ void main() {
     ) as Map<String, dynamic>;
     expect(transferRequest['requestingDeviceId'], requestingDeviceId);
     expect(transferRequest['status'], 'approved_pending_activation');
+    final durableEvents = await fixture.database.customSelect(
+      'SELECT operation FROM sync_events WHERE entity_type = ? AND entity_id = ? ORDER BY sequence',
+      variables: const <Variable<Object>>[
+        Variable.withString('host_transfer'),
+        Variable.withString(requestingDeviceId),
+      ],
+    ).get();
+    expect(
+      durableEvents.map((row) => row.read<String>('operation')).toList(),
+      <String>[
+        'approve',
+        'host_transfer_approved_pending_activation',
+        'approve',
+        'host_transfer_approved_pending_activation',
+      ],
+    );
   });
 }
