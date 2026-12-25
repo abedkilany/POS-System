@@ -171,3 +171,10 @@ W1 strengthened the SEC-010 failure candidate with cached/durable owner timestam
 W2 strengthened `INV-025.physical_reads_writes`: the PDF data uses a direct SQLite stock quantity, the returned bytes have the PDF signature, and movement count is unchanged. External print dispatch remains unobserved, so the row stays PARTIAL/NOT_RUN. W3 added `SET-005.failure_atomicity`: an injected profile write failure leaves the original logo filename in memory and durable settings and emits no sync event; it remains PARTIAL/NOT_RUN and does not cover the branding UI or asset replacement. W1 added a second-write logout failure candidate for `SEC-003`; it remains MISSING/NOT_RUN because it observes a split rather than approved recovery.
 
 Counts remain M02 435 accepted / 209 open and repository 2,230 accepted / 1,198 open. Latest observed worker heads: W1 `918cc2af9d2a54b5103aa30c4ab162b43f8ca79c`, W2 `be173a019bb8571c2d05cc737a59c579f5f9c64e`, W3 `afc06a6ca82ed7852d5bfcde7f558e42b4b0891f`.
+
+
+## M02 continuation — 2026-12-25 18:22 UTC
+
+W1 independently reviewed `INV-025.physical_reads_writes`: direct SQLite quantity feeds PDF bytes, but plugin/OS/printer dispatch is unobserved, so the row remains PARTIAL/NOT_RUN. W1 also strengthened `SEC-013.failure_atomicity` with live/durable identity timestamp checks; it remains MISSING/NOT_RUN because the mock remote-success boundary has no recovery semantics. W2 added `PRD-020.calculation`: direct reads assert final supplier cost/version and both persisted history transitions, pending independent review. W3 added `SET-008.failure_atomicity` for the invoice prefix write failure; it remains PARTIAL/NOT_RUN without editor UI coverage.
+
+Counts remain M02 435 accepted / 209 open and repository 2,230 accepted / 1,198 open. Latest verified worker heads: W1 `db503f882c774ca99211910afbd1734a0d9561ea`, W2 `bec92467c82533a12c0620517747bc894e477668`, W3 `0e243210fcf2f3d773aa838a6506ab39a41ec3ea`.
