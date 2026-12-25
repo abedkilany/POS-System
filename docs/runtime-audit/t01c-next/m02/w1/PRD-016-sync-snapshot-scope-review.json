@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent scope review",
+  "requirement": "PRD-016.sync",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "witness": "test/runtime_audit_t01c_m02_w1_currency_override_test.dart:76-127",
+  "source_refs": [
+    "lib/data/app_store_pricing_costing.dart:520-559",
+    "lib/data/app_store_domains_sync.dart:193-212",
+    "lib/data/app_store_backup_recovery.dart:555-640"
+  ],
+  "review": "The candidate creates an active LBP price override, calls exportSnapshotChunks for the products_customers_suppliers section, reconstructs a payload with snapshotPayloadFromChunks, and asserts the matching productPriceId/currencyCode row retains amount=180000 and isActive=true. This is a focused witness that the local snapshot export path carries the override fields.",
+  "scope_gap": "Both export and reconstruction run against the same local store. The candidate does not hand chunks to a receiver/import path, observe a remote apply/acknowledgement, or verify the override in a second store after receipt. It proves serialization in the local snapshot path, not end-to-end synchronization.",
+  "next_evidence_needed": "Keep MISSING/NOT_RUN if the indexed sync axis requires receiver application. A scoped continuation should apply the exported chunks through the supported import/receive route into a separate store and assert the durable override row there; do not infer remote delivery from local round-trip reconstruction."
+}
