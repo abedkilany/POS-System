@@ -479,6 +479,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_stored_key_test.dart",
       "selector": "provider model refresh reads the saved key and leaves it unchanged",
       "reason": "Seeds the provider key in the fixture secure store, drives the owning provider-settings refresh UI without typing a key, captures the Gemini models GET/header and visible selected model, then independently re-reads secure storage and compares the original key. This is a bounded secure-read/network-read/output observation; candidate only and NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-052.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_stored_key_test.dart",
+      "selector": "provider model refresh reads the saved key and leaves it unchanged",
+      "reason": "Replays the same provider-model GET twice using the same securely stored key and deterministic response. It compares request method/URL/key header, resulting selected model, and secure-store value before/after. Scope is the read-only model-list refresh retry; no write idempotency or other assistant operation is claimed. Candidate only; execution remains NOT_RUN."
     }
   ]
 }

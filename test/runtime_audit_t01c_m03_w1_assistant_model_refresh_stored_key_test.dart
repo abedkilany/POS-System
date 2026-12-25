@@ -28,9 +28,9 @@ void main() {
         store: fixture.store,
         provider: AssistantProvider.gemini,
       );
-      http.Request? captured;
+      final captured = <http.Request>[];
       final client = MockClient((request) async {
-        captured = request;
+        captured.add(request);
         return http.Response(
           jsonEncode(<String, Object?>{
             'models': <Object?>[
@@ -62,10 +62,31 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(captured, isNotNull);
-        expect(captured!.method, 'GET');
-        expect(captured!.url.path, '/v1beta/models');
-        expect(captured!.headers['x-goog-api-key'], storedKey);
+        expect(captured, hasLength(1));
+        expect(captured.single.method, 'GET');
+        expect(captured.single.url.path, '/v1beta/models');
+        expect(captured.single.headers['x-goog-api-key'], storedKey);
+        expect(
+          tester.widget<TextField>(
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is TextField &&
+                  widget.decoration?.labelText == tr.text('assistant_model'),
+            ),
+          ).controller!.text,
+          'gemini-2.5-flash',
+        );
+        await tester.tap(
+          find.widgetWithText(
+            OutlinedButton,
+            tr.text('assistant_models_refresh'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(captured, hasLength(2));
+        expect(captured.last.method, captured.first.method);
+        expect(captured.last.url, captured.first.url);
+        expect(captured.last.headers['x-goog-api-key'], storedKey);
         expect(
           tester.widget<TextField>(
             find.byWidgetPredicate(
