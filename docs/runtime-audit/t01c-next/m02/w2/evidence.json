@@ -28,7 +28,7 @@
       "requirement_id": "SET-012.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-012-RI-01 repeated print settings save records both effects",
-      "reason": "Saves the same configured sales-invoice print profile twice through the runtime owner and checks the final exact value in memory, the durable profile, and sync payload. It also counts the durable profile row and update events before/after: the profile row stays singular but each call appends an update event, so this characterization does not establish idempotent sync effects and remains insufficient for acceptance. Candidate execution remains NOT_RUN."
+      "reason": "Saves the same configured sales-invoice print profile twice through the runtime owner and checks exact profile values in memory, settings, and local_key_values. It verifies two distinct durable update event IDs and payloads, plus each event's matching pending_sync_changes/sync_queue cardinality according to is_synced. This records duplicate replay effects, not idempotency; no stable caller request identity is present. Candidate remains MISSING/NOT_RUN pending an approved replay contract."
     },
     {
       "requirement_id": "SET-012.normal",
