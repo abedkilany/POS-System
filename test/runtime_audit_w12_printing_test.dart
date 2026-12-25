@@ -165,6 +165,20 @@ void main() {
     expect(generated, everyElement(predicate<List<int>>(_hasPdfHeader)));
     expect(await _rows('stock_movements'), beforeMovements);
     expect(await _rows('warehouse_inventory'), greaterThan(0));
+    final persistedStockAfterPrintBuild =
+        await SqliteMigrationManager.database!.customSelect(
+      '''SELECT COALESCE(SUM(quantity), 0) AS quantity FROM warehouse_inventory
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(warehouse.id),
+        Variable<String>(product.id),
+      ],
+    ).getSingle();
+    expect(
+      (persistedStockAfterPrintBuild.data['quantity'] as num).toDouble(),
+      stock,
+    );
   });
 
   test('AUD-T01C-W12-025 transfer order PDF preserves the persisted transfer on retries and restart',
