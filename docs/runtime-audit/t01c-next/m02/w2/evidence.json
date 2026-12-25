@@ -377,6 +377,36 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-015 repeated negative-cash setting records both updates",
       "reason": "After setting the negative-cash policy, the test independently reads store_profile_v5 from SQLite and verifies the exact true persisted value. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-022.normal",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-022-X-01 financial default currency selects the pricing override",
+      "reason": "Sets the financial currency profile through the runtime owner, then verifies the configured invoice currency selects the LBP product override converted at the stored FX rate (USD 20); switching the default to USD selects the base USD amount (USD 10). Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-022.cross_module",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-022-X-01 financial default currency selects the pricing override",
+      "reason": "Changes default invoice currency through the settings profile owner and independently observes the Catalog pricing consumer choose the matching LBP override/FX conversion, then the USD base price after switching the default back to USD. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-022.concurrency",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "reason": "Overlaps two different complete profile updates, reloads the saved profile from SQLite, and asserts the result is entirely profile A or entirely profile B across currency defaults, branches, exchange rate, legal name, logo, and numbering rather than a mixed snapshot. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-022.failure_atomicity",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-002-FA-01 AUD-T01C-W14-SET-003-FA-01 AUD-T01C-W14-SET-004-FA-01 AUD-T01C-W14-SET-005-FA-01 AUD-T01C-W14-SET-006-FA-01 AUD-T01C-W14-SET-007-FA-01 AUD-T01C-W14-SET-008-FA-01 AUD-T01C-W14-SET-020-FA-01 AUD-T01C-W14-SET-022-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "reason": "Injects a SQLite settings insert abort for store_profile_v5 and verifies all changed profile fields remain at their exact prior values, no store-profile sync change is present, and a reload still returns the prior name. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-022.restart",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-001-R-02 AUD-T01C-W14-SET-002-R-02 AUD-T01C-W14-SET-003-R-02 AUD-T01C-W14-SET-004-R-02 AUD-T01C-W14-SET-005-R-02 AUD-T01C-W14-SET-006-R-02 AUD-T01C-W14-SET-007-R-02 AUD-T01C-W14-SET-008-R-02 AUD-T01C-W14-SET-020-R-02 AUD-T01C-W14-SET-022-R-02 settings persist after closing SQLite and constructing a fresh AppStore",
+      "reason": "Persists financial currency defaults and rates with other profile settings, closes and reopens SQLite, initializes a fresh AppStore, and checks base/default currency and exchange-rate values after restart. Candidate execution remains NOT_RUN."
     }
   ]
 }
