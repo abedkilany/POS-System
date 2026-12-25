@@ -1101,6 +1101,20 @@
         "lib/data/app_store_warehouse_cash_transfers_refunds.dart:36-61",
         "lib/data/app_store_warehouse_cash_transfers_refunds.dart:168-182"
       ]
+    },
+    {
+      "requirement_id": "SET-018.cross_module",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Review of the local device-policy test finds that the SettingsPage scenario changes the barcode sound toggle, invokes the settings Test feedback action, and verifies saved settings. The separate scanner candidate drives BarcodeScannerPage with a fake capture but does not vary barcode feedback preferences. Source consumers call BarcodeFeedbackService.play/playError from the scanner, sales payment and purchases paths, but no current witness connects the saved setting change to those consumer outcomes. Keep cross-module coverage open pending a deterministic consumer-path assertion.",
+      "source_references": [
+        "test/runtime_audit_w15_device_policy_test.dart:336-366",
+        "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart:10-72",
+        "lib/features/barcode/barcode_scanner_page.dart:85-93",
+        "lib/features/sales/sales_page_sale_payment.dart:184-250",
+        "lib/features/purchases/purchases_page_dialog_actions_02.dart:176-258",
+        "lib/core/services/barcode_feedback_service.dart:38-105"
+      ]
     }
   ],
   "candidates": [
