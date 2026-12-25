@@ -563,6 +563,12 @@
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "injected store-profile persistence failure leaves cache and outbox ahead of durable profile",
       "reason": "For the default sale currency field, injected durable profile-write failure leaves both profile rows unchanged while cache, the durable sync event and pending payload retain the attempted LBP value; reload returns the prior durable profile. Split failure only; PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-001.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-001-C-01 overlapping initial admin setup has one durable winner",
+      "reason": "Starts two first-admin setup calls against the same empty store and asserts a single durable admin row, cache-to-durable agreement, and Host identity. This unrun candidate remains MISSING/NOT_RUN pending independent review and a supported concurrency contract."
     }
   ]
 }
