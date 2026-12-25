@@ -11,6 +11,35 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   testWidgets(
+    'M03 empty legacy-link repair set is a no-op before transport',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(
+        tester,
+        role: DeviceRole.host,
+      );
+      var requests = 0;
+      final client = MockClient((_) async {
+        requests++;
+        return http.Response('{"ok":true}', 200);
+      });
+      final service = DirectControlPlaneService(fixture.store, client: client);
+
+      final result = await service.repairLegacyDirectDeviceLinks(
+        const VpsControlPlaneSettings(
+          enabled: true,
+          apiBaseUrl: 'https://m03-direct.example.test',
+        ),
+        clientDeviceIds: <String>{' ', fixture.store.sync.deviceId},
+      );
+
+      expect(result.ok, isTrue);
+      expect(result.message, 'No legacy Direct device links need repair.');
+      expect(requests, 0);
+      client.close();
+    },
+  );
+
+  testWidgets(
     'M03 overlapping Direct legacy-link repairs preserve both requests',
     (tester) async {
       final fixture = await m03OpenWidgetFixture(
