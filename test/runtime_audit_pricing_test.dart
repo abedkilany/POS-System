@@ -118,6 +118,8 @@ void main() {
         currencyCode: ' lbp ',
         amount: 900000,
       );
+      final overrideId =
+          store.catalog.productPriceOverrideFor(price, 'LBP')!.id;
       await store.catalog.removeProductPriceOverride(price.id, 'lbp');
 
       final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
@@ -127,7 +129,7 @@ void main() {
       final serializedOverride = overrides.singleWhere(
         (row) => row['productPriceId'] == price.id,
       );
-      expect(serializedOverride['id'], isNotEmpty);
+      expect(serializedOverride['id'], overrideId);
       expect(serializedOverride['productPriceId'], price.id);
       expect(serializedOverride['currencyCode'], 'LBP');
       expect(serializedOverride['amount'], 900000);
