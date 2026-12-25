@@ -149,6 +149,36 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
       "selector": "AUD-T01C-M02-W3-SEC-005-P-01 user edit without manage permission has no effects",
       "reason": "Creates a target user under an authorized owner session, switches to a session without users.manage, and attempts to edit that user. It checks the permission rejection, unchanged in-memory and SQLite user name, and unchanged durable sync-event count. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-073.normal",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "reason": "Seeds real SQLite cost snapshots, invokes foundation initialization, and verifies that the newest active snapshot is retained while deleted history and blank product IDs remain preserved. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-073.physical_reads_writes",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "reason": "Independently queries product_costs and sqlite_master before and after foundation initialization to verify deduplication, tombstone preservation, blank-ID rows, and the expected active index. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-073.cross_module",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "reason": "After normalizing persisted cost rows, reads the resulting cost through LocalDatabaseService.getProductCostsFromSqlite and verifies the consumer sees the retained cost value. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-017.normal",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "reason": "Creates and counts a real inventory-count session, cancels it with an authorized inventory manager, then independently verifies the durable cancelled state and preserved count line. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-017.physical_reads_writes",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "reason": "Reads the count session through BusinessSqliteStore and queries stock_movements directly after cancellation to verify the saved cancelled session, preserved count quantity, and absence of posted count-adjustment rows. Candidate execution remains NOT_RUN."
     }
   ]
 }
