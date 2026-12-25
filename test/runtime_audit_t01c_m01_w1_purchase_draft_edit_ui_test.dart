@@ -109,6 +109,17 @@ void main() {
             widget is TextFormField &&
             widget.decoration?.labelText == tr.text('unit_cost'),
       ).last;
+      await tester.enterText(quantity, '0');
+      await tester.tap(find.text(tr.text('save')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('edit_purchase_line')), findsOneWidget);
+      expect(store.commerce.purchases.singleWhere((purchase) => purchase.id == draft.id).version, draft.version);
+      expect(store.commerce.purchases.singleWhere((purchase) => purchase.id == draft.id).subtotal, 8);
+      final invalidAttempt = await SqliteMigrationManager.database!.customSelect(
+        'SELECT version FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(draft.id)],
+      ).getSingle();
+      expect(invalidAttempt.read<int>('version'), draft.version);
       await tester.enterText(quantity, '3');
       await tester.enterText(unitCost, '7');
       await tester.tap(find.text(tr.text('save')).last);
