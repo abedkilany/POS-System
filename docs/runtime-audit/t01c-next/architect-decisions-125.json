@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-007.cross_module",
+      "manager": "M02",
+      "manager_head": "53dcf14675f0aedc8eac2d9d4b042345e142a54f",
+      "witness_revision": "52fee54e31677d300c965fe41bfaf5791ce45921",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "line": 15,
+      "end_line": 67,
+      "selector": "AUD-T01C-M02-W3-SEC-007-N-01 authorized role create persists role and sync change",
+      "reason": "After authorizing role management, the test creates the role, verifies its persisted row and sync change, then authorizes user management, creates a user with that role ID, and independently reads the user from SQLite to verify the cross-module role link. The user service rejects a missing role, so the linked-user creation exercises the role as an input to the user module. This is scoped static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
