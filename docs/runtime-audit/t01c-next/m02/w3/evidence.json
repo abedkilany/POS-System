@@ -1602,6 +1602,19 @@
         "test/runtime_audit_t01c_m02_w1_owner_recovery_retry_test.dart:12-71",
         "docs/runtime-audit/t01c-next/m02/w1/SEC-011-013-recovery-registration-delivery.json"
       ]
+    },
+    {
+      "requirement_id": "INV-025.physical_reads_writes",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the candidate directly queries warehouse_inventory for the exact store/warehouse/product quantity, builds two PDF byte artifacts from the observed value, then repeats the query and asserts the stock postimage is unchanged; it also compares stock_movement row counts before/after. This proves direct database input reads and no observed inventory mutation during byte construction. It does not invoke the warehouse Print UI action or observe external platform dispatch/artifact acceptance, so retain PARTIAL / NOT_RUN.",
+      "source_references": [
+        "lib/core/services/warehouse_inventory_pdf_service.dart:20-32",
+        "lib/core/services/warehouse_inventory_pdf_service.dart:74-104",
+        "lib/core/services/warehouse_inventory_pdf_service.dart:107-133",
+        "test/runtime_audit_w12_printing_test.dart:102-169",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-143.md"
+      ]
     }
   ],
   "candidates": [
