@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -79,8 +81,20 @@ void main() {
     expect(override.amount, 900000);
     expect(override.isActive, isTrue);
     expect(store.catalog.productPriceOverrideFor(price, 'EUR'), isNull);
+    final persistedActive = (await BusinessSqliteStore.readProductPriceOverrides(
+      SqliteMigrationManager.database!,
+    )).singleWhere((row) => row.productPriceId == price.id);
+    expect(persistedActive.currencyCode, 'LBP');
+    expect(persistedActive.amount, 900000);
+    expect(persistedActive.isActive, isTrue);
+
     await store.catalog.removeProductPriceOverride(price.id, 'lbp');
     expect(store.catalog.productPriceOverrideFor(price, 'LBP')?.isActive ?? false, isFalse);
     expect(store.catalog.productPriceFor('a', 'retail')!.baseAmount, 10);
+    final persistedInactive = (await BusinessSqliteStore.readProductPriceOverrides(
+      SqliteMigrationManager.database!,
+    )).singleWhere((row) => row.productPriceId == price.id);
+    expect(persistedInactive.isActive, isFalse);
+    expect(persistedInactive.amount, 900000);
   });
 }

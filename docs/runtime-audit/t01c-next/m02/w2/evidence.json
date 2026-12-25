@@ -167,6 +167,12 @@
       "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
       "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
       "reason": "Renders the report as a user with inventoryView only and asserts the Export CSV button is disabled; after applying inventoryView plus reportsExport, it asserts the same action is enabled and exports the CSV. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-017.normal",
+      "test_path": "test/runtime_audit_pricing_test.dart",
+      "selector": "currency overrides are isolated and removal deactivates the override",
+      "reason": "Sets a normalized LBP price override, checks the active override and unchanged retail base price, then removes it and checks inactive state. Independently reads product_price_overrides through BusinessSqliteStore after both mutations and verifies the durable currency, amount and active flag. Candidate execution remains NOT_RUN."
     }
   ]
 }
