@@ -18,6 +18,18 @@
     "reason": "Seeds a local LAN Client without starting transport, creates one pending app_identity update through the store runtime, and invokes the exact sync-domain clear operation called by the Settings action. It checks one removed queue row, empty in-memory pending state, exact empty persisted change/queue lists, and unchanged sync sequence. Route dialog behavior is not claimed; execution remains NOT_RUN."
   },
   {
+    "requirement_id": "AUX-057.invalid_boundary",
+    "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+    "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+    "reason": "Seeds malformed local LAN settings for a local-only Client, opens the owning connection indicator, and checks it renders the Client role with LAN disabled while leaving the malformed setting unchanged. The local-only identity avoids all LAN and Direct transport requests. Static review only; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "SYS-023.physical_reads_writes",
+    "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart",
+    "selector": "M03 clearing a local pending identity update removes its change and queue rows",
+    "reason": "Independently queries SQLite local_key_values for the exact persisted sync changes, queue, and sequence before and after the owning sync-domain clear operation; the test also compares the in-memory pending projections. Architect accepted this physical read/write witness with the scoped SYS-023.normal domain-operation evidence. Execution remains NOT_RUN."
+  },
+  {
     "requirement_id": "AUX-042.calculation",
     "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
     "selector": "M03 diagnostics integrity action reports a known invalid stored record",

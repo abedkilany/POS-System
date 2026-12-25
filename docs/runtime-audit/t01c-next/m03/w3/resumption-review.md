@@ -109,6 +109,10 @@ The attempted `AUX-001.permissions` candidate was withdrawn after Architect conf
 
 `SYS-023.normal` is a direct sync-domain candidate in `test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart`. A local LAN Client fixture and saved local LAN settings allow `updateDeviceName` to enqueue exactly one `app_identity` update without starting a socket or control-plane request. The witness calls `clearLocalOnlyPendingSyncChanges`, the exact domain operation used by Settings `_clearInvalidPendingChanges` (`settings_page_sync_pairing_actions.dart#L589-L616`), and compares in-memory pending state plus independently read SQLite `local_key_values` entries for sync changes, queue, and sequence. It does not claim the Settings confirmation-dialog interaction. Source review covers `app_store_identity_users.dart#L64-L87`, `app_store_persistence_sync_core_outbox.dart#L279-L301`, and `app_store_persistence_sync_core_dirty_writes.dart#L564-L590`. Execution remains `NOT_RUN`.
 
+Architect accepted `SYS-023.normal` and `SYS-023.physical_reads_writes` at the current review head. The accepted scope is the exact sync-domain clear operation and the independent in-memory/SQLite pre/post state evidence above. `SYS-023.cross_module` remains open because no Settings confirmation route or separate receiving module is exercised.
+
+`AUX-057.invalid_boundary` is a new candidate in `test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart`. It seeds malformed LAN settings for a local-only Client and mounts the actual `HostConnectionIndicator`. Static source review confirms `LanSyncSettings.load` falls back on malformed JSON (`lan_sync_service_io.dart#L390-L411`), and `_readLanStatus` presents disabled status because the Client identity is not configured for LAN (`app_split_03.dart#L190-L224`). Since the fixture transport is local-only, the indicator does not call LAN or Direct status services. The test checks the Client role, exact LAN-disabled menu row, and unchanged malformed setting. Execution remains `NOT_RUN`.
+
 The other reviewed routes remain open. No central ledger status was changed in this scan.
 
 ## Resume point
