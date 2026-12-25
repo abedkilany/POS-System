@@ -66,4 +66,55 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-M02-W1-PRD-016-N-02 successful override create and deactivate reach SQLite',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'audit-price-override-durable',
+        code: 'AUD-PRICE-OVERRIDE-DURABLE',
+        stock: 0,
+        price: 12,
+        cost: 7,
+      ));
+      final price = store.catalog.productPriceFor(
+        'audit-price-override-durable',
+        'retail',
+      )!;
+      final database = SqliteMigrationManager.database!;
+
+      await store.catalog.setProductPriceOverride(
+        productPriceId: price.id,
+        currencyCode: 'lbp',
+        amount: 900000,
+      );
+      var durableRows =
+          await BusinessSqliteStore.readProductPriceOverrides(database);
+      var durableOverride = durableRows.singleWhere(
+        (row) =>
+            row.productPriceId == price.id && row.currencyCode == 'LBP',
+      );
+      expect(durableOverride.amount, 900000);
+      expect(durableOverride.isActive, isTrue);
+      expect(
+        store.catalog.productPriceOverrideFor(price, 'LBP')?.id,
+        durableOverride.id,
+      );
+
+      await store.catalog.removeProductPriceOverride(price.id, 'lbp');
+      durableRows =
+          await BusinessSqliteStore.readProductPriceOverrides(database);
+      durableOverride = durableRows.singleWhere(
+        (row) =>
+            row.productPriceId == price.id && row.currencyCode == 'LBP',
+      );
+      expect(durableOverride.id, store.catalog.productPriceOverrideFor(
+        price,
+        'LBP',
+      )?.id);
+      expect(durableOverride.amount, 900000);
+      expect(durableOverride.isActive, isFalse);
+    },
+  );
 }
