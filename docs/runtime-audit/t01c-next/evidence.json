@@ -48638,6 +48638,36 @@
       "line": 826,
       "end_line": 900,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4",
+      "requirement_id": "INV-014.cross_module",
+      "witness_ref": "e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+      "reason": "W1 independently reviewed the tracked-product path: the test creates warehouse stock 8, counts that product, resets its count line, and independently observes the durable line as uncounted while warehouse quantity remains 8; after AppStore restart it verifies both outcomes. This accepts only the reset-line to mapped-product warehouse-stock invariant. UI gesture and failure recovery are outside scope. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 224,
+      "end_line": 340,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4",
+      "requirement_id": "AUX-073.retry_idempotency",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+      "reason": "W1 independently reviewed success replay and failure retry for the foundation normalization boundary. The witness runs initializeFoundation twice and checks one active newest row, preserved tombstone/blank rows and repository visibility; separately it injects transaction abort, checks rollback, then overlaps retries and verifies convergence to one active row. Accepts only this deterministic database normalization replay boundary, not other startup migrations. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 55,
+      "end_line": 211,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83956,6 +83986,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 826,
         "end_line": 900,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-014.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "W1 independently reviewed the tracked-product path: the test creates warehouse stock 8, counts that product, resets its count line, and independently observes the durable line as uncounted while warehouse quantity remains 8; after AppStore restart it verifies both outcomes. This accepts only the reset-line to mapped-product warehouse-stock invariant. UI gesture and failure recovery are outside scope. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4",
+        "requirement_id": "INV-014.cross_module",
+        "witness_ref": "e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4",
+        "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+        "selector": "AUD-T01C-W12-003 resetting a count line is repeatable and retained in SQLite",
+        "reason": "W1 independently reviewed the tracked-product path: the test creates warehouse stock 8, counts that product, resets its count line, and independently observes the durable line as uncounted while warehouse quantity remains 8; after AppStore restart it verifies both outcomes. This accepts only the reset-line to mapped-product warehouse-stock invariant. UI gesture and failure recovery are outside scope. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 224,
+        "end_line": 340,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-073.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "W1 independently reviewed success replay and failure retry for the foundation normalization boundary. The witness runs initializeFoundation twice and checks one active newest row, preserved tombstone/blank rows and repository visibility; separately it injects transaction abort, checks rollback, then overlaps retries and verifies convergence to one active row. Accepts only this deterministic database normalization replay boundary, not other startup migrations. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4",
+        "requirement_id": "AUX-073.retry_idempotency",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+        "selector": "foundation initialization keeps newest active cost and preserves blank/history rows",
+        "reason": "W1 independently reviewed success replay and failure retry for the foundation normalization boundary. The witness runs initializeFoundation twice and checks one active newest row, preserved tombstone/blank rows and repository visibility; separately it injects transaction abort, checks rollback, then overlaps retries and verifies convergence to one active row. Accepts only this deterministic database normalization replay boundary, not other startup migrations. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 55,
+        "end_line": 211,
         "execution": "NOT_RUN"
       }
     }

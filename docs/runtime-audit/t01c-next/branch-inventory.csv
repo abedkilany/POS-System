@@ -294,4 +294,7 @@ audit/t01c/next/m02-w3,36d3c1700b761c0a8fd22a1cff129288495c5925,current-next,M02
 audit/t01c/next/architect-m02,30df8bc4882328410c8e490ad317f5b5239efcf4,current-next,M02 architect continuation,local head before decision 222 checkpoint; remote was ea746e08bba05c7da93cc09484511519f0fb0470
 audit/t01c/next/m02/w1,92b5526b797e724d1ccd60c9e228d04c396ac1dc,current-next,M02-W1 continuation worker,local review commit; INV-025 calculation remains PARTIAL/NOT_RUN
 audit/t01c/next/m02-w2,758330fccb7d8a7d7e4d4fb30000b8863809f4d1,current-next,M02-W2 continuation worker,local head; SET-001 sync candidate
-audit/t01c/next/m02-w3,e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4,current-next,M02-W3 continuation worker,local head; INV-014 cross-module candidate
+audit/t01c/next/m02-w3,e3e796d2e00b7db4ad20a0c3b5e224e711ac06c4,current-next,M02-W3 continuation worker,local head; INV-014 cross-module candidateaudit/t01c/next/architect-m02,local-checkpoint,current-next,M02 architect continuation,Decision 223 checkpoint; prior published head b6c4ae7878a7cd6d36ad2d31c9b7630c50292e93
+audit/t01c/next/m02/w1,a7fef43b9cc84997acd8526e48d9b714aa83b0e1,current-next,M02-W1 continuation worker,BAR-001.calculation independent review
+audit/t01c/next/m02-w2,02c50f0d60f6ef31e1b0d7bb95eb419747a0e54c,current-next,M02-W2 continuation worker,SET-015 concurrency candidate
+audit/t01c/next/m02-w3,87bfb46501b7bfb7a6e167b9c8f6aa264741c989,current-next,M02-W3 continuation worker,INV-010 failure boundary note
