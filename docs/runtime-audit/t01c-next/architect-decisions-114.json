@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-028.normal",
+      "manager": "M02",
+      "manager_head": "5749106137624b671beca113bcbc514c7a2465a8",
+      "witness_revision": "5749106137624b671beca113bcbc514c7a2465a8",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 275,
+      "end_line": 340,
+      "selector": "AUD-T01C-W12-017 movement history denies access and filters persisted adjustments",
+      "reason": "The witness creates a real adjustment, directly reads and verifies its persisted product, warehouse, quantity, and reason in stock_movements, then drives the movement-history UI under a restricted actor and an authorized actor. It confirms denial for the restricted actor, visibility of the persisted movement for the authorized actor, and filtering by a non-matching reference. This establishes the successful observable movement-history path and the associated durable record. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-015.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "d5ebab82bf41f3d01ab40e22fd29497af0e45f44",
+      "witness_revision": "d5ebab82bf41f3d01ab40e22fd29497af0e45f44",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_now_overlap_test.dart",
+      "line": 87,
+      "end_line": 97,
+      "selector": "M03 Sync now serializes overlapping LAN pulls",
+      "reason": "After the successful SettingsPage LAN Sync now action, the witness reads the exact host_authoritative_sync_device_state_v1 settings row directly from SQLite, decodes the persisted payload, and asserts the durable transport is lan and lastSeenAt parses as a timestamp. This is an independent physical read of the state written by the UI sync path. Execution remains NOT_RUN."
+    }
+  ]
+}
