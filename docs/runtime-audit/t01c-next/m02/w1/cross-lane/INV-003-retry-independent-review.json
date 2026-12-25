@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "INV-003.retry_idempotency",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_pricing_costing_policy.dart:486-503",
+    "test/runtime_audit_stock_settings_test.dart:63-85"
+  ],
+  "review": "The test calls the public setter for Batch twice, then asserts the active method, in-memory costing history count, and direct SQLite costing_method_history row count remain stable across the second call. Source returns early when the effective method is already active and history is nonempty, before generating a transition ID or writing state.",
+  "scope_limit": "The first and second calls use different reason strings ('audit' then 'retry'), so this is a same-method reselection/no-op check rather than a byte-for-byte replay of the same request. It checks counts and active method but not the exact existing history row payload, timestamp, sync/outbox state, or a production-mode fresh-store boundary. The SQLite testing helper is in test mode.",
+  "recommendation": "Retain PARTIAL / NOT_RUN. The candidate supports a narrow no-op on repeated Batch selection; it does not establish the full retry contract or all side effects for a stable request."
+}
