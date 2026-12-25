@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +21,11 @@ void main() {
   testWidgets(
     'Direct pairing code action persists the server-issued code and expiry',
     (tester) async {
-      final fixture = await m03OpenWidgetFixture(tester);
+      final directory = Directory.systemTemp.createTempSync('m03-pair-restart-');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final databaseFile = File('${directory.path}/app.sqlite');
+      final fixture =
+          (await tester.runAsync(() => M03Fixture.open(file: databaseFile)))!;
       await fixture.store.runtime.updateIdentityDuringSetup(
         fixture.store.runtime.identity.copyWith(
           syncMode: SyncMode.directConnected,
@@ -115,6 +120,20 @@ void main() {
         );
         expect(find.text('M03PAIRINGCODE42'), findsWidgets);
       }, () => client);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(fixture.close);
+      final reopenedFixture = (await tester
+          .runAsync(() => M03Fixture.open(file: databaseFile)))!;
+      expect(
+        LocalDatabaseService.getString('direct_pairing_code_v1'),
+        'M03PAIRINGCODE42',
+      );
+      expect(
+        LocalDatabaseService.getString('direct_pairing_expires_at_v1'),
+        expiry.toIso8601String(),
+      );
+      await tester.runAsync(reopenedFixture.close);
     },
   );
 }

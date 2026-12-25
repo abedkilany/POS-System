@@ -467,6 +467,12 @@
       "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_concurrency_test.dart",
       "selector": "Direct pairing UI suppresses a second create while the first request is pending",
       "reason": "Holds the Direct pairing-create POST pending with a completer, observes the owning UI control become disabled, taps it again, and asserts only one POST and one persisted returned pairing code. This is limited to overlapping repeated input on the same SettingsPage action; no cross-widget or server-side serialization claim. Candidate only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-022.restart",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart",
+      "selector": "Direct pairing code action persists the server-issued code and expiry",
+      "reason": "After driving the Direct pairing action on a file-backed M03 fixture, the test disposes the SettingsPage and first fixture, reopens the same SQLite file in a fresh M03Fixture/AppStore, and independently verifies the persisted pairing code and expiry keys. This covers local app/service reopen persistence only; it makes no claim about server-side code validity after restart. Candidate only; execution remains NOT_RUN."
     }
   ]
 }
