@@ -74,4 +74,74 @@ void main() {
       }
     },
   );
+
+  test(
+    'AUD-T01C-M02-W3-SEC-008-RI-01 repeated exact role edit records two update events',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const original = UserRole(
+        id: 'm02-w3-role-edit-replay',
+        name: 'M02 Original Role',
+        permissions: <String>{AppPermission.salesView},
+      );
+      const edited = UserRole(
+        id: 'm02-w3-role-edit-replay',
+        name: 'M02 Edited Role',
+        permissions: <String>{AppPermission.inventoryView},
+      );
+
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateRole(original);
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateRole(edited);
+      final db = SqliteMigrationManager.database!;
+      final before = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM pending_sync_changes "
+        "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'update'",
+        variables: <Variable<Object>>[Variable<String>(edited.id)],
+      ).getSingle();
+
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateRole(edited);
+      final durable = (await BusinessSqliteStore.readRoles(db))
+          .singleWhere((item) => item.id == edited.id);
+      expect(durable.name, edited.name);
+      expect(durable.permissions, edited.permissions);
+
+      final updates = await db.customSelect(
+        "SELECT payload_json FROM pending_sync_changes "
+        "WHERE entity_type = 'role' AND entity_id = ? AND operation = 'update' "
+        'ORDER BY sequence',
+        variables: <Variable<Object>>[Variable<String>(edited.id)],
+      ).get();
+      expect(updates, hasLength(before.read<int>('n') + 1));
+      expect(updates, hasLength(2));
+      for (final row in updates) {
+        final payload =
+            jsonDecode(row.read<String>('payload_json')) as Map<String, dynamic>;
+        expect(payload['id'], edited.id);
+        expect(payload['name'], edited.name);
+        expect((payload['permissions'] as List<dynamic>).toSet(),
+            edited.permissions);
+      }
+    },
+  );
 }
