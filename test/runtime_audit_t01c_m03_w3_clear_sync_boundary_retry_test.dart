@@ -144,4 +144,32 @@ void main() {
       expect(persistedQueue, isEmpty);
     },
   );
+
+  test(
+    'M03 overlapping pending-change clears remove one eligible change once',
+    () async {
+      final fixture = await _pendingIdentityFixture();
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.sync.pendingQueue, hasLength(1));
+
+      final results = await Future.wait([
+        fixture.store.sync.clearLocalOnlyPendingSyncChanges(),
+        fixture.store.sync.clearLocalOnlyPendingSyncChanges(),
+      ]);
+
+      expect(results, contains(1));
+      expect(results, contains(0));
+      expect(fixture.store.sync.pendingChanges, isEmpty);
+      expect(fixture.store.sync.pendingQueue, isEmpty);
+      final persisted = await _syncStateRows(fixture);
+      expect(
+        jsonDecode(persisted[SyncSqliteStore.syncChangesKey]! as String),
+        isEmpty,
+      );
+      expect(
+        jsonDecode(persisted[SyncSqliteStore.syncQueueKey]! as String),
+        isEmpty,
+      );
+    },
+  );
 }
