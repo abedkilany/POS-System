@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-001.restart",
+      "manager": "M02",
+      "manager_head": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+      "witness_revision": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 93,
+      "end_line": 134,
+      "selector": "AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen",
+      "reason": "The test clears the durable user projection, creates the initial administrator through StoreBootstrapService, verifies the persisted password hash is not plaintext, closes/reopens SQLite, initializes a fresh AppStore, compares serialized identity and user fields, and logs in with the normalized username. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-080.restart",
+      "manager": "M02",
+      "manager_head": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+      "witness_revision": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 821,
+      "end_line": 879,
+      "selector": "AUD-T01C-W16-AUX-080 main startup migrates legacy secrets after SQLite reopen",
+      "reason": "After seeding legacy account/admin/refresh tokens and reopening SQLite, the test invokes the actual main startup entry point, waits for startup migration's observable completion, verifies all three secure-storage values exactly, and confirms all three secret fields are absent from the persisted JSON and the account cache loads. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -47333,6 +47333,36 @@
       "line": 82,
       "end_line": 144,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+      "requirement_id": "SEC-001.restart",
+      "witness_ref": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen",
+      "reason": "The test clears the durable user projection, creates the initial administrator through StoreBootstrapService, verifies the persisted password hash is not plaintext, closes/reopens SQLite, initializes a fresh AppStore, compares serialized identity and user fields, and logs in with the normalized username. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 93,
+      "end_line": 134,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+      "requirement_id": "AUX-080.restart",
+      "witness_ref": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-AUX-080 main startup migrates legacy secrets after SQLite reopen",
+      "reason": "After seeding legacy account/admin/refresh tokens and reopening SQLite, the test invokes the actual main startup entry point, waits for startup migration's observable completion, verifies all three secure-storage values exactly, and confirms all three secret fields are absent from the persisted JSON and the account cache loads. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 821,
+      "end_line": 879,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81096,6 +81126,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 82,
         "end_line": 144,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-001.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test clears the durable user projection, creates the initial administrator through StoreBootstrapService, verifies the persisted password hash is not plaintext, closes/reopens SQLite, initializes a fresh AppStore, compares serialized identity and user fields, and logs in with the normalized username. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+        "requirement_id": "SEC-001.restart",
+        "witness_ref": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+        "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+        "selector": "AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen",
+        "reason": "The test clears the durable user projection, creates the initial administrator through StoreBootstrapService, verifies the persisted password hash is not plaintext, closes/reopens SQLite, initializes a fresh AppStore, compares serialized identity and user fields, and logs in with the normalized username. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 93,
+        "end_line": 134,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-080.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After seeding legacy account/admin/refresh tokens and reopening SQLite, the test invokes the actual main startup entry point, waits for startup migration's observable completion, verifies all three secure-storage values exactly, and confirms all three secret fields are absent from the persisted JSON and the account cache loads. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+        "requirement_id": "AUX-080.restart",
+        "witness_ref": "b74597967bc259f5820cfb8e60e1daf2594ba5a4",
+        "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+        "selector": "AUD-T01C-W16-AUX-080 main startup migrates legacy secrets after SQLite reopen",
+        "reason": "After seeding legacy account/admin/refresh tokens and reopening SQLite, the test invokes the actual main startup entry point, waits for startup migration's observable completion, verifies all three secure-storage values exactly, and confirms all three secret fields are absent from the persisted JSON and the account cache loads. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 821,
+        "end_line": 879,
         "execution": "NOT_RUN"
       }
     }

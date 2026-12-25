@@ -15,6 +15,7 @@ import 'package:ventio/core/services/store_bootstrap_service.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/main.dart' as ventio_entry;
 import 'package:ventio/features/account/store_account_dashboard_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -53,7 +54,9 @@ void main() {
       // AUD-T01C-W16-SEC-001-PHYSICAL: durable user rows remain unchanged.
       // AUD-T01C-W16-SEC-001-ATOMIC: invalid repeated setup cannot alter identity.
       final identityBefore = store.runtime.identity;
-      final usersBefore = await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!);
+      final usersBefore = (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+          .map((item) => jsonEncode(item.toJson()))
+          .toList();
       await expectLater(
         StoreBootstrapService.completeInitialAdminSetup(
           store,
@@ -64,7 +67,56 @@ void main() {
         throwsStateError,
       );
       expect(store.runtime.identity, identityBefore);
-      expect(await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!), usersBefore);
+      expect(
+        (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+            .map((item) => jsonEncode(item.toJson()))
+            .toList(),
+        usersBefore,
+      );
+
+    });
+
+    test('AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen', () async {
+      // AUD-T01C-W16-SEC-001-RESTART: successful initial setup survives a fresh store.
+      await LocalDatabaseService.setString(BusinessSqliteStore.usersKey, '[]');
+      await store.runtime.refreshAfterDatabaseChange(BusinessSqliteStore.usersKey);
+      expect(store.security.users, isEmpty);
+
+      await StoreBootstrapService.completeInitialAdminSetup(
+        store,
+        fullName: 'First Bootstrap Owner',
+        username: 'first_bootstrap_owner',
+        password: 'FirstBootstrapPass123',
+      );
+      final created = store.security.users.single;
+      final identityAfterSetup = store.runtime.identity;
+      expect(created.username, 'first_bootstrap_owner');
+      expect(identityAfterSetup.deviceRole, DeviceRole.host);
+      expect(
+        (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+            .singleWhere((item) => item.id == created.id)
+            .passwordHash,
+        isNot('FirstBootstrapPass123'),
+      );
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      final restarted = AppStore();
+      try {
+        await restarted.runtime.initialize();
+        expect(
+          restarted.runtime.identity.toJson(),
+          identityAfterSetup.toJson(),
+        );
+        final persisted = restarted.security.users.single;
+        expect(persisted.id, created.id);
+        expect(persisted.username, 'first_bootstrap_owner');
+        expect(persisted.fullName, 'First Bootstrap Owner');
+        expect(await restarted.security.login('FIRST_BOOTSTRAP_OWNER', 'FirstBootstrapPass123'), isTrue);
+      } finally {
+        await restarted.runtime.prepareForShutdown();
+        restarted.dispose();
+      }
     });
 
     test('AUD-T01C-W16-SEC-002 invalid login boundaries preserve session', () async {
@@ -701,6 +753,66 @@ void main() {
       expect(LocalDatabaseService.getSecureString('account_auth_admin_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_account_token_v1'), isNull);
       expect(LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'), isNull);
+    });
+
+    testWidgets('AUD-T01C-W16-AUX-080 main startup migrates legacy secrets after SQLite reopen', (tester) async {
+      final legacy = <String, Object?>{
+        'mode': 'account',
+        'accountId': 'w16-main-restart-account',
+        'storeId': 'ST-W16MAINRESTART',
+        'branchId': 'BR-W16MAINRESTART',
+        'subscriptionStatus': 'active',
+        'accountType': 'store_owner',
+        'adminToken': 'main-restart-admin-token',
+        'accountToken': 'main-restart-account-token',
+        'refreshToken': 'main-restart-refresh-token',
+      };
+      await LocalDatabaseService.setString(AccountAuthCache.key, jsonEncode(legacy));
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      await _reopenValidatedSqlite();
+      await ventio_entry.main();
+      await tester.pump();
+      await tester.runAsync(() async {
+        final deadline = DateTime.now().add(const Duration(seconds: 5));
+        while (DateTime.now().isBefore(deadline)) {
+          final safeJson = LocalDatabaseService.getString(AccountAuthCache.key);
+          final adminToken =
+              LocalDatabaseService.getSecureString('account_auth_admin_token_v1');
+          final accountToken =
+              LocalDatabaseService.getSecureString('account_auth_account_token_v1');
+          final refreshToken =
+              LocalDatabaseService.getSecureString('account_auth_refresh_token_v1');
+          if (safeJson != null &&
+              !safeJson.contains('main-restart-account-token') &&
+              adminToken == 'main-restart-admin-token' &&
+              accountToken == 'main-restart-account-token' &&
+              refreshToken == 'main-restart-refresh-token') {
+            return;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+        }
+      });
+
+      final safeJson =
+          jsonDecode(LocalDatabaseService.getString(AccountAuthCache.key)!) as Map;
+      expect(safeJson.containsKey('adminToken'), isFalse);
+      expect(safeJson.containsKey('accountToken'), isFalse);
+      expect(safeJson.containsKey('refreshToken'), isFalse);
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_admin_token_v1'),
+        'main-restart-admin-token',
+      );
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_account_token_v1'),
+        'main-restart-account-token',
+      );
+      expect(
+        LocalDatabaseService.getSecureString('account_auth_refresh_token_v1'),
+        'main-restart-refresh-token',
+      );
+      expect(AccountAuthCache.load()?.accountToken, 'main-restart-account-token');
+      await tester.pumpWidget(const SizedBox.shrink());
     });
 
     test('AUD-T01C-W16-AUX-061 incomplete direct bootstrap clears remembered login on restart', () async {
