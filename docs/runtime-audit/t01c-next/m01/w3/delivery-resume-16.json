@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "e039b883cca9d3d4e7c9780e755a7e018d8ed586",
+  "scope": "M01-W3 unpaid customer receivables action permission gate",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-008.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_unpaid_customer_report_permission_test.dart",
+        "selector": "unpaid customer report action follows ledger permission",
+        "line": 15
+      },
+      "source_reference": "lib/features/customers/customers_page.dart:119-120,321-337; test/runtime_audit_t01c_m01_w3_unpaid_customer_report_permission_test.dart:15-84",
+      "verification_logic": "A customer-view plus customer-ledger-view actor sees the exact Print unpaid customer accounts action with an enabled callback. A customer-view-only actor can still view the page but the exact print action is absent. The test does not invoke the print plugin; it checks the action-level permission gate and both authorized/denied actor states.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. It verifies the exact action gate, but does not assert PDF content or printer dispatch; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
