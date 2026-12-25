@@ -387,6 +387,31 @@
         "lib/data/app_store_backup_recovery.dart:451-503",
         "test/runtime_audit_t01c_m02_w3_cost_repair_normal_test.dart:29-89"
       ]
+    },
+    {
+      "requirement_id": "INV-008.retry_idempotency",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-STATUS-RACE concurrent batch status writes converge",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The existing candidate applies the same status twice and expects version to advance twice with two status sync events. `setExpiryBatchStatus` has no caller-supplied operation identity; identical writes may be a repeated intent or two deliberate writes. The candidate therefore cannot establish retry equivalence or safe idempotency.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:286-312",
+        "test/runtime_audit_w11_stock_expiry_test.dart:624-664"
+      ]
+    },
+    {
+      "requirement_id": "SEC-001.retry_idempotency",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-001 repeat bootstrap is rejected without writes",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The existing candidate calls setup after an administrator already exists and observes StateError with no further writes. This establishes a one-time setup gate but not the owner-approved outcome of replaying a successful request. The create path derives the admin ID from the current timestamp and accepts no request idempotency key.",
+      "source_references": [
+        "lib/data/app_store_access_auth.dart:212-243",
+        "lib/data/app_store_access_auth.dart:268-280",
+        "test/runtime_audit_w16_security_accounts_test.dart:54-79"
+      ]
     }
   ]
 }
