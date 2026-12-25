@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-008.reversal",
+      "manager": "M03",
+      "manager_head": "406a8473f5d4391376cfb5dad5c24ecf8c1fc981",
+      "witness_revision": "406a8473f5d4391376cfb5dad5c24ecf8c1fc981",
+      "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_recovery_reversal_test.dart",
+      "line": 12,
+      "end_line": 70,
+      "selector": "SYS-008 restore compensates for cleared product state",
+      "reason": "The test seeds a product and exports its backup preimage, runs the real local factory reset, reauthenticates and authorizes backup restore, then imports the product section. It checks exact product identity and fields in memory and the independent durable products_v4 SQLite row. This is a concrete recovery reversal for cleared business state; execution remains NOT_RUN."
+    }
+  ]
+}

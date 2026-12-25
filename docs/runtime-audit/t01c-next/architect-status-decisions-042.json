@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-076.permissions",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "b9c9644408dd7712331d520d4d7b3ba883df67aa",
+      "witness_revision": "b9c9644408dd7712331d520d4d7b3ba883df67aa",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_permissions_test.dart",
+      "line": 15,
+      "selector": "M03 view-only Host monitoring triggers Direct registry read and adoption",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "SYNC_VIEW_MOUNT_PERFORMS_UNGATED_REMOTE_READ_AND_WRITE",
+      "reason": "A Host with syncView and no syncManage mounts monitoring; the actual section automatically requests Direct devices and adopts a linked client into durable registry state. This proves a view-only remote read and local write path that has no syncManage check; it is a documented permission boundary gap, not proof of the intended authorization gate. Execution remains NOT_RUN.",
+      "source_sha256": "8880309cfd998d0fdb4699d96ab07263080d3cd1a5e7b2371eba5172d101c6f2"
+    }
+  ]
+}

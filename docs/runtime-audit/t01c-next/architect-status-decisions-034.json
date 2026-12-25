@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-051.calculation",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "c23d4d37e2849046fe96f5885d3c5823181187bf",
+      "witness_revision": "c23d4d37e2849046fe96f5885d3c5823181187bf",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_pdf_calculation_test.dart",
+      "line": 43,
+      "selector": "assistant PDF calculation witness computes a fixture-derived sales total",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "PDF_EXPORT_OF_CALCULATED_REPORT_NOT_DECODED",
+      "reason": "The real sales_summary tool computes and independently asserts one invoice and gross USD 36 from a fixture sale; that exact report envelope is then passed through the actual PDF export button and a PDF artifact is saved. The test does not decode the PDF content to prove the exported document contains the calculated values, so keep PARTIAL/open pending an artifact-content assertion. Execution remains NOT_RUN.",
+      "source_sha256": "77ea0f1f1584e02760b9d07f19817aca9f6406415b3336ca19877f7188e889f9"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-033.restart",
+      "manager": "M03",
+      "manager_head": "2ec6b89ddc27ccc0ca6e649bf7c3ed043255cdbc",
+      "witness_revision": "2ec6b89ddc27ccc0ca6e649bf7c3ed043255cdbc",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_download_artifact_test.dart",
+      "line": 18,
+      "end_line": 126,
+      "selector": "Google Drive download writes the selected remote backup bytes to the chosen file",
+      "reason": "The actual Settings download route selects a remote Drive artifact, fetches its media bytes, and writes them through the file picker. After the route is unmounted and the original store is closed, a fresh fixture is opened and an independent file read confirms the same selected backup bytes remain intact. This covers the artifact restart checkpoint; execution remains NOT_RUN."
+    }
+  ]
+}

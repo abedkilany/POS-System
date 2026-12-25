@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-076.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "d3b75c54d5858c79e827b0844f33c0dbfc636218",
+      "witness_revision": "d3b75c54d5858c79e827b0844f33c0dbfc636218",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_failure_atomicity_test.dart",
+      "line": 14,
+      "selector": "M03 Direct registry adoption abort leaves no partial local setting",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_REGISTRY_ABORT_PREVENTS_LOCAL_ADOPTION",
+      "reason": "The monitoring section performs the Direct read, then an SQLite abort trigger rejects the local LAN registry settings write; a fresh read shows no registry setting/row was partially persisted. The remote source state and successful adoption after recovery are not asserted, so failure atomicity remains PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "e06d71436c8879b9612ae4f39c47fa440b33a88f8cfa1955e0c37cf072581404"
+    }
+  ]
+}

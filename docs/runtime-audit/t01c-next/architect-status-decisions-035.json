@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-024.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "65f7abf00172ac6dfaa22071fbf40ca6ec7af3a0",
+      "witness_revision": "65f7abf00172ac6dfaa22071fbf40ca6ec7af3a0",
+      "test_path": "test/runtime_audit_t01c_m03_w2_suspend_blank_device_boundary_test.dart",
+      "line": 12,
+      "selector": "SYS-024 blank device id reaches Direct suspend boundary",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "BLANK_SUSPEND_DEVICE_ID_FORWARDED_TO_CONTROL_PLANE",
+      "reason": "The service forwards a whitespace-only deviceId unchanged to one Direct POST, receives the mocked 400, returns failure, and leaves local suspended-device state empty. This exposes the client boundary and no-local-mutation outcome, but server-side validation semantics are only mocked; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "94f01d3ef131d5b5bbdfb86eafb21288a7baa6878b14aa9528e647951c61279e"
+    }
+  ]
+}

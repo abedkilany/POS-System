@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-020.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "ccc0a72f6457fb8721a96028d7edb4e209b7bc0a",
+      "witness_revision": "ccc0a72f6457fb8721a96028d7edb4e209b7bc0a",
+      "test_path": "test/runtime_audit_t01c_m03_w2_host_transfer_activation_failure_test.dart",
+      "line": 14,
+      "selector": "SYS-020 failed local activation splits Direct and durable identity",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_ACTIVATION_SUCCESS_PRECEDES_IDENTITY_PERSISTENCE_ABORT",
+      "reason": "The Direct activation endpoint returns success, then an injected local app_identity_v1 write aborts during activateApprovedHostTransfer. The runtime identity changes to Host while independent SQLite readback remains Client with its old hostDeviceId, and the approval marker remains. This confirms a split between Direct success, in-memory identity, durable identity, and approval state; retain PARTIAL/open because local activation did not commit. Execution remains NOT_RUN.",
+      "source_sha256": "f93247715656388099d68fd8a3d7435d87a883628f77bf3f40e06734e027b4e4"
+    }
+  ]
+}

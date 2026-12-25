@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-022.permissions",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "5d838b7c1e7bd9b091c92c08c250d28eb2d943b9",
+      "witness_revision": "5d838b7c1e7bd9b091c92c08c250d28eb2d943b9",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_delete_boundary_test.dart",
+      "line": 103,
+      "selector": "M03 subscriber delete returns the endpoint permission denial",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "ADMIN_DELETE_403_IS_SERVICE_MAPPING_ONLY",
+      "reason": "The service forwards the supplied token and returns the mocked endpoint 403 with its message, which characterizes error mapping. It does not create an authenticated restricted actor or prove the endpoint role gate, so authorization remains PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "465c921da454a28e7aca785fcdce1d4f735c8ba8120ec875c3c3ffc6ff183445"
+    }
+  ]
+}

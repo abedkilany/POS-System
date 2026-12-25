@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-023.sync",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "fc2208b9f0af415ed44865454b6d746c57f70704",
+      "witness_revision": "fc2208b9f0af415ed44865454b6d746c57f70704",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_boundary_retry_test.dart",
+      "line": 141,
+      "selector": "M03 Settings clear action updates persisted sync changes and queue",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "CLEAR_SYNC_PENDING_IS_LOCAL_ONLY_WITH_NO_EVENT_OR_ACK",
+      "reason": "The actual Settings clear confirmation removes the invalid pending identity update and queue entry, persists empty JSON state, preserves exact app_identity_v1 bytes, and leaves zero app_identity sync_events. This verifies the local cleanup but exposes no outgoing transport event or peer ACK, so cross-device sync remains PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "bdb69feec30efb7523ae18699e4f99d60a1924237a38b0c93b0e355a5e142593"
+    }
+  ]
+}

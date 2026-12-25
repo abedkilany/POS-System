@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-005.cross_module",
+      "manager": "M03",
+      "manager_head": "e7c9294be5dc849e58320c47b1496c5bdad58452",
+      "witness_revision": "e7c9294be5dc849e58320c47b1496c5bdad58452",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_snapshot_cross_module_test.dart",
+      "line": 12,
+      "end_line": 147,
+      "selector": "Direct recovery applies the claimed Store snapshot across domains",
+      "reason": "A loopback Direct claim and WebSocket snapshot relay drive the real recoverExistingStoreFromDirect path. The test replaces a locally diverged product with the claimed Host snapshot's exact name and amount in memory and independently reads the restored durable products_v4 row; it also verifies the adopted host device token while preserving localOnly mode. This establishes the Direct recovery-to-business-store boundary; execution remains NOT_RUN."
+    }
+  ]
+}

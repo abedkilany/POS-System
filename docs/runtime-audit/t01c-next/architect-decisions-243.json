@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-027.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "03b6706628bd8e0eaa0082b63cfd886661337e59",
+      "witness_revision": "03b6706628bd8e0eaa0082b63cfd886661337e59",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_backup_physical_test.dart",
+      "line": 12,
+      "end_line": 90,
+      "selector": "manual Google Drive backup uploads an archive and records success",
+      "reason": "The shared Drive backup worker creates a real archive, sends a multipart upload through the mocked Drive HTTP boundary, verifies the ZIP signature and returned file ID, and independently reads the persisted last-success timestamp. This covers the physical artifact/network/write path used by the automatic due worker; execution remains NOT_RUN."
+    }
+  ]
+}

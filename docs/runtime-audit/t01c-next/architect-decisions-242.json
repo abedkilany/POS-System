@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-005.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "4e7b4a07be99f544f309af4fafca521606bd8a22",
+      "witness_revision": "4e7b4a07be99f544f309af4fafca521606bd8a22",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_inventory_tool_cross_module_test.dart",
+      "line": 15,
+      "end_line": 117,
+      "selector": "M03 assistant service supplies a local inventory report to the provider",
+      "reason": "The test seeds purchase inventory in fixture SQLite, requests current_stock_balances through the Assistant service, captures the provider follow-up payload containing the exact product and quantity, and asserts store:false. This provides an observable local Inventory read and outbound provider payload boundary without claiming provider persistence; execution remains NOT_RUN."
+    }
+  ]
+}

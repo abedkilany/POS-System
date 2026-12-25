@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-019.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "a378062d85a58b8f6ef272af0c3e38095e595735",
+      "witness_revision": "a378062d85a58b8f6ef272af0c3e38095e595735",
+      "test_path": "test/runtime_audit_t01c_m03_w2_host_transfer_approval_replay_test.dart",
+      "line": 10,
+      "selector": "SYS-019 replayed Host approval records a second pair of events",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "HOST_TRANSFER_REPLAY_PERSISTS_DUPLICATE_EVENT_PAIRS",
+      "reason": "Replaying the same Host approval leaves the transfer request pending activation but appends a second approve/host_transfer_approved_pending_activation pair. The updated witness confirms four rows independently in durable sync_events after replay, matching the in-memory sequence. This establishes duplicate local replay effects while remote activation remains outside scope; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "606ccf15cfb4eecf55cbc811e4775a4e3138f929f620a73ab9e19c2f57bf9253"
+    }
+  ]
+}

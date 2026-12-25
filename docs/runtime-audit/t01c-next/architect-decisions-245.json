@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-076.normal",
+      "manager": "M03",
+      "manager_head": "adc98343d8c62b26bcecdda1de996e8d9390391f",
+      "witness_revision": "adc98343d8c62b26bcecdda1de996e8d9390391f",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_registry_adoption_test.dart",
+      "line": 15,
+      "end_line": 96,
+      "selector": "Host monitoring adopts a linked Direct client into registry",
+      "reason": "The actual SyncMonitoringSection receives a linked, non-revoked Direct client from a loopback device-list endpoint and adopts its ID/name into the Host registry. Independent raw settings JSON confirms the registry row is durable. This is the successful monitored-device adoption path; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-076.restart",
+      "manager": "M03",
+      "manager_head": "adc98343d8c62b26bcecdda1de996e8d9390391f",
+      "witness_revision": "adc98343d8c62b26bcecdda1de996e8d9390391f",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_registry_adoption_test.dart",
+      "line": 15,
+      "end_line": 96,
+      "selector": "Host monitoring adopts a linked Direct client into registry",
+      "reason": "The file-backed Host registry is populated through the actual SyncMonitoringSection, the store is closed, and a fresh fixture is opened on the same SQLite file. A new settings load still contains the adopted Direct client name and ID. This covers the registry adoption reopen checkpoint; execution remains NOT_RUN."
+    }
+  ]
+}

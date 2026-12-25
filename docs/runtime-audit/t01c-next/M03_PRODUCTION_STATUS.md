@@ -241,3 +241,25 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,263 accepted and 1,165 open globally. M03 has 524 accepted and 239 open (186 MISSING, 48 PARTIAL, 5 BLOCKED). All execution remains `NOT_RUN`.
 - W1 is producing Direct recovery cross-module and selected backup behavior; W2 is moving to another W2-owned open key after Drive backup work; W3 is producing SYS-029 settings concurrency evidence. Latest published heads: W1 `4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68`, W2 `4ded21055350e5301b0dc88111f36b03c0bafc61`, W3 `2d98f3b0e503efb14eb27d1350aea27ae2d01302`.
 - No tests, analyzer, build, app, or CI were run. Workers report `gpt-6-luna/high`; primary runtime model settings cannot be introspected.
+
+## Active production checkpoint 26
+
+- Decision `241` accepts Direct recovery's Host snapshot application across the durable business product boundary; `242` accepts the Assistant inventory read and outbound provider payload. Status decisions `029`–`037` refine the Direct activation, Drive settings concurrency/due gate, Assistant PDF calculation, subscriber GET/delete replay, and blank suspend-ID boundaries as PARTIAL or BLOCKED where the remote or artifact outcome is not fully observable.
+- Current ledger: 2,267 accepted and 1,161 open globally. M03 has 527 accepted and 236 open (176 MISSING, 54 PARTIAL, 6 BLOCKED). Execution remains `NOT_RUN` for every key.
+- W1 is producing Sync Monitoring registry adoption after Direct recovery and Assistant PDF paths; W2 continues selected reset/reversal and Drive settings paths; W3 continues subscriber administration and assistant service paths. Latest published heads: W1 `808b67fe816cc0beaeebe84ad88ff2a12588862a`, W2 `a378062d85a58b8f6ef272af0c3e38095e595735`, W3 `73a5c88c412dc1049ba7e0160b1cdcd0550acdf2`.
+- W1 and W2 report the requested `gpt-6-luna/high`; W3 reports that its runtime identity/settings cannot be independently introspected. The primary runtime model settings also cannot be introspected. No tests, analyzer, build, app, or CI were run.
+
+## Active production checkpoint 27
+
+- Resumed from architect commit `8a64fd54b2da2ada5f3c69283adbea648c455280`; remote `audit/t01c/next/m03/architect-resume` matched at resume. Decisions `243`–`248` are now reflected in the ledger, including manual Drive upload, Assistant overlap, Direct Monitoring adoption, authorized product restore, subscriber delete, and Drive download restart witnesses.
+- Status decisions `038`, `040`, `041`, and `042` record bounded partials for Drive upload failure checkpoint, local-only clear-sync behavior, subscriber DELETE 403 mapping, and Direct Monitoring's view-only remote-read/local-write path. `AUX-027.normal` remains BLOCKED because `runDueBackup` reads `DateTime.now()` directly and has a fixed 02:15 gate with no injectable clock; app edits are prohibited.
+- Latest structural ledger: 2,272 accepted, 699 partial, 414 missing, 43 blocked globally (1,156 open). M03: 532 accepted and 231 open (167 missing, 58 partial, 6 blocked). All execution states remain `NOT_RUN`.
+- Latest published worker heads: W1 `0ac72abae81afc2282f8681f5a5d7b50a0425ba1`, W2 `950cd1ae3b704788f800bc0103cb9a7ebdee6dbc`, W3 `bb9d7422ed320c56bd53f949db03e270610e7214`. W1 continues Direct Monitoring registry retry/failure axes; W2 is strengthening SYS-027 concurrent backup settings persistence; W3 is producing M03 admin/update permission evidence and continues to another open key.
+- W1 and W2 report assignment to `gpt-6-luna/high`, but worker runtime introspection is unavailable; W3 also cannot independently inspect runtime identity/settings. The primary architect runtime does not expose model or reasoning introspection, so its requested configuration cannot be independently verified. No tests, analyzer, build, app, or Actions were run.
+
+## Active production checkpoint 28
+
+- Added status decision `043`: Direct Monitoring's injected registry-write abort confirms no partial local adoption after the remote list read, while recovery and remote state remain unobserved; it stays PARTIAL/open. No acceptance was added in this checkpoint.
+- Current ledger remains 2,272 accepted and 1,156 open globally. M03 has 532 accepted and 231 open (166 MISSING, 59 PARTIAL, 6 BLOCKED). All tests remain `NOT_RUN`.
+- W1 latest head `d3b75c54d5858c79e827b0844f33c0dbfc636218` completed the Monitoring retry/failure candidates and moved to AUX-054 invalid-boundary. W2 latest `a03917be064deda5887c223b92c554500de50a31` strengthened SYS-027 concurrent backup settings persistence. W3 latest `bb9d7422ed320c56bd53f949db03e270610e7214` moved to AUX-031 permission evidence and then another open key.
+- Worker runtime introspection remains unavailable despite assignment to the requested `gpt-6-luna/high`; the architect runtime's actual model/reasoning level is also not inspectable. Only static ledger validation and Git diff checks were performed; no tests, analyzer, build, app, or Actions ran.

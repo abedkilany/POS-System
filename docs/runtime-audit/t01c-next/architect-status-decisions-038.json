@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-027.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "4dfd57a22414a3f9bcc356fbe731aeed3c90fd74",
+      "witness_revision": "4dfd57a22414a3f9bcc356fbe731aeed3c90fd74",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_upload_failure_atomicity_test.dart",
+      "line": 12,
+      "selector": "rejected Google Drive upload preserves the previous success checkpoint",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DRIVE_UPLOAD_503_PRESERVES_PREVIOUS_SUCCESS_TIMESTAMP",
+      "reason": "After Drive folder setup succeeds, the mocked multipart upload returns 503. The service fails and sets an error while the previous persisted last-success timestamp remains byte-identical. This covers the shared upload worker's failed completion checkpoint, but does not exercise the automatic due wrapper or remote file state; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "f55c6fbedd99460cbe571763877d0d284099abc51a0e869868174c6db5970955"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-022.normal",
+      "manager": "M03",
+      "manager_head": "a2b21bfdb180e1e9ae1cf5c168885fc2d38ef354",
+      "witness_revision": "a2b21bfdb180e1e9ae1cf5c168885fc2d38ef354",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_delete_boundary_test.dart",
+      "line": 53,
+      "end_line": 81,
+      "selector": "M03 successful subscriber delete decodes its endpoint result",
+      "reason": "The subscriber deletion service sends one DELETE for the selected account and decodes the successful response's exact accountId and message into its result. This covers the normal service-level delete result boundary; remote persistence and owning page confirmation remain outside the mocked service witness. Execution remains NOT_RUN."
+    }
+  ]
+}

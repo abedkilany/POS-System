@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-005.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "9d28bf03260c233dae5e33498eeb40c00fc6424e",
+      "witness_revision": "9d28bf03260c233dae5e33498eeb40c00fc6424e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_inventory_tool_cross_module_test.dart",
+      "line": 121,
+      "selector": "M03 assistant service provider failure leaves no service-owned history rows",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "ASSISTANT_PROVIDER_FAILURE_PERSISTS_FAILED_EXCHANGE_HARNESS",
+      "reason": "After beginExchange creates a pending assistant turn, a mocked provider 503 causes AssistantConversationService.ask to fail; the harness then calls failExchange and independently reads one persisted failed turn retaining the question and friendly error. This proves store/history failure-state behavior, but does not exercise the AssistantChatPage catch branch that calls failExchange; keep PARTIAL/open for the actual page route and its UI outcome. Execution remains NOT_RUN.",
+      "source_sha256": "5913f9a6eaffda97cef66bb360a6b6c382d984989ac29223c786dd2189689454"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-029.concurrency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "154603ff34297b227ad43bb84ca33d4e95acde4e",
+      "witness_revision": "154603ff34297b227ad43bb84ca33d4e95acde4e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_drive_backup_settings_concurrency_test.dart",
+      "line": 102,
+      "selector": "M03 overlapping Drive settings saves expose their field write order",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "CONCURRENT_DRIVE_SETTINGS_SAVE_INTERLEAVES_FIELDS",
+      "reason": "Two overlapping Drive settings saves are gated so Save A pauses at secure-secret storage while Save B completes. After A resumes, independent service reads and local_key_values rows show B's enabled/client ID combined with A's folder ID and daily count. This is a concrete field-level interleaving, not a complete single-winner record; keep PARTIAL/open while application behavior remains unmodified. Execution remains NOT_RUN.",
+      "source_sha256": "f4c0551ebdf99c7d0d20fcad894f2c81c01864bee140ca7cc814f340d98b5e56"
+    }
+  ]
+}

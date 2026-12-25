@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-027.normal",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "03b6706628bd8e0eaa0082b63cfd886661337e59",
+      "witness_revision": "03b6706628bd8e0eaa0082b63cfd886661337e59",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_backup_physical_test.dart",
+      "line": 12,
+      "selector": "manual Google Drive backup uploads an archive and records success",
+      "from": "MISSING",
+      "to": "BLOCKED",
+      "reason_code": "AUTOMATIC_BACKUP_DUE_GATE_HAS_NO_TEST_CLOCK_SEAM",
+      "reason": "AUX-027 is the automatic post-login due-check path, but runDueBackup reads DateTime.now directly and gates on the fixed local 02:15 threshold, with no injectable clock; the startup route calls this method before test control can reach the due branch. The worker's manual createBackupNow witness covers the shared upload service and is counted for AUX-027.physical_reads_writes, not for automatic successful scheduling. A deterministic normal due-path witness needs a clock seam or controlled wall-clock boundary, which is blocked by the no-app-code-change constraint; execution remains NOT_RUN.",
+      "source_sha256": "4ff31560dd8f0bc4bf5d50fab354a222989719b3db70f0b6cf67c2c5ee75cf63"
+    }
+  ]
+}

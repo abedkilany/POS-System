@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-022.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "73a5c88c412dc1049ba7e0160b1cdcd0550acdf2",
+      "witness_revision": "73a5c88c412dc1049ba7e0160b1cdcd0550acdf2",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_delete_boundary_test.dart",
+      "line": 120,
+      "selector": "M03 replayed subscriber delete sends the same account twice",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "SUBSCRIBER_DELETE_REPLAY_DISPATCHES_DUPLICATE_DELETE",
+      "reason": "The same stable subscriber delete intent is issued twice; both mocked calls return success and the captured DELETE bodies contain the same account ID twice. This exposes repeated dispatch with no client idempotency key, but the mock cannot establish remote deletion cardinality or retry-after-uncertain-success behavior; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "f3b78f609470aad1f50aa4a710cda0c2075ed3dcbb98d047e785c9d992669a9d"
+    }
+  ]
+}
