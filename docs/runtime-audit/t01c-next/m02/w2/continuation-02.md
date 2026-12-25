@@ -24,3 +24,9 @@ The indexed suspended-client status action is not controllable through an existi
 ## Review scope
 
 The W2 `SET-001.concurrency` candidate was strengthened to query the raw SQLite `local_key_values` row directly in addition to checking the reloaded runtime identity. The witness remains `NOT_RUN` and awaits independent architect review. The pre-existing W2 evidence manifest had an extra `}` at line 153; it was removed so the manifest parses as JSON.
+
+## SET-015 negative-cash policy candidates
+
+Added `test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart` for `SET-015.retry_idempotency` and `SET-015.failure_atomicity`. Replaying the same profile value writes two durable `store_profile` events with matching policy payloads, so the current behavior is not idempotent. Rejecting the `store_profile_v5` settings insert leaves the AppStore cache changed while the durable profile row is unchanged. Both observations keep their respective requirements open; they do not prove successful idempotency or failure atomicity. No owner replay or failure contract is present in the reviewed lane materials.
+
+The common source path is `lib/data/app_store_persistence_sync_core_maintenance.dart:343-357`: `updateStoreProfile` assigns the normalized cache, records an update event on every call, and then awaits `_saveDirty`. The existing profile write implementation also clears in-memory dirty queues before awaited persistence (`lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-477`), so the injected failure can expose a cache/storage split.
