@@ -1824,6 +1824,53 @@
         "test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart:61-107",
         "docs/runtime-audit/t01c-next/M02-remaining.csv"
       ]
+    },
+    {
+      "requirement_id": "SET-018.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent static review confirms the candidate is a genuine three-write failure split. saveSettings awaits the sound, vibration, and volume scalar writes sequentially; the injected trigger aborts the second key. Assertions compare all three durable settings values and service-loaded values: the first value changed, while the failed and not-yet-attempted values remain at their preimages. This is bounded source-aligned behavioral evidence of partial persistence. It does not establish rollback/compensation, and it does not query the local_key_values compatibility mirror. Recommend PARTIAL / NOT_RUN, not acceptance.",
+      "source_references": [
+        "lib/core/services/barcode_feedback_service.dart:71-78",
+        "lib/core/services/local_database_service_impl_03.dart:108-119",
+        "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
+        "test/runtime_audit_settings_test.dart:215-267"
+      ]
+    },
+    {
+      "requirement_id": "SET-004.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Fresh static delta review of W2 d96cb6ab confirms the corrected failure candidate aligns with source order: live StoreProfile and one sync change are staged before save; the profile INSERT is rejected while the separate outbox writes persist. Assertions compare profile settings and mirror preimages, attempted live values, one durable event and pending row with the attempted payload, and reload to the prior durable profile. This is a coherent split-failure finding, not a passing atomicity/compensation contract. Retain PARTIAL / NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-479",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart:86-180",
+        "test/runtime_audit_w14_store_currency_test.dart:1032-1160"
+      ]
+    },
+    {
+      "requirement_id": "SET-004.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Reviewed the exact incremental delta in W2 commit 207c9390 over d96cb6ab: durable sync-event payload and pending-sync payload are each decoded and checked for one exchange-rate entry whose rate is exactly 93,000. The prior assertions already establish old settings/mirror rows and reload profile alongside the attempted values in the outbox. This improves payload specificity for the split failure; it does not resolve atomicity or compensation and remains PARTIAL / NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_w14_store_currency_test.dart:1156-1190",
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:350-356",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:463-479",
+        "lib/core/storage/sqlite/sync_sqlite_store.dart:86-145"
+      ]
+    },
+    {
+      "requirement_id": "SEC-001.retry_idempotency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent static review confirms the exact second completeInitialAdminSetup call is rejected by the guard once a non-legacy user exists, and the candidate checks local identity, users, active user, and username cardinality against the first call. This documents the in-memory no-duplicate outcome for one repeated request, but the fixture uses the in-memory store, so no durable identity or user cardinality is asserted. More importantly, the second call returns StateError rather than the same successful result, and no approved replay response/dedupe identity contract was found. Retain MISSING / NOT_RUN; do not claim idempotent replay.",
+      "source_references": [
+        "lib/data/app_store_access_auth.dart:212-243",
+        "lib/data/app_store_access_auth.dart:268-295",
+        "test/runtime_audit_t01c_m02_w1_initial_admin_replay_test.dart:7-50"
+      ]
     }
   ],
   "candidates": [
