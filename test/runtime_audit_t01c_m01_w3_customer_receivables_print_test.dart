@@ -88,8 +88,11 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   // AUD-T01C-M01-W3-CUS008-NORMAL
+  // AUD-T01C-M01-W3-CUS008-INVALID-BOUNDARY
   // AUD-T01C-M01-W3-CUS008-PERMISSIONS
+  // AUD-T01C-M01-W3-CUS008-CALCULATION
   // AUD-T01C-M01-W3-CUS008-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-CUS008-CROSS-MODULE
   // AUD-T01C-M01-W3-CUS008-CONCURRENCY
   // AUD-T01C-M01-W3-CUS008-RETRY_IDEMPOTENCY
   testWidgets(
@@ -131,9 +134,43 @@ void main() {
             ),
           ],
         );
+        await ready.accounting.settleAccountPayment(
+          accountType: 'customer',
+          accountId: 'm01-w3-cus008-customer',
+          accountName: 'W3 Receivable Customer',
+          amount: 15,
+          paymentMethod: 'Bank transfer',
+          referenceNo: 'W3-CUS008-PARTIAL',
+          idempotencyKey: 'm01-w3-cus008-partial-payment',
+        );
+        await ready.commerce.addOrUpdateCustomer(Customer(
+          id: 'm01-w3-cus008-settled-customer',
+          name: 'W3 Settled Customer',
+          phone: '555-0809',
+          address: 'W3 Settled Road',
+        ));
+        await ready.commerce.createSale(
+          customerId: 'm01-w3-cus008-settled-customer',
+          customerName: 'W3 Settled Customer',
+          paymentMethod: 'Cash',
+          paymentStatus: 'paid',
+          items: const <SaleItem>[
+            SaleItem(
+              productId: 'm01-w3-cus008-product',
+              productName: 'W3 Receivable Item',
+              unitPrice: 20,
+              quantity: 1,
+            ),
+          ],
+        );
         expect(
           ready.accounting.accountBalance('customer', 'm01-w3-cus008-customer'),
-          40,
+          25,
+        );
+        expect(
+          ready.accounting
+              .accountBalance('customer', 'm01-w3-cus008-settled-customer'),
+          0,
         );
         await _setActor(ready, canPrint: false);
         return ready;
@@ -154,6 +191,23 @@ void main() {
           ).getSingle());
       expect(durableCustomer!.data['name'], 'W3 Receivable Customer');
       expect(durableCustomer.data['phone'], '555-0808');
+      final persistedSales = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT COUNT(*) AS n, SUM(total) AS total FROM sales '
+            "WHERE customer_id = 'm01-w3-cus008-customer' AND deleted_at = ''",
+          ).getSingle());
+      expect(persistedSales!.read<int>('n'), 1);
+      expect(persistedSales.read<double>('total'), 40);
+      final persistedPayment = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            "SELECT customer_id, amount, status FROM receipt_vouchers "
+            "WHERE idempotency_key = 'm01-w3-cus008-partial-payment' "
+            "AND deleted_at = ''",
+          ).getSingle());
+      expect(persistedPayment!.read<String>('customer_id'),
+          'm01-w3-cus008-customer');
+      expect(persistedPayment.read<double>('amount'), 15);
+      expect(persistedPayment.read<String>('status'), 'posted');
 
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -186,7 +240,7 @@ void main() {
       expect(observer.calls, 2);
       expect(
         store.accounting.accountBalance('customer', 'm01-w3-cus008-customer'),
-        40,
+        25,
       );
       expect(tester.takeException(), isNull);
     },

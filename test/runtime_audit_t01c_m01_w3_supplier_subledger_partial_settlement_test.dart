@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/accounting/accounting_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -125,6 +126,10 @@ void main() {
       await tester.tap(find.text('Suppliers').last);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('W3 Partial Supplier'), findsOneWidget);
+      expect(
+        find.text(formatUsdReferenceAmount(35, store.runtime.profile)),
+        findsOneWidget,
+      );
       expect(
         store.accounting
             .accountBalance('supplier', 'm01-w3-sup005-partial-supplier')
