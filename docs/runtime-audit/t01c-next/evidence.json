@@ -48293,6 +48293,21 @@
       "line": 13,
       "end_line": 59,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "cfb5b1d27c7daf209306f003712520a5b560007d",
+      "requirement_id": "INV-009.invalid_boundary",
+      "witness_ref": "cfb5b1d27c7daf209306f003712520a5b560007d",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_batch_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-009-I-01 batch adjustment rejects an untracked product before movement writes",
+      "reason": "The test calls the inventory batch adjustment owner for a product with tracking disabled and expects the source-defined domain rejection. It independently queries SQLite to verify neither a matching stock movement nor inventory batch row was created. This establishes the exact invalid boundary and no-write invariant; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 9,
+      "end_line": 64,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83223,6 +83238,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 59,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-009.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test calls the inventory batch adjustment owner for a product with tracking disabled and expects the source-defined domain rejection. It independently queries SQLite to verify neither a matching stock movement nor inventory batch row was created. This establishes the exact invalid boundary and no-write invariant; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "cfb5b1d27c7daf209306f003712520a5b560007d",
+        "requirement_id": "INV-009.invalid_boundary",
+        "witness_ref": "cfb5b1d27c7daf209306f003712520a5b560007d",
+        "test_path": "test/runtime_audit_t01c_m02_w3_expiry_batch_boundary_test.dart",
+        "selector": "AUD-T01C-M02-W3-INV-009-I-01 batch adjustment rejects an untracked product before movement writes",
+        "reason": "The test calls the inventory batch adjustment owner for a product with tracking disabled and expects the source-defined domain rejection. It independently queries SQLite to verify neither a matching stock movement nor inventory batch row was created. This establishes the exact invalid boundary and no-write invariant; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "end_line": 64,
         "execution": "NOT_RUN"
       }
     }

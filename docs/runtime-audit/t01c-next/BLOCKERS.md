@@ -160,3 +160,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `BAR-003.failure_atomicity` remains MISSING: the UI loop performs separate writes, and each write changes cache/outbox before waiting for durable storage; an unrun second-row trigger candidate shows the relevant boundary but does not establish recovery (`m02/w1/BAR-003-failure-atomicity-review.json`).
+
+
+`BAR-003.concurrency` remains MISSING: `_generating` is set after the confirmation await, allowing concurrent callbacks through; the unrun candidate checks unique cached/durable barcodes but not sync delivery (`m02/w1/BAR-003-concurrency-review.json`).

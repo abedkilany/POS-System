@@ -378,3 +378,8 @@ Productivity since the continuation’s starting worker heads: W1 changed 14 fil
 ## M02 continuation — 2026-12-25 19:06 UTC
 
 Decision 199 accepted the PRD-018 price-history UI witness. M02 now has 420 accepted, 157 partial, 49 missing, and 18 blocked; all remain `NOT_RUN`. W1’s BAR-003 failure review documents separate per-product persistence and cache/outbox mutation before durable completion; the candidate remains MISSING pending behavior evidence/recovery. Latest verified worker heads: W1 `db3d7811c48ac85b2f8cf4a4534a9a31077a90c5`, W2 `b88a93122bc4368379e1d088fc084d9652740bbb`, W3 `29a2fd457e5e0837899042c54fda6da313e61c23`.
+
+
+## M02 continuation — 2026-12-25 19:07 UTC
+
+Decision 200 accepted `INV-009.invalid_boundary`: an untracked product is rejected before batch or movement rows are written. M02 now has 421 accepted, 156 partial, 49 missing, and 18 blocked (223 open); repository totals are 2,216 accepted and 1,212 open. W1 added a barcode-generation concurrency blocker review; W2’s settings and quick-grid rows remain candidates/blockers; W3 added a PRD-018 price-history UI witness and the accepted INV-009 boundary witness. Latest worker heads verified: W1 `977b16bb54f98573cdcbd18cf905d7fc3c51aa33`, W2 `b88a93122bc4368379e1d088fc084d9652740bbb`, W3 `cfb5b1d27c7daf209306f003712520a5b560007d`.

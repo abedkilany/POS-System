@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-009.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "cfb5b1d27c7daf209306f003712520a5b560007d",
+      "witness_revision": "cfb5b1d27c7daf209306f003712520a5b560007d",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_batch_boundary_test.dart",
+      "line": 9,
+      "end_line": 64,
+      "selector": "AUD-T01C-M02-W3-INV-009-I-01 batch adjustment rejects an untracked product before movement writes",
+      "reason": "The test calls the inventory batch adjustment owner for a product with tracking disabled and expects the source-defined domain rejection. It independently queries SQLite to verify neither a matching stock movement nor inventory batch row was created. This establishes the exact invalid boundary and no-write invariant; execution remains NOT_RUN."
+    }
+  ]
+}
