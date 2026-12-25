@@ -172,4 +172,39 @@ void main() {
       );
     },
   );
+
+  test(
+    'M03 failed change persistence exposes the separate queue clear boundary',
+    () async {
+      final fixture = await _pendingIdentityFixture();
+      final changeId = fixture.store.sync.pendingChanges.single.id;
+      await fixture.database.customStatement('''
+        CREATE TRIGGER m03_fail_pending_change_clear
+        BEFORE DELETE ON pending_sync_changes
+        WHEN OLD.event_id = '$changeId'
+        BEGIN
+          SELECT RAISE(ABORT, 'M03 injected pending-change delete failure');
+        END;
+      ''');
+
+      await expectLater(
+        fixture.store.sync.clearLocalOnlyPendingSyncChanges(),
+        throwsA(anything),
+      );
+
+      expect(fixture.store.sync.pendingChanges, isEmpty);
+      expect(fixture.store.sync.pendingQueue, isEmpty);
+      final durableChanges = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM pending_sync_changes '
+        'WHERE event_id = ?',
+        variables: <Variable<Object>>[Variable<String>(changeId)],
+      ).getSingle();
+      final durableQueue = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(changeId)],
+      ).getSingle();
+      expect(durableChanges.read<int>('row_count'), 1);
+      expect(durableQueue.read<int>('row_count'), 0);
+    },
+  );
 }
