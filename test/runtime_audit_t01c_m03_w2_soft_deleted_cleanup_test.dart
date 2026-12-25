@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/models/product.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
@@ -34,5 +36,15 @@ void main() {
         isNot(contains(expiredId)));
     expect(fixture.store.catalog.allProductsForDiagnostics.map((p) => p.id),
         contains(recentId));
+
+    final stored = await fixture.database
+        .customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'products_v4'",
+        )
+        .getSingle();
+    final durableProducts =
+        (jsonDecode(stored.read<String>('value')) as List).cast<Map>();
+    expect(durableProducts.any((row) => row['id'] == expiredId), isTrue,
+        reason: 'Cleanup writes sync state only; the business key remains stale.');
   });
 }
