@@ -83,6 +83,7 @@ void main() {
         matching: find.byWidgetPredicate((widget) => widget is TextButton),
       );
       expect(hold, findsOneWidget);
+      final retryHold = tester.widget<TextButton>(hold).onPressed!;
 
       await tester.tap(hold);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -121,6 +122,27 @@ void main() {
           initialStock);
       expect(store.commerce.sales, hasLength(initialSalesCount));
       expect(tester.takeException(), isNull);
+
+      retryHold();
+      retryHold();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final afterRetriedHold = await tester.runAsync(() async {
+        final row = await SqliteMigrationManager.database!.customSelect(
+          "SELECT value FROM settings WHERE key = 'sale_held_carts_v1'",
+        ).getSingle();
+        return jsonDecode(row.read<String>('value')) as List<dynamic>;
+      });
+      expect(afterRetriedHold, hasLength(1));
+      final retryCart =
+          Map<String, dynamic>.from(afterRetriedHold!.single as Map);
+      expect(retryCart['name'], 'M01 W1 evening cart');
+      expect(retryCart['items'], hasLength(1));
+      expect(
+        Map<String, dynamic>.from(
+          (retryCart['items'] as List<dynamic>).single as Map,
+        )['productId'],
+        'm01-w1-held-cart-product',
+      );
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
