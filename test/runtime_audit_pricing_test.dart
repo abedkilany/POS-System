@@ -114,6 +114,14 @@ void main() {
         'retail',
       )!;
       final db = SqliteMigrationManager.database!;
+      final durableOverrideCountBefore = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM product_price_overrides '
+        'WHERE product_price_id = ? AND currency_code = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(price.id),
+          const Variable<String>('LBP'),
+        ],
+      ).getSingle();
       const trigger = 'w2_reject_price_override_insert';
       await db.customStatement('''
         CREATE TRIGGER $trigger BEFORE INSERT ON product_price_overrides
@@ -138,6 +146,18 @@ void main() {
           durable.where((row) =>
               row.productPriceId == price.id && row.currencyCode == 'LBP'),
           isEmpty,
+        );
+        final directDurableOverrideCount = await db.customSelect(
+          'SELECT COUNT(*) AS n FROM product_price_overrides '
+          'WHERE product_price_id = ? AND currency_code = ?',
+          variables: <Variable<Object>>[
+            Variable<String>(price.id),
+            const Variable<String>('LBP'),
+          ],
+        ).getSingle();
+        expect(
+          directDurableOverrideCount.read<int>('n'),
+          durableOverrideCountBefore.read<int>('n'),
         );
       } finally {
         await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
