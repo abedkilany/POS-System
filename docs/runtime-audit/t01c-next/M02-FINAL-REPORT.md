@@ -42,4 +42,4 @@ Main records updated: `requirements.csv`, `evidence.json`, `gaps.csv`, `summary.
 
 No operational application code was changed. No tests, analyzer, build, app, or GitHub Actions were run. No change was merged to `main` or the central branch. `git diff --check` and the structural ledger verifier were the only repository checks used; every test remains `NOT_RUN`.
 
-Resume on `audit/t01c/next/architect-m02` at the final report commit. Continue only M02 ownership, keep worker branches isolated, review each new witness before reconciliation, and keep execution `NOT_RUN` until explicitly authorized.
+Resume on `audit/t01c/next/architect-m02` at report commit `1e7648e`. Continue only M02 ownership, keep worker branches isolated, review each new witness before reconciliation, and keep execution `NOT_RUN` until explicitly authorized.
