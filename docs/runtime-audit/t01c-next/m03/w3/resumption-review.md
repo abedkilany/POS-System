@@ -59,9 +59,11 @@ Architect decisions after the exact checkpoint accepted `AUX-042.invalid_boundar
 
 `AUX-047.retry_idempotency` was rejected as a candidate and remains open. `renameConversation` writes `updated_at` on every replay, while the proposed witness checked only the title, ID and turn count. Those assertions omitted a changed durable side effect. The proposed test and worker claim were removed; no idempotency is inferred without an owner contract.
 
+Architect subsequently accepted the `AUX-039.permissions` Diagnostics route witness as static evidence; its execution remains `NOT_RUN`.
+
 ## Next W3 candidate
 
-- `AUX-039.permissions`: a new restricted-session test gives the actor `maintenanceView` without `maintenanceManage`, attempts the Maintenance Diagnostics route, checks that route action is disabled and `DiagnosticsPage` does not mount, and verifies the save picker receives no request. Source review confirms the all-data export action is only reachable inside `DiagnosticsPage`, which the Maintenance route gates on `canManageMaintenance`. The candidate remains `NOT_RUN`.
+- `SYS-039.permissions`: a new DatabasePage test unlocks the view, switches to a database-view-only actor, attempts selected-key deletion, and checks that no confirmation opens and the exact `local_key_values` row remains unchanged. Source review confirms `_confirmDeleteKey` returns before the destructive dialog unless `canManageDatabase` is true. The candidate remains `NOT_RUN`.
 
 ## Resume point
 
