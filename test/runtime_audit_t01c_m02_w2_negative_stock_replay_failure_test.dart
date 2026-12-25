@@ -66,6 +66,12 @@ void main() {
       final beforeProfile =
           jsonDecode(beforeRow.read<String>('value')) as Map<String, dynamic>;
       final desiredValue = !store.runtime.profile.allowNegativeStock;
+      final eventCountBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update'",
+      ).getSingle();
+      final changesBefore = store.sync.changes.length;
       await db.customStatement('''
         CREATE TRIGGER w2_reject_negative_stock_profile_write
         BEFORE INSERT ON settings
@@ -89,6 +95,44 @@ void main() {
         final afterProfile =
             jsonDecode(afterRow.read<String>('value')) as Map<String, dynamic>;
         expect(afterProfile, beforeProfile);
+        final eventCountAfter = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+          "AND operation = 'update'",
+        ).getSingle();
+        expect(
+          eventCountAfter.read<int>('n') - eventCountBefore.read<int>('n'),
+          1,
+        );
+        final stagedChanges = store.sync.changes.skip(changesBefore).where(
+              (change) =>
+                  change.entityType == 'store_profile' &&
+                  change.entityId == 'store' &&
+                  change.operation == 'update',
+            );
+        expect(stagedChanges, hasLength(1));
+        final durableEvent = await db.customSelect(
+          'SELECT id, payload_json, is_synced FROM sync_events WHERE id = ?',
+          variables: <Variable<Object>>[
+            Variable<String>(stagedChanges.single.id),
+          ],
+        ).getSingle();
+        final payload =
+            jsonDecode(durableEvent.read<String>('payload_json'))
+                as Map<String, dynamic>;
+        expect(payload['allowNegativeStock'], desiredValue);
+        final eventId = durableEvent.read<String>('id');
+        final pendingRows = await db.customSelect(
+          'SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = ?',
+          variables: <Variable<Object>>[Variable<String>(eventId)],
+        ).getSingle();
+        final queueRows = await db.customSelect(
+          'SELECT COUNT(*) AS n FROM sync_queue WHERE change_id = ?',
+          variables: <Variable<Object>>[Variable<String>(eventId)],
+        ).getSingle();
+        final unsynced = durableEvent.read<int>('is_synced') == 0;
+        expect(pendingRows.read<int>('n'), unsynced ? 1 : 0);
+        expect(queueRows.read<int>('n'), unsynced ? 1 : 0);
       } finally {
         await db.customStatement(
           'DROP TRIGGER IF EXISTS w2_reject_negative_stock_profile_write',
