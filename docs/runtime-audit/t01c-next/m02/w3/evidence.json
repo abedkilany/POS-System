@@ -1351,6 +1351,31 @@
         "lib/features/sales/sales_page_product_dialogs.dart:343-357",
         "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart:13-88"
       ]
+    },
+    {
+      "requirement_id": "INV-010.normal",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The fixture creates an expiry batch from a stock movement, proves a viewer cannot set its status, then as a manager changes it to blocked and back to active. It also drives sale creation while blocked and asserts rejection with unchanged product stock and zero sale movements. This is a concrete owning-store success and consumer path for batch status. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:286-314",
+        "test/runtime_audit_w11_stock_expiry_test.dart:388-505"
+      ]
+    },
+    {
+      "requirement_id": "INV-010.physical_reads_writes",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The case reads inventory_batches directly from SQLite after the status write and checks status plus version increment. It separately queries sync_events for the batch entity and checks the status operation and blocked payload; after adjustment it reads stock_movements and checks batch, warehouse, source movement, quantity and reversal linkage. These independent SQL reads provide exact physical state evidence for this path. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:286-314",
+        "lib/data/app_store_inventory_count_reversal_batches.dart:366-455",
+        "test/runtime_audit_w11_stock_expiry_test.dart:388-620"
+      ]
     }
   ]
 }
