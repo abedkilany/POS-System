@@ -11,7 +11,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  test('AUD-T01C-M02-W2-SET-012-RI-01 repeated print settings save keeps one exact value',
+  test('AUD-T01C-M02-W2-SET-012-RI-01 repeated print settings save records both effects',
       () async {
     final AppStore store = await support.readyPhase5SqliteStore();
     final initial = store.runtime.profile;
@@ -28,6 +28,16 @@ void main() {
     final desired = initial.copyWith(
       printSettings: initial.printSettings.copyWith(documents: documents),
     );
+    final db = SqliteMigrationManager.database!;
+    final settingRowsBefore = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM local_key_values "
+      "WHERE key = 'store_profile_v5'",
+    ).getSingle();
+    final syncEventsBefore = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM sync_events "
+      "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+      "AND operation = 'update'",
+    ).getSingle();
 
     await store.runtime.updateStoreProfile(desired);
     await store.runtime.updateStoreProfile(desired);
@@ -38,7 +48,24 @@ void main() {
     expect(current.printerId, document.printerId);
     expect(current.directPrint, isTrue);
     expect(current.copies, 2);
-    final db = SqliteMigrationManager.database!;
+    final settingRowsAfter = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM local_key_values "
+      "WHERE key = 'store_profile_v5'",
+    ).getSingle();
+    final syncEventsAfter = await db.customSelect(
+      "SELECT COUNT(*) AS n FROM sync_events "
+      "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+      "AND operation = 'update'",
+    ).getSingle();
+    expect(
+      settingRowsAfter.read<int>('n'),
+      settingRowsBefore.read<int>('n'),
+    );
+    expect(
+      syncEventsAfter.read<int>('n') - syncEventsBefore.read<int>('n'),
+      2,
+      reason: 'the current owner appends one sync event for each repeated save',
+    );
     final storedRow = await db.customSelect(
       "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
     ).getSingle();
