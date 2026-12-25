@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "b22a4211da4f5814c531e883c1007023aa254bfd",
+  "scope": "M01-W1 AUX-071 cross-module materialization and replay observations",
+  "bundle_summary": {
+    "keys": 2,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-071.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+        "selector": "cash history access gate prevents legacy ledger materialization for a denied actor",
+        "line": 140
+      },
+      "source_reference": "lib/core/services/payment_voucher_service_methods_06.dart:193-233; test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart:154-225",
+      "verification_logic": "The owner route reads an existing customer account transaction from the accounting table and materializes the matching cash receipt into cash_ledger_transactions. Direct SQL assertions preserve the common reference identity and verify the cash row amount and direction, while the customer-ledger case separately observes receipt lookup and print output.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+        "selector": "cash history materialization remains stable after SQLite reopen",
+        "line": 357
+      },
+      "source_reference": "lib/core/services/payment_voucher_service_methods_06.dart:193-233; test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart:357-483",
+      "verification_logic": "Opening the Cash Box triggers materialization before and after SQLite reopen for the same source account transaction. The independent post-reopen query requires exactly one cash-ledger row with the original row ID, amount, direction and reference, demonstrating a stable replay result across a fresh store.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
