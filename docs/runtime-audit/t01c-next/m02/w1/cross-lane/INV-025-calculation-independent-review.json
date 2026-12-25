@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "INV-025.calculation",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w12_printing_test.dart:102-132",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:31-33",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:74-104",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:136-143"
+  ],
+  "review": "The candidate independently queries warehouse_inventory, asserts quantity 3, passes that value into WarehouseInventoryPdfRow, and builds PDF bytes. Its output assertion checks only the `%PDF-` header; it does not decode/render text or otherwise assert the expected product and quantity appear in the artifact. The service filters zero rows and maps printable row name/code/formatted quantity/unit into the table, with _formatQuantity converting integral values to whole-number strings. Those calculations are source-visible but their output is not observed by this candidate. Keep PARTIAL/NOT_RUN until an artifact-content observer or supported rendered-text assertion establishes the computed amount/quantity. No test was run."
+}
