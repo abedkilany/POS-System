@@ -178,3 +178,7 @@ audit/t01c/next/m02/w1,a9ab642316b814ecce72f8ebec0b6c14c7057bfe,current-next,M02
 
 audit/t01c/next/m02/w1,d8aaa6e028f04d3872469dfe1cb857d14f73a22d,current-next,M02-W1 continuation worker,remote verified; SET-020 failure scope review
 audit/t01c/next/m02-w3,9720a6e5659d59f9c75032062b7ed4ab212c18c9,current-next,M02-W3 continuation worker,remote verified; SEC-012 remote/local failure gap review
+
+audit/t01c/next/m02/w1,6f4c84b71c893ccce262142c3d91988d62bb98a7,current-next,M02-W1 continuation worker,remote verified; PRD-015 history ordering candidate retained PARTIAL
+audit/t01c/next/m02-w2,40fd2a6c33690c5284858978c87e3d354d7c6682,current-next,M02-W2 continuation worker,remote verified; PRD-024 lost-update concurrency blocker
+audit/t01c/next/m02-w3,d944c6802977501620b7ff19cf3664c2db1fbcec,current-next,M02-W3 continuation worker,remote verified; PRD-001 failure witness API/UI boundary

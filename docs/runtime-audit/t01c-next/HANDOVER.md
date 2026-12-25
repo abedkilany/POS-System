@@ -557,3 +557,10 @@ W1 reviewed `SET-006.failure_atomicity` after its durable-row assertions were st
 W1 reviewed `SET-020.failure_atomicity`; despite a branch replacement assertion, the shared failure witness does not drive the indexed organization UI or inspect durable sync rows, so it remains PARTIAL/NOT_RUN. W3 reviewed `SEC-012.failure_atomicity`: remote password success and local owner persistence are separate, while current tests cover success only; no injected local failure/recovery witness exists, so the row remains PARTIAL/NOT_RUN with required observations documented.
 
 Counts remain M02 436 accepted / 208 open, repository 2,231 accepted / 1,197 open. Latest worker heads verified: W1 `d8aaa6e028f04d3872469dfe1cb857d14f73a22d`, W2 `78903cd7f736b7d137a0904b879995cf002bc02c`, W3 `9720a6e5659d59f9c75032062b7ed4ab212c18c9`.
+
+
+## M02 continuation — 2026-12-25 18:34 UTC
+
+W2 documented `PRD-024.concurrency` as a read-modify-write race on the shared `quick-product-pages` JSON scalar: concurrent calls may select the same empty slot and overwrite each other, and the durable write path has no enclosing operation lock. It remains MISSING/NOT_RUN. W3 added `PRD-001.failure_atomicity` using an injected product event-write failure and later save/readback; it remains PARTIAL/NOT_RUN because the test drives the catalog API rather than quick-create widgets. W1 strengthened `PRD-015.retry_idempotency` history order but left it PARTIAL/NOT_RUN because batch identity is time-derived without a request key.
+
+M02 remains 436 accepted / 208 open; repository remains 2,231 accepted / 1,197 open. Latest verified worker heads: W1 `6f4c84b71c893ccce262142c3d91988d62bb98a7`, W2 `40fd2a6c33690c5284858978c87e3d354d7c6682`, W3 `d944c6802977501620b7ff19cf3664c2db1fbcec`.
