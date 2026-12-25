@@ -329,3 +329,8 @@ Decision 198 accepted `INV-016.sync` for exact local durable sync payloads on re
 ## M02 continuation — 2026-12-25 19:04 UTC
 
 Productivity since the continuation’s starting worker heads: W1 changed 14 files, including 2 test files; W2 changed 16 files, including 6 test files; W3 changed 8 files, including 6 test files. The remaining files were evidence/manifest/technical blocker notes. None of those tests were executed. W1’s `INV-031.reversal` review confirms only local draft removal after a rejected transfer; no persisted compensating effects are covered. Current M02 status remains 419 accepted, 158 partial, 49 missing, 18 blocked, with no blank technical references in the open inventory.
+
+
+## M02 continuation — 2026-12-25 19:06 UTC
+
+Decision 199 accepted the PRD-018 price-history UI witness. M02 now has 420 accepted, 157 partial, 49 missing, and 18 blocked; all remain `NOT_RUN`. W1’s BAR-003 failure review documents separate per-product persistence and cache/outbox mutation before durable completion; the candidate remains MISSING pending behavior evidence/recovery. Latest verified worker heads: W1 `db3d7811c48ac85b2f8cf4a4534a9a31077a90c5`, W2 `b88a93122bc4368379e1d088fc084d9652740bbb`, W3 `29a2fd457e5e0837899042c54fda6da313e61c23`.

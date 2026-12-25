@@ -157,3 +157,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `PRD-025.sync` remains PARTIAL: the CSV route writes local drafts/outbox events, but there is no available witness for remote receiver application or ACK; the worker also reported the candidate test locator is missing in this checkout. Keep the local queue behavior distinct from delivery semantics.
+
+
+`BAR-003.failure_atomicity` remains MISSING: the UI loop performs separate writes, and each write changes cache/outbox before waiting for durable storage; an unrun second-row trigger candidate shows the relevant boundary but does not establish recovery (`m02/w1/BAR-003-failure-atomicity-review.json`).

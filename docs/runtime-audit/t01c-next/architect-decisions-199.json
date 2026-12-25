@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-018.normal",
+      "manager": "M02",
+      "manager_head": "29a2fd457e5e0837899042c54fda6da313e61c23",
+      "witness_revision": "29a2fd457e5e0837899042c54fda6da313e61c23",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_history_view_test.dart",
+      "line": 13,
+      "end_line": 59,
+      "selector": "AUD-T01C-M02-W3-PRD-018-N-01 products page displays persisted price history",
+      "reason": "The test seeds two price revisions through the catalog owner, opens the Products page price-history control, and checks the product title, exact 8.5 to 9.25 USD change, and manual-change source. This verifies the indexed user-visible price-history path and displayed revision data; execution remains NOT_RUN."
+    }
+  ]
+}
