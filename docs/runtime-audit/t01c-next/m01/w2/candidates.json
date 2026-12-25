@@ -117,5 +117,12 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
     "selector": "reselecting a quotation product increments quantity and total",
     "reason": "The first selection on the owner quotation draft path yields one visible line of quantity 1 at USD 10.00 and a total of USD 10.00. This directly verifies the indexed add-product operation reaches the expected draft result before the test repeats the selection; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "QUO-005.permissions",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+    "selector": "quotation product adding is disabled without quotation management permission",
+    "reason": "Applies only salesView to a restricted actor and checks canViewQuotations=true and canManageQuotations=false. On the owner QuotationsPage, the new-quotation action is present but has a null callback and no quotation dialog opens, so the nested add-product action is unreachable for this actor. Static source gates both create entrypoints on canManageQuotations. Execution remains NOT_RUN."
   }
 ]

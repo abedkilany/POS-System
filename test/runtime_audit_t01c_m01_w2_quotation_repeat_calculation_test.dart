@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/features/sales/quotations_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -65,6 +67,57 @@ void main() {
       expect(find.text('2 x 10.00'), findsOneWidget);
       expect(find.text('${tr.text('total')}: 20.00 USD'), findsOneWidget);
       expect(store.commerce.saleQuotations.length, before);
+    },
+  );
+
+  testWidgets(
+    'quotation product adding is disabled without quotation management permission',
+    (tester) async {
+      final store = await support.readyPhase5SqliteStore();
+      const id = 'm01-w2-quotation-viewer';
+      final grants = <AppPermission>{AppPermission.salesView};
+      await store.security.applySessionUser(
+        activeUser: AppUser(
+          id: id,
+          fullName: 'M01 W2 quotation viewer',
+          username: id,
+          roleId: 'm01-w2-quotation-viewer-role',
+          passwordHash: '',
+          extraPermissions: grants,
+        ),
+        currentRole: 'M01 W2 quotation viewer',
+        permissions: grants,
+        rememberLogin: false,
+      );
+      expect(store.security.canViewQuotations, isTrue);
+      expect(store.security.canManageQuotations, isFalse);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: QuotationsPage(store: store),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(QuotationsPage)));
+      final newQuotation = find.byTooltip(tr.text('new_quotation'));
+      expect(newQuotation, findsOneWidget);
+      expect(tester.widget<IconButton>(newQuotation).onPressed, isNull);
+      final newQuotationFab = find.widgetWithText(
+        FloatingActionButton,
+        tr.text('new_quotation'),
+      );
+      expect(newQuotationFab, findsOneWidget);
+      expect(
+        tester.widget<FloatingActionButton>(newQuotationFab).onPressed,
+        isNull,
+      );
+      expect(find.byType(AlertDialog), findsNothing);
     },
   );
 }
