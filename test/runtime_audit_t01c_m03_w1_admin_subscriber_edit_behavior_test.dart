@@ -93,6 +93,16 @@ void main() {
       expect(patchBodies.single['fullName'], 'M03 subscriber updated');
       expect(patchBodies.single['username'], 'm03subscriber');
       expect(find.text('M03 subscriber updated'), findsOneWidget);
+
+      await tester.tap(find.byTooltip(tr.text('edit_subscriber')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle();
+
+      expect(patchBodies, hasLength(2));
+      expect(patchBodies[1]['accountId'], patchBodies[0]['accountId']);
+      expect(patchBodies[1]['fullName'], patchBodies[0]['fullName']);
+      expect(find.text('M03 subscriber updated'), findsOneWidget);
     }, () => client);
   });
 
