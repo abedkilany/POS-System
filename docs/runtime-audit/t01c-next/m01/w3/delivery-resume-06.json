@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "68c35ab4",
+  "scope": "M01-W3 cash drawer opening failure atomicity",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-001.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_drawer_open_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH001-FA opening drawer rolls back when session insert fails",
+        "line": 13
+      },
+      "source_reference": "lib/core/services/accounting_service_cash_drawers.dart:75-155; lib/core/services/accounting_service_accounting_helpers.dart:221-260",
+      "verification_logic": "The witness creates an isolated drawer location, injects an SQLite ABORT on that location's cash_drawer_sessions insert, and calls openCashDrawer. It checks the exact trigger error, then independently reads the location device binding and count of persisted sessions. The insert and in-transaction binding update must both roll back; no session remains.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Static trigger-to-write mapping, transaction scope and exact post-failure reads are offered for independent review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
