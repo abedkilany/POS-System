@@ -169,3 +169,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `BAR-005.permissions` remains PARTIAL: a view-only actor cannot enter the barcode editor, but no authorized clipboard write/copy result is observed (`m02/w1/BAR-005-permissions-review.json`). `SET-012.physical_reads_writes` remains PARTIAL because the current Settings test reloads the printer choice but does not read the durable local key/value row independently (`m02/w2/continuation-30.md`). `SET-016.cross_module`, `SET-002.cross_module`, and `PRD-021.cross_module` map service/API wiring and durable state but do not drive the indexed widget callback.
+
+
+`INV-020.failure_atomicity` was accepted in decision 206 only for the late `warehouse_transfer_orders` update failure boundary inside transfer editing. The witness checks durable order/items, both warehouse quantities, active movement rows and posted-edit sync events remain unchanged; it does not certify other failure points. Execution remains `NOT_RUN`. `INV-005.cross_module` and `AUX-064.invalid_boundary` have new unexecuted candidates and are pending independent review.

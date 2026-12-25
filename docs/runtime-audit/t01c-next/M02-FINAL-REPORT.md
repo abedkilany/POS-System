@@ -2,9 +2,9 @@
 
 ## Current continuation checkpoint — active work
 
-The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–194 independently accepted 34 M02 pairs. M02 now has 426 `ACCEPTED_NOT_RUN` and 218 open pairs: 151 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
+The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–206 independently accepted 48 M02 pairs. M02 now has 427 `ACCEPTED_NOT_RUN` and 217 open pairs: 150 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
 
-The central ledger reports 3,428 mandatory pairs, 2,221 statically accepted, 1,207 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
+The central ledger reports 3,428 mandatory pairs, 2,222 statically accepted, 1,206 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
 
 ## Worker status and output
 
@@ -44,8 +44,15 @@ Other `PARTIAL` and `MISSING` items remain open because the current record lacks
 - M02-W2: `audit/t01c/next/m02-w2` at `d263df817ff9e84f99be071eaa8eafe53c74c409`.
 - M02-W3: `audit/t01c/next/m02-w3` at `c5430c5217ed47d60309fccf6989c1ed0f1d9d54`.
 
-No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,221 statically accepted, 1,207 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
+No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,222 statically accepted, 1,206 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
 
 ## Exact resume point
 
 Resume from the final architect branch commit containing this handover (the branch must still be `audit/t01c/next/architect-m02`). First compare all four local heads with GitHub. Then read this report, [M02-remaining.csv](M02-remaining.csv), worker evidence manifests and current `BLOCKERS.md`; continue only M02-owned open requirements. Keep W1/W2/W3 in their existing ownership lanes. Do not re-review already accepted rows unless ledger references are inconsistent. Preserve `NOT_RUN`; never accept an item without an adequate behavioral witness. Do not modify application code or merge to `main`/central.
+
+
+## M02 continuation — 2026-12-25 17:31 UTC
+
+Decision 206 accepted `INV-020.failure_atomicity` for the late SQLite order-update failure boundary in transfer editing. Its witness checks prior durable version/items, source and destination stock, active movement count, and posted-edit sync count; the scope is limited to this transaction boundary. M02 now has 427 accepted, 150 partial, 49 missing, and 18 blocked. Repository totals are 2,222 accepted and 1,206 open. All evidence remains `NOT_RUN`.
+
+W1 independently reviewed the W2 `INV-022.normal` transfer-history witness and kept it PARTIAL because it uses the API rather than the indexed history UI. Latest remote heads observed: W1 `43621f3dc64a39be71f7c388e569e554efe64e13`, W2 `1acdcb46a74997abe592187157fa59afe737eb3f`, W3 `bb9aa89b4ef426967c623412df370776180302ae`. W2 strengthened `INV-005.cross_module` with direct reversal/replacement journal-line assertions; W3 added `AUX-064.invalid_boundary` for a ledger/valuation mismatch. Both await independent review and remain open. Workers have been assigned cross-reviews and new distinct M02-only work. Requested worker configuration remains `gpt-6-luna` / `high`; no runtime receipt is available for independent verification, and the architect runtime model/effort also cannot be independently queried.

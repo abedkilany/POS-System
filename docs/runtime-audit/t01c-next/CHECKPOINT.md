@@ -379,3 +379,8 @@ Decision 204 accepted `INV-005.failure_atomicity` for the targeted replacement-j
 ## M02 continuation — 2026-12-25 19:27 UTC
 
 Decision 205 accepted the negative-quantity boundary for individual warehouse transfer. M02 now has 426 accepted, 151 partial, 49 missing, and 18 blocked; repository totals are 2,221 accepted and 1,207 open. W1 mapped AUX-063 production-route limits; W2 added INV-007/INV-005 rollback candidates; W3 added INV-020 late-write rollback candidate. All new candidates remain NOT_RUN.
+
+
+## M02 continuation — 2026-12-25 17:31 UTC
+
+Decision 206 accepted `INV-020.failure_atomicity` for the tested late transfer-order update failure boundary only. Repository totals: 3,428 mandatory pairs, 2,222 accepted, 1,206 open, 298 historical cells; M02: 427 accepted, 150 partial, 49 missing, 18 blocked. Every execution field remains `NOT_RUN`. Latest remote M02 worker heads verified: W1 `43621f3dc64a39be71f7c388e569e554efe64e13`, W2 `1acdcb46a74997abe592187157fa59afe737eb3f`, W3 `bb9aa89b4ef426967c623412df370776180302ae`. New W2 `INV-005.cross_module` and W3 `AUX-064.invalid_boundary` candidates await independent review. Workers remain assigned distinct M02-only follow-up work. Requested configuration is `gpt-6-luna` / `high`; independent runtime receipts are unavailable, including for the architect.

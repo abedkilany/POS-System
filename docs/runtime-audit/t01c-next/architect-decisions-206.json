@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-020.failure_atomicity",
+      "manager": "M02",
+      "manager_head": "79faba62f18e407464cf2294185b86038d34edd6",
+      "witness_revision": "79faba62f18e407464cf2294185b86038d34edd6",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 906,
+      "end_line": 1101,
+      "selector": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "reason": "The test injects a SQLite abort on the late warehouse_transfer_orders update after edit work has started. It independently checks the prior durable order version and items, source/destination quantities, active movement-row count, and posted-edit sync-event count remain unchanged. Static source review confirms edit effects run inside sqliteDb.transaction and listener/cache updates are after the transaction. This certifies the targeted late-write failure boundary only; execution remains NOT_RUN."
+    }
+  ]
+}
