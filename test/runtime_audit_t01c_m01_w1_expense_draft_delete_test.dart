@@ -312,6 +312,22 @@ void main() {
             widget.decoration?.labelText == tr.text('english_name'),
       );
       expect(typeName, findsOneWidget);
+      final typesBeforeRejectedSave = await tester.runAsync(() =>
+          SqliteMigrationManager.database!.customSelect(
+            "SELECT value FROM settings WHERE key = 'expense_types_master_v1'",
+          ).get());
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('required')), findsOneWidget);
+      final typesAfterRejectedSave = await tester.runAsync(() =>
+          SqliteMigrationManager.database!.customSelect(
+            "SELECT value FROM settings WHERE key = 'expense_types_master_v1'",
+          ).get());
+      expect(typesAfterRejectedSave, isNotNull);
+      expect(
+        typesAfterRejectedSave!.map((row) => row.data).toList(),
+        typesBeforeRejectedSave!.map((row) => row.data).toList(),
+      );
       await tester.enterText(typeName, 'M01 W1 Audit Type');
       await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
