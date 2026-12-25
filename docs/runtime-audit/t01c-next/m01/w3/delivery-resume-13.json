@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "e5591f10c01b08b2b769e8317aa5b3992729f111",
+  "scope": "M01-W3 unpaid customer receivables PDF artifact generation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-008.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_pdf_test.dart",
+        "selector": "customer receivables report builds a PDF for unpaid balances",
+        "line": 7
+      },
+      "source_reference": "lib/features/customers/customers_page.dart:231-278; lib/core/services/customer_receivables_pdf_service.dart:19-53",
+      "verification_logic": "The test calls the same CustomerReceivablesPdfService.build generator used by the Customers page print path with a positive unpaid customer balance and independently asserts a PDF signature and nontrivial output size. This is scoped to successful PDF artifact construction for a non-empty unpaid-account report. It does not claim that the UI action dispatches to a printer or that the generated PDF's rendered text has been verified.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Platform print dispatch and rendered field content are not covered by this artifact-only witness; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
