@@ -773,6 +773,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_permission_test.dart",
       "selector": "AUD-T01C-M02-W1-SEC-011-P-01 backup reader cannot recover store identity",
       "reason": "Drives SettingsPage with backupExport but without backupManage and an identity-recovery state. It confirms the exact Recover Store Identity UI action is disabled; source line 739-743 gates the handler on backupManage. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-013.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w1_registration_permission_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-013-P-01 denied online registration does not provision a local owner",
+      "reason": "Drives LoginGatePage registration with an empty local store and a mocked control-plane 403. It checks the exact normalized request and confirms no owner, auth cache, or identity change is applied. The route returns on a rejected remote result before cache or local-owner provisioning; execution remains NOT_RUN."
     }
   ],
   "historical": [
