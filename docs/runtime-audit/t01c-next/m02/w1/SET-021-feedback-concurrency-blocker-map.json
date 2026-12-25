@@ -9,7 +9,7 @@
     "current_status_counts": {
       "MISSING": 1
     },
-    "evidence_update": "Strengthens the overlapping feedback burst candidate to observe exactly one haptic platform call across 24 requests, with sound disabled; all returned sound outcomes are false and cooldown remains active. Execution stays NOT_RUN pending independent review.",
+    "evidence_update": "Invokes the actual Settings Devices Test feedback button 24 times concurrently; the callback uses force:true. With sound disabled and vibration enabled, the platform observer checks 24 haptics. Execution remains NOT_RUN pending independent review.",
     "acceptance_claims": 1,
     "execution": "NOT_RUN"
   },
@@ -20,16 +20,16 @@
       "current_status": "MISSING",
       "witness": {
         "test_path": "test/runtime_audit_t01c_m02_w1_barcode_feedback_concurrency_test.dart",
-        "selector": "AUD-T01C-M02-W1-SET-021-C-01 concurrent feedback requests share cooldown admission",
-        "line_start": 9,
-        "line_end": 47
+        "selector": "AUD-T01C-M02-W1-SET-021-C-01 concurrent forced settings feedback requests each vibrate",
+        "line_start": 31,
+        "line_end": 89
       },
       "source_reference": [
         "lib/features/settings/settings_page_backup_widgets.dart:65-70",
         "lib/core/services/barcode_feedback_service.dart:91-116",
-        "test/runtime_audit_t01c_m02_w1_barcode_feedback_route_test.dart:67-86"
+        "test/runtime_audit_t01c_m02_w1_barcode_feedback_concurrency_test.dart:31-89"
       ],
-      "verification_logic": "Waits for cooldown admission, configures sound off and vibration on, overlaps 24 unforced success requests, then asserts the shared cooldown remains active and exactly one platform haptic call occurred. The single side effect identifies one admitted operation while the other 23 are rejected. Execution is NOT_RUN.",
+      "verification_logic": "Pumps the Settings page, selects Devices, captures the actual Test feedback button whose production callback calls play(force: true), invokes that callback 24 times without awaiting between calls, then waits for and asserts 24 haptic platform calls. This verifies each forced concurrent request reaches its observable feedback effect even with the normal cooldown active. Execution is NOT_RUN.",
       "proposed_status": "CANDIDATE_FOR_REVIEW",
       "blocker": "NOT_RUN; requires independent semantic review before status change.",
       "execution": "NOT_RUN"
