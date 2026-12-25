@@ -57,6 +57,22 @@ void main() {
         after.map((row) => row.read<String>('id')).toList(),
         <String>[first.id],
       );
+      final durableSession = await database.customSelect(
+        "SELECT id, notes, status FROM inventory_counts WHERE status = 'open'",
+      ).getSingle();
+      expect(durableSession.read<String>('id'), first.id);
+      expect(
+        durableSession.read<String>('notes'),
+        'M02 W1 only active count fixture',
+      );
+      expect(durableSession.read<String>('status'), 'open');
+      final rejectedRows = await database.customSelect(
+        'SELECT id FROM inventory_counts WHERE notes = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>('M02 W1 rejected duplicate open session'),
+        ],
+      ).get();
+      expect(rejectedRows, isEmpty);
     },
   );
 }
