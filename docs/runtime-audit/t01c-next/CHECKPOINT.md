@@ -625,3 +625,6 @@ Decision 216 accepts `BAR-005.permissions` for the existing-product editor copy 
 
 
 INV-013 failure review: W2 independently confirmed the strengthened raw SQLite child-line read, but the requirement remains PARTIAL because `countInventoryLine` updates cache before durable persistence and has no cache rollback (`app_store_inventory.dart:94-110`); the durable parent/child transaction rolls back while the in-memory line stays changed. The ledger now records this specific divergence and refs. Execution remains NOT_RUN.
+
+
+Follow-up source reviews: `PRD-019.physical_reads_writes` remains PARTIAL because the snapshot candidate omits the separate latest-purchase query (`app_store_pricing_costing_policy.dart`); `INV-025.calculation` remains PARTIAL because generated PDF bytes are only checked for a header, not the derived stock value/units. W1's SET-012 retry review confirms duplicate sync events but no replay identity/contract, so it remains MISSING. No status count changed.

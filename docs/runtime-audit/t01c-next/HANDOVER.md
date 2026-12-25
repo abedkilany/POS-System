@@ -661,3 +661,6 @@ Latest decision checkpoint: Decision 216 accepts `BAR-005.permissions` for the e
 
 
 Independent review of W1's INV-013.failure_atomicity strengthening retained PARTIAL/NOT_RUN: after an injected parent write abort, the live line is counted (qty 3 plus note), while the durable child row remains at qty 0/empty note because the parent/child transaction rolled back. The owner mutates cache before awaiting persistence and has no compensating cache rollback. This is a concrete divergence, not atomicity. See `M02-remaining.csv` for specific source refs.
+
+
+W2's latest source reviews narrow PRD-019 physical reads and INV-025 PDF calculation: the cost candidate omits the owner's latest-purchase query over `inventory_batches`/`stock_movements`, and the warehouse PDF candidate only checks a PDF header without asserting rendered stock quantity/units. Both stay PARTIAL/NOT_RUN with exact refs in `M02-remaining.csv`. W1 independently reviewed SET-012 retry evidence and retained MISSING: duplicate identical sync events are visible, but no request identity or approved retry contract distinguishes a replay from two intentional saves.

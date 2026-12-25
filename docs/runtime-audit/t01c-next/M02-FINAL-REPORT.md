@@ -305,3 +305,6 @@ Decision 216 accepts `BAR-005.permissions` in a deliberately narrow scope: the a
 
 
 W1 strengthened INV-013 failure evidence with a direct query of `inventory_count_lines`; W2 independently reviewed it. The row stays PARTIAL because the source mutates the in-memory count line before the awaited DB write and does not compensate it after the transactional durable write aborts. The live counted state diverges from the durable old row; this does not establish atomicity or recovery. Exact technical refs are in the updated `M02-remaining.csv`.
+
+
+W2's latest specific gaps are PRD-019 physical reads (missing latest-purchase inventory batch/movement observation) and INV-025 PDF calculation (the candidate does not inspect encoded quantity/unit content). W1's independent SET-012 retry review confirms repeated saves create matching durable events but leaves the retry contract unresolved. These rows remain open and NOT_RUN; the CSV now carries the row-level technical reasons and code refs.
