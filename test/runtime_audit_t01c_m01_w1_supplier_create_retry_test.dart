@@ -32,7 +32,7 @@ void main() {
             name: 'M01 W1 Retry Supplier',
             phone: '555-7101',
             address: 'W1 retry address',
-            notes: 'first attempt is intentionally aborted',
+            notes: 'same payload on every attempt',
           )),
           throwsA(anything),
         );
@@ -47,7 +47,7 @@ void main() {
         name: 'M01 W1 Retry Supplier',
         phone: '555-7101',
         address: 'W1 retry address',
-        notes: 'successful retry',
+        notes: 'same payload on every attempt',
       ));
 
       final rows = await database.customSelect(
