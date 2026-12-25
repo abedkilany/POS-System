@@ -318,3 +318,7 @@ audit/t01c/next/architect-m02,048d47a,current-next,M02 architect continuation,re
 audit/t01c/next/m02/w1,1efa5431d6684dc7ab2b251f76ea98ddf00770e6,current-next,M02-W1 continuation worker,INV-003 normal independent review
 audit/t01c/next/m02-w2,10d768ecac2c28762ff4007ab76ae7f1fa35363b,current-next,M02-W2 continuation worker,SEC-009 failure outbox witness
 audit/t01c/next/m02-w3,1601e0610453f7fa170f2a6e96efd6ab9ddc3dfc,current-next,M02-W3 continuation worker,SEC-009 failure independent review
+audit/t01c/next/architect-m02,f6745d7e,current-next,M02 architect continuation,local checkpoint pending publication
+audit/t01c/next/m02/w1,57b5651019f93870fa21c5a1f6b179711d7dc94d,current-next,M02-W1 continuation worker,SEC-014 retry source review
+audit/t01c/next/m02-w2,f767d9a6d6ebf047baeb18fd4db73172bd8378c0,current-next,M02-W2 continuation worker,PRD-024 concurrency seam blocker
+audit/t01c/next/m02-w3,60e928cbc0d7a4b0c775299e84222ac0914f410f,current-next,M02-W3 continuation worker,PRD-024 independent concurrency review
