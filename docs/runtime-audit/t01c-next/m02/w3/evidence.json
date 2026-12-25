@@ -1115,6 +1115,31 @@
         "lib/models/store_profile_split_02.dart:495-563",
         "test/runtime_audit_w14_store_currency_test.dart:561-598"
       ]
+    },
+    {
+      "requirement_id": "SET-005.concurrency",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-005-C-01 concurrent edits preserve one complete profile snapshot",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test concurrently submits one full StoreProfile with organization branding field logoFileName changed and a second profile with only country changed. After reload, it checks the persisted profile is the complete first snapshot (including the exact logoFileName) or the complete second snapshot (including the original logoFileName), excluding a hybrid branding/profile result. This witnesses the shared-profile concurrency boundary for the logo filename field. It does not exercise the branding editor widget or image-asset merge behavior; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "test/runtime_audit_w14_store_currency_test.dart:491-535"
+      ]
+    },
+    {
+      "requirement_id": "SET-005.failure_atomicity",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-005-FA-01 injected store-profile persistence failure leaves profile unchanged",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test injects a SQLite abort on the shared store_profile_v5 write while the attempted profile changes logoFileName to must-rollback.png. It asserts the live profile retains its original logo filename, no store_profile sync change is queued, the independently selected settings.value remains byte-for-byte unchanged, and a subsequent reload retains the old profile. This witnesses the durable/cache/sync failure boundary for the branding filename setting; it does not drive the branding editor widget or exercise logo binary asset replacement. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-475",
+        "test/runtime_audit_w14_store_currency_test.dart:855-960"
+      ]
     }
   ]
 }
