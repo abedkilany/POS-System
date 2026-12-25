@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-006.concurrency",
+      "manager": "M02",
+      "manager_head": "21e6c139748b4030d8cef4214355fd471d54de65",
+      "witness_revision": "21e6c139748b4030d8cef4214355fd471d54de65",
+      "test_path": "test/runtime_audit_t01c_m02_w2_user_delete_concurrency_test.dart",
+      "line": 14,
+      "end_line": 78,
+      "selector": "AUD-T01C-M02-W2-SEC-006 concurrent deletion produces one durable delete",
+      "reason": "Two same-ID deleteUser calls overlap: source removes the row before its first await, so the test expects one successful operation and one StateError. It independently verifies cache/SQLite absence and exactly one pending delete payload. The result is scoped to the tested local invocation race; static acceptance only, execution remains NOT_RUN."
+    }
+  ]
+}
