@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -81,6 +83,21 @@ void main() {
         updateEvents.read<int>('n'),
         baselineUpdateCount.read<int>('n') + 1,
       );
+      final attemptedEvent = await db.customSelect(
+        '''SELECT operation, payload_json FROM sync_events
+           WHERE entity_type = 'supplier_product_price'
+             AND entity_id = ? AND operation = 'update'
+           ORDER BY sequence DESC LIMIT 1''',
+        variables: const <Variable<Object>>[Variable<String>(priceId)],
+      ).getSingle();
+      expect(attemptedEvent.read<String>('operation'), 'update');
+      final attemptedPayload =
+          jsonDecode(attemptedEvent.read<String>('payload_json'))
+              as Map<String, dynamic>;
+      expect(attemptedPayload['id'], priceId);
+      expect(attemptedPayload['productId'], product.id);
+      expect(attemptedPayload['supplierId'], original.supplierId);
+      expect((attemptedPayload['cost'] as num).toDouble(), 2.5);
     },
   );
 }

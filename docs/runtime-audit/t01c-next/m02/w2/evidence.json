@@ -343,12 +343,6 @@
       "reason": "After the public posted-adjustment edit, the test directly queries the original journal, its posted reversal link, the v2 replacement journal and each journal\u2019s durable debit/credit lines. For the seeded five units at unit cost four edited to two units, it expects reversal totals of 20/20 and replacement totals of 8/8. This is a cross-module accounting observation; candidate remains PARTIAL and NOT_RUN pending independent review."
     },
     {
-      "requirement_id": "PRD-020.failure_atomicity",
-      "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_failure_atomicity_test.dart",
-      "selector": "AUD-T01C-M02-W2-PRD-020-FA failed supplier price update exposes cache and outbox divergence",
-      "reason": "The candidate seeds one supplier price, injects an abort on the subsequent INSERT OR REPLACE row persistence, and invokes addOrUpdateSupplierProductPrice. It directly checks the changed AppStore price, unchanged physical supplier_product_prices row/version/history and the attempted update event. This is a negative failure-divergence finding and does not prove successful atomicity; keep PARTIAL / NOT_RUN pending independent review or an approved failure contract."
-    },
-    {
       "requirement_id": "INV-031.normal",
       "test_path": "test/runtime_audit_w12_traceability_test.dart",
       "selector": "Removing the rendered product clears the transfer draft line and keeps product and stock intact",
@@ -503,6 +497,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_quick_product_failure_atomicity_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-024-FA-01 quick-grid mirror failure leaves scalar stores split",
       "reason": "The unrun public Products form candidate injects failure at the compatibility mirror after the settings scalar succeeds, then compares settings, local_key_values, and LocalDatabaseService mirror postimages. This is split-failure evidence, not passing atomicity; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-020.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-020-FA failed supplier price update exposes cache and outbox divergence",
+      "reason": "The candidate seeds one supplier price, injects an abort on the subsequent INSERT OR REPLACE row persistence, and invokes addOrUpdateSupplierProductPrice. It directly checks the changed AppStore price, unchanged physical supplier_product_prices row/version/history and the attempted update event. This is a negative failure-divergence finding and does not prove successful atomicity; keep PARTIAL / NOT_RUN pending independent review or an approved failure contract."
     }
   ]
 }
