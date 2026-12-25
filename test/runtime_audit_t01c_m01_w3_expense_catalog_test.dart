@@ -1,0 +1,125 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/expenses/expenses_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/expense.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+const _categoriesKey = 'expense_categories_master_v1';
+
+Widget _page(AppStore store) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: ExpensesPage(store: store)),
+    );
+
+Future<void> _setExpenseManager(AppStore store) async {
+  const permissions = <String>{AppPermission.expensesManage};
+  await store.security.applySessionUser(
+    activeUser: const AppUser(
+      id: 'm01-w3-exp015-manager',
+      fullName: 'W3 Expense Manager',
+      username: 'm01-w3-exp015-manager',
+      roleId: 'm01-w3-exp015-manager',
+      passwordHash: '',
+      extraPermissions: permissions,
+    ),
+    currentRole: 'W3 Expense Manager',
+    permissions: permissions,
+    rememberLogin: false,
+  );
+}
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  // AUD-T01C-M01-W3-EXP015-NORMAL
+  // AUD-T01C-M01-W3-EXP015-INVALID_BOUNDARY
+  // AUD-T01C-M01-W3-EXP015-PHYSICAL_READS_WRITES
+  testWidgets(
+    'category manager deletes unused entries and archives a category referenced by a saved expense',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateExpense(Expense(
+          id: 'm01-w3-exp015-used-category',
+          title: 'W3 Office Cost',
+          category: 'Office',
+          amount: 18,
+          date: DateTime(2026, 1, 3),
+          notes: 'Expense catalog archival witness',
+        ));
+        await _setExpenseManager(ready);
+        return ready;
+      }))!;
+
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      await tester.tap(find.text(tr.text('add_expense')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.byTooltip(tr.text('manage_expense_categories')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      Future<void> deleteCategoryByEnglishName(String name) async {
+        final categoryRow = find.ancestor(
+          of: find.text(name),
+          matching: find.byType(ListTile),
+        );
+        expect(categoryRow, findsOneWidget);
+        await tester.tap(
+          find.descendant(
+            of: categoryRow,
+            matching: find.byTooltip(tr.text('delete')),
+          ),
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      await deleteCategoryByEnglishName('Other');
+      await deleteCategoryByEnglishName('Office');
+      expect(find.text('Other'), findsNothing);
+      expect(find.text('Office'), findsNothing);
+      await tester.tap(find.text(tr.text('done')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final raw = LocalDatabaseService.getString(_categoriesKey);
+      expect(raw, isNotNull);
+      final stored = (jsonDecode(raw!) as List<dynamic>)
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .toList(growable: false);
+      expect(stored.any((item) => item['en'] == 'Other'), isFalse);
+      expect(
+        stored.singleWhere((item) => item['en'] == 'Office')['archived'],
+        isTrue,
+      );
+      expect(
+        store.commerce.expenses
+            .singleWhere((item) => item.id == 'm01-w3-exp015-used-category')
+            .category,
+        'Office',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
