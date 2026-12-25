@@ -47168,6 +47168,21 @@
       "line": 70,
       "end_line": 144,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "b6371505b1566386cd86bbfba4e5ff7f3257b3e1",
+      "requirement_id": "SEC-010.normal",
+      "witness_ref": "b6371505b1566386cd86bbfba4e5ff7f3257b3e1",
+      "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_ui_test.dart",
+      "selector": "AUD-T01C-M02-W1-SEC-010-N-01 accepted support reset updates the local owner",
+      "reason": "The LoginGate support-reset UI sends normalized login/reset-code values to the mocked endpoint; after a successful confirmation, the test verifies the old local password fails and the new password succeeds. BusinessSqliteStore independently reloads the owner row and matches the persisted non-plaintext hash to the application owner. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 89,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80722,6 +80737,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 70,
         "end_line": 144,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-010.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The LoginGate support-reset UI sends normalized login/reset-code values to the mocked endpoint; after a successful confirmation, the test verifies the old local password fails and the new password succeeds. BusinessSqliteStore independently reloads the owner row and matches the persisted non-plaintext hash to the application owner. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "b6371505b1566386cd86bbfba4e5ff7f3257b3e1",
+        "requirement_id": "SEC-010.normal",
+        "witness_ref": "b6371505b1566386cd86bbfba4e5ff7f3257b3e1",
+        "test_path": "test/runtime_audit_t01c_m02_w1_support_reset_ui_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-010-N-01 accepted support reset updates the local owner",
+        "reason": "The LoginGate support-reset UI sends normalized login/reset-code values to the mocked endpoint; after a successful confirmation, the test verifies the old local password fails and the new password succeeds. BusinessSqliteStore independently reloads the owner row and matches the persisted non-plaintext hash to the application owner. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 89,
         "execution": "NOT_RUN"
       }
     }
