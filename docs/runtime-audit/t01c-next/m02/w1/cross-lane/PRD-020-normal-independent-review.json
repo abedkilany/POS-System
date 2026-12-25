@@ -1,0 +1,19 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "b1c52e7",
+  "requirement": "PRD-020.normal",
+  "candidate_status": "CANDIDATE_FOR_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness": "test/runtime_audit_product_catalog_test.dart:348-477",
+  "source_refs": [
+    "lib/data/app_store_supplier_insights.dart:212-245",
+    "lib/data/app_store_supplier_insights.dart:265-332",
+    "test/runtime_audit_product_catalog_test.dart:389-404",
+    "test/runtime_audit_product_catalog_test.dart:406-445",
+    "test/runtime_audit_product_catalog_test.dart:447-477"
+  ],
+  "review": "The witness calls the public supplier-price operation for two suppliers of one product. It reads the created supplier-a SQLite row directly and verifies product/supplier IDs, cost and version; after two successful updates it checks normalized currency/SKU, incremented versions, price-history entries and preferred-price effects in the owner projection; after deleting supplier-b it checks the remaining owner view and directly reads durable soft-delete and pending-sync state for both rows.",
+  "scope_limit": "The updated cost/version/history values are asserted on the owner projection rather than re-read from SQLite immediately after each update. The test independently observes durable creation and durable deletion, but not the complete post-update row image. If normal behavior requires a physical post-update assertion, add that read before closing the axis.",
+  "recommendation": "This is a focused successful public-owner witness for create, update, preferred-row effects and soft-delete behavior. It is a strong candidate for PRD-020.normal review while remaining NOT_RUN; preserve the physical post-update scope limit."
+}
