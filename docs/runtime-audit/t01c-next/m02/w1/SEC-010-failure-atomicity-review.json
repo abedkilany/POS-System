@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "SEC-010.failure_atomicity",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_identity_users_authentication.dart:332-351",
+    "lib/data/app_store_identity_users.dart:631-640",
+    "lib/core/storage/sqlite/business_sqlite_store_impl.dart:160-174",
+    "test/runtime_audit_t01c_m02_w1_support_reset_failure_atomicity_test.dart:11-55"
+  ],
+  "source_observation": "applySupportPasswordResetToLocalUser replaces the cached AppUser with a newly hashed password and timestamp before awaiting `_saveRolesAndUsers`. The path has no rollback around that persistence await. The generic user persistence writer performs a typed app_users insert/replace, which is the candidate's injected failure seam.",
+  "candidate_review": "The unexecuted candidate reads the owner before the action from cache and SQLite, aborts the matching app_users write, then compares cached and durable password hashes. The assertions are aligned with the source order and distinguish the mutation layers.",
+  "review_disposition": "Keep MISSING/NOT_RUN. The candidate documents a likely failure split rather than atomic behavior; runtime outcome and the required consistency/recovery behavior remain unestablished. It exercises the local reset helper, not a complete support-server reset plus local commit transaction.",
+  "scope": "Independent source/candidate review only; no test or application code changed."
+}
