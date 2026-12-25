@@ -34,8 +34,13 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('AUX-050 Excel preserves a fixture-derived sales total', () async {
-    final fixture = await M03Fixture.open();
-    addTearDown(fixture.close);
+    final directory = Directory.systemTemp.createTempSync(
+      'm03-assistant-excel-calculation-',
+    );
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final databaseFile = File('${directory.path}/store.sqlite');
+    var fixture = await M03Fixture.open(file: databaseFile);
+    addTearDown(() => fixture.close());
     const productId = 'm03-assistant-excel-calculation-product';
     await fixture.store.catalog.addOrUpdateProduct(
       Product(
@@ -78,10 +83,6 @@ void main() {
     expect(currencyRows.single['currency'], 'USD');
     expect(currencyRows.single['grossAmount'], 24);
 
-    final directory = Directory.systemTemp.createTempSync(
-      'm03-assistant-excel-calculation-',
-    );
-    addTearDown(() => directory.deleteSync(recursive: true));
     final output = File('${directory.path}/sales-summary.xlsx');
     final previousPicker = FilePicker.platform;
     FilePicker.platform = _ExcelOutputPicker(output.path);
@@ -114,5 +115,12 @@ void main() {
     expect(xml, contains('<t>Sales summary</t>'));
     expect(xml, contains('<t>USD</t>'));
     expect(RegExp(r'<t>24(?:\.0)?</t>').hasMatch(xml), isTrue);
+    await fixture.close();
+    fixture = await M03Fixture.open(file: databaseFile);
+    expect(await output.exists(), isTrue);
+    final artifactAfterReopen = ZipDecoder().decodeBytes(
+      await output.readAsBytes(),
+    );
+    expect(artifactAfterReopen.findFile('xl/worksheets/sheet1.xml'), isNotNull);
   });
 }
