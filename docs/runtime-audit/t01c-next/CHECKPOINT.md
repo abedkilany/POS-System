@@ -319,3 +319,8 @@ Decision 197 accepted the injected inventory-count reversal failure boundary. M0
 ## M02 continuation — 2026-12-25 19:02 UTC
 
 Current ledger totals: M02 418 accepted, 159 partial, 49 missing, 18 blocked (226 open); repository 2,213 accepted and 1,215 open. W2 added local sync payload checks for count reversal; this remains partial pending a remote consumer/ack boundary. W1 documented MFG-012’s lack of deterministic print capture; selected-order PDF bytes do not prove the public static print action completed. W3’s latest branch includes a duplicate INV-018.invalid_boundary candidate; that axis was accepted in decision 181, so the duplicate was not cherry-picked. Latest remote heads verified: W1 `b2f336bc80b29f66f660f8cb53c521478f7b61c8`, W2 `d263df817ff9e84f99be071eaa8eafe53c74c409`, W3 `c5430c5217ed47d60309fccf6989c1ed0f1d9d54`.
+
+
+## M02 continuation — 2026-12-25 19:03 UTC
+
+Decision 198 accepted `INV-016.sync` for exact local durable sync payloads on reversal movement and count events. No remote receiver or delivery ACK is claimed. M02 now has 419 accepted, 158 partial, 49 missing, and 18 blocked; repository totals are 2,214 accepted and 1,214 open. W2’s latest PRD-025 sync review remains PARTIAL because the CSV path only exposes local draft/outbox behavior and the referenced test path is missing from the current checkout. Worker model/effort remains dispatch requested `gpt-6-luna/high`; runtime receipts are unavailable.

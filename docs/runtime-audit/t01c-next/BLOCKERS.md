@@ -154,3 +154,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `MFG-012.normal` and `.physical_reads_writes` remain partial: existing widgets cover empty selection/cancel and direct PDF byte construction, but the selected-order action dispatches to static print calls without an injectable platform transport or observable completion receipt (`lib/features/inventory/manufacturing_page_methods_01.dart:352-430`, `lib/core/services/manufacturing_pdf_service.dart:295-320`, `lib/core/services/print_service.dart:70-115`). See `m02/cross-lane/MFG-012-normal-output-review.json` and `MFG-012-physical-output-review.json`.
+
+
+`PRD-025.sync` remains PARTIAL: the CSV route writes local drafts/outbox events, but there is no available witness for remote receiver application or ACK; the worker also reported the candidate test locator is missing in this checkout. Keep the local queue behavior distinct from delivery semantics.

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-016.sync",
+      "manager": "M02",
+      "manager_head": "d263df817ff9e84f99be071eaa8eafe53c74c409",
+      "witness_revision": "d263df817ff9e84f99be071eaa8eafe53c74c409",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 686,
+      "end_line": 895,
+      "selector": "AUD-T01C-W12-009 reversing an approved count restores the previous quantity once",
+      "reason": "After count reversal, the test independently reads the durable stock_movement sync event and inventory_count event. It checks the reversal operation, movement identity/link/quantity/pending status, and the reversed count payload, then verifies reversed state after reopening. This certifies local durable sync serialization for these events only; no remote delivery or ACK is claimed. Execution remains NOT_RUN."
+    }
+  ]
+}
