@@ -1449,6 +1449,19 @@
         "test/runtime_audit_product_catalog_test.dart:617-618",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-127.md"
       ]
+    },
+    {
+      "requirement_id": "SEC-014.physical_reads_writes",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports the missing physical postimage witness. The LoginGate action awaits syncNow and reads the runtime suspension projection, whose suspended flag, reason and timestamp come from three scalar keys. The state-store clear path writes those keys sequentially. No test drives a controlled suspend/unsuspend response through the indexed LoginGate action and independently reads all relevant durable keys before/after; the concrete active transport has no response fixture at this route. A runtime projection alone would not prove the physical SQLite postimage or all-key consistency. Keep MISSING pending a controlled route response and direct durable-key assertions; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/security/login_gate_page_methods_01.dart:67-93",
+        "lib/data/app_store_domains_runtime.dart:55-60",
+        "lib/core/sync_unified/sync_device_state.dart:732-761",
+        "lib/core/services/local_database_service_impl_03.dart:108-117",
+        "docs/runtime-audit/t01c-next/m02/w1/cross-lane/SEC-014-physical-read-review.json"
+      ]
     }
   ],
   "candidates": [
