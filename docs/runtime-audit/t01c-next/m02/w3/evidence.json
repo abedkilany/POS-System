@@ -307,6 +307,12 @@
         "lib/data/app_store_recovery_reset.dart:404-420",
         "test/unified_batch_phase4_test.dart:64-115"
       ]
+    },
+    {
+      "requirement_id": "SEC-007.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_replay_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-007-RI-01 repeated exact role create keeps one role but records create and update events",
+      "reason": "Repeats the same addOrUpdateRole request with authorization before both calls. Checks one persisted role matches the requested name/permissions and pending_sync_changes contains create then update with the same role payload. This is duplicate-effect evidence and does not claim replay idempotency; the API has no request token or dedupe contract. Candidate remains NOT_RUN."
     }
   ],
   "candidate_reviews": [
