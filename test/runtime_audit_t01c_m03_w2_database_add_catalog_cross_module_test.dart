@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
@@ -100,12 +101,16 @@ void main() {
     }
 
     await enterColumn('id', addedId);
+    await enterColumn('code', 'M03-ADDED');
     await enterColumn('nameEn', 'Added from database admin');
     await enterColumn('nameAr', 'من قاعدة البيانات');
     await tester.tap(find.widgetWithText(FilledButton, tr.text('add_record')));
     await tester.pumpAndSettle();
-    expect(fixture.store.catalog.categories.any((item) => item.id == addedId),
-        isTrue);
+    final addedCategory = fixture.store.catalog.categories
+        .singleWhere((item) => item.id == addedId);
+    expect(addedCategory.nameEn, 'Added from database admin');
+    expect(addedCategory.nameAr, 'من قاعدة البيانات');
+    expect(addedCategory.code, 'M03-ADDED');
     final durableCategories = jsonDecode(
       await LocalDatabaseService.getString(tableKey) ?? '[]',
     ) as List<dynamic>;
@@ -114,13 +119,50 @@ void main() {
           (row as Map<String, dynamic>)['id'] == addedId),
       isTrue,
     );
+    final auditRows = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS count FROM audit_logs '
+      'WHERE entity_type = ? AND entity_id = ? AND action = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('database'),
+        Variable.withString(tableKey),
+        Variable.withString('raw_write'),
+      ],
+    ).getSingle();
+    expect(auditRows.read<int>('count'), 1);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
     await tester.runAsync(fixture.close);
     fixture = (await tester.runAsync(
       () => M03Fixture.open(file: databaseFile),
     ))!;
-    expect(fixture.store.catalog.categories.any((item) => item.id == addedId),
-        isTrue);
+    final reopenedCategory = fixture.store.catalog.categories
+        .singleWhere((item) => item.id == addedId);
+    expect(reopenedCategory.nameEn, 'Added from database admin');
+    expect(reopenedCategory.nameAr, 'من قاعدة البيانات');
+    expect(reopenedCategory.code, 'M03-ADDED');
+    final reopenedDurable = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString(tableKey),
+      ],
+    ).getSingle();
+    final reopenedRows = jsonDecode(reopenedDurable.read<String>('value'))
+        as List<dynamic>;
+    expect(
+      reopenedRows.singleWhere(
+        (row) => (row as Map<String, dynamic>)['id'] == addedId,
+      ),
+      containsPair('nameEn', 'Added from database admin'),
+    );
+    final reopenedAuditRows = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS count FROM audit_logs '
+      'WHERE entity_type = ? AND entity_id = ? AND action = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('database'),
+        Variable.withString(tableKey),
+        Variable.withString('raw_write'),
+      ],
+    ).getSingle();
+    expect(reopenedAuditRows.read<int>('count'), 1);
   });
 }
