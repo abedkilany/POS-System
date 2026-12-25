@@ -619,6 +619,18 @@
         "lib/core/services/accounting_service_cash_transfers.dart:84-134",
         "test/runtime_audit_w15_device_policy_test.dart:162-185"
       ]
+    },
+    {
+      "requirement_id": "SET-016.normal",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-007 cash drawer links are exclusive, validated and persist through reload",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The test creates two cash drawers, links the same device using whitespace-padded IDs, and independently reads SQLite to verify the old drawer was cleared, the selected drawer holds the normalized device ID, and its branch ID was normalized. After AppStore reload the same drawer remains linked. This establishes the normal durable cash-drawer assignment route; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/accounting_service_cash_transfers.dart:84-134",
+        "test/runtime_audit_w15_device_policy_test.dart:162-180"
+      ]
     }
   ]
 }
