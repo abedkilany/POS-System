@@ -248,3 +248,6 @@ W2 documented `SEC-014.cross_module`: after `syncNow`, the UI reads only the loc
 
 
 W2 documented `SEC-014.retry_idempotency`: the resume button invokes a general sync flow with no request identity/replay token, while the concrete transport may push and pull state. Without an injected transport or replay contract, repeated status checks cannot certify safe retry behavior; the row remains MISSING/NOT_RUN. Latest local W2 head: `cf8a2bfcb30bec1ec8e87e3db24e599c361488f9`; counts unchanged and GitHub auth remains unavailable.
+
+
+W2 documented `SEC-014.concurrency`: the page-local `_checkingSuspension` flag serializes one widget instance, but shared sync orchestration has no in-flight lock; separate instances or other initiators can overlap push/pull and state updates. No controlled schedule/transport seam exists, so the row remains MISSING/NOT_RUN. Latest local W2 head: `91851b5537fc6bf2b28a79d7a8697d4b9e0d5b0d`; counts unchanged.
