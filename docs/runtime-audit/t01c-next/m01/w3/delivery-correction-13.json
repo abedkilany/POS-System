@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile AUX-060 restart candidate after central acceptance",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "AUX-060.restart",
+      "source_batch": "delivery-batch-33.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current M01 ledger already marks this key ACCEPTED_NOT_RUN from an existing restart witness."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
