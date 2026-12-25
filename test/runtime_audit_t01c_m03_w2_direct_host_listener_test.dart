@@ -1,0 +1,62 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/direct_sync_settings.dart';
+import 'package:ventio/core/sync_unified/direct_sync_transport_adapter.dart';
+import 'package:ventio/models/app_identity.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('M03 Direct Host sync starts a loopback signaling listener',
+      (tester) async {
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(role: DeviceRole.host),
+    ))!;
+    addTearDown(fixture.close);
+
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    final listenerConnected = Completer<void>();
+    var signalingConnections = 0;
+    server.listen((request) async {
+      if (request.uri.path == '/api/sync/ice-config') {
+        request.response.statusCode = HttpStatus.notFound;
+        await request.response.close();
+        return;
+      }
+      if (request.uri.path == '/api/sync/realtime') {
+        final socket = await WebSocketTransformer.upgrade(request);
+        signalingConnections += 1;
+        if (!listenerConnected.isCompleted) listenerConnected.complete();
+        socket.listen((_) {}, onDone: () {});
+        return;
+      }
+      request.response.statusCode = HttpStatus.notFound;
+      await request.response.close();
+    });
+
+    final adapter = DirectSyncTransportAdapter(
+      fixture.store,
+      settings: DirectSyncSettings(
+        apiBaseUrl: 'http://127.0.0.1:${server.port}',
+        peerDeviceId: '',
+      ),
+    );
+    addTearDown(adapter.stopHostIfSupported);
+
+    final result = await tester.runAsync(() => adapter.syncNow());
+    expect(result?.ok, isTrue);
+    await tester.runAsync(
+      () => listenerConnected.future.timeout(const Duration(seconds: 5)),
+    );
+    expect(signalingConnections, 1);
+    expect(fixture.store.runtime.identity.isHost, isTrue);
+
+    await tester.runAsync(adapter.stopHostIfSupported);
+  });
+}
