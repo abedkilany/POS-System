@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-002.restart",
+      "manager": "M02",
+      "manager_head": "e4706c7b03feb04227a6124dfb92fb1cacbcd4c4",
+      "witness_revision": "e4706c7b03feb04227a6124dfb92fb1cacbcd4c4",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 190,
+      "end_line": 216,
+      "selector": "AUD-T01C-W16-SEC-002 remembered login persists normalized credentials",
+      "reason": "The test performs a successful remembered login through the security owner, reads the persisted user record, closes the SQLite store, reopens the validated database, and initializes a fresh AppStore. It verifies the same active user ID and remembered-login flags are restored from durable state. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-014.permissions",
+      "manager": "M02",
+      "manager_head": "ea77ff98b9b48dbe49f96b246599c2a84df6da45",
+      "witness_revision": "ea77ff98b9b48dbe49f96b246599c2a84df6da45",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "line": 176,
+      "end_line": 235,
+      "selector": "AUD-T01C-M02-W3-PRD-014-P-01 price viewer cannot edit a product price",
+      "reason": "A session with only products.view attempts the indexed price mutation and is denied. Direct SQLite reads verify the existing amount remains 8.5 and the price-history row count does not increase. This establishes the restricted-actor behavior and durable no-change invariant; execution remains NOT_RUN."
+    }
+  ]
+}

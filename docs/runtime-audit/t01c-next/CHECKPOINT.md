@@ -304,3 +304,8 @@ Resume from the current architect branch head and continue reviewing worker bran
 ## M02 continuation — 2026-12-25 16:55 UTC
 
 Worker updates after decision 194: W1 independently identified a concrete stale-rendered-row seam for `INV-031.invalid_boundary`; it remains `BLOCKED` because duplicate callback semantics are unspecified. W2 added a mocked-picker `INV-027.concurrency` witness, which remains partial because it cannot claim OS picker concurrency. W3 added `PRD-012.failure_atomicity` and `PRD-008.invalid_boundary` candidates; the former demonstrates a cache/durable split and does not prove atomicity. These rows remain `NOT_RUN` and have source/test references in `M02-remaining.csv`. Latest worker heads were verified: W1 `9d988e96e5c864532e2b51f95db4766d8b95a60a`, W2 `202c23356b3d2c01b39dcf4f37be6aa105c8ab6c`, W3 `da0d2d48544031a00d26fbef2e08f2690a93f090`. Current M02 counts remain 413 accepted, 164 partial, 49 missing, and 18 blocked.
+
+
+## M02 continuation — 2026-12-25 16:58 UTC
+
+Decisions 195–196 accepted PRD-008.invalid_boundary, PRD-014.invalid_boundary, SEC-002.restart, and PRD-014.permissions. M02 now has 415 accepted, 162 partial, 49 missing, and 18 blocked; central ledger has 2,212 accepted and 1,216 open. W1 added a precise MFG-006 failure split review; W2 strengthened SEC-002 remembered-login restart; W3 added PRD-014 permission evidence. The remaining blocker snapshot continues to include the concrete stale-callback contract gap for INV-031 and failure recovery gap for MFG-006. Latest remote heads verified: W1 `7246307f4ef00621f70c762ce0ac8dc54ab7b8aa`, W2 `e4706c7b03feb04227a6124dfb92fb1cacbcd4c4`, W3 `ea77ff98b9b48dbe49f96b246599c2a84df6da45`.

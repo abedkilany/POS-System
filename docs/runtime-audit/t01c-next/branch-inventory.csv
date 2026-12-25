@@ -70,3 +70,6 @@ audit/t01c/next/m02-w3,58a6ab62afd89e1a5fd8551be5bca6d07db1a32a,current-next,M02
 audit/t01c/next/m02/w1,9d988e96e5c864532e2b51f95db4766d8b95a60a,current-next,M02-W1 continuation worker,remote verified; INV-031 stale-row seam review
 audit/t01c/next/m02-w2,202c23356b3d2c01b39dcf4f37be6aa105c8ab6c,current-next,M02-W2 continuation worker,remote verified; INV-027 concurrency candidate
 audit/t01c/next/m02-w3,da0d2d48544031a00d26fbef2e08f2690a93f090,current-next,M02-W3 continuation worker,remote verified; PRD-008 boundary candidate
+audit/t01c/next/m02/w1,7246307f4ef00621f70c762ce0ac8dc54ab7b8aa,current-next,M02-W1 continuation worker,remote verified; MFG-012 output boundary
+audit/t01c/next/m02-w2,e4706c7b03feb04227a6124dfb92fb1cacbcd4c4,current-next,M02-W2 continuation worker,remote verified; SEC-002 restart candidate
+audit/t01c/next/m02-w3,ea77ff98b9b48dbe49f96b246599c2a84df6da45,current-next,M02-W3 continuation worker,remote verified; PRD-014 permission candidate

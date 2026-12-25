@@ -145,3 +145,6 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `INV-031.invalid_boundary` update: the stale captured-index callback is reproducible through a widget callback invoked twice before rebuild (`lib/features/inventory/warehouse_transfer_page.dart:620-624`). It can remove a second cart row or throw `RangeError`; expected duplicate-activation behavior still needs owner approval, so it remains BLOCKED. See `m02/cross-lane/INV-031-invalid-boundary-review.json`. `PRD-012.failure_atomicity` remains PARTIAL because the new injected-write candidate observes a cache/durable split rather than successful atomicity. `INV-027.concurrency` remains PARTIAL because both mocked local CSV files do not establish native file-picker concurrency.
+
+
+`MFG-006.failure_atomicity` update: the W13 failure witness deterministically observes the live order projection and in-memory outbox ahead of unchanged SQLite order/event state (`lib/data/app_store_manufacturing_order_lifecycle.dart:61-86`, test `test/runtime_audit_w13_manufacturing_test.dart:887`). It shows a split-state defect rather than successful atomicity; implementation recovery support or a recovery contract is still needed. See `m02/cross-lane/MFG-006-failure-atomicity-review.json`.
