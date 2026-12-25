@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "7e8ec41ff1f45298f74664d185d81d2f2f4c2c4a",
+  "scope": "M01-W3 draft purchase creation failure atomicity",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-001.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_creation_atomicity_test.dart",
+        "selector": "draft purchase creation rolls back header and side effects when line insert fails",
+        "line": 13
+      },
+      "source_reference": "lib/data/app_store_purchases_create.dart:161-170, 330-361; lib/core/storage/sqlite/business_sqlite_store_domain_upserts.dart:347-356; lib/features/purchases/purchase_workstation_page.dart:248-270; lib/features/purchases/purchases_page_dialog_actions_02.dart:456-490",
+      "verification_logic": "The test installs a SQLite trigger that aborts insertion of the draft purchase's item row, after the purchase header upsert has begun within createPurchase's transaction. It checks the exact database error, then independently compares purchase, item, and purchase-sync counts before/after, in-memory purchase cardinality, and product stock. Both purchase creation UI paths delegate to this shared service, whose durable transaction is the failure boundary.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Static review confirms the failure trigger is on the item write after the header upsert and the service transaction encloses both; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
