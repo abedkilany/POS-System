@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-044.concurrency",
+      "manager": "M03",
+      "manager_head": "aeec0906c2172a6e49a06a4b9e740983fd27b557",
+      "witness_revision": "aeec0906c2172a6e49a06a4b9e740983fd27b557",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_revocation_concurrency_test.dart",
+      "line": 15,
+      "end_line": 87,
+      "selector": "overlapping LAN wipe commands both settle on an empty standalone store",
+      "reason": "Two pull requests are held until both reach the loopback Host, then both receive the wipeRequired response. The witness verifies two failed pull results, two acknowledgements carrying the original client ID, an empty product catalog/queue, and a standalone/localOnly final identity. It certifies the concurrent LAN wipe response path and final local state; execution remains NOT_RUN."
+    }
+  ]
+}

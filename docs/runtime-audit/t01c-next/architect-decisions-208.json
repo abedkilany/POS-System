@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-012.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "9c61e8d0beadcf6819acb56b91d065f131deeba8",
+      "witness_revision": "9c61e8d0beadcf6819acb56b91d065f131deeba8",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_physical_test.dart",
+      "line": 14,
+      "end_line": 58,
+      "selector": "automatic backup writes an inspectable encrypted archive to disk",
+      "reason": "The automatic backup service writes a .vtb file that is reopened and ZIP-decoded from disk. The witness verifies manifest type/reason, encrypted flag and cipher metadata, and that the encrypted backup payload exists. It certifies the physical archive read/write boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-075.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "0285932a18e80177814c5daa93ff2bb9768e060b",
+      "witness_revision": "0285932a18e80177814c5daa93ff2bb9768e060b",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+      "line": 56,
+      "end_line": 107,
+      "selector": "M03 Host sync monitoring omits revoked registry devices",
+      "reason": "The real Settings > Sync Monitoring route is supplied one active and one revoked Host registry entry. It renders the active client and omits the revoked client, certifying this invalid registry-state boundary from the local snapshot; execution remains NOT_RUN."
+    }
+  ]
+}

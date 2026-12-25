@@ -48638,6 +48638,96 @@
       "line": 14,
       "end_line": 54,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "6278971decbe299d194327541f59439e6d4b4a7c",
+      "requirement_id": "AUX-012.restart",
+      "witness_ref": "6278971decbe299d194327541f59439e6d4b4a7c",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_restart_test.dart",
+      "selector": "local automatic backup settings and artifact survive app reopen",
+      "reason": "A file-backed fixture saves automatic backup settings, creates an archive, closes and reopens the store, and verifies all settings/counts, last-success checkpoint, artifact existence, and exact bytes survive. It certifies settings and artifact persistence across fixture reopen; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 47,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "650915f568b25327e6763d44b2862975fea1b435",
+      "requirement_id": "AUX-075.normal",
+      "witness_ref": "650915f568b25327e6763d44b2862975fea1b435",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+      "selector": "M03 Host sync monitoring renders its active LAN registry device",
+      "reason": "The Settings > Sync Monitoring UI is given a saved active Host LAN registry with one deterministic client. It renders that registered client name and the available row actions while Direct settings are unconfigured, selecting the local registry snapshot path. This certifies the normal local monitoring route without an external control-plane dependency; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 54,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "9c61e8d0beadcf6819acb56b91d065f131deeba8",
+      "requirement_id": "AUX-012.physical_reads_writes",
+      "witness_ref": "9c61e8d0beadcf6819acb56b91d065f131deeba8",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_physical_test.dart",
+      "selector": "automatic backup writes an inspectable encrypted archive to disk",
+      "reason": "The automatic backup service writes a .vtb file that is reopened and ZIP-decoded from disk. The witness verifies manifest type/reason, encrypted flag and cipher metadata, and that the encrypted backup payload exists. It certifies the physical archive read/write boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 58,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "0285932a18e80177814c5daa93ff2bb9768e060b",
+      "requirement_id": "AUX-075.invalid_boundary",
+      "witness_ref": "0285932a18e80177814c5daa93ff2bb9768e060b",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+      "selector": "M03 Host sync monitoring omits revoked registry devices",
+      "reason": "The real Settings > Sync Monitoring route is supplied one active and one revoked Host registry entry. It renders the active client and omits the revoked client, certifying this invalid registry-state boundary from the local snapshot; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 56,
+      "end_line": 107,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "aeec0906c2172a6e49a06a4b9e740983fd27b557",
+      "requirement_id": "SYS-044.concurrency",
+      "witness_ref": "aeec0906c2172a6e49a06a4b9e740983fd27b557",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_revocation_concurrency_test.dart",
+      "selector": "overlapping LAN wipe commands both settle on an empty standalone store",
+      "reason": "Two pull requests are held until both reach the loopback Host, then both receive the wipeRequired response. The witness verifies two failed pull results, two acknowledgements carrying the original client ID, an empty product catalog/queue, and a standalone/localOnly final identity. It certifies the concurrent LAN wipe response path and final local state; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 87,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "fba0dbac01f2e0187171dabba007889459019557",
+      "requirement_id": "AUX-075.permissions",
+      "witness_ref": "fba0dbac01f2e0187171dabba007889459019557",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+      "selector": "M03 sync-view actor cannot delete a registered device without syncManage",
+      "reason": "The actual Sync Monitoring page is opened for an actor with settings.view and sync.view but without sync.manage. Tapping Delete surfaces the permission StateError before confirmation, leaves the Host registry entry present, and confirms sync.manage is absent. It certifies the restricted-role denial and no-side-effect path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 111,
+      "end_line": 175,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83866,6 +83956,120 @@
         "end_line": 54,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-012.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A file-backed fixture saves automatic backup settings, creates an archive, closes and reopens the store, and verifies all settings/counts, last-success checkpoint, artifact existence, and exact bytes survive. It certifies settings and artifact persistence across fixture reopen; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "6278971decbe299d194327541f59439e6d4b4a7c",
+        "requirement_id": "AUX-012.restart",
+        "witness_ref": "6278971decbe299d194327541f59439e6d4b4a7c",
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_restart_test.dart",
+        "selector": "local automatic backup settings and artifact survive app reopen",
+        "reason": "A file-backed fixture saves automatic backup settings, creates an archive, closes and reopens the store, and verifies all settings/counts, last-success checkpoint, artifact existence, and exact bytes survive. It certifies settings and artifact persistence across fixture reopen; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 47,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-075.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Settings > Sync Monitoring UI is given a saved active Host LAN registry with one deterministic client. It renders that registered client name and the available row actions while Direct settings are unconfigured, selecting the local registry snapshot path. This certifies the normal local monitoring route without an external control-plane dependency; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "650915f568b25327e6763d44b2862975fea1b435",
+        "requirement_id": "AUX-075.normal",
+        "witness_ref": "650915f568b25327e6763d44b2862975fea1b435",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+        "selector": "M03 Host sync monitoring renders its active LAN registry device",
+        "reason": "The Settings > Sync Monitoring UI is given a saved active Host LAN registry with one deterministic client. It renders that registered client name and the available row actions while Direct settings are unconfigured, selecting the local registry snapshot path. This certifies the normal local monitoring route without an external control-plane dependency; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 54,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-012.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The automatic backup service writes a .vtb file that is reopened and ZIP-decoded from disk. The witness verifies manifest type/reason, encrypted flag and cipher metadata, and that the encrypted backup payload exists. It certifies the physical archive read/write boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9c61e8d0beadcf6819acb56b91d065f131deeba8",
+        "requirement_id": "AUX-012.physical_reads_writes",
+        "witness_ref": "9c61e8d0beadcf6819acb56b91d065f131deeba8",
+        "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_physical_test.dart",
+        "selector": "automatic backup writes an inspectable encrypted archive to disk",
+        "reason": "The automatic backup service writes a .vtb file that is reopened and ZIP-decoded from disk. The witness verifies manifest type/reason, encrypted flag and cipher metadata, and that the encrypted backup payload exists. It certifies the physical archive read/write boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 58,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-075.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real Settings > Sync Monitoring route is supplied one active and one revoked Host registry entry. It renders the active client and omits the revoked client, certifying this invalid registry-state boundary from the local snapshot; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "0285932a18e80177814c5daa93ff2bb9768e060b",
+        "requirement_id": "AUX-075.invalid_boundary",
+        "witness_ref": "0285932a18e80177814c5daa93ff2bb9768e060b",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+        "selector": "M03 Host sync monitoring omits revoked registry devices",
+        "reason": "The real Settings > Sync Monitoring route is supplied one active and one revoked Host registry entry. It renders the active client and omits the revoked client, certifying this invalid registry-state boundary from the local snapshot; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 56,
+        "end_line": 107,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-044.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two pull requests are held until both reach the loopback Host, then both receive the wipeRequired response. The witness verifies two failed pull results, two acknowledgements carrying the original client ID, an empty product catalog/queue, and a standalone/localOnly final identity. It certifies the concurrent LAN wipe response path and final local state; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "aeec0906c2172a6e49a06a4b9e740983fd27b557",
+        "requirement_id": "SYS-044.concurrency",
+        "witness_ref": "aeec0906c2172a6e49a06a4b9e740983fd27b557",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_revocation_concurrency_test.dart",
+        "selector": "overlapping LAN wipe commands both settle on an empty standalone store",
+        "reason": "Two pull requests are held until both reach the loopback Host, then both receive the wipeRequired response. The witness verifies two failed pull results, two acknowledgements carrying the original client ID, an empty product catalog/queue, and a standalone/localOnly final identity. It certifies the concurrent LAN wipe response path and final local state; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 87,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-075.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Sync Monitoring page is opened for an actor with settings.view and sync.view but without sync.manage. Tapping Delete surfaces the permission StateError before confirmation, leaves the Host registry entry present, and confirms sync.manage is absent. It certifies the restricted-role denial and no-side-effect path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "fba0dbac01f2e0187171dabba007889459019557",
+        "requirement_id": "AUX-075.permissions",
+        "witness_ref": "fba0dbac01f2e0187171dabba007889459019557",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+        "selector": "M03 sync-view actor cannot delete a registered device without syncManage",
+        "reason": "The actual Sync Monitoring page is opened for an actor with settings.view and sync.view but without sync.manage. Tapping Delete surfaces the permission StateError before confirmation, leaves the Host registry entry present, and confirms sync.manage is absent. It certifies the restricted-role denial and no-side-effect path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 111,
+        "end_line": 175,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -87395,6 +87599,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "c6bc10efe2b46a75d39eac40ae0d0c532619ca3b302a423b80ac1a5999c53f42"
+      }
+    },
+    {
+      "requirement_id": "SYS-027.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_SETTINGS_SEQUENCE_SPLIT_OPEN",
+      "reason": "The unrun settings-save witness aborts the monthly-count write after enabled, path, daily and weekly values have already changed. loadSettings observes those four new values with monthlyCount still at its preimage. Source confirms five separately awaited key writes with no wrapping transaction. This is a concrete partial preference write, not atomic save; reclassify BLOCKED to PARTIAL and keep open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "7635c74639e2542540f4c51b67facc478dd4024c",
+        "requirement_id": "SYS-027.failure_atomicity",
+        "witness_ref": "7635c74639e2542540f4c51b67facc478dd4024c",
+        "test_path": "test/runtime_audit_t01c_m03_w2_auto_backup_settings_failure_test.dart",
+        "line": 7,
+        "selector": "SYS-027 settings save exposes a partial preference write on failure",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "78007c664b953ba2eeecca5a7a77b30e01a8107a2c6dbf1a1377387bf437b666"
       }
     }
   ]

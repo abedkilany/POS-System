@@ -169,3 +169,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,228 accepted, 681 partial, 474 missing, 45 blocked globally (1,200 open). M03 has 324 accepted, 73 partial, 227 missing, 12 blocked (312 open).
 - New worker candidates: W2 SYS-027 backup settings sequential-write failure; W3 AUX-075 local Sync Monitoring host registry view. W1 is continuing M03-W1. Current worker heads after fetch are listed below.
 - No tests, analyzer, build, app, or CI were run. All tests remain NOT_RUN.
+
+## Active production checkpoint 16
+
+- Decision `architect-decisions-207.json` accepts AUX-012.restart and AUX-075.normal; decision `208.json` accepts AUX-012 physical archive verification and AUX-075 revoked-device exclusion; decision `209.json` accepts SYS-044 concurrent LAN wipe behavior; decision `210.json` accepts AUX-075 restricted-role denial.
+- Status `architect-status-decisions-018.json` converts SYS-027.failure_atomicity from BLOCKED to PARTIAL after a trigger demonstrates four new backup settings alongside an unchanged monthly preimage.
+- Current totals: 2,234 accepted; 682 partial; 468 missing; 44 blocked. M03 has 330 accepted and 306 open (221 missing, 74 partial, 11 blocked). All tests remain NOT_RUN.
+- Latest fetched heads: W1 `aeec0906c2172a6e49a06a4b9e740983fd27b557`; W2 `b30f26fb9bccc150ca8864353d337561f6ecf5ab`; W3 `ce5335fec53874c18838aa57eb746c3df79e08d1`. Work remains active on all three lanes.
+- No tests/analyzer/build/app/CI were run. All new commits use `[skip ci]`; architect model cannot be introspected, workers remain on requested gpt-6-luna/high.

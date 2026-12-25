@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-012.restart",
+      "manager": "M03",
+      "manager_head": "6278971decbe299d194327541f59439e6d4b4a7c",
+      "witness_revision": "6278971decbe299d194327541f59439e6d4b4a7c",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_restart_test.dart",
+      "line": 11,
+      "end_line": 47,
+      "selector": "local automatic backup settings and artifact survive app reopen",
+      "reason": "A file-backed fixture saves automatic backup settings, creates an archive, closes and reopens the store, and verifies all settings/counts, last-success checkpoint, artifact existence, and exact bytes survive. It certifies settings and artifact persistence across fixture reopen; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-075.normal",
+      "manager": "M03",
+      "manager_head": "650915f568b25327e6763d44b2862975fea1b435",
+      "witness_revision": "650915f568b25327e6763d44b2862975fea1b435",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+      "line": 10,
+      "end_line": 54,
+      "selector": "M03 Host sync monitoring renders its active LAN registry device",
+      "reason": "The Settings > Sync Monitoring UI is given a saved active Host LAN registry with one deterministic client. It renders that registered client name and the available row actions while Direct settings are unconfigured, selecting the local registry snapshot path. This certifies the normal local monitoring route without an external control-plane dependency; execution remains NOT_RUN."
+    }
+  ]
+}

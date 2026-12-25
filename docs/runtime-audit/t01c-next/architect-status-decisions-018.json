@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-027.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "7635c74639e2542540f4c51b67facc478dd4024c",
+      "witness_revision": "7635c74639e2542540f4c51b67facc478dd4024c",
+      "test_path": "test/runtime_audit_t01c_m03_w2_auto_backup_settings_failure_test.dart",
+      "line": 7,
+      "selector": "SYS-027 settings save exposes a partial preference write on failure",
+      "from": "BLOCKED",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_SETTINGS_SEQUENCE_SPLIT_OPEN",
+      "reason": "The unrun settings-save witness aborts the monthly-count write after enabled, path, daily and weekly values have already changed. loadSettings observes those four new values with monthlyCount still at its preimage. Source confirms five separately awaited key writes with no wrapping transaction. This is a concrete partial preference write, not atomic save; reclassify BLOCKED to PARTIAL and keep open. Execution remains NOT_RUN.",
+      "source_sha256": "78007c664b953ba2eeecca5a7a77b30e01a8107a2c6dbf1a1377387bf437b666"
+    }
+  ]
+}

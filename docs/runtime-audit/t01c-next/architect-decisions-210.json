@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-075.permissions",
+      "manager": "M03",
+      "manager_head": "fba0dbac01f2e0187171dabba007889459019557",
+      "witness_revision": "fba0dbac01f2e0187171dabba007889459019557",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_monitoring_registry_normal_test.dart",
+      "line": 111,
+      "end_line": 175,
+      "selector": "M03 sync-view actor cannot delete a registered device without syncManage",
+      "reason": "The actual Sync Monitoring page is opened for an actor with settings.view and sync.view but without sync.manage. Tapping Delete surfaces the permission StateError before confirmation, leaves the Host registry entry present, and confirms sync.manage is absent. It certifies the restricted-role denial and no-side-effect path; execution remains NOT_RUN."
+    }
+  ]
+}
