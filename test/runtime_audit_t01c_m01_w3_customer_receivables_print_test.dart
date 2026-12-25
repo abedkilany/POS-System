@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:printing/src/interface.dart';
 import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/customers/customers_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -83,6 +85,7 @@ void main() {
 
   // AUD-T01C-M01-W3-CUS008-NORMAL
   // AUD-T01C-M01-W3-CUS008-PERMISSIONS
+  // AUD-T01C-M01-W3-CUS008-PHYSICAL_READS_WRITES
   testWidgets(
     'AUD-T01C-M01-W3-CUS008: ledger permission gates receivable report dispatch and prints a PDF from the customer ledger',
     (tester) async {
@@ -134,6 +137,16 @@ void main() {
       final previous = PrintingPlatform.instance;
       PrintingPlatform.instance = observer;
       addTearDown(() => PrintingPlatform.instance = previous);
+
+      final durableCustomer = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT name, phone FROM customers WHERE id = ?',
+            variables: <Variable<Object>>[
+              const Variable<String>('m01-w3-cus008-customer'),
+            ],
+          ).getSingle());
+      expect(durableCustomer!.data['name'], 'W3 Receivable Customer');
+      expect(durableCustomer.data['phone'], '555-0808');
 
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
