@@ -132,6 +132,22 @@ void main() {
         durableUpdateEvents.map((row) => row.read<String>('entity_id')).toSet(),
         {'m02-w1-barcode-batch-a'},
       );
+
+      await database.customStatement(
+        'DROP TRIGGER IF EXISTS w1_reject_barcode_batch_b_insert',
+      );
+      await database.customStatement(
+        'DROP TRIGGER IF EXISTS w1_reject_barcode_batch_b_update',
+      );
+      await store.runtime.reloadAllAfterDatabaseChange();
+      final reloadedA = store.catalog.products.singleWhere(
+        (product) => product.id == 'm02-w1-barcode-batch-a',
+      );
+      final reloadedB = store.catalog.products.singleWhere(
+        (product) => product.id == 'm02-w1-barcode-batch-b',
+      );
+      expect(reloadedA.barcode, durableBarcodeById['m02-w1-barcode-batch-a']);
+      expect(reloadedB.barcode, isEmpty);
     },
   );
 }
