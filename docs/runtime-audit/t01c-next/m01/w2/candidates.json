@@ -468,4 +468,25 @@
     "selector": "cash page disables supplier return refund without payment grant",
     "reason": "The exact CashPage Refund action is enabled for the owner before role restriction. After login as a cash-only actor without canManageSupplierPayments, the ordinary Refund button is disabled, the separate Purchase return refund button is also disabled, and the cash ledger row count is unchanged. Source routes ordinary purchase refund through CashPage's gated Refund action and only adds supplier purchase options for canManageSupplierPayments; execution remains NOT_RUN."
   }
+  ,{
+    "requirement_id": "CSH-004.reversal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash withdrawal reversal restores cash and preserves original rows",
+    "reason": "The test withdraws USD 25, reverses the exact cash_withdrawal reference, and asserts drawer balance returns from USD 75 to USD 100. Direct SQLite reads retain the original cash_withdrawal outflow and show a separate reversal inflow linked by reversal_of_id; cash_operations marks the original reversed. This is compensating reversal evidence for withdrawal; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-004.concurrency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "concurrent cash withdrawals cannot spend the same drawer balance",
+    "reason": "Two distinct USD 60 withdrawal requests overlap against a USD 100 drawer. The test asserts exactly one CashOperationResult succeeds, final cash is USD 40, and SQLite contains one cash_withdrawal operation. This bounds concurrent outflow against the same cash balance; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-004.failure_atomicity",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash withdrawal ledger failure rolls back every posting row",
+    "reason": "A SQLite ABORT trigger rejects the cash_withdrawal ledger insert after the service begins posting. The test asserts drawer balance is unchanged and direct counts for cash_operations, cash_ledger_transactions, and the corresponding journal are all zero, proving the failed withdrawal leaves no partial posting; execution remains NOT_RUN."
+  }
 ]
