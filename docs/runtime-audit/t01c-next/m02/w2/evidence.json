@@ -527,6 +527,12 @@
       "test_path": "",
       "selector": "Source review: suspended-client recovery actor contract is unspecified",
       "reason": "The button invokes a handler gated only on client identity and has no session-principal permission check. Since this may be a recovery path while login is blocked, the absence of a gate does not define the correct result; no approved allowed/denied actor contract exists. No permission behavior is claimed, and status remains MISSING/NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-014.physical_reads_writes",
+      "test_path": "",
+      "selector": "Source review: no transport response seam for suspension-key postimage",
+      "reason": "The action reads a local runtime projection after invoking an uninjectable concrete transport; the three durable suspension keys are written sequentially by the response path. Manual key setup would bypass the action, so no owner-path physical postimage is certified. Status remains MISSING/NOT_RUN."
     }
   ]
 }
