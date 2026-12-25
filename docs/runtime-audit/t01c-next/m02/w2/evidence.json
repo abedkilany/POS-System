@@ -539,6 +539,12 @@
       "test_path": "test/runtime_audit_w12_printing_test.dart",
       "selector": "Direct stock row feeds populated PDF artifact while inventory movement state stays unchanged",
       "reason": "The candidate queries warehouse_inventory by exact store, warehouse and product, requires quantity three, passes that independently observed value to WarehouseInventoryPdfService, and checks the returned bytes have a PDF header while stock movement count stays unchanged. This directly observes physical input plus generated artifact bytes, but not the external Printing plugin/OS dispatch. Remains PARTIAL / NOT_RUN pending independent review."
+    },
+    {
+      "requirement_id": "SET-012.physical_reads_writes",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-009 persisted invoice print settings select configured output",
+      "reason": "After selecting the configured print settings, the candidate independently reads the local_key_values profile mirror and asserts exact format, printer, direct-print flag, and copies. Platform output is not claimed; status remains PARTIAL/NOT_RUN."
     }
   ]
 }

@@ -331,6 +331,22 @@ void main() {
     expect(selection.directPrint, isTrue);
     expect(selection.copies, 2);
     expect(store.sync.changes.lastWhere((c) => c.entityType == 'store_profile').payload['printSettings']['documents'][PrintDocumentKeys.salesInvoice]['printerId'], 'w15-printer');
+    final mirroredProfileRow = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+    ).getSingle();
+    final mirroredProfile =
+        jsonDecode(mirroredProfileRow.read<String>('value'))
+            as Map<String, dynamic>;
+    final mirroredPrintSettings =
+        mirroredProfile['printSettings'] as Map<String, dynamic>;
+    final mirroredInvoiceSettings =
+        (mirroredPrintSettings['documents'] as Map<String, dynamic>)[
+            PrintDocumentKeys.salesInvoice] as Map<String, dynamic>;
+    expect(mirroredInvoiceSettings['format'], PrintPaperFormats.mm80);
+    expect(mirroredInvoiceSettings['printerId'], 'w15-printer');
+    expect(mirroredInvoiceSettings['directPrint'], isTrue);
+    expect(mirroredInvoiceSettings['copies'], 2);
   });
 
   test('AUD-T01C-W15-010 locale and theme preferences round-trip across reloads',
