@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "de632be3",
+  "scope": "M01-W3 sale-linked delivery note PDF access, dispatch, and persistence",
+  "bundle_summary": {
+    "keys": 6,
+    "review_candidates": 6,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "DLV-004.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004-NORMAL",
+        "line": 68
+      },
+      "verification_logic": "Invoke the delivery note print action and observe a nonempty PDF artifact.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. PDF contents are opaque and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004-PERMISSIONS",
+        "line": 69
+      },
+      "verification_logic": "A user without delivery-note management permission sees the access denial and starts no print dispatch; an authorized user can print.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. PDF contents are opaque and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004-PHYSICAL_READS_WRITES",
+        "line": 70
+      },
+      "verification_logic": "Read the persisted delivery note before and after PDF dispatch and verify its sale_id, status and deletion state are unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. PDF contents are opaque and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004-CROSS_MODULE",
+        "line": 71
+      },
+      "verification_logic": "Create the delivery note from a posted sale and assert the persisted note retains the exact source sale id and product line before/after report dispatch.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. PDF contents are opaque and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004-RETRY_IDEMPOTENCY",
+        "line": 72
+      },
+      "verification_logic": "Repeat the print intent after the first build and observe a second PDF output while the persisted note remains unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. PDF contents are opaque and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004-CONCURRENCY",
+        "line": 73
+      },
+      "verification_logic": "Hold the printing platform callback, issue a second print intent, then release both and observe separate output artifacts without note mutation.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. PDF contents are opaque and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
