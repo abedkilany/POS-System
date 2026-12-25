@@ -1,0 +1,1223 @@
+{
+  "report_id": "M03-W2-final-open-key-disposition-01",
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "20f91ef550ed8b95df320e2b9bf3d97e9dc7db5a",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "total_open": 150,
+  "status_counts": {
+    "BLOCKED": 4,
+    "MISSING": 128,
+    "PARTIAL": 18
+  },
+  "disposition_counts": {
+    "BLOCKED_IMPLEMENTATION_OR_OWNER_CONTRACT": 4,
+    "UNCLAIMED_CANDIDATE_REMAINS": 99,
+    "PARTIAL_EVIDENCE_REQUIRES_REVIEW": 18,
+    "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP": 29
+  },
+  "open_requirements": [
+    {
+      "requirement_id": "SYS-003.normal",
+      "status": "BLOCKED",
+      "reason_code": "M03-MERGE-ENTRY",
+      "ledger_reason": "The indexed operation explicitly asks for a separate Settings merge action. The Settings import calls selected-section importBackupJson. The app retains a RecoveryDomain method and implementation for mergeBackupJson. Identify or approve the separate Settings entry point or approve a domain-only interpretation.",
+      "disposition": "BLOCKED_IMPLEMENTATION_OR_OWNER_CONTRACT",
+      "lane_review_note": "The indexed contract requires a separate Settings merge action, while the visible import route uses selected-section replacement. A domain merge method exists but no Settings entry point is established. A test cannot choose the product's intended route or change that contract."
+    },
+    {
+      "requirement_id": "SYS-003.permissions",
+      "status": "BLOCKED",
+      "reason_code": "M03-MERGE-ENTRY",
+      "ledger_reason": "The indexed operation explicitly asks for a separate Settings merge action. The Settings import calls selected-section importBackupJson. The app retains a RecoveryDomain method and implementation for mergeBackupJson. Identify or approve the separate Settings entry point or approve a domain-only interpretation.",
+      "disposition": "BLOCKED_IMPLEMENTATION_OR_OWNER_CONTRACT",
+      "lane_review_note": "Permission behavior depends on the unresolved separate merge entry point or an owner-approved domain-only interpretation. This lane cannot assign that UI contract."
+    },
+    {
+      "requirement_id": "SYS-003.calculation",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fixture-derived expected amounts or quantities and assert the relevant accounts, sign, rounding or units.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-003.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-003.sync",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-006.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The actual Settings route is guarded by its busy runner, while directly overlapping adapter callbacks would bypass that UI lifecycle. No independently reviewed user-reachable overlapping service seam is established here."
+    },
+    {
+      "requirement_id": "SYS-006.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-006.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-008.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "Factory reset is destructive and rotates local device identity; no stable request identity or replay contract exists in the inspected path."
+    },
+    {
+      "requirement_id": "SYS-008.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The user route serializes the action with its UI runner; directly double-invoking the private handler would bypass the user-reachable lifecycle."
+    },
+    {
+      "requirement_id": "SYS-008.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "ledger_reason": "The unrun witness injects a SQLite abort at the later products_v4 settings write and asserts the exact injected error. After the exception, independent SQL confirms the preimage product remains durable while both runtime and persisted device identity have rotated and the in-memory catalog is empty. This is a concrete negative split for one factory-reset failure stage, not proof of atomic handling across the full reset; keep PARTIAL and open pending an agreed transaction/compensation outcome. Execution remains NOT_RUN.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-008.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The reset route has no compensating operation or preserved operation identity from which a reversal can be asserted."
+    },
+    {
+      "requirement_id": "SYS-012.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "Two direct calls to the menu callback would bypass the PopupMenu route lifecycle. The current UI closes the menu after the selected action, so a direct double-callback test would not establish a supported user-driven overlap. No separate service concurrency seam is exposed for selected-row deletion."
+    },
+    {
+      "requirement_id": "SYS-012.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "ledger_reason": "The unrun candidate injects a failure in the audit insert after the selected settings value has been durably changed. Static source order shows the audit call precedes refresh/reload; at the failure snapshot the SQLite postimage is changed, the DatabasePage still shows its old rows, and no audit row is durable while the event remains queued for retry. This is a negative witness of a split, not evidence of atomic failure handling. Keep open and NOT_RUN pending a transaction/compensation contract or implementation fix.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-015.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": "A successful pull and reopen do not inject or compare a failed push, partial apply, audit, or queue boundary."
+    },
+    {
+      "requirement_id": "SYS-017.normal",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-017.invalid_boundary",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-017.physical_reads_writes",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-017.cross_module",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-017.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-017.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-017.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The public auto-sync controller test keeps a single controller alive; it does not recreate a fresh controller against a durable failed queue after restart."
+    },
+    {
+      "requirement_id": "SYS-017.sync",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-019.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-019.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-020.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-021.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-024.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The UI offers suspend/resume only for a listed device. No user-entered device identifier, invalid value range, or threshold contract is exposed through the action, so a synthetic invalid ID would bypass the indexed route."
+    },
+    {
+      "requirement_id": "SYS-024.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "ledger_reason": "The unrun witness drives the Settings suspend action through a local Direct control-plane fixture, verifies the exact device-suspend payload and HTTP 503 response, and independently reads the durable local suspended-device set, which remains changed. This is a concrete local/remote split for the failed remote request, not proof of atomic handling or remote success. Keep PARTIAL and open pending an agreed failure outcome; execution remains NOT_RUN.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-025.concurrency",
+      "status": "PARTIAL",
+      "reason_code": "W20-RETRY-AND-ACK",
+      "ledger_reason": "Isolated LAN response and pending-record assertions show acknowledgement handling. They do not drive a concurrent revoke or permanent-delete transition, inject a failure after these commands have changed state, or verify client wipe completion.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-025.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "W20-RETRY-AND-ACK",
+      "ledger_reason": "Isolated LAN response and pending-record assertions show acknowledgement handling. They do not drive a concurrent revoke or permanent-delete transition, inject a failure after these commands have changed state, or verify client wipe completion.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-027.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-027.failure_atomicity",
+      "status": "BLOCKED",
+      "reason_code": "IMPLEMENTATION_BACKUP_SETTINGS_SPLIT_WRITES",
+      "ledger_reason": "The owning service awaits writes for backup enabled, path and each retention count separately. SQLite persists each scalar and compatibility mirror without a transaction across the five settings. A later write failure can leave mixed old and new values. Fix or authorized resolution is required.",
+      "disposition": "BLOCKED_IMPLEMENTATION_OR_OWNER_CONTRACT",
+      "lane_review_note": "The backup enabled/path/retention settings are written as separate scalar operations without a transaction across the group. A test can document a split on injected failure, but cannot make the required settings update atomic; fixing it requires application code changes, which are outside this worker's scope."
+    },
+    {
+      "requirement_id": "SYS-032.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The actual backup action loads Google Drive settings and invokes GoogleDriveBackupService directly with no widget-level injected service seam. A normal-path test would need external Google Drive behavior or app changes, both outside this worker's authorized witness-only scope."
+    },
+    {
+      "requirement_id": "SYS-032.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-032.physical_reads_writes",
+      "status": "PARTIAL",
+      "reason_code": "W17-PROVIDER-BOUNDARY",
+      "ledger_reason": "Synthetic provider failures validate app-owned request/error handling. The asserted request and 404/503 responses establish no completed upload/download, durable restore, or provider data mutation.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-032.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-032.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-032.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-032.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-037.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The row add editor has no visible required-field or format contract. New-row fields default to strings, and _coerceValue retains the previous value on parse failure. A test that labels arbitrary blank or malformed data as invalid would assert an invented domain rule."
+    },
+    {
+      "requirement_id": "SYS-037.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-037.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-037.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-037.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-038.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The raw edit route has no visible serialization guard, and directly invoking a selected callback twice would bypass PopupMenu lifecycle. No separate service concurrency seam is exposed."
+    },
+    {
+      "requirement_id": "SYS-038.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "_writeSelectedKey persists the value before audit and refresh. A later audit/refresh failure can leave split state; an earlier settings-write failure alone cannot prove end-to-end atomicity."
+    },
+    {
+      "requirement_id": "SYS-038.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The raw JSON edit route has no visible compensating/reversal operation or attributable original-operation link. A reversal claim requires a separate specified path."
+    },
+    {
+      "requirement_id": "SYS-041.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The credential import method and visible button have no actor permission gate in the reviewed source. A restricted-actor test would expose an unguarded path rather than demonstrate denial; it is a product gap unless a separate intended role contract identifies the authorized actor."
+    },
+    {
+      "requirement_id": "SYS-041.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "Credential import is a developer-only Settings subflow exposed only after five long-press taps. The handler saves one settings object and has no stable request identity or distinct side-effect ledger; repeating the file save would only assert last-value overwrite, not the operation's retry contract."
+    },
+    {
+      "requirement_id": "SYS-041.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "SYS-041.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-002.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-004.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The requirement description identifies conditional cleanup during snapshot application and states that no independent manual button is established; there is no standalone user action to drive as a normal route."
+    },
+    {
+      "requirement_id": "AUX-004.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-004.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-004.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-004.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-004.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-004.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-004.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-004.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-023.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The page handler invokes a concrete AccountAuthService with no widget-level service injection seam. Existing service-level HTTP mock coverage does not prove the exact user-visible subscriber reset path."
+    },
+    {
+      "requirement_id": "AUX-023.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-023.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "No independently reviewed role/action gate was established for the subscriber reset control, and the exact page HTTP path has no mock seam. A restricted-actor test risks reporting an app gap without a supplied authorized-role contract."
+    },
+    {
+      "requirement_id": "AUX-023.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-023.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-023.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-023.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-023.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "ledger_reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "PARTIAL_EVIDENCE_REQUIRES_REVIEW",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-023.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-028.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The visible subscriber register is populated by the concrete AccountAuthService page field; there is no page injection seam to return a deterministic service fixture. Service-only tests would not establish the indexed table rendering and visible statuses."
+    },
+    {
+      "requirement_id": "AUX-028.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-028.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "A relevant restricted role for viewing the platform subscriber register is not specified in the inspected page contract. Inventing one in a test would not establish a supported denial requirement."
+    },
+    {
+      "requirement_id": "AUX-028.calculation",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fixture-derived expected amounts or quantities and assert the relevant accounts, sign, rounding or units.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-028.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-033.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-033.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-033.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-033.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-033.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-034.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-038.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The export has no user-supplied content input or input threshold; the current route builds JSON from displayed diagnostics and writes it to a selected file. No meaningful invalid input contract is exposed."
+    },
+    {
+      "requirement_id": "AUX-038.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The reviewed download action has no visible actor permission gate, so a restricted-actor test would demonstrate a product gap rather than a supported denial witness."
+    },
+    {
+      "requirement_id": "AUX-040.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The cleanup handler has no visible permission check and the button is gated only by loading state. A restricted-user test would expose an unguarded destructive action, not demonstrate a supported denial; no authorized role policy is supplied."
+    },
+    {
+      "requirement_id": "AUX-040.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-040.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-040.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert compensating values, links to the original operation and preservation of attributable history.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-040.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-043.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-043.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The startup timing report copy control has no visible actor permission guard or indexed role contract in the inspected diagnostics page."
+    },
+    {
+      "requirement_id": "AUX-045.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-045.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "Starting a new assistant conversation is gated only by the send-in-progress state in the page. No role permission policy for this local conversation action is specified."
+    },
+    {
+      "requirement_id": "AUX-045.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-045.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-045.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-048.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-048.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "Deleting a saved assistant conversation has no visible role gate in the dialog path. The indexed operation lacks a separate role/ownership rule to use as a supported denial oracle."
+    },
+    {
+      "requirement_id": "AUX-048.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-048.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-048.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-048.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-050.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The Excel export action is linked to assistant report data but the source does not establish a distinct export permission contract; data-access checks and the export route are not the same indexed axis."
+    },
+    {
+      "requirement_id": "AUX-050.calculation",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fixture-derived expected amounts or quantities and assert the relevant accounts, sign, rounding or units.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-050.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-065.failure_atomicity",
+      "status": "BLOCKED",
+      "reason_code": "M03-SYNC-ATOMICITY",
+      "ledger_reason": "These paths mutate application sync state before awaiting persistence. Persistence issues independent changes, queue and sequence writes, with separate SQLite transactions for changes and queue. The sources do not establish simultaneous rollback of application state and all touched durable tables. Owner action is needed for any atomicity remediation that changes production code.",
+      "disposition": "BLOCKED_IMPLEMENTATION_OR_OWNER_CONTRACT",
+      "lane_review_note": "Sync application state and independently persisted change, queue, and sequence records do not share a rollback boundary in the inspected paths. A test can document a split but cannot establish atomicity; remediation requires application code changes outside this worker's scope."
+    },
+    {
+      "requirement_id": "AUX-067.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "Listener restart is an automatic recovery trigger after failed/stopped Direct Host startup. No separately injectable listener lifecycle seam was established for a deterministic user-reachable witness without starting network listener infrastructure."
+    },
+    {
+      "requirement_id": "AUX-067.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-067.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-067.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-067.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-067.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-067.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-067.sync",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-070.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "Snapshot publication is an embedded post-backup-import Host/Direct side effect. The indexed operation has no independent button; an isolated witness must drive the whole restore plus pending push/configuration path to prove it."
+    },
+    {
+      "requirement_id": "AUX-070.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-070.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-070.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-070.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-070.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-070.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-070.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-070.sync",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Show the indexed operation reaching the expected successful or independently observable result on the owning path.",
+      "disposition": "NO_SUPPORTED_WITNESS_OR_CONTRACT_GAP",
+      "lane_review_note": "The requirement combines a one-second expiry timer with Direct status polling intervals and consumed-token transitions. The inspected page uses real timers and a concrete Direct control-plane service without an injected clock/transport seam; a partial timer-only check would not cover the exact axis."
+    },
+    {
+      "requirement_id": "AUX-077.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the exact action as the relevant restricted actor, prove denial or authorized access, and assert side effects where applicable.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Read the exact persisted state or output artifact through an independent observer.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Drive the initiating operation and assert the named receiving module, ledger, inventory, artifact or consumer outcome.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Replay the same intent with stable identity or a supported replay model and check resulting cardinality and side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    },
+    {
+      "requirement_id": "AUX-077.sync",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM",
+      "ledger_reason": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "disposition": "UNCLAIMED_CANDIDATE_REMAINS",
+      "lane_review_note": ""
+    }
+  ],
+  "scope_note": "This snapshot lists every requirement still open on the architect source. MISSING rows without a lane-specific blocker note remain unclaimed candidates; they are not relabeled blocked. No runtime execution was performed."
+}
