@@ -86,6 +86,12 @@ void main() {
       );
       expect(durableProfile.documentNumbering.invoicePrefix,
           expected.invoicePrefix);
+      expect(durableProfile.documentNumbering.quotePrefix,
+          expected.quotePrefix);
+      expect(durableProfile.documentNumbering.purchasePrefix,
+          expected.purchasePrefix);
+      expect(durableProfile.documentNumbering.deliveryNotePrefix,
+          expected.deliveryNotePrefix);
       expect(durableProfile.documentNumbering.returnPrefix,
           expected.returnPrefix);
     },
