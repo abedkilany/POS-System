@@ -294,5 +294,53 @@
       "selector": "AUD-T01C-M02-W3-AUX-015-N-01 maintenance UI repairs product cost from positive batch valuation",
       "reason": "Seeds a positive-cost inventory batch, makes the product cost stale, then drives the MaintenancePage repair action and confirmation. It verifies the in-memory and independently reloaded SQLite product costs are rebuilt from the batch valuation. Candidate execution remains NOT_RUN."
     }
+  ],
+  "candidate_reviews": [
+    {
+      "requirement_id": "INV-009.retry_idempotency",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV009-REPLAY-CANDIDATE identical batch inputs mint distinct operation identities",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Two calls with identical adjustExpiryBatchStock arguments yield separate time-derived movement identities in the authored expectation. The public API has no caller-supplied operation identity. The input pair cannot distinguish a retry from a second deliberate disposal, so this candidate does not establish a retry contract or safe idempotency.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:366-388",
+        "lib/data/app_store_inventory_count_reversal_batches.dart:390-406"
+      ]
+    },
+    {
+      "requirement_id": "INV-002.sync",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "setSaleWarehouseId writes a branch-scoped scalar preference and notifies listeners; no sync change, queue item, event payload, or receiver is produced on this path. The existing test observes local persistence and later sale warehouse selection, not synchronization. No normative remote representation for this preference is specified.",
+      "source_references": [
+        "lib/data/app_store_core_loading.dart:552-560",
+        "lib/core/services/local_database_service_impl_03.dart:79-116",
+        "test/runtime_audit_w11_stock_expiry_test.dart:791-819"
+      ]
+    },
+    {
+      "requirement_id": "BAR-001.calculation",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+      "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The widget candidate checks null/blank filtering, first-value selection, and trimming of a synthetic platform capture. The owning application handler has no numeric or financial calculation; its output contract is a trimmed string. The candidate does not claim a barcode check-digit or plugin decoding algorithm.",
+      "source_references": [
+        "lib/features/barcode/barcode_scanner_page.dart:85-93"
+      ]
+    },
+    {
+      "requirement_id": "BAR-001.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_scanner_behavior_test.dart",
+      "selector": "AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate drives the mobile_scanner platform stream and observes the Navigator result, but the synthetic platform does not prove camera hardware decoding or a physical read. The app consumes BarcodeCapture.rawValue and emits a route result; sensor decoding is owned by the external mobile_scanner platform implementation.",
+      "source_references": [
+        "lib/features/barcode/barcode_scanner_page.dart:40-65",
+        "lib/features/barcode/barcode_scanner_page.dart:85-93"
+      ]
+    }
   ]
 }
