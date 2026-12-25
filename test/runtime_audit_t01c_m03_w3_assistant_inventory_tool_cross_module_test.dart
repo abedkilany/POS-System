@@ -115,4 +115,56 @@ void main() {
           'BusinessSqliteStore.assistantStockBalances');
     },
   );
+
+  testWidgets(
+    'M03 assistant service provider failure leaves no service-owned history rows',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(tester);
+      const provider = AssistantProvider.openAi;
+      await AssistantProviderSettingsService.saveApiKey(
+        store: fixture.store,
+        provider: provider,
+        apiKey: 'M03-provider-failure-test-key',
+      );
+      await AssistantProviderSettingsService.setBusinessDataConsent(
+        store: fixture.store,
+        provider: provider,
+        granted: true,
+      );
+      var requestCount = 0;
+      final client = MockClient((request) async {
+        requestCount++;
+        expect(request.method, 'POST');
+        return http.Response(
+          '{"error":{"message":"M03 injected provider failure"}}',
+          503,
+          headers: const <String, String>{'content-type': 'application/json'},
+        );
+      });
+      final service = AssistantConversationService(
+        transport: AssistantProviderTransport(client: client),
+      );
+      addTearDown(service.close);
+
+      await expectLater(
+        service.ask(
+          store: fixture.store,
+          provider: provider,
+          model: 'gpt-4o-mini',
+          question: 'M03 provider failure boundary question',
+        ),
+        throwsA(anything),
+      );
+
+      expect(requestCount, 1);
+      final conversations = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM assistant_conversations',
+      ).getSingle();
+      final turns = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM assistant_chat_turns',
+      ).getSingle();
+      expect(conversations.read<int>('row_count'), 0);
+      expect(turns.read<int>('row_count'), 0);
+    },
+  );
 }
