@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:drift/native.dart';
@@ -230,12 +231,17 @@ void main() {
   test(
       'startup recovery re-queues accounting rows committed after durable cursor',
       () async {
-    final db = VentioDriftDatabase(NativeDatabase.memory());
+    final directory = await Directory.systemTemp.createTemp(
+      'phase8-accounting-recovery-',
+    );
+    final databaseFile = File('${directory.path}/recovery.sqlite');
+    var db = VentioDriftDatabase(NativeDatabase(databaseFile));
     await db.initializeFoundation();
     await LocalDatabaseService.useSqliteDatabaseForTesting(db);
     addTearDown(() async {
       AccountingService.setMutationListener(null);
       await LocalDatabaseService.resetForTesting();
+      await directory.delete(recursive: true);
     });
 
     final cursor = DateTime.now().toUtc().subtract(const Duration(minutes: 2));
@@ -343,6 +349,24 @@ void main() {
     expect(pendingQueueRows.single.read<String>('change_id'), deltas.single.id);
     expect(pendingQueueRows.single.read<String>('status'), 'pending');
     store.dispose();
+
+    await LocalDatabaseService.resetForTesting();
+    db = VentioDriftDatabase(NativeDatabase(databaseFile));
+    await db.initializeFoundation();
+    await LocalDatabaseService.useSqliteDatabaseForTesting(db);
+    final restartedStore = AppStore();
+    await restartedStore.runtime.initialize(hydrateHeavyData: false);
+    await restartedStore.sync.recoverPhase8AccountingSyncAfterStartup();
+    final restartedDeltas = restartedStore.sync.changes
+        .where((change) => change.entityType == 'cash_accounting_delta');
+    expect(restartedDeltas, hasLength(1));
+    expect(restartedDeltas.single.id, deltas.single.id);
+    final restartedQueueRows = await db.customSelect(
+      "SELECT change_id, status FROM sync_queue WHERE status = 'pending'",
+    ).get();
+    expect(restartedQueueRows, hasLength(1));
+    expect(restartedQueueRows.single.read<String>('change_id'), deltas.single.id);
+    restartedStore.dispose();
   });
 
   test('closing a cash drawer is strict and cannot silently succeed twice',

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "d5e48d982f361220dad36c30629f2f05e9f79e07",
+  "scope": "M01-W1 AUX-029 durable SQLite reopen and fresh AppStore recovery evidence",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/cash_phase8_integration_contract_test.dart",
+        "selector": "startup recovery re-queues accounting rows committed after durable cursor",
+        "line": 231
+      },
+      "source_reference": "lib/data/app_store_persistence_sync_core_outbox.dart:196-232; test/cash_phase8_integration_contract_test.dart:231-365",
+      "verification_logic": "The witness uses a temporary file-backed SQLite database. After recovery it resets LocalDatabaseService, closes through the registered test reset, opens the same database file, creates a fresh AppStore, and invokes startup recovery again. It requires the exact same cash_accounting_delta ID to be loaded with exactly one pending SQLite queue row still linked to that ID, proving durable identity and no duplicate after restart.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
