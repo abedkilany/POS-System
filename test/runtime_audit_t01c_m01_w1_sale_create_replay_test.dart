@@ -4,9 +4,11 @@ import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/sale.dart';
 import 'package:ventio/models/sale_item.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -18,6 +20,93 @@ void main() {
   });
 
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  test(
+    'sales viewer cannot post a sale or create durable sale effects',
+    () async {
+      const productId = 'm01-w1-sale-permission-product';
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SALE-PERMISSION',
+          name: 'W1 Sale Permission Product',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      await store.commerce.createPurchase(
+        supplierId: 'm01-w1-sale-permission-supplier',
+        supplierName: 'W1 Sale Permission Supplier',
+        receiveNow: true,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'W1 Sale Permission Product',
+            quantity: 3,
+            unitCost: 4,
+          ),
+        ],
+      );
+      const grants = <String>{AppPermission.salesView};
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm01-w1-sale-permission-viewer',
+          fullName: 'M01 W1 sale permission viewer',
+          username: 'm01-w1-sale-permission-viewer',
+          roleId: 'm01-w1-sale-permission-viewer-role',
+          passwordHash: '',
+          extraPermissions: grants,
+        ),
+        currentRole: 'M01 W1 sale permission viewer',
+        permissions: grants,
+        rememberLogin: false,
+      );
+      expect(store.security.canViewSales, isTrue);
+      expect(store.security.hasPermission(AppPermission.salesCreate), isFalse);
+
+      await expectLater(
+        store.commerce.createSale(
+          customerId: 'm01-w1-sale-permission-customer',
+          customerName: 'W1 Sale Permission Customer',
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <SaleItem>[
+            SaleItem(
+              productId: productId,
+              productName: 'W1 Sale Permission Product',
+              quantity: 1,
+              unitPrice: 10,
+            ),
+          ],
+        ),
+        throwsA(isA<StateError>()),
+      );
+
+      final db = SqliteMigrationManager.database!;
+      for (final table in <String>[
+        'sales',
+        'sale_items',
+      ]) {
+        final row = await db
+            .customSelect('SELECT COUNT(*) AS row_count FROM $table')
+            .getSingle();
+        expect((row.data['row_count'] as num).toInt(), 0, reason: table);
+      }
+      final saleEvents = await db.customSelect(
+        "SELECT COUNT(*) AS row_count FROM sync_events "
+        "WHERE entity_type = 'sale'",
+      ).getSingle();
+      expect((saleEvents.data['row_count'] as num).toInt(), 0);
+      final saleMovements = await db.customSelect(
+        "SELECT COUNT(*) AS row_count FROM stock_movements "
+        "WHERE movement_type = 'sale'",
+      ).getSingle();
+      expect((saleMovements.data['row_count'] as num).toInt(), 0);
+    },
+  );
 
   test(
     'sale creation persists one pending sync event with the sale payload',
