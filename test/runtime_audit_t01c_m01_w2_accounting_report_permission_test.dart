@@ -101,7 +101,7 @@ void main() {
   );
 
   testWidgets(
-    'accounting report custom date range is bounded to supported calendar dates',
+    'accounting report custom date range honors the supported lower boundary',
     (tester) async {
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
@@ -109,6 +109,10 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final store = await support.readyPhase5SqliteStore();
+      final observer = _AccountingReportPrintObserver();
+      final previousPlatform = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previousPlatform);
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('en'),
         localizationsDelegates: const [
@@ -121,6 +125,9 @@ void main() {
         home: AccountingPage(store: store),
       ));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AccountingPage)),
+      );
 
       await tester.tap(find.text('Financial reports').last);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
@@ -139,6 +146,19 @@ void main() {
       expect(initialRange, isNotNull);
       expect(initialRange!.start.isBefore(picker.firstDate), isFalse);
       expect(initialRange.end.isAfter(picker.lastDate), isFalse);
+      final lowerBoundary = picker.firstDate;
+      Navigator.of(tester.element(find.byType(DateRangePickerDialog))).pop(
+        DateTimeRange(start: lowerBoundary, end: lowerBoundary),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.textContaining('2000'), findsWidgets);
+      expect(find.text(tr.text('no_journal_entries_found')), findsOneWidget);
+      await tester.tap(find.byTooltip(tr.text('print')).last);
+      await tester.pumpAndSettle();
+      expect(observer.calls, 1);
+      expect(observer.document, isNotNull);
+      expect(String.fromCharCodes(observer.document!), startsWith('%PDF-'));
+      expect(observer.document!.length, greaterThan(1000));
     },
   );
 

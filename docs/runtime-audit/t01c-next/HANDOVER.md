@@ -443,3 +443,12 @@ Since decision 206, the architect accepted `ACC-019.cross_module` from W2 and `C
 Latest verified worker refs: W1 `5ba83da695f58ac02da1f79ecb324031d2fa3826`, W2 `da9cd2d6ce1bd98dc71955fbaf01d31d7f69c6a1`, W3 `d388cd3c26cd0e1c9f406c4cd2ff854f948b9e30`. The assigned model/effort for all three is `gpt-6-luna` / `high`. W3 withdrew duplicate references to already accepted `DLV-004.concurrency` and `SUP-004.calculation`; W2 continues with another W2-owned open bundle.
 
 Next: publish the pending architect decisions and ledger update, then continue reviewing new worker candidates while all workers produce from their independent lanes. Keep PDF-content claims open without semantic output access; other actual blockers remain missing replay identity, stale concurrent writes, and in-memory state after rejected SQLite writes. No tests, Analyzer, Build, app, or Actions; no application edits or central merge.
+
+
+## M01 active checkpoint — 2026-12-25 21:52 UTC
+
+Decision 209 accepted `RPT-019.invalid_boundary` from W2: the actual accounting report custom range reaches the supported lower date limit, renders the defined empty-journal state, and dispatches a valid PDF without claiming its semantic contents. Ledger: 2,289 `ACCEPTED_NOT_RUN`, 559 `PARTIAL`, 535 `MISSING`, 45 `BLOCKED`, 1,139 open; 298 historical cells. M01 has 311 open by lane: W1 32, W2 133, W3 146. Execution remains `NOT_RUN`.
+
+Worker heads verified against GitHub: W1 `73bdd34bd75a1414a7ac66051e619b9b528fb3ff`, W2 `3e96e6e42cf200893bf0114f1555ffd40d70dfe8`, W3 `b5e24a42ebcf9badc624a058db7ce9517cf5459c`; the assigned configuration for each is `gpt-6-luna` / `high`. W1 continues after preserving ACC-018/013 and AUX-068 as open gap characterizations. W2 continues after decision 209. W3 corrected stale duplicate manifests for already accepted SUP-004/CSH-012 keys and is selecting fresh open keys.
+
+Continue active work and review new deliveries in parallel. Technical blockers remain semantic inspection of opaque PDFs, durable replay identities, concurrency races, and in-memory divergence after failed writes. No tests/Analyzer/Build/app/Actions, no app edits, no main/central merge.
