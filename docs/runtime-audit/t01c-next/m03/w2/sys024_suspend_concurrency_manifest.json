@@ -1,0 +1,30 @@
+{
+  "bundle_id": "M03-W2-SYS-024-concurrency-01",
+  "lane": "M03-W2",
+  "scope": "Overlapping SettingsPage Suspend actions against one isolated host peer, with durable and cursor invariants checked.",
+  "summary": {
+    "pairs": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-024.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "M03 overlapping suspend taps keep one durable device state",
+        "line": 447
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L177-L196; lib/core/sync_unified/sync_device_state.dart#L764-L810",
+      "verification_logic": "The SettingsPage Sync section is mounted over an isolated file-backed database with one seeded host peer and acknowledged/applied sequence 73. The test invokes the visible Suspend control callback twice synchronously, before yielding to asynchronous work, then checks the suspended-device set through SyncDeviceAccessStore and a direct SQLite settings read; it also verifies the peer cursors remain at 73.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Candidate is unexecuted. The test is intended to exercise overlapping duplicate actions, but the asynchronous widget event overlap and durable assertions require independent static review; runtime remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

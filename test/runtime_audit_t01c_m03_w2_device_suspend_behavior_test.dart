@@ -444,6 +444,69 @@ void main() {
     );
   });
 
+  testWidgets('M03 overlapping suspend taps keep one durable device state',
+      (tester) async {
+    final fixture = await M03Fixture.open();
+    m03UseWideView(tester);
+    const clientId = 'm03-w2-suspend-overlap-client';
+    await LanSyncSettings(
+      host: '127.0.0.1',
+      port: 8787,
+      autoSyncEnabled: false,
+      hostModeEnabled: true,
+      setupComplete: true,
+      mode: LanSyncDeviceMode.host,
+      hostRegistry: const <String, HostRegistryDevice>{
+        clientId: HostRegistryDevice(
+          clientDeviceId: clientId,
+          deviceToken: 'm03-w2-suspend-overlap-token',
+          deviceName: 'M03 overlapping suspend fixture client',
+        ),
+      },
+    ).save();
+    await SyncDeviceStateStore.recordPeerSyncResult(
+      deviceId: clientId,
+      transport: 'lan',
+      appliedSequence: 73,
+      ackSequence: 73,
+    );
+
+    await tester.pumpWidget(
+      m03App(SettingsPage(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      )),
+    );
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+    await tester.tap(find.text(tr.text('sync')));
+    await tester.pumpAndSettle();
+    final suspendButton =
+        find.widgetWithText(OutlinedButton, tr.text('suspend'));
+    expect(suspendButton, findsOneWidget);
+
+    final suspendAction =
+        tester.widget<OutlinedButton>(suspendButton).onPressed!;
+    suspendAction();
+    suspendAction();
+    await tester.pumpAndSettle();
+
+    expect(SyncDeviceAccessStore.suspendedDeviceIds(), {clientId});
+    final row = await fixture.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_suspended_devices_v1'),
+      ],
+    ).getSingle();
+    expect(row.read<String>('value'), '["$clientId"]');
+    final peer = SyncDeviceStateStore.loadPeerStates()
+        .singleWhere((state) => state.deviceId == clientId);
+    expect(peer.lastAckSequence, 73);
+    expect(peer.lastAppliedSequence, 73);
+  });
+
   testWidgets('M03 replaying host transfer approval records duplicate queue intent',
       (tester) async {
     final fixture = await M03Fixture.open();
