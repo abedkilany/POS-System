@@ -15,7 +15,16 @@ void main() {
 
   testWidgets('Host monitoring adopts a linked Direct client into registry',
       (tester) async {
-    final fixture = await m03OpenWidgetFixture(tester);
+    final directory = await Directory.systemTemp.createTemp(
+      'm03-direct-monitoring-restart-',
+    );
+    addTearDown(() async {
+      if (await directory.exists()) await directory.delete(recursive: true);
+    });
+    final databaseFile = File('${directory.path}/monitoring.sqlite');
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
     final hostDeviceId = fixture.store.sync.deviceId;
     const clientDeviceId = 'm03-w1-direct-monitoring-client';
     await LocalDatabaseService.setString(
@@ -75,5 +84,17 @@ void main() {
     final persistedRegistry =
         persisted['hostRegistry'] as Map<String, dynamic>;
     expect(persistedRegistry[clientDeviceId], isNotNull);
+
+    await tester.pumpWidget(m03App(const SizedBox.shrink()));
+    await tester.pumpAndSettle();
+    await fixture.close();
+    final reopened = (await tester.runAsync(
+      () => M03Fixture.open(file: databaseFile),
+    ))!;
+    addTearDown(reopened.close);
+    expect(
+      LanSyncSettings.load().hostRegistry[clientDeviceId]?.deviceName,
+      'M03 linked Direct client',
+    );
   });
 }
