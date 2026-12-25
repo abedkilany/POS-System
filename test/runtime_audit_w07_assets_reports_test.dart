@@ -151,6 +151,35 @@ Future<void> _w07ExpectDashboardPageHidden(WidgetTester tester) async {
   await tester.pumpAndSettle();
   expect(find.byKey(const ValueKey<String>('DashboardPage')), findsNothing);
   expect(tester.takeException(), isNull);
+
+  await tester.pumpWidget(const SizedBox.shrink());
+  await store.security.applySessionUser(
+    activeUser: currentUser,
+    currentRole: 'w07-dashboard-reader',
+    permissions: Set<String>.from(AppPermission.all),
+    rememberLogin: false,
+  );
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: MainShell(
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+        store: store,
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  expect(find.byKey(const ValueKey<String>('DashboardPage')), findsOneWidget);
+  expect(tester.takeException(), isNull);
 }
 
 void main() {

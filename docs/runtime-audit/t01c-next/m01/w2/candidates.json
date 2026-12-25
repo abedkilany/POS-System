@@ -228,7 +228,7 @@
     "status": "NOT_RUN",
     "test_path": "test/runtime_audit_w07_assets_reports_test.dart",
     "selector": "dashboard page is hidden without dashboard view permission",
-    "reason": "The widget test applies the current role without dashboardView and launches the actual MainShell owner route. After rendering, DashboardPage is absent and the test reports no framework exception. Static source ties the dashboard page entry to AppPermission.dashboardView. This is direct denial evidence for the dashboard view route; execution remains NOT_RUN."
+    "reason": "The widget witness first applies a role without dashboardView and renders the actual MainShell, requiring DashboardPage to be absent with no framework exception. It then reapplies the same user with dashboardView, remounts MainShell and requires DashboardPage to appear. Static source filters the dashboard shell item through canAccessPage('dashboard'), and the permission catalog maps that page to dashboardView. This pairs denied and granted route outcomes; execution remains NOT_RUN."
   },
   {
     "requirement_id": "PUR-011.invalid_boundary",
