@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SEC-001.normal",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/store_bootstrap_service.dart:16-133",
+    "test/runtime_audit_w16_security_accounts_test.dart:82-123"
+  ],
+  "review": "The test calls completeInitialAdminSetup once from an empty-user precondition, then checks the created owner name/username, Host device role, durable app_users row with non-plaintext password hash, and after same-database reopen verifies identity, owner ID/name, and successful login using the supplied credentials. This is a requirement-specific successful owner-service path with durable and restart observations.",
+  "scope_limit": "It calls the bootstrap service directly rather than driving the initial-setup UI, and does not inspect exact sync/outbox or transport-state rows. Its candidate remains NOT_RUN, so no runtime outcome is established.",
+  "recommendation": "The witness is independently scoped for the direct bootstrap-service normal path. Retain PARTIAL / NOT_RUN until execution is permitted and determine whether the indexed normal axis requires the parent UI route or additional transport/outbox postimages."
+}
