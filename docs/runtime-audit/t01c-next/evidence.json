@@ -46298,6 +46298,36 @@
       "line": 13,
       "end_line": 53,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "9541246deb74e1ff56a7751e8ad4a39c5c94f0cc",
+      "requirement_id": "SYS-013.permissions",
+      "witness_ref": "9541246deb74e1ff56a7751e8ad4a39c5c94f0cc",
+      "test_path": "test/runtime_audit_t01c_m03_w1_sync_settings_permission_test.dart",
+      "selector": "sync-view actor cannot persist LAN settings without sync-manage permission",
+      "reason": "Drives the owning SettingsPage Sync section as a settings.view + sync.view actor without sync.manage, then taps the actual LAN setting control that reaches `_saveSyncSettings`. The witness asserts the exact sync.manage denial and independently compares AppIdentity and persisted LanSyncSettings before and after. This covers the restricted settings permission boundary only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 69,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "6f7ecd10fb27eeca76a35a47cc01be00281152a7",
+      "requirement_id": "SYS-039.permissions",
+      "witness_ref": "6f7ecd10fb27eeca76a35a47cc01be00281152a7",
+      "test_path": "test/runtime_audit_t01c_m03_w3_database_delete_permissions_test.dart",
+      "selector": "M03 database viewer cannot delete a selected persisted key",
+      "reason": "Drives the real DatabasePage selected-key delete action as a database.view-only actor. The handler’s source gate returns before showing confirmation unless database management is granted. The witness confirms no delete confirmation appears, independently reads the original local_key_values value unchanged, and asserts no matching delete audit row. This covers the selected persisted-key permission boundary only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 35,
+      "end_line": 90,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78752,6 +78782,44 @@
         "end_line": 53,
         "execution": "NOT_RUN"
       }
+    },
+    "SYS-013.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the owning SettingsPage Sync section as a settings.view + sync.view actor without sync.manage, then taps the actual LAN setting control that reaches `_saveSyncSettings`. The witness asserts the exact sync.manage denial and independently compares AppIdentity and persisted LanSyncSettings before and after. This covers the restricted settings permission boundary only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9541246deb74e1ff56a7751e8ad4a39c5c94f0cc",
+        "requirement_id": "SYS-013.permissions",
+        "witness_ref": "9541246deb74e1ff56a7751e8ad4a39c5c94f0cc",
+        "test_path": "test/runtime_audit_t01c_m03_w1_sync_settings_permission_test.dart",
+        "selector": "sync-view actor cannot persist LAN settings without sync-manage permission",
+        "reason": "Drives the owning SettingsPage Sync section as a settings.view + sync.view actor without sync.manage, then taps the actual LAN setting control that reaches `_saveSyncSettings`. The witness asserts the exact sync.manage denial and independently compares AppIdentity and persisted LanSyncSettings before and after. This covers the restricted settings permission boundary only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 69,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-039.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the real DatabasePage selected-key delete action as a database.view-only actor. The handler’s source gate returns before showing confirmation unless database management is granted. The witness confirms no delete confirmation appears, independently reads the original local_key_values value unchanged, and asserts no matching delete audit row. This covers the selected persisted-key permission boundary only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "6f7ecd10fb27eeca76a35a47cc01be00281152a7",
+        "requirement_id": "SYS-039.permissions",
+        "witness_ref": "6f7ecd10fb27eeca76a35a47cc01be00281152a7",
+        "test_path": "test/runtime_audit_t01c_m03_w3_database_delete_permissions_test.dart",
+        "selector": "M03 database viewer cannot delete a selected persisted key",
+        "reason": "Drives the real DatabasePage selected-key delete action as a database.view-only actor. The handler’s source gate returns before showing confirmation unless database management is granted. The witness confirms no delete confirmation appears, independently reads the original local_key_values value unchanged, and asserts no matching delete audit row. This covers the selected persisted-key permission boundary only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 35,
+        "end_line": 90,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -81780,5 +81848,25 @@
     "AUX-083.concurrency",
     "AUX-083.failure_atomicity",
     "AUX-083.restart"
+  ],
+  "architect_partial_reviews": [
+    {
+      "requirement_id": "SYS-012.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun candidate injects a failure in the audit insert after the selected settings value has been durably changed. Static source order shows the audit call precedes refresh/reload; at the failure snapshot the SQLite postimage is changed, the DatabasePage still shows its old rows, and no audit row is durable while the event remains queued for retry. This is a negative witness of a split, not evidence of atomic failure handling. Keep open and NOT_RUN pending a transaction/compensation contract or implementation fix.",
+      "case": {
+        "manager": "M03",
+        "head": "c3ff045544051a0b713eb735be84a221a31f6823",
+        "requirement_id": "SYS-012.failure_atomicity",
+        "witness_ref": "c3ff045544051a0b713eb735be84a221a31f6823",
+        "test_path": "test/runtime_audit_t01c_m03_w2_database_delete_failure_test.dart",
+        "line": 36,
+        "selector": "M03 selected-row deletion persists before its audit write fails",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "ea0fb646c48c7c870b9cf9bce646b85c8378e1b64953221dcbd2638ed6d43307"
+      }
+    }
   ]
 }

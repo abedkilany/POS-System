@@ -1,0 +1,18 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-012.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "c3ff045544051a0b713eb735be84a221a31f6823",
+      "witness_revision": "c3ff045544051a0b713eb735be84a221a31f6823",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_delete_failure_test.dart",
+      "line": 36,
+      "selector": "M03 selected-row deletion persists before its audit write fails",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun candidate injects a failure in the audit insert after the selected settings value has been durably changed. Static source order shows the audit call precedes refresh/reload; at the failure snapshot the SQLite postimage is changed, the DatabasePage still shows its old rows, and no audit row is durable while the event remains queued for retry. This is a negative witness of a split, not evidence of atomic failure handling. Keep open and NOT_RUN pending a transaction/compensation contract or implementation fix."
+    }
+  ]
+}
