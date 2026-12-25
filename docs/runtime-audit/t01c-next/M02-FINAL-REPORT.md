@@ -269,3 +269,6 @@ W2 documented `AUX-061.failure_atomicity`: an injected second key-clear failure 
 
 
 W2 documented `SET-009.failure_atomicity`: injected `app_identity_v1` insertion failure leaves the cached device name changed while durable identity JSON remains unchanged; no update event is written because event staging follows the failed save. This is negative divergence evidence and remains MISSING/NOT_RUN. Latest local W2 head: `d1845fe9559378bf3c48811925d8d57bfca25279`; counts unchanged.
+
+
+W2 documented `SET-012.retry_idempotency`: repeating a print-profile update writes two durable update events with identical settings, demonstrating duplicate effects rather than idempotent replay. The owner has no replay identity; the row remains MISSING/NOT_RUN. Latest local W2 head: `3581c6e97094b1792de577caa0eee9e137134ed7`; counts unchanged.
