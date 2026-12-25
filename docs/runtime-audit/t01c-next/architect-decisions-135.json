@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-017.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "10ad8cb873fe66314a8cc025b1d8a776aea61f7d",
+      "witness_revision": "c574a29666328df5dea96ff5e4237f2e04dac1ac",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 1012,
+      "end_line": 1082,
+      "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "reason": "The test cancels the open count, independently reads the durable cancelled session, calls cancel again after it is no longer open, and verifies both the cancelled status and updatedAt are unchanged. The source explicitly returns for non-open sessions, so the second call exercises the defined no-op boundary. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -46778,6 +46778,21 @@
       "line": 13,
       "end_line": 93,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "10ad8cb873fe66314a8cc025b1d8a776aea61f7d",
+      "requirement_id": "INV-017.invalid_boundary",
+      "witness_ref": "c574a29666328df5dea96ff5e4237f2e04dac1ac",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+      "reason": "The test cancels the open count, independently reads the durable cancelled session, calls cancel again after it is no longer open, and verifies both the cancelled status and updatedAt are unchanged. The source explicitly returns for non-open sessions, so the second call exercises the defined no-op boundary. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1012,
+      "end_line": 1082,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -79838,6 +79853,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 93,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-017.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test cancels the open count, independently reads the durable cancelled session, calls cancel again after it is no longer open, and verifies both the cancelled status and updatedAt are unchanged. The source explicitly returns for non-open sessions, so the second call exercises the defined no-op boundary. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "10ad8cb873fe66314a8cc025b1d8a776aea61f7d",
+        "requirement_id": "INV-017.invalid_boundary",
+        "witness_ref": "c574a29666328df5dea96ff5e4237f2e04dac1ac",
+        "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+        "selector": "AUD-T01C-W12-016 cancelled counts stay cancelled across replay and restart",
+        "reason": "The test cancels the open count, independently reads the durable cancelled session, calls cancel again after it is no longer open, and verifies both the cancelled status and updatedAt are unchanged. The source explicitly returns for non-open sessions, so the second call exercises the defined no-op boundary. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1012,
+        "end_line": 1082,
         "execution": "NOT_RUN"
       }
     }

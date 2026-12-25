@@ -291,3 +291,7 @@ Central counts are now 2,113 accepted, 642 partial, 628 missing, and 45 blocked;
 ### M02 reviewed batch 134
 
 `PRD-014.sync` was accepted after static review of the new serialized snapshot-section assertion. It checks one exact `productPrices` payload item by ID and verifies product, list, unit, currency and amount. No network delivery or acknowledgement is claimed. Central counts: 2,114 accepted, 642 partial, 627 missing, and 45 blocked; 1,314 open. M02: 325 open (236 partial, 71 missing, 18 blocked). All statuses remain `NOT_RUN`; the historical figures remain 298 cells and 376 open planning links. Decision 134 records the pinned test witness.
+
+### M02 reviewed batch 135
+
+`INV-017.invalid_boundary` was accepted after confirming the source's explicit return for non-open count sessions and the test's durable status/`updatedAt` equality across a second cancel attempt. Central counts: 2,115 accepted, 641 partial, 627 missing, 45 blocked; 1,313 open. M02: 324 open (235 partial, 71 missing, 18 blocked). Historical cells: 298; open planning links: 375. Execution remains `NOT_RUN`; decision 135 pins the witness.
