@@ -7,7 +7,10 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/direct_control_plane_service.dart';
+import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/features/security/login_gate_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -81,6 +84,63 @@ void main() {
         expect(await store.security.login('owner', 'OwnerPass123'), isTrue);
         expect(await store.security.login('owner', 'NewSupportPass123'), isFalse);
       }, () => client);
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-M02-W1-SEC-011-P-01 backup reader cannot recover store identity',
+    (tester) async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.runtime.updateIdentityDuringSetup(
+        store.runtime.identity.copyWith(hostDeviceId: ''),
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'w1-identity-recovery-reader',
+          fullName: 'W1 Recovery Reader',
+          username: 'w1-recovery-reader',
+          passwordHash: '',
+          roleId: 'w1-recovery-reader',
+          extraPermissions: <String>{AppPermission.backupExport},
+        ),
+        currentRole: 'W1 Recovery Reader',
+        permissions: <String>{AppPermission.backupExport},
+        rememberLogin: false,
+      );
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(
+          body: SettingsPage(
+            store: store,
+            themeMode: ThemeMode.light,
+            onLocaleChanged: (_) {},
+            onThemeModeChanged: (_) {},
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      expect(store.runtime.identity.hostDeviceId, isEmpty);
+      expect(store.security.hasPermission(AppPermission.backupManage), isFalse);
+
+      final recoverIdentity = find.widgetWithText(
+        OutlinedButton,
+        tr.text('recover_store_identity'),
+      );
+      expect(recoverIdentity, findsOneWidget);
+      expect(tester.widget<OutlinedButton>(recoverIdentity).onPressed, isNull);
     },
   );
 }
