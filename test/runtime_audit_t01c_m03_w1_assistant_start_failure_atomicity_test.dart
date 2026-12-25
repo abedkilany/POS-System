@@ -36,9 +36,12 @@ void main() {
     expect(conversationRows, hasLength(1));
     expect(turnRows, isEmpty);
     final visible = await history.listConversations(fixture.store);
-    final orphan = visible.singleWhere(
-      (conversation) => conversation.title == 'Record this isolated question.',
+    expect(
+      visible.where(
+        (conversation) =>
+            conversation.title == 'Record this isolated question.',
+      ),
+      isEmpty,
     );
-    expect(orphan.turnCount, 0);
   });
 }
