@@ -243,6 +243,116 @@ void main() {
     );
 
     test(
+      'AUD-T01C-M02-W3-PRD-012-R-01 repeating a completed catalog replacement delete is a durable no-op',
+      () async {
+        final category = CatalogItem(
+          id: 'm02-w3-prd012-retry-old',
+          nameEn: 'M02 W3 retry old category',
+          nameAr: '',
+        );
+        final replacement = CatalogItem(
+          id: 'm02-w3-prd012-retry-new',
+          nameEn: 'M02 W3 retry replacement category',
+          nameAr: '',
+        );
+        await store.catalog.addOrUpdateCategory(category);
+        await store.catalog.addOrUpdateCategory(replacement);
+        final product = support.phase5Product(
+          id: 'm02-w3-prd012-retry-product',
+          code: 'M02-W3-PRD012-RETRY',
+          stock: 0,
+        ).copyWith(category: category.nameEn);
+        await store.catalog.addOrUpdateProduct(product);
+
+        await store.catalog.replaceAndDeleteCatalogItem(
+          type: 'category',
+          item: category,
+          replacement: replacement,
+        );
+        final deleteChangesBeforeRetry = store.sync.changes
+            .where((change) =>
+                change.entityType == 'category' &&
+                change.entityId == category.id &&
+                change.operation == 'delete')
+            .length;
+        final productChangesBeforeRetry = store.sync.changes
+            .where((change) =>
+                change.entityType == 'product' &&
+                change.entityId == product.id &&
+                change.operation == 'update')
+            .length;
+        expect(deleteChangesBeforeRetry, 1);
+        expect(productChangesBeforeRetry, 1);
+        final deleteEventsBeforeRetry = await SqliteMigrationManager.database!
+            .customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes "
+          "WHERE entity_type = 'category' AND entity_id = ? AND operation = 'delete'",
+          variables: <Variable<Object>>[Variable<String>(category.id)],
+        ).getSingle();
+        final productEventsBeforeRetry = await SqliteMigrationManager.database!
+            .customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes "
+          "WHERE entity_type = 'product' AND entity_id = ? AND operation = 'update'",
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).getSingle();
+        expect(deleteEventsBeforeRetry.read<int>('n'), 1);
+        expect(productEventsBeforeRetry.read<int>('n'), 1);
+
+        await store.catalog.replaceAndDeleteCatalogItem(
+          type: 'category',
+          item: category,
+          replacement: replacement,
+        );
+
+        final durableCategory = await SqliteMigrationManager.database!
+            .customSelect(
+          'SELECT id, deleted_at FROM catalog_categories WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(category.id)],
+        ).getSingle();
+        final durableProduct = await SqliteMigrationManager.database!
+            .customSelect(
+          'SELECT id, category FROM products WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).getSingle();
+        expect(durableCategory.read<String>('id'), category.id);
+        expect(durableCategory.read<String>('deleted_at'), isNotEmpty);
+        expect(durableProduct.read<String>('category'), replacement.nameEn);
+        final deleteEventsAfterRetry = await SqliteMigrationManager.database!
+            .customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes "
+          "WHERE entity_type = 'category' AND entity_id = ? AND operation = 'delete'",
+          variables: <Variable<Object>>[Variable<String>(category.id)],
+        ).getSingle();
+        final productEventsAfterRetry = await SqliteMigrationManager.database!
+            .customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes "
+          "WHERE entity_type = 'product' AND entity_id = ? AND operation = 'update'",
+          variables: <Variable<Object>>[Variable<String>(product.id)],
+        ).getSingle();
+        expect(deleteEventsAfterRetry.read<int>('n'), 1);
+        expect(productEventsAfterRetry.read<int>('n'), 1);
+        expect(
+          store.sync.changes
+              .where((change) =>
+                  change.entityType == 'category' &&
+                  change.entityId == category.id &&
+                  change.operation == 'delete')
+              .length,
+          deleteChangesBeforeRetry,
+        );
+        expect(
+          store.sync.changes
+              .where((change) =>
+                  change.entityType == 'product' &&
+                  change.entityId == product.id &&
+                  change.operation == 'update')
+              .length,
+          productChangesBeforeRetry,
+        );
+      },
+    );
+
+    test(
       'brand replace and delete is rejected because the manager exposes no delete action',
       () async {
         // AUD-T01C-M02-W2-PRD-009-INVALID: unsupported catalog types are rejected.
