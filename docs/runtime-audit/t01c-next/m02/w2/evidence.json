@@ -217,6 +217,12 @@
       "reason": "Deletes a user once, repeats the same ID request and observes the current StateError for the absent user, then verifies no second pending delete or payload mutation and confirms the user remains absent from both cache and independently read SQLite. This establishes idempotent side-effect cardinality for the replay path but specifies the replay response as an error. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "SEC-009.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_role_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-009 replayed role deletion has no duplicate durable effects",
+      "reason": "Creates and deletes an unused custom role, repeats the same delete ID and observes the current StateError for the absent role, then verifies there is still exactly one pending delete with the original payload and that the role is absent from both cache and independently read SQLite. This establishes idempotent side-effect cardinality for the replay path but specifies the replay response as an error. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "AUX-061.concurrency",
       "test_path": "test/runtime_audit_t01c_m02_w2_incomplete_bootstrap_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-AUX-061 concurrent incomplete-bootstrap startups clear one session",
