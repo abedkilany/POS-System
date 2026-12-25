@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W2 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "SEC-010.failure_atomicity",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_identity_users_authentication.dart:332-351",
+    "lib/data/app_store_identity_users.dart:631-640",
+    "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:809-835",
+    "test/runtime_audit_t01c_m02_w1_support_reset_failure_atomicity_test.dart:11-62"
+  ],
+  "source_observation": "The local reset helper replaces the cached owner with a new password hash and updatedAt before awaiting _saveRolesAndUsers. That writer persists the roles scalar before the typed user row. There is no rollback around the user-row write. The injected app_users insert abort is aligned with the typed persistence path.",
+  "candidate_review": "The strengthened unrun test compares the preimage cache and durable user, injects failure on the targeted app_users insert, then observes changed cached credentials and unchanged durable credentials. After dropping the trigger it reloads all state and confirms the cache returns to the durable preimage. These assertions align with the source. The reload is explicit recovery after the failure, not proof that the failed operation is atomic.",
+  "review_disposition": "Keep MISSING/NOT_RUN. This is a valid local cache/durable split and manual reload recovery witness. It does not drive the complete support password-reset request/response followed by local commit, and the failure observation does not establish an approved remote/local recovery contract. No promotion is justified.",
+  "scope": "Independent static source and candidate review only; no test, analyzer, build, application, or Actions execution."
+}
