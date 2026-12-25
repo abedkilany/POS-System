@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-008.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "e5ee5a2c4081a8c94bf74add19703cf64a9e2805",
+      "witness_revision": "e5ee5a2c4081a8c94bf74add19703cf64a9e2805",
+      "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_invalid_confirmation_test.dart",
+      "line": 14,
+      "end_line": 75,
+      "selector": "M03 local factory reset rejects an incorrect confirmation word",
+      "reason": "Drives the real local-clear confirmation dialog with CONFIRMX, verifies the destructive action remains disabled and the dialog stays open, then cancels. It independently checks unchanged device identity, active user, a sentinel SQLite setting, and absence of a factory_reset_started audit row. This covers the incorrect confirmation boundary and cancellation path; execution remains NOT_RUN."
+    }
+  ]
+}

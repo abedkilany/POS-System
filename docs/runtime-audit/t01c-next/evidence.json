@@ -46328,6 +46328,36 @@
       "line": 35,
       "end_line": 90,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "45caa9bf53b81c868ac75f2d9642be90bbe2b50e",
+      "requirement_id": "SYS-005.permissions",
+      "witness_ref": "45caa9bf53b81c868ac75f2d9642be90bbe2b50e",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_permission_test.dart",
+      "selector": "existing-store Direct recovery denies a backup manager without sync-manage permission",
+      "reason": "Applies a backup.manage actor without sync.manage to the existing-store Direct recovery action, with a non-empty host identity. It asserts the localized permission denial and unchanged runtime identity and persisted Direct settings. This covers only the restricted actor permission boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 62,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e5ee5a2c4081a8c94bf74add19703cf64a9e2805",
+      "requirement_id": "SYS-008.invalid_boundary",
+      "witness_ref": "e5ee5a2c4081a8c94bf74add19703cf64a9e2805",
+      "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_invalid_confirmation_test.dart",
+      "selector": "M03 local factory reset rejects an incorrect confirmation word",
+      "reason": "Drives the real local-clear confirmation dialog with CONFIRMX, verifies the destructive action remains disabled and the dialog stays open, then cancels. It independently checks unchanged device identity, active user, a sentinel SQLite setting, and absence of a factory_reset_started audit row. This covers the incorrect confirmation boundary and cancellation path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 75,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78818,6 +78848,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 35,
         "end_line": 90,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-005.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Applies a backup.manage actor without sync.manage to the existing-store Direct recovery action, with a non-empty host identity. It asserts the localized permission denial and unchanged runtime identity and persisted Direct settings. This covers only the restricted actor permission boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "45caa9bf53b81c868ac75f2d9642be90bbe2b50e",
+        "requirement_id": "SYS-005.permissions",
+        "witness_ref": "45caa9bf53b81c868ac75f2d9642be90bbe2b50e",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_permission_test.dart",
+        "selector": "existing-store Direct recovery denies a backup manager without sync-manage permission",
+        "reason": "Applies a backup.manage actor without sync.manage to the existing-store Direct recovery action, with a non-empty host identity. It asserts the localized permission denial and unchanged runtime identity and persisted Direct settings. This covers only the restricted actor permission boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 62,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-008.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the real local-clear confirmation dialog with CONFIRMX, verifies the destructive action remains disabled and the dialog stays open, then cancels. It independently checks unchanged device identity, active user, a sentinel SQLite setting, and absence of a factory_reset_started audit row. This covers the incorrect confirmation boundary and cancellation path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e5ee5a2c4081a8c94bf74add19703cf64a9e2805",
+        "requirement_id": "SYS-008.invalid_boundary",
+        "witness_ref": "e5ee5a2c4081a8c94bf74add19703cf64a9e2805",
+        "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_invalid_confirmation_test.dart",
+        "selector": "M03 local factory reset rejects an incorrect confirmation word",
+        "reason": "Drives the real local-clear confirmation dialog with CONFIRMX, verifies the destructive action remains disabled and the dialog stays open, then cancels. It independently checks unchanged device identity, active user, a sentinel SQLite setting, and absence of a factory_reset_started audit row. This covers the incorrect confirmation boundary and cancellation path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 75,
         "execution": "NOT_RUN"
       }
     }
