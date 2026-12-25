@@ -4,7 +4,7 @@
       "requirement_id": "MFG-002.cross_module",
       "test_path": "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
       "selector": "M02 recipe edit reads the current catalog cost into the manufacturing recipe",
-      "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 \u00d7 11 \u00f7 2 = 16.5."
+      "reason": "Changes the catalog component cost through the catalog service, then edits the recipe with deliberately stale submitted values and independently reads the persisted recipe and component rows. The observed manufacturing recipe uses the current catalog name and cost and computes 3 × 11 ÷ 2 = 16.5."
     },
     {
       "requirement_id": "SET-011.restart",
@@ -323,6 +323,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_exchange_rate_concurrency_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-007-C-01 concurrent exchange-rate writes persist one complete writer",
       "reason": "Overlaps two public runtime-owner profile writes with different USD/LBP exchange-rate IDs, values, effective dates and matching legacy rate. After reload it directly reads store_profile_v5 and requires one complete writer tuple; both persisted sync-event payloads are also queried and checked for internally matching rate fields. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-007.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_waste_reversal_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-M02-W2-INV-007-ATOMICITY injected journal failure rolls back waste reversal",
+      "reason": "Injects failure on insertion of the reversal journal, which occurs within reverseWasteLossGroup’s SQLite transaction after batch restore and reversal movement insertion. The candidate checks direct durable stock, absence of reversal movement/journal, continued active original journal, and absence of the owner’s post-transaction reverse_waste sync event. Candidate remains PARTIAL and NOT_RUN pending independent review; this does not certify the successful reversal axis."
     }
   ]
 }
