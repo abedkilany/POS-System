@@ -356,4 +356,32 @@
     "selector": "supplier cash refund posts cash-in ledger and is idempotent",
     "reason": "The supplier purchase refund updates the cash drawer balance and supplier refund entitlement, inserts the cash ledger row and purchase_refund journal, and asserts the linked account_transactions paymentReversal entry with credit USD 30. The witness checks the observable cash and accounting outcomes of this cross-module posting; execution remains NOT_RUN."
   }
+  ,{
+    "requirement_id": "AUX-030.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+    "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+    "reason": "With Direct transport active, the owner SuppliersPage saves a new supplier and an edited supplier, shows each operation's fresh diagnostic trace, and copies the current trace. The witness asserts the saved supplier values and exact trace/clipboard artifact for both successful paths; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-030.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+    "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+    "reason": "The owner supplier form is submitted with a blank name; the witness observes required-field validation, no addOrUpdateSupplier call, no clipboard output, and preservation of the prior diagnostic contents. This covers the indexed supplier save boundary before the direct sync trace is opened; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-030.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+    "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+    "reason": "The test captures the Clipboard.setData platform call through a mock platform channel and asserts the copied artifact equals the current supplier trace for both create and edit, with no extra copy on the local transport path. This independently observes the operation output artifact; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-030.cross_module",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_supplier_trace_test.dart",
+    "selector": "supplier create and edit expose only their fresh Direct trace and copy the current artifact",
+    "reason": "The owner supplier save updates the supplier through CommerceDomainPort; the Direct-mode fixture publishes diagnostic lines to SyncDiagnosticsLog, which the trace dialog consumes and clipboard copies. The test asserts the receiving trace and copied artifact for create/edit and that local transport does not open a trace; execution remains NOT_RUN."
+  }
 ]
