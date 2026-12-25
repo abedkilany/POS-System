@@ -1,0 +1,59 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-BAR-003-AUX-063",
+  "checkpoint": "9759633be9a5ab14e60b525ae4a71e660f075c14",
+  "current_status_counts": {
+    "MISSING": 3
+  },
+  "evidence_update": "Adds an unexecuted reachable batch missing-barcode persistence-failure candidate. Documents why BAR-004 editor concurrency and AUX-063 post-cutover reversal are not safely closable with the current source surface and no authorized application changes.",
+  "acceptance_claims": 0,
+  "execution": "NOT_RUN",
+  "items": [
+    {
+      "requirement_id": "BAR-003.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_barcode_batch_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-BAR-003-FA-01 later missing-barcode write failure leaves earlier product committed and current cache changed"
+      },
+      "source_reference": [
+        "lib/features/barcode/barcode_labels_page.dart:138-159",
+        "lib/data/app_store_catalog_parties_expenses.dart:141-172",
+        "lib/core/storage/sqlite/business_sqlite_store_impl.dart:170-174"
+      ],
+      "verification_logic": "Exercises the BarcodeLabelsPage generate-missing action with two initially blank products and injects a SQLite abort for the second product row. The candidate independently checks that the earlier row is committed while the second product's barcode has changed in AppStore but remains blank in the durable product table.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "The operation saves each product separately; source order mutates cache and records sync state before awaiting persistence. This candidate records an unexecuted partial-batch/cache-durable split, not successful batch atomicity. No approved contract says whether earlier barcode assignments should roll back after a later row failure.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "BAR-004.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": [
+        "lib/features/products/products_page_methods_03.dart:85-105",
+        "lib/features/barcode/barcode_labels_page.dart:120-135"
+      ],
+      "verification_logic": "Both generator paths derive a candidate from DateTime.now().microsecondsSinceEpoch and check a snapshot of current product.barcode values; neither reserves a generated code across open drafts. There is no injected clock or reservation seam to deterministically overlap equal candidates in the current test surface.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "A defensible deterministic race witness needs a controllable clock/reservation boundary or a supported duplicate-candidate input. Adding that seam changes application code, which is outside this audit task. Existing batch-page concurrency coverage does not prove the product editor's distinct draft-generator boundary.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-063.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": [
+        "lib/data/app_store_startup_migrations.dart:73-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:37-63"
+      ],
+      "verification_logic": "The startup migration calls close and persists the costing lock after closure. The closure service exposes close and markBlocked but no inverse or post-commit compensation method; its first successful close is documented as the permanent safety boundary.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No technically reachable reversal operation or owner-approved inverse contract exists for an already committed Phase 4 cutover. The permanent first-closure timestamp is intentionally preserved to prevent later legacy writes becoming invisible. A test cannot assert safe reversal without an authorized contract or application capability.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
