@@ -1076,6 +1076,20 @@
         "lib/core/services/store_bootstrap_service.dart:96-121",
         "test/runtime_audit_w16_security_accounts_test.dart:82-123"
       ]
+    },
+    {
+      "requirement_id": "INV-017.failure_atomicity",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV017-FAILURE_ATOMICITY failed cancel write exposes app and SQLite state split",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "This failure-injection candidate causes the cancelled inventory-count row write to abort. It then independently reads durable SQLite and the AppStore projection: the persisted row remains open with counted quantity 4, while the in-memory session is cancelled. The source mutates `_inventoryCounts` before persistence and removes the dirty payload before awaiting the write, with no rollback in this path. This documents a concrete failure-state split and does not claim failure atomicity success. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_inventory_count_reversal_batches.dart:225-246",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-398",
+        "lib/core/services/local_database_service_impl_03.dart:15-38",
+        "test/runtime_audit_w12_counts_transfers_test.dart:1387-1436"
+      ]
     }
   ]
 }

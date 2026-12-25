@@ -1382,4 +1382,57 @@ void main() {
     );
   });
 
+
+
+  // AUD-T01C-M02-W3-INV017-FAILURE_ATOMICITY
+  test('AUD-T01C-M02-W3-INV017-FAILURE_ATOMICITY failed cancel write exposes app and SQLite state split',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(
+      support.phase5Product(id: 'w3-cancel-failure-product', code: 'W3-CF', stock: 0),
+    );
+    final session = await store.inventory.createInventoryCountSession();
+    await store.inventory.countInventoryLine(
+      sessionId: session.id,
+      productId: 'w3-cancel-failure-product',
+      countedQty: 4,
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w3-cancel-failure-manager',
+        fullName: 'W3 Cancel Failure Manager',
+        username: 'w3-cancel-failure-manager',
+        passwordHash: '',
+        roleId: 'w3-cancel-failure-manager',
+        extraPermissions: <String>{AppPermission.inventoryCountsManage},
+      ),
+      currentRole: 'W3 Cancel Failure Manager',
+      permissions: <String>{AppPermission.inventoryCountsManage},
+      rememberLogin: false,
+    );
+    final db = SqliteMigrationManager.database!;
+    await db.customStatement('''
+      CREATE TEMP TRIGGER w3_reject_inventory_count_cancel
+      BEFORE INSERT ON inventory_counts
+      WHEN NEW.status = 'cancelled'
+      BEGIN SELECT RAISE(ABORT, 'W3 injected inventory-count cancel failure'); END
+      ''');
+    try {
+      await expectLater(
+        store.inventory.cancelInventoryCount(session.id),
+        throwsA(predicate<Object>((error) =>
+            error.toString().contains('W3 injected inventory-count cancel failure'))),
+      );
+    } finally {
+      await db.customStatement('DROP TRIGGER w3_reject_inventory_count_cancel');
+    }
+    final durable = (await BusinessSqliteStore.readInventoryCounts(db))
+        .singleWhere((item) => item.id == session.id);
+    final inMemory = store.inventory.inventoryCountSessions
+        .singleWhere((item) => item.id == session.id);
+    expect(durable.status, 'open');
+    expect(durable.lines.single.countedQty, 4);
+    expect(inMemory.status, 'cancelled');
+  });
+
 }
