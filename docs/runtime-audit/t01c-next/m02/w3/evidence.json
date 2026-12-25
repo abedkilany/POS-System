@@ -1399,6 +1399,19 @@
         "lib/core/services/local_database_service_impl_03.dart:79-117",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-126.md"
       ]
+    },
+    {
+      "requirement_id": "PRD-024.concurrency",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent source review supports the seam blocker but does not claim a race outcome. _addProductToQuickProducts reads and decodes the entire scalar, performs duplicate/empty-slot transforms on its local snapshot, and only then awaits setString. The static LocalDatabaseService API delegates getString/setString without an injected barrier, revision token or lock exposed at this operation boundary. No direct concurrency test covers overlapping calls, and the existing source-only locator merely maps the quick-add route. Source shape alone cannot prove a lost update. Keep MISSING pending a deterministic overlap seam plus assertions for both product IDs and durable scalar state; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/products/products_page_methods_02.dart:606-679",
+        "lib/core/services/local_database_service.dart:206-207",
+        "lib/core/services/local_database_service_impl_03.dart:79-117",
+        "test/runtime_audit_product_catalog_test.dart:617-618",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-127.md"
+      ]
     }
   ],
   "candidates": [
