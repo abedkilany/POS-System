@@ -31,6 +31,10 @@ Reviewed the 23 other W1 lane evidence claims that still overlap `MISSING` or `P
 
 No application code changed. No test, analyzer, build, app, or Actions command was run.
 
+## Second-batch test candidate
+
+`SYS-013.permissions` remains a worker candidate with no central disposition changed here. `test/runtime_audit_t01c_m03_w1_sync_settings_permission_test.dart:15` pumps `SettingsPage` as a session with `settings.view` and `sync.view`, but without `sync.manage`. It opens the Sync section at line 47 and taps the LAN `ExpansionTile` switch; source inspection confirms that control calls `_saveSyncSettings`, whose first operation is `requirePermission(AppPermission.syncManage)` at `lib/features/settings/settings_page_sync_configuration.dart:227`. The test asserts that denial at line 63 and unchanged identity and persisted LAN settings at lines 66–67. This is an actor-specific denial and no-write witness for the exact settings save guard. It remains unrun and requires independent architect review.
+
 ## Remaining status categories
 
 After the architect's decision 125, M03-W1 has 121 `MISSING` rows (`NO_WORKER_CLAIM`), 21 `PARTIAL` rows, and 4 `BLOCKED` rows. The partial rows are: `SYS-002.sync`; `SYS-005.normal`, `.invalid_boundary`, `.physical_reads_writes`, `.restart`, `.sync`; `SYS-013.normal`, `.invalid_boundary`, `.permissions`, `.sync`; `SYS-007.retry_idempotency`; `SYS-026.cross_module`, `.failure_atomicity`; `SYS-033.physical_reads_writes`; `AUX-021.failure_atomicity`; `AUX-025.invalid_boundary`, `.physical_reads_writes`, `.cross_module`, `.retry_idempotency`; and `AUX-052.normal`. They retain historical-signoff or axis-specific reasons recorded in the ledger.
