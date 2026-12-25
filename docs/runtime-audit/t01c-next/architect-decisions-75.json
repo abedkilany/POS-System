@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-004.normal",
+      "manager": "M01",
+      "manager_head": "e87090762db28b2f7e7c24b2a547d75dc71015ab",
+      "witness_revision": "e87090762db28b2f7e7c24b2a547d75dc71015ab",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "line": 31,
+      "end_line": 108,
+      "selector": "Expenses page posts a draft to credit with exact accounting rows",
+      "reason": "The actual Expenses card menu and Post dialog post a persisted draft on the credit path. The AppStore and independent SQLite expense row both show Posted, and one linked posted journal is present. This is the normal successful operation route. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-004.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "e87090762db28b2f7e7c24b2a547d75dc71015ab",
+      "witness_revision": "e87090762db28b2f7e7c24b2a547d75dc71015ab",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "line": 31,
+      "end_line": 108,
+      "selector": "Expenses page posts a draft to credit with exact accounting rows",
+      "reason": "After the UI post, the witness independently queries SQLite for the expense payload/status, linked journal entry, and ordered journal lines. This directly traces the physical persistence effects for the operation. Execution remains NOT_RUN."
+    }
+  ]
+}
