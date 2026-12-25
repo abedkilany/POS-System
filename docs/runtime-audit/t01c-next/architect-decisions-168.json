@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "manager": "M03",
+      "manager_head": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+      "witness_revision": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart",
+      "line": 25,
+      "end_line": 88,
+      "selector": "M03 clearing a local pending identity update removes its change and queue rows",
+      "requirement_id": "SYS-023.normal",
+      "reason": "Seeds one pending app_identity update on an isolated LAN client and calls the exact clearLocalOnlyPendingSyncChanges operation used by the Settings action. The witness asserts one corresponding change and queue record before, then one removal, empty in-memory pending state, and empty durable changes/queue after. It demonstrates the operation\u2019s normal successful service result without claiming the Settings confirmation dialog; execution remains NOT_RUN."
+    },
+    {
+      "manager": "M03",
+      "manager_head": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+      "witness_revision": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart",
+      "line": 25,
+      "end_line": 88,
+      "selector": "M03 clearing a local pending identity update removes its change and queue rows",
+      "requirement_id": "SYS-023.physical_reads_writes",
+      "reason": "The witness independently queries SQLite local_key_values for the exact sync changes, queue and sequence keys before and after the clear operation, while also asserting in-memory pending state. It confirms the matching persisted change/queue records are removed and the sequence is preserved. Scope is those exact durable fields; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -46988,6 +46988,36 @@
       "line": 178,
       "end_line": 217,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+      "requirement_id": "SYS-023.normal",
+      "witness_ref": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart",
+      "selector": "M03 clearing a local pending identity update removes its change and queue rows",
+      "reason": "Seeds one pending app_identity update on an isolated LAN client and calls the exact clearLocalOnlyPendingSyncChanges operation used by the Settings action. The witness asserts one corresponding change and queue record before, then one removal, empty in-memory pending state, and empty durable changes/queue after. It demonstrates the operation’s normal successful service result without claiming the Settings confirmation dialog; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 25,
+      "end_line": 88,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+      "requirement_id": "SYS-023.physical_reads_writes",
+      "witness_ref": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart",
+      "selector": "M03 clearing a local pending identity update removes its change and queue rows",
+      "reason": "The witness independently queries SQLite local_key_values for the exact sync changes, queue and sequence keys before and after the clear operation, while also asserting in-memory pending state. It confirms the matching persisted change/queue records are removed and the sequence is preserved. Scope is those exact durable fields; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 25,
+      "end_line": 88,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80219,6 +80249,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 178,
         "end_line": 217,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-023.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Seeds one pending app_identity update on an isolated LAN client and calls the exact clearLocalOnlyPendingSyncChanges operation used by the Settings action. The witness asserts one corresponding change and queue record before, then one removal, empty in-memory pending state, and empty durable changes/queue after. It demonstrates the operation’s normal successful service result without claiming the Settings confirmation dialog; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+        "requirement_id": "SYS-023.normal",
+        "witness_ref": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+        "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart",
+        "selector": "M03 clearing a local pending identity update removes its change and queue rows",
+        "reason": "Seeds one pending app_identity update on an isolated LAN client and calls the exact clearLocalOnlyPendingSyncChanges operation used by the Settings action. The witness asserts one corresponding change and queue record before, then one removal, empty in-memory pending state, and empty durable changes/queue after. It demonstrates the operation’s normal successful service result without claiming the Settings confirmation dialog; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 25,
+        "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-023.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness independently queries SQLite local_key_values for the exact sync changes, queue and sequence keys before and after the clear operation, while also asserting in-memory pending state. It confirms the matching persisted change/queue records are removed and the sequence is preserved. Scope is those exact durable fields; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+        "requirement_id": "SYS-023.physical_reads_writes",
+        "witness_ref": "005431b4b4f1f05ce5c637e504b3e9d790aa8a7d",
+        "test_path": "test/runtime_audit_t01c_m03_w3_clear_sync_normal_test.dart",
+        "selector": "M03 clearing a local pending identity update removes its change and queue rows",
+        "reason": "The witness independently queries SQLite local_key_values for the exact sync changes, queue and sequence keys before and after the clear operation, while also asserting in-memory pending state. It confirms the matching persisted change/queue records are removed and the sequence is preserved. Scope is those exact durable fields; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 25,
+        "end_line": 88,
         "execution": "NOT_RUN"
       }
     }
