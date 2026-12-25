@@ -69,6 +69,12 @@ void main() {
     final product = _product(id: 'phase4-plain', expiry: false);
     await _persistProduct(db, product);
     await _warehouseQty(db, product, 7);
+    final pendingBefore = await db.customSelect(
+      'SELECT COUNT(*) AS row_count FROM pending_sync_changes',
+    ).getSingle();
+    final syncEventsBefore = await db.customSelect(
+      'SELECT COUNT(*) AS row_count FROM sync_events',
+    ).getSingle();
 
     final service = UnifiedBatchPhase4ClosureService(db);
     final first = await service.close(
@@ -112,6 +118,20 @@ void main() {
         .getSingleOrNull();
     expect(meta, isNotNull);
     expect(meta!.data['value'], '2026-08-29T01:00:00.000Z');
+    final pendingAfter = await db.customSelect(
+      'SELECT COUNT(*) AS row_count FROM pending_sync_changes',
+    ).getSingle();
+    final syncEventsAfter = await db.customSelect(
+      'SELECT COUNT(*) AS row_count FROM sync_events',
+    ).getSingle();
+    expect(
+      pendingAfter.read<int>('row_count'),
+      pendingBefore.read<int>('row_count'),
+    );
+    expect(
+      syncEventsAfter.read<int>('row_count'),
+      syncEventsBefore.read<int>('row_count'),
+    );
   });
 
   test('phase 4 repairs duplicate post-cutover costing rows idempotently',

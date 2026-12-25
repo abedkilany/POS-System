@@ -815,6 +815,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_test.dart",
       "selector": "AUD-T01C-M02-W1-BAR-004-P-02 products viewer cannot generate missing barcode labels",
       "reason": "Applies only products.view, renders BarcodeLabelsPage with a product lacking a barcode, verifies Generate missing barcodes has no callback, and independently checks the product barcode remains empty in SQLite. This adds the label-generation route but does not cover every base/unit/purchase editor generator. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-063.sync",
+      "test_path": "test/unified_batch_phase4_test.dart",
+      "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
+      "reason": "For direct UnifiedBatchPhase4ClosureService close and replay, compares sync_events and pending_sync_changes cardinalities before and after cutover and asserts both remain unchanged while batch/costing state is written. This is direct service no-sync evidence; AppStore startup caller remains outside this witness. Execution remains NOT_RUN."
     }
   ],
   "historical": [

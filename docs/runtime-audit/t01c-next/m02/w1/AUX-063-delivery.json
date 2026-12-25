@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 7
     },
-    "evidence_update": "Failure witness scoped to outer transaction rollback on negative-stock StateError; no startup blocked-state or post-write failure result. Remaining axes and PARTIAL status unchanged.",
+    "evidence_update": "AUX-063.sync now has an exact service-level assertion that closure leaves sync_events and pending_sync_changes cardinalities unchanged; other axes and PARTIAL status remain because AppStore startup gating is still unexercised.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN",
     "source_current_check": {
@@ -149,21 +149,26 @@
       ],
       "verification_logic": "The test places a probe insert and closure call inside an outer SQLite transaction, invokes close with negative stock disallowed, expects StateError, and verifies the probe row is absent afterward. This proves the service can participate in outer transaction rollback for this precondition-failure fixture. It does not assert cutover-specific rows/marker or AppStore startup state after failure.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Keep PARTIAL: the witness covers outer transaction rollback only, not the startup caller\u2019s blocked marker/no-further-stock-mutation contract or a failure after partial cutover writes.",
+      "blocker": "Keep PARTIAL: the witness covers outer transaction rollback only, not the startup caller’s blocked marker/no-further-stock-mutation contract or a failure after partial cutover writes.",
       "execution": "NOT_RUN"
     },
     {
       "requirement_id": "AUX-063.sync",
       "axis": "sync",
       "current_status": "PARTIAL",
-      "witness": null,
+      "witness": {
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "phase 4 closes non-expiry inventory into Unified Batch idempotently",
+        "line_start": 64,
+        "line_end": 135
+      },
       "source_reference": [
         "lib/data/app_store_startup_migrations.dart:73-105",
         "lib/core/services/unified_batch_phase4_closure_service.dart:46-155,161-173"
       ],
-      "verification_logic": "No exact test assertion checks the startup service sync/outbox payload or resulting sync state. The SQL migration/service tests above do not claim sync coverage.",
+      "verification_logic": "The direct closure-service test captures sync_events and pending_sync_changes counts before the first close and after both first/replay closes, asserting both counts remain unchanged while cutover, batch balance and costing state are written. This establishes no service-level outbox/sync event emission for this fixture; AppStore startup path remains unexercised.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Keep partial until a scoped sync consumer or explicit no-sync behavior is independently asserted.",
+      "blocker": "Keep PARTIAL: no-sync behavior is verified only at the direct service boundary, not through the production startup caller, SQLite authority gate or startup blocked-state handling.",
       "execution": "NOT_RUN"
     }
   ]
