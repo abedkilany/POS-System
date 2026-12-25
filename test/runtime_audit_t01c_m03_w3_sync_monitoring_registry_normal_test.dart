@@ -52,4 +52,57 @@ void main() {
       expect(find.text(tr.text('suspend')), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'M03 Host sync monitoring omits revoked registry devices',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      const activeId = 'm03-monitoring-active-client-75';
+      const revokedId = 'm03-monitoring-revoked-client-75';
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: true,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.host,
+        secret: 'm03-monitoring-revoked-boundary',
+        hostRegistry: <String, HostRegistryDevice>{
+          activeId: HostRegistryDevice(
+            clientDeviceId: activeId,
+            hostDeviceId: fixture.store.sync.deviceId,
+            deviceToken: 'm03-monitoring-active-token',
+            deviceName: 'M03 active registry client',
+            pairedAt: DateTime.utc(2026, 8, 4),
+          ),
+          revokedId: const HostRegistryDevice(
+            clientDeviceId: revokedId,
+            hostDeviceId: 'm03-monitoring-host',
+            deviceToken: 'm03-monitoring-revoked-token',
+            deviceName: 'M03 revoked registry client',
+            status: 'revoked',
+          ),
+        },
+      ).save();
+
+      await tester.pumpWidget(
+        m03App(SettingsPage(
+          onLocaleChanged: (_) {},
+          onThemeModeChanged: (_) {},
+          themeMode: ThemeMode.light,
+          store: fixture.store,
+        )),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('sync')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tr.text('sync_monitoring_diagnostics')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('M03 active registry client'), findsOneWidget);
+      expect(find.text('M03 revoked registry client'), findsNothing);
+    },
+  );
 }
