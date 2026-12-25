@@ -4,14 +4,14 @@
   "status": "PARTIAL",
   "execution": "NOT_RUN",
   "candidate": "test/runtime_audit_t01c_m02_w1_warehouse_create_failure_atomicity_test.dart",
-  "selector": "AUD-T01C-M02-W1-INV-001-FA-01 failed warehouse insert leaves cache ahead of SQLite",
+  "selector": "AUD-T01C-M02-W1-INV-001-FA-01 warehouse insert failure compares memory durable row and event",
   "source_refs": [
     "lib/data/app_store_warehouse_cash.dart:14-89",
     "lib/data/app_store_persistence_sync_core_dirty_writes.dart:426-473",
     "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:95-115",
     "lib/core/storage/sqlite/business_sqlite_store_payload_batches.dart:193-205"
   ],
-  "witness": "createWarehouse appends the warehouse and queues a sync change before awaiting persistence. A typed warehouse insert trigger aborts the durable transaction; the candidate checks the cache, independently reads no durable warehouse, and finds no durable sync event for its ID.",
+  "witness": "The existing candidate injects a typed warehouse insert failure, verifies both the cached warehouse and queued in-memory create event, then independently checks that neither a durable warehouse nor durable sync event exists for that ID.",
   "disposition": "The candidate characterizes a cache/durable failure split and does not establish required failure atomicity. Keep PARTIAL until cache and queued effects are rolled back or a supported recovery contract is demonstrated.",
   "verification": "Static source and diff review only; candidate was not executed."
 }
