@@ -159,4 +159,68 @@ void main() {
       expect(afterSql, beforeSql);
     },
   );
+
+  testWidgets(
+    'replaying the same stale quotation remove callback leaves the line absent',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'm01-w2-quotation-remove-idempotent',
+          code: 'M01-W2-QUOTATION-REMOVE-IDEMPOTENT',
+          name: 'M01 W2 quotation remove idempotent item',
+          stock: 0,
+          price: 12,
+          cost: 5,
+        ),
+      );
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: QuotationsPage(store: store),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(QuotationsPage)));
+
+      await tester.tap(find.byTooltip(tr.text('new_quotation')).first);
+      await tester.pumpAndSettle();
+      final addProduct = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText == tr.text('add_product'),
+      );
+      await tester.tap(addProduct);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('M01 W2 quotation remove idempotent item').last);
+      await tester.pumpAndSettle();
+
+      final removeButton = tester.widget<IconButton>(
+        find.byIcon(Icons.remove_circle_outline),
+      );
+      final replayedRemove = removeButton.onPressed!;
+      replayedRemove();
+      replayedRemove();
+      await tester.pumpAndSettle();
+
+      expect(find.text('M01 W2 quotation remove idempotent item'), findsNothing);
+      expect(find.byIcon(Icons.remove_circle_outline), findsNothing);
+      expect(find.text('${tr.text('total')}: 0.00 USD'), findsOneWidget);
+      expect(store.commerce.saleQuotations, isEmpty);
+      final quotationRows = await SqliteMigrationManager.database!
+          .customSelect('SELECT COUNT(*) AS count FROM sale_quotations')
+          .getSingle();
+      expect(quotationRows.read<int>('count'), 0);
+    },
+  );
 }
