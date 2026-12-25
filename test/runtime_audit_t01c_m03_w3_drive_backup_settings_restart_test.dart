@@ -1,0 +1,111 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/google_drive_backup_service.dart';
+import 'package:ventio/features/settings/settings_page.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+Future<AppLocalizations> _openDriveSettings(
+  WidgetTester tester,
+  M03Fixture fixture,
+) async {
+  await tester.pumpWidget(
+    m03App(SettingsPage(
+      onLocaleChanged: (_) {},
+      onThemeModeChanged: (_) {},
+      themeMode: ThemeMode.light,
+      store: fixture.store,
+    )),
+  );
+  await tester.pumpAndSettle();
+  final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+  await tester.tap(find.text(tr.text('settings_backups')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(tr.text('google_drive_backup')));
+  await tester.pumpAndSettle();
+  return tr;
+}
+
+void main() {
+  testWidgets(
+    'M03 Drive backup settings saved through Settings survive SQLite reopen',
+    (tester) async {
+      m03UseWideView(tester);
+      final root = Directory.systemTemp.createTempSync('m03-drive-settings-restart-');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final databaseFile = File('${root.path}/store.sqlite');
+      final secureValues = <String, String>{};
+      var fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureValues,
+        ),
+      ))!;
+      await GoogleDriveBackupService.saveSettings(
+        const GoogleDriveBackupSettings(
+          enabled: false,
+          clientId: 'm03-drive-client-before',
+          clientSecret: 'm03-drive-secret-before',
+          folderId: 'm03-drive-folder-before',
+          refreshToken: 'M03-refresh-token',
+          accessToken: 'M03-access-token',
+          accessTokenExpiresAt: null,
+          dailyCount: 7,
+          weeklyCount: 4,
+          monthlyCount: 6,
+        ),
+      );
+
+      var tr = await _openDriveSettings(tester, fixture);
+      final folderField = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.labelText ==
+                tr.text('drive_folder_id_optional'),
+      );
+      expect(folderField, findsOneWidget);
+      await tester.enterText(folderField, 'm03-drive-folder-saved-by-settings');
+      final save =
+          find.widgetWithText(OutlinedButton, tr.text('save_backup_settings'));
+      expect(save, findsOneWidget);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(
+        (await GoogleDriveBackupService.loadSettings()).folderId,
+        'm03-drive-folder-saved-by-settings',
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await fixture.close();
+      fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          secureStorageValues: secureValues,
+        ),
+      ))!;
+      tr = await _openDriveSettings(tester, fixture);
+
+      final reopenedField = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.labelText ==
+                tr.text('drive_folder_id_optional'),
+      );
+      expect(reopenedField, findsOneWidget);
+      expect(
+        tester.widget<TextField>(reopenedField).controller!.text,
+        'm03-drive-folder-saved-by-settings',
+      );
+      final reopenedSettings = await GoogleDriveBackupService.loadSettings();
+      expect(reopenedSettings.folderId, 'm03-drive-folder-saved-by-settings');
+      expect(reopenedSettings.clientId, 'm03-drive-client-before');
+      expect(reopenedSettings.clientSecret, 'm03-drive-secret-before');
+      expect(reopenedSettings.refreshToken, 'M03-refresh-token');
+      expect(reopenedSettings.accessToken, 'M03-access-token');
+    },
+  );
+}
