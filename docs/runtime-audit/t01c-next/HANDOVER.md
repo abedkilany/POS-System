@@ -673,3 +673,6 @@ Current checkpoint after Decisions 217 and 218: M02 has 439 accepted / 205 open 
 
 
 Checkpoint after Decision 218: M02 remains at 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W1's latest independent reviews of SET-015 and SET-009 confirm the injected failures observe live/durable divergence only, not atomic recovery. W2 removed its redundant SET-011 candidate after we confirmed all SET-011 axes were already accepted. Latest local heads at capture: architect `80686ae`, W1 `faa6f0901b04b696ecfc64b723748acce1df8e18`, W2 `455c00e66121164fc99b294e26d07869897958b6`, W3 `3cf99c5ccdb0e4e9215d62101270aecc943e880c`. W3 has not supplied a newer local commit despite requests for an INV-002 correction/status. GitHub push remains unavailable with invalid authentication.
+
+
+Latest continuation review: W2's PRD-017 failure candidate is for `setProductPriceOverride` (new row/create), while the indexed failure case is `removeProductPriceOverride` (existing-row UPDATE); W1 verified the mismatch, so PRD-017 remains PARTIAL/NOT_RUN. W2's SET-014 candidate now checks the failed profile row and event-linked pending/queue postimage; W1 independently confirms a full negative divergence, but no rollback/recovery contract is shown, so it remains MISSING/NOT_RUN. M02 count is unchanged at 439 accepted / 205 open.

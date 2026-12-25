@@ -323,3 +323,6 @@ M02 is at 439 accepted and 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W2 ma
 ### Latest local continuation checkpoint
 
 M02 remains 439 accepted / 205 open (138 PARTIAL, 49 MISSING, 18 BLOCKED). W1 independently reviewed SET-009 and SET-015 as failure divergence without atomic recovery. A duplicate SET-011 candidate was removed after confirming all its axes already have accepted witnesses. W3's INV-002 consumer mismatch remains open pending a corrected UI route or a precise blocker. All tests remain `NOT_RUN`; only structural verification was run.
+
+
+W1 independently reviewed W2's PRD-017 trigger witness and found it covers `setProductPriceOverride` create failure, not the indexed removal UPDATE failure; the row stays PARTIAL. W2's SET-014 failure candidate now queries profile and event-linked outbox state; W1 verifies it records a complete failure split, not rollback or recovery, so it remains MISSING. No status changed; all evidence remains NOT_RUN.
