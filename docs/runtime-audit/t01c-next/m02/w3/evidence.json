@@ -1715,6 +1715,21 @@
         "lib/data/app_store_identity_users.dart:631-640",
         "docs/runtime-audit/t01c-next/m02/w1/SEC-003-010-boundary-review.json"
       ]
+    },
+    {
+      "requirement_id": "SET-012.physical_reads_writes",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the test saves the sales-invoice print settings, reloads the profile, resolves PrintService selection, and directly reads local_key_values.store_profile_v5 to assert format, printer ID, directPrint, and copies. This establishes a durable compatibility-mirror read for the selected profile. It does not invoke the sales-invoice output path or observe platform dispatch/artifact acceptance; retain PARTIAL / NOT_RUN for the external physical output boundary.",
+      "source_references": [
+        "lib/features/settings/settings_printer.dart:74-202",
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-358",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-444",
+        "lib/core/storage/sqlite/business_sqlite_store_sql_helpers.dart:381-394",
+        "lib/core/services/print_service.dart:61-115",
+        "test/runtime_audit_w15_device_policy_test.dart:354-391",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-144.md"
+      ]
     }
   ],
   "candidates": [
