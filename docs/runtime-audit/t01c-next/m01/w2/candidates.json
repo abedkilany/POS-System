@@ -285,5 +285,40 @@
     "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
     "selector": "unsaved purchase line operations do not survive AppStore restart",
     "reason": "The owner purchase dialog adds, edits and removes its unsaved line, confirms no purchase row was posted, then disposes the store and reopens SQLite into a fresh AppStore. PurchasesPage shows no purchase, SQLite still has no purchase row, and stock remains zero. This carries the line removal through the restart boundary; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-074.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+    "reason": "The test observes seeded accounts and a nonempty account-role map after foundation setup, invokes initializeFoundation again, and asserts the account cardinality and role bindings remain unchanged and valid. This is a successful initialization and repeated-initialization candidate for the indexed foundation operation; it is authored but unrun."
+  },
+  {
+    "requirement_id": "AUX-074.concurrency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+    "reason": "After one repeat initialization, the test overlaps two initializeFoundation calls with Future.wait, then checks account count, exact account-role map, and role configuration validity. This covers the concurrent foundation initialization boundary; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-074.retry_idempotency",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+    "reason": "The test replays the same initializeFoundation intent sequentially and concurrently, then asserts the seeded account cardinality and full role map are unchanged and account-role validation remains empty. This is a repeat-seeding idempotency candidate, not an execution result; status remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-074.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "SQLite foundation initialization leaves seeded accounts and account roles stable on repeat",
+    "reason": "The test reads the accounts table through the direct SQLite count helper and independently reads persisted account-role settings through readAccountRoleMap before and after repeated foundation initialization, then validates the resulting role configuration. This is physical persistence evidence for the seeded foundation state; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "AUX-074.restart",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "selector": "accounting records survive a real SQLite close and reopen",
+    "reason": "The witness initializes defaults in a real SQLite file, closes and reopens that file through a fresh database instance, reruns foundation initialization, then checks the seeded acc_cash row, sales_revenue role binding, and empty role validation alongside durable accounting state. This exercises default foundation state across a process-style database restart; execution remains NOT_RUN."
   }
 ]
