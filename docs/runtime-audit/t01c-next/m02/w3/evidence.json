@@ -2338,6 +2338,19 @@
         "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
         "test/runtime_audit_t01c_m02_w3_expiry_status_retry_test.dart"
       ]
+    },
+    {
+      "requirement_id": "SEC-012.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w3_owner_password_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W3-SEC-012-C-01 overlapping owner password calls reach transport together",
+      "status": "CANDIDATE_NOT_RUN",
+      "execution": "NOT_RUN",
+      "reason": "Uses a MockClient barrier to hold responses until both identical password-change requests have reached the transport, then checks request bodies and synthetic successful results. This demonstrates client invocation overlap only; no server or local credential concurrency result is claimed.",
+      "source_references": [
+        "lib/core/services/account_auth_service.dart:487-509",
+        "lib/features/account/store_account_dashboard_page.dart:60-111",
+        "test/runtime_audit_t01c_m02_w3_owner_password_concurrency_test.dart"
+      ]
     }
   ]
 }
