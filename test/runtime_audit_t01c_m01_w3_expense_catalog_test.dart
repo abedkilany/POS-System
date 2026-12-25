@@ -64,6 +64,8 @@ void main() {
   // AUD-T01C-M01-W3-EXP012-PERMISSIONS
   // AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-EXP012-RETRY_IDEMPOTENCY
+  // AUD-T01C-M01-W3-EXP012-RESTART
+  // AUD-T01C-M01-W3-EXP015-RESTART
   testWidgets(
     'category manager deletes unused entries and archives a category referenced by a saved expense',
     (tester) async {
@@ -176,6 +178,31 @@ void main() {
           ).getSingle());
       expect(persistedExpense!.data['title'], 'W3 Office Cost');
       expect(persistedExpense.data['category'], 'Office');
+
+      final reopened = await tester.runAsync(() async {
+        await support.shutdownPhase5SqliteStoreForTesting();
+        await support.readyPhase5SqliteStore();
+        final expenseRow = await SqliteMigrationManager.database!.customSelect(
+          "SELECT title, category FROM expenses "
+          "WHERE id = 'm01-w3-exp015-used-category'",
+        ).getSingle();
+        return <String, Object?>{
+          'catalog': LocalDatabaseService.getString(_categoriesKey),
+          'title': expenseRow.read<String>('title'),
+          'category': expenseRow.read<String>('category'),
+        };
+      });
+      final reopenedRaw = reopened!['catalog'] as String;
+      final reopenedCatalog = (jsonDecode(reopenedRaw) as List<dynamic>)
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .toList(growable: false);
+      expect(
+        reopenedCatalog.singleWhere((item) => item['en'] == 'Office')['archived'],
+        isTrue,
+      );
+      expect(reopened['title'], 'W3 Office Cost');
+      expect(reopened['category'], 'Office');
       expect(tester.takeException(), isNull);
     },
   );
@@ -186,6 +213,7 @@ void main() {
   // AUD-T01C-M01-W3-EXP018-PHYSICAL_READS_WRITES
   // AUD-T01C-M01-W3-EXP018-CROSS_MODULE
   // AUD-T01C-M01-W3-EXP018-RETRY_IDEMPOTENCY
+  // AUD-T01C-M01-W3-EXP018-RESTART
   testWidgets(
     'type manager removes an unused type and archives a type referenced by a saved expense',
     (tester) async {
@@ -286,6 +314,32 @@ void main() {
           ).getSingle());
       expect(persistedExpense!.data['title'], 'Water');
       expect(persistedExpense.data['category'], 'Utilities');
+
+      final reopened = await tester.runAsync(() async {
+        await support.shutdownPhase5SqliteStoreForTesting();
+        await support.readyPhase5SqliteStore();
+        final expenseRow = await SqliteMigrationManager.database!.customSelect(
+          "SELECT title, category FROM expenses "
+          "WHERE id = 'm01-w3-exp018-used-type'",
+        ).getSingle();
+        return <String, Object?>{
+          'catalog': LocalDatabaseService.getString(_typesKey),
+          'title': expenseRow.read<String>('title'),
+          'category': expenseRow.read<String>('category'),
+        };
+      });
+      final reopenedMap = jsonDecode(reopened!['catalog'] as String)
+          as Map<String, dynamic>;
+      final reopenedTypes = (reopenedMap['Utilities'] as List<dynamic>)
+          .whereType<Map>()
+          .map((item) => Map<String, dynamic>.from(item))
+          .toList(growable: false);
+      expect(
+        reopenedTypes.singleWhere((item) => item['en'] == 'Water')['archived'],
+        isTrue,
+      );
+      expect(reopened['title'], 'Water');
+      expect(reopened['category'], 'Utilities');
       expect(tester.takeException(), isNull);
     },
   );
