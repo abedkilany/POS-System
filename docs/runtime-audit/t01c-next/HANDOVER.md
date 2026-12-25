@@ -418,3 +418,8 @@ Decision 203 accepted `AUX-073.invalid_boundary` for deterministic handling of m
 ## M02 continuation — 2026-12-25 19:25 UTC
 
 Decision 204 accepted `INV-005.failure_atomicity` for the targeted replacement-journal insert failure inside the edit transaction. M02 now has 425 accepted, 152 partial, 49 missing, and 18 blocked; repository totals are 2,220 accepted and 1,208 open. W1 added SEC-011 recovery-failure review; W2 added an injected inventory-adjustment rollback candidate; W3 added an INV-019 negative-transfer boundary candidate. All remain `NOT_RUN` except accepted static dispositions, which also remain NOT_RUN.
+
+
+## M02 continuation — 2026-12-25 19:27 UTC
+
+Decision 205 accepted the negative-quantity boundary for individual warehouse transfer. M02 now has 426 accepted, 151 partial, 49 missing, and 18 blocked; repository totals are 2,221 accepted and 1,207 open. W1 mapped AUX-063 production-route limits; W2 added INV-007/INV-005 rollback candidates; W3 added INV-020 late-write rollback candidate. All new candidates remain NOT_RUN.

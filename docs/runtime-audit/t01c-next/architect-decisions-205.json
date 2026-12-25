@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-019.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "e5e1a419e54ab89e02922a932f700dc80ddef1c6",
+      "witness_revision": "e5e1a419e54ab89e02922a932f700dc80ddef1c6",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 1366,
+      "end_line": 1434,
+      "selector": "AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically",
+      "reason": "As an authorized transfer manager, the test submits quantity -0.01 through the individual transfer owner and expects ArgumentError. It independently checks source and destination warehouse quantities remain at their pre-call values and no active transfer-in/out movement row is created. This certifies the negative-quantity boundary for the indexed single-transfer route; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -107,3 +107,6 @@ audit/t01c/next/m02-w3,05698caea2ad4f7cb2613866d90aee77e5a16151,current-next,M02
 audit/t01c/next/m02/w1,1238a1c87d8856ce8eb8252ed8deb85186a9b8e1,current-next,M02-W1 continuation worker,remote verified; SEC-003 failure map
 audit/t01c/next/m02-w2,41d1d0e7d726643842b3ed09cfe03f0af7bb9d88,current-next,M02-W2 continuation worker,remote verified; INV-005 failure candidate
 audit/t01c/next/m02-w3,e5e1a419e54ab89e02922a932f700dc80ddef1c6,current-next,M02-W3 continuation worker,remote verified; INV-019 invalid boundary
+audit/t01c/next/m02/w1,90fbb0dfd155c854e10885ac03b00a6a946ab8a3,current-next,M02-W1 continuation worker,remote verified; AUX-063 normal boundary
+audit/t01c/next/m02-w2,4ba66da1b7d0be72ff67c933c94a8c6bc2237f47,current-next,M02-W2 continuation worker,remote verified; INV-007 failure candidate
+audit/t01c/next/m02-w3,79faba62f18e407464cf2294185b86038d34edd6,current-next,M02-W3 continuation worker,remote verified; INV-020 failure candidate

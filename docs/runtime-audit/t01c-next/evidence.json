@@ -48368,6 +48368,21 @@
       "line": 11,
       "end_line": 120,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "e5e1a419e54ab89e02922a932f700dc80ddef1c6",
+      "requirement_id": "INV-019.invalid_boundary",
+      "witness_ref": "e5e1a419e54ab89e02922a932f700dc80ddef1c6",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically",
+      "reason": "As an authorized transfer manager, the test submits quantity -0.01 through the individual transfer owner and expects ArgumentError. It independently checks source and destination warehouse quantities remain at their pre-call values and no active transfer-in/out movement row is created. This certifies the negative-quantity boundary for the indexed single-transfer route; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1366,
+      "end_line": 1434,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -57752,52 +57767,22 @@
       }
     },
     "INV-019.invalid_boundary": {
-      "status": "PARTIAL",
-      "reason": "The new fixture covers zero quantity and same warehouses. Remaining indexed cases include the product tracking boundary for both and malformed/missing/duplicate entries for order creation.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "As an authorized transfer manager, the test submits quantity -0.01 through the individual transfer owner and expects ArgumentError. It independently checks source and destination warehouse quantities remain at their pre-call values and no active transfer-in/out movement row is created. This certifies the negative-quantity boundary for the indexed single-transfer route; execution remains NOT_RUN.",
       "case": {
         "manager": "M02",
-        "head": "34284ad55ac0aa5ae508ea1730bae77930c98a6e",
+        "head": "e5e1a419e54ab89e02922a932f700dc80ddef1c6",
         "requirement_id": "INV-019.invalid_boundary",
-        "witness_ref": "34284ad55ac0aa5ae508ea1730bae77930c98a6e",
-        "test_path": "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
-        "selector": "M02 one-line order rejects a zero quantity and identical warehouses",
-        "reason": "Sends one single line directly through the UI-delegated order owner; zero units and identical warehouse IDs are rejected before order, event or stock effects.",
+        "witness_ref": "e5e1a419e54ab89e02922a932f700dc80ddef1c6",
+        "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+        "selector": "AUD-T01C-W12-019 single transfer enforces permission and rejects invalid quantity atomically",
+        "reason": "As an authorized transfer manager, the test submits quantity -0.01 through the individual transfer owner and expects ArgumentError. It independently checks source and destination warehouse quantities remain at their pre-call values and no active transfer-in/out movement row is created. This certifies the negative-quantity boundary for the indexed single-transfer route; execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 402,
-        "end_line": 422,
-        "assertions": [
-          {
-            "line": 406,
-            "expression": "expect(store.security.hasPermission(AppPermission.inventoryWarehousesManage), isTrue)"
-          },
-          {
-            "line": 416,
-            "expression": "expectLater(order(target.id, 0), throwsArgumentError)"
-          },
-          {
-            "line": 417,
-            "expression": "expectLater(order(warehouse, 2), throwsArgumentError)"
-          },
-          {
-            "line": 418,
-            "expression": "expect(await _quantity(store, warehouse), 8)"
-          },
-          {
-            "line": 419,
-            "expression": "expect(await _quantity(store, target.id), 0)"
-          },
-          {
-            "line": 420,
-            "expression": "expect(await BusinessSqliteStore.readWarehouseTransferOrders(db), isEmpty)"
-          },
-          {
-            "line": 421,
-            "expression": "expect(await _operations(db, 'warehouse_transfer_order'), isEmpty)"
-          }
-        ],
-        "declaration_sha256": "6735b6c7297570238afaf2c3b29187f73202342b5eabce3f1b3a3c3d3fa39166"
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1366,
+        "end_line": 1434,
+        "execution": "NOT_RUN"
       }
     },
     "INV-015.invalid_boundary": {

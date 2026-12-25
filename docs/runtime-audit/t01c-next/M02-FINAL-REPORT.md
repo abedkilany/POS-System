@@ -2,9 +2,9 @@
 
 ## Current continuation checkpoint — active work
 
-The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–194 independently accepted 34 M02 pairs. M02 now has 425 `ACCEPTED_NOT_RUN` and 219 open pairs: 152 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
+The active continuation resumed from `163d964d3bed19ce13aacba0e2def5c6d3708f23` on `audit/t01c/next/architect-m02`. Since the 379 accepted / 265 open resumption checkpoint, decisions 171–194 independently accepted 34 M02 pairs. M02 now has 426 `ACCEPTED_NOT_RUN` and 218 open pairs: 151 `PARTIAL`, 49 `MISSING`, 18 `BLOCKED`. No blocked pair was closed. All execution fields remain `NOT_RUN`; failure candidates that demonstrate split state remain open. The exact open inventory, reason, technical basis, lane, and code references are in [M02-remaining.csv](M02-remaining.csv).
 
-The central ledger reports 3,428 mandatory pairs, 2,220 statically accepted, 1,208 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
+The central ledger reports 3,428 mandatory pairs, 2,221 statically accepted, 1,207 open, and 298 historical cells. These totals are repository-wide and are not the M02-only totals above.
 
 ## Worker status and output
 
@@ -12,8 +12,8 @@ Three workers are active in parallel on M02-only ownership. Dispatch requests sp
 
 | Worker | Latest published head | Test files changed in this continuation | Latest reviewed output |
 | --- | --- | ---: | --- |
-| M02-W1 | `1238a1c87d8856ce8eb8252ed8deb85186a9b8e1` on `audit/t01c/next/m02/w1` | 2 | SET-003 and SET-006 write-failure candidates, SET-020 map, BAR-004/005 permission boundaries, and cross-lane INV-031/MFG-006 blocker reviews. Both remain BLOCKED because expected duplicate-activation or failure-recovery semantics are unresolved. |
-| M02-W2 | `41d1d0e7d726643842b3ed09cfe03f0af7bb9d88` on `audit/t01c/next/m02-w2` | PRD-019 normal/calculation/physical snapshot evidence, MFG-012 physical output, PRD-020 invalid boundary, and INV-031 normal UI route, INV-027 CSV artifact mapping plus mocked-picker concurrency, SEC-002 remembered-login restart, and PRD-008/014 invalid and permission boundaries. INV-025 remains partial pending indexed print-route evidence. |
+| M02-W1 | `90fbb0dfd155c854e10885ac03b00a6a946ab8a3` on `audit/t01c/next/m02/w1` | 2 | SET-003 and SET-006 write-failure candidates, SET-020 map, BAR-004/005 permission boundaries, and cross-lane INV-031/MFG-006 blocker reviews. Both remain BLOCKED because expected duplicate-activation or failure-recovery semantics are unresolved. |
+| M02-W2 | `4ba66da1b7d0be72ff67c933c94a8c6bc2237f47` on `audit/t01c/next/m02-w2` | PRD-019 normal/calculation/physical snapshot evidence, MFG-012 physical output, PRD-020 invalid boundary, and INV-031 normal UI route, INV-027 CSV artifact mapping plus mocked-picker concurrency, SEC-002 remembered-login restart, and PRD-008/014 invalid and permission boundaries. INV-025 remains partial pending indexed print-route evidence. |
 | M02-W3 | `e0c7b59bd1e2a430ec33cccc0d42993b0d38c971` on `audit/t01c/next/m02-w3` | 8 | MFG-008 linked reversal and PRD-021 durable supplier-price deletion candidates; PRD-014 invalid/permission candidates were accepted. PRD-012 failure candidate remains open because it demonstrates a cache/durable split. Its latest INV-018 invalid-boundary branch candidate duplicates the already accepted decision 181 and was not integrated. |
 
 Workers were dispatched with requested `gpt-6-luna` / `high`; no independent runtime receipt was exposed. The architect runtime model/effort also cannot be queried independently. Worker files and all accepted evidence remain `NOT_RUN`; no tests, analyzer, build, app, or Actions were run.
@@ -44,7 +44,7 @@ Other `PARTIAL` and `MISSING` items remain open because the current record lacks
 - M02-W2: `audit/t01c/next/m02-w2` at `d263df817ff9e84f99be071eaa8eafe53c74c409`.
 - M02-W3: `audit/t01c/next/m02-w3` at `c5430c5217ed47d60309fccf6989c1ed0f1d9d54`.
 
-No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,220 statically accepted, 1,208 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
+No application code was edited. No test, analyzer, build, app, or GitHub Action was run. Structural verification only: `verify_ledger.py` reports 3,428 mandatory pairs, 2,221 statically accepted, 1,207 open, 298 historical cells; execution remains `NOT_RUN`. No changes were merged to `main` or the central branch.
 
 ## Exact resume point
 
