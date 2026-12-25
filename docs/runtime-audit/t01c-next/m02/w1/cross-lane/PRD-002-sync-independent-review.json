@@ -1,0 +1,19 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "reviewed_worker_head": "9acaff288b75db8a5a67ea79064a31eac79d831f",
+  "reviewed_architect_head": "0b8cd9e",
+  "requirement": "PRD-002.sync",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/products/products_page_methods_02.dart:567-600",
+    "lib/features/products/products_page_methods_03.dart:121-145",
+    "lib/data/app_store_catalog_parties_expenses.dart:78-84",
+    "lib/data/app_store_catalog_parties_expenses.dart:166-177",
+    "lib/data/app_store_persistence_sync_core_outbox.dart:145-160",
+    "test/runtime_audit_product_catalog_test.dart:568-620"
+  ],
+  "review": "The public ProductDialog save calls catalog.addOrUpdateProduct; the owner records a product create/update SyncChange with syncedProduct.toJson() and saves product and sync state. This establishes local change creation and persistence. The cited product-catalog test area is source-text inspection, and the candidate adds no behavioral read of the exact serialized sync payload, remote receiver application state, or ACK. No existing behavioral test in the reviewed candidate asserts those receiver outcomes. Retain PARTIAL: local enqueue/persistence does not prove the indexed sync contract at a receiving boundary.",
+  "recommendation": "Keep the row open until a behavioral candidate observes the required exact event payload and/or receiver state or ACK, according to the indexed contract. No test was executed."
+}

@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "acaf590fe88f1421a6243a99514648671624491a",
+  "requirement": "PRD-012.retry_idempotency",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_product_catalog_test.dart:187-294",
+    "lib/data/app_store_catalog_parties_expenses_catalog_parties.dart:379-455",
+    "lib/data/app_store_persistence_sync_core_outbox.dart:98-123"
+  ],
+  "review": "The candidate uses the same category ID and replacement on the retry. After the first successful replace/delete it records one in-memory category-delete intent and one product-update intent and reads one durable pending_sync_changes row for each. The second call returns because the old item is already soft-deleted. It then verifies durable category deleted_at, the product's replacement category, and unchanged in-memory and pending-sync cardinalities. This is meaningful idempotency evidence for retry after successful completion.",
+  "scope_limit": "The witness does not read sync_events or sync_queue directly; it checks pending_sync_changes plus the in-memory change list. It also does not retry after a partial failure between product reference changes, catalog soft deletion and persistence, so it cannot establish safe recovery from a split commit. The owner has no request ID, but this repeated completed operation is keyed by the same catalog item ID and replacement.",
+  "recommendation": "Accept only for the successful-completion replay boundary. Keep PARTIAL/NOT_RUN pending exact event/queue semantics if required and a failure-stage retry/recovery witness."
+}
