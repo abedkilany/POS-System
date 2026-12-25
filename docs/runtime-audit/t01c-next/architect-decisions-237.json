@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-005.restart",
+      "manager": "M03",
+      "manager_head": "2d98f3b0e503efb14eb27d1350aea27ae2d01302",
+      "witness_revision": "2d98f3b0e503efb14eb27d1350aea27ae2d01302",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_service_history_restart_test.dart",
+      "line": 15,
+      "end_line": 96,
+      "selector": "M03 assistant service result saved in history survives SQLite reopen",
+      "reason": "A successful AssistantConversationService answer is written through AssistantChatHistoryStore, then the file-backed fixture is closed and reopened. A fresh history store reads exactly one completed turn with the original question and exact answer. This covers the assistant answer persistence checkpoint across store reopen; execution remains NOT_RUN."
+    }
+  ]
+}

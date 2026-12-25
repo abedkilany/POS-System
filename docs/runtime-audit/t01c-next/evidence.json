@@ -49118,6 +49118,51 @@
       "line": 12,
       "end_line": 109,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "2d98f3b0e503efb14eb27d1350aea27ae2d01302",
+      "requirement_id": "AUX-005.restart",
+      "witness_ref": "2d98f3b0e503efb14eb27d1350aea27ae2d01302",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_service_history_restart_test.dart",
+      "selector": "M03 assistant service result saved in history survives SQLite reopen",
+      "reason": "A successful AssistantConversationService answer is written through AssistantChatHistoryStore, then the file-backed fixture is closed and reopened. A fresh history store reads exactly one completed turn with the original question and exact answer. This covers the assistant answer persistence checkpoint across store reopen; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 96,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+      "requirement_id": "SYS-032.concurrency",
+      "witness_ref": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_backup_concurrency_test.dart",
+      "selector": "SYS-032 overlapping manual Drive backups admit one upload",
+      "reason": "The first manual Drive backup is held at the mocked upload boundary while an identical overlapping call is issued. The second call receives the explicit already-running StateError, then the first completes; the test asserts exactly one multipart upload and a successful completion timestamp. This verifies the service's concurrent admission guard; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 95,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+      "requirement_id": "SYS-032.invalid_boundary",
+      "witness_ref": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_client_boundary_test.dart",
+      "selector": "SYS-032 Client cannot create a manual Google Drive backup",
+      "reason": "A Client fixture invokes the real manual backup service and receives the explicit Host-only StateError. The mocked Drive client records zero HTTP requests and the local last-success value remains null. This is a defined role boundary with no upload side effect; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 55,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84954,6 +84999,63 @@
         "end_line": 109,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-005.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A successful AssistantConversationService answer is written through AssistantChatHistoryStore, then the file-backed fixture is closed and reopened. A fresh history store reads exactly one completed turn with the original question and exact answer. This covers the assistant answer persistence checkpoint across store reopen; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "2d98f3b0e503efb14eb27d1350aea27ae2d01302",
+        "requirement_id": "AUX-005.restart",
+        "witness_ref": "2d98f3b0e503efb14eb27d1350aea27ae2d01302",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_service_history_restart_test.dart",
+        "selector": "M03 assistant service result saved in history survives SQLite reopen",
+        "reason": "A successful AssistantConversationService answer is written through AssistantChatHistoryStore, then the file-backed fixture is closed and reopened. A fresh history store reads exactly one completed turn with the original question and exact answer. This covers the assistant answer persistence checkpoint across store reopen; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 96,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-032.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The first manual Drive backup is held at the mocked upload boundary while an identical overlapping call is issued. The second call receives the explicit already-running StateError, then the first completes; the test asserts exactly one multipart upload and a successful completion timestamp. This verifies the service's concurrent admission guard; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+        "requirement_id": "SYS-032.concurrency",
+        "witness_ref": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+        "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_backup_concurrency_test.dart",
+        "selector": "SYS-032 overlapping manual Drive backups admit one upload",
+        "reason": "The first manual Drive backup is held at the mocked upload boundary while an identical overlapping call is issued. The second call receives the explicit already-running StateError, then the first completes; the test asserts exactly one multipart upload and a successful completion timestamp. This verifies the service's concurrent admission guard; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 95,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-032.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A Client fixture invokes the real manual backup service and receives the explicit Host-only StateError. The mocked Drive client records zero HTTP requests and the local last-success value remains null. This is a defined role boundary with no upload side effect; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+        "requirement_id": "SYS-032.invalid_boundary",
+        "witness_ref": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+        "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_client_boundary_test.dart",
+        "selector": "SYS-032 Client cannot create a manual Google Drive backup",
+        "reason": "A Client fixture invokes the real manual backup service and receives the explicit Host-only StateError. The mocked Drive client records zero HTTP requests and the local last-success value remains null. This is a defined role boundary with no upload side effect; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 55,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -85258,6 +85360,15 @@
       "sources": [
         "lib/core/services/google_drive_backup_service_split_02.dart:381-477",
         "test/runtime_audit_t01c_m03_w2_google_drive_backup_replay_test.dart"
+      ]
+    },
+    "AUX-021.failure_atomicity": {
+      "status": "PARTIAL",
+      "reason_code": "ADMIN_PATCH_503_LEAVES_CLIENT_PROFILE_PREIMAGE",
+      "reason": "The actual subscriber edit dialog sends one PATCH and receives a mocked 503. It remains open, does not display the attempted profile value, and still shows the original subscriber after cancel. This verifies the client UI preimage after a rejected provider response, but the mocked external admin service cannot establish durable server state or request commit semantics; retain PARTIAL/open. Execution remains NOT_RUN.",
+      "sources": [
+        "lib/features/admin/admin_subscribers_page_split_01.dart:122-357",
+        "test/test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_failure_atomicity_test.dart"
       ]
     }
   },
@@ -88729,6 +88840,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "f7e39962e408520b016535ff36099cf316e12e404de0e1366e498143b4ff8aa8"
+      }
+    },
+    {
+      "requirement_id": "AUX-021.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "ADMIN_PATCH_503_LEAVES_CLIENT_PROFILE_PREIMAGE",
+      "reason": "The actual subscriber edit dialog sends one PATCH and receives a mocked 503. It remains open, does not display the attempted profile value, and still shows the original subscriber after cancel. This verifies the client UI preimage after a rejected provider response, but the mocked external admin service cannot establish durable server state or request commit semantics; retain PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "bb354451a5923f022380eb315d544afcbefedc26",
+        "requirement_id": "AUX-021.failure_atomicity",
+        "witness_ref": "bb354451a5923f022380eb315d544afcbefedc26",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_failure_atomicity_test.dart",
+        "line": 12,
+        "selector": "failed subscriber edit leaves the displayed profile unchanged",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "db0e2be5bf81e6f4f692259b90f363c0b69c1f04111de405e7e105890d15b83a"
       }
     }
   ]

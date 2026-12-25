@@ -227,3 +227,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,259 accepted and 1,169 open globally. M03 has 520 accepted and 243 open (190 MISSING, 48 PARTIAL, 5 BLOCKED). All execution remains `NOT_RUN`.
 - W1 is continuing selected backup physical/calculation and assistant provider settings paths; W2 is expanding Drive backup boundaries; W3 is continuing Drive settings and Assistant tool paths. Latest published heads: W1 `385e79c442a057a2342729df5973fd921564d29e`, W2 `8f35e3ec63b58d9240ce3293a24e06b2493475b5`, W3 `a0819ed0a8bd3df4ce57acd5e7ee882d8a60e079`.
 - No tests, analyzer, build, app, or CI were run. Workers report `gpt-6-luna/high`; primary runtime model settings cannot be introspected.
+
+## Active production checkpoint 24
+
+- Decision `237` accepts Assistant service/history reopen. Decisions `238` and `239` accept the Google Drive backup concurrency admission guard and the Host-only Client rejection. Status decision `027` documents the admin subscriber PATCH 503 UI preimage while leaving server durability unclaimed.
+- Current ledger: 2,262 accepted and 1,166 open globally. M03 has 523 accepted and 240 open (187 MISSING, 48 PARTIAL, 5 BLOCKED). All execution remains `NOT_RUN`.
+- W1 is producing Assistant PDF restart and admin subscriber failure evidence; W2 continues Drive backup invalid/replay boundaries; W3 continues Assistant history and Drive settings paths. Latest published heads: W1 `4fa0d8384ba3ccdb0279265eafa8b7a2fa0fdf68`, W2 `ca5f146cfb6f179c2180394cd3ec6a1afd7e7694`, W3 `2d98f3b0e503efb14eb27d1350aea27ae2d01302`.
+- No test, analyzer, build, app, or CI was run. Workers report `gpt-6-luna/high`; primary runtime model settings cannot be introspected.

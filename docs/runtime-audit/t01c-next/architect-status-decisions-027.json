@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-021.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "bb354451a5923f022380eb315d544afcbefedc26",
+      "witness_revision": "bb354451a5923f022380eb315d544afcbefedc26",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_edit_failure_atomicity_test.dart",
+      "line": 12,
+      "selector": "failed subscriber edit leaves the displayed profile unchanged",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "ADMIN_PATCH_503_LEAVES_CLIENT_PROFILE_PREIMAGE",
+      "reason": "The actual subscriber edit dialog sends one PATCH and receives a mocked 503. It remains open, does not display the attempted profile value, and still shows the original subscriber after cancel. This verifies the client UI preimage after a rejected provider response, but the mocked external admin service cannot establish durable server state or request commit semantics; retain PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "db0e2be5bf81e6f4f692259b90f363c0b69c1f04111de405e7e105890d15b83a"
+    }
+  ]
+}

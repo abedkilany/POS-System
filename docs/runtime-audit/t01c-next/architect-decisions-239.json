@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-032.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+      "witness_revision": "ca5f146cfb6f179c2180394cd3ec6a1afd7e7694",
+      "test_path": "test/runtime_audit_t01c_m03_w2_google_drive_client_boundary_test.dart",
+      "line": 11,
+      "end_line": 55,
+      "selector": "SYS-032 Client cannot create a manual Google Drive backup",
+      "reason": "A Client fixture invokes the real manual backup service and receives the explicit Host-only StateError. The mocked Drive client records zero HTTP requests and the local last-success value remains null. This is a defined role boundary with no upload side effect; execution remains NOT_RUN."
+    }
+  ]
+}
