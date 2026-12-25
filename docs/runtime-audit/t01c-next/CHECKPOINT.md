@@ -257,4 +257,10 @@ The owner requested an immediate temporary pause due to remaining balance. All t
 
 The architect's already-reviewed SEC-007 role-create and permission decisions are saved with the current ledger changes. Pending on resume: review M02-W3 commit `53dcf14675f0aedc8eac2d9d4b042345e142a54f`, specifically its new `SEC-007.cross_module` candidate; M02 reports no uncommitted work. Existing blockers include SET-012 repeated profile sync events, AUX-051 missing assistant PDF permission gate, and the SYS-022 Direct UI testability seam. No tests were run and no application code was changed.
 
-Resume precisely from `audit/t01c/next/architect-delivery` after fetching origin and using the freeze commit recorded in HANDOVER.md. Reopen workers only after the owner resumes the task; continue the current ownership and keep the final 10-minute closeout reservation. This is a temporary pause, not T01c closure.
+Resume precisely from `audit/t01c/next/architect-delivery` after fetching origin and using the freeze commit recorded in HANDOVER.md. Reopen workers only after the owner resumes the task; continue the current ownership and keep the final 10-minute closeout reservation. This was a temporary pause, not T01c closure.
+
+## M02 architect resumption checkpoint — 2026-12-25
+
+Resumed from freeze `4942e1c3a6f4de7e365ba161adbd11267fb25875` on the reference branch. Starting M02 open count was 363; after review of SEC-007.cross_module and three subsequent decision batches (125–127), M02 has 348 open pairs. Central ledger: 2,091 accepted, 664 partial, 628 missing, 45 blocked; 1,337 open total. Historical cells remain 298 unresolved; 394 historical planning links remain open. All execution statuses are `NOT_RUN`.
+
+Architect working branch: `audit/t01c/next/architect-m02`. The new worker branches are `audit/t01c/next/m02/w1`, `/w2`, and `/w3`; current reviewed worker commits and architect decisions are recorded in HANDOVER.md and branch-inventory.csv. `verify_ledger.py` and the architect decision reconciler passed structurally. No application code or runtime checks were used. Continue only M02 ownership and review each new worker declaration before ledger acceptance.

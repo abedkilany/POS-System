@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-005.permissions",
+      "manager": "M02",
+      "manager_head": "0cfa84590f44a4586f4494b4251b086c8ea89216",
+      "witness_revision": "0cfa84590f44a4586f4494b4251b086c8ea89216",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "line": 190,
+      "end_line": 266,
+      "selector": "AUD-T01C-M02-W3-SEC-005-P-01 user edit without manage permission has no effects",
+      "reason": "Creates the target user with authorization, switches to a reader session without users.manage, and attempts the indexed user edit. The test asserts rejection, unchanged cached and SQLite user names, and no increase in durable sync changes. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-009.sync",
+      "manager": "M02",
+      "manager_head": "2c18e8e9a71644e2c2e50838ea262666fdf3ae89",
+      "witness_revision": "2c18e8e9a71644e2c2e50838ea262666fdf3ae89",
+      "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
+      "line": 92,
+      "end_line": 125,
+      "selector": "AUD-T01C-M02-W2-SEC-009-RI-01 repeated role delete does not duplicate durable effects",
+      "reason": "After role deletion, the test independently reads the durable delete-event payload and asserts the exact role ID, name and permissions; the repeated delete leaves one delete event. This proves the local event payload only and makes no remote delivery claim. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-009.cross_module",
+      "manager": "M02",
+      "manager_head": "2c18e8e9a71644e2c2e50838ea262666fdf3ae89",
+      "witness_revision": "2c18e8e9a71644e2c2e50838ea262666fdf3ae89",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 472,
+      "end_line": 492,
+      "selector": "AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role",
+      "reason": "Creates a role, assigns a user to it through the user service, then attempts role deletion. The operation rejects the cross-module reference and the test verifies the role remains in memory and in SQLite. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

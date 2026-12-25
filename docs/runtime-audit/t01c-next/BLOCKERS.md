@@ -122,3 +122,9 @@ The W14 `SET-003/006/020.failure_atomicity` case is `NOT_RUN` and expects the ca
 ### SET-012.retry_idempotency (M02-W2)
 
 This pair remains `MISSING` / `NOT_RUN`. The unexecuted candidate submits the same print-profile update twice, then compares the durable profile-row count and sync-event count. Static source review shows `updateStoreProfile` unconditionally calls `_recordSyncChange` for each invocation before `_saveDirty`; the candidate therefore expects two durable update events for one repeated profile value, while the profile key remains singular. This does not establish idempotent sync effects. Resolving it requires an idempotency rule or application change outside this test-only round; do not accept the candidate as a passing witness.
+
+### M02 resumption review — 2026-12-25
+
+`SEC-006.retry_idempotency` and `SEC-009.retry_idempotency` remain open. M02-W2's static candidates delete a user or role once, then repeat the same ID. The second call raises `StateError` after the first call removed the row; the candidate also expects exactly one durable delete event. This can establish that no duplicate event is added, but the owner contract has not said whether an error on retry is an acceptable idempotent outcome. Do not accept these pairs until that replay contract is resolved. The cases remain `NOT_RUN`.
+
+`SEC-003.failure_atomicity` remains open. M02-W1 strengthened the failure candidate to compare cached session state with `active_user_v1` and `remember_login_v1` rows. Its expected result is a split between logged-out memory and retained durable identity after an injected write failure, not successful atomicity. Source ordering supports the risk analysis, but the unrun test does not establish a runtime result or satisfy failure atomicity. A behavior fix or owner-approved failure contract and follow-up witness are needed; no application change was authorized.

@@ -1,0 +1,125 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-008.cross_module",
+      "manager": "M02",
+      "manager_head": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "witness_revision": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
+      "line": 120,
+      "end_line": 188,
+      "selector": "AUD-T01C-M02-W3-SEC-008-X-01 edited role permissions reach assigned user",
+      "reason": "Creates a role and linked user, edits the role permissions, then independently reads both SQLite rows and resolves the user's updated inventory permission while rejecting the removed sales permission through PermissionService. This demonstrates the role edit reaching its assigned user. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-005.cross_module",
+      "manager": "M02",
+      "manager_head": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "witness_revision": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "line": 13,
+      "end_line": 57,
+      "selector": "AUD-T01C-M02-W3-PRD-005-N-01 category rename persists and updates linked product",
+      "reason": "Renames a category used by a product through the catalog owner, then checks the updated category and product category value both in memory and in independently read SQLite rows. The product row is the receiving cross-module state. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-008.cross_module",
+      "manager": "M02",
+      "manager_head": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "witness_revision": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "line": 61,
+      "end_line": 99,
+      "selector": "AUD-T01C-M02-W3-PRD-008-N-01 brand rename persists and updates linked product",
+      "reason": "Renames a brand used by a product through the catalog owner, then checks the updated brand and product brand value in memory and in independently read SQLite rows. The product row is the receiving cross-module state. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-012.cross_module",
+      "manager": "M02",
+      "manager_head": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "witness_revision": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "line": 13,
+      "end_line": 67,
+      "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
+      "reason": "Replaces the unit referenced by a product, independently checks the product now references the replacement, verifies the old unit's deletion marker, and confirms the replacement remains active in SQLite. This proves the receiving product state and catalog records. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-008.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "witness_revision": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
+      "line": 10,
+      "end_line": 53,
+      "selector": "M02-W3 blocking an existing expiry batch persists the status envelope",
+      "reason": "The operation changes an existing expiry batch and independently reads its durable status envelope and version from SQLite after the call. The assertion targets the exact physical row and fields. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-009.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "witness_revision": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "test_path": "test/runtime_audit_t01c_m02_w3_expiry_batch_adjust_normal_test.dart",
+      "line": 12,
+      "end_line": 91,
+      "selector": "AUD-T01C-M02-W3-INV-009-N-01 expiry batch quantity adjustment persists movement",
+      "reason": "The witness reads the seeded batch balance, applies the indexed quantity adjustment, and reads the resulting balance/version and matching stock movement from SQLite. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-003.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "witness_revision": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_normal_test.dart",
+      "line": 12,
+      "end_line": 42,
+      "selector": "AUD-T01C-M02-W3-PRD-003-N-01 delete product records durable deletion",
+      "reason": "Deletes the indexed product through the catalog owner and independently reads the product deletion marker and matching delete event from SQLite. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-014.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "witness_revision": "fd854b74e171743151e7dd20f8bebc2289fcecb8",
+      "test_path": "test/runtime_audit_t01c_m02_w3_price_list_set_normal_test.dart",
+      "line": 12,
+      "end_line": 75,
+      "selector": "AUD-T01C-M02-W3-PRD-014-N-01 set product price persists selected list and history",
+      "reason": "Sets the indexed product price and independently reads the normalized product_prices row plus exact old/new product_price_history values from SQLite. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-009.cross_module",
+      "manager": "M02",
+      "manager_head": "f037012719257f5dd1f2a08ae6503dbf16e315e0",
+      "witness_revision": "f037012719257f5dd1f2a08ae6503dbf16e315e0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_device_name_cross_module_test.dart",
+      "line": 15,
+      "end_line": 42,
+      "selector": "AUD-T01C-M02-W2-SET-009-X-01 device name reaches the durable identity sync event",
+      "reason": "Changes the device name through the AppStore runtime identity owner and independently checks the normalized durable identity row and app_identity sync event payload in SQLite. The sync event is the receiving subsystem effect named by this cross-module obligation. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-009.restart",
+      "manager": "M02",
+      "manager_head": "f037012719257f5dd1f2a08ae6503dbf16e315e0",
+      "witness_revision": "f037012719257f5dd1f2a08ae6503dbf16e315e0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_device_name_cross_module_test.dart",
+      "line": 44,
+      "end_line": 80,
+      "selector": "AUD-T01C-M02-W2-SET-009-R-01 device name and sync event survive SQLite and AppStore reopen",
+      "reason": "Closes the active AppStore, reopens the validated SQLite file, initializes a fresh AppStore, and checks the exact device name plus durable sync payload after reopen. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-009.sync",
+      "manager": "M02",
+      "manager_head": "f037012719257f5dd1f2a08ae6503dbf16e315e0",
+      "witness_revision": "f037012719257f5dd1f2a08ae6503dbf16e315e0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_device_name_cross_module_test.dart",
+      "line": 15,
+      "end_line": 42,
+      "selector": "AUD-T01C-M02-W2-SET-009-X-01 device name reaches the durable identity sync event",
+      "reason": "The test reads the exact persisted app_identity event payload produced by updateDeviceName. It establishes local sync-event creation only; remote delivery or acknowledgement is not claimed. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}
