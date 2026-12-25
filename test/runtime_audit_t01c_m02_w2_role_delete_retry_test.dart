@@ -78,4 +78,67 @@ void main() {
       );
     },
   );
+
+  test(
+    'AUD-T01C-M02-W2-SEC-009 concurrent role deletion produces one durable delete',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const role = UserRole(
+        id: 'm02-w2-concurrent-role-delete',
+        name: 'M02 W2 Concurrent Role Delete',
+        permissions: <String>{AppPermission.salesView},
+      );
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+      await store.security.addOrUpdateRole(role);
+      expect(
+        await store.security.authorizeSensitiveAction(
+          action: SensitiveAction.rolesManage,
+          password: 'OwnerPass123',
+        ),
+        isTrue,
+      );
+
+      Future<Object?> attemptDelete() async {
+        try {
+          await store.security.deleteRole(role.id);
+          return null;
+        } catch (error) {
+          return error;
+        }
+      }
+
+      final outcomes = await Future.wait<Object?>(<Future<Object?>>[
+        attemptDelete(),
+        attemptDelete(),
+      ]);
+      expect(outcomes.where((outcome) => outcome == null), hasLength(1));
+      expect(outcomes.whereType<StateError>(), hasLength(1));
+      expect(store.security.roleById(role.id), isNull);
+      final db = SqliteMigrationManager.database!;
+      expect(
+        (await BusinessSqliteStore.readRoles(db))
+            .any((item) => item.id == role.id),
+        isFalse,
+      );
+      final syncRows = await db.customSelect(
+        'SELECT operation, payload_json FROM pending_sync_changes '
+        'WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>('role'),
+          Variable<String>(role.id),
+        ],
+      ).get();
+      expect(syncRows, hasLength(1));
+      expect(syncRows.single.read<String>('operation'), 'delete');
+      final payload = syncRows.single.read<String>('payload_json');
+      expect(payload, contains(role.id));
+      expect(payload, contains(role.name));
+    },
+  );
 }
