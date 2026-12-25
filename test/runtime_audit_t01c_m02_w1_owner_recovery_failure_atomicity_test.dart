@@ -19,6 +19,8 @@ void main() {
       final store = await support.readyPhase5SqliteStore();
       final database = SqliteMigrationManager.database!;
       final initialStoreId = store.runtime.identity.storeId;
+      final initialStoredProfile =
+          LocalDatabaseService.getString('store_profile_v5');
       final initialSyncEventCount = store.sync.changes.length;
       final initialPendingSyncCount = (await database.customSelect(
         'SELECT COUNT(*) AS row_count FROM pending_sync_changes',
@@ -56,6 +58,11 @@ void main() {
       expect(store.runtime.identity.storeId, 'ST-RECOVERY-ATOMICITY01');
       expect(store.runtime.identity.branchId, 'BR-RECOVERY-ATOMICITY01');
       expect(initialStoreId, isNot('ST-RECOVERY-ATOMICITY01'));
+      expect(store.runtime.profile.name, 'Recovery Atomicity Shop');
+      expect(
+        LocalDatabaseService.getString('store_profile_v5'),
+        initialStoredProfile,
+      );
       final durableIdentity = AppIdentity.fromJson(
         Map<String, dynamic>.from(
           jsonDecode(LocalDatabaseService.getString('app_identity_v1')!) as Map,
