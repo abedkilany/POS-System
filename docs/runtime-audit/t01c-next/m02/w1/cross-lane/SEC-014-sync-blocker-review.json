@@ -1,0 +1,18 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.sync",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/features/security/login_gate_page.dart:215-238",
+    "lib/core/services/direct_control_plane_service_methods_03.dart:194-203",
+    "lib/core/services/lan_sync_service_io_methods_03.dart:199-204",
+    "lib/core/services/lan_sync_service_io_methods_03.dart:304-314",
+    "lib/core/services/lan_sync_service_io_methods_04.dart:140-160"
+  ],
+  "source_observation": "The LoginGate resume action is client-only and awaits activeEngine.syncNow(). The Direct path interprets suspended/unauthorized response fields, marks local suspension when suspended, and clears suspension on an authorized response. LAN marks suspension from a suspended response and clears it only after successful push/pull handling, cursor persistence and ACK. The UI reports the engine result but no response or peer is controlled in the source-linked evidence.",
+  "technical_blocker": "The M02 ledger has source mapping but no requirement-specific behavioral witness for this remote-result boundary. A local status assertion cannot establish the decoded Host response, applied client state, cursor/ACK sequence or persisted suspension marker. The Direct and LAN flows also have different response/clear points, so one generic local assertion would not cover both transports.",
+  "next_evidence_needed": "Keep MISSING/NOT_RUN until a deterministic transport/engine witness drives suspended and resumed outcomes through the LoginGate action, then observes the result plus relevant local suspension/cursor/ACK state for each claimed transport. Do not infer peer behavior from source branches alone."
+}
