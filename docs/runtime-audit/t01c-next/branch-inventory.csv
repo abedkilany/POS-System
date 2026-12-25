@@ -128,3 +128,5 @@ audit/t01c/next/m02-w2,7148c228e6e691be5e7f0588c8b8f71fa723a098,current-next,M02
 audit/t01c/next/m02-w3,339b9b6602c5fe75515b50b374fc9b1116aeadbc,current-next,M02-W3 continuation worker,remote verified; INV-009 calculation candidate; follow-up active
 
 audit/t01c/next/m02-w2,f522caa43d641610e446df0cecd089d3227e8d32,current-next,M02-W2 continuation worker,remote verified; INV-031 draft boundary strengthened; follow-up active
+
+audit/t01c/next/m02/w1,5b8a34ddf5e9121f20948b0a7889c521a456ca90,current-next,M02-W1 continuation worker,remote verified; SEC-010 server replay gap retained; follow-up active
