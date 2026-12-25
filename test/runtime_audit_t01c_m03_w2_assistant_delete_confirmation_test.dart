@@ -12,6 +12,40 @@ import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
   test(
+    'M03 deleting an unknown conversation leaves owned history unchanged',
+    () async {
+      final fixture = await M03Fixture.open();
+      final history = AssistantChatHistoryStore();
+      final exchange = await history.beginExchange(
+        fixture.store,
+        userContent: 'Keep the real conversation when the target is missing.',
+      );
+      await history.completeExchange(
+        fixture.store,
+        exchangeId: exchange.exchangeId,
+        assistantContent: 'This conversation is the control.',
+        reports: const <Map<String, Object?>>[],
+      );
+
+      await history.deleteConversation(
+        fixture.store,
+        conversationId: 'm03-w2-no-such-conversation',
+      );
+
+      final conversations = await history.listConversations(fixture.store);
+      final turns = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS turn_count FROM assistant_chat_turns '
+        'WHERE conversation_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(exchange.conversationId),
+        ],
+      ).getSingle();
+      expect(conversations.map((item) => item.id), [exchange.conversationId]);
+      expect(turns.read<int>('turn_count'), 1);
+    },
+  );
+
+  test(
     'M03 concurrent deletes of one saved conversation leave no orphan turns',
     () async {
       final fixture = await M03Fixture.open();
