@@ -1,14 +1,17 @@
 {
-  "reviewer_lane": "M02-W1 independent review",
+  "reviewer_lane": "M02-W1 independent source review",
   "candidate_lane": "M02-W3",
   "requirement": "INV-008.retry_idempotency",
+  "candidate_commit": "c66ace76944728801ed63a7c3c8fbb5ca3ad55a1",
   "candidate_status": "MISSING_RETAIN",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/data/app_store_inventory_count_reversal_batches.dart:286-312",
-    "test/runtime_audit_w11_stock_expiry_test.dart:635-686"
+    "lib/core/services/batch_inventory_service_methods_01.dart:205-237",
+    "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+    "test/runtime_audit_t01c_m02_w3_expiry_status_retry_test.dart"
   ],
-  "review": "The W11 status-race candidate concurrently calls setExpiryBatchStatus(batchId, 'blocked') twice, then asserts final blocked status, version increased by two, and two durable status sync events. Source creates a fresh updatedAt and records a sync change for each invocation.",
-  "technical_limit": "This characterizes two concurrent identical status writes as two effects; it does not establish that they were retries of one stable request or define whether one or two version/event updates are correct. The method accepts no request identity or idempotency key. The later status reset to active is a distinct intentional update, not replay evidence.",
-  "recommendation": "Retain MISSING / NOT_RUN pending a replay identity/contract and exact expected batch-version and sync-event cardinality for a retried status request."
+  "review": "The candidate seeds one active expiry batch, calls setExpiryBatchStatus with the same batch ID and `blocked` status twice, then reads the SQLite batch row and the status sync events. Source executes a transactional UPDATE on each invocation with version = version + 1 and a fresh updatedAt, then records a separate status event. The candidate expects the durable version to increase twice and two matching event payloads.",
+  "technical_limit": "The witness is unrun. The public method accepts no caller request identity; two identical status calls can be a retry or two intentional operator actions. The test characterizes the two-call effect but cannot establish whether two version increments/events are correct for a retried intent. It does not assert queue/receiver deduplication.",
+  "recommendation": "Retain MISSING / NOT_RUN pending the approved expiry-status retry boundary. The durable row and event assertions are source-aligned but do not establish idempotency without that contract."
 }
