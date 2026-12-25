@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/local_database_service.dart';
@@ -696,6 +698,19 @@ void main() {
         .singleWhere((item) => item.id == order.id);
     expect(reloadedOrder.status, 'in_progress');
     expect(reloadedOrder.quantity, 4);
+    final startExport = jsonDecode(store.sync.exportChangesJson()) as Map;
+    final startEvents = (startExport['changes'] as List)
+        .whereType<Map>()
+        .where((change) =>
+            change['entityType'] == 'manufacturing_order' &&
+            change['entityId'] == order.id &&
+            change['operation'] == 'create')
+        .toList();
+    expect(startEvents, hasLength(1));
+    final startPayload = startEvents.single['payload'] as Map;
+    expect(startPayload['bomId'], bom.id);
+    expect(startPayload['quantity'], 4);
+    expect(startPayload['status'], 'in_progress');
     expect(
       await _rowCount(
         'manufacturing_orders',
@@ -984,6 +999,13 @@ void main() {
       ),
       0,
     );
+    final missingExport = jsonDecode(store.sync.exportChangesJson()) as Map;
+    expect(
+      (missingExport['changes'] as List)
+          .whereType<Map>()
+          .where((change) => change['entityId'] == missingOrderId),
+      isEmpty,
+    );
     final open = await store.inventory.startManufacturingOrder(
       bomId: bom.id,
       quantity: 1,
@@ -1037,6 +1059,16 @@ void main() {
           .isDeleted,
       isFalse,
     );
+    final afterFailedDelete = jsonDecode(store.sync.exportChangesJson()) as Map;
+    expect(
+      (afterFailedDelete['changes'] as List)
+          .whereType<Map>()
+          .where((change) =>
+              change['entityType'] == 'manufacturing_order' &&
+              change['entityId'] == open.id &&
+              change['operation'] == 'delete'),
+      isEmpty,
+    );
     await Future.wait(<Future<void>>[
       store.inventory.deleteManufacturingOrder(open.id),
       store.inventory.deleteManufacturingOrder(open.id),
@@ -1058,6 +1090,18 @@ void main() {
       ),
       1,
     );
+    final deleteExport = jsonDecode(store.sync.exportChangesJson()) as Map;
+    final deleteEvents = (deleteExport['changes'] as List)
+        .whereType<Map>()
+        .where((change) =>
+            change['entityType'] == 'manufacturing_order' &&
+            change['entityId'] == open.id &&
+            change['operation'] == 'delete')
+        .toList();
+    expect(deleteEvents, isNotEmpty);
+    final deletePayload = deleteEvents.last['payload'] as Map;
+    expect(deletePayload['id'], open.id);
+    expect(deletePayload['deletedAt'], isNotEmpty);
 
     final another = await store.inventory.startManufacturingOrder(
       bomId: bom.id,

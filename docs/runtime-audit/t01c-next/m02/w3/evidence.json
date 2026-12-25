@@ -311,6 +311,30 @@
       "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
       "selector": "open order delete is idempotent and completed order is retained for audit",
       "reason": "Attempts to delete a missing order and verifies active SQLite order cardinality, cached order IDs, and the exact target sync-event count remain unchanged. The source guard returns for absent/already-deleted IDs. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-005.sync",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "reason": "Parses the public outbound sync changes JSON after a real valid start and checks the exact manufacturing-order create envelope, BOM ID, quantity and in-progress status. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-007.concurrency",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "open order delete is idempotent and completed order is retained for audit",
+      "reason": "Overlaps two deletes for one real open order, then checks the durable tombstone, rehydrated tombstone and serialized delete envelope for that order. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-007.failure_atomicity",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "open order delete is idempotent and completed order is retained for audit",
+      "reason": "Injects a SQLite abort at the tombstone write and verifies the cached order remains open, its durable row remains active, and no delete envelope is serialized for the target. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-007.sync",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "open order delete is idempotent and completed order is retained for audit",
+      "reason": "Parses the outbound sync changes JSON after a real open-order deletion and checks the serialized delete event identifies the exact order and non-empty deletion timestamp. Candidate execution remains NOT_RUN."
     }
   ]
 }
