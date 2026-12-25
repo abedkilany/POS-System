@@ -87,6 +87,19 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Rent W2'), findsOneWidget);
 
+      final renamedType = find.widgetWithText(ListTile, 'Rent W2');
+      final renameAgain = find.descendant(
+        of: renamedType,
+        matching: find.byTooltip(tr.text('edit')),
+      );
+      expect(renameAgain, findsOneWidget);
+      await tester.tap(renameAgain);
+      await tester.pumpAndSettle();
+      await tester.enterText(englishName, 'Rent W2');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ListTile, 'Rent W2'), findsOneWidget);
+
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')));
       await tester.pumpAndSettle();
       final persisted = await SqliteMigrationManager.database!.customSelect(
