@@ -84,6 +84,7 @@ void main() {
         await tester.pump();
         await requestStarted.future;
 
+        expect(find.byType(AlertDialog), findsNothing);
         final forgotPassword = find.text(tr.text('forgot_password'));
         expect(tester.widget<TextButton>(forgotPassword).onPressed, isNull);
         await tester.tap(forgotPassword);
