@@ -1,0 +1,33 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "6f9c13b",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "candidate": {
+    "requirement_id": "AUX-038.restart",
+    "status_at_source": "MISSING",
+    "disposition": "PROPOSED_FOR_ARCHITECT_REVIEW",
+    "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+    "selector": "M03 displayed diagnostics export remains after app fixture reopen",
+    "test_line": 178,
+    "assertions": [
+      203,
+      215,
+      216
+    ],
+    "source_reference": "lib/features/maintenance/diagnostics_page.dart#L116-L134; lib/core/services/backup_download_service.dart",
+    "rationale": "Uses the real DiagnosticsPage displayed-data download action and a fake save picker targeting a temporary file. After the page is unmounted and the SQLite fixture is closed/reopened from the same file, the external JSON artifact is compared to the original map and remains present. The evidence scope is the downloaded file across app-state recreation.",
+    "execution": "NOT_RUN"
+  },
+  "unsupported_candidates": [
+    {
+      "requirement_id": "AUX-038.permissions",
+      "reason": "The reviewed download action has no visible actor permission gate, so a restricted-actor test would demonstrate a product gap rather than a supported denial witness."
+    },
+    {
+      "requirement_id": "AUX-038.invalid_boundary",
+      "reason": "The export has no user-supplied content input or input threshold; the current route builds JSON from displayed diagnostics and writes it to a selected file. No meaningful invalid input contract is exposed."
+    }
+  ]
+}

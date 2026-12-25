@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-AUX-038-diagnostics-export-restart-01",
+  "worker": "M03-W2",
+  "source_architect_head": "6f9c13b",
+  "execution": "NOT_RUN",
+  "status": "PROPOSED_FOR_ARCHITECT_REVIEW",
+  "requirements": [
+    {
+      "requirement_id": "AUX-038.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 displayed diagnostics export remains after app fixture reopen",
+        "line": 178
+      },
+      "source_reference": "lib/features/maintenance/diagnostics_page.dart#L116-L134; lib/core/services/backup_download_service.dart",
+      "verification_logic": "The real diagnostics download control writes a displayed-data JSON artifact to an isolated filesystem path. The test unmounts DiagnosticsPage, closes its SQLite fixture, opens a fresh fixture on the same database file, and confirms the previously written artifact still exists and parses identically. This claims external download artifact survival across fixture/app-state recreation, not that every in-app diagnostics state survives restart.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
