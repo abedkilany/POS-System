@@ -1211,6 +1211,19 @@
         "test/runtime_audit_w11_stock_expiry_test.dart:927-936",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-116.md"
       ]
+    },
+    {
+      "requirement_id": "INV-003.cross_module",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review supports the receiver-gap note. setInventoryCostingMethod validates the method and, for SQLite, transactionally updates costing layers/history plus the persisted costing-method key; neither the setter nor its invoked costing-layer helper references AccountingService. The cited sale-cost test independently exercises purchase, sale batch allocation and COGS/inventory journal lines, but it never invokes the costing-method setter, so it cannot establish a receiver effect caused by that transition. Keep PARTIAL pending a transition-driven accounting/inventory receiver assertion, if such a contract is defined. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_domains_inventory.dart:58-63",
+        "lib/data/app_store_pricing_costing_policy.dart:486-560",
+        "lib/data/app_store_pricing_costing_layers.dart:4-90",
+        "test/runtime_audit_sale_cost_layers_test.dart:65-150",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-117.md"
+      ]
     }
   ],
   "candidates": [
