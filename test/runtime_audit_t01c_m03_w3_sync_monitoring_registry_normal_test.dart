@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
+import 'package:ventio/features/settings/settings_page.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+void main() {
+  testWidgets(
+    'M03 Host sync monitoring renders its active LAN registry device',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      const clientId = 'm03-monitoring-registry-client-75';
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: true,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.host,
+        secret: 'm03-monitoring-registry-secret',
+        hostRegistry: <String, HostRegistryDevice>{
+          clientId: HostRegistryDevice(
+            clientDeviceId: clientId,
+            hostDeviceId: fixture.store.sync.deviceId,
+            deviceToken: 'm03-monitoring-registry-token',
+            deviceName: 'M03 registered monitoring client',
+            pairedAt: DateTime.utc(2026, 8, 4),
+          ),
+        },
+      ).save();
+
+      await tester.pumpWidget(
+        m03App(SettingsPage(
+          onLocaleChanged: (_) {},
+          onThemeModeChanged: (_) {},
+          themeMode: ThemeMode.light,
+          store: fixture.store,
+        )),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('sync')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(tr.text('sync_monitoring_diagnostics')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('M03 registered monitoring client'), findsOneWidget);
+      expect(find.text(tr.text('delete')), findsOneWidget);
+      expect(find.text(tr.text('suspend')), findsOneWidget);
+    },
+  );
+}
