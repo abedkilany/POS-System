@@ -50,4 +50,45 @@ void main() {
           findsNothing);
     },
   );
+
+  testWidgets(
+    'M03 assistant settings remove key from platform storage',
+    (tester) async {
+      final secureStorage = <String, String>{};
+      final fixture = (await tester.runAsync(
+        () => M03Fixture.open(secureStorageValues: secureStorage),
+      ))!;
+      const provider = AssistantProvider.gemini;
+      const key = 'M03-physical-storage-key';
+      await AssistantProviderSettingsService.saveApiKey(
+        store: fixture.store,
+        provider: provider,
+        apiKey: key,
+      );
+      expect(secureStorage.values, contains(key));
+
+      await tester.pumpWidget(
+        m03App(AssistantProviderSettingsPage(store: fixture.store)),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(AssistantProviderSettingsPage)),
+      );
+      await tester.tap(find.widgetWithText(
+        OutlinedButton,
+        tr.text('assistant_remove_key'),
+      ));
+      await tester.pumpAndSettle();
+
+      expect(secureStorage.values, isNot(contains(key)));
+      expect(
+        await AssistantProviderSettingsService.hasApiKey(
+          store: fixture.store,
+          provider: provider,
+        ),
+        isFalse,
+      );
+      expect(find.text(tr.text('assistant_key_removed')), findsOneWidget);
+    },
+  );
 }
