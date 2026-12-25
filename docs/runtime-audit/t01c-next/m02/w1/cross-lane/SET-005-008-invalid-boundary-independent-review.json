@@ -1,0 +1,30 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "execution": "NOT_RUN",
+  "reviews": [
+    {
+      "requirement": "SET-005.invalid_boundary",
+      "candidate_head": "d23ba0adb3ad5de11151540a8a535fd50f0c63a2",
+      "candidate_status": "PARTIAL_RETAIN",
+      "source_refs": [
+        "lib/models/store_profile_split_02.dart:400-411",
+        "lib/models/store_profile_split_02.dart:634-668",
+        "test/runtime_audit_w14_store_currency_test.dart:639-659",
+        "test/runtime_audit_w14_store_currency_test.dart:562-600"
+      ],
+      "review": "The shared malformed-profile test at lines 562-600 covers invalid currency/rate/mode/decimal values, an empty documentNumbering map, and a blank branch; it does not supply malformed logo data. The new case separately feeds a non-Base64 legacy logo string to StoreProfile.fromJson, checks the source-defined SHA-256 content ID, and verifies the raw value and ID survive StoreProfile JSON round-trip. This is additional logo-specific model-boundary coverage, though narrow: it does not exercise SQLite, UI image decoding, or downstream rendering. Keep PARTIAL and NOT_RUN."
+    },
+    {
+      "requirement": "SET-008.invalid_boundary",
+      "candidate_head": "5e7174ba01306041586d4a879d73a0f3de49df06",
+      "candidate_status": "DUPLICATE_EXISTING_WITNESS",
+      "source_refs": [
+        "lib/models/store_profile_split_02.dart:495-563",
+        "test/runtime_audit_w14_store_currency_test.dart:562-600",
+        "test/runtime_audit_w14_store_currency_test.dart:603-636"
+      ],
+      "review": "The W3 evidence points to the existing shared invalid-profile test at lines 603-636, which already passes an empty documentNumbering map to StoreProfile.fromJson and asserts invoicePrefix defaults to INV-. The candidate changes no test file and adds no distinct assertion; it is documentation of already-present coverage, not a new witness. Retain existing partial evidence only; do not count this as a new candidate or close other invalid numbering boundaries such as malformed prefix values or downstream numbering behavior."
+    }
+  ]
+}

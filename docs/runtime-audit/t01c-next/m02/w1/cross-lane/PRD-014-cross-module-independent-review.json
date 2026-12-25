@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "candidate_head": "6957cf060a43c12332d487ead93acd068a6e35c5",
+  "requirement": "PRD-014.cross_module",
+  "test_path": "test/runtime_audit_sale_price_list_test.dart",
+  "selector": "sale price selector applies retail and wholesale tiers to the current cart",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/sales/sales_page_customer_shift.dart:1-53",
+    "lib/features/sales/sales_page_quick_products.dart:560-585",
+    "lib/data/app_store_pricing_costing.dart:310-327",
+    "test/runtime_audit_sale_price_list_test.dart:21-95"
+  ],
+  "review": "The widget case writes explicit retail, wholesale, and wholesale_bulk prices for one product, opens SalesPage, chooses each price tier, adds the product to the cart, and checks the exact formatted cart amount (9, 7, then 12). This is a behavioral product-price owner to sales-cart consumer witness for these price-list values and selected tier flow. It does not exercise the Products editor or the separate bulk price adjustment action, and it does not assert a saved sale total or durable sale row; retain those as scope gaps. Keep PARTIAL and NOT_RUN."
+}

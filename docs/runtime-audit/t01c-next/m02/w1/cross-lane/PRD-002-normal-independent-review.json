@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "reviewed_blocker_head": "99550aa23019aa19d0c3144873c665fd594a4930",
+  "requirement": "PRD-002.normal",
+  "candidate_status": "MISSING_UI_WITNESS_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_product_catalog_test.dart:568-620",
+    "lib/features/products/products_page_methods_01.dart:239-252",
+    "lib/features/products/products_page_methods_02.dart:567-604"
+  ],
+  "review": "I rechecked the pinned base `b621e7efb353d42f00a1fa99c1ae7e238adb425b` and reviewed W2 blocker commit `99550aa`. The cited W10 test files are not present in that pinned base or the reviewed W2 candidate commit, so they cannot be counted as available baseline witnesses. The current cited product-catalog cases in the target checkout call the catalog owner directly; ProductsPage checks at `test/runtime_audit_product_catalog_test.dart:568-620` inspect source text only. The public Add Product button reaches `_openProductForm`, but no behavioral test in the reviewed target checkout drives that dialog and confirms creation.",
+  "scope_limit": "The current lane checkout contains later W1 commits that added W10 test files, but those files are not part of the pinned base or the reviewed architect/W2 source snapshot. This review is bounded to the candidate/base files referenced by the M02 ledger. No test was executed.",
+  "recommendation": "Retain the missing UI behavioral-witness finding for the reviewed target snapshot. The Add Product route needs a behavioral candidate available in the designated source snapshot before PRD-002.normal can be independently signed off."
+}
