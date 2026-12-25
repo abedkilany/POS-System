@@ -1528,6 +1528,19 @@
         "lib/features/barcode/barcode_labels_page.dart:120-135",
         "docs/runtime-audit/t01c-next/m02/w1/BAR-003-AUX-063-delivery.json"
       ]
+    },
+    {
+      "requirement_id": "AUX-063.reversal",
+      "status": "MISSING_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent source review confirms UnifiedBatchPhase4ClosureService.close creates unified cutovers, locks runtime costing to batch, and writes a permanent first-closure timestamp plus read_only legacy-layer mode. On later calls it reuses the original timestamp; the service exposes close, readClosureState, and markBlocked, but no post-commit inverse, compensation, or reopen operation. The existing direct-service fixture cannot establish safe reversal of committed cutover effects, and no owner-approved inverse contract is present. Keep MISSING / NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_startup_migrations.dart:68-105",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:34-63",
+        "lib/core/services/unified_batch_phase4_closure_service.dart:100-170",
+        "docs/runtime-audit/t01c-next/m02/w1/BAR-003-AUX-063-delivery.json",
+        "test/unified_batch_phase4_test.dart:64-115"
+      ]
     }
   ],
   "candidates": [
