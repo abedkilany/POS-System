@@ -11,6 +11,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_theme_restart_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-011-R-01 selected theme survives SQLite and AppStore reopen",
       "reason": "Saves dark theme mode through the AppStore runtime owner, closes the scoped SQLite store, opens the validated database and fresh AppStore, then reloads dark theme mode. Candidate is unexecuted; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-012.invalid_boundary",
+      "test_path": "test/runtime_audit_t01c_m02_w2_document_numbering_invalid_boundary_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-012-I-01 blank document prefixes restore exact defaults",
+      "reason": "Drives the Settings document-numbering dialog with every prefix blank, then checks the exact configured defaults in AppStore profile and independently reads the durable settings JSON. Candidate execution remains NOT_RUN."
     }
   ]
 }
