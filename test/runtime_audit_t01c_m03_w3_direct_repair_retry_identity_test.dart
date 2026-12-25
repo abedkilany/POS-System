@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -10,6 +11,50 @@ import 'package:ventio/models/app_identity.dart';
 import 'runtime_audit_t01c_m03_fixture.dart';
 
 void main() {
+  testWidgets(
+    'M03 failed Direct legacy-link repair leaves local SQLite unchanged',
+    (tester) async {
+      final fixture = await m03OpenWidgetFixture(
+        tester,
+        role: DeviceRole.host,
+      );
+      final beforeRows = await fixture.database.customSelect(
+        'SELECT key, value FROM local_key_values ORDER BY key',
+      ).get();
+      var requests = 0;
+      final client = MockClient((request) async {
+        requests++;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/api/sync/devices/repair-host-links');
+        return http.Response(
+          '{"ok":false,"error":"M03 repair endpoint unavailable"}',
+          503,
+        );
+      });
+      final service = DirectControlPlaneService(fixture.store, client: client);
+
+      final result = await service.repairLegacyDirectDeviceLinks(
+        const VpsControlPlaneSettings(
+          enabled: true,
+          apiBaseUrl: 'https://m03-direct.example.test',
+        ),
+        clientDeviceIds: const <String>{'m03-repair-client'},
+      );
+
+      final afterRows = await fixture.database.customSelect(
+        'SELECT key, value FROM local_key_values ORDER BY key',
+      ).get();
+      expect(requests, 1);
+      expect(result.ok, isFalse);
+      expect(result.message, contains('503'));
+      expect(
+        afterRows.map((row) => row.data).toList(),
+        beforeRows.map((row) => row.data).toList(),
+      );
+      client.close();
+    },
+  );
+
   testWidgets(
     'M03 empty legacy-link repair set is a no-op before transport',
     (tester) async {
