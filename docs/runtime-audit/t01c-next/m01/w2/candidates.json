@@ -33,5 +33,26 @@
     "test_path": "test/runtime_audit_t01c_m01_w2_supplier_aging_permissions_test.dart",
     "selector": "supplier aging is visible to an accounting viewer and denied without accounting access",
     "reason": "Mounts the owner AccountingPage under an actor without accountingView and asserts the access-denied message and absence of the supplier-aging section; then grants accountingView and asserts the aging reports tab exposes the supplier-aging title/subtitle. This is direct UI access evidence for the indexed supplier-aging report action. Static source path: AccountingPage checks canViewAccounting before constructing the tabs, and the aging reports tab renders the supplier-aging section. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "EXP-014.invalid_boundary",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+    "selector": "expense category editor rejects blank names and persists a valid rename",
+    "reason": "Edits the English name through the expense category manager to whitespace, asserts the required-field validation message and that the editor stays open, then supplies a valid name. This is the indexed category edit form boundary; no execution is claimed."
+  },
+  {
+    "requirement_id": "EXP-014.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+    "selector": "expense category editor rejects blank names and persists a valid rename",
+    "reason": "Renames the default Utilities category through the ExpenseDialog category-manager action and asserts the updated name in the owning UI. The valid category rename is the indexed operation; execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "EXP-014.physical_reads_writes",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+    "selector": "expense category editor rejects blank names and persists a valid rename",
+    "reason": "After the UI rename completes, independently queries the SQLite settings table for expense_categories_master_v1, decodes the stored JSON, and asserts the new category name exists and the old name is absent. Source save is LocalDatabaseService.setString; no execution is claimed."
   }
 ]
