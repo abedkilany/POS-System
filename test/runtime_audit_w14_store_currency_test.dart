@@ -824,6 +824,47 @@ void main() {
     },
   );
 
+  test(
+    'AUD-T01C-W14-SET-001-FA-02 valid setup identity write failure exposes cache and durable divergence',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      final before = store.runtime.identity;
+      final settingsBefore = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final mirrorBefore = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final beforeSettingsJson = settingsBefore.read<String>('value');
+      final beforeMirrorJson = mirrorBefore.read<String>('value');
+      const trigger = 'audit_w14_fail_app_identity';
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON settings
+        WHEN NEW.key = 'app_identity_v1'
+        BEGIN SELECT RAISE(ABORT, 'W14 injected identity persistence failure'); END;
+      ''');
+
+      await expectLater(
+        store.runtime.updateIdentityDuringSetup(
+          before.copyWith(deviceName: 'W14 failed identity save'),
+        ),
+        throwsA(anything),
+      );
+      await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+
+      expect(store.runtime.identity.deviceName, 'W14 failed identity save');
+      final settingsRow = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      final mirrorRow = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).getSingle();
+      expect(settingsRow.read<String>('value'), beforeSettingsJson);
+      expect(mirrorRow.read<String>('value'), beforeMirrorJson);
+    },
+  );
+
 
   test(
     'AUD-T01C-W14-SET-002-RI-01 AUD-T01C-W14-SET-003-RI-01 AUD-T01C-W14-SET-004-RI-01 AUD-T01C-W14-SET-005-RI-01 AUD-T01C-W14-SET-006-RI-01 AUD-T01C-W14-SET-007-RI-01 AUD-T01C-W14-SET-008-RI-01 AUD-T01C-W14-SET-020-RI-01 AUD-T01C-W14-SET-022-RI-01 replaying profile configuration retains one logical setting value',
