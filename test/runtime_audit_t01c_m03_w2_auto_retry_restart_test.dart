@@ -66,6 +66,8 @@ void main() {
 
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
+    final pushStarted = Completer<void>();
+    final releasePush = Completer<void>();
     final pushed = Completer<void>();
     var pushCount = 0;
     server.listen((request) async {
@@ -74,6 +76,8 @@ void main() {
             as Map<String, dynamic>;
         final changes = payload['changes'] as List<dynamic>? ?? const [];
         pushCount += 1;
+        if (!pushStarted.isCompleted) pushStarted.complete();
+        await releasePush.future;
         request.response.statusCode = HttpStatus.ok;
         request.response.write(jsonEncode({
           'ackIds': changes
@@ -102,6 +106,11 @@ void main() {
     ).save();
     final controller = UnifiedAutoLanSyncController(fixture.store);
     await controller.start();
+    await tester.runAsync(
+      () => pushStarted.future.timeout(const Duration(seconds: 5)),
+    );
+    await controller.start();
+    releasePush.complete();
     await tester.runAsync(
       () => pushed.future.timeout(const Duration(seconds: 5)),
     );
