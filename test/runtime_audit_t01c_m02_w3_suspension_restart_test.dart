@@ -71,6 +71,7 @@ void main() {
       await support.shutdownPhase5SqliteStoreForTesting();
       await _reopenValidatedSqlite();
       final restarted = AppStore();
+      late String clearedAtIso;
       try {
         await restarted.runtime.initialize();
         expect(restarted.runtime.identity.isClient, isTrue);
@@ -84,7 +85,7 @@ void main() {
         );
         await _expectStoredAndMirrored(
           'client_suspended_by_host_updated_at_v1',
-          suspendedAt.toIso8601String(),
+          suspendedAt!.toIso8601String(),
         );
         final identitySettings =
             await _readKey('settings', 'app_identity_v1');
@@ -102,9 +103,10 @@ void main() {
         expect(clearedAt, isNotNull);
         await _expectStoredAndMirrored('client_suspended_by_host_v1', 'false');
         await _expectStoredAndMirrored('client_suspended_by_host_reason_v1', '');
+        clearedAtIso = clearedAt!.toIso8601String();
         await _expectStoredAndMirrored(
           'client_suspended_by_host_updated_at_v1',
-          clearedAt!.toIso8601String(),
+          clearedAtIso,
         );
       } finally {
         await restarted.runtime.prepareForShutdown();
@@ -121,6 +123,10 @@ void main() {
         expect(afterClear.runtime.suspendedByHostReason, isEmpty);
         await _expectStoredAndMirrored('client_suspended_by_host_v1', 'false');
         await _expectStoredAndMirrored('client_suspended_by_host_reason_v1', '');
+        await _expectStoredAndMirrored(
+          'client_suspended_by_host_updated_at_v1',
+          clearedAtIso,
+        );
       } finally {
         await afterClear.runtime.prepareForShutdown();
         afterClear.dispose();
