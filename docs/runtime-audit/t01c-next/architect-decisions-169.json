@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "MFG-005.sync",
+      "manager": "M02",
+      "manager_head": "bf4da126a88d5c94f429ff5893eef9b4622202e9",
+      "witness_revision": "21eb8f20fa2b7db6f8a773f0024a1cc3e35a0a52",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 611,
+      "end_line": 737,
+      "selector": "manufacturing start rejects bad quantities, denies unauthorized users, and persists valid order",
+      "reason": "The valid manufacturing start is followed by a public `exportChangesJson()` read; the test locates exactly one create envelope for the order and checks its BOM ID, quantity, and in-progress status. This certifies the serialized sync contract at the public export boundary; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-007.concurrency",
+      "manager": "M02",
+      "manager_head": "bf4da126a88d5c94f429ff5893eef9b4622202e9",
+      "witness_revision": "21eb8f20fa2b7db6f8a773f0024a1cc3e35a0a52",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 959,
+      "end_line": 1167,
+      "selector": "open order delete is idempotent and completed order is retained for audit",
+      "reason": "Two same-ID open-order deletes overlap and complete; the test verifies the resulting tombstone survives a fresh AppStore reload and exactly one durable delete event exists. A further replay leaves that single delete effect unchanged. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-007.failure_atomicity",
+      "manager": "M02",
+      "manager_head": "bf4da126a88d5c94f429ff5893eef9b4622202e9",
+      "witness_revision": "21eb8f20fa2b7db6f8a773f0024a1cc3e35a0a52",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 959,
+      "end_line": 1167,
+      "selector": "open order delete is idempotent and completed order is retained for audit",
+      "reason": "A temporary SQLite trigger aborts the tombstone write. The test then independently confirms the durable row retains its original empty deletedAt, in-progress status, and quantity, while the cache remains active and the sync export contains no delete envelope. Static acceptance only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-007.sync",
+      "manager": "M02",
+      "manager_head": "bf4da126a88d5c94f429ff5893eef9b4622202e9",
+      "witness_revision": "21eb8f20fa2b7db6f8a773f0024a1cc3e35a0a52",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "line": 959,
+      "end_line": 1167,
+      "selector": "open order delete is idempotent and completed order is retained for audit",
+      "reason": "For a separate successful deletion, the test finds exactly one public export delete envelope, checks its order ID and exact deletedAt value against the in-memory tombstone, and independently reads the same deletedAt from SQLite. Static acceptance only; execution remains NOT_RUN."
+    }
+  ]
+}

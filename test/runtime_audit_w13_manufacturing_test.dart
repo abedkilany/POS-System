@@ -761,6 +761,19 @@ void main() {
         .singleWhere((item) => item.id == order.id);
     expect(reloadedOrder.status, 'in_progress');
     expect(reloadedOrder.quantity, 4);
+    final startExport = jsonDecode(store.sync.exportChangesJson()) as Map;
+    final startEvents = (startExport['changes'] as List)
+        .whereType<Map>()
+        .where((change) =>
+            change['entityType'] == 'manufacturing_order' &&
+            change['entityId'] == order.id &&
+            change['operation'] == 'create')
+        .toList();
+    expect(startEvents, hasLength(1));
+    final startPayload = startEvents.single['payload'] as Map;
+    expect(startPayload['bomId'], bom.id);
+    expect(startPayload['quantity'], 4);
+    expect(startPayload['status'], 'in_progress');
     expect(
       await _rowCount(
         'manufacturing_orders',
@@ -1101,6 +1114,13 @@ void main() {
       ),
       0,
     );
+    final missingExport = jsonDecode(store.sync.exportChangesJson()) as Map;
+    expect(
+      (missingExport['changes'] as List)
+          .whereType<Map>()
+          .where((change) => change['entityId'] == missingOrderId),
+      isEmpty,
+    );
     final open = await store.inventory.startManufacturingOrder(
       bomId: bom.id,
       quantity: 1,
@@ -1154,6 +1174,23 @@ void main() {
           .isDeleted,
       isFalse,
     );
+    final unchangedAfterFailedDelete = await db.customSelect(
+      'SELECT deleted_at, status, quantity FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(open.id)],
+    ).getSingle();
+    expect(unchangedAfterFailedDelete.data['deleted_at'], '');
+    expect(unchangedAfterFailedDelete.data['status'], 'in_progress');
+    expect(unchangedAfterFailedDelete.read<double>('quantity'), 1);
+    final afterFailedDelete = jsonDecode(store.sync.exportChangesJson()) as Map;
+    expect(
+      (afterFailedDelete['changes'] as List)
+          .whereType<Map>()
+          .where((change) =>
+              change['entityType'] == 'manufacturing_order' &&
+              change['entityId'] == open.id &&
+              change['operation'] == 'delete'),
+      isEmpty,
+    );
     await Future.wait(<Future<void>>[
       store.inventory.deleteManufacturingOrder(open.id),
       store.inventory.deleteManufacturingOrder(open.id),
@@ -1174,6 +1211,52 @@ void main() {
         <Variable<Object>>[Variable<String>(open.id)],
       ),
       1,
+    );
+    final deleteExport = jsonDecode(store.sync.exportChangesJson()) as Map;
+    final deleteEvents = (deleteExport['changes'] as List)
+        .whereType<Map>()
+        .where((change) =>
+            change['entityType'] == 'manufacturing_order' &&
+            change['entityId'] == open.id &&
+            change['operation'] == 'delete')
+        .toList();
+    expect(deleteEvents, isNotEmpty);
+    final deletePayload = deleteEvents.last['payload'] as Map;
+    expect(deletePayload['id'], open.id);
+    expect(deletePayload['deletedAt'], isNotEmpty);
+
+    final singleDeleteOrder = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+      notes: 'single-delete-sync-envelope',
+    );
+    await store.inventory.deleteManufacturingOrder(singleDeleteOrder.id);
+    final singleDeleted = store.inventory.manufacturingOrders
+        .singleWhere((item) => item.id == singleDeleteOrder.id);
+    final singleDeleteExport = jsonDecode(store.sync.exportChangesJson()) as Map;
+    final singleDeleteEvents = (singleDeleteExport['changes'] as List)
+        .whereType<Map>()
+        .where((change) =>
+            change['entityType'] == 'manufacturing_order' &&
+            change['entityId'] == singleDeleteOrder.id &&
+            change['operation'] == 'delete')
+        .toList();
+    expect(singleDeleteEvents, hasLength(1));
+    final singleDeletePayload = singleDeleteEvents.single['payload'] as Map;
+    expect(singleDeletePayload['id'], singleDeleteOrder.id);
+    expect(
+      singleDeletePayload['deletedAt'],
+      singleDeleted.deletedAt!.toIso8601String(),
+    );
+    final durableSingleTombstone = await db.customSelect(
+      'SELECT deleted_at FROM manufacturing_orders WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(singleDeleteOrder.id)],
+    ).getSingle();
+    expect(
+      durableSingleTombstone.data['deleted_at'],
+      singleDeleted.deletedAt!.toIso8601String(),
     );
 
     final another = await store.inventory.startManufacturingOrder(
