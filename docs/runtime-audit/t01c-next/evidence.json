@@ -46223,6 +46223,96 @@
       "line": 69,
       "end_line": 92,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "requirement_id": "EXP-014.normal",
+      "witness_ref": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "selector": "expense category editor rejects blank names and persists a valid rename",
+      "reason": "The ExpensesPage category manager is opened through its owner UI. The test renames the existing Utilities category to Utilities W2, observes the new rendered label, and after closing the manager independently reads the expense_categories_master_v1 settings value from SQLite to confirm the new name is present and the old name is absent.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 95,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "requirement_id": "EXP-014.invalid_boundary",
+      "witness_ref": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "selector": "expense category editor rejects blank names and persists a valid rename",
+      "reason": "Through the indexed category editor, a whitespace-only English name is submitted. The test asserts the required-field validation appears and the edit dialog remains open, so the invalid boundary does not complete the edit action.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 95,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "requirement_id": "EXP-014.physical_reads_writes",
+      "witness_ref": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "selector": "expense category editor rejects blank names and persists a valid rename",
+      "reason": "After the owner UI completes a category rename, the test performs a direct SQLite SELECT of the persisted settings row, decodes its stored catalog, and asserts that Utilities W2 is present and Utilities is absent.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 95,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "requirement_id": "ACC-009.failure_atomicity",
+      "witness_ref": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_opening_balance_atomicity_test.dart",
+      "selector": "AUD-T01C-M01-W3-ACC009-FA opening balance transaction rolls back when cash balance write fails",
+      "reason": "The test injects an ABORT on the exact cash_locations.current_balance update after the opening journal writes. Static source review confirms journal creation and balance update run inside one Drift transaction. The test checks the injected error reaches the caller, then directly reads the unchanged balance, absence of the opening journal and lines, and zero post-commit mutation notifications.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 19,
+      "end_line": 96,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "requirement_id": "CSH-005.failure_atomicity",
+      "witness_ref": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_transfer_atomicity_test.dart",
+      "selector": "AUD-T01C-M01-W3-CSH005-FA cash transfer rolls back when ledger insertion fails",
+      "reason": "The test injects an ABORT on the cash_transfer ledger insert after journal and transfer writes. Static source review confirms all transfer, journal, ledger, and cash-balance writes are in the same transaction. Assertions directly verify both original balances, no transfer/journal/ledger rows, and no mutation callback after the injected failure.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 23,
+      "end_line": 108,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "requirement_id": "CSH-006.failure_atomicity",
+      "witness_ref": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_expense_atomicity_test.dart",
+      "selector": "AUD-T01C-M01-W3-CSH006-FA cash expense rolls back when ledger insertion fails",
+      "reason": "The test injects an ABORT on the expense ledger insert inside CashOperationService._post's transaction. Static source review confirms journal, cash operation, ledger row, and balance update are within that transaction. Assertions verify the original balance, absence of operation/journal/ledger rows, and no post-commit mutation callback.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 23,
+      "end_line": 98,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78580,6 +78670,120 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 69,
         "end_line": 92,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-014.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The ExpensesPage category manager is opened through its owner UI. The test renames the existing Utilities category to Utilities W2, observes the new rendered label, and after closing the manager independently reads the expense_categories_master_v1 settings value from SQLite to confirm the new name is present and the old name is absent.",
+      "case": {
+        "manager": "M01",
+        "head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+        "requirement_id": "EXP-014.normal",
+        "witness_ref": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+        "selector": "expense category editor rejects blank names and persists a valid rename",
+        "reason": "The ExpensesPage category manager is opened through its owner UI. The test renames the existing Utilities category to Utilities W2, observes the new rendered label, and after closing the manager independently reads the expense_categories_master_v1 settings value from SQLite to confirm the new name is present and the old name is absent.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 95,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-014.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Through the indexed category editor, a whitespace-only English name is submitted. The test asserts the required-field validation appears and the edit dialog remains open, so the invalid boundary does not complete the edit action.",
+      "case": {
+        "manager": "M01",
+        "head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+        "requirement_id": "EXP-014.invalid_boundary",
+        "witness_ref": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+        "selector": "expense category editor rejects blank names and persists a valid rename",
+        "reason": "Through the indexed category editor, a whitespace-only English name is submitted. The test asserts the required-field validation appears and the edit dialog remains open, so the invalid boundary does not complete the edit action.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 95,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-014.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the owner UI completes a category rename, the test performs a direct SQLite SELECT of the persisted settings row, decodes its stored catalog, and asserts that Utilities W2 is present and Utilities is absent.",
+      "case": {
+        "manager": "M01",
+        "head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+        "requirement_id": "EXP-014.physical_reads_writes",
+        "witness_ref": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+        "selector": "expense category editor rejects blank names and persists a valid rename",
+        "reason": "After the owner UI completes a category rename, the test performs a direct SQLite SELECT of the persisted settings row, decodes its stored catalog, and asserts that Utilities W2 is present and Utilities is absent.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 95,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-009.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test injects an ABORT on the exact cash_locations.current_balance update after the opening journal writes. Static source review confirms journal creation and balance update run inside one Drift transaction. The test checks the injected error reaches the caller, then directly reads the unchanged balance, absence of the opening journal and lines, and zero post-commit mutation notifications.",
+      "case": {
+        "manager": "M01",
+        "head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+        "requirement_id": "ACC-009.failure_atomicity",
+        "witness_ref": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+        "test_path": "test/runtime_audit_t01c_m01_w3_opening_balance_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W3-ACC009-FA opening balance transaction rolls back when cash balance write fails",
+        "reason": "The test injects an ABORT on the exact cash_locations.current_balance update after the opening journal writes. Static source review confirms journal creation and balance update run inside one Drift transaction. The test checks the injected error reaches the caller, then directly reads the unchanged balance, absence of the opening journal and lines, and zero post-commit mutation notifications.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "end_line": 96,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-005.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test injects an ABORT on the cash_transfer ledger insert after journal and transfer writes. Static source review confirms all transfer, journal, ledger, and cash-balance writes are in the same transaction. Assertions directly verify both original balances, no transfer/journal/ledger rows, and no mutation callback after the injected failure.",
+      "case": {
+        "manager": "M01",
+        "head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+        "requirement_id": "CSH-005.failure_atomicity",
+        "witness_ref": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_transfer_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH005-FA cash transfer rolls back when ledger insertion fails",
+        "reason": "The test injects an ABORT on the cash_transfer ledger insert after journal and transfer writes. Static source review confirms all transfer, journal, ledger, and cash-balance writes are in the same transaction. Assertions directly verify both original balances, no transfer/journal/ledger rows, and no mutation callback after the injected failure.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 23,
+        "end_line": 108,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-006.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test injects an ABORT on the expense ledger insert inside CashOperationService._post's transaction. Static source review confirms journal, cash operation, ledger row, and balance update are within that transaction. Assertions verify the original balance, absence of operation/journal/ledger rows, and no post-commit mutation callback.",
+      "case": {
+        "manager": "M01",
+        "head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+        "requirement_id": "CSH-006.failure_atomicity",
+        "witness_ref": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_expense_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH006-FA cash expense rolls back when ledger insertion fails",
+        "reason": "The test injects an ABORT on the expense ledger insert inside CashOperationService._post's transaction. Static source review confirms journal, cash operation, ledger row, and balance update are within that transaction. Assertions verify the original balance, absence of operation/journal/ledger rows, and no post-commit mutation callback.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 23,
+        "end_line": 98,
         "execution": "NOT_RUN"
       }
     }

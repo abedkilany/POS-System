@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-014.normal",
+      "manager": "M01",
+      "manager_head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "witness_revision": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "line": 13,
+      "end_line": 95,
+      "selector": "expense category editor rejects blank names and persists a valid rename",
+      "reason": "The ExpensesPage category manager is opened through its owner UI. The test renames the existing Utilities category to Utilities W2, observes the new rendered label, and after closing the manager independently reads the expense_categories_master_v1 settings value from SQLite to confirm the new name is present and the old name is absent."
+    },
+    {
+      "requirement_id": "EXP-014.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "witness_revision": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "line": 13,
+      "end_line": 95,
+      "selector": "expense category editor rejects blank names and persists a valid rename",
+      "reason": "Through the indexed category editor, a whitespace-only English name is submitted. The test asserts the required-field validation appears and the edit dialog remains open, so the invalid boundary does not complete the edit action."
+    },
+    {
+      "requirement_id": "EXP-014.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "witness_revision": "2db98a2d8a3eed309db1a26c0834d0d6c8f9c584",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "line": 13,
+      "end_line": 95,
+      "selector": "expense category editor rejects blank names and persists a valid rename",
+      "reason": "After the owner UI completes a category rename, the test performs a direct SQLite SELECT of the persisted settings row, decodes its stored catalog, and asserts that Utilities W2 is present and Utilities is absent."
+    }
+  ]
+}

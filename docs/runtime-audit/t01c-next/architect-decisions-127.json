@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-009.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "witness_revision": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_opening_balance_atomicity_test.dart",
+      "line": 19,
+      "end_line": 96,
+      "selector": "AUD-T01C-M01-W3-ACC009-FA opening balance transaction rolls back when cash balance write fails",
+      "reason": "The test injects an ABORT on the exact cash_locations.current_balance update after the opening journal writes. Static source review confirms journal creation and balance update run inside one Drift transaction. The test checks the injected error reaches the caller, then directly reads the unchanged balance, absence of the opening journal and lines, and zero post-commit mutation notifications."
+    },
+    {
+      "requirement_id": "CSH-005.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "witness_revision": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_transfer_atomicity_test.dart",
+      "line": 23,
+      "end_line": 108,
+      "selector": "AUD-T01C-M01-W3-CSH005-FA cash transfer rolls back when ledger insertion fails",
+      "reason": "The test injects an ABORT on the cash_transfer ledger insert after journal and transfer writes. Static source review confirms all transfer, journal, ledger, and cash-balance writes are in the same transaction. Assertions directly verify both original balances, no transfer/journal/ledger rows, and no mutation callback after the injected failure."
+    },
+    {
+      "requirement_id": "CSH-006.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "witness_revision": "d13d9dbd9efad7596acc6aee7951ea7921151fdd",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_expense_atomicity_test.dart",
+      "line": 23,
+      "end_line": 98,
+      "selector": "AUD-T01C-M01-W3-CSH006-FA cash expense rolls back when ledger insertion fails",
+      "reason": "The test injects an ABORT on the expense ledger insert inside CashOperationService._post's transaction. Static source review confirms journal, cash operation, ledger row, and balance update are within that transaction. Assertions verify the original balance, absence of operation/journal/ledger rows, and no post-commit mutation callback."
+    }
+  ]
+}
