@@ -253,12 +253,6 @@
       "reason": "Injects a rejection on the store_profile_v5 settings insert, then observes the changed AppStore allowNegativeCashBalance and AccountingService.allowNegativeCashBalance policy against the unchanged durable profile preimage. The owner configures AccountingService before persistence, so this is a cross-module failure split, not successful atomicity. Keep SET-015.failure_atomicity open pending compensation or an approved failure outcome. Candidate execution remains NOT_RUN."
     },
     {
-      "requirement_id": "SEC-006.failure_atomicity",
-      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
-      "selector": "AUD-T01C-M02-W2-SEC-006-FA-01 failed user delete leaves cache ahead of SQLite",
-      "reason": "Injects failure when soft-deleting the typed app_users row. The user has already been removed from the AppStore cache and one delete SyncChange is staged in memory, counted against the target user's pending-intent preimage; SQLite retains the active row and no durable pending_sync_changes delete exists. This is a negative atomicity finding, so keep SEC-006.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
-    },
-    {
       "requirement_id": "SEC-009.failure_atomicity",
       "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-009-FA-01 failed role delete leaves cache ahead of SQLite",
@@ -497,6 +491,12 @@
       "test_path": "",
       "selector": "Source review: price-list print route exposes no replay identity or output receipt",
       "reason": "The indexed route calls a PDF service that delegates directly to static platform printing. No app-level request identity, dedupe result, injectable output adapter, or completion receipt is available to distinguish and observe a retry. No duplicate-output behavior is claimed; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-006.failure_atomicity",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-006-FA-01 failed user delete leaves cache ahead of SQLite",
+      "reason": "Injects failure when soft-deleting the typed app_users row. The user has already been removed from the AppStore cache and one delete SyncChange is staged in memory, counted against the target user's pending-intent preimage; SQLite retains the active row and no durable pending_sync_changes delete exists. This is a negative atomicity finding, so keep SEC-006.failure_atomicity open pending rollback/compensation or an approved failure contract. Candidate execution remains NOT_RUN."
     }
   ]
 }

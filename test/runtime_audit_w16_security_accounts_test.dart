@@ -633,6 +633,11 @@ void main() {
           .where((change) =>
               change.entityType == 'user' && change.entityId == user.id)
           .length;
+      final deleteEventCountBefore = await database.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+        variables: <Variable<Object>>[Variable<String>(user.id)],
+      ).getSingle();
       await database.customStatement('''
         CREATE TRIGGER w2_reject_user_soft_delete
         BEFORE UPDATE OF deleted_at ON app_users
@@ -665,6 +670,21 @@ void main() {
         final persisted = (await BusinessSqliteStore.readUsers(database))
             .singleWhere((item) => item.id == user.id);
         expect(persisted.isActive, isTrue);
+        final rawUserPostimage = await database.customSelect(
+          'SELECT COUNT(*) AS n FROM app_users '
+          'WHERE id = ? AND deleted_at IS NULL',
+          variables: <Variable<Object>>[Variable<String>(user.id)],
+        ).getSingle();
+        expect(rawUserPostimage.read<int>('n'), 1);
+        final deleteEventCountAfter = await database.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
+          variables: <Variable<Object>>[Variable<String>(user.id)],
+        ).getSingle();
+        expect(
+          deleteEventCountAfter.read<int>('n'),
+          deleteEventCountBefore.read<int>('n'),
+        );
         final durableDelete = await database.customSelect(
           "SELECT COUNT(*) AS n FROM pending_sync_changes "
           "WHERE entity_type = 'user' AND entity_id = ? AND operation = 'delete'",
