@@ -77,6 +77,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-009-RI-01 repeated role delete does not duplicate durable effects",
       "reason": "Deletes one unassigned role by stable ID, checks cached and SQLite absence plus one durable delete event, then repeats the same ID and checks the expected missing-record error creates no second delete event. Candidate execution remains NOT_RUN; the repeated-call error needs architect policy review."
+    },
+    {
+      "requirement_id": "SEC-009.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-009-RI-01 repeated role delete does not duplicate durable effects",
+      "reason": "Reads the exact durable role delete event payload after deleting the role and asserts its ID, name and permissions match the removed role. The repeated delete leaves the event count at one. Candidate execution remains NOT_RUN."
     }
   ]
 }

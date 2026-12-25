@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
@@ -30,6 +32,23 @@ Future<int> _deleteEventCount(String entityType, String entityId) async {
     ],
   ).getSingle();
   return result.read<int>('n');
+}
+
+Future<Map<String, dynamic>> _deleteEventPayload(
+  String entityType,
+  String entityId,
+) async {
+  final result = await SqliteMigrationManager.database!.customSelect(
+    'SELECT payload_json FROM sync_events '
+    'WHERE entity_type = ? AND entity_id = ? AND operation = ?',
+    variables: <Variable<Object>>[
+      Variable<String>(entityType),
+      Variable<String>(entityId),
+      Variable<String>('delete'),
+    ],
+  ).getSingle();
+  return jsonDecode(result.read<String>('payload_json'))
+      as Map<String, dynamic>;
 }
 
 void main() {
@@ -84,6 +103,10 @@ void main() {
       await store.security.deleteRole(role.id);
 
       expect(await _deleteEventCount('role', role.id), 1);
+      final payload = await _deleteEventPayload('role', role.id);
+      expect(payload['id'], role.id);
+      expect(payload['name'], role.name);
+      expect(payload['permissions'], contains(AppPermission.salesView));
       expect(store.security.roleById(role.id), isNull);
       expect(
         (await BusinessSqliteStore.readRoles(SqliteMigrationManager.database!))
