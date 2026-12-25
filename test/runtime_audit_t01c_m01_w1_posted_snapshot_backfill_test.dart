@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/customer.dart';
@@ -347,6 +348,144 @@ void main() {
         purchaseSnapshotAfterRetry.read<String>('posted_snapshot_json'),
         persistedPurchaseSnapshot,
       );
+    },
+  );
+
+  test(
+    'posted document snapshots backfill after SQLite reopen',
+    () async {
+      const customerId = 'm01-w1-snapshot-restart-customer';
+      const supplierId = 'm01-w1-snapshot-restart-supplier';
+      const productId = 'm01-w1-snapshot-restart-product';
+      await store.commerce.addOrUpdateCustomer(
+        const Customer(
+          id: customerId,
+          name: 'M01 W1 Snapshot Restart Customer',
+          phone: '',
+          address: '',
+        ),
+      );
+      await store.commerce.addOrUpdateSupplier(
+        const Supplier(
+          id: supplierId,
+          name: 'M01 W1 Snapshot Restart Supplier',
+          phone: '',
+          address: '',
+          notes: '',
+        ),
+      );
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W1-SNAPSHOT-RESTART',
+          name: 'M01 W1 Snapshot Restart Product',
+          stock: 0,
+          price: 11,
+          cost: 4,
+        ),
+      );
+      final sale = await store.commerce.createSale(
+        customerId: customerId,
+        customerName: 'M01 W1 Snapshot Restart Customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Restart Product',
+            quantity: 2,
+            unitPrice: 11,
+          ),
+        ],
+      );
+      final purchase = await store.commerce.createPurchase(
+        supplierId: supplierId,
+        supplierName: 'M01 W1 Snapshot Restart Supplier',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: productId,
+            productName: 'M01 W1 Snapshot Restart Product',
+            quantity: 3,
+            unitCost: 4,
+          ),
+        ],
+      );
+
+      final originalDatabase = SqliteMigrationManager.database!;
+      await originalDatabase.customUpdate(
+        "UPDATE sales SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      );
+      await originalDatabase.customUpdate(
+        "UPDATE purchases SET posted_snapshot_json = '' WHERE id = ?",
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      );
+      final beforeSales = await originalDatabase.customSelect(
+        'SELECT id, posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final beforePurchases = await originalDatabase.customSelect(
+        'SELECT id, posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      expect(beforeSales.read<String>('id'), sale.id);
+      expect(beforePurchases.read<String>('id'), purchase.id);
+      expect(beforeSales.read<String>('posted_snapshot_json'), isEmpty);
+      expect(beforePurchases.read<String>('posted_snapshot_json'), isEmpty);
+
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final foundation =
+          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+      expect(foundation.sqliteFoundationReady, isTrue);
+      final reopenedDatabase = SqliteMigrationManager.database!;
+      expect(identical(reopenedDatabase, originalDatabase), isFalse);
+      await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+      await LocalDatabaseService.initialize();
+      final reopened = AppStore();
+      addTearDown(() async {
+        await reopened.runtime.prepareForShutdown();
+        reopened.dispose();
+      });
+      await reopened.runtime.initialize();
+      await reopened.commerce.ensureSalesLoaded();
+      await reopened.commerce.ensurePurchasesLoaded();
+
+      final afterSales = await reopenedDatabase.customSelect(
+        'SELECT id, posted_snapshot_json FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final afterPurchases = await reopenedDatabase.customSelect(
+        'SELECT id, posted_snapshot_json FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      final saleSnapshot = jsonDecode(
+        afterSales.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      final purchaseSnapshot = jsonDecode(
+        afterPurchases.read<String>('posted_snapshot_json'),
+      ) as Map<String, dynamic>;
+      expect(afterSales.read<String>('id'), sale.id);
+      expect(saleSnapshot['documentId'], sale.id);
+      expect(saleSnapshot['documentType'], 'sale');
+      expect(saleSnapshot['legacyBackfill'], isTrue);
+      expect(saleSnapshot['totals']['grandTotal'], 22);
+      expect(afterPurchases.read<String>('id'), purchase.id);
+      expect(purchaseSnapshot['documentId'], purchase.id);
+      expect(purchaseSnapshot['documentType'], 'purchase_invoice');
+      expect(purchaseSnapshot['legacyBackfill'], isTrue);
+      expect(purchaseSnapshot['totals']['grandTotal'], 12);
+      final saleCount = await reopenedDatabase.customSelect(
+        'SELECT COUNT(*) AS row_count FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      final purchaseCount = await reopenedDatabase.customSelect(
+        'SELECT COUNT(*) AS row_count FROM purchases WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).getSingle();
+      expect(saleCount.read<int>('row_count'), 1);
+      expect(purchaseCount.read<int>('row_count'), 1);
     },
   );
 }

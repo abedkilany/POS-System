@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "71d0ead4fb54bc683094efd8ca4d8fd171feac11",
+  "scope": "M01-W1 AUX-068 persisted snapshot backfill after SQLite reopen",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-068.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_posted_snapshot_backfill_test.dart",
+        "selector": "posted document snapshots backfill after SQLite reopen",
+        "line": 355
+      },
+      "source_reference": "lib/data/app_store_startup_migrations.dart:518-575; test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_restart_test.dart:57-80",
+      "verification_logic": "The witness creates one posted sale and one received purchase, clears their snapshot columns, shuts down the active SQLite-backed store, reopens the existing validated SQLite database as a distinct database instance, and then drives ensureSalesLoaded and ensurePurchasesLoaded. Independent post-reopen SQLite reads require the same document identities, correctly typed legacy-backfill snapshots, fixture-derived totals (USD 22 and USD 12), and exactly one row per document.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; all assertions remain NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
