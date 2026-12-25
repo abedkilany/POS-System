@@ -1350,6 +1350,18 @@
         "lib/data/app_store_pricing_costing_policy.dart:486-503",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-125.md"
       ]
+    },
+    {
+      "requirement_id": "SEC-011.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the trigger abort exposes multiple cache/durable splits without proving recovery. After app_users insertion fails, in-memory identity has the recovered store/branch, in-memory profile name is changed while its durable preimage remains, and the recovered owner exists only in memory; the active session remains null. Durable identity has the recovered store ID, active_user_v1 stays empty, and sync-event/pending counts remain unchanged. The test does not retry, reopen, or reconcile the partial state. Keep PARTIAL pending an approved recovery/rollback contract and a witness that resolves identity/profile/owner/session consistency. Execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_t01c_m02_w1_owner_recovery_failure_atomicity_test.dart:13-92",
+        "lib/data/app_store_access_auth.dart:336-412",
+        "lib/core/storage/sqlite/business_sqlite_store_impl.dart:160-175",
+        "docs/runtime-audit/t01c-next/m02/w1/SEC-011-failure-atomicity-review.json"
+      ]
     }
   ],
   "candidates": [
