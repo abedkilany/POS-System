@@ -108,4 +108,72 @@ void main() {
       expect(reopenedSettings.accessToken, 'M03-access-token');
     },
   );
+
+  testWidgets(
+    'M03 Drive settings folder-write failure leaves the earlier client ID durable',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      await GoogleDriveBackupService.saveSettings(
+        const GoogleDriveBackupSettings(
+          enabled: false,
+          clientId: 'm03-drive-client-before-failure',
+          clientSecret: 'M03-secret-before-failure',
+          folderId: 'm03-folder-before-failure',
+          refreshToken: 'M03-refresh-before-failure',
+          accessToken: 'M03-access-before-failure',
+          accessTokenExpiresAt: null,
+          dailyCount: 7,
+          weeklyCount: 4,
+          monthlyCount: 6,
+        ),
+      );
+      await fixture.database.customStatement('''
+        CREATE TRIGGER m03_fail_drive_folder_setting
+        BEFORE INSERT ON local_key_values
+        WHEN NEW.key = 'google_drive_backup_folder_id_v1'
+        BEGIN
+          SELECT RAISE(ABORT, 'M03 injected Drive folder setting failure');
+        END;
+      ''');
+
+      final tr = await _openDriveSettings(tester, fixture);
+      final clientField = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.labelText ==
+                tr.text('google_oauth_client_id'),
+      );
+      final folderField = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.labelText ==
+                tr.text('drive_folder_id_optional'),
+      );
+      await tester.enterText(clientField, 'm03-drive-client-after-failure');
+      await tester.enterText(folderField, 'm03-folder-after-failure');
+      await tester.tap(
+        find.widgetWithText(OutlinedButton, tr.text('save_backup_settings')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.textContaining('M03 injected Drive folder setting failure'),
+        findsOneWidget,
+      );
+      final clientRow = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values '
+        'WHERE key = \'google_drive_backup_client_id_v1\'',
+      ).getSingle();
+      final folderRow = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values '
+        'WHERE key = \'google_drive_backup_folder_id_v1\'',
+      ).getSingle();
+      expect(clientRow.read<String>('value'), 'm03-drive-client-after-failure');
+      expect(folderRow.read<String>('value'), 'm03-folder-before-failure');
+      final loaded = await GoogleDriveBackupService.loadSettings();
+      expect(loaded.clientId, 'm03-drive-client-after-failure');
+      expect(loaded.folderId, 'm03-folder-before-failure');
+    },
+  );
 }
