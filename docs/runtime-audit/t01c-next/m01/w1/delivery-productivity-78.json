@@ -19,7 +19,7 @@
       "witness": {
         "test_path": "test/runtime_audit_t01c_m01_w1_cash_migration_permissions_test.dart",
         "selector": "Cash Phase 7 migration button is gated by maintenance permission",
-        "line": 43
+        "line": 50
       },
       "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart:429-449; 812-819",
       "verification_logic": "On the real MaintenancePage, a view-only actor cannot activate the Cash Phase 7 migration action and sees no confirmation dialog; a maintenance manager sees the action enabled. The test does not launch the migration.",
