@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/services/local_database_service.dart';
@@ -760,14 +762,23 @@ void main() {
       await store.runtime.reloadAllAfterDatabaseChange();
 
       final identity = store.runtime.identity;
+      bool isOneCompleteWriterTuple(Map<String, dynamic> values) =>
+          (values['storeId'] == 'audit-w14-store-a' &&
+              values['branchId'] == 'branch-a' &&
+              values['deviceToken'] == 'audit-w14-token-a') ||
+          (values['storeId'] == 'audit-w14-store-b' &&
+              values['branchId'] == 'branch-b' &&
+              values['deviceToken'] == 'audit-w14-token-b');
+
+      expect(isOneCompleteWriterTuple(identity.toJson()), isTrue);
+      final persistedJson = LocalDatabaseService.getString('app_identity_v1');
+      expect(persistedJson, isNotNull);
       expect(
-        (identity.storeId == 'audit-w14-store-a' &&
-                identity.branchId == 'branch-a' &&
-                identity.deviceToken == 'audit-w14-token-a') ||
-            (identity.storeId == 'audit-w14-store-b' &&
-                identity.branchId == 'branch-b' &&
-                identity.deviceToken == 'audit-w14-token-b'),
+        isOneCompleteWriterTuple(
+          jsonDecode(persistedJson!) as Map<String, dynamic>,
+        ),
         isTrue,
+        reason: 'the durable identity must match one complete concurrent writer',
       );
     },
   );
