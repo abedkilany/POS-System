@@ -302,6 +302,40 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, tr.text('done')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
+      await tester.tap(find.byTooltip(tr.text('manage_expense_types')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('add')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final typeName = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == tr.text('english_name'),
+      );
+      expect(typeName, findsOneWidget);
+      await tester.enterText(typeName, 'M01 W1 Audit Type');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('M01 W1 Audit Type'),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('done')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final typeField = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration?.labelText == tr.text('expense_type'),
+      );
+      expect(typeField, findsOneWidget);
+      await tester.tap(typeField);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('M01 W1 Audit Type'), findsOneWidget);
+      await tester.tap(find.text('M01 W1 Audit Type').last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
       final persistedCatalog = await tester.runAsync(() async {
         final row = await SqliteMigrationManager.database!.customSelect(
           "SELECT value FROM settings "
@@ -316,6 +350,19 @@ void main() {
               .where((item) => item['en'] == 'M01 W1 Audit Category')
               .toList();
       expect(matchingCatalogItems, hasLength(1));
+      final persistedTypes = await tester.runAsync(() async {
+        final row = await SqliteMigrationManager.database!.customSelect(
+          "SELECT value FROM settings "
+          "WHERE key = 'expense_types_master_v1'",
+        ).getSingle();
+        return jsonDecode(row.read<String>('value')) as Map<String, dynamic>;
+      });
+      expect(persistedTypes, isNotNull);
+      final categoryTypes = (persistedTypes!['M01 W1 Audit Category'] as List<dynamic>)
+          .whereType<Map<String, dynamic>>()
+          .where((item) => item['en'] == 'M01 W1 Audit Type')
+          .toList();
+      expect(categoryTypes, hasLength(1));
 
       final originalDatabase = SqliteMigrationManager.database!;
       await tester.pumpWidget(const SizedBox.shrink());
@@ -353,6 +400,17 @@ void main() {
       await tester.tap(reopenedCategoryField);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.text('M01 W1 Audit Category'), findsOneWidget);
+      await tester.tap(find.text('M01 W1 Audit Category').last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedTypeField = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration?.labelText == tr.text('expense_type'),
+      );
+      expect(reopenedTypeField, findsOneWidget);
+      await tester.tap(reopenedTypeField);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('M01 W1 Audit Type'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

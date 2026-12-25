@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "84d02537d6388a2482fa9a85b318797ec37c1224",
+  "scope": "One current-ledger-filtered EXP-016 normal create-type witness through the owning Expenses form",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-016.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "line": 220
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-570",
+      "verification_logic": "Within the owning expense form and selected newly created category, use Manage Expense Types to create a type, then open the expense-type dropdown and assert that the type is selectable.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

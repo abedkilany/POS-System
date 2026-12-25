@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "84d02537d6388a2482fa9a85b318797ec37c1224",
+  "scope": "One current-ledger-filtered EXP-016 independent SQLite type catalog persistence witness",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-016.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_delete_test.dart",
+        "selector": "expense form creates a category and persists the master catalog",
+        "line": 220
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:412-570",
+      "verification_logic": "After using the Expense Type manager, independently decode `expense_types_master_v1` from SQLite settings and assert the exact type is persisted under its category key with a single matching entry.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
