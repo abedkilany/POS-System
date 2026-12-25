@@ -65,6 +65,18 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_device_name_cross_module_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-009-X-01 device name reaches the durable identity sync event",
       "reason": "Checks the exact app_identity update payload written to SQLite for the same device after changing its name, including the updated deviceName field. This proves the local sync event projection only; remote delivery and ACK remain untested. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-006.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-006-RI-01 repeated user delete does not duplicate durable effects",
+      "reason": "Deletes one user by stable ID, checks cached and SQLite absence plus one durable delete event, then repeats the same ID and checks the expected missing-record error creates no second delete event. Candidate execution remains NOT_RUN; the repeated-call error needs architect policy review."
+    },
+    {
+      "requirement_id": "SEC-009.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-009-RI-01 repeated role delete does not duplicate durable effects",
+      "reason": "Deletes one unassigned role by stable ID, checks cached and SQLite absence plus one durable delete event, then repeats the same ID and checks the expected missing-record error creates no second delete event. Candidate execution remains NOT_RUN; the repeated-call error needs architect policy review."
     }
   ]
 }
