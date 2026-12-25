@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-025-delete-retry-01",
+  "worker": "M03-W2",
+  "scope": "Repeated host-device delete intent retains a single durable wipe-pending identity and token.",
+  "bundle_size": 1,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SYS-025.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "M03 replaying device delete keeps one wipe-pending identity",
+        "line": 202
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L234-L272; lib/core/sync_unified/sync_device_state.dart#L819-L832",
+      "verification_logic": "Runs the actual SettingsPage delete and confirmation, replays the same device/token intent through the same durable markWipePending operation, and asserts the wipe-pending ID set and token map each contain exactly one matching entry while the registry and ACK cursor remain stable.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

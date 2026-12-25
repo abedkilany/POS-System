@@ -198,4 +198,71 @@ void main() {
         .singleWhere((state) => state.deviceId == clientId);
     expect(peer.lastAckSequence, 31);
   });
+
+  testWidgets('M03 replaying device delete keeps one wipe-pending identity',
+      (tester) async {
+    final directory = await Directory.systemTemp.createTemp('m03-w2-delete-retry-');
+    addTearDown(() => directory.delete(recursive: true));
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(
+        file: File('${directory.path}/delete-retry.sqlite'),
+      ),
+    ))!;
+    m03UseWideView(tester);
+    const clientId = 'm03-w2-delete-retry-client';
+    const clientToken = 'm03-w2-delete-retry-token';
+    await LanSyncSettings(
+      host: '127.0.0.1',
+      port: 8787,
+      autoSyncEnabled: false,
+      hostModeEnabled: true,
+      setupComplete: true,
+      mode: LanSyncDeviceMode.host,
+      hostRegistry: const <String, HostRegistryDevice>{
+        clientId: HostRegistryDevice(
+          clientDeviceId: clientId,
+          deviceToken: clientToken,
+          deviceName: 'M03 retry fixture client',
+        ),
+      },
+    ).save();
+    await SyncDeviceStateStore.recordPeerSyncResult(
+      deviceId: clientId,
+      transport: 'lan',
+      appliedSequence: 41,
+      ackSequence: 41,
+    );
+
+    await tester.pumpWidget(
+      m03App(SettingsPage(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      )),
+    );
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+    await tester.tap(find.text(tr.text('sync')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(OutlinedButton, tr.text('delete')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('delete')));
+    await tester.pumpAndSettle();
+
+    // Replay the exact device/token intent after the UI transition. The
+    // Settings action reaches this same durable operation.
+    await SyncDeviceAccessStore.markWipePending(
+      clientId,
+      deviceToken: clientToken,
+    );
+    expect(SyncDeviceAccessStore.wipePendingDeviceIds(), {clientId});
+    expect(SyncDeviceAccessStore.wipePendingDeviceTokens(), {
+      clientId: clientToken,
+    });
+    expect(LanSyncSettings.load().hostRegistry.containsKey(clientId), isTrue);
+    final peer = SyncDeviceStateStore.loadPeerStates()
+        .singleWhere((state) => state.deviceId == clientId);
+    expect(peer.lastAckSequence, 41);
+  });
 }
