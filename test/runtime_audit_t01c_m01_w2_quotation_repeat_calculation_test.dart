@@ -80,7 +80,7 @@ void main() {
   );
 
   testWidgets(
-    'quotation product adding is disabled without quotation management permission',
+    'quotation draft add and remove actions are unavailable without management permission',
     (tester) async {
       final store = await support.readyPhase5SqliteStore();
       const id = 'm01-w2-quotation-viewer';
@@ -127,6 +127,7 @@ void main() {
         isNull,
       );
       expect(find.byType(AlertDialog), findsNothing);
+      expect(find.byIcon(Icons.remove_circle_outline), findsNothing);
     },
   );
 }
