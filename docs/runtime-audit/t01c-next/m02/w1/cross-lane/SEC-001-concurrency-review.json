@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SEC-001.concurrency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/store_bootstrap_service.dart:16-96,115-127",
+    "lib/data/app_store_identity_users.dart:333-346",
+    "lib/core/services/local_database_service_impl_03.dart:232-243",
+    "test/runtime_audit_w16_security_accounts_test.dart:82-123"
+  ],
+  "review": "The baseline witness performs one bootstrap and restart. Bootstrap reads active users and rejects only when a non-legacy active user already exists, then awaits identity persistence and password hashing before a SQLite transaction writes the users list. No process-wide or store-level bootstrap mutex/claim is visible in this path.",
+  "technical_limit": "Two callers could both observe the empty-user precondition before either inserts an admin; each then creates a timestamp-derived admin ID and writes from its captured store projection. No overlapping bootstrap test asserts both caller outcomes, in-memory owner cardinality, durable app_users rows, identity/transport, or sync state. The source sequence identifies a possible race but not its observed postimage or intended winner policy.",
+  "recommendation": "Retain MISSING / NOT_RUN pending an owner-defined concurrent-bootstrap outcome and a controlled overlap witness that checks both operations and all durable identity/admin invariants."
+}
