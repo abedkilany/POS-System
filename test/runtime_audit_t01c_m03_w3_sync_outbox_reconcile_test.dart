@@ -299,4 +299,45 @@ void main() {
       expect(durable.read<String>('queue_status'), 'pending');
     },
   );
+
+  test(
+    'M03 Client reload does not queue an already-synced local change',
+    () async {
+      final fixture = await M03Fixture.open(
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+      );
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'M03-synced-boundary-secret',
+      ).save();
+      await fixture.store.sync.updateAppIdentityLocalOnly(
+        fixture.store.runtime.identity.copyWith(activeSyncTransport: 'lan'),
+      );
+      await fixture.store.runtime.updateDeviceName('M03 already synced identity');
+      final changeId = fixture.store.sync.pendingChanges.single.id;
+      await fixture.database.customStatement(
+        'UPDATE sync_events SET is_synced = 1, synced_at = ? WHERE id = ?',
+        <Object?>['2026-04-01T12:00:00.000Z', changeId],
+      );
+      await LocalDatabaseService.setString(SyncSqliteStore.syncQueueKey, '[]');
+
+      await fixture.store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.sync.pendingChanges.single.id, changeId);
+      expect(fixture.store.sync.pendingChanges.single.isSynced, isTrue);
+      expect(fixture.store.sync.pendingQueue, isEmpty);
+      final durableQueue = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(changeId)],
+      ).getSingle();
+      expect(durableQueue.read<int>('row_count'), 0);
+    },
+  );
 }
