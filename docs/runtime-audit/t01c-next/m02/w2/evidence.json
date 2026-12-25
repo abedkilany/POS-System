@@ -415,12 +415,6 @@
       "reason": "The candidate injects failure at the settings INSERT during a valid same-role updateIdentityDuringSetup call, then observes the in-memory deviceName changed while independently queried settings and local_key_values app_identity_v1 rows remain at their captured preimage. The operation exits before SyncDeviceStateStore.setActiveTransport; this records a cache/durable split, not successful failure atomicity. Remains PARTIAL / NOT_RUN pending independent review and an owner-approved failure outcome."
     },
     {
-      "requirement_id": "SET-011.normal",
-      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
-      "selector": "AUD-T01C-W15-012 tapping Dark through SettingsPage callback updates rendered theme state and loadThemeMode()",
-      "reason": "After the SettingsPage Dark control callback, the candidate checks updated rendered ThemeMode and runtime.loadThemeMode(), and now independently queries settings.value for theme_mode_v1 and asserts dark. This adds a direct physical persistence observation to the normal UI path; remains PARTIAL / NOT_RUN pending independent review."
-    },
-    {
       "requirement_id": "PRD-020.cross_module",
       "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_purchase_consumer_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-020-X-01 saved supplier price becomes purchase workstation suggested cost",
