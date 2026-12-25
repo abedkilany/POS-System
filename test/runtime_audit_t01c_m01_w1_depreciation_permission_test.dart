@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -83,7 +84,7 @@ void main() {
   );
 
   test(
-    'ACC-018 sync delta omits the persisted fixed asset depreciation rows',
+    'ACC-018.sync remote apply restores journal but omits depreciation rows',
     () async {
       await store.sync.ensureLoaded();
       await LocalDatabaseService.setString(
@@ -91,14 +92,21 @@ void main() {
         DateTime.utc(2000).toIso8601String(),
       );
 
+      final asset = (await AccountingService.listFixedAssets()).singleWhere(
+        (asset) => asset.name == 'M01 W1 restricted depreciation asset',
+      );
       final posted = await AccountingService.runDepreciationForAsset(
-        assetId: (await AccountingService.listFixedAssets())
-            .singleWhere(
-                (asset) => asset.name == 'M01 W1 restricted depreciation asset')
-            .id,
+        assetId: asset.id,
         throughDate: DateTime.utc(2026, 6, 30),
       );
       expect(posted, greaterThan(0));
+
+      final database = SqliteMigrationManager.database!;
+      final senderRows = await database.customSelect(
+        'SELECT id, amount, journal_entry_id FROM fixed_asset_depreciation WHERE asset_id = ?',
+        variables: <Variable<Object>>[Variable<String>(asset.id)],
+      ).get();
+      expect(senderRows, hasLength(posted));
 
       await store.sync.recordPhase8AccountingMutationForSync();
       final delta = store.sync.changes
@@ -112,6 +120,55 @@ void main() {
       expect(collections.containsKey('fixedAssets'), isFalse);
       expect(collections.containsKey('fixedAssetDepreciation'), isFalse);
       expect(collections['journalEntries'], isNotEmpty);
+
+      // Model a receiving side without the sender's depreciation row or
+      // journal, then drive the captured event through the real apply route.
+      await database.customStatement(
+        'DELETE FROM fixed_asset_depreciation WHERE asset_id = ?',
+        <Object?>[asset.id],
+      );
+      for (final row in senderRows) {
+        final journalEntryId = row.read<String>('journal_entry_id');
+        await database.customStatement(
+          'DELETE FROM journal_lines WHERE entry_id = ?',
+          <Object?>[journalEntryId],
+        );
+        await database.customStatement(
+          'DELETE FROM journal_entries WHERE id = ?',
+          <Object?>[journalEntryId],
+        );
+      }
+      await store.sync.applyRemoteChanges([delta]);
+      final receivedDepreciationRows = await database.customSelect(
+        'SELECT id FROM fixed_asset_depreciation WHERE asset_id = ?',
+        variables: <Variable<Object>>[Variable<String>(asset.id)],
+      ).get();
+      final receivedJournalRows = await database.customSelect(
+        '''
+        SELECT je.reference_id, COUNT(jl.id) AS line_count,
+               COALESCE(SUM(jl.debit), 0) AS debit,
+               COALESCE(SUM(jl.credit), 0) AS credit
+        FROM journal_entries je
+        INNER JOIN journal_lines jl ON jl.entry_id = je.id
+        WHERE je.reference_type = 'fixed_asset_depreciation'
+        GROUP BY je.id
+        ''',
+      ).get();
+      expect(receivedDepreciationRows, isEmpty);
+      expect(
+        receivedJournalRows.map((row) => (
+          row.read<String>('reference_id'),
+          row.read<int>('line_count'),
+          row.read<double>('debit'),
+          row.read<double>('credit'),
+        )),
+        unorderedEquals(senderRows.map((row) => (
+          row.read<String>('id'),
+          2,
+          (row.data['amount'] as num).toDouble(),
+          (row.data['amount'] as num).toDouble(),
+        ))),
+      );
     },
   );
 }

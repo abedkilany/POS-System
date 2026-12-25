@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "5ba83da6",
+  "scope": "ACC-018 fixed asset depreciation receiving-side sync gap",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "open_gap_characterizations": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-018.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_depreciation_permission_test.dart",
+        "selector": "ACC-018.sync remote apply restores journal but omits depreciation rows"
+      },
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "verification_logic": "Run depreciation through the indexed service route and capture the actual accounting delta. Model a receiving database missing the sender's depreciation and journal rows, apply the delta through store.sync.applyRemoteChanges, then independently query both durable tables. The journal entry and balanced lines are restored, while the fixed_asset_depreciation business rows remain absent because the payload and receiver collection map omit them.",
+      "blocker": "The current accounting delta and remote apply route have no fixed asset or fixed asset depreciation collection. This characterizes missing receiving state and cannot establish cross-device depreciation sync; application changes are needed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
