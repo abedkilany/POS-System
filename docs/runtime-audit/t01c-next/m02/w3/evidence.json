@@ -1579,6 +1579,18 @@
         "test/runtime_audit_product_catalog_test.dart:458-512",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-135.md"
       ]
+    },
+    {
+      "requirement_id": "PRD-020.normal",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the candidate creates the supplier price through the public commerce owner and independently reads its typed SQLite product ID, supplier ID, cost, and version. It also reads the corresponding durable create event and checks operation plus exact price/product/supplier/cost payload. The same case then updates the row and checks normalized fields/history through the in-memory owner; this is useful normal-path evidence. It does not prove remote receiver delivery or downstream accounting effects, so retain PARTIAL / NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_supplier_insights.dart:212-331",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-397",
+        "test/runtime_audit_product_catalog_test.dart:352-427",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-136.md"
+      ]
     }
   ],
   "candidates": [
