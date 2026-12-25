@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.normal",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_security_barcode_test.dart:378-392",
+    "lib/features/security/login_gate_page_methods_01.dart:67-93",
+    "lib/features/security/login_gate_page.dart:215-238"
+  ],
+  "review": "The existing security-barcode test is source-text inspection only: it checks for the client guard, activeEngine.syncNow call, resumed predicate and localized messages. The product action is a LoginGate button that invokes that method and displays a result-dependent snackbar.",
+  "technical_blocker": "No behavioral witness pumps the suspended-client UI, invokes Check resume status, controls a sync result, and observes the resumed or still-suspended outcome. Source strings do not establish that the owner route reaches the expected UI or session state for a normal successful resume.",
+  "next_evidence_needed": "Keep MISSING/NOT_RUN until a deterministic client/engine fixture drives a successful host-resumed result through the LoginGate button and asserts the resulting suspension state and visible outcome."
+}
