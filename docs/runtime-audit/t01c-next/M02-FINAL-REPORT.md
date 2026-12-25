@@ -61,3 +61,6 @@ W1 independently reviewed the W2 `INV-022.normal` transfer-history witness and k
 ## M02 continuation — 2026-12-25 17:33 UTC
 
 W1 independently reviewed the W2 `INV-005.cross_module` candidate and kept it PARTIAL/NOT_RUN: persisted original/reversal/replacement journal rows and balanced amounts are observed, but no broader sync or untested consumer behavior is claimed. W1 also strengthened the `BAR-003.failure_atomicity` witness with in-memory and durable sync-event comparisons after a second-row abort; it remains MISSING/NOT_RUN because the candidate observes a split state. Architect integration includes the witness and review only. Ledger totals remain 2,222 accepted / 1,206 open repository-wide and 427 accepted / 217 open within M02.
+
+
+W1 reviewed `SEC-011.retry_idempotency`: the candidate keeps one local owner ID but rehashes credential state and updates timestamps, and it cannot establish remote replay semantics. The row remains MISSING/NOT_RUN. The review is recorded at `m02/w1/SEC-011-retry-idempotency-review.json`; no acceptance was recorded.

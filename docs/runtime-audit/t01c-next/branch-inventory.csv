@@ -116,3 +116,5 @@ audit/t01c/next/m02-w2,1acdcb46a74997abe592187157fa59afe737eb3f,current-next,M02
 audit/t01c/next/m02-w3,bb9aa89b4ef426967c623412df370776180302ae,current-next,M02-W3 continuation worker,remote verified; AUX-064 mismatch boundary candidate; review pending
 
 audit/t01c/next/m02/w1,1c8ab9edf7ba14cf9c86d27d0fe56bc7d5b0ec09,current-next,M02-W1 continuation worker,remote verified; INV-005 cross-review and BAR-003 failure witness; follow-up assigned
+
+audit/t01c/next/m02/w1,8edc0d7e8d39ce5eade44eaf221ed7c2983b7919,current-next,M02-W1 continuation worker,remote verified; SEC-011 replay semantics remain missing; follow-up assigned
