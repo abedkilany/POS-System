@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "69b3902e",
+  "scope": "AUX-029 recovery concurrency completion barrier",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_accounting_sync_recovery_concurrency_test.dart",
+        "selector": "AUX-029.concurrency overlapping startup recovery captures one accounting delta"
+      },
+      "proposed_status": "REVIEW_CANDIDATE",
+      "verification_logic": "Four owner-route recovery calls overlap after one accounting mutation. A test-only SQLite trigger records every durable cursor update. The test waits until the awaited capture and its unawaited follow-up have both persisted cursor updates, then verifies one in-memory and serialized accounting delta, exact seeded account identity, one pending queue row linked to the delta, and a durable cursor.",
+      "blocker": "The trigger-backed persisted-state barrier removes the earlier zero-duration-yield ambiguity without changing application code. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

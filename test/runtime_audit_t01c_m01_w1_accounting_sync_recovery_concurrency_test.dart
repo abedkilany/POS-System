@@ -29,6 +29,32 @@ void main() {
         'phase8_accounting_sync_cursor_v1',
         DateTime.utc(2000).toIso8601String(),
       );
+      final database = SqliteMigrationManager.database!;
+      await database.customStatement('''
+        CREATE TABLE m01_w1_recovery_cursor_observations (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          cursor_value TEXT NOT NULL
+        )
+        ''');
+      await database.customStatement('''
+        CREATE TRIGGER m01_w1_observe_recovery_cursor_inserts
+        AFTER INSERT ON settings
+        WHEN NEW.key = 'phase8_accounting_sync_cursor_v1'
+        BEGIN
+          INSERT INTO m01_w1_recovery_cursor_observations(cursor_value)
+          VALUES (NEW.value);
+        END
+        ''');
+      await database.customStatement('''
+        CREATE TRIGGER m01_w1_observe_recovery_cursor_updates
+        AFTER UPDATE ON settings
+        WHEN OLD.key = 'phase8_accounting_sync_cursor_v1'
+          AND NEW.key = 'phase8_accounting_sync_cursor_v1'
+        BEGIN
+          INSERT INTO m01_w1_recovery_cursor_observations(cursor_value)
+          VALUES (NEW.value);
+        END
+        ''');
 
       await Future.wait<void>(<Future<void>>[
         store.sync.recoverPhase8AccountingSyncAfterStartup(),
@@ -36,7 +62,21 @@ void main() {
         store.sync.recoverPhase8AccountingSyncAfterStartup(),
         store.sync.recoverPhase8AccountingSyncAfterStartup(),
       ]);
-      await Future<void>.delayed(Duration.zero);
+      Future<int> cursorUpdateCount() async {
+        final row = await database.customSelect(
+          'SELECT COUNT(*) AS n FROM m01_w1_recovery_cursor_observations',
+        ).getSingle();
+        return row.read<int>('n');
+      }
+
+      var cursorUpdates = await cursorUpdateCount();
+      for (var attempt = 0; cursorUpdates < 2 && attempt < 250; attempt++) {
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+        cursorUpdates = await cursorUpdateCount();
+      }
+      // The first update belongs to the awaited capture. A second persisted
+      // update is the follow-up capture launched with unawaited from finally.
+      expect(cursorUpdates, greaterThanOrEqualTo(2));
 
       final deltas = store.sync.changes
           .where((change) => change.entityType == 'cash_accounting_delta')
