@@ -1,0 +1,16 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W2",
+  "candidate_head": "be173a019bb8571c2d05cc737a59c579f5f9c64e",
+  "requirement": "INV-025.physical_reads_writes",
+  "candidate_status": "PARTIAL_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "test/runtime_audit_w12_printing_test.dart:102-132",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:20-32",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:74-104",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:107-133"
+  ],
+  "review": "The test directly queries warehouse_inventory by store, warehouse and product and asserts the durable quantity is three. It uses that observed quantity as the populated WarehouseInventoryPdfRow input, builds PDF bytes, checks their PDF signature, and checks inventory movement count did not change. This supports the durable-read-to-generated-artifact path. The candidate invokes buildWarehouseInventoryPdf directly; it does not exercise the owning UI print action or PrintService.printPdf dispatch to Printing.layoutPdf/directPrint or an OS/printer.",
+  "scope_limit": "Accept only the direct SQLite input and in-memory PDF generation scope. External platform dispatch/output remains unobserved; keep PARTIAL/NOT_RUN pending that boundary and execution."
+}
