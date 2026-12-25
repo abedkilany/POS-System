@@ -1051,6 +1051,18 @@
         "lib/features/inventory/warehouse_transfer_page.dart:21-30",
         "test/runtime_audit_w12_traceability_test.dart:485-622"
       ]
+    },
+    {
+      "requirement_id": "SEC-001.normal",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate clears the user list, performs successful initial admin setup, and checks the created owner username, host device role, durable user ID, and hashed password. It shuts down SQLite and AppStore, reopens the validated database in a fresh AppStore, and verifies the identity, owner ID/name, and successful authentication with the configured password. This covers the successful bootstrap path and durable result; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/core/services/store_bootstrap_service.dart:16-96",
+        "test/runtime_audit_w16_security_accounts_test.dart:82-123"
+      ]
     }
   ]
 }
