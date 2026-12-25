@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "0931fe15",
+  "scope": "CSH-012 concurrent receipt print layouts from a customer ledger",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH012-CONCURRENCY",
+        "line": 115
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart#L115",
+      "verification_logic": "Hold two receipt PDF layouts behind a barrier, dispatch both from the selected customer ledger transaction, then assert both outputs complete while SQLite still contains one receipt voucher for 7.50.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
