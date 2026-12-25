@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
@@ -26,8 +27,9 @@ Future<Map<String, Object?>> _syncStateRows(M03Fixture fixture) async {
   };
 }
 
-Future<M03Fixture> _pendingIdentityFixture() async {
+Future<M03Fixture> _pendingIdentityFixture({File? file}) async {
   final fixture = await M03Fixture.open(
+    file: file,
     role: DeviceRole.client,
     syncMode: SyncMode.lanOnly,
   );
@@ -205,6 +207,47 @@ void main() {
       ).getSingle();
       expect(durableChanges.read<int>('row_count'), 1);
       expect(durableQueue.read<int>('row_count'), 0);
+    },
+  );
+
+  test(
+    'M03 cleared pending identity change does not return after SQLite reopen',
+    () async {
+      final root = Directory.systemTemp.createTempSync('m03-clear-sync-restart-');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final databaseFile = File('${root.path}/store.sqlite');
+      var fixture = await _pendingIdentityFixture(file: databaseFile);
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      final changeId = fixture.store.sync.pendingChanges.single.id;
+
+      final removed =
+          await fixture.store.sync.clearLocalOnlyPendingSyncChanges();
+      expect(removed, 1);
+      expect(fixture.store.sync.pendingChanges, isEmpty);
+      await fixture.close();
+
+      fixture = await M03Fixture.open(
+        file: databaseFile,
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+      );
+      expect(fixture.store.sync.pendingChanges, isEmpty);
+      expect(fixture.store.sync.pendingQueue, isEmpty);
+      final eventRows = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM sync_events "
+        "WHERE entity_type = 'app_identity'",
+      ).getSingle();
+      final pendingRows = await fixture.database.customSelect(
+        "SELECT COUNT(*) AS row_count FROM pending_sync_changes "
+        "WHERE entity_type = 'app_identity'",
+      ).getSingle();
+      final queueRows = await fixture.database.customSelect(
+        'SELECT COUNT(*) AS row_count FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(changeId)],
+      ).getSingle();
+      expect(eventRows.read<int>('row_count'), 0);
+      expect(pendingRows.read<int>('row_count'), 0);
+      expect(queueRows.read<int>('row_count'), 0);
     },
   );
 }
