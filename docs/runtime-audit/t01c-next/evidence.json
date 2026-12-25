@@ -48218,6 +48218,81 @@
       "line": 13,
       "end_line": 80,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+      "requirement_id": "AUX-023.normal",
+      "witness_ref": "888c96c620f86e705bd3071b58e3e02f8ce2f1ee",
+      "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+      "selector": "AUX-023 subscriber password reset returns the requested reset code",
+      "reason": "The AccountAuthService witness injects a successful reset response and verifies the normalized admin Bearer token, exact POST route, accountId/reason body, and returned reset code. It certifies the service request/response contract for a successful subscriber reset; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 112,
+      "end_line": 163,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+      "requirement_id": "AUX-023.invalid_boundary",
+      "witness_ref": "9ce9ecfe941c794a611893348fb9f492ef927e70",
+      "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+      "selector": "AUX-023 empty subscriber account ID returns server validation error",
+      "reason": "The service witness submits an empty subscriber account ID to an injected endpoint response, verifies the exact forwarded empty field and the decoded accountId validation message, and confirms the operation is not reported successful. It certifies the malformed account boundary and service decoding; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 64,
+      "end_line": 110,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+      "requirement_id": "AUX-023.concurrency",
+      "witness_ref": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+      "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+      "selector": "AUX-023 concurrent password reset requests remain separate operations",
+      "reason": "Two Future.wait calls to AccountAuthService use the same subscriber and admin token. The mocked transport receives two POST requests and returns distinct reset codes, and both results are independently successful. This certifies the scoped two-call service behavior without a backend concurrency claim; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 9,
+      "end_line": 62,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+      "requirement_id": "AUX-023.cross_module",
+      "witness_ref": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+      "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_reset_ui_cross_module_test.dart",
+      "selector": "AUX-023 reset code flows from admin action to operator dialog",
+      "reason": "The AdminSubscribersPage witness selects a real subscriber row, submits the reset reason through the UI, captures the service POST, and verifies the returned mock reset code appears in the operator dialog. It certifies the subscriber-to-reset-service-to-operator-display route; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 101,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "16071fa14fe818fbff31d60a6f0de652cddd62fe",
+      "requirement_id": "SYS-005.concurrency",
+      "witness_ref": "c5e4401c28e8f72c373127ddc0fa824e427ed010",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_concurrency_test.dart",
+      "selector": "overlapping denied Direct recovery claims leave local identity unchanged",
+      "reason": "The witness gates two Direct recovery claim HTTP requests until both are concurrently in flight, returns explicit 403 denials, and verifies both calls fail while the in-memory and persisted identity snapshots remain unchanged. It certifies the overlapping denied-claim boundary without claiming successful concurrent recovery behavior; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 64,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -82914,6 +82989,101 @@
         "end_line": 80,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-023.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The AccountAuthService witness injects a successful reset response and verifies the normalized admin Bearer token, exact POST route, accountId/reason body, and returned reset code. It certifies the service request/response contract for a successful subscriber reset; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+        "requirement_id": "AUX-023.normal",
+        "witness_ref": "888c96c620f86e705bd3071b58e3e02f8ce2f1ee",
+        "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+        "selector": "AUX-023 subscriber password reset returns the requested reset code",
+        "reason": "The AccountAuthService witness injects a successful reset response and verifies the normalized admin Bearer token, exact POST route, accountId/reason body, and returned reset code. It certifies the service request/response contract for a successful subscriber reset; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 112,
+        "end_line": 163,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-023.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The service witness submits an empty subscriber account ID to an injected endpoint response, verifies the exact forwarded empty field and the decoded accountId validation message, and confirms the operation is not reported successful. It certifies the malformed account boundary and service decoding; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+        "requirement_id": "AUX-023.invalid_boundary",
+        "witness_ref": "9ce9ecfe941c794a611893348fb9f492ef927e70",
+        "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+        "selector": "AUX-023 empty subscriber account ID returns server validation error",
+        "reason": "The service witness submits an empty subscriber account ID to an injected endpoint response, verifies the exact forwarded empty field and the decoded accountId validation message, and confirms the operation is not reported successful. It certifies the malformed account boundary and service decoding; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 64,
+        "end_line": 110,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-023.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two Future.wait calls to AccountAuthService use the same subscriber and admin token. The mocked transport receives two POST requests and returns distinct reset codes, and both results are independently successful. This certifies the scoped two-call service behavior without a backend concurrency claim; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+        "requirement_id": "AUX-023.concurrency",
+        "witness_ref": "613be2ae2bcb5719e7ad254e97b02ff284ac9aa4",
+        "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+        "selector": "AUX-023 concurrent password reset requests remain separate operations",
+        "reason": "Two Future.wait calls to AccountAuthService use the same subscriber and admin token. The mocked transport receives two POST requests and returns distinct reset codes, and both results are independently successful. This certifies the scoped two-call service behavior without a backend concurrency claim; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "end_line": 62,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-023.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The AdminSubscribersPage witness selects a real subscriber row, submits the reset reason through the UI, captures the service POST, and verifies the returned mock reset code appears in the operator dialog. It certifies the subscriber-to-reset-service-to-operator-display route; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+        "requirement_id": "AUX-023.cross_module",
+        "witness_ref": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+        "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_reset_ui_cross_module_test.dart",
+        "selector": "AUX-023 reset code flows from admin action to operator dialog",
+        "reason": "The AdminSubscribersPage witness selects a real subscriber row, submits the reset reason through the UI, captures the service POST, and verifies the returned mock reset code appears in the operator dialog. It certifies the subscriber-to-reset-service-to-operator-display route; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 101,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-005.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness gates two Direct recovery claim HTTP requests until both are concurrently in flight, returns explicit 403 denials, and verifies both calls fail while the in-memory and persisted identity snapshots remain unchanged. It certifies the overlapping denied-claim boundary without claiming successful concurrent recovery behavior; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "16071fa14fe818fbff31d60a6f0de652cddd62fe",
+        "requirement_id": "SYS-005.concurrency",
+        "witness_ref": "c5e4401c28e8f72c373127ddc0fa824e427ed010",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_concurrency_test.dart",
+        "selector": "overlapping denied Direct recovery claims leave local identity unchanged",
+        "reason": "The witness gates two Direct recovery claim HTTP requests until both are concurrently in flight, returns explicit 403 denials, and verifies both calls fail while the in-memory and persisted identity snapshots remain unchanged. It certifies the overlapping denied-claim boundary without claiming successful concurrent recovery behavior; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 64,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -86209,6 +86379,42 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "f2a571e4457d3f9cd7d936b54c27c69337b8a1de263bae7bace9ed3559bf9b7b"
+      }
+    },
+    {
+      "requirement_id": "SYS-005.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "DENIED_REPLAY_ONLY_SUCCESS_UNPROVEN",
+      "reason": "The unrun witness replays the exact expired recovery claim twice, observes identical POST target/body and two 409 results, and verifies local runtime and SQLite identity stay unchanged. It only covers a claim rejected before mutation; successful recovery replay and relay effects remain untested. Keep PARTIAL and open for a successful-claim replay contract; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c5e4401c28e8f72c373127ddc0fa824e427ed010",
+        "requirement_id": "SYS-005.retry_idempotency",
+        "witness_ref": "c5e4401c28e8f72c373127ddc0fa824e427ed010",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_retry_test.dart",
+        "line": 14,
+        "selector": "replaying a denied Direct recovery claim has no local side effects",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "16e7b9518e8a9fa8d816dd2d278f61a63a2b357e23baa998898b2ac5c6247f7a"
+      }
+    },
+    {
+      "requirement_id": "AUX-023.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_DUPLICATE_RESET_SIDE_EFFECT_OPEN",
+      "reason": "The unrun witness submits the identical password-reset request twice, observes two POSTs with no idempotency key, and receives distinct reset codes. This is evidence that a replay may create a second recovery operation, not proof of idempotent server behavior. Keep PARTIAL and open pending a stable replay identity or a backend deduplication contract; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "83755bdf033c3487f262f38d96338c3563d3a0c7",
+        "requirement_id": "AUX-023.retry_idempotency",
+        "witness_ref": "e59199a15e819720f1f6d18532a3c05e546bb4e6",
+        "test_path": "test/runtime_audit_t01c_m03_w2_admin_password_reset_auth_boundary_test.dart",
+        "line": 203,
+        "selector": "M03 replayed subscriber password reset sends two requests without replay identity",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "65d3129cea4879305872877e162451c6fb895cc348b332f9f2db59058a70552c"
       }
     }
   ]

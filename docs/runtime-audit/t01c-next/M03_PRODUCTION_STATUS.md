@@ -109,3 +109,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Status decision `architect-status-decisions-009.json` records SYS-005 recovery identity write failure and SYS-028 local backup metadata failure. SYS-005 changes MISSING to PARTIAL; SYS-028 remains PARTIAL. The former leaves memory updated while SQLite retains the old identity after an injected write abort; the latter leaves a valid ZIP artifact with failed completion metadata.
 - Current ledger: 2,200 accepted and 1,228 open globally. M03 has 296 accepted and 340 open; all tests remain `NOT_RUN`.
 - Workers have new candidate batches: W1 SYS-005 failure split; W2 AUX-023 UI reset flow; W3 SYS-028 backup artifact split. Continue independent review and keep authorization/failure gaps open where the witness demonstrates an actual defect.
+
+## Active production checkpoint 8
+
+- Decisions `architect-decisions-191.json` and `architect-decisions-192.json` add four AUX-023 service/UI witnesses and one SYS-005 overlapping denied-claim witness.
+- Status decision `architect-status-decisions-011.json` keeps both SYS-005.retry_idempotency and AUX-023.retry_idempotency PARTIAL. The recovery replay only repeats a rejected 409 claim and cannot establish successful-claim replay; repeated password reset requests produce two reset codes and carry no replay identity.
+- Current ledger: 2,205 accepted, 676 partial, 502 missing, 45 blocked globally. M03 has 301 accepted and 335 open (255 missing, 68 partial, 12 blocked). All tests remain `NOT_RUN`.
+- Latest fetched heads: W1 `c5e4401c28e8f72c373127ddc0fa824e427ed010`; W2 `83755bdf033c3487f262f38d96338c3563d3a0c7`; W3 `f30e469dd7fc8b75b0e12699db4ce3efbcc74d38`. W3 has additional duplicate-artifact replay and host-transfer replay candidates; W2 has a reset failure branch; W1 has remaining recovery paths with a relay WebSocket seam blocker.
+- No prohibited command was run. Continue review and production until remaining candidates are exhausted or receive concrete source-specific blocker entries.

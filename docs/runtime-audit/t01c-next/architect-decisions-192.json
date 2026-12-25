@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-005.concurrency",
+      "manager": "M03",
+      "manager_head": "16071fa14fe818fbff31d60a6f0de652cddd62fe",
+      "witness_revision": "c5e4401c28e8f72c373127ddc0fa824e427ed010",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_concurrency_test.dart",
+      "line": 14,
+      "end_line": 64,
+      "selector": "overlapping denied Direct recovery claims leave local identity unchanged",
+      "reason": "The witness gates two Direct recovery claim HTTP requests until both are concurrently in flight, returns explicit 403 denials, and verifies both calls fail while the in-memory and persisted identity snapshots remain unchanged. It certifies the overlapping denied-claim boundary without claiming successful concurrent recovery behavior; execution remains NOT_RUN."
+    }
+  ]
+}
