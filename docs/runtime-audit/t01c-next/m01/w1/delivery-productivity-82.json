@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "a26e41ea740109e17bfeb06eca440cc72e72df0f",
+  "scope": "Current-ledger-filtered CUS-004 zero-amount boundary and durable no-effect check",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-004.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_unallocated_receipt_boundary_test.dart",
+        "selector": "zero customer account receipt is rejected without durable effects",
+        "line": 37
+      },
+      "source_reference": "lib/data/app_store_warehouse_cash_settlement.dart:68-89; lib/core/services/payment_voucher_service_methods_01.dart:18-45",
+      "verification_logic": "As an actor with the customer-payment grant, the test invokes the customer account settlement route with a zero amount in account mode and requires the declared argument failure. Independent SQLite counts then require no receipt voucher for the stable idempotency key and no customer account transaction.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
