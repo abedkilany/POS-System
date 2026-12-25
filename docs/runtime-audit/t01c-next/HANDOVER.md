@@ -588,3 +588,10 @@ Counts remain M02 436 accepted / 208 open and repository 2,231 accepted / 1,197 
 W2 mapped `SET-014.failure_atomicity`: the existing rejected profile save changes the cached negative-stock setting while durable profile JSON stays unchanged; sync postimage is not independently read, so it remains MISSING/NOT_RUN. W1 strengthened `INV-012.concurrency` with direct SQLite checks for both concurrent session rows, exact notes and open status; it remains PARTIAL/NOT_RUN and makes no UI serialization claim.
 
 Counts remain M02 436 accepted / 208 open; repository 2,231 accepted / 1,197 open. Local worker heads: W1 `85af207aabdfffea526c427b0736f638cd6d741a`, W2 `109314521e88222538f687c4c92b3d80d0f2a469`, W3 `d944c6802977501620b7ff19cf3664c2db1fbcec`. Architect local HEAD is `ba5967d`; last confirmed published architect HEAD remains `f0bc9eb`. GitHub credential failure persists, so no push was attempted.
+
+
+## M02 continuation — 2026-12-25 18:54 UTC
+
+W2 documented `SEC-006.failure_atomicity`: deleting a user can leave the cached row absent while the durable row remains active; the candidate does not inspect the in-memory staged sync intent or earlier profile writes, so it stays MISSING/NOT_RUN. W1 strengthened `INV-012.retry_idempotency` by reading the surviving durable open session and confirming the rejected second request leaves no row; it remains PARTIAL/NOT_RUN because the second call errors rather than returning the original result and has no request identity.
+
+Counts remain M02 436 accepted / 208 open, repository 2,231 accepted / 1,197 open. Local worker heads: W1 `7f7111963e59b7e86221620e23bff8ff865eba4c`, W2 `d42b445d868eb5d193c2a53593f24fbc919316e6`, W3 `d944c6802977501620b7ff19cf3664c2db1fbcec`; architect local HEAD `b3571e4`. GitHub auth remains invalid; these local progress commits are not published.
