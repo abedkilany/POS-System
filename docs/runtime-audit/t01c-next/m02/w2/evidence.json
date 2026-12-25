@@ -211,6 +211,12 @@
       "reason": "Creates and removes a product currency override, exports the local unified store snapshot, then checks the exact serialized override ID, productPriceId, normalized currency, amount, and inactive flag in productPriceOverrides. This proves local snapshot serialization only; it does not claim remote delivery or acknowledgement. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "PRD-017.concurrency",
+      "test_path": "test/runtime_audit_pricing_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-017 concurrent same-currency override updates stay coherent",
+      "reason": "Overlaps two normalized same-product/same-currency override writes with different amounts, then independently reads cache and SQLite. It asserts one surviving LBP row, stable exact override identity, active state, and agreement on one of the two submitted amounts. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "AUX-008.permissions",
       "test_path": "test/runtime_audit_t01c_m02_w2_store_account_access_test.dart",
       "selector": "AUD-T01C-M02-W2-AUX-008 account dashboard requires persisted owner account session",

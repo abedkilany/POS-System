@@ -136,4 +136,50 @@ void main() {
       expect(serializedOverride['isActive'], isFalse);
     },
   );
+
+  test(
+    'AUD-T01C-M02-W2-PRD-017 concurrent same-currency override updates stay coherent',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(support.phase5Product(
+        id: 'm02-w2-override-concurrency-product',
+        code: 'M02-W2-OVERRIDE-CONCURRENCY',
+        stock: 0,
+        price: 10,
+        cost: 2,
+      ));
+      final price = store.catalog.productPriceFor(
+        'm02-w2-override-concurrency-product',
+        'retail',
+      )!;
+
+      await Future.wait(<Future<void>>[
+        store.catalog.setProductPriceOverride(
+          productPriceId: price.id,
+          currencyCode: 'lbp',
+          amount: 900000,
+        ),
+        store.catalog.setProductPriceOverride(
+          productPriceId: price.id,
+          currencyCode: ' LBP ',
+          amount: 950000,
+        ),
+      ]);
+
+      final cached = store.catalog.productPriceOverrideFor(price, 'LBP');
+      expect(cached, isNotNull);
+      expect(<double>{900000, 950000}, contains(cached!.amount));
+      final persisted = await BusinessSqliteStore.readProductPriceOverrides(
+        SqliteMigrationManager.database!,
+      );
+      final matching = persisted
+          .where((item) =>
+              item.productPriceId == price.id && item.currencyCode == 'LBP')
+          .toList();
+      expect(matching, hasLength(1));
+      expect(matching.single.id, cached.id);
+      expect(matching.single.amount, cached.amount);
+      expect(matching.single.isActive, isTrue);
+    },
+  );
 }
