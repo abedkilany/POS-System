@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "c7c156c9cc7130f00e066beba356a19d4714af03",
+  "scope": "One current-ledger-filtered EXP-006 zero-amount edit boundary with persisted-state preservation",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "modified_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-006.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+        "line": 356
+      },
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:4-120",
+      "verification_logic": "For an active posted credit expense, request an edit with amount zero and expect ArgumentError. Compare persisted expense status/version/amount and journal history before and after rejection, and verify the AppStore remains at the original Posted version before continuing with a valid edit.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

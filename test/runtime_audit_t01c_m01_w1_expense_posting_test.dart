@@ -373,6 +373,49 @@ void main() {
         (expense) => expense.id == expenseId,
       );
       expect(before.isPosted, isTrue);
+      final db = SqliteMigrationManager.database!;
+      final persistedBeforeInvalid = await db.customSelect(
+        'SELECT expense_status, version, amount FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      final journalCountBeforeInvalid = await db.customSelect(
+        "SELECT COUNT(*) AS row_count FROM journal_entries "
+        "WHERE reference_type = 'expense' AND "
+        "(reference_id = ? OR reference_id LIKE ?) AND deleted_at = ''",
+        variables: <Variable<Object>>[
+          Variable<String>(expenseId),
+          Variable<String>('$expenseId:expense_edit:%'),
+        ],
+      ).getSingle();
+      await expectLater(
+        store.commerce.editPostedExpense(
+          expenseId: expenseId,
+          expectedVersion: before.version,
+          amount: 0,
+        ),
+        throwsArgumentError,
+      );
+      final persistedAfterInvalid = await db.customSelect(
+        'SELECT expense_status, version, amount FROM expenses WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(expenseId)],
+      ).getSingle();
+      expect(persistedAfterInvalid.data, persistedBeforeInvalid.data);
+      final journalCountAfterInvalid = await db.customSelect(
+        "SELECT COUNT(*) AS row_count FROM journal_entries "
+        "WHERE reference_type = 'expense' AND "
+        "(reference_id = ? OR reference_id LIKE ?) AND deleted_at = ''",
+        variables: <Variable<Object>>[
+          Variable<String>(expenseId),
+          Variable<String>('$expenseId:expense_edit:%'),
+        ],
+      ).getSingle();
+      expect(journalCountAfterInvalid.data, journalCountBeforeInvalid.data);
+      final stillPosted = store.commerce.expenses.singleWhere(
+        (expense) => expense.id == expenseId,
+      );
+      expect(stillPosted.isPosted, isTrue);
+      expect(stillPosted.version, before.version);
+
       final edited = await store.commerce.editPostedExpense(
         expenseId: expenseId,
         expectedVersion: before.version,
@@ -384,7 +427,6 @@ void main() {
       expect(edited.version, before.version + 1);
       expect(edited.amount, 31.25);
 
-      final db = SqliteMigrationManager.database!;
       final persisted = await db.customSelect(
         'SELECT expense_status, version, amount FROM expenses WHERE id = ?',
         variables: <Variable<Object>>[Variable<String>(expenseId)],
