@@ -439,6 +439,12 @@
       "reason": "Writes a malformed string where the typed StoreProfile bool is expected, reloads profile state, and checks the false fallback reaches AccountingService by denying an overdrawn cash outflow while the invalid durable value remains. This covers malformed persisted data, not interactive input; candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
     },
     {
+      "requirement_id": "SET-015.cross_module",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "selector": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
+      "reason": "Changes the shared profile setting through the runtime owner, checks the independent durable profile and update payload, reloads the AccountingService policy consumer, then observes denial when disabled and passage through the guard when enabled for an outflow larger than the drawer balance. This proves settings-to-accounting policy propagation without claiming a posted cash transaction. Candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
+    },
+    {
       "requirement_id": "PRD-017.failure_atomicity",
       "test_path": "test/runtime_audit_pricing_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-017-FA-01 failed currency override write exposes cache ahead of SQLite",
