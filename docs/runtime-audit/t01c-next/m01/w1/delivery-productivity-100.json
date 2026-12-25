@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "34a818cb7400665ec714619afd4bca54b173525d",
+  "scope": "M01-W1 AUX-071 overlapping cash history materialization outcome",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-071.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash materialization rerun preserves stable transaction count",
+        "line": 1252
+      },
+      "source_reference": "lib/core/services/payment_voucher_service_methods_06.dart:11-90; test/runtime_audit_w04_cash_cheque_behavior_test.dart:1252-1308",
+      "verification_logic": "The witness overlaps two `backfillLegacyCashLedger()` calls with `Future.wait` against the same SQLite database and awaits both outcomes. Before reopening it independently requires one live row with the exact legacy row ID, receipt type, incoming direction, amount 9.99, legacy source reference identity, and unchanged drawer balance 100. It reopens the same SQLite file, reruns materialization, again requires row count one and balance 100, then queries CashLedgerService for the exact row ID. This covers all overlapping calls completing, one durable materialization, and stable output after reopen.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

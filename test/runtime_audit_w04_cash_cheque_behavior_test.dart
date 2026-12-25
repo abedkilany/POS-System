@@ -1274,6 +1274,20 @@ void main() {
         service.backfillLegacyCashLedger(),
       ]);
       final once = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
+      final overlappingResult = await db.customSelect('''
+        SELECT id, type, direction, amount, reference_type, reference_id
+        FROM cash_ledger_transactions
+        WHERE reference_number = 'RC-W04' AND deleted_at = ''
+      ''').getSingle();
+      expect(overlappingResult.read<String>('id'),
+          'legacy_account_payment_w04-legacy-cash');
+      expect(overlappingResult.read<String>('type'), 'receipt');
+      expect(overlappingResult.read<String>('direction'), 'in');
+      expect(overlappingResult.read<double>('amount'), 9.99);
+      expect(overlappingResult.read<String>('reference_type'),
+          'legacy_account_transaction');
+      expect(overlappingResult.read<String>('reference_id'), 'w04-legacy-cash');
+      expect(await _balance(db), 100);
       await db.close();
       db = VentioDriftDatabase(NativeDatabase(file));
       await db.initializeFoundation();
@@ -1287,6 +1301,7 @@ void main() {
       final twice = await db.customSelect("SELECT COUNT(*) AS n FROM cash_ledger_transactions WHERE reference_number='RC-W04'").getSingle();
       expect(once.read<int>('n'), 1);
       expect(twice.read<int>('n'), 1);
+      expect(await _balance(db), 100);
       final history = await CashLedgerService(db).list(
         cashLocationId: 'w04-drawer', search: 'RC-W04');
       expect(history.map((item) => item.id), contains('legacy_account_payment_w04-legacy-cash'));

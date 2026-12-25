@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "source_requirements_csv": "/workspace/POS-System/docs/runtime-audit/t01c-next/requirements.csv",
+  "assignment_manifest": "docs/runtime-audit/t01c-evidence-repair/M01_assignment.json",
+  "assigned_unique_ids": 299,
+  "current_status_counts": {
+    "ACCEPTED_NOT_RUN": 259,
+    "PARTIAL": 16,
+    "MISSING": 18,
+    "BLOCKED": 6
+  },
+  "open_disposition_counts": {
+    "PARTIAL|OPEN_UNWORKED": 13,
+    "MISSING|OPEN_UNWORKED": 18,
+    "BLOCKED|OPEN_UNWORKED": 2,
+    "PARTIAL|BLOCKED": 1,
+    "PARTIAL|OPEN_REVIEWED": 2,
+    "BLOCKED|BLOCKED": 4
+  },
+  "local_witness_path_exists": 244,
+  "delivery_records_indexed": 117,
+  "execution": "NOT_RUN",
+  "generated_from_central_read_only_snapshot": true
+}
