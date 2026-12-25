@@ -286,7 +286,7 @@
       "requirement_id": "SET-014.retry_idempotency",
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_stock_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-014-RI-01 repeated negative-stock setting records two sync effects",
-      "reason": "Repeats the same negative-stock StoreProfile update and independently reads the durable profile and both newest store_profile sync-event payloads. The same logical setting produces two durable update events, so this candidate documents duplicate effects and does not establish idempotency. Keep SET-014.retry_idempotency open pending an approved replay contract or behavior change. Candidate execution remains NOT_RUN."
+      "reason": "Repeats the same negative-stock StoreProfile update and checks exact profile JSON in settings and local_key_values, plus two distinct durable update event IDs/payloads and their pending_sync_changes/sync_queue cardinalities according to is_synced. The same logical setting produces two update events, so this records duplicate effects rather than idempotency. No caller replay identity exists; keep MISSING/NOT_RUN pending an approved contract."
     },
     {
       "requirement_id": "SET-001.physical_reads_writes",
