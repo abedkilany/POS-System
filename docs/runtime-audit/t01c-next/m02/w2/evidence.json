@@ -485,6 +485,12 @@
       "test_path": "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-012-FA-01 failed print profile save leaves cache ahead of SQLite",
       "reason": "Injects rejection of the store_profile_v5 settings insert after updateStoreProfile changes the in-memory print profile. Settings and local_key_values profile rows remain at their preimages, while the independent sync write persists exactly one store_profile event with attempted printer/copy settings. The candidate directly reads that event and checks pending_sync_changes and sync_queue postimages against is_synced. This is a negative profile/outbox divergence finding, not proof of atomicity; keep SET-012.failure_atomicity open. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-024.concurrency",
+      "test_path": "",
+      "selector": "Source review: quick-product-pages scalar has no deterministic interleaving seam",
+      "reason": "The owner performs a staleable read/transform followed by one awaited scalar save, while the static persistence service exposes no injected barrier, revision check, or lock. This is a source-grounded technical blocker only; no overlapping operation was executed and no race outcome is claimed."
     }
   ]
 }
