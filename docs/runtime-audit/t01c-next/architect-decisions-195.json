@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-014.permissions",
+      "manager": "M01",
+      "manager_head": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+      "witness_revision": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 621,
+      "end_line": 713,
+      "selector": "received purchase invoice print stays hidden for view-only role",
+      "reason": "The witness creates and reloads a persisted received purchase with one item, logs in as a purchases.view-only role, opens that exact purchase's detail sheet, and verifies its invoice print action is absent while the purchase/item rows remain persisted. The purchase is received, so draft state does not explain the hidden action. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-014.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+      "witness_revision": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "line": 1272,
+      "end_line": 1335,
+      "selector": "purchase PDF retries and overlapping builds leave business rows intact",
+      "reason": "Before the repeated and overlapping purchase PDF builds, the test reads purchase status/version/paid amount/payment status and item quantity/unit cost directly from SQLite. After every build it independently rereads those columns and verifies exact equality and row cardinality, establishing the PDF operation's durable read/no-write behavior. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

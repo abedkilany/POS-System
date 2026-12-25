@@ -48938,6 +48938,111 @@
       "line": 58,
       "end_line": 139,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "52d356828944428c480b05960fe979b5c51b76e6",
+      "requirement_id": "SAL-011.reversal",
+      "witness_ref": "52d356828944428c480b05960fe979b5c51b76e6",
+      "test_path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "selector": "SAL-011.reversal partial return cash refund is capped by the credit note and posts matching journals",
+      "reason": "The witness creates a paid sale, returns a fixture quantity, caps the requested cash refund to the 10.00 credit-note entitlement, and checks the linked return/refund journal lines, inventory/COGS, cash drawer, customer balance and cash-ledger row. An excess refund is then shown to have no durable effect. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 208,
+      "end_line": 324,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "52d356828944428c480b05960fe979b5c51b76e6",
+      "requirement_id": "RPT-012.calculation",
+      "witness_ref": "52d356828944428c480b05960fe979b5c51b76e6",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "selector": "RPT-012.calculation cash transfer audit report exposes the rounded fixture amount",
+      "reason": "The test creates a 12.345 transfer between fixture-named locations, reads the persisted transfer amount and endpoints, and asserts the report independently returns the rounded 12.35 amount, exact source/destination, and posted status. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 393,
+      "end_line": 440,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "requirement_id": "EXP-012.restart",
+      "witness_ref": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "After archiving the category referenced by a persisted expense, the witness closes the store and SQLite, reopens the fixture database, then independently reads the category preference and expense row to verify both the archived catalog record and historical category reference survive. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 66,
+      "end_line": 159,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "requirement_id": "EXP-015.restart",
+      "witness_ref": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "The owning category manager archives the used Office category, then the witness closes and reopens SQLite through a fresh AppStore fixture. Direct reads verify the archived category remains present and the saved expense still references Office. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 66,
+      "end_line": 159,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "requirement_id": "EXP-018.restart",
+      "witness_ref": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "selector": "type manager removes an unused type and archives a type referenced by a saved expense",
+      "reason": "The owning type manager archives the Water type referenced by a saved expense, then the witness shuts down and reopens SQLite through a fresh AppStore fixture. Independent reads verify the archived type and its expense title/category reference remain durable. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 161,
+      "end_line": 345,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+      "requirement_id": "PUR-014.permissions",
+      "witness_ref": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "received purchase invoice print stays hidden for view-only role",
+      "reason": "The witness creates and reloads a persisted received purchase with one item, logs in as a purchases.view-only role, opens that exact purchase's detail sheet, and verifies its invoice print action is absent while the purchase/item rows remain persisted. The purchase is received, so draft state does not explain the hidden action. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 621,
+      "end_line": 713,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+      "requirement_id": "PUR-014.physical_reads_writes",
+      "witness_ref": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+      "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+      "selector": "purchase PDF retries and overlapping builds leave business rows intact",
+      "reason": "Before the repeated and overlapping purchase PDF builds, the test reads purchase status/version/paid amount/payment status and item quantity/unit cost directly from SQLite. After every build it independently rereads those columns and verifies exact equality and row cardinality, establishing the PDF operation's durable read/no-write behavior. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1272,
+      "end_line": 1335,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84643,6 +84748,139 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 58,
         "end_line": 139,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-011.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates a paid sale, returns a fixture quantity, caps the requested cash refund to the 10.00 credit-note entitlement, and checks the linked return/refund journal lines, inventory/COGS, cash drawer, customer balance and cash-ledger row. An excess refund is then shown to have no durable effect. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "52d356828944428c480b05960fe979b5c51b76e6",
+        "requirement_id": "SAL-011.reversal",
+        "witness_ref": "52d356828944428c480b05960fe979b5c51b76e6",
+        "test_path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+        "selector": "SAL-011.reversal partial return cash refund is capped by the credit note and posts matching journals",
+        "reason": "The witness creates a paid sale, returns a fixture quantity, caps the requested cash refund to the 10.00 credit-note entitlement, and checks the linked return/refund journal lines, inventory/COGS, cash drawer, customer balance and cash-ledger row. An excess refund is then shown to have no durable effect. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 208,
+        "end_line": 324,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-012.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test creates a 12.345 transfer between fixture-named locations, reads the persisted transfer amount and endpoints, and asserts the report independently returns the rounded 12.35 amount, exact source/destination, and posted status. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "52d356828944428c480b05960fe979b5c51b76e6",
+        "requirement_id": "RPT-012.calculation",
+        "witness_ref": "52d356828944428c480b05960fe979b5c51b76e6",
+        "test_path": "test/runtime_audit_accounting_reports_test.dart",
+        "selector": "RPT-012.calculation cash transfer audit report exposes the rounded fixture amount",
+        "reason": "The test creates a 12.345 transfer between fixture-named locations, reads the persisted transfer amount and endpoints, and asserts the report independently returns the rounded 12.35 amount, exact source/destination, and posted status. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 393,
+        "end_line": 440,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-012.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After archiving the category referenced by a persisted expense, the witness closes the store and SQLite, reopens the fixture database, then independently reads the category preference and expense row to verify both the archived catalog record and historical category reference survive. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+        "requirement_id": "EXP-012.restart",
+        "witness_ref": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+        "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+        "reason": "After archiving the category referenced by a persisted expense, the witness closes the store and SQLite, reopens the fixture database, then independently reads the category preference and expense row to verify both the archived catalog record and historical category reference survive. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 66,
+        "end_line": 159,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-015.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owning category manager archives the used Office category, then the witness closes and reopens SQLite through a fresh AppStore fixture. Direct reads verify the archived category remains present and the saved expense still references Office. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+        "requirement_id": "EXP-015.restart",
+        "witness_ref": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+        "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+        "reason": "The owning category manager archives the used Office category, then the witness closes and reopens SQLite through a fresh AppStore fixture. Direct reads verify the archived category remains present and the saved expense still references Office. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 66,
+        "end_line": 159,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-018.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owning type manager archives the Water type referenced by a saved expense, then the witness shuts down and reopens SQLite through a fresh AppStore fixture. Independent reads verify the archived type and its expense title/category reference remain durable. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+        "requirement_id": "EXP-018.restart",
+        "witness_ref": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+        "selector": "type manager removes an unused type and archives a type referenced by a saved expense",
+        "reason": "The owning type manager archives the Water type referenced by a saved expense, then the witness shuts down and reopens SQLite through a fresh AppStore fixture. Independent reads verify the archived type and its expense title/category reference remain durable. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 161,
+        "end_line": 345,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-014.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates and reloads a persisted received purchase with one item, logs in as a purchases.view-only role, opens that exact purchase's detail sheet, and verifies its invoice print action is absent while the purchase/item rows remain persisted. The purchase is received, so draft state does not explain the hidden action. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+        "requirement_id": "PUR-014.permissions",
+        "witness_ref": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "received purchase invoice print stays hidden for view-only role",
+        "reason": "The witness creates and reloads a persisted received purchase with one item, logs in as a purchases.view-only role, opens that exact purchase's detail sheet, and verifies its invoice print action is absent while the purchase/item rows remain persisted. The purchase is received, so draft state does not explain the hidden action. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 621,
+        "end_line": 713,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-014.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Before the repeated and overlapping purchase PDF builds, the test reads purchase status/version/paid amount/payment status and item quantity/unit cost directly from SQLite. After every build it independently rereads those columns and verifies exact equality and row cardinality, establishing the PDF operation's durable read/no-write behavior. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+        "requirement_id": "PUR-014.physical_reads_writes",
+        "witness_ref": "8c689f0af6d64bd80c7bde82888b520aa0016572",
+        "test_path": "test/runtime_audit_w02_purchase_gap_cases_test.dart",
+        "selector": "purchase PDF retries and overlapping builds leave business rows intact",
+        "reason": "Before the repeated and overlapping purchase PDF builds, the test reads purchase status/version/paid amount/payment status and item quantity/unit cost directly from SQLite. After every build it independently rereads those columns and verifies exact equality and row cardinality, establishing the PDF operation's durable read/no-write behavior. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1272,
+        "end_line": 1335,
         "execution": "NOT_RUN"
       }
     }

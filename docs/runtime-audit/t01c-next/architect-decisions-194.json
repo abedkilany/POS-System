@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-011.reversal",
+      "manager": "M01",
+      "manager_head": "52d356828944428c480b05960fe979b5c51b76e6",
+      "witness_revision": "52d356828944428c480b05960fe979b5c51b76e6",
+      "test_path": "test/runtime_audit_sale_return_cash_refund_test.dart",
+      "line": 208,
+      "end_line": 324,
+      "selector": "SAL-011.reversal partial return cash refund is capped by the credit note and posts matching journals",
+      "reason": "The witness creates a paid sale, returns a fixture quantity, caps the requested cash refund to the 10.00 credit-note entitlement, and checks the linked return/refund journal lines, inventory/COGS, cash drawer, customer balance and cash-ledger row. An excess refund is then shown to have no durable effect. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-012.calculation",
+      "manager": "M01",
+      "manager_head": "52d356828944428c480b05960fe979b5c51b76e6",
+      "witness_revision": "52d356828944428c480b05960fe979b5c51b76e6",
+      "test_path": "test/runtime_audit_accounting_reports_test.dart",
+      "line": 393,
+      "end_line": 440,
+      "selector": "RPT-012.calculation cash transfer audit report exposes the rounded fixture amount",
+      "reason": "The test creates a 12.345 transfer between fixture-named locations, reads the persisted transfer amount and endpoints, and asserts the report independently returns the rounded 12.35 amount, exact source/destination, and posted status. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-012.restart",
+      "manager": "M01",
+      "manager_head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "witness_revision": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 66,
+      "end_line": 159,
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "After archiving the category referenced by a persisted expense, the witness closes the store and SQLite, reopens the fixture database, then independently reads the category preference and expense row to verify both the archived catalog record and historical category reference survive. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-015.restart",
+      "manager": "M01",
+      "manager_head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "witness_revision": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 66,
+      "end_line": 159,
+      "selector": "category manager deletes unused entries and archives a category referenced by a saved expense",
+      "reason": "The owning category manager archives the used Office category, then the witness closes and reopens SQLite through a fresh AppStore fixture. Direct reads verify the archived category remains present and the saved expense still references Office. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-018.restart",
+      "manager": "M01",
+      "manager_head": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "witness_revision": "6673f9f9bf0e633876fbc11fd5549811ec474a56",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_test.dart",
+      "line": 161,
+      "end_line": 345,
+      "selector": "type manager removes an unused type and archives a type referenced by a saved expense",
+      "reason": "The owning type manager archives the Water type referenced by a saved expense, then the witness shuts down and reopens SQLite through a fresh AppStore fixture. Independent reads verify the archived type and its expense title/category reference remain durable. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

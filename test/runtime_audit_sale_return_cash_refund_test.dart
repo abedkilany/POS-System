@@ -206,7 +206,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'partial return cash refund is capped by the credit note and posts matching journals',
+    'SAL-011.reversal partial return cash refund is capped by the credit note and posts matching journals',
     () async {
       final (store, saleId, drawerId) = await _seedReturnRefundSale();
       await store.commerce.settleSalePayment(
