@@ -80,15 +80,28 @@ void main() {
     'AUD-T01C-M02-W2-SET-015-FA-01 failed policy save leaves cache ahead of SQLite',
     () async {
       final store = await support.readyPhase5SqliteStore();
+      await store.sync.ensureLoaded();
       final db = SqliteMigrationManager.database!;
       final beforeRow = await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle();
       final beforeProfile =
           jsonDecode(beforeRow.read<String>('value')) as Map<String, dynamic>;
+      final beforeMirrorRow = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final beforeMirror =
+          jsonDecode(beforeMirrorRow.read<String>('value')) as Map<String, dynamic>;
       final desiredValue = !store.runtime.profile.allowNegativeCashBalance;
       final policyBefore = AccountingService.allowNegativeCashBalance;
       expect(policyBefore, store.runtime.profile.allowNegativeCashBalance);
+      final eventCountBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update'",
+      ).getSingle();
+      final changesBefore = store.sync.changes.length;
+      String? attemptedEventId;
       await db.customStatement('''
         CREATE TRIGGER w2_reject_negative_cash_profile_write
         BEFORE INSERT ON settings
@@ -116,11 +129,62 @@ void main() {
         final afterProfile =
             jsonDecode(afterRow.read<String>('value')) as Map<String, dynamic>;
         expect(afterProfile, beforeProfile);
+        final afterMirrorRow = await db.customSelect(
+          "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+        ).getSingle();
+        expect(jsonDecode(afterMirrorRow.read<String>('value')), beforeMirror);
+        final eventCountAfter = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM sync_events "
+          "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+          "AND operation = 'update'",
+        ).getSingle();
+        expect(eventCountAfter.read<int>('n') - eventCountBefore.read<int>('n'), 1);
+        final stagedChanges = store.sync.changes.skip(changesBefore).where(
+              (change) =>
+                  change.entityType == 'store_profile' &&
+                  change.entityId == 'store' &&
+                  change.operation == 'update',
+            );
+        expect(stagedChanges, hasLength(1));
+        final eventId = stagedChanges.single.id;
+        attemptedEventId = eventId;
+        final durableEvent = await db.customSelect(
+          'SELECT id, payload_json, is_synced FROM sync_events WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>(eventId)],
+        ).getSingle();
+        final eventPayload =
+            jsonDecode(durableEvent.read<String>('payload_json'))
+                as Map<String, dynamic>;
+        expect(eventPayload['allowNegativeCashBalance'], desiredValue);
+        final pendingRows = await db.customSelect(
+          'SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = ?',
+          variables: <Variable<Object>>[Variable<String>(eventId)],
+        ).getSingle();
+        final queueRows = await db.customSelect(
+          'SELECT COUNT(*) AS n FROM sync_queue WHERE change_id = ?',
+          variables: <Variable<Object>>[Variable<String>(eventId)],
+        ).getSingle();
+        final expectedPending = durableEvent.read<int>('is_synced') == 0 ? 1 : 0;
+        expect(pendingRows.read<int>('n'), expectedPending);
+        expect(queueRows.read<int>('n'), expectedPending);
       } finally {
         await db.customStatement(
           'DROP TRIGGER IF EXISTS w2_reject_negative_cash_profile_write',
         );
       }
+      await store.runtime.reloadAllAfterDatabaseChange();
+      expect(
+        store.runtime.profile.allowNegativeCashBalance,
+        beforeProfile['allowNegativeCashBalance'],
+      );
+      expect(
+        AccountingService.allowNegativeCashBalance,
+        beforeProfile['allowNegativeCashBalance'],
+      );
+      expect(
+        store.sync.changes.any((change) => change.id == attemptedEventId),
+        isTrue,
+      );
     },
   );
 }

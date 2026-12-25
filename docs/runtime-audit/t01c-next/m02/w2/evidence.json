@@ -250,7 +250,7 @@
       "requirement_id": "SET-015.failure_atomicity",
       "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_replay_failure_test.dart",
       "selector": "AUD-T01C-M02-W2-SET-015-FA-01 failed policy save leaves cache ahead of SQLite",
-      "reason": "Injects a rejection on the store_profile_v5 settings insert, then observes the changed AppStore allowNegativeCashBalance and AccountingService.allowNegativeCashBalance policy against the unchanged durable profile preimage. The owner configures AccountingService before persistence, so this is a cross-module failure split, not successful atomicity. Keep SET-015.failure_atomicity open pending compensation or an approved failure outcome. Candidate execution remains NOT_RUN."
+      "reason": "Injects a rejection on the store_profile_v5 settings insert, then observes changed AppStore and AccountingService policy against unchanged settings/local_key_values preimages, plus the attempted durable event and its event-linked pending/queue state. After trigger removal, reload restores the old policy while retaining the attempted event. This is a cross-store split with reload recovery, not atomicity; keep MISSING/NOT_RUN pending compensation or an approved failure outcome."
     },
     {
       "requirement_id": "SEC-006.failure_atomicity",
