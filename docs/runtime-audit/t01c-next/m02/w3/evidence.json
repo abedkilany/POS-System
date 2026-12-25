@@ -1269,6 +1269,19 @@
         "lib/features/sales/sales_page_quick_products.dart:560-585",
         "test/runtime_audit_sale_price_list_test.dart:21-95"
       ]
+    },
+    {
+      "requirement_id": "PRD-021.normal",
+      "test_path": "test/runtime_audit_product_catalog_test.dart",
+      "selector": "AUD-T01C-W10-PRD-021-IO-01 supplier price deletion is durable and leaves another supplier active",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The candidate creates two supplier-price rows, changes the preferred row and its price history, deletes the other row, then independently reads supplier_product_prices from SQLite and checks the deleted row has a pending tombstone while the preferred row remains active. The Products editor source routes omitted supplier drafts through deleteSupplierProductPrice during save. The existing test calls the commerce API directly and does not drive removal of a draft in the product editor UI, so that user gesture remains open. Execution remains NOT_RUN.",
+      "source_references": [
+        "lib/features/products/products_page_methods_03.dart:264-276",
+        "lib/data/app_store_supplier_insights.dart:335-351",
+        "test/runtime_audit_product_catalog_test.dart:367-483"
+      ]
     }
   ]
 }
