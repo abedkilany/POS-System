@@ -1,0 +1,15 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "SEC-008.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_identity_users_authentication.dart:392-448",
+    "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
+    "test/runtime_audit_w16_security_accounts_test.dart:487-520"
+  ],
+  "review": "The W16 candidate creates a role and then invokes the same edit payload twice. It checks the latest durable role fields, one role row, and that update payloads exist and match the latest name/permissions. The owner computes a fresh updatedAt and records a new sync envelope for every invocation; it has no request identity to classify the repeated edit as a retry.",
+  "technical_limit": "The candidate does not assert exact update event or pending-queue cardinality, stable timestamps, same-intent replay identity, or whether a second identical edit should be deduplicated versus treated as a new edit. Its existence proves latest payload application, not idempotency of all repeated side effects.",
+  "recommendation": "Retain MISSING / NOT_RUN pending an approved retry contract and exact repeated-edit side-effect assertions."
+}
