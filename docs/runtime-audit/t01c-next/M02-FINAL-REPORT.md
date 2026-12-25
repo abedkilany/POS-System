@@ -275,3 +275,6 @@ W2 documented `SET-012.retry_idempotency`: repeating a print-profile update writ
 
 
 W2 documented `SET-012.failure_atomicity`: the failed profile save and sync/outbox writes are separate futures under `Future.wait` without a shared transaction, so the unrun candidate's expected unchanged event count is not source-guaranteed. The row remains MISSING/NOT_RUN pending full durable postimage inspection or an approved atomicity contract. Latest local W2 head: `1662455175c378603716e3b2a9a896d8cfb66af0`; counts unchanged.
+
+
+W2 documented `SET-014.retry_idempotency`: repeating the same negative-stock profile update stores two durable update events with matching payloads; no replay identity or dedupe branch exists, so the row remains MISSING/NOT_RUN. Latest local W2 head: `ed3378088415f97db69cffb7f858968d11438b95`; counts unchanged.
