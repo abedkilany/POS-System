@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 2059,
-    "PARTIAL": 691,
+    "ACCEPTED_NOT_RUN": 2060,
+    "PARTIAL": 690,
     "MISSING": 633,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 60.0642,
-  "newly_accepted": 747,
+  "accepted_percent_after": 60.0933,
+  "newly_accepted": 748,
   "reopened_or_unanchored": 11,
-  "net_change": 736,
-  "open_mandatory": 1369,
-  "open_historical_planning": 416,
+  "net_change": 737,
+  "open_mandatory": 1368,
+  "open_historical_planning": 415,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -37,12 +37,12 @@
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
     "M01": 340,
-    "M02": 188,
+    "M02": 189,
     "M03": 152
   },
   "remaining_by_responsibility": {
     "M01": 528,
-    "M02": 371,
+    "M02": 370,
     "M03": 470
   },
   "accepted_distinct_witnesses_now": 966,

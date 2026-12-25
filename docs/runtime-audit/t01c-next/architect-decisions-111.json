@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-012.normal",
+      "manager": "M02",
+      "manager_head": "107e44f290ad11c4113e128c7778b91302d20b8f",
+      "witness_revision": "107e44f290ad11c4113e128c7778b91302d20b8f",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "line": 12,
+      "end_line": 65,
+      "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
+      "reason": "The witness creates an old unit, replacement unit, and product reference, then invokes the AppStore replacement/delete operation. It verifies the in-memory product now references the replacement and the old unit is marked deleted, then independently reads SQLite to confirm the propagated product unit, old-row deletion marker, and active replacement row. This is a direct normal-path replacement and cleanup result. Execution remains NOT_RUN."
+    }
+  ]
+}

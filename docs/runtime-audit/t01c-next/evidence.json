@@ -45953,6 +45953,21 @@
       "line": 193,
       "end_line": 217,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "107e44f290ad11c4113e128c7778b91302d20b8f",
+      "requirement_id": "PRD-012.normal",
+      "witness_ref": "107e44f290ad11c4113e128c7778b91302d20b8f",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
+      "reason": "The witness creates an old unit, replacement unit, and product reference, then invokes the AppStore replacement/delete operation. It verifies the in-memory product now references the replacement and the old unit is marked deleted, then independently reads SQLite to confirm the propagated product unit, old-row deletion marker, and active replacement row. This is a direct normal-path replacement and cleanup result. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 65,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -77968,6 +77983,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 193,
         "end_line": 217,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-012.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates an old unit, replacement unit, and product reference, then invokes the AppStore replacement/delete operation. It verifies the in-memory product now references the replacement and the old unit is marked deleted, then independently reads SQLite to confirm the propagated product unit, old-row deletion marker, and active replacement row. This is a direct normal-path replacement and cleanup result. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "107e44f290ad11c4113e128c7778b91302d20b8f",
+        "requirement_id": "PRD-012.normal",
+        "witness_ref": "107e44f290ad11c4113e128c7778b91302d20b8f",
+        "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+        "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
+        "reason": "The witness creates an old unit, replacement unit, and product reference, then invokes the AppStore replacement/delete operation. It verifies the in-memory product now references the replacement and the old unit is marked deleted, then independently reads SQLite to confirm the propagated product unit, old-row deletion marker, and active replacement row. This is a direct normal-path replacement and cleanup result. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 65,
         "execution": "NOT_RUN"
       }
     }
