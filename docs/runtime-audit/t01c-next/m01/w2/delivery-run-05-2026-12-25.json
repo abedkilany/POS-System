@@ -4,8 +4,8 @@
   "base_commit": "5396ba94",
   "scope": "Selected accounting report print permission for view-only actor",
   "bundle_summary": {
-    "keys": 1,
-    "review_candidates": 1,
+    "keys": 2,
+    "review_candidates": 2,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
@@ -24,6 +24,21 @@
       "verification_logic": "The test applies accounting.view without accounting.manage, opens the financial reports screen, and drives its Print action. A PrintingPlatform observer captures one generated PDF dispatch for the selected report under the view-only session.",
       "proposed_status": "REVIEW_CANDIDATE",
       "blocker": "Not executed; the view-only actor and print dispatch remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-019.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-RPT019-PERM accounting view user can print the selected report",
+        "line": 145
+      },
+      "source_reference": "lib/features/accounting/accounting_page_financial_statements.dart:15-155; lib/features/accounting/accounting_page_report_navigation.dart:776-866",
+      "verification_logic": "The test posts a balanced fixture entry with an expected 44.00 debit and 44.00 credit, then opens the trial-balance report. It asserts the fixture-derived formatted amount appears in the report table before driving the report's Print action. PrintService captures that current report render boundary as the output PDF, tying the visible numeric report output to the selected print artifact route.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the report values and print artifact dispatch remain unobserved runtime evidence.",
       "execution": "NOT_RUN"
     }
   ]
