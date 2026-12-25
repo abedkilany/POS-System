@@ -1,0 +1,17 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "owner_lane": "M02-W1",
+  "requirement": "AUX-063.reversal",
+  "current_status": "MISSING",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_startup_migrations.dart:73-105",
+    "lib/core/services/unified_batch_phase4_closure_service.dart:46-145",
+    "lib/core/services/unified_batch_phase4_closure_service.dart:148-163",
+    "test/runtime_audit_app_lifecycle_test.dart:122-140"
+  ],
+  "source_observation": "Startup invokes Phase 4 close and only locks the runtime costing method after close succeeds. The service performs cutover creation, state validation, costing lock, and completed metadata writes inside the close transaction. On startup failure the caller marks the service blocked; markBlocked writes blocked state and an error string, but does not reverse completed cutovers or restore legacy cost-layer mode.",
+  "reversal_review": "The inspected service exposes close, readClosureState, and markBlocked, but no inverse/unclose operation. Repository search found no production delete/update path for unified_batch_cutovers; the only direct table deletes found are test fixture cleanup. The lifecycle test checks startup gating, not reversal or compensation after a completed closure.",
+  "review_disposition": "Keep MISSING/NOT_RUN. Transaction rollback can protect a failed close attempt, but it does not establish safe reversal after a successful close. A direct reversal witness requires an owner-defined recovery operation and expected durable inventory/costing state; none is present in the inspected source.",
+  "scope": "Independent source review only; no application or test code changed."
+}
