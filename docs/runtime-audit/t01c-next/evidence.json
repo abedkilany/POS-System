@@ -45503,6 +45503,51 @@
       "line": 65,
       "end_line": 87,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "c7c156c9cc7130f00e066beba356a19d4714af03",
+      "requirement_id": "EXP-006.normal",
+      "witness_ref": "c7c156c9cc7130f00e066beba356a19d4714af03",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+      "reason": "The service first posts a draft expense to credit, then edits it using the current expected version. The AppStore and SQLite both retain the same Posted expense with version incremented and revised amount, and the edit creates a posted journal. This covers the normal posted-expense edit operation. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 356,
+      "end_line": 449,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "c7c156c9cc7130f00e066beba356a19d4714af03",
+      "requirement_id": "EXP-006.calculation",
+      "witness_ref": "c7c156c9cc7130f00e066beba356a19d4714af03",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+      "reason": "After revising the posted expense to $31.25, the witness resolves the office-expense and accounts-payable roles and verifies the rebuilt journal debits and credits those exact accounts by $31.25 with zero on the opposite sides. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 356,
+      "end_line": 449,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "c7c156c9cc7130f00e066beba356a19d4714af03",
+      "requirement_id": "EXP-006.cross_module",
+      "witness_ref": "c7c156c9cc7130f00e066beba356a19d4714af03",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+      "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+      "reason": "The edit preserves Posted status, reverses the original journal by linked reference, creates the revised expense/payable journal, and updates the linked account transaction at the revised amount. This covers expense and receiving accounting coordination. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 356,
+      "end_line": 449,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -77034,6 +77079,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 65,
         "end_line": 87,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-006.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The service first posts a draft expense to credit, then edits it using the current expected version. The AppStore and SQLite both retain the same Posted expense with version incremented and revised amount, and the edit creates a posted journal. This covers the normal posted-expense edit operation. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "c7c156c9cc7130f00e066beba356a19d4714af03",
+        "requirement_id": "EXP-006.normal",
+        "witness_ref": "c7c156c9cc7130f00e066beba356a19d4714af03",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+        "reason": "The service first posts a draft expense to credit, then edits it using the current expected version. The AppStore and SQLite both retain the same Posted expense with version incremented and revised amount, and the edit creates a posted journal. This covers the normal posted-expense edit operation. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 356,
+        "end_line": 449,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-006.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After revising the posted expense to $31.25, the witness resolves the office-expense and accounts-payable roles and verifies the rebuilt journal debits and credits those exact accounts by $31.25 with zero on the opposite sides. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "c7c156c9cc7130f00e066beba356a19d4714af03",
+        "requirement_id": "EXP-006.calculation",
+        "witness_ref": "c7c156c9cc7130f00e066beba356a19d4714af03",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+        "reason": "After revising the posted expense to $31.25, the witness resolves the office-expense and accounts-payable roles and verifies the rebuilt journal debits and credits those exact accounts by $31.25 with zero on the opposite sides. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 356,
+        "end_line": 449,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-006.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The edit preserves Posted status, reverses the original journal by linked reference, creates the revised expense/payable journal, and updates the linked account transaction at the revised amount. This covers expense and receiving accounting coordination. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "c7c156c9cc7130f00e066beba356a19d4714af03",
+        "requirement_id": "EXP-006.cross_module",
+        "witness_ref": "c7c156c9cc7130f00e066beba356a19d4714af03",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_posting_test.dart",
+        "selector": "posted credit expense edit rebuilds the payable journal at new amount",
+        "reason": "The edit preserves Posted status, reverses the original journal by linked reference, creates the revised expense/payable journal, and updates the linked account transaction at the revised amount. This covers expense and receiving accounting coordination. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 356,
+        "end_line": 449,
         "execution": "NOT_RUN"
       }
     }
