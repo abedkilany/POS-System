@@ -1,0 +1,64 @@
+{
+  "worker": "M02-W1",
+  "bundle_id": "M02-W1-SEC-011-013-RECOVERY-REGISTRATION",
+  "checkpoint": "7459532c4b9ed34d50daa48e67a4635f452f18b4",
+  "current_status_counts": {
+    "MISSING": 3
+  },
+  "evidence_update": "Adds a replay candidate for owner identity recovery, documents why online registration replay cannot be claimed idempotent without a server request identity/contract, and adds a local persistence-failure candidate for the registration-to-owner-provisioning sequence. All candidates remain NOT_RUN; no claim is a runtime result.",
+  "acceptance_claims": 0,
+  "execution": "NOT_RUN",
+  "items": [
+    {
+      "requirement_id": "SEC-011.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_owner_recovery_retry_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-011-RI-01 replayed owner recovery keeps one durable identity and owner"
+      },
+      "source_reference": [
+        "lib/data/app_store_access_auth.dart:298-310",
+        "lib/data/app_store_access_auth.dart:336-370",
+        "lib/data/app_store_access_auth.dart:378-408"
+      ],
+      "verification_logic": "Replays the same valid store/branch/username/password recovery intent, independently reads app_users and app_identity_v1 from SQLite, and checks that exactly one owner row remains under the same ID, durable identity matches the requested store and branch, the session remains inactive, and the password still authenticates. The method generates a fresh salted hash and updatedAt on replay; the test checks effective credential and identity cardinality rather than byte-for-byte hash equality.",
+      "proposed_status": "REVIEW_FOR_STATIC_ACCEPTANCE",
+      "blocker": "Candidate is NOT_RUN. Independent review must decide whether the stable username/store/branch key and asserted durable cardinality/effective credential cover the indexed retry contract despite updatedAt and salted-hash changes.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-013.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": null,
+      "source_reference": [
+        "lib/core/services/account_auth_service.dart:395-413",
+        "lib/features/security/login_gate_page_methods_02.dart:154-185",
+        "lib/features/security/login_gate_page_methods_02.dart:186-238"
+      ],
+      "verification_logic": "The registration request sends normalized username, password, fullName, storeName and trialDays, but no request ID or idempotency key. The login-gate route then caches the response and provisions local identity in separate awaits. Repeating after an ambiguous transport/response outcome cannot be assigned to the first server registration versus a second intentional registration from this client-side surface.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "No stable registration request identity or approved server replay contract is exposed by AccountAuthService.register. A local duplicate-submit UI guard does not establish server idempotency after response loss. The owner/server must define a replay key and duplicate-result semantics before a witness can close SEC-013.retry_idempotency.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SEC-013.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m02_w1_registration_local_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-SEC-013-FA-01 successful control-plane registration with local identity write failure leaves split state"
+      },
+      "source_reference": [
+        "lib/features/security/login_gate_page_methods_02.dart:186-238",
+        "lib/data/app_store_access_auth.dart:336-370",
+        "lib/core/services/account_auth_service.dart:395-413"
+      ],
+      "verification_logic": "A successful mocked /api/auth/register response is cached, then a trigger aborts persistence of app_identity_v1 during local owner recovery. The candidate independently reads the durable identity and user rows and compares them with the mutated in-memory identity and account cache. It expects remote registration to have completed while local SQLite still lacks the new identity and owner.",
+      "proposed_status": "MISSING_RETAIN",
+      "blocker": "The candidate documents a likely split across remote registration, account-cache persistence, and local identity provisioning. It is NOT_RUN and does not establish the runtime outcome or an acceptable recovery contract; application compensation or owner-approved partial-failure semantics and a passing follow-up witness are needed.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
