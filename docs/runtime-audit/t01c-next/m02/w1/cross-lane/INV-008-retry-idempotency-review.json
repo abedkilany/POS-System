@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "INV-008.retry_idempotency",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_inventory_count_reversal_batches.dart:286-312",
+    "test/runtime_audit_w11_stock_expiry_test.dart:635-686"
+  ],
+  "review": "The W11 status-race candidate concurrently calls setExpiryBatchStatus(batchId, 'blocked') twice, then asserts final blocked status, version increased by two, and two durable status sync events. Source creates a fresh updatedAt and records a sync change for each invocation.",
+  "technical_limit": "This characterizes two concurrent identical status writes as two effects; it does not establish that they were retries of one stable request or define whether one or two version/event updates are correct. The method accepts no request identity or idempotency key. The later status reset to active is a distinct intentional update, not replay evidence.",
+  "recommendation": "Retain MISSING / NOT_RUN pending a replay identity/contract and exact expected batch-version and sync-event cardinality for a retried status request."
+}
