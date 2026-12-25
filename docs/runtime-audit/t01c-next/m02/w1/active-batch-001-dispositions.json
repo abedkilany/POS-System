@@ -27,14 +27,6 @@
       ]
     },
     {
-      "requirement_id": "SEC-011.retry_idempotency",
-      "reason": "Identity recovery combines remote identity recovery with local identity and owner provisioning but has no stable recovery request ID. Replays can revisit both remote and local state; the response/cardinality and duplicate-sync event policy is not declared.",
-      "code_refs": [
-        "lib/features/settings/settings_page_backup.dart:197-299",
-        "lib/data/app_store_identity_users.dart:90-140"
-      ]
-    },
-    {
       "requirement_id": "SEC-013.retry_idempotency",
       "reason": "Registration sends a new request on every submit and accepts no idempotency key. Only after remote success does the route cache the result and provision the local owner; duplicate server registration and local replay outcomes are unspecified.",
       "code_refs": [
