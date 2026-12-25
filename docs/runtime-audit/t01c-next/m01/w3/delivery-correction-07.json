@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Reconcile SUP-004 candidates against current central ledger",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "SUP-004.reversal",
+      "source_batch": "delivery-batch-24.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current central ledger marks this key ACCEPTED_NOT_RUN."
+    },
+    {
+      "requirement_id": "SUP-004.failure_atomicity",
+      "source_batch": "delivery-batch-25.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current central ledger marks this key ACCEPTED_NOT_RUN."
+    },
+    {
+      "requirement_id": "SUP-004.normal",
+      "source_batch": "delivery-batch-26.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current central ledger marks this key ACCEPTED_NOT_RUN."
+    },
+    {
+      "requirement_id": "SUP-004.physical_reads_writes",
+      "source_batch": "delivery-batch-26.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current central ledger marks this key ACCEPTED_NOT_RUN."
+    },
+    {
+      "requirement_id": "SUP-004.retry_idempotency",
+      "source_batch": "delivery-batch-26.json",
+      "action": "REMOVE_DUPLICATE_CANDIDATE",
+      "reason": "The current central ledger marks this key ACCEPTED_NOT_RUN."
+    }
+  ],
+  "remaining_candidate_keys": [
+    "SUP-004.calculation"
+  ]
+}
