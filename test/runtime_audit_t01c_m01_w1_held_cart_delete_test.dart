@@ -207,4 +207,42 @@ void main() {
       expect(find.byTooltip(tr.text('delete')), findsNothing);
     },
   );
+
+  testWidgets(
+    'deleting a stale held-cart identity keeps the empty list unchanged',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await _storeWithHeldCart(tester, 'stale');
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final openHeldCarts = find.widgetWithText(
+        TextButton,
+        '${tr.text('restore')} (1)',
+      );
+      await tester.tap(openHeldCarts);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final delete = find.byTooltip(tr.text('delete'));
+      expect(delete, findsOneWidget);
+      final onPressed = tester.widget<IconButton>(delete).onPressed;
+      expect(onPressed, isNotNull);
+
+      // Keep the callback's captured cart identity and invoke it after the
+      // first call has removed that identity from the in-memory list.
+      onPressed!();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('no_held_carts')), findsOneWidget);
+      onPressed();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect(
+        jsonDecode((await tester.runAsync(_heldCartJson))!) as List<dynamic>,
+        isEmpty,
+      );
+      expect(find.text(tr.text('no_held_carts')), findsOneWidget);
+    },
+  );
 }

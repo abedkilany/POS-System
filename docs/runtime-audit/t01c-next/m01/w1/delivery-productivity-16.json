@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "487e0e70c0ca08ac2c76a8e776c168a812bb2c4b",
+  "scope": "One current-ledger-filtered SAL-018 invalid-identity boundary candidate",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 1,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-018.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
+        "selector": "deleting a stale held-cart identity keeps the empty list unchanged",
+        "line": 212
+      },
+      "source_reference": "lib/features/sales/sales_page_held_carts_scanner.dart:208-246",
+      "verification_logic": "The UI delete callback captures a held-cart identity. The new case invokes that captured callback once to remove the held cart, then invokes the same callback after the ID is absent. It asserts the held-cart setting remains an empty SQLite list and the dialog remains in its no-held-carts state, exercising removeWhere's missing-identity no-op through the indexed delete route.",
+      "proposed_status": "PROPOSED_STATIC_WITNESS",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
