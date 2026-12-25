@@ -117,3 +117,10 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,205 accepted, 676 partial, 502 missing, 45 blocked globally. M03 has 301 accepted and 335 open (255 missing, 68 partial, 12 blocked). All tests remain `NOT_RUN`.
 - Latest fetched heads: W1 `c5e4401c28e8f72c373127ddc0fa824e427ed010`; W2 `83755bdf033c3487f262f38d96338c3563d3a0c7`; W3 `f30e469dd7fc8b75b0e12699db4ce3efbcc74d38`. W3 has additional duplicate-artifact replay and host-transfer replay candidates; W2 has a reset failure branch; W1 has remaining recovery paths with a relay WebSocket seam blocker.
 - No prohibited command was run. Continue review and production until remaining candidates are exhausted or receive concrete source-specific blocker entries.
+
+## Active production checkpoint 9
+
+- Decision `architect-decisions-193.json` adds AUX-028 normal subscriber-register hydration and read-only network boundary.
+- Status decision `architect-status-decisions-012.json` records two new idempotency failures as PARTIAL (AUX-013 checkpoint replay writes two artifacts/audit rows; SYS-018 Host transfer replay creates two change IDs/queue entries) and refines SYS-018.failure_atomicity with its request/outbox split.
+- Worker W1 has a new AUX-055 malformed-identity shell refresh candidate. W2 added AUX-028 read-only evidence. W3 has AUX-013/SYS-018 duplicate-effect evidence and is mapping AUX-011 witnesses to AUX-024 only when the exact shared controller route is proven.
+- Current count at this checkpoint: 2,207 accepted and 1,223 open globally; 303 accepted and 333 open in M03. All test execution remains `NOT_RUN`.

@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-028.normal",
+      "manager": "M03",
+      "manager_head": "1950610e29e41d1ec1fe0ceee84615fccd4e38d3",
+      "witness_revision": "1950610e29e41d1ec1fe0ceee84615fccd4e38d3",
+      "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_register_read_only_test.dart",
+      "line": 12,
+      "end_line": 73,
+      "selector": "AUX-028 register hydration performs only its subscriber read",
+      "reason": "The actual Admin Subscribers page hydrates one deterministic subscriber response and renders the owner/store rows from it. The witness verifies the route and visible values, certifying the normal register-read behavior for a successful response; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-028.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "1950610e29e41d1ec1fe0ceee84615fccd4e38d3",
+      "witness_revision": "1950610e29e41d1ec1fe0ceee84615fccd4e38d3",
+      "test_path": "test/runtime_audit_t01c_m03_w2_subscriber_register_read_only_test.dart",
+      "line": 12,
+      "end_line": 73,
+      "selector": "AUX-028 register hydration performs only its subscriber read",
+      "reason": "The widget witness captures the exact GET request, authenticated admin Bearer token, empty body, and subscriber route; it asserts exactly one read request and no write request while the resulting subscriber and store render. It certifies the bounded network read boundary; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-013.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "85c99497267903294323f58c3140a7cdc63f5940",
+      "witness_revision": "85c99497267903294323f58c3140a7cdc63f5940",
+      "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_replay_identity_test.dart",
+      "line": 10,
+      "selector": "M03 replaying a completed checkpoint request creates another artifact",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_DUPLICATE_ARTIFACT_EFFECT_OPEN",
+      "reason": "The unrun witness repeats the same checkpoint action, produces two distinct valid .vtb files, and records two checkpoint audit rows. The service has no stable operation ID and derives a timestamped path per invocation. This is concrete duplicate-effect evidence, not idempotency success. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "e97fa32d3f19676064ab89c63d4da5abb908fe5a9e104c4a2371f2a5cba376fd"
+    },
+    {
+      "requirement_id": "SYS-018.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "85c99497267903294323f58c3140a7cdc63f5940",
+      "witness_revision": "85c99497267903294323f58c3140a7cdc63f5940",
+      "test_path": "test/runtime_audit_t01c_m03_w3_host_transfer_replay_identity_test.dart",
+      "line": 12,
+      "selector": "M03 replaying a Host transfer request records two local commands",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_DUPLICATE_TRANSFER_EFFECT_OPEN",
+      "reason": "The unrun witness repeats the same Host transfer request intent and independently observes two distinct host_transfer change IDs and two pending durable queue entries. The local path creates a new command identity on each call; this is duplicate-effect evidence, not idempotency success. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "9337def790ed97ae9244ab0b3126fdce498326719873fe0c17396f2907dd269d"
+    },
+    {
+      "requirement_id": "SYS-018.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "85c99497267903294323f58c3140a7cdc63f5940",
+      "witness_revision": "85c99497267903294323f58c3140a7cdc63f5940",
+      "test_path": "test/runtime_audit_t01c_m03_w3_host_transfer_queue_failure_split_test.dart",
+      "line": 12,
+      "selector": "M03 host transfer queue persistence failure leaves a local split",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_REQUEST_QUEUE_SPLIT_OPEN",
+      "reason": "The unrun witness injects failure when the pending sync_queue JSON is written after requestHostTransfer persists the request row and adds the change in memory. It independently observes the request row and in-memory pending queue present while durable queue JSON lacks that change ID. This is a concrete request/outbox split, not proof of atomic failure handling; retain PARTIAL and open.",
+      "source_sha256": "04df8ca3948830141531f657aa1405950bb67eb6ae3e2f1cdd3d8a438568196b"
+    }
+  ]
+}
