@@ -30,7 +30,11 @@ void main() {
       final durableBefore = await database.customSelect(
         "SELECT value FROM settings WHERE key = 'active_user_v1'",
       ).getSingle();
+      final mirrorBefore = await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'active_user_v1'",
+      ).getSingle();
       expect(durableBefore.read<String>('value'), activeUserId);
+      expect(mirrorBefore.read<String>('value'), activeUserId);
       expect(store.security.rememberLogin, isTrue);
       final rememberBefore = await database.customSelect(
         "SELECT value FROM settings WHERE key = 'remember_login_v1'",
@@ -58,6 +62,10 @@ void main() {
         "SELECT value FROM settings WHERE key = 'active_user_v1'",
       ).getSingle();
       expect(durableAfter.read<String>('value'), activeUserId);
+      final mirrorAfter = await database.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'active_user_v1'",
+      ).getSingle();
+      expect(mirrorAfter.read<String>('value'), activeUserId);
       final rememberAfter = await database.customSelect(
         "SELECT value FROM settings WHERE key = 'remember_login_v1'",
       ).getSingle();

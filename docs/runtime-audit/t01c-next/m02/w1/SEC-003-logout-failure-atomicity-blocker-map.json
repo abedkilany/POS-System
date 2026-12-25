@@ -28,9 +28,9 @@
         "lib/data/app_store_identity_users_authentication.dart:219-237",
         "test/runtime_audit_w16_security_accounts_test.dart:134-142"
       ],
-      "verification_logic": "The candidate starts with an active owner and independently reads active_user_v1, installs a SQLite abort trigger for the logout clear write, invokes logout, then checks the in-memory active user and durable key value. The test is unexecuted and does not claim a particular recovery outcome.",
+      "verification_logic": "The candidate starts with an active owner and independently reads active_user_v1 from both settings and local_key_values, installs a SQLite abort trigger for the logout clear write, invokes logout, then checks the in-memory active user and both durable values. The test is unexecuted and does not claim a particular recovery outcome.",
       "proposed_status": "MISSING_RETAIN",
-      "blocker": "The remote transport-failure fallback is covered by a second candidate. Keep MISSING pending review and direct evidence for local settings persistence failure, because the existing active-user-key abort candidate leaves in-memory signed out while the durable key remains populated; atomicity or approved recovery is unresolved.",
+      "blocker": "The remote transport-failure fallback is covered by a second candidate. Keep MISSING pending independent review and any owner contract for local settings persistence failure, because the active-user-key abort candidate leaves in-memory signed out while the settings row and its compatibility mirror remain populated; atomicity or approved recovery is unresolved.",
       "execution": "NOT_RUN",
       "supplemental_witness": {
         "test_path": "test/runtime_audit_t01c_m02_w1_logout_remote_failure_test.dart",
