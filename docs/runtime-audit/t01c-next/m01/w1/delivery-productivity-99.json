@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "d062b1e74ac08f553e99882428c341a26fe97ce5",
+  "scope": "M01-W1 AUX-018 migration invalid-boundary filter evidence",
+  "bundle_summary": {
+    "keys": 1,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-018.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "cash phase seven migration replays legacy cash once",
+        "line": 1325
+      },
+      "source_reference": "lib/core/services/cash_phase7_migration_service_methods_01.dart:169-205; test/runtime_audit_w04_cash_cheque_behavior_test.dart:1325-1415",
+      "verification_logic": "The witness seeds one eligible positive customer receipt plus a zero-value active receipt and a positive deleted receipt. Concurrent migration runs must still report exactly one legacy receipt, create exactly one voucher and ledger row, and independent SQL counts must show no receipt voucher or cash ledger row for either invalid source identity. This checks the query filters at zero amount and deleted-row boundaries alongside the valid peer.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}

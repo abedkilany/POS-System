@@ -1344,6 +1344,22 @@ void main() {
         ''', variables: const <Variable<Object>>[
         Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
       ]);
+      await db.customInsert('''
+        INSERT INTO account_transactions
+          (id,entity_type,created_at,updated_at,deleted_at,device_id,sync_status,store_id,branch_id,
+           version,last_modified_by_device_id,sort_index,account_type,account_id,account_name,
+           transaction_date,transaction_type,reference_id,reference_no,debit,credit,currency,payment_method,note)
+        VALUES
+          ('w04-zero-receipt','account_transaction',?,?,'','dev-1','synced','store-1','main',
+            1,'dev-1',2,'customer','w04-customer','W04 customer',?,'paymentReceived','',
+            'RC-W04-ZERO',0,0,'USD','Cash','zero legacy cash receipt'),
+          ('w04-deleted-receipt','account_transaction',?,?,'2026-01-01T00:00:00.000Z','dev-1','synced','store-1','main',
+            1,'dev-1',3,'customer','w04-customer','W04 customer',?,'paymentReceived','',
+            'RC-W04-DELETED',0,50,'USD','Cash','deleted legacy cash receipt')
+        ''', variables: const <Variable<Object>>[
+        Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
+        Variable<String>(_now), Variable<String>(_now), Variable<String>(_now),
+      ]);
       final migrations = await Future.wait(<Future<dynamic>>[
         CashPhase7MigrationService(db).run(),
         CashPhase7MigrationService(db).run(),
@@ -1377,6 +1393,19 @@ void main() {
       );
       expect(voucherCount.read<int>('n'), 1);
       expect(ledgerCount.read<int>('n'), 1);
+      final invalidVoucherCount = await db.customSelect('''
+        SELECT COUNT(*) AS n FROM receipt_vouchers
+        WHERE id IN ('legacy_receipt_w04-zero-receipt',
+                     'legacy_receipt_w04-deleted-receipt')
+      ''').getSingle();
+      final invalidLedgerCount = await db.customSelect('''
+        SELECT COUNT(*) AS n FROM cash_ledger_transactions
+        WHERE reference_id IN ('legacy_receipt_w04-zero-receipt',
+                               'legacy_receipt_w04-deleted-receipt')
+          AND deleted_at = ''
+      ''').getSingle();
+      expect(invalidVoucherCount.read<int>('n'), 0);
+      expect(invalidLedgerCount.read<int>('n'), 0);
       expect(second.vouchersCreated, 0);
       expect(second.ledgerRowsCreated, 0);
       expect(location.read<double>('current_balance'), 321);
