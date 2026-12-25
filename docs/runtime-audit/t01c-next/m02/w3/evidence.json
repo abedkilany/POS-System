@@ -1422,6 +1422,28 @@
         "lib/data/app_store_inventory_count_reversal_batches.dart:286-310",
         "test/runtime_audit_w11_stock_expiry_test.dart:388-510"
       ]
+    },
+    {
+      "requirement_id": "INV-018.retry_idempotency",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "createWarehouseTransferOrder accepts warehouse IDs, items and notes but no caller-supplied stable operation identity; it generates transferId from DateTime.now().microsecondsSinceEpoch and derives order/movement IDs and idempotency keys from that new value. Repeating the same input therefore cannot be classified as a replay of the first intent by this API, and would create a distinct order identity. Keep retry idempotency open; do not infer safe retry behavior from generated per-call keys.",
+      "source_references": [
+        "lib/data/app_store_warehouse_cash.dart:110-169"
+      ]
+    },
+    {
+      "requirement_id": "INV-019.reversal",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "selector": "AUD-T01C-W12-010 editing a transfer replaces its effects at the expected version",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "The transfer-order edit case assigns the INV-018 reversal axis and exercises edit of an existing order. It asserts the corrected order quantity and source/destination stock after edit, and checks active movements and source links in the edit path. The source creates compensating movements tied to the original movement before recording replacement effects. This is a partial durable reversal witness for edit replacement, not a standalone cancel/reverse route; execution remains NOT_RUN.",
+      "source_references": [
+        "lib/data/app_store_warehouse_cash_transfer_edit.dart:90-110",
+        "lib/data/app_store_warehouse_cash_transfer_edit.dart:241-309",
+        "test/runtime_audit_w12_counts_transfers_test.dart:800-845"
+      ]
     }
   ]
 }
