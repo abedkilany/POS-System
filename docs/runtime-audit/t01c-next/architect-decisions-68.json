@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-019.cross_module",
+      "manager": "M03",
+      "manager_head": "5067a7cc8d73a24d7fe8ab07c64e87f51292ff9c",
+      "witness_revision": "5067a7cc8d73a24d7fe8ab07c64e87f51292ff9c",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
+      "line": 294,
+      "end_line": 355,
+      "selector": "M03 assistant chat reflects provider key removal from settings",
+      "reason": "The actual Assistant chat page opens provider settings, removes the configured key, and returns to the chat consumer. The test verifies the chat now shows setup required and the independent key service reports the key absent. This directly links the settings mutation to its consumer route. Execution remains NOT_RUN."
+    }
+  ]
+}
