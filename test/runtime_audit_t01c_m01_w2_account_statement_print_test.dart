@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf/pdf.dart';
@@ -8,7 +9,7 @@ import 'package:printing/src/interface.dart';
 import 'package:printing/src/output_type.dart';
 import 'package:printing/src/printer.dart';
 import 'package:ventio/core/services/account_statement_pdf_service.dart';
-import 'package:ventio/models/account_transaction.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -47,30 +48,66 @@ void main() {
       final store = await support.readyPhase5SqliteStore();
       final from = DateTime(2025, 4, 1);
       final to = DateTime(2025, 4, 30, 23, 59, 59, 999);
-      final rows = <AccountTransaction>[
-        AccountTransaction(
+      final db = SqliteMigrationManager.database!;
+      final createdAt = DateTime(2025, 4, 12).toIso8601String();
+      final fixtures = <({
+        String id,
+        String reference,
+        String date,
+        double debit,
+      })>[
+        (
           id: 'm01-w2-statement-in-period',
-          accountType: 'customer',
-          accountId: 'm01-w2-statement-customer',
-          accountName: 'M01 W2 Statement Customer',
-          date: DateTime(2025, 4, 12),
-          type: 'sale',
-          referenceId: 'sale-m01-w2-statement',
-          referenceNo: 'M01-W2-STATEMENT-01',
+          reference: 'M01-W2-STATEMENT-01',
+          date: DateTime(2025, 4, 12).toIso8601String(),
           debit: 125,
         ),
-        AccountTransaction(
+        (
           id: 'm01-w2-statement-out-of-period',
-          accountType: 'customer',
-          accountId: 'm01-w2-statement-customer',
-          accountName: 'M01 W2 Statement Customer',
-          date: DateTime(2025, 5, 1),
-          type: 'sale',
-          referenceId: 'sale-m01-w2-statement-outside',
-          referenceNo: 'M01-W2-STATEMENT-OUTSIDE',
+          reference: 'M01-W2-STATEMENT-OUTSIDE',
+          date: DateTime(2025, 5, 1).toIso8601String(),
           debit: 900,
         ),
       ];
+      for (final fixture in fixtures) {
+        await db.customInsert('''
+          INSERT INTO account_transactions
+            (id, entity_type, created_at, updated_at, deleted_at, device_id,
+             sync_status, store_id, branch_id, version,
+             last_modified_by_device_id, sort_index, account_type, account_id,
+             account_name, transaction_date, transaction_type, reference_id,
+             reference_no, debit, credit, currency, payment_method, note)
+          VALUES (?, 'account_transaction', ?, ?, '', ?, 'synced', ?, ?, 1,
+             ?, 1, 'customer', 'm01-w2-statement-customer',
+             'M01 W2 Statement Customer', ?, 'sale', ?, ?, ?, 0, 'USD', '', '')
+          ''', variables: <Variable<Object>>[
+          Variable<String>(fixture.id),
+          Variable<String>(createdAt),
+          Variable<String>(createdAt),
+          Variable<String>(store.runtime.identity.deviceId),
+          Variable<String>(store.runtime.identity.storeId),
+          Variable<String>(store.runtime.identity.branchId),
+          Variable<String>(store.runtime.identity.deviceId),
+          Variable<String>(fixture.date),
+          Variable<String>(fixture.id),
+          Variable<String>(fixture.reference),
+          Variable<double>(fixture.debit),
+        ]);
+      }
+      await store.accounting.refreshFromSqlite();
+      final rows = store.accounting.transactionsForAccount(
+        'customer',
+        'm01-w2-statement-customer',
+      );
+      expect(rows, hasLength(2));
+      expect(
+        rows.map((row) => row.referenceNo),
+        contains('M01-W2-STATEMENT-01'),
+      );
+      expect(
+        rows.map((row) => row.referenceNo),
+        contains('M01-W2-STATEMENT-OUTSIDE'),
+      );
       final observer = _StatementPrintObserver();
       final previousPlatform = PrintingPlatform.instance;
       PrintingPlatform.instance = observer;
