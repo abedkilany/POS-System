@@ -47048,6 +47048,66 @@
       "line": 10,
       "end_line": 57,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "requirement_id": "AUX-082.normal",
+      "witness_ref": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+      "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+      "reason": "Creates one real unsynced app_identity change on a saved LAN Client, removes its persisted queue row while preserving the change, then drives the exact reloadAllAfterDatabaseChange operation. The witness verifies reconciliation restores one matching host/pending queue entry for the same change ID in memory and SQLite, with the sequence unchanged. This is the indexed Client operation’s successful repair path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 28,
+      "end_line": 97,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "requirement_id": "AUX-082.physical_reads_writes",
+      "witness_ref": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+      "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+      "reason": "The witness directly queries SQLite local_key_values before queue removal, during the outbox/queue gap, and after reload reconciliation. It compares the exact change ID, queue mapping, queue target/status, and unchanged sequence with the corresponding in-memory state. This is an independent durable read of the indexed reconciliation outcome; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 28,
+      "end_line": 97,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "requirement_id": "AUX-082.cross_module",
+      "witness_ref": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+      "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+      "reason": "Drives runtime store reload and observes the receiving sync subsystem’s pending queue restored from the persisted unsynced change. The same change ID is asserted in the outbox and host/pending queue in both memory and SQLite, with no sequence change. This covers the runtime-reload → sync-queue reconciliation boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 28,
+      "end_line": 97,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "e0bedd5a0316f7c528ca9d2b0ec9ef2b744f2a3a",
+      "requirement_id": "SYS-008.failure_atomicity",
+      "witness_ref": "e0bedd5a0316f7c528ca9d2b0ec9ef2b744f2a3a",
+      "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_failure_atomicity_test.dart",
+      "line": 12,
+      "selector": "M03 factory reset failure exposes identity and product split",
+      "reason": "The unrun witness injects a SQLite abort at the later products_v4 settings write and asserts the exact injected error. After the exception, independent SQL confirms the preimage product remains durable while both runtime and persisted device identity have rotated and the in-memory catalog is empty. This is a concrete negative split for one factory-reset failure stage, not proof of atomic handling across the full reset; keep PARTIAL and open pending an agreed transaction/compensation outcome. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+      "disposition": "OPEN_PARTIAL",
+      "execution": "NOT_RUN",
+      "source_sha256": "c5d13bc68d8ce70b8d23ddee3dac62b235828ec18b78e00781294be53dec6e8b"
     }
   ],
   "architect_decisions": {
@@ -80357,6 +80417,63 @@
         "end_line": 57,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-082.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates one real unsynced app_identity change on a saved LAN Client, removes its persisted queue row while preserving the change, then drives the exact reloadAllAfterDatabaseChange operation. The witness verifies reconciliation restores one matching host/pending queue entry for the same change ID in memory and SQLite, with the sequence unchanged. This is the indexed Client operation’s successful repair path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+        "requirement_id": "AUX-082.normal",
+        "witness_ref": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+        "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+        "reason": "Creates one real unsynced app_identity change on a saved LAN Client, removes its persisted queue row while preserving the change, then drives the exact reloadAllAfterDatabaseChange operation. The witness verifies reconciliation restores one matching host/pending queue entry for the same change ID in memory and SQLite, with the sequence unchanged. This is the indexed Client operation’s successful repair path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 28,
+        "end_line": 97,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-082.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness directly queries SQLite local_key_values before queue removal, during the outbox/queue gap, and after reload reconciliation. It compares the exact change ID, queue mapping, queue target/status, and unchanged sequence with the corresponding in-memory state. This is an independent durable read of the indexed reconciliation outcome; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+        "requirement_id": "AUX-082.physical_reads_writes",
+        "witness_ref": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+        "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+        "reason": "The witness directly queries SQLite local_key_values before queue removal, during the outbox/queue gap, and after reload reconciliation. It compares the exact change ID, queue mapping, queue target/status, and unchanged sequence with the corresponding in-memory state. This is an independent durable read of the indexed reconciliation outcome; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 28,
+        "end_line": 97,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-082.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives runtime store reload and observes the receiving sync subsystem’s pending queue restored from the persisted unsynced change. The same change ID is asserted in the outbox and host/pending queue in both memory and SQLite, with no sequence change. This covers the runtime-reload → sync-queue reconciliation boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+        "requirement_id": "AUX-082.cross_module",
+        "witness_ref": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+        "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+        "reason": "Drives runtime store reload and observes the receiving sync subsystem’s pending queue restored from the persisted unsynced change. The same change ID is asserted in the outbox and host/pending queue in both memory and SQLite, with no sequence change. This covers the runtime-reload → sync-queue reconciliation boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 28,
+        "end_line": 97,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -83403,6 +83520,27 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "ea0fb646c48c7c870b9cf9bce646b85c8378e1b64953221dcbd2638ed6d43307"
+      }
+    },
+    {
+      "requirement_id": "SYS-008.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun witness injects a SQLite abort at the later products_v4 settings write and asserts the exact injected error. After the exception, independent SQL confirms the preimage product remains durable while both runtime and persisted device identity have rotated and the in-memory catalog is empty. This is a concrete negative split for one factory-reset failure stage, not proof of atomic handling across the full reset; keep PARTIAL and open pending an agreed transaction/compensation outcome. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "e0bedd5a0316f7c528ca9d2b0ec9ef2b744f2a3a",
+        "requirement_id": "SYS-008.failure_atomicity",
+        "witness_ref": "e0bedd5a0316f7c528ca9d2b0ec9ef2b744f2a3a",
+        "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_failure_atomicity_test.dart",
+        "line": 12,
+        "selector": "M03 factory reset failure exposes identity and product split",
+        "reason": "The unrun witness injects a SQLite abort at the later products_v4 settings write and asserts the exact injected error. After the exception, independent SQL confirms the preimage product remains durable while both runtime and persisted device identity have rotated and the in-memory catalog is empty. This is a concrete negative split for one factory-reset failure stage, not proof of atomic handling across the full reset; keep PARTIAL and open pending an agreed transaction/compensation outcome. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "c5d13bc68d8ce70b8d23ddee3dac62b235828ec18b78e00781294be53dec6e8b"
       }
     }
   ]

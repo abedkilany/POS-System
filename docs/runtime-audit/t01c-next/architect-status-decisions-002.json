@@ -1,0 +1,18 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-008.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "e0bedd5a0316f7c528ca9d2b0ec9ef2b744f2a3a",
+      "witness_revision": "e0bedd5a0316f7c528ca9d2b0ec9ef2b744f2a3a",
+      "test_path": "test/runtime_audit_t01c_m03_w2_factory_reset_failure_atomicity_test.dart",
+      "line": 12,
+      "selector": "M03 factory reset failure exposes identity and product split",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun witness injects a SQLite abort at the later products_v4 settings write and asserts the exact injected error. After the exception, independent SQL confirms the preimage product remains durable while both runtime and persisted device identity have rotated and the in-memory catalog is empty. This is a concrete negative split for one factory-reset failure stage, not proof of atomic handling across the full reset; keep PARTIAL and open pending an agreed transaction/compensation outcome. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "manager": "M03",
+      "manager_head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "witness_revision": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+      "line": 28,
+      "end_line": 97,
+      "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+      "requirement_id": "AUX-082.normal",
+      "reason": "Creates one real unsynced app_identity change on a saved LAN Client, removes its persisted queue row while preserving the change, then drives the exact reloadAllAfterDatabaseChange operation. The witness verifies reconciliation restores one matching host/pending queue entry for the same change ID in memory and SQLite, with the sequence unchanged. This is the indexed Client operation\u2019s successful repair path; execution remains NOT_RUN."
+    },
+    {
+      "manager": "M03",
+      "manager_head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "witness_revision": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+      "line": 28,
+      "end_line": 97,
+      "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+      "requirement_id": "AUX-082.physical_reads_writes",
+      "reason": "The witness directly queries SQLite local_key_values before queue removal, during the outbox/queue gap, and after reload reconciliation. It compares the exact change ID, queue mapping, queue target/status, and unchanged sequence with the corresponding in-memory state. This is an independent durable read of the indexed reconciliation outcome; execution remains NOT_RUN."
+    },
+    {
+      "manager": "M03",
+      "manager_head": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "witness_revision": "7c96f9ae7297f77afcdd77f02d21cf9138a6769e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+      "line": 28,
+      "end_line": 97,
+      "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+      "requirement_id": "AUX-082.cross_module",
+      "reason": "Drives runtime store reload and observes the receiving sync subsystem\u2019s pending queue restored from the persisted unsynced change. The same change ID is asserted in the outbox and host/pending queue in both memory and SQLite, with no sequence change. This covers the runtime-reload \u2192 sync-queue reconciliation boundary; execution remains NOT_RUN."
+    }
+  ]
+}

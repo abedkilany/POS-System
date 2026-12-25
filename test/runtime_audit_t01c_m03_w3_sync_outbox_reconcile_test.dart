@@ -1,0 +1,97 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/lan_sync_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
+import 'package:ventio/models/app_identity.dart';
+
+import 'runtime_audit_t01c_m03_fixture.dart';
+
+Future<Map<String, Object?>> _syncRows(M03Fixture fixture) async {
+  final rows = await fixture.database.customSelect(
+    'SELECT key, value FROM local_key_values '
+    'WHERE key IN (?, ?, ?) ORDER BY key',
+    variables: <Variable<Object>>[
+      Variable<String>(SyncSqliteStore.syncChangesKey),
+      Variable<String>(SyncSqliteStore.syncQueueKey),
+      Variable<String>(SyncSqliteStore.syncSequenceKey),
+    ],
+  ).get();
+  return <String, Object?>{
+    for (final row in rows) row.read<String>('key'): row.read<String>('value'),
+  };
+}
+
+void main() {
+  test(
+    'M03 data reload reconciles an unsynced Client change missing its queue row',
+    () async {
+      final fixture = await M03Fixture.open(
+        role: DeviceRole.client,
+        syncMode: SyncMode.lanOnly,
+      );
+      await LanSyncSettings(
+        host: '127.0.0.1',
+        port: 8787,
+        autoSyncEnabled: false,
+        hostModeEnabled: false,
+        setupComplete: true,
+        mode: LanSyncDeviceMode.client,
+        secret: 'M03-local-reconcile-secret',
+      ).save();
+      await fixture.store.sync.updateAppIdentityLocalOnly(
+        fixture.store.runtime.identity.copyWith(activeSyncTransport: 'lan'),
+      );
+      await fixture.store.runtime.updateDeviceName('M03 reconcile fixture');
+
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.sync.pendingQueue, hasLength(1));
+      final changeId = fixture.store.sync.pendingChanges.single.id;
+      final before = await _syncRows(fixture);
+      final beforeChanges =
+          jsonDecode(before[SyncSqliteStore.syncChangesKey]! as String)
+              as List<dynamic>;
+      final beforeQueue =
+          jsonDecode(before[SyncSqliteStore.syncQueueKey]! as String)
+              as List<dynamic>;
+      expect(beforeChanges, hasLength(1));
+      expect(beforeQueue, hasLength(1));
+      expect((beforeChanges.single as Map<String, dynamic>)['id'], changeId);
+      expect((beforeQueue.single as Map<String, dynamic>)['changeId'], changeId);
+
+      await LocalDatabaseService.setString(SyncSqliteStore.syncQueueKey, '[]');
+      final gap = await _syncRows(fixture);
+      expect(
+        jsonDecode(gap[SyncSqliteStore.syncChangesKey]! as String),
+        hasLength(1),
+      );
+      expect(
+        jsonDecode(gap[SyncSqliteStore.syncQueueKey]! as String),
+        isEmpty,
+      );
+
+      await fixture.store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.sync.pendingChanges.single.id, changeId);
+      expect(fixture.store.sync.pendingQueue, hasLength(1));
+      expect(fixture.store.sync.pendingQueue.single.changeId, changeId);
+      expect(fixture.store.sync.pendingQueue.single.target, 'host');
+      expect(fixture.store.sync.pendingQueue.single.status, 'pending');
+      final after = await _syncRows(fixture);
+      final afterChanges =
+          jsonDecode(after[SyncSqliteStore.syncChangesKey]! as String)
+              as List<dynamic>;
+      final afterQueue =
+          jsonDecode(after[SyncSqliteStore.syncQueueKey]! as String)
+              as List<dynamic>;
+      expect((afterChanges.single as Map<String, dynamic>)['id'], changeId);
+      expect(afterQueue, hasLength(1));
+      expect((afterQueue.single as Map<String, dynamic>)['changeId'], changeId);
+      expect(after[SyncSqliteStore.syncSequenceKey],
+          before[SyncSqliteStore.syncSequenceKey]);
+    },
+  );
+}
