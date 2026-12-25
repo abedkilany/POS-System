@@ -175,6 +175,47 @@ void main() {
     expect(report['maintenance'], isA<Map<String, dynamic>>());
   });
 
+  testWidgets('M03 concurrent technical-log clears preserve append-only audit rows',
+      (tester) async {
+    final fixture = await m03OpenWidgetFixture(tester);
+    final now = DateTime.now().toUtc();
+    await _writeTechnical(
+      fixture,
+      id: 'm03-concurrent-clear-regular',
+      message: 'regular diagnostic record',
+      time: now,
+    );
+    await _writeTechnical(
+      fixture,
+      id: 'm03-concurrent-clear-important',
+      message: 'important diagnostic record',
+      time: now,
+      important: true,
+    );
+    await _writeAudit('m03-concurrent-clear-audit', 'retained audit record');
+    final before = await fixture.database.customSelect(
+      "SELECT COUNT(*) AS row_count FROM app_logs "
+      "WHERE id LIKE 'm03-concurrent-clear-%'",
+    ).getSingle();
+    expect(before.read<int>('row_count'), 2);
+
+    final removed = await Future.wait<int>([
+      AppLogger.deleteAll(includeImportant: true),
+      AppLogger.deleteAll(includeImportant: true),
+    ]);
+
+    expect(removed.reduce((left, right) => left + right), 2);
+    final remainingTechnical = await fixture.database.customSelect(
+      "SELECT COUNT(*) AS row_count FROM app_logs "
+      "WHERE id LIKE 'm03-concurrent-clear-%'",
+    ).getSingle();
+    final retainedAudit = await fixture.database.customSelect(
+      "SELECT summary FROM audit_logs WHERE entity_id = 'm03-concurrent-clear-audit'",
+    ).getSingle();
+    expect(remainingTechnical.read<int>('row_count'), 0);
+    expect(retainedAudit.read<String>('summary'), 'retained audit record');
+  });
+
   testWidgets('M03 displayed diagnostics export remains after app fixture reopen',
       (tester) async {
     final directory = Directory.systemTemp.createTempSync('m03-diagnostics-restart-');
