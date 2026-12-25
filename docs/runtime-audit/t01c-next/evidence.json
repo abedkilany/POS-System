@@ -47468,6 +47468,21 @@
       "line": 14,
       "end_line": 81,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "5088dd9c42ec2ac248dae3a9e4a7d59b311afe2e",
+      "requirement_id": "MFG-003.cross_module",
+      "witness_ref": "5088dd9c42ec2ac248dae3a9e4a7d59b311afe2e",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "recipe deletion records its deferred inventory-account reconciliation",
+      "reason": "After creating a deliberate inventory-account versus physical valuation mismatch, the test deletes the BOM through the manufacturing owner and independently reads the exact BOM-version reconciliation marker and deferred valuation description from the accounting module's SQLite settings. Static acceptance only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 620,
+      "end_line": 665,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -81402,6 +81417,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 81,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-003.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After creating a deliberate inventory-account versus physical valuation mismatch, the test deletes the BOM through the manufacturing owner and independently reads the exact BOM-version reconciliation marker and deferred valuation description from the accounting module's SQLite settings. Static acceptance only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "5088dd9c42ec2ac248dae3a9e4a7d59b311afe2e",
+        "requirement_id": "MFG-003.cross_module",
+        "witness_ref": "5088dd9c42ec2ac248dae3a9e4a7d59b311afe2e",
+        "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+        "selector": "recipe deletion records its deferred inventory-account reconciliation",
+        "reason": "After creating a deliberate inventory-account versus physical valuation mismatch, the test deletes the BOM through the manufacturing owner and independently reads the exact BOM-version reconciliation marker and deferred valuation description from the accounting module's SQLite settings. Static acceptance only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 620,
+        "end_line": 665,
         "execution": "NOT_RUN"
       }
     }

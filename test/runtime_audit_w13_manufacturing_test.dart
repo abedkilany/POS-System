@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
@@ -614,6 +615,53 @@ void main() {
     await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
     expect(restarted.inventory.billsOfMaterials
         .singleWhere((item) => item.id == bom.id).isDeleted, isTrue);
+  });
+
+  // AUD-T01C-M02-W2-MFG-003-CROSS_MODULE
+  test('recipe deletion records its deferred inventory-account reconciliation',
+      () async {
+    final store = await support.readyPhase5SqliteStore();
+    await _seedProducts(store);
+    final bom = await _makeBom(store);
+    final inventoryAccount =
+        await AccountingService.resolveAccountRole('inventory_raw');
+    final capitalAccount =
+        await AccountingService.resolveAccountRole('owner_capital');
+    await AccountingService.createManualJournalEntry(
+      entryDate: DateTime(2026, 9, 1),
+      description: 'W2 MFG-003 inventory GL divergence fixture',
+      storeId: store.runtime.identity.storeId,
+      branchId: store.runtime.identity.branchId,
+      lines: <JournalLineDraft>[
+        JournalLineDraft(
+          accountId: inventoryAccount,
+          debit: 25,
+          credit: 0,
+        ),
+        JournalLineDraft(
+          accountId: capitalAccount,
+          debit: 0,
+          credit: 25,
+        ),
+      ],
+    );
+
+    await store.inventory.deleteBillOfMaterials(bom.id);
+
+    final deleted = store.inventory.billsOfMaterials
+        .singleWhere((item) => item.id == bom.id);
+    expect(deleted.isDeleted, isTrue);
+    final marker = await SqliteMigrationManager.database!.customSelect(
+      'SELECT value, description FROM accounting_settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable<String>('inventory_bom_account_reconciliation_pending_v1'),
+      ],
+    ).getSingle();
+    expect(marker.read<String>('value'), 'bom:${bom.id}:v${deleted.version}');
+    expect(
+      marker.read<String>('description'),
+      contains('Unified Batch valuation are reconciled'),
+    );
   });
 
   // AUD-T01C-W13-MFG-005-INVALID_BOUNDARY
