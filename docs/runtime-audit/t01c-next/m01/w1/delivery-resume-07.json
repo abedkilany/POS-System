@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "78ab256c",
+  "scope": "EXP-014/017 edit axes reallocated from M01-W2",
+  "reallocation": {
+    "architect_commit": "163f9fac",
+    "from_lane": "M01-W2",
+    "to_lane": "M01-W1",
+    "requirement_ids": [
+      "EXP-014.retry_idempotency",
+      "EXP-014.concurrency",
+      "EXP-014.failure_atomicity",
+      "EXP-014.restart",
+      "EXP-017.cross_module",
+      "EXP-017.retry_idempotency",
+      "EXP-017.concurrency",
+      "EXP-017.failure_atomicity",
+      "EXP-017.restart"
+    ],
+    "execution": "NOT_RUN"
+  },
+  "bundle_summary": {
+    "keys": 9,
+    "review_candidates": 5,
+    "gap_characterizations": 4,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "retained_w2_owned_key": {
+    "requirement_id": "EXP-014.cross_module",
+    "axis": "cross_module",
+    "owner": "M01-W2",
+    "source_commit": "9746a826",
+    "witness": {
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "selector": "AUD-T01C-M01-W2-EXP014-XMOD-RETRY-RESTART category edit feeds expense form after replay and SQLite reopen",
+      "line": 19
+    },
+    "worker_claim": false,
+    "note": "Reviewed and left with W2; no duplicate W1 case is included."
+  },
+  "requirements": [
+    {
+      "requirement_id": "EXP-014.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP014-XMOD-RETRY-RESTART category edit feeds expense form after replay and SQLite reopen",
+        "line": 19,
+        "source_commit": "9746a826",
+        "source_branch": "audit/t01c/next/m01/w2"
+      },
+      "verification_logic": "The same renamed category value is submitted again from the edited category entry. The manager still exposes one matching row, and the persisted catalog contains the renamed value without the old one.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The W2 witness was not executed. Reuse is limited to the edit replay/cardinality behavior it asserts.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-014.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
+        "selector": "EXP-014.concurrency overlapping category renames lose the first stale write",
+        "line": 214
+      },
+      "verification_logic": "Two category managers load the same original category, then independently rename it to different values. The second stale full-catalog write becomes durable; an independent settings read shows its rename and the lost first rename.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The concurrent edit flow loses the first rename. This documents a race and does not prove concurrency safety. The witness was not executed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-014.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_edit_lifecycle_test.dart",
+        "selector": "EXP-014.failure_atomicity failed category rename remains visible but is not durable",
+        "line": 59
+      },
+      "verification_logic": "A SQLite trigger rejects the category setting write after the UI renames a category. The test checks that the persisted setting remains absent and that the still-mounted form's dropdown exposes the renamed in-memory item.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The failed setting write leaves the category in application memory without a durable settings row. This is an observed failure-atomicity gap, not acceptance evidence. The witness was not executed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-014.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP014-XMOD-RETRY-RESTART category edit feeds expense form after replay and SQLite reopen",
+        "line": 19,
+        "source_commit": "9746a826",
+        "source_branch": "audit/t01c/next/m01/w2"
+      },
+      "verification_logic": "The test shuts down the SQLite store, initializes a fresh database-backed AppStore, opens the expense form, and verifies the renamed category is present after reopen.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The W2 witness was not executed. Its post-reopen category observation is reused for the restart axis; no W1 duplicate was added.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-017.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_edit_lifecycle_test.dart",
+        "selector": "EXP-017.cross_module renamed expense type is consumed by an expense record",
+        "line": 176
+      },
+      "verification_logic": "The test renames an expense type in the type manager, selects the renamed value in the expense form, saves an expense, and independently reads the durable expense row and type catalog setting to verify the consumed title/category and saved amount.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "This witness was not executed. It asserts the named expense-record receiving outcome for type rename.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-017.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP017-RETRY-RESTART type edit persists once across replay and SQLite reopen",
+        "line": 21,
+        "source_commit": "9746a826",
+        "source_branch": "audit/t01c/next/m01/w2"
+      },
+      "verification_logic": "The same renamed type value is submitted again from its edited type entry. The manager presents one matching row, and the persisted Office type list contains the renamed value without the old one.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The W2 witness was not executed. Reuse is limited to the edit replay/cardinality behavior it asserts.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-017.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
+        "selector": "EXP-017.concurrency overlapping type renames lose the first stale write",
+        "line": 265
+      },
+      "verification_logic": "Two type managers load the same Office type list, then independently rename Rent to different values. The second stale full-map write becomes durable; an independent settings read shows its rename and the lost first rename.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The concurrent edit flow loses the first rename. This documents a race and does not prove concurrency safety. The witness was not executed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-017.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_edit_lifecycle_test.dart",
+        "selector": "EXP-017.failure_atomicity failed type rename remains visible but is not durable",
+        "line": 113
+      },
+      "verification_logic": "A SQLite trigger rejects the type setting write after the UI renames a type. The test checks that the persisted setting remains absent and that the still-mounted form's dropdown exposes the renamed in-memory item.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The failed setting write leaves the type in application memory without a durable settings row. This is an observed failure-atomicity gap, not acceptance evidence. The witness was not executed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-017.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_type_owner_path_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP017-RETRY-RESTART type edit persists once across replay and SQLite reopen",
+        "line": 21,
+        "source_commit": "9746a826",
+        "source_branch": "audit/t01c/next/m01/w2"
+      },
+      "verification_logic": "The test shuts down SQLite, starts a fresh database-backed AppStore, opens the expense form, and verifies the renamed type is available for the Office category after reopen.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The W2 witness was not executed. Its post-reopen type observation is reused for the restart axis; no W1 duplicate was added.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

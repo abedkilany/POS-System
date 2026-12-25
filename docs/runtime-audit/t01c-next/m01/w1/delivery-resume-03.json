@@ -46,7 +46,7 @@
       "witness": {
         "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
         "selector": "EXP-013.concurrency overlapping category editors lose the first stale write",
-        "line": 30
+        "line": 51
       },
       "verification_logic": "Two category managers load separate copies of the same catalog before either saves. The first persists Category A; the second then persists Category B from its stale copy. The final SQLite setting contains B but not A, demonstrating the lost update through an independently read durable catalog.",
       "proposed_status": "OPEN_GAP_CHARACTERIZATION",
@@ -60,7 +60,7 @@
       "witness": {
         "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
         "selector": "EXP-016.concurrency overlapping type editors lose the first stale write",
-        "line": 104
+        "line": 125
       },
       "verification_logic": "Two type managers load separate copies of the same category/type map before either saves. The first persists Type A; the second then persists Type B from its stale copy. The final SQLite setting contains B but not A, demonstrating the lost update through an independently read durable catalog.",
       "proposed_status": "OPEN_GAP_CHARACTERIZATION",
