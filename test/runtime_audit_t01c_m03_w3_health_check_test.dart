@@ -138,6 +138,65 @@ void main() {
     });
   });
 
+  test('M03 maintenance health calculates dangling price reference count',
+      () async {
+    final fixture = await M03Fixture.open();
+    await fixture.store.catalog.addOrUpdateProduct(Product(
+      id: 'm03-health-count-valid-product',
+      name: 'M03 health count product',
+      code: 'M03-HCOUNT',
+      price: 12,
+      cost: 8,
+      stock: 0,
+      category: 'Maintenance',
+    ));
+    await fixture.store.commerce.addOrUpdateSupplier(Supplier(
+      id: 'm03-health-count-valid-supplier',
+      name: 'M03 health count supplier',
+      phone: '',
+      address: '',
+      notes: '',
+    ));
+    await fixture.store.commerce.addOrUpdateSupplierProductPrice(
+      SupplierProductPrice(
+        id: 'm03-health-count-two-dangling',
+        productId: 'm03-health-count-absent-product',
+        supplierId: 'm03-health-count-absent-supplier',
+        cost: 5,
+      ),
+    );
+    await fixture.store.commerce.addOrUpdateSupplierProductPrice(
+      SupplierProductPrice(
+        id: 'm03-health-count-one-dangling',
+        productId: 'm03-health-count-valid-product',
+        supplierId: 'm03-health-count-absent-supplier-2',
+        cost: 7,
+      ),
+    );
+
+    final summary = await MaintenanceService(fixture.store).runHealthCheck();
+    final business = _businessCheck(summary);
+    expect(business['level'], 'warning');
+    expect(business['details'], {'problemCount': 3});
+    expect(
+      business['message'],
+      contains('missing product m03-health-count-absent-product'),
+    );
+    expect(
+      business['message'],
+      contains('missing supplier m03-health-count-absent-supplier'),
+    );
+    expect(
+      business['message'],
+      contains('missing supplier m03-health-count-absent-supplier-2'),
+    );
+    final storedPrices = await fixture.database.customSelect(
+      'SELECT COUNT(*) AS row_count FROM supplier_product_prices '
+      "WHERE id IN ('m03-health-count-two-dangling', 'm03-health-count-one-dangling')",
+    ).getSingle();
+    expect(storedPrices.read<int>('row_count'), 2);
+  });
+
   testWidgets(
     'M03 MaintenancePage recheck reports missing linked rows without changing SQLite',
     (tester) async {
