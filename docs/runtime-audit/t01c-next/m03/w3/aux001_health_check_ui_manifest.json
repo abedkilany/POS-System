@@ -1,10 +1,23 @@
 {
   "bundle_id": "M03-W3-AUX-001-health-check-ui-01",
   "worker": "M03-W3",
-  "scope": "Behavioral MaintenancePage health-check candidate for invalid linked price references, physical SQLite reads, and cross-module reporting without mutation.",
-  "bundle_size": 3,
+  "scope": "Behavioral MaintenancePage health-check candidates for invalid linked price references, permission gating, physical SQLite reads, and cross-module reporting without mutation.",
+  "bundle_size": 4,
   "execution": "NOT_RUN",
   "requirements": [
+    {
+      "requirement_id": "AUX-001.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
+        "selector": "M03 restricted session cannot run maintenance Quick Recheck",
+        "line": 187
+      },
+      "source_reference": "lib/features/maintenance/maintenance_page_split_02.dart#L715-L719; lib/features/maintenance/maintenance_page_split_01.dart",
+      "verification_logic": "Applies a session with no permissions, mounts MaintenancePage, and verifies the actual Quick Recheck action has no callback and remains unavailable to that actor.",
+      "execution": "NOT_RUN"
+    },
     {
       "requirement_id": "AUX-001.invalid_boundary",
       "axis": "invalid_boundary",

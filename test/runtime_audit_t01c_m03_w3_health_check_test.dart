@@ -6,6 +6,7 @@ import 'package:ventio/core/services/app_logging_service.dart';
 import 'package:ventio/features/maintenance/maintenance_page.dart';
 import 'package:ventio/features/maintenance/maintenance_service.dart';
 import 'package:ventio/features/maintenance/maintenance_models.dart';
+import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/product.dart';
 import 'package:ventio/models/supplier.dart';
 import 'package:ventio/models/supplier_product_price.dart';
@@ -179,6 +180,42 @@ void main() {
         "WHERE id = 'm03-health-ui-invalid-price'",
       ).getSingle();
       expect(after.data, before.data);
+    },
+  );
+
+  testWidgets(
+    'M03 restricted session cannot run maintenance Quick Recheck',
+    (tester) async {
+      m03UseWideView(tester);
+      final fixture = await m03OpenWidgetFixture(tester);
+      await fixture.store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm03-health-restricted-user',
+          fullName: 'M03 restricted health session',
+          username: 'm03-health-restricted-user',
+          passwordHash: '',
+          roleId: 'm03-health-restricted-role',
+        ),
+        currentRole: 'm03-health-restricted-role',
+        permissions: const <String>{},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(
+        m03App(MaintenancePage(store: fixture.store)),
+      );
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(MaintenancePage)),
+      );
+      final recheck = find.widgetWithText(
+        FilledButton,
+        tr.text('quick_recheck'),
+      );
+      expect(recheck, findsOneWidget);
+      expect(tester.widget<FilledButton>(recheck).onPressed, isNull);
+      await tester.tap(recheck);
+      await tester.pumpAndSettle();
     },
   );
 }
