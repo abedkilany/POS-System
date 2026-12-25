@@ -1527,6 +1527,21 @@
         "lib/core/services/local_database_service_impl_03.dart:108-117",
         "test/runtime_audit_t01c_m02_w2_quick_product_failure_atomicity_test.dart:15-105"
       ]
+    },
+    {
+      "requirement_id": "PRD-020.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the injected BEFORE INSERT trigger rejects persistence of the updated supplier_product_prices row after the owner mutates its cached supplier price and records a sync change. The candidate observes cached cost 2.5, durable typed row cost 2/version 1/empty history, and one additional durable update event whose payload identifies the exact price, product, supplier, and attempted cost 2.5. This establishes a cache/entity/outbox split for the indexed mutation. It does not observe the pending queue or any rollback, restart/reload reconciliation, retry, or recovery outcome; retain PARTIAL / NOT_RUN and do not claim atomicity.",
+      "source_references": [
+        "lib/data/app_store_supplier_insights.dart:305-331",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:391-397",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:418-421",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:463-479",
+        "lib/core/storage/sqlite/business_sqlite_store_entity_upserts.dart:51-54",
+        "test/runtime_audit_t01c_m02_w2_supplier_price_failure_atomicity_test.dart:12-101",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-133.md"
+      ]
     }
   ],
   "candidates": [
