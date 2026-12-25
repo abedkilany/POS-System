@@ -27,6 +27,22 @@ void main() {
     ))!;
     final hostDeviceId = fixture.store.sync.deviceId;
     const clientDeviceId = 'm03-w1-direct-monitoring-client';
+    const existingClientDeviceId = 'm03-w1-direct-monitoring-known-client';
+    final previousSeenAt = DateTime.utc(2035, 6, 1);
+    final reportedSeenAt = DateTime.utc(2036, 6, 1, 12);
+    await LanSyncSettings.load()
+        .copyWith(
+          hostRegistry: <String, HostRegistryDevice>{
+            existingClientDeviceId: HostRegistryDevice(
+              clientDeviceId: existingClientDeviceId,
+              deviceToken: 'm03-existing-direct-token',
+              hostDeviceId: hostDeviceId,
+              deviceName: 'Old Direct client name',
+              lastSeenAt: previousSeenAt,
+            ),
+          },
+        )
+        .save();
     await LocalDatabaseService.setString(
       'account_auth_cache_v1',
       '{"accountToken":"m03-w1-direct-monitoring-account-token"}',
@@ -40,6 +56,17 @@ void main() {
         request.response.headers.contentType = ContentType.json;
         request.response.write(jsonEncode(<String, Object?>{
           'devices': <Object?>[
+            <String, Object?>{
+              'deviceId': existingClientDeviceId,
+              'deviceName': 'Refreshed Direct client name',
+              'platform': 'windows',
+              'role': 'client',
+              'transport': 'direct',
+              'lastSeenAt': reportedSeenAt.toIso8601String(),
+              'hostDeviceId': hostDeviceId,
+              'online': true,
+              'revoked': false,
+            },
             <String, Object?>{
               'deviceId': clientDeviceId,
               'deviceName': 'M03 linked Direct client',
@@ -78,6 +105,15 @@ void main() {
     expect(deviceListRequests, greaterThanOrEqualTo(1));
     expect(registry, contains(clientDeviceId));
     expect(registry[clientDeviceId]?.deviceName, 'M03 linked Direct client');
+    expect(
+      registry[existingClientDeviceId]?.deviceName,
+      'Refreshed Direct client name',
+    );
+    expect(registry[existingClientDeviceId]?.lastSeenAt, reportedSeenAt);
+    expect(
+      registry[existingClientDeviceId]?.lastSeenAt,
+      isNot(previousSeenAt),
+    );
     final rawSettings = LocalDatabaseService.getString(LanSyncSettings.storageKey);
     expect(rawSettings, isNotNull);
     final persisted = jsonDecode(rawSettings!) as Map<String, dynamic>;
@@ -95,6 +131,12 @@ void main() {
     expect(
       LanSyncSettings.load().hostRegistry[clientDeviceId]?.deviceName,
       'M03 linked Direct client',
+    );
+    expect(
+      LanSyncSettings.load()
+          .hostRegistry[existingClientDeviceId]
+          ?.deviceName,
+      'Refreshed Direct client name',
     );
   });
 }
