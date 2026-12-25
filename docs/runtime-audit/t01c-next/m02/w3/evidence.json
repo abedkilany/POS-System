@@ -1326,6 +1326,18 @@
         "lib/data/app_store_core_loading_projections.dart:124-145",
         "docs/runtime-audit/t01c-next/m02/w1/AUX-072-startup-witness-review.json"
       ]
+    },
+    {
+      "requirement_id": "PRD-017.failure_atomicity",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the injected INSERT failure exposes an application-cache/durable-row split: the attempted LBP override remains active in cache while both the business reader and direct SQL count show no added durable row. No rollback or compensation is demonstrated. The candidate covers only creation/insertion for one product-price/currency tuple; the same owner also has an update branch and a separate remove path that marks an existing override inactive before an awaited upsert, neither of which is exercised by this failure case. Keep PARTIAL pending relevant update/removal failure witnesses and an approved recovery outcome; execution remains NOT_RUN.",
+      "source_references": [
+        "test/runtime_audit_pricing_test.dart:101-165",
+        "lib/data/app_store_pricing_costing.dart:520-580",
+        "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:291-304",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-122.md"
+      ]
     }
   ],
   "candidates": [
