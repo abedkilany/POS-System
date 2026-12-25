@@ -1,0 +1,849 @@
+{
+  "source_architect_branch": "audit/t01c/next/m03/architect-resume",
+  "source_architect_head": "03a8a00a1be0000893039949631b5d0f3591a2af",
+  "tracking_manager": "M03",
+  "tracking_lane": "M03-W2",
+  "execution": "NOT_RUN",
+  "counts": {
+    "assigned": 212,
+    "accepted_not_run": 51,
+    "missing": 139,
+    "partial": 18,
+    "blocked": 4,
+    "open": 161
+  },
+  "candidate_review": {
+    "requirement_id": "SYS-012.failure_atomicity",
+    "central_status_at_source": "MISSING",
+    "disposition": "OBSERVED_SPLIT_OPEN",
+    "test_path": "test/runtime_audit_t01c_m03_w2_database_delete_failure_test.dart",
+    "selector": "M03 selected-row deletion persists before its audit write fails",
+    "test_line": 36,
+    "assertion_lines": [
+      101,
+      116,
+      119,
+      120,
+      128,
+      142
+    ],
+    "source_references": [
+      "docs/runtime-audit/matrices.json#L12269-L12280",
+      "lib/features/database/database_page_methods_01.dart#L51-L83",
+      "lib/features/database/database_page_methods_01.dart#L553",
+      "lib/features/database/database_page_methods_03.dart#L173-L180",
+      "lib/core/services/local_database_service_impl_03.dart#L109-L117",
+      "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart#L809-L836",
+      "lib/core/services/app_logging_service_split_02.dart#L47-L73"
+    ],
+    "static_result": "The UI handler removes the selected item from a local list and awaits `_writeSelectedKey`. That method persists the reduced settings JSON before calling AuditLogger and before refreshing/reloading the page. A trigger aborts the later raw_write audit insert. Assertions compare the changed durable settings value, stale preimage still displayed in DatabasePage, and absent durable audit row at failure time. AuditLogger retains the failed record for a later flush; the test removes the trigger and flushes the queued record after taking the failure snapshot to keep test state clean.",
+    "decision": "This is a negative failure-path witness. It demonstrates a split between the committed settings value and the missing durable audit record at the injected failure boundary, so it must not be accepted as proving failure atomicity. Keep the requirement open/partial; no central ledger edit is made."
+  },
+  "remaining_open_keys": [
+    {
+      "requirement_id": "SYS-003.normal",
+      "status": "BLOCKED",
+      "reason_code": "M03-MERGE-ENTRY"
+    },
+    {
+      "requirement_id": "SYS-003.permissions",
+      "status": "BLOCKED",
+      "reason_code": "M03-MERGE-ENTRY"
+    },
+    {
+      "requirement_id": "SYS-003.calculation",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-003.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-003.sync",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-006.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-006.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-006.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-008.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-008.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-008.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-008.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-008.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-012.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-012.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-015.invalid_boundary",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-015.permissions",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-015.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-015.restart",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-017.normal",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-017.invalid_boundary",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-017.physical_reads_writes",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-017.cross_module",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-017.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-017.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-017.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-017.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-017.sync",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "SYS-019.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-019.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED"
+    },
+    {
+      "requirement_id": "SYS-020.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED"
+    },
+    {
+      "requirement_id": "SYS-021.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-024.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-024.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-025.concurrency",
+      "status": "PARTIAL",
+      "reason_code": "W20-RETRY-AND-ACK"
+    },
+    {
+      "requirement_id": "SYS-025.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "W20-RETRY-AND-ACK"
+    },
+    {
+      "requirement_id": "SYS-027.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-027.failure_atomicity",
+      "status": "BLOCKED",
+      "reason_code": "IMPLEMENTATION_BACKUP_SETTINGS_SPLIT_WRITES"
+    },
+    {
+      "requirement_id": "SYS-032.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-032.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-032.physical_reads_writes",
+      "status": "PARTIAL",
+      "reason_code": "W17-PROVIDER-BOUNDARY"
+    },
+    {
+      "requirement_id": "SYS-032.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-032.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-032.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-032.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-037.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-037.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-037.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-037.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-037.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-037.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-038.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-038.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-038.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-038.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-038.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-041.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-041.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-041.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "SYS-041.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-002.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-004.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-014.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-014.calculation",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-023.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-023.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-023.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-023.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-023.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-023.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-023.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-023.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF"
+    },
+    {
+      "requirement_id": "AUX-023.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-028.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-028.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-028.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-028.calculation",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-028.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-033.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-033.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-033.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-033.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-033.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-034.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-038.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-038.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-038.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-040.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-040.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-040.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-040.reversal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-040.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-043.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-043.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-045.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-045.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-045.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-045.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-045.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-048.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-048.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-048.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-048.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-048.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-048.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-050.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-050.calculation",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-050.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-065.failure_atomicity",
+      "status": "BLOCKED",
+      "reason_code": "M03-SYNC-ATOMICITY"
+    },
+    {
+      "requirement_id": "AUX-067.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-067.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-067.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-067.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-067.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-067.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-067.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-067.sync",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-070.sync",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.normal",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.invalid_boundary",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.permissions",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.physical_reads_writes",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.cross_module",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.retry_idempotency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.concurrency",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.failure_atomicity",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.restart",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    },
+    {
+      "requirement_id": "AUX-077.sync",
+      "status": "MISSING",
+      "reason_code": "NO_WORKER_CLAIM"
+    }
+  ]
+}

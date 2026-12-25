@@ -1,0 +1,20 @@
+{
+  "bundle_id": "M03-W2-SYS-012-database-delete-failure-atomicity-01",
+  "worker": "M03-W2",
+  "source_architect_head": "03a8a00a1be0000893039949631b5d0f3591a2af",
+  "execution": "NOT_RUN",
+  "disposition": "OBSERVED_SPLIT_OPEN",
+  "requirement": {
+    "requirement_id": "SYS-012.failure_atomicity",
+    "axis": "failure_atomicity",
+    "central_status_at_source": "MISSING",
+    "witness": {
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_delete_failure_test.dart",
+      "selector": "M03 selected-row deletion persists before its audit write fails",
+      "line": 36
+    },
+    "source_reference": "lib/features/database/database_page_methods_01.dart#L51-L83; lib/features/database/database_page_methods_03.dart#L173-L180; lib/core/services/local_database_service_impl_03.dart#L109-L117; lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart#L809-L836; lib/core/services/app_logging_service_split_02.dart#L50-L69",
+    "verification_logic": "Drives the DatabasePage PopupMenuButton onSelected callback with deleteSelected under an authorized manager, confirms deletion, and injects RAISE(ABORT) in the later raw_write audit insert. At the failure snapshot it independently reads the reduced settings JSON, sees the old row still shown in the DatabasePage because _reload was not reached, and sees no durable raw_write audit row. The audit logger retains the failed event in memory; after observing the split, the test removes the trigger and flushes that pending event for cleanup.",
+    "review": "This candidate demonstrates a failure-path split between a durable settings mutation, a stale UI preimage, and a missing durable audit row. It is a negative witness only; do not accept as proving failure atomicity. Keep the requirement open/partial."
+  }
+}
