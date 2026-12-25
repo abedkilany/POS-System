@@ -48803,6 +48803,21 @@
       "line": 91,
       "end_line": 150,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "04a3c4d98439c8f275ec3996bcf255a81c619326",
+      "requirement_id": "AUX-051.permissions",
+      "witness_ref": "04a3c4d98439c8f275ec3996bcf255a81c619326",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+      "selector": "reportsExport actor can export an assistant PDF report",
+      "reason": "The widget witness applies an actor with reportsExport, seeds an assistant turn containing a report, opens the actual PDF export route, and verifies one picker request and a PDF-signature artifact. It certifies the authorized report-export path for this permission; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 39,
+      "end_line": 92,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84240,6 +84255,25 @@
         "end_line": 150,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-051.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget witness applies an actor with reportsExport, seeds an assistant turn containing a report, opens the actual PDF export route, and verifies one picker request and a PDF-signature artifact. It certifies the authorized report-export path for this permission; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "04a3c4d98439c8f275ec3996bcf255a81c619326",
+        "requirement_id": "AUX-051.permissions",
+        "witness_ref": "04a3c4d98439c8f275ec3996bcf255a81c619326",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+        "selector": "reportsExport actor can export an assistant PDF report",
+        "reason": "The widget witness applies an actor with reportsExport, seeds an assistant turn containing a report, opens the actual PDF export route, and verifies one picker request and a PDF-signature artifact. It certifies the authorized report-export path for this permission; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 39,
+        "end_line": 92,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -87805,6 +87839,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "f14016b79317e6fc51dd6659f9f9eccd0a4001bb5a0c077568be898868140d00"
+      }
+    },
+    {
+      "requirement_id": "AUX-065.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_COMPACTION_EVENT_QUEUE_SPLIT",
+      "reason": "The unrun Host compaction witness acknowledges four changes above the peer safe floor, then injects failure at sync_queue deletion. Independent before/after SQL counts show sync_events decreased while queue rows remain unchanged; the in-memory history length also decreased and the queue length did not. This is a concrete multi-table compaction split, not atomic completion. Reclassify BLOCKED to PARTIAL and keep open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "96a0c0a639c7e087571bb480842482e3b8fecd36",
+        "requirement_id": "AUX-065.failure_atomicity",
+        "witness_ref": "96a0c0a639c7e087571bb480842482e3b8fecd36",
+        "test_path": "test/runtime_audit_t01c_m03_w2_sync_compaction_failure_test.dart",
+        "line": 9,
+        "selector": "AUX-065 failed compaction can split durable sync history tables",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "624e16b4ce0467a40146f3cbed5d75ca9ac6d1748479344b61cb1c5d335c9620"
       }
     }
   ]

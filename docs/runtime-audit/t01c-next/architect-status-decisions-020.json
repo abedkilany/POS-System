@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-065.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "96a0c0a639c7e087571bb480842482e3b8fecd36",
+      "witness_revision": "96a0c0a639c7e087571bb480842482e3b8fecd36",
+      "test_path": "test/runtime_audit_t01c_m03_w2_sync_compaction_failure_test.dart",
+      "line": 9,
+      "selector": "AUX-065 failed compaction can split durable sync history tables",
+      "from": "BLOCKED",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_COMPACTION_EVENT_QUEUE_SPLIT",
+      "reason": "The unrun Host compaction witness acknowledges four changes above the peer safe floor, then injects failure at sync_queue deletion. Independent before/after SQL counts show sync_events decreased while queue rows remain unchanged; the in-memory history length also decreased and the queue length did not. This is a concrete multi-table compaction split, not atomic completion. Reclassify BLOCKED to PARTIAL and keep open; execution remains NOT_RUN.",
+      "source_sha256": "624e16b4ce0467a40146f3cbed5d75ca9ac6d1748479344b61cb1c5d335c9620"
+    }
+  ]
+}

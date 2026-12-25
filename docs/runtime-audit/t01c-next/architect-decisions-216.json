@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-051.permissions",
+      "manager": "M03",
+      "manager_head": "04a3c4d98439c8f275ec3996bcf255a81c619326",
+      "witness_revision": "04a3c4d98439c8f275ec3996bcf255a81c619326",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_report_pdf_permission_test.dart",
+      "line": 39,
+      "end_line": 92,
+      "selector": "reportsExport actor can export an assistant PDF report",
+      "reason": "The widget witness applies an actor with reportsExport, seeds an assistant turn containing a report, opens the actual PDF export route, and verifies one picker request and a PDF-signature artifact. It certifies the authorized report-export path for this permission; execution remains NOT_RUN."
+    }
+  ]
+}
