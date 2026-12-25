@@ -1020,6 +1020,16 @@ void main() {
       final store = await support.readyPhase5SqliteStore();
       final db = SqliteMigrationManager.database!;
       const trigger = 'audit_w14_fail_store_profile';
+      final profileSettingsBefore = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final profileMirrorBefore = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final profileEventsBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store'",
+      ).getSingle();
       await db.customStatement('''
         CREATE TRIGGER $trigger BEFORE INSERT ON settings
         WHEN NEW.key = 'store_profile_v5'
@@ -1074,6 +1084,25 @@ void main() {
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle();
       expect(persistedAfterFailure.read<String>('value'), persistedProfileBefore);
+      final profileSettingsAfter = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final profileMirrorAfter = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final profileEventsAfter = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store'",
+      ).getSingle();
+      expect(
+        profileSettingsAfter.read<String>('value'),
+        profileSettingsBefore.read<String>('value'),
+      );
+      expect(
+        profileMirrorAfter.read<String>('value'),
+        profileMirrorBefore.read<String>('value'),
+      );
+      expect(profileEventsAfter.read<int>('n'), profileEventsBefore.read<int>('n'));
       await store.runtime.reloadAllAfterDatabaseChange();
       expect(store.runtime.profile.name, before.name);
       final durableAfter = await db.customSelect(
