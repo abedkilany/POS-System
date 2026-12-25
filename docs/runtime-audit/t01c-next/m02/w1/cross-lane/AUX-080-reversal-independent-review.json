@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent review",
+  "candidate_lane": "M02-W3",
+  "requirement": "AUX-080.reversal",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/core/services/account_auth_service.dart:244-284",
+    "lib/core/services/account_auth_service.dart:105-107",
+    "lib/core/services/local_database_service_impl_01.dart:329-347"
+  ],
+  "technical_blocker": "migrateLegacySecrets writes admin/account/refresh tokens to platform secure storage and removes the token fields from the SQLite cache only after all secure writes succeed. No migration inverse or compensation routine exists. Reversing this migration by copying tokens back into ordinary SQLite would re-expose credential material, and no owner-approved contract authorizes that behavior. AccountAuthCache.clear deletes secure tokens and the cache; that is account-data deletion, not reversal of the migration while preserving credentials or attributable history. Keep MISSING until an approved recovery/reversal contract specifies safe destination and exact durable effects.",
+  "scope_note": "No test was executed."
+}
