@@ -46,6 +46,21 @@ void main() {
       expect(row.read<String>('unit_id'), 'base');
       expect(row.read<String>('base_currency_code'), 'USD');
       expect(row.read<double>('base_amount'), 8.5);
+      final historyRow =
+          await SqliteMigrationManager.database!.customSelect(
+        'SELECT product_id, price_list_id, currency_code, old_amount, new_amount '
+        'FROM product_price_history WHERE product_id = ? AND price_list_id = ? '
+        'ORDER BY changed_at DESC LIMIT 1',
+        variables: <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('wholesale'),
+        ],
+      ).getSingle();
+      expect(historyRow.read<String>('product_id'), productId);
+      expect(historyRow.read<String>('price_list_id'), 'wholesale');
+      expect(historyRow.read<String>('currency_code'), 'USD');
+      expect(historyRow.read<double>('old_amount'), 0);
+      expect(historyRow.read<double>('new_amount'), 8.5);
       final history = await store.catalog.productPriceHistoryForProduct(productId);
       expect(
         history.any((entry) =>
