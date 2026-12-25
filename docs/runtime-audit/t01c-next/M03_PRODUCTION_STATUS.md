@@ -161,3 +161,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Latest ledger: 2,227 accepted and 1,201 open globally. M03 has 323 accepted and 313 open. Tests remain `NOT_RUN`.
 - W1 continued through AUX-012 retry/failure; W2 is looking at SYS-021 and feasible Direct/update axes; W3 has been restarted after saving its AUX-009 blockers and continues on a distinct M03 key. Current fetched heads follow.
 - No test/analyzer/build/app/CI was run. Worker configuration stays gpt-6-luna/high by dispatch and confirmation; architect runtime itself is not inspectable.
+
+## Active production checkpoint 15
+
+- Decision `architect-decisions-206.json` accepts SYS-021.concurrent LAN pairing creation against a loopback Host with independent persisted-secret readback.
+- Status decisions `architect-status-decisions-016.json` and `017.json` document SYS-044 wipe/reset failure and replay splits, plus SYS-007 factory-reset identity rotation on replay. These remain PARTIAL/open.
+- Current ledger: 2,228 accepted, 681 partial, 474 missing, 45 blocked globally (1,200 open). M03 has 324 accepted, 73 partial, 227 missing, 12 blocked (312 open).
+- New worker candidates: W2 SYS-027 backup settings sequential-write failure; W3 AUX-075 local Sync Monitoring host registry view. W1 is continuing M03-W1. Current worker heads after fetch are listed below.
+- No tests, analyzer, build, app, or CI were run. All tests remain NOT_RUN.

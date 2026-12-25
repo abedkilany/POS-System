@@ -48623,6 +48623,21 @@
       "line": 11,
       "end_line": 41,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "c034676df9c5c0563ce6e7d295308113b4265fd5",
+      "requirement_id": "SYS-021.concurrency",
+      "witness_ref": "c034676df9c5c0563ce6e7d295308113b4265fd5",
+      "test_path": "test/runtime_audit_t01c_m03_w2_lan_pairing_concurrency_test.dart",
+      "selector": "SYS-021 overlapping LAN pairing requests keep a persisted live code",
+      "reason": "Two overlapping UnifiedSyncEngine.createPairingCode calls use the actual LAN transport against a loopback Host. The witness independently verifies successful codes are distinct and the persisted Host secret matches one successful code while host setup remains complete. It certifies the concurrent local pairing outcome; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 54,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -83832,6 +83847,25 @@
         "end_line": 41,
         "execution": "NOT_RUN"
       }
+    },
+    "SYS-021.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two overlapping UnifiedSyncEngine.createPairingCode calls use the actual LAN transport against a loopback Host. The witness independently verifies successful codes are distinct and the persisted Host secret matches one successful code while host setup remains complete. It certifies the concurrent local pairing outcome; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c034676df9c5c0563ce6e7d295308113b4265fd5",
+        "requirement_id": "SYS-021.concurrency",
+        "witness_ref": "c034676df9c5c0563ce6e7d295308113b4265fd5",
+        "test_path": "test/runtime_audit_t01c_m03_w2_lan_pairing_concurrency_test.dart",
+        "selector": "SYS-021 overlapping LAN pairing requests keep a persisted live code",
+        "reason": "Two overlapping UnifiedSyncEngine.createPairingCode calls use the actual LAN transport against a loopback Host. The witness independently verifies successful codes are distinct and the persisted Host secret matches one successful code while host setup remains complete. It certifies the concurrent local pairing outcome; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 54,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -87307,6 +87341,60 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "88cad3fd3a284ac99fce3e8a92d58b2d7c049a812260b3e25f1cdd7629c974a7"
+      }
+    },
+    {
+      "requirement_id": "SYS-007.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "RESET_REPLAY_ROTATES_DEVICE_ID",
+      "reason": "The unrun witness applies the same local factory reset twice. Both calls leave business data empty and identity standalone/localOnly, but each replay generates a new deviceId. This is concrete non-idempotent identity mutation and does not certify replay stability; retain PARTIAL and open.",
+      "case": {
+        "manager": "M03",
+        "head": "a188b8de54d4b1af666906aca5e89cd6b0c8fbef",
+        "requirement_id": "SYS-007.retry_idempotency",
+        "witness_ref": "2320b6d0e19534af59a9205bee7856f6f15a1e37",
+        "test_path": "test/runtime_audit_t01c_m03_w1_factory_reset_retry_test.dart",
+        "line": 9,
+        "selector": "replaying local factory reset keeps data empty but rotates identity again",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "76f15a0c93456be72e3deea9b82ebc7506ff367f8ff412c878420ba700eec0cd"
+      }
+    },
+    {
+      "requirement_id": "SYS-044.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_WIPE_ACK_RESET_SPLIT_OPEN",
+      "reason": "The unrun LAN Host witness receives the remote wipe command, sends device-wipe acknowledgement, then injects failure in the local products_v4 reset write. It compares the observed old-ID ACK and cleared in-memory products/new standalone identity with the preserved raw SQLite product row. The ACK/reset sequence is not atomic; keep PARTIAL and open, execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a188b8de54d4b1af666906aca5e89cd6b0c8fbef",
+        "requirement_id": "SYS-044.failure_atomicity",
+        "witness_ref": "a188b8de54d4b1af666906aca5e89cd6b0c8fbef",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_revocation_failure_atomicity_test.dart",
+        "line": 12,
+        "selector": "LAN wipe acknowledgement precedes local reset persistence failure",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "37ad44d3c3e479b46a3bd385f0041f2a7a56a6f37524a70de643e1c9af9c78cc"
+      }
+    },
+    {
+      "requirement_id": "SYS-044.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "WIPE_REPLAY_ROTATES_IDENTITY_OPEN",
+      "reason": "The unrun loopback Host witness delivers the same wipeRequired response twice. Both calls acknowledge, and the second acknowledgement uses the first reset’s new device ID while the client rotates identity again. Business data remains empty, but the replay is not idempotent for identity; keep PARTIAL and open, execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5c704dd4bb24c53523a8ac650cee0d4e56b213b7",
+        "requirement_id": "SYS-044.retry_idempotency",
+        "witness_ref": "5c704dd4bb24c53523a8ac650cee0d4e56b213b7",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_revocation_retry_test.dart",
+        "line": 14,
+        "selector": "replayed LAN wipe command acknowledges each reset identity",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "c6bc10efe2b46a75d39eac40ae0d0c532619ca3b302a423b80ac1a5999c53f42"
       }
     }
   ]

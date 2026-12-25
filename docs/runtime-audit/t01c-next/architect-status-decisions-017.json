@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-044.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "5c704dd4bb24c53523a8ac650cee0d4e56b213b7",
+      "witness_revision": "5c704dd4bb24c53523a8ac650cee0d4e56b213b7",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_revocation_retry_test.dart",
+      "line": 14,
+      "selector": "replayed LAN wipe command acknowledges each reset identity",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "WIPE_REPLAY_ROTATES_IDENTITY_OPEN",
+      "reason": "The unrun loopback Host witness delivers the same wipeRequired response twice. Both calls acknowledge, and the second acknowledgement uses the first reset\u2019s new device ID while the client rotates identity again. Business data remains empty, but the replay is not idempotent for identity; keep PARTIAL and open, execution remains NOT_RUN.",
+      "source_sha256": "c6bc10efe2b46a75d39eac40ae0d0c532619ca3b302a423b80ac1a5999c53f42"
+    }
+  ]
+}

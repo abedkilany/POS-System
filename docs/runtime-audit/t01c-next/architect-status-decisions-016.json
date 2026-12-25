@@ -1,0 +1,34 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-007.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "a188b8de54d4b1af666906aca5e89cd6b0c8fbef",
+      "witness_revision": "2320b6d0e19534af59a9205bee7856f6f15a1e37",
+      "test_path": "test/runtime_audit_t01c_m03_w1_factory_reset_retry_test.dart",
+      "line": 9,
+      "selector": "replaying local factory reset keeps data empty but rotates identity again",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "RESET_REPLAY_ROTATES_DEVICE_ID",
+      "reason": "The unrun witness applies the same local factory reset twice. Both calls leave business data empty and identity standalone/localOnly, but each replay generates a new deviceId. This is concrete non-idempotent identity mutation and does not certify replay stability; retain PARTIAL and open.",
+      "source_sha256": "76f15a0c93456be72e3deea9b82ebc7506ff367f8ff412c878420ba700eec0cd"
+    },
+    {
+      "requirement_id": "SYS-044.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "a188b8de54d4b1af666906aca5e89cd6b0c8fbef",
+      "witness_revision": "a188b8de54d4b1af666906aca5e89cd6b0c8fbef",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_revocation_failure_atomicity_test.dart",
+      "line": 12,
+      "selector": "LAN wipe acknowledgement precedes local reset persistence failure",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_WIPE_ACK_RESET_SPLIT_OPEN",
+      "reason": "The unrun LAN Host witness receives the remote wipe command, sends device-wipe acknowledgement, then injects failure in the local products_v4 reset write. It compares the observed old-ID ACK and cleared in-memory products/new standalone identity with the preserved raw SQLite product row. The ACK/reset sequence is not atomic; keep PARTIAL and open, execution remains NOT_RUN.",
+      "source_sha256": "37ad44d3c3e479b46a3bd385f0041f2a7a56a6f37524a70de643e1c9af9c78cc"
+    }
+  ]
+}
