@@ -52,6 +52,13 @@ void main() {
       } finally {
         await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
       }
+
+      await store.runtime.reloadAllAfterDatabaseChange();
+      final reloadedOwner = store.security.users.singleWhere(
+        (user) => user.id == cachedBefore.id,
+      );
+      expect(reloadedOwner.passwordHash, durableBefore.passwordHash);
+      expect(reloadedOwner.updatedAt, durableBefore.updatedAt);
     },
   );
 }
