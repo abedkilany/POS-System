@@ -9,7 +9,7 @@
     "current_status_counts": {
       "PARTIAL": 1
     },
-    "evidence_update": "Exact witness proves validation/authorization refusals leave durable line uncounted and successful count survives restart; source shows live row/dirty snapshot precede save. No persistence failure injection; PARTIAL/NOT_RUN preserved.",
+    "evidence_update": "Adds an unexecuted injected count-line persistence failure candidate comparing the changed in-memory line with an independent durable count-session read. Status remains PARTIAL / NOT_RUN pending review and any owner recovery contract.",
     "acceptance_claims": 0,
     "execution": "NOT_RUN"
   },
@@ -19,21 +19,18 @@
       "axis": "failure_atomicity",
       "current_status": "PARTIAL",
       "witness": {
-        "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
-        "selector": "AUD-T01C-W12-002 count line rejects negative and unknown products atomically",
-        "line_start": 141,
-        "line_end": 222,
-        "source_commit": "8de78e446ff09645f46a15f537b5fea427a3b802",
-        "source_branch": "audit/t01c/m02/w12",
-        "line": 141
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_line_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-013-FA-01 count line write failure compares live and durable state",
+        "line_start": 11,
+        "line_end": 79
       },
       "source_reference": [
         "lib/data/app_store_inventory.dart:67-110",
-        "test/runtime_audit_w12_counts_transfers_test.dart:141-222"
+        "test/runtime_audit_t01c_m02_w1_inventory_count_line_failure_atomicity_test.dart:11-79"
       ],
-      "verification_logic": "The witness checks negative quantity, unknown product, and unauthorized actor refusals; independent SQLite reads show the count line remains uncounted. A successful count then survives AppStore shutdown/reconstruction with countedQty=3 (test 200-219). Source ordering makes validation before mutation at 73-92, then replaces the in-memory session and registers dirty state at 101-108 before awaiting `_saveDirty` at 109. No witness injects failure at this persistence await.",
+      "verification_logic": "The candidate creates an open count session, injects an SQLite abort trigger for the session row, calls countInventoryLine, captures the expected persistence exception, then compares the updated in-memory line with an independent SQLite read of the durable session. The test is unexecuted and makes no rollback-outcome claim.",
       "proposed_status": "PARTIAL_RETAIN",
-      "blocker": "Keep PARTIAL: the existing \u201catomic\u201d cases are pre-mutation validation/permission refusals, not a failure after live mutation. No rollback behavior is established for persistence failure across in-memory session, dirty snapshot, and durable SQLite row.",
+      "blocker": "Worker candidate only and NOT_RUN. Keep PARTIAL pending independent review, permitted execution evidence, and any owner-defined recovery or compensation behavior for the live/durable count-line split.",
       "execution": "NOT_RUN"
     }
   ]
