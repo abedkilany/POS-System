@@ -1735,15 +1735,16 @@
       "requirement_id": "SET-004.failure_atomicity",
       "status": "PARTIAL_RETAIN",
       "execution": "NOT_RUN",
-      "reason": "Independent review confirms the candidate directly compares both settings and local_key_values preimages and counts durable store_profile events, but its expected unchanged cache and unchanged event count conflict with the production write order. updateStoreProfile assigns `_storeProfile` and calls `_recordSyncChange` before awaiting `_saveDirty`; `_recordSyncChange` appends to in-memory changes, and the SQLite hot path schedules profile persistence separately from sync-event/queue persistence. The matching W2 SET-012 failure candidate observes the cache ahead and one durable event despite the profile insert abort. Thus SET-004's asserted no-mutation result is not source-supported and should not be accepted as passing atomicity; retain PARTIAL / NOT_RUN pending candidate correction or resolution.",
+      "reason": "Independent review of W2's corrected candidate confirms its assertions now match source order: updateStoreProfile changes `_storeProfile` and stages one SyncChange before `_saveDirty`; the SQLite hot path schedules profile, sync-event, and queue writes separately. With the profile insert aborted, the test expects attempted cache/in-memory change, settings and local_key_values at their captured preimages, one added durable event and pending row with attempted payload fields, and a later reload to the pre-call durable profile. This is source-consistent split-failure evidence. It documents divergence and reload state but does not establish an accepted rollback/compensation contract or passing failure atomicity; retain PARTIAL / NOT_RUN.",
       "source_references": [
         "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
         "lib/data/app_store_persistence_sync_core_outbox.dart:92-160",
         "lib/data/app_store_persistence_sync_core_dirty_writes.dart:364-479",
         "lib/core/services/local_database_service_impl_03.dart:108-117",
-        "test/runtime_audit_w14_store_currency_test.dart:983-1060",
+        "test/runtime_audit_w14_store_currency_test.dart:983-1150",
         "test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart:102-220",
-        "docs/runtime-audit/t01c-next/m02/w2/continuation-145.md"
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-145.md",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-147.md"
       ]
     },
     {
@@ -1757,6 +1758,18 @@
         "lib/data/app_store_sales_returns_create_sale.dart:210-310",
         "test/runtime_audit_w14_store_currency_test.dart:361-432",
         "docs/runtime-audit/t01c-next/m02/w2/continuation-146.md"
+      ]
+    },
+    {
+      "requirement_id": "SET-007.concurrency",
+      "status": "PARTIAL_RETAIN",
+      "execution": "NOT_RUN",
+      "reason": "Independent review confirms the candidate calls updateStoreProfile concurrently with two distinct full snapshots and then reloads the profile. It accepts only the complete A tuple (including rate 92,000 and LBP invoice settings) or complete B tuple (with initial values), so the witness is aimed at rejecting a hybrid profile. It does not directly read the durable settings row or sync/outbox effects and has no controlled barrier to prove a particular interleaving; Future.wait alone does not define a winner. Retain PARTIAL / NOT_RUN pending independent durable/postimage coverage and a deterministic overlap boundary.",
+      "source_references": [
+        "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
+        "lib/data/app_store_persistence_sync_core_dirty_writes.dart:364-479",
+        "test/runtime_audit_w14_store_currency_test.dart:572-630",
+        "docs/runtime-audit/t01c-next/m02/w2/continuation-147.md"
       ]
     },
     {
