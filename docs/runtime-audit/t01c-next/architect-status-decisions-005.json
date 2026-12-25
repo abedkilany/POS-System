@@ -1,0 +1,32 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-006.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "7b97731d06ec05c0004b35c71ea29d4b6079a0af",
+      "witness_revision": "e1921390e00562b295dd9f0754db1cf794fece71",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_start_failure_atomicity_test.dart",
+      "line": 9,
+      "selector": "failed assistant exchange insert leaves no turn but an orphan conversation",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun witness injects an abort on assistant_chat_turns insert after beginExchange has inserted the conversation row. Independent SQLite queries show one durable orphan conversation and zero turns after the call throws; listConversations omits the zero-turn row. Static review confirms conversation insert and turn insert are separate awaited writes with no enclosing transaction. This is a concrete durable failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-039.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "0cd8daece6881c8ef6a01a08578a7af87fc57ab5",
+      "witness_revision": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+      "test_path": "test/runtime_audit_t01c_m03_w3_database_delete_behavior_test.dart",
+      "line": 131,
+      "selector": "M03 database-key deletion leaves durable deletion before a failed audit write",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun widget witness injects an SQLite abort at the database delete audit insert after the selected local key has already been deleted. It observes the injected error, verifies the key is absent in SQLite, verifies the audit row is also absent, and sees the selected key remain stale in the UI because runtime refresh/reload did not finish. Static review shows key deletion, audit insert, runtime refresh, and reload are separate awaited steps. This is a concrete failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN."
+    }
+  ]
+}

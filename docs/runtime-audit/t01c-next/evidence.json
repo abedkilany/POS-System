@@ -47453,6 +47453,156 @@
       "line": 251,
       "end_line": 311,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "409581409cb1201fd37eee9253fdc109d4d704e1",
+      "requirement_id": "SYS-013.failure_atomicity",
+      "witness_ref": "409581409cb1201fd37eee9253fdc109d4d704e1",
+      "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_failure_atomicity_test.dart",
+      "selector": "rejected LAN pairing leaves the client identity and saved transport settings unchanged",
+      "reason": "The Settings widget witness drives a client pairing attempt to a loopback Host that rejects the claim with HTTP 403. It confirms no snapshot request was made and compares runtime identity, the persisted identity value, and LAN settings with their pre-attempt state. Static review shows local pairing writes follow a successful claim response. This certifies the rejected-claim failure boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 87,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "409581409cb1201fd37eee9253fdc109d4d704e1",
+      "requirement_id": "AUX-052.failure_atomicity",
+      "witness_ref": "409581409cb1201fd37eee9253fdc109d4d704e1",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_failure_test.dart",
+      "selector": "failed model refresh preserves the saved model and provider key",
+      "reason": "The widget witness invokes the model refresh through the actual assistant provider settings page against a mocked 503 response. It checks the exact request uses the saved key, then compares the visible and persisted selected model and saved API key with their pre-request values. Static review confirms the failed refresh path clears only the loading state and reports the error without saving model/key state. This certifies that failed refresh boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 81,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f0b8c4a20ed861c274a4c684086f30351bd98b12",
+      "requirement_id": "AUX-041.concurrency",
+      "witness_ref": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+      "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+      "selector": "M03 concurrent technical-log clears preserve append-only audit rows",
+      "reason": "The witness seeds one regular and one important technical log plus a separate audit row, starts two full technical-log clears concurrently, and asserts the combined removed count is two, no seeded technical rows remain, and the audit record remains. Static review confirms deleteAll targets only app_logs and returns affected-row counts. This certifies the concurrent clear behavior and audit scope; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 178,
+      "end_line": 217,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f0b8c4a20ed861c274a4c684086f30351bd98b12",
+      "requirement_id": "AUX-057.retry_idempotency",
+      "witness_ref": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+      "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+      "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+      "reason": "The witness renders malformed persisted LAN settings on the client connection indicator, advances a periodic refresh interval, and confirms the indicator remains disabled while an independent SQLite read confirms the raw malformed value is unchanged. Repeated local status refresh does not repair or mutate the persisted input. This certifies the periodic replay boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 62,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "f0b8c4a20ed861c274a4c684086f30351bd98b12",
+      "requirement_id": "AUX-046.retry_idempotency",
+      "witness_ref": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_reopen_retry_test.dart",
+      "selector": "M03 reopening the same saved assistant conversation does not duplicate history",
+      "reason": "The widget witness opens the same saved conversation twice through the history dialog and verifies the visible user/assistant turns remain singular. It compares independent SQLite conversation and turn rows, including timestamps, to the pre-open snapshot and confirms one persisted turn. Static review confirms the load path reads and rebuilds UI collections without persistence writes. This certifies repeat-open state idempotence; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 34,
+      "end_line": 90,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+      "requirement_id": "AUX-045.invalid_boundary",
+      "witness_ref": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_new_chat_replay_test.dart",
+      "selector": "M03 empty assistant question creates no conversation or exchange",
+      "reason": "The widget witness taps Send with an empty assistant input and verifies the empty chat remains visible. Independent SQL confirms no assistant conversation or turn was created. This certifies the empty-input boundary for starting an assistant interaction; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 9,
+      "end_line": 33,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+      "requirement_id": "AUX-045.retry_idempotency",
+      "witness_ref": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_new_chat_replay_test.dart",
+      "selector": "M03 repeating new chat leaves saved conversation cardinality unchanged",
+      "reason": "The widget witness opens a persisted conversation, invokes New Chat twice, and verifies the saved conversation remains in storage with the same single turn while the old answer is no longer visible in the new chat view. This certifies repeated New Chat state behavior without duplicate persisted history; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 35,
+      "end_line": 80,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+      "requirement_id": "AUX-048.invalid_boundary",
+      "witness_ref": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_delete_confirmation_test.dart",
+      "selector": "M03 deleting an unknown conversation leaves owned history unchanged",
+      "reason": "The witness calls the scoped history delete operation with a nonexistent conversation ID while an unrelated owned conversation exists, then verifies the real conversation remains listed and its turn row is unchanged. This certifies the unknown-target invalid boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 46,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "7b97731d06ec05c0004b35c71ea29d4b6079a0af",
+      "requirement_id": "AUX-006.failure_atomicity",
+      "witness_ref": "e1921390e00562b295dd9f0754db1cf794fece71",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_start_failure_atomicity_test.dart",
+      "selector": "failed assistant exchange insert leaves no turn but an orphan conversation",
+      "reason": "The unrun witness injects an abort on assistant_chat_turns insert after beginExchange has inserted the conversation row. Independent SQLite queries show one durable orphan conversation and zero turns after the call throws; listConversations omits the zero-turn row. Static review confirms conversation insert and turn insert are separate awaited writes with no enclosing transaction. This is a concrete durable failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+      "disposition": "OPEN_PARTIAL",
+      "line": 9,
+      "execution": "NOT_RUN",
+      "source_sha256": "e5ab7e2ba7b94d42cf718ac611bde274dff5c4fb9c142ac759f9b075d6226f05"
+    },
+    {
+      "manager": "M03",
+      "head": "0cd8daece6881c8ef6a01a08578a7af87fc57ab5",
+      "requirement_id": "SYS-039.failure_atomicity",
+      "witness_ref": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+      "test_path": "test/runtime_audit_t01c_m03_w3_database_delete_behavior_test.dart",
+      "selector": "M03 database-key deletion leaves durable deletion before a failed audit write",
+      "reason": "The unrun widget witness injects an SQLite abort at the database delete audit insert after the selected local key has already been deleted. It observes the injected error, verifies the key is absent in SQLite, verifies the audit row is also absent, and sees the selected key remain stale in the UI because runtime refresh/reload did not finish. Static review shows key deletion, audit insert, runtime refresh, and reload are separate awaited steps. This is a concrete failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+      "disposition": "OPEN_PARTIAL",
+      "line": 131,
+      "execution": "NOT_RUN",
+      "source_sha256": "d9d2ba503746ff4601f06b8ead85d0d0a9da18991554c7d44dbf2df7c9c2d645"
     }
   ],
   "architect_decisions": {
@@ -81218,6 +81368,158 @@
         "end_line": 311,
         "execution": "NOT_RUN"
       }
+    },
+    "SYS-013.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Settings widget witness drives a client pairing attempt to a loopback Host that rejects the claim with HTTP 403. It confirms no snapshot request was made and compares runtime identity, the persisted identity value, and LAN settings with their pre-attempt state. Static review shows local pairing writes follow a successful claim response. This certifies the rejected-claim failure boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "409581409cb1201fd37eee9253fdc109d4d704e1",
+        "requirement_id": "SYS-013.failure_atomicity",
+        "witness_ref": "409581409cb1201fd37eee9253fdc109d4d704e1",
+        "test_path": "test/runtime_audit_t01c_m03_w1_lan_pairing_failure_atomicity_test.dart",
+        "selector": "rejected LAN pairing leaves the client identity and saved transport settings unchanged",
+        "reason": "The Settings widget witness drives a client pairing attempt to a loopback Host that rejects the claim with HTTP 403. It confirms no snapshot request was made and compares runtime identity, the persisted identity value, and LAN settings with their pre-attempt state. Static review shows local pairing writes follow a successful claim response. This certifies the rejected-claim failure boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 87,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-052.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget witness invokes the model refresh through the actual assistant provider settings page against a mocked 503 response. It checks the exact request uses the saved key, then compares the visible and persisted selected model and saved API key with their pre-request values. Static review confirms the failed refresh path clears only the loading state and reports the error without saving model/key state. This certifies that failed refresh boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "409581409cb1201fd37eee9253fdc109d4d704e1",
+        "requirement_id": "AUX-052.failure_atomicity",
+        "witness_ref": "409581409cb1201fd37eee9253fdc109d4d704e1",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_model_refresh_failure_test.dart",
+        "selector": "failed model refresh preserves the saved model and provider key",
+        "reason": "The widget witness invokes the model refresh through the actual assistant provider settings page against a mocked 503 response. It checks the exact request uses the saved key, then compares the visible and persisted selected model and saved API key with their pre-request values. Static review confirms the failed refresh path clears only the loading state and reports the error without saving model/key state. This certifies that failed refresh boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 81,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-041.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness seeds one regular and one important technical log plus a separate audit row, starts two full technical-log clears concurrently, and asserts the combined removed count is two, no seeded technical rows remain, and the audit record remains. Static review confirms deleteAll targets only app_logs and returns affected-row counts. This certifies the concurrent clear behavior and audit scope; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f0b8c4a20ed861c274a4c684086f30351bd98b12",
+        "requirement_id": "AUX-041.concurrency",
+        "witness_ref": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+        "test_path": "test/runtime_audit_t01c_m03_diagnostics_test.dart",
+        "selector": "M03 concurrent technical-log clears preserve append-only audit rows",
+        "reason": "The witness seeds one regular and one important technical log plus a separate audit row, starts two full technical-log clears concurrently, and asserts the combined removed count is two, no seeded technical rows remain, and the audit record remains. Static review confirms deleteAll targets only app_logs and returns affected-row counts. This certifies the concurrent clear behavior and audit scope; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 178,
+        "end_line": 217,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-057.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness renders malformed persisted LAN settings on the client connection indicator, advances a periodic refresh interval, and confirms the indicator remains disabled while an independent SQLite read confirms the raw malformed value is unchanged. Repeated local status refresh does not repair or mutate the persisted input. This certifies the periodic replay boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f0b8c4a20ed861c274a4c684086f30351bd98b12",
+        "requirement_id": "AUX-057.retry_idempotency",
+        "witness_ref": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+        "test_path": "test/runtime_audit_t01c_m03_w3_connection_indicator_boundary_test.dart",
+        "selector": "M03 connection indicator treats malformed LAN settings as disabled",
+        "reason": "The witness renders malformed persisted LAN settings on the client connection indicator, advances a periodic refresh interval, and confirms the indicator remains disabled while an independent SQLite read confirms the raw malformed value is unchanged. Repeated local status refresh does not repair or mutate the persisted input. This certifies the periodic replay boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 62,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-046.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget witness opens the same saved conversation twice through the history dialog and verifies the visible user/assistant turns remain singular. It compares independent SQLite conversation and turn rows, including timestamps, to the pre-open snapshot and confirms one persisted turn. Static review confirms the load path reads and rebuilds UI collections without persistence writes. This certifies repeat-open state idempotence; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f0b8c4a20ed861c274a4c684086f30351bd98b12",
+        "requirement_id": "AUX-046.retry_idempotency",
+        "witness_ref": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_reopen_retry_test.dart",
+        "selector": "M03 reopening the same saved assistant conversation does not duplicate history",
+        "reason": "The widget witness opens the same saved conversation twice through the history dialog and verifies the visible user/assistant turns remain singular. It compares independent SQLite conversation and turn rows, including timestamps, to the pre-open snapshot and confirms one persisted turn. Static review confirms the load path reads and rebuilds UI collections without persistence writes. This certifies repeat-open state idempotence; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 34,
+        "end_line": 90,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-045.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget witness taps Send with an empty assistant input and verifies the empty chat remains visible. Independent SQL confirms no assistant conversation or turn was created. This certifies the empty-input boundary for starting an assistant interaction; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+        "requirement_id": "AUX-045.invalid_boundary",
+        "witness_ref": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+        "test_path": "test/runtime_audit_t01c_m03_w2_assistant_new_chat_replay_test.dart",
+        "selector": "M03 empty assistant question creates no conversation or exchange",
+        "reason": "The widget witness taps Send with an empty assistant input and verifies the empty chat remains visible. Independent SQL confirms no assistant conversation or turn was created. This certifies the empty-input boundary for starting an assistant interaction; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 9,
+        "end_line": 33,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-045.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The widget witness opens a persisted conversation, invokes New Chat twice, and verifies the saved conversation remains in storage with the same single turn while the old answer is no longer visible in the new chat view. This certifies repeated New Chat state behavior without duplicate persisted history; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+        "requirement_id": "AUX-045.retry_idempotency",
+        "witness_ref": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+        "test_path": "test/runtime_audit_t01c_m03_w2_assistant_new_chat_replay_test.dart",
+        "selector": "M03 repeating new chat leaves saved conversation cardinality unchanged",
+        "reason": "The widget witness opens a persisted conversation, invokes New Chat twice, and verifies the saved conversation remains in storage with the same single turn while the old answer is no longer visible in the new chat view. This certifies repeated New Chat state behavior without duplicate persisted history; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 35,
+        "end_line": 80,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-048.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness calls the scoped history delete operation with a nonexistent conversation ID while an unrelated owned conversation exists, then verifies the real conversation remains listed and its turn row is unchanged. This certifies the unknown-target invalid boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+        "requirement_id": "AUX-048.invalid_boundary",
+        "witness_ref": "10938b0165b2bf116f70b01304c64b4bc1f415e2",
+        "test_path": "test/runtime_audit_t01c_m03_w2_assistant_delete_confirmation_test.dart",
+        "selector": "M03 deleting an unknown conversation leaves owned history unchanged",
+        "reason": "The witness calls the scoped history delete operation with a nonexistent conversation ID while an unrelated owned conversation exists, then verifies the real conversation remains listed and its turn row is unchanged. This certifies the unknown-target invalid boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 46,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -84327,6 +84629,48 @@
         "line": 176,
         "execution": "NOT_RUN",
         "source_sha256": "4895ee27e2a974bd5215da2cd3511f855000d26af845402b3623799365623b19"
+      }
+    },
+    {
+      "requirement_id": "AUX-006.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun witness injects an abort on assistant_chat_turns insert after beginExchange has inserted the conversation row. Independent SQLite queries show one durable orphan conversation and zero turns after the call throws; listConversations omits the zero-turn row. Static review confirms conversation insert and turn insert are separate awaited writes with no enclosing transaction. This is a concrete durable failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "7b97731d06ec05c0004b35c71ea29d4b6079a0af",
+        "requirement_id": "AUX-006.failure_atomicity",
+        "witness_ref": "e1921390e00562b295dd9f0754db1cf794fece71",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_start_failure_atomicity_test.dart",
+        "selector": "failed assistant exchange insert leaves no turn but an orphan conversation",
+        "reason": "The unrun witness injects an abort on assistant_chat_turns insert after beginExchange has inserted the conversation row. Independent SQLite queries show one durable orphan conversation and zero turns after the call throws; listConversations omits the zero-turn row. Static review confirms conversation insert and turn insert are separate awaited writes with no enclosing transaction. This is a concrete durable failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+        "disposition": "OPEN_PARTIAL",
+        "line": 9,
+        "execution": "NOT_RUN",
+        "source_sha256": "e5ab7e2ba7b94d42cf718ac611bde274dff5c4fb9c142ac759f9b075d6226f05"
+      }
+    },
+    {
+      "requirement_id": "SYS-039.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "OBSERVED_FAILURE_SPLIT_OPEN",
+      "reason": "The unrun widget witness injects an SQLite abort at the database delete audit insert after the selected local key has already been deleted. It observes the injected error, verifies the key is absent in SQLite, verifies the audit row is also absent, and sees the selected key remain stale in the UI because runtime refresh/reload did not finish. Static review shows key deletion, audit insert, runtime refresh, and reload are separate awaited steps. This is a concrete failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "0cd8daece6881c8ef6a01a08578a7af87fc57ab5",
+        "requirement_id": "SYS-039.failure_atomicity",
+        "witness_ref": "5eb470079c01cb8d792649d3b8759b8f52657f15",
+        "test_path": "test/runtime_audit_t01c_m03_w3_database_delete_behavior_test.dart",
+        "selector": "M03 database-key deletion leaves durable deletion before a failed audit write",
+        "reason": "The unrun widget witness injects an SQLite abort at the database delete audit insert after the selected local key has already been deleted. It observes the injected error, verifies the key is absent in SQLite, verifies the audit row is also absent, and sees the selected key remain stale in the UI because runtime refresh/reload did not finish. Static review shows key deletion, audit insert, runtime refresh, and reload are separate awaited steps. This is a concrete failure split, not proof of atomic handling or compensation. Keep PARTIAL and open; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Explicit architect status decision; incomplete negative evidence remains open and execution NOT_RUN.",
+        "disposition": "OPEN_PARTIAL",
+        "line": 131,
+        "execution": "NOT_RUN",
+        "source_sha256": "d9d2ba503746ff4601f06b8ead85d0d0a9da18991554c7d44dbf2df7c9c2d645"
       }
     }
   ]
