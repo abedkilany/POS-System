@@ -53,3 +53,14 @@ The next resume point is the architect branch head above plus the three isolated
 
 At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF` 41; `AXIS_NOT_INDEPENDENTLY_CERTIFIED` 7; `M03-RESTORE-SELECTION` 3; `OBSERVED_FAILURE_SPLIT_OPEN` 3; `W20-RETRY-AND-ACK` 3; `M03-TRACE-PERSISTENCE` 3; `M03-SYNC-ATOMICITY` 3; `M03-MERGE-ENTRY` 2; `W22-UPDATE-ENTRY-POINT` 2; and one each for `IMPLEMENTATION_BACKUP_SETTINGS_SPLIT_WRITES`, `W17-PROVIDER-BOUNDARY`, `W19-PEER-SCOPE`, and `CANDIDATE_AXIS_UNPROVEN`. Every open pair retains its specific reason and source-code references in `gaps.csv`.
 
+
+
+## Active production checkpoint
+
+- Architect branch continues from `1b8062cc7d34321685f3fe0f9622e5ff3ebf26b0`; current ledger has 2,173 `ACCEPTED_NOT_RUN`, 669 `PARTIAL`, 541 `MISSING`, and 45 `BLOCKED` pairs globally (1,255 open).
+- M03 has 269 `ACCEPTED_NOT_RUN` and 367 open: 294 `MISSING`, 61 `PARTIAL`, and 12 `BLOCKED`. Lane counts (MISSING/PARTIAL/BLOCKED): W1 94/16/4, W2 114/18/4, W3 86/27/4.
+- `architect-decisions-183.json` reconciled 14 independently reviewed witnesses: W1 five AUX-020 attachment axes; W2 SYS-041 restart/replay plus three AUX-028 axes; W3 SYS-023 restart, SYS-039 invalid boundary, SYS-042 restart, and AUX-082 invalid boundary. A proposed SYS-023.permissions follow-up was redundant with an already accepted direct witness and was not counted.
+- Recent worker candidate batches remain under review. W2 has added AUX-038, AUX-040, AUX-043, SYS-037, SYS-038, and AUX-077 witnesses. W3 has added AUX-082 restart/replay, AUX-047/AUX-042 concurrency, AUX-005 service behavior, SYS-029/AUX-022/AUX-011, and AUX-046 failure evidence. These have not yet been reconciled into the central ledger.
+- Workers confirmed requested `gpt-6-luna` / `high`; active architect model/reasoning is not inspectable and remains explicitly unverified.
+- No tests, analyzer, build, app, or CI were run. Structural ledger verification and Git diff checks only; all accepted tests remain `NOT_RUN`.
+- All three workers were assigned distinct follow-up M03 queues. Continue with MISSING then PARTIAL and document source-specific blockers for any axes that are not testable under the constraints.
