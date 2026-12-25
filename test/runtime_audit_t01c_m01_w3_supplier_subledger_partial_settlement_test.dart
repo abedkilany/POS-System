@@ -31,6 +31,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   // AUD-T01C-M01-W3-SUP005-CALCULATION-PARTIAL-SETTLEMENT
+  // AUD-T01C-M01-W3-SUP005-NORMAL-LEDGER-VIEW
   // AUD-T01C-M01-W3-SUP005-PHYSICAL-READS-WRITES
   // AUD-T01C-M01-W3-SUP005-CROSS-MODULE-PARTIAL-SETTLEMENT
   testWidgets(
@@ -150,6 +151,21 @@ void main() {
       expect(
         find.text(formatUsdReferenceAmount(35, store.runtime.profile)),
         findsOneWidget,
+      );
+      final ledgerLabel = AppLocalizations.of(
+        tester.element(find.byType(AccountingPage)),
+      ).text('account_ledger');
+      await tester.tap(find.text(ledgerLabel).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('W3 Partial Supplier'), findsWidgets);
+      expect(find.text('W3-SUP005-PARTIAL-19'), findsOneWidget);
+      expect(
+        find.text(formatUsdReferenceAmount(19, store.runtime.profile)),
+        findsOneWidget,
+      );
+      expect(
+        find.text(formatUsdReferenceAmount(35, store.runtime.profile)),
+        findsWidgets,
       );
       expect(
         store.accounting
