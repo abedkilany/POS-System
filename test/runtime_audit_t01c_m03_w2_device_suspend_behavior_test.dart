@@ -507,6 +507,73 @@ void main() {
     expect(peer.lastAppliedSequence, 73);
   });
 
+  testWidgets('M03 suspend survives a fresh fixture reopen', (tester) async {
+    final directory = await Directory.systemTemp.createTemp('m03-w2-suspend-restart-');
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/suspend-restart.sqlite');
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(file: file),
+    ))!;
+    m03UseWideView(tester);
+    const clientId = 'm03-w2-suspend-restart-client';
+    await LanSyncSettings(
+      host: '127.0.0.1',
+      port: 8787,
+      autoSyncEnabled: false,
+      hostModeEnabled: true,
+      setupComplete: true,
+      mode: LanSyncDeviceMode.host,
+      hostRegistry: const <String, HostRegistryDevice>{
+        clientId: HostRegistryDevice(
+          clientDeviceId: clientId,
+          deviceToken: 'm03-w2-suspend-restart-token',
+          deviceName: 'M03 restart suspend fixture client',
+        ),
+      },
+    ).save();
+    await SyncDeviceStateStore.recordPeerSyncResult(
+      deviceId: clientId,
+      transport: 'lan',
+      appliedSequence: 89,
+      ackSequence: 89,
+    );
+
+    await tester.pumpWidget(
+      m03App(SettingsPage(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      )),
+    );
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+    await tester.tap(find.text(tr.text('sync')));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(OutlinedButton, tr.text('suspend')),
+    );
+    await tester.pumpAndSettle();
+    expect(SyncDeviceAccessStore.isSuspended(clientId), isTrue);
+    await fixture.close();
+
+    final reopened = (await tester.runAsync(
+      () => M03Fixture.open(file: file),
+    ))!;
+    expect(SyncDeviceAccessStore.isSuspended(clientId), isTrue);
+    final row = await reopened.database.customSelect(
+      'SELECT value FROM settings WHERE key = ?',
+      variables: const <Variable<Object>>[
+        Variable.withString('sync_monitoring_suspended_devices_v1'),
+      ],
+    ).getSingle();
+    expect(row.read<String>('value'), '["$clientId"]');
+    final peer = SyncDeviceStateStore.loadPeerStates()
+        .singleWhere((state) => state.deviceId == clientId);
+    expect(peer.lastAckSequence, 89);
+    expect(peer.lastAppliedSequence, 89);
+  });
+
   testWidgets('M03 replaying host transfer approval records duplicate queue intent',
       (tester) async {
     final fixture = await M03Fixture.open();

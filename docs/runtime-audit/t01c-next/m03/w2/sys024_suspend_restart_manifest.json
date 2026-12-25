@@ -1,0 +1,30 @@
+{
+  "bundle_id": "M03-W2-SYS-024-restart-01",
+  "lane": "M03-W2",
+  "scope": "Restart checkpoint for the SettingsPage Suspend action using a file-backed isolated fixture and a fresh fixture instance.",
+  "summary": {
+    "pairs": 1,
+    "review_proposal": "REVIEW_CANDIDATE",
+    "accepted_by_worker": 0,
+    "central_status_changes": 0,
+    "execution": "NOT_RUN"
+  },
+  "pairs": [
+    {
+      "requirement_id": "SYS-024.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "review_proposal": "REVIEW_CANDIDATE",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "M03 suspend survives a fresh fixture reopen",
+        "line": 510
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_monitoring.dart#L177-L196; lib/core/sync_unified/sync_device_state.dart#L764-L810; lib/core/services/local_database_service.dart#L620-L635",
+      "verification_logic": "The test drives the SettingsPage Suspend control with a file-backed isolated database and seeds the peer's acknowledged/applied sequence at 89. It closes the fixture, reopens the same SQLite file through a fresh M03Fixture and application store instance, then checks the suspension set by API and direct SQLite read and verifies both peer cursors remain 89.",
+      "proposed_status": "PARTIAL",
+      "blocker": "Candidate remains unexecuted and needs independent review of fixture shutdown/reopen semantics; all observed results are intended for static acceptance only, with execution NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
