@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-042.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+      "witness_revision": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+      "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+      "line": 54,
+      "end_line": 103,
+      "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+      "reason": "Inserts a deliberately invalid audit digest into the isolated audit table, independently counts the rows, drives the DiagnosticsPage integrity action, and asserts the exact failure result with the scanned-row count and first invalid row ID. This is the indexed user action and a meaningful invalid persisted record boundary; it does not claim integrity repair or a normal-path result. Execution remains NOT_RUN."
+    }
+  ]
+}

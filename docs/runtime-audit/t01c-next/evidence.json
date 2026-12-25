@@ -46238,6 +46238,36 @@
       "line": 36,
       "end_line": 104,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+      "requirement_id": "AUX-042.invalid_boundary",
+      "witness_ref": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+      "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+      "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+      "reason": "Inserts a deliberately invalid audit digest into the isolated audit table, independently counts the rows, drives the DiagnosticsPage integrity action, and asserts the exact failure result with the scanned-row count and first invalid row ID. This is the indexed user action and a meaningful invalid persisted record boundary; it does not claim integrity repair or a normal-path result. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 54,
+      "end_line": 103,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+      "requirement_id": "AUX-005.invalid_boundary",
+      "witness_ref": "ad78cb5f2993abc0da419348545b6c78164c6f0e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_blank_boundary_test.dart",
+      "selector": "M03 assistant chat blank question leaves history and settings untouched",
+      "reason": "Drives the indexed AssistantChatPage send action with whitespace through the real TextField and send control. Static source review confirms the page trims the input and returns before provider-settings navigation and before beginExchange. The witness independently queries the durable assistant conversation count and confirms the chat remains mounted with no provider settings page. This covers the blank-input boundary only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 32,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -78614,6 +78644,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 36,
         "end_line": 104,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-042.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Inserts a deliberately invalid audit digest into the isolated audit table, independently counts the rows, drives the DiagnosticsPage integrity action, and asserts the exact failure result with the scanned-row count and first invalid row ID. This is the indexed user action and a meaningful invalid persisted record boundary; it does not claim integrity repair or a normal-path result. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+        "requirement_id": "AUX-042.invalid_boundary",
+        "witness_ref": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+        "test_path": "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
+        "selector": "M03 diagnostics integrity action reports a known invalid stored record",
+        "reason": "Inserts a deliberately invalid audit digest into the isolated audit table, independently counts the rows, drives the DiagnosticsPage integrity action, and asserts the exact failure result with the scanned-row count and first invalid row ID. This is the indexed user action and a meaningful invalid persisted record boundary; it does not claim integrity repair or a normal-path result. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 54,
+        "end_line": 103,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-005.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drives the indexed AssistantChatPage send action with whitespace through the real TextField and send control. Static source review confirms the page trims the input and returns before provider-settings navigation and before beginExchange. The witness independently queries the durable assistant conversation count and confirms the chat remains mounted with no provider settings page. This covers the blank-input boundary only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+        "requirement_id": "AUX-005.invalid_boundary",
+        "witness_ref": "ad78cb5f2993abc0da419348545b6c78164c6f0e",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_blank_boundary_test.dart",
+        "selector": "M03 assistant chat blank question leaves history and settings untouched",
+        "reason": "Drives the indexed AssistantChatPage send action with whitespace through the real TextField and send control. Static source review confirms the page trims the input and returns before provider-settings navigation and before beginExchange. The witness independently queries the durable assistant conversation count and confirms the chat remains mounted with no provider settings page. This covers the blank-input boundary only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 32,
         "execution": "NOT_RUN"
       }
     }

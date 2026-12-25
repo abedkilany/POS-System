@@ -25,9 +25,11 @@ Three GPT-6 Luna High workers were dispatched on the existing M03 lane ownership
 
 The initial structural verifier passed at the requested freeze checkpoint: 3,428 mandatory pairs, 2,076 statically accepted, 1,352 open, 298 historical cells, and all execution states `NOT_RUN`.
 
-## First reviewed disposition
+## Reviewed dispositions
 
-The architect independently reviewed `SYS-009.permissions` against the W1 DatabasePage witness and source gate, then accepted the scoped route denial as `ACCEPTED_NOT_RUN` in `architect-decisions-125.json`. The test and fixture were added to the architect branch; no other W1 claims were accepted. Current ledger: 2,077 accepted, 676 partial, 630 missing, 45 blocked; 1,351 open overall. M03 has 463 open pairs.
+The architect independently reviewed four exact witnesses and recorded scoped static acceptances: `SYS-009.permissions` (W1 database route denial), `SYS-012.permissions` (W2 selected-row deletion denied to database.view-only actor), `AUX-042.invalid_boundary` (W3 invalid persisted audit digest reported through Diagnostics), and `AUX-005.invalid_boundary` (W3 whitespace assistant submission returns without history or settings navigation). The accepted test files are on the architect branch; no unrelated lane claims were merged. Current ledger: 2,080 accepted, 675 partial, 628 missing, 45 blocked; 1,348 open overall. M03 has 460 open pairs.
 
-The W2 `SYS-021.concurrency` candidate was not accepted. The candidate invokes the same callback twice directly, bypassing the disabled UI button, while the handler does not visibly set `_busy` or serialize the operation. Its assertion of exactly one expiry write is therefore unsupported by static source review. The worker was asked to withdraw the claim and document the mismatch. All execution remains `NOT_RUN`.
+The W2 `SYS-021.concurrency` candidate was withdrawn. It invokes the same callback twice directly, bypassing the disabled UI button, while the handler does not visibly set `_busy` or serialize the operation. Its assertion of exactly one expiry write was unsupported by static source review. The W3 `AUX-047.retry_idempotency` candidate remains open pending a scoped contract: `renameConversation` changes `updated_at` on every replay, while the candidate checks only title/ID and turn cardinality. All execution remains `NOT_RUN`.
+
+At this point W1 has 146 open pairs (121 missing, 21 partial, 4 blocked), W2 has 161 (139 missing, 18 partial, 4 blocked), and W3 has 153 (121 missing, 28 partial, 4 blocked). These reflect the four reviewed dispositions above. W1's review found no further existing exact witness and documented an internally inconsistent `AUX-021.failure_atomicity` candidate; W2's review found no other valid existing open claim beyond `SYS-012`; W3 is continuing its owned lane after submitting its first assistant/diagnostics batch.
 

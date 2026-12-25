@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-005.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "b7948702ed6c9da63ba8ebb72ff25c68cfc59dda",
+      "witness_revision": "ad78cb5f2993abc0da419348545b6c78164c6f0e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_blank_boundary_test.dart",
+      "line": 10,
+      "end_line": 32,
+      "selector": "M03 assistant chat blank question leaves history and settings untouched",
+      "reason": "Drives the indexed AssistantChatPage send action with whitespace through the real TextField and send control. Static source review confirms the page trims the input and returns before provider-settings navigation and before beginExchange. The witness independently queries the durable assistant conversation count and confirms the chat remains mounted with no provider settings page. This covers the blank-input boundary only; execution remains NOT_RUN."
+    }
+  ]
+}
