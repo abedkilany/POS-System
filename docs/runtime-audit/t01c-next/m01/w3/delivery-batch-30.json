@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "b1fbe91b",
+  "scope": "SUP-004 payment voucher appears in persisted accounting sync delta",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-004.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_payment_sync_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP004-SYNC",
+        "line": 17
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_supplier_payment_sync_test.dart#L17",
+      "verification_logic": "Post a supplier payment with the accounting mutation listener attached, then verify the persisted voucher ID appears in both the application cash_accounting_delta change and the independent SQLite sync_changes_v1 payload.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness was not executed. Structural review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
