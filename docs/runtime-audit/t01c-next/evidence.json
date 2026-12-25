@@ -47123,6 +47123,21 @@
       "disposition": "OPEN_PARTIAL",
       "execution": "NOT_RUN",
       "source_sha256": "a702d7f49dba5d9dc2db5ec3abec96a6ffb005dfa9220d0b7b3ef88bfa073243"
+    },
+    {
+      "manager": "M03",
+      "head": "88f5cfb323ceb091425dcf6ae661481088f694aa",
+      "requirement_id": "AUX-047.restart",
+      "witness_ref": "88f5cfb323ceb091425dcf6ae661481088f694aa",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_restart_test.dart",
+      "selector": "M03 assistant history rename survives a fresh database reopen",
+      "reason": "Creates and completes a saved assistant conversation, drives the actual history dialog rename action, then orderly-closes the original file-backed fixture and opens a fresh fixture over the same SQLite file. A new history store reads exactly one conversation with the renamed title and both turns. This covers the rename persistence checkpoint across app/store reopen; retry idempotency is not claimed and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 77,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -80487,6 +80502,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 28,
         "end_line": 97,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-047.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Creates and completes a saved assistant conversation, drives the actual history dialog rename action, then orderly-closes the original file-backed fixture and opens a fresh fixture over the same SQLite file. A new history store reads exactly one conversation with the renamed title and both turns. This covers the rename persistence checkpoint across app/store reopen; retry idempotency is not claimed and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "88f5cfb323ceb091425dcf6ae661481088f694aa",
+        "requirement_id": "AUX-047.restart",
+        "witness_ref": "88f5cfb323ceb091425dcf6ae661481088f694aa",
+        "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_restart_test.dart",
+        "selector": "M03 assistant history rename survives a fresh database reopen",
+        "reason": "Creates and completes a saved assistant conversation, drives the actual history dialog rename action, then orderly-closes the original file-backed fixture and opens a fresh fixture over the same SQLite file. A new history store reads exactly one conversation with the renamed title and both turns. This covers the rename persistence checkpoint across app/store reopen; retry idempotency is not claimed and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 77,
         "execution": "NOT_RUN"
       }
     }

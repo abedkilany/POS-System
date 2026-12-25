@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-047.restart",
+      "manager": "M03",
+      "manager_head": "88f5cfb323ceb091425dcf6ae661481088f694aa",
+      "witness_revision": "88f5cfb323ceb091425dcf6ae661481088f694aa",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_restart_test.dart",
+      "line": 11,
+      "end_line": 77,
+      "selector": "M03 assistant history rename survives a fresh database reopen",
+      "reason": "Creates and completes a saved assistant conversation, drives the actual history dialog rename action, then orderly-closes the original file-backed fixture and opens a fresh fixture over the same SQLite file. A new history store reads exactly one conversation with the renamed title and both turns. This covers the rename persistence checkpoint across app/store reopen; retry idempotency is not claimed and execution remains NOT_RUN."
+    }
+  ]
+}
