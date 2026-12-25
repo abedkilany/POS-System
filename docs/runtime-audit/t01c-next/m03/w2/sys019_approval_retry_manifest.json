@@ -1,0 +1,22 @@
+{
+  "bundle_id": "M03-W2-SYS-019-approval-retry-01",
+  "worker": "M03-W2",
+  "scope": "Repeated host-transfer approval intent and its pending sync queue side effects.",
+  "bundle_size": 1,
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SYS-019.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "M03 replaying host transfer approval records duplicate queue intent",
+        "line": 447
+      },
+      "source_reference": "lib/features/settings/settings_page_sync_pairing_actions.dart#L241-L281; lib/data/app_store_identity_users.dart#L487-L529",
+      "verification_logic": "Drives the actual SettingsPage Host approval and replays the same device ID through the approval operation, then independently queries pending sync changes to compare durable approval identity with duplicate queued host-transfer events.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

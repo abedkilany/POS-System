@@ -443,4 +443,43 @@ void main() {
       61,
     );
   });
+
+  testWidgets('M03 replaying host transfer approval records duplicate queue intent',
+      (tester) async {
+    final fixture = await M03Fixture.open();
+    m03UseWideView(tester);
+    const clientId = 'm03-w2-transfer-approval-retry-client';
+    await tester.pumpWidget(
+      m03App(SettingsPage(
+        store: fixture.store,
+        onLocaleChanged: (_) {},
+        onThemeModeChanged: (_) {},
+        themeMode: ThemeMode.light,
+      )),
+    );
+    await tester.pumpAndSettle();
+    final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+    await tester.tap(find.text(tr.text('sync')));
+    await tester.pumpAndSettle();
+    final target = find.byWidgetPredicate(
+      (widget) => widget is TextField &&
+          widget.decoration?.labelText == tr.text('client_device_id_to_approve'),
+    );
+    await tester.enterText(target, clientId);
+    await tester.tap(
+      find.widgetWithText(FilledButton, tr.text('approve_host_transfer')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, tr.text('approve')));
+    await tester.pumpAndSettle();
+
+    await fixture.store.sync.approveHostTransfer(clientId);
+    expect(fixture.store.sync.approvedHostTransferDeviceId, clientId);
+    final queuedApprovals = await fixture.database.customSelect(
+      "SELECT operation FROM pending_sync_changes "
+      "WHERE entity_type = 'host_transfer' AND entity_id = ?",
+      variables: <Variable<Object>>[Variable.withString(clientId)],
+    ).get();
+    expect(queuedApprovals, hasLength(4));
+  });
 }
