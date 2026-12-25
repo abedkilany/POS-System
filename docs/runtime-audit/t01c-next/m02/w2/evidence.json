@@ -67,28 +67,40 @@
       "reason": "Checks the exact app_identity update payload written to SQLite for the same device after changing its name, including the updated deviceName field. This proves the local sync event projection only; remote delivery and ACK remain untested. Candidate execution remains NOT_RUN."
     },
     {
-      "requirement_id": "SEC-006.retry_idempotency",
-      "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
-      "selector": "AUD-T01C-M02-W2-SEC-006-RI-01 repeated user delete does not duplicate durable effects",
-      "reason": "Deletes one user by stable ID, checks cached and SQLite absence plus one durable delete event, then repeats the same ID and checks the expected missing-record error creates no second delete event. Candidate execution remains NOT_RUN; the repeated-call error needs architect policy review."
+      "requirement_id": "MFG-003.normal",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "deleting a recipe twice leaves one durable tombstone and one event",
+      "reason": "Creates a bill of materials through the inventory owner, performs a successful delete, and checks that the cached recipe and durable row are tombstoned exactly once. A fresh AppStore reload still sees the recipe deleted. Candidate execution remains NOT_RUN."
     },
     {
-      "requirement_id": "SEC-009.retry_idempotency",
-      "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
-      "selector": "AUD-T01C-M02-W2-SEC-009-RI-01 repeated role delete does not duplicate durable effects",
-      "reason": "Deletes one unassigned role by stable ID, checks cached and SQLite absence plus one durable delete event, then repeats the same ID and checks the expected missing-record error creates no second delete event. Candidate execution remains NOT_RUN; the repeated-call error needs architect policy review."
+      "requirement_id": "MFG-010.normal",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "Completes a seeded manufacturing order, reverses it through the inventory owner, and verifies the successful terminal order status plus restored stock totals. Candidate execution remains NOT_RUN."
     },
     {
-      "requirement_id": "SEC-009.sync",
-      "test_path": "test/runtime_audit_t01c_m02_w2_security_delete_retry_test.dart",
-      "selector": "AUD-T01C-M02-W2-SEC-009-RI-01 repeated role delete does not duplicate durable effects",
-      "reason": "Reads the exact durable role delete event payload after deleting the role and asserts its ID, name and permissions match the removed role. The repeated delete leaves the event count at one. Candidate execution remains NOT_RUN."
+      "requirement_id": "MFG-010.physical_reads_writes",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "After reversal, directly reads SQLite stock movements, the original and reversal journal lines, and order status; checks the exact reversed movement cardinality and paired debit/credit values. Candidate execution remains NOT_RUN."
     },
     {
-      "requirement_id": "SEC-009.cross_module",
-      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
-      "selector": "AUD-T01C-W16-SEC-009 cannot delete an assigned role or built-in admin role",
-      "reason": "Creates a role, assigns a user to that role through the user service, then drives role deletion and verifies the operation rejects the cross-module reference while the role remains in memory and SQLite. Candidate execution remains NOT_RUN."
+      "requirement_id": "MFG-010.cross_module",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "Drives a manufacturing order reversal and independently verifies both inventory restoration in SQLite-derived stock totals and the linked accounting reversal journal. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-010.retry_idempotency",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "Issues concurrent reversal requests followed by a replay. The operation returns the already reversed order, and assertions constrain stock reversal movements and the reversal journal to one logical reversal. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-010.reversal",
+      "test_path": "test/runtime_audit_w13_manufacturing_test.dart",
+      "selector": "completion posts hand-calculated material cost, stock and reverses once",
+      "reason": "Verifies the reversal journal mirrors the original journal with debit and credit swapped, the original posted entry is linked, and inventory quantities return to their pre-production totals. Candidate execution remains NOT_RUN."
     }
   ]
 }
