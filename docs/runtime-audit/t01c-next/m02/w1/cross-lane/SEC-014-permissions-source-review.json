@@ -1,0 +1,14 @@
+{
+  "reviewer_lane": "M02-W1 independent source review",
+  "candidate_lane": "M02-W2",
+  "requirement": "SEC-014.permissions",
+  "candidate_status": "MISSING_RETAIN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/security/login_gate_page.dart:221-235",
+    "lib/features/security/login_gate_page_methods_01.dart:67-92"
+  ],
+  "review": "The suspended-client screen renders the Check Resume Status button whenever its own in-flight flag is false. The handler returns unless the local runtime identity is a client, then invokes syncNow; it has no separate role, user-session, or AppPermission gate.",
+  "technical_limit": "This actor may be intentionally allowed to check recovery status while normal login is blocked by Host suspension. Source alone cannot define whether a suspended/unauthenticated client is an authorized actor, and the pinned tree has no actor-driven witness for allowed or denied access. Treating the absent permission check as a defect would invent the recovery policy.",
+  "recommendation": "Retain MISSING / NOT_RUN pending an owner-defined recovery actor policy and a witness proving the required allowed or denied route for that actor."
+}
