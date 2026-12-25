@@ -145,5 +145,19 @@
     "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
     "selector": "shift report PDF summary and detail outputs follow requested mode",
     "reason": "The test also calls the detailed shift report builder with an empty movement list and asserts the resulting bytes have a PDF header. This supports the empty-movement boundary returning a PDF artifact only; it does not verify report text or platform print completion."
+  },
+  {
+    "requirement_id": "CSH-008.normal",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash history clamps zero page size and returns one matching movement",
+    "reason": "The test seeds a cash ledger movement for the selected drawer, then exercises CashLedgerService.list and count with that drawer filter (including the zero-limit clamp used by paged history). It asserts the exact returned movement identity and count. CashHistoryPanel uses these same service methods; this candidate covers the underlying history-read result, without claiming a widget interaction or transaction-detail action. Execution remains NOT_RUN."
+  },
+  {
+    "requirement_id": "CSH-008.calculation",
+    "status": "NOT_RUN",
+    "test_path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+    "selector": "cash history reports independently summed in, out and net totals",
+    "reason": "The test seeds independent cash-in USD 30 and cash-out USD 12 ledger rows for one shift, then checks movementCount 2, cashIn 30, cashOut 12 and net 18 from CashLedgerService.summary. CashHistoryPanel uses this summary method; this candidate covers the underlying history summary calculation without claiming a widget interaction. Execution remains NOT_RUN."
   }
 ]
