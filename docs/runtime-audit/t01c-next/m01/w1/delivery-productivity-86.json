@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "5e5b6f5153f04b9ff5e96b3b06e3406985265893",
+  "scope": "M01-W1 AUX-071 legacy cash ledger materialization owner-path evidence",
+  "bundle_summary": {
+    "keys": 2,
+    "newly_authored_test_cases": 0,
+    "review_candidates": 2,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-071.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+        "selector": "cash history access gate prevents legacy ledger materialization for a denied actor",
+        "line": 140
+      },
+      "source_reference": "lib/features/cash/cash_page.dart; lib/features/cash/cash_history_panel.dart:70-83; test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart:140-226",
+      "verification_logic": "The test opens the Cash Box from MainShell with the required permission and confirms that the seeded legacy account transaction materializes into one cash-ledger row. A second UI case opens the customer ledger and prints the legacy receipt through the observed print platform, confirming one matching durable ledger row.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-071.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart",
+        "selector": "cash history access gate prevents legacy ledger materialization for a denied actor",
+        "line": 140
+      },
+      "source_reference": "lib/features/cash/cash_history_panel.dart:70-83; test/runtime_audit_t01c_m01_w1_cash_history_materialization_permissions_test.dart:197-225,343-350",
+      "verification_logic": "The witness reads the exact materialized cash_ledger_transactions row joined to cash_locations, checking amount, direction, source reference and unchanged drawer balance, and independently counts the customer receipt lookup row after the observed PDF operation.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": null,
+      "execution": "NOT_RUN"
+    }
+  ]
+}
