@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -52,7 +54,13 @@ void main() {
 
   testWidgets('SettingsPage suspend and resume keep the device cursor',
       (tester) async {
-    final fixture = await m03OpenWidgetFixture(tester);
+    final directory = await Directory.systemTemp.createTemp('m03-w2-suspend-');
+    addTearDown(() => directory.delete(recursive: true));
+    final fixture = (await tester.runAsync(
+      () => M03Fixture.open(
+        file: File('${directory.path}/suspend.sqlite'),
+      ),
+    ))!;
     m03UseWideView(tester);
     const clientId = 'm03-w2-settings-suspend-client';
     await LanSyncSettings(
