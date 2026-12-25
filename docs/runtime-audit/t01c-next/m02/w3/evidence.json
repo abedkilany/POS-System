@@ -101,6 +101,24 @@
       "test_path": "test/runtime_audit_t01c_m02_w3_role_create_test.dart",
       "selector": "AUD-T01C-M02-W3-SEC-008-X-01 edited role permissions reach assigned user",
       "reason": "Creates an authorized role and assigned user, edits the role's permissions, then independently reloads the role and user from SQLite. PermissionService resolves the updated inventory permission and rejects the removed sales permission for that user. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-005.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-005-N-01 category rename persists and updates linked product",
+      "reason": "Renames a category used by a product through the catalog owner, then independently reads the renamed category and the product's propagated category value from SQLite. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-008.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w3_category_edit_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-008-N-01 brand rename persists and updates linked product",
+      "reason": "Renames a brand used by a product through the catalog owner, then independently reads the renamed brand and the product's propagated brand value from SQLite. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-012.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w3_catalog_unit_replace_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-012-N-01 replacement unit removes old catalog reference",
+      "reason": "Replaces a unit referenced by a product and deletes the old unit, then independently reads the product's replacement unit, the old unit deletion marker, and the active replacement row from SQLite. Candidate execution remains NOT_RUN."
     }
   ]
 }
