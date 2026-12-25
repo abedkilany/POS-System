@@ -179,6 +179,24 @@
       "test_path": "test/runtime_audit_pricing_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-017-SYNC removed price override is serialized in the store snapshot",
       "reason": "Creates and removes a product currency override, exports the local unified store snapshot, then checks the exact serialized override ID, productPriceId, normalized currency, amount, and inactive flag in productPriceOverrides. This proves local snapshot serialization only; it does not claim remote delivery or acknowledgement. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-008.permissions",
+      "test_path": "test/runtime_audit_t01c_m02_w2_store_account_access_test.dart",
+      "selector": "AUD-T01C-M02-W2-AUX-008 account dashboard requires persisted owner account session",
+      "reason": "A LoginGatePage without a persisted qualifying store-owner account session does not render StoreAccountDashboardPage; after AccountAuthService caches a store-owner login, the gate renders the account dashboard with the authenticated store's details. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-008.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w2_store_account_access_test.dart",
+      "selector": "AUD-T01C-M02-W2-AUX-008 account dashboard requires persisted owner account session",
+      "reason": "After AccountAuthService.cacheOnlineResult, the test independently reads the raw account_auth_cache_v1 string and secure account token from LocalDatabaseService, checks the durable account/store identity, then reloads the cache and renders the same account details. Candidate execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-008.cross_module",
+      "test_path": "test/runtime_audit_t01c_m02_w2_store_account_access_test.dart",
+      "selector": "AUD-T01C-M02-W2-AUX-008 account dashboard requires persisted owner account session",
+      "reason": "The account authentication service creates a persisted store-owner result, LoginGatePage consumes that cached account identity, and StoreAccountDashboardPage renders the matching store and login name. Candidate execution remains NOT_RUN."
     }
   ]
 }
