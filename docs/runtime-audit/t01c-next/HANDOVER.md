@@ -616,3 +616,6 @@ W2 documented `SEC-014.concurrency`: the page-local `_checkingSuspension` flag s
 
 
 W2 documented `SEC-014.failure_atomicity`: the sync routine can complete push, then fail during pull/snapshot repair while retaining the successful push count; the routine has no compensating push or rollback, and the login gate does not compare remote/local state. This is source evidence only and remains MISSING/NOT_RUN. Latest local W2 head: `6bcf406cb226c5117cf4c733c759b1327267df45`; counts unchanged.
+
+
+W2 documented `SEC-014.restart`: reopening the three local suspension keys would test persistence but not the resume-status action; a requirement-specific restart witness needs a controlled sync response, unavailable through the concrete Direct/LAN transport selection. The row remains MISSING/NOT_RUN. Latest local W2 head: `43263b6e69a9bfa720cf830ce39b8510c5713612`; counts unchanged.
