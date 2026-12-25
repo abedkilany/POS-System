@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-024.concurrency",
+      "manager": "M03",
+      "manager_head": "bf2308e1a54f16ac8930e856a80bb75dd7303aee",
+      "witness_revision": "bf2308e1a54f16ac8930e856a80bb75dd7303aee",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "line": 447,
+      "end_line": 507,
+      "selector": "M03 overlapping suspend taps keep one durable device state",
+      "reason": "The witness mounts SettingsPage with one isolated host peer, captures the visible Suspend callback, invokes it twice synchronously before yielding, and then checks the exact singleton suspended-device value both through the access-state API and a direct durable SQLite read. It also asserts the unrelated peer ACK and applied cursors remain at 73. Source review confirms the action reads/updates the suspended set and awaits persistence on each invocation; the assertions cover the overlapping same-device outcome and preserved peer state. Execution remains NOT_RUN."
+    }
+  ]
+}

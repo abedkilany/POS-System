@@ -45803,6 +45803,21 @@
       "line": 96,
       "end_line": 162,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "bf2308e1a54f16ac8930e856a80bb75dd7303aee",
+      "requirement_id": "SYS-024.concurrency",
+      "witness_ref": "bf2308e1a54f16ac8930e856a80bb75dd7303aee",
+      "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+      "selector": "M03 overlapping suspend taps keep one durable device state",
+      "reason": "The witness mounts SettingsPage with one isolated host peer, captures the visible Suspend callback, invokes it twice synchronously before yielding, and then checks the exact singleton suspended-device value both through the access-state API and a direct durable SQLite read. It also asserts the unrelated peer ACK and applied cursors remain at 73. Source review confirms the action reads/updates the suspended set and awaits persistence on each invocation; the assertions cover the overlapping same-device outcome and preserved peer state. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 447,
+      "end_line": 507,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -77714,6 +77729,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 96,
         "end_line": 162,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-024.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness mounts SettingsPage with one isolated host peer, captures the visible Suspend callback, invokes it twice synchronously before yielding, and then checks the exact singleton suspended-device value both through the access-state API and a direct durable SQLite read. It also asserts the unrelated peer ACK and applied cursors remain at 73. Source review confirms the action reads/updates the suspended set and awaits persistence on each invocation; the assertions cover the overlapping same-device outcome and preserved peer state. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "bf2308e1a54f16ac8930e856a80bb75dd7303aee",
+        "requirement_id": "SYS-024.concurrency",
+        "witness_ref": "bf2308e1a54f16ac8930e856a80bb75dd7303aee",
+        "test_path": "test/runtime_audit_t01c_m03_w2_device_suspend_behavior_test.dart",
+        "selector": "M03 overlapping suspend taps keep one durable device state",
+        "reason": "The witness mounts SettingsPage with one isolated host peer, captures the visible Suspend callback, invokes it twice synchronously before yielding, and then checks the exact singleton suspended-device value both through the access-state API and a direct durable SQLite read. It also asserts the unrelated peer ACK and applied cursors remain at 73. Source review confirms the action reads/updates the suspended set and awaits persistence on each invocation; the assertions cover the overlapping same-device outcome and preserved peer state. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 447,
+        "end_line": 507,
         "execution": "NOT_RUN"
       }
     }
