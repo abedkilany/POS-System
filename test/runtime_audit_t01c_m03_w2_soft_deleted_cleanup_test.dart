@@ -72,8 +72,9 @@ void main() {
         cost: 5,
         stock: 0,
         category: 'M03',
-        deletedAt: now.subtract(const Duration(days: 30)) +
-            const Duration(seconds: 2),
+        deletedAt: now.subtract(const Duration(days: 30)).add(
+          const Duration(seconds: 2),
+        ),
       ),
     ]) {
       await fixture.store.catalog.addOrUpdateProduct(product);
