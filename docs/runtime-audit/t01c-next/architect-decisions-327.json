@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-005.reversal",
+      "manager": "M01",
+      "manager_head": "492277c69b60c773d3bc4a112244f36cfa540b80",
+      "witness_revision": "492277c69b60c773d3bc4a112244f36cfa540b80",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_receipt_reversal_test.dart",
+      "line": 10,
+      "end_line": 67,
+      "selector": "purchase cancellation reverses a received purchase and its stock",
+      "reason": "The witness receives a two-unit credit purchase, then cancels it and independently checks durable cancellation/reversal state, receipt and cancellation stock movements that net to zero, and physical SQLite stock returning to zero. This supports the direct purchase receipt reversal boundary; execution remains NOT_RUN."
+    }
+  ]
+}
