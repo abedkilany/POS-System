@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -9,7 +11,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'replaying posted expense cancellation leaves one durable reversal',
+    'AUD-T01C-M01-W2-EXP007-RETRY replaying posted expense cancellation leaves one durable reversal',
     () async {
       final store = await support.readyPhase5SqliteStore();
       const expenseId = 'm01-w2-expense-cancel-replay';
@@ -58,6 +60,26 @@ void main() {
       expect(state.read<String>('expense_status'), 'Cancelled');
       expect(state.read<String>('cancel_reason'), 'M01 W2 replay');
       expect(reversalCount.read<int>('count'), 1);
+      final syncState = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'sync_changes_v1' "
+        "UNION ALL SELECT value FROM local_key_values "
+        "WHERE key = 'sync_changes_v1' LIMIT 1",
+      ).getSingle();
+      final syncChanges = jsonDecode(syncState.read<String>('value'))
+          as List<dynamic>;
+      final cancellationChanges = syncChanges
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .where((item) =>
+              item['entityType'] == 'expense' &&
+              item['entityId'] == expenseId &&
+              item['operation'] == 'cancel')
+          .toList(growable: false);
+      expect(cancellationChanges, hasLength(1));
+      final cancelPayload = Map<String, dynamic>.from(
+        cancellationChanges.single['payload'] as Map,
+      );
+      expect(cancelPayload['status'], 'Cancelled');
+      expect(cancelPayload['cancelReason'], 'M01 W2 replay');
       expect(store.commerce.expenses.single.isCancelled, isTrue);
     },
   );

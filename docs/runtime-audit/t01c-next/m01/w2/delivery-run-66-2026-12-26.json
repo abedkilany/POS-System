@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "86233b7bdf9a5617e38394558483a426d2a8f275",
+  "scope": "Repeated expense cancellation produces one reversal and one persisted sync change",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-007.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_replay_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-RETRY replaying posted expense cancellation leaves one durable reversal",
+        "line": 14
+      },
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:650-711; sync_changes_v1 and journal_entries SQLite data",
+      "verification_logic": "The same cancellation ID/reason is submitted twice. The candidate asserts cancelled expense status, one posted linked reversal journal and exactly one persisted expense/cancel sync change with the cancellation payload.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; retry behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
