@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-010.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "witness_revision": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+      "line": 12,
+      "end_line": 118,
+      "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+      "reason": "After purchase cancellation, the witness independently reads the persisted purchase status/reversal flag, physical SQLite stock, supplier account transaction, linked journal reversal, and duplicate-cancellation cardinality. This supports the purchase operation's physical reads/writes axis; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-010.cross_module",
+      "manager": "M01",
+      "manager_head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "witness_revision": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+      "line": 12,
+      "end_line": 118,
+      "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+      "reason": "A single purchase cancellation removes the received units from inventory, debits the supplier payable by the purchase amount, and links a posted journal reversal to the original purchase journal. Static review supports the Purchase-to-Inventory/Supplier Ledger/Accounting handoff; execution remains NOT_RUN."
+    }
+  ]
+}

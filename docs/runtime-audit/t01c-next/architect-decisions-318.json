@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-002.calculation",
+      "manager": "M01",
+      "manager_head": "b7f3b550158062206a5048d77cdef9b14ef3800d",
+      "witness_revision": "b7f3b550158062206a5048d77cdef9b14ef3800d",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_draft_calculation_test.dart",
+      "line": 18,
+      "end_line": 88,
+      "selector": "AUD-T01C-M01-W3-EXP002-CALCULATION",
+      "reason": "The ExpensesPage edit persists an LBP original amount of 22,000 and an exchange rate. The corrected witness derives expected USD independently as 22,000 divided by the persisted rate, compares the stored amount within 1e-8, and checks the reverse conversion within 1e-6. It no longer uses the form conversion helper as its oracle. Static review; execution remains NOT_RUN."
+    }
+  ]
+}

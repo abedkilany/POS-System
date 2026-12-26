@@ -51203,6 +51203,66 @@
       "line": 31,
       "end_line": 76,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "b7f3b550158062206a5048d77cdef9b14ef3800d",
+      "requirement_id": "EXP-002.calculation",
+      "witness_ref": "b7f3b550158062206a5048d77cdef9b14ef3800d",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_draft_calculation_test.dart",
+      "selector": "AUD-T01C-M01-W3-EXP002-CALCULATION",
+      "reason": "The ExpensesPage edit persists an LBP original amount of 22,000 and an exchange rate. The corrected witness derives expected USD independently as 22,000 divided by the persisted rate, compares the stored amount within 1e-8, and checks the reverse conversion within 1e-6. It no longer uses the form conversion helper as its oracle. Static review; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 88,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "requirement_id": "PUR-010.reversal",
+      "witness_ref": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+      "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+      "reason": "A received two-unit credit purchase at 6.00 per unit is cancelled. Static review confirms the purchase is marked reversed/cancelled, stock returns to zero, the supplier receives one 12.00 debit cancellation transaction, and the linked original journal has one posted reversal. A repeat cancellation leaves stock and reversal cardinality unchanged. This supports the purchase reversal axis; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 118,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "requirement_id": "PUR-010.physical_reads_writes",
+      "witness_ref": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+      "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+      "reason": "After purchase cancellation, the witness independently reads the persisted purchase status/reversal flag, physical SQLite stock, supplier account transaction, linked journal reversal, and duplicate-cancellation cardinality. This supports the purchase operation's physical reads/writes axis; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 118,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "requirement_id": "PUR-010.cross_module",
+      "witness_ref": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+      "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+      "reason": "A single purchase cancellation removes the received units from inventory, debits the supplier payable by the purchase amount, and links a posted journal reversal to the original purchase journal. Static review supports the Purchase-to-Inventory/Supplier Ledger/Accounting handoff; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 118,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -89644,6 +89704,82 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 31,
         "end_line": 76,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-002.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The ExpensesPage edit persists an LBP original amount of 22,000 and an exchange rate. The corrected witness derives expected USD independently as 22,000 divided by the persisted rate, compares the stored amount within 1e-8, and checks the reverse conversion within 1e-6. It no longer uses the form conversion helper as its oracle. Static review; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "b7f3b550158062206a5048d77cdef9b14ef3800d",
+        "requirement_id": "EXP-002.calculation",
+        "witness_ref": "b7f3b550158062206a5048d77cdef9b14ef3800d",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_draft_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP002-CALCULATION",
+        "reason": "The ExpensesPage edit persists an LBP original amount of 22,000 and an exchange rate. The corrected witness derives expected USD independently as 22,000 divided by the persisted rate, compares the stored amount within 1e-8, and checks the reverse conversion within 1e-6. It no longer uses the form conversion helper as its oracle. Static review; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-010.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A received two-unit credit purchase at 6.00 per unit is cancelled. Static review confirms the purchase is marked reversed/cancelled, stock returns to zero, the supplier receives one 12.00 debit cancellation transaction, and the linked original journal has one posted reversal. A repeat cancellation leaves stock and reversal cardinality unchanged. This supports the purchase reversal axis; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+        "requirement_id": "PUR-010.reversal",
+        "witness_ref": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+        "reason": "A received two-unit credit purchase at 6.00 per unit is cancelled. Static review confirms the purchase is marked reversed/cancelled, stock returns to zero, the supplier receives one 12.00 debit cancellation transaction, and the linked original journal has one posted reversal. A repeat cancellation leaves stock and reversal cardinality unchanged. This supports the purchase reversal axis; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 118,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-010.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After purchase cancellation, the witness independently reads the persisted purchase status/reversal flag, physical SQLite stock, supplier account transaction, linked journal reversal, and duplicate-cancellation cardinality. This supports the purchase operation's physical reads/writes axis; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+        "requirement_id": "PUR-010.physical_reads_writes",
+        "witness_ref": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+        "reason": "After purchase cancellation, the witness independently reads the persisted purchase status/reversal flag, physical SQLite stock, supplier account transaction, linked journal reversal, and duplicate-cancellation cardinality. This supports the purchase operation's physical reads/writes axis; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 118,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-010.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A single purchase cancellation removes the received units from inventory, debits the supplier payable by the purchase amount, and links a posted journal reversal to the original purchase journal. Static review supports the Purchase-to-Inventory/Supplier Ledger/Accounting handoff; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+        "requirement_id": "PUR-010.cross_module",
+        "witness_ref": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+        "reason": "A single purchase cancellation removes the received units from inventory, debits the supplier payable by the purchase amount, and links a posted journal reversal to the original purchase journal. Static review supports the Purchase-to-Inventory/Supplier Ledger/Accounting handoff; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 118,
         "execution": "NOT_RUN"
       }
     }

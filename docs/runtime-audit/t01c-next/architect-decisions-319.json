@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-010.reversal",
+      "manager": "M01",
+      "manager_head": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "witness_revision": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+      "line": 12,
+      "end_line": 118,
+      "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+      "reason": "A received two-unit credit purchase at 6.00 per unit is cancelled. Static review confirms the purchase is marked reversed/cancelled, stock returns to zero, the supplier receives one 12.00 debit cancellation transaction, and the linked original journal has one posted reversal. A repeat cancellation leaves stock and reversal cardinality unchanged. This supports the purchase reversal axis; execution remains NOT_RUN."
+    }
+  ]
+}
