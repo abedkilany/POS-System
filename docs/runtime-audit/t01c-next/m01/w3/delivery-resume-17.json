@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "16f08fdd30da827664419779c30fce48c51fd99b",
+  "scope": "DLV-004.retry_idempotency manager correction",
+  "execution": "NOT_RUN",
+  "corrections": [
+    {
+      "requirement_id": "DLV-004.retry_idempotency",
+      "prior_proposal": "delivery-resume-16.json proposed ACCEPTED_NOT_RUN / TEST_ONLY.",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "proposed_status": "MISSING",
+      "proposed_category": "UNRESOLVED",
+      "reason": "The current candidate invokes the Print callback twice through two sequential explicit button taps and expects two PDF outputs. It does not replay the same request/callback, provide a stable request identity, or establish whether repeated identical intent should be deduplicated. The persisted delivery-note row remaining unchanged after two separate print intents is not a retry-idempotency oracle.",
+      "source_reference": "lib/features/sales/delivery_notes_page.dart:160-172,249-255",
+      "evidence_reference": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart; selector AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note; execution NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "disposition": "Unchanged: retain the separate held-callback overlap candidate from delivery-resume-16.json for manager review. The test overlaps two more owner-route intents while a print dispatch is pending and independently verifies the delivery-note row after completion.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
