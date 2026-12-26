@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-079.permissions",
+      "manager": "M01",
+      "manager_head": "b6f87899defff53d335fe17923b2bc00be9f8f46",
+      "witness_revision": "b6f87899defff53d335fe17923b2bc00be9f8f46",
+      "test_path": "test/runtime_audit_t01c_m01_w3_dashboard_refresh_permission_test.dart",
+      "line": 12,
+      "end_line": 124,
+      "selector": "AUD-T01C-M01-W3-AUX079 dashboard refresh requires dashboard view permission",
+      "reason": "MainShell does not mount DashboardPage for an actor lacking dashboard.view, and the dashboard summary cache remains empty. After granting the dashboard permission, the owner route mounts DashboardPage and writes a cached summary with store scope and todaySalesTotal=20, matching the fixture sale's SQLite row, which remains unchanged. This proves both denied and authorized access at the page/automatic-refresh boundary; execution remains NOT_RUN."
+    }
+  ]
+}
