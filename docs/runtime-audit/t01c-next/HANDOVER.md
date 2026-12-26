@@ -553,3 +553,10 @@ No application code changed. No tests, Analyzer, Build, application, or Actions 
 - Re-anchored already-counted `AUX-017.normal` to an actual MaintenancePage report export with decoded file readback, and `AUX-039.invalid_boundary` to an actual no-match diagnostics export. No aggregate pair totals changed.
 - Current totals remain global 2,355 accepted, 738 PARTIAL, 292 MISSING, and 43 BLOCKED (1,073 open); M03 615 accepted, 97 PARTIAL, 45 MISSING, and 6 BLOCKED (148 open).
 - Both test files remain `NOT_RUN`. See [continuation-80.md](m03/continuation-80.md) for witness scope and remaining feasibility notes.
+
+
+## Continuation 81 — subscriber read failure
+
+- Accepted `AUX-009.failure_atomicity` for the actual admin subscriber page’s failed GET, visible error, and unchanged independent local SQLite snapshot. Re-anchored already-counted health, report-export, diagnostics-export, checkpoint-permission, and read-only database-permission keys to current behavioral source files.
+- Updated totals: global 2,356 accepted, 737 PARTIAL, 292 MISSING, and 43 BLOCKED (1,072 open); 68.7281% accepted. M03: 616 accepted, 96 PARTIAL, 45 MISSING, and 6 BLOCKED (147 open).
+- The witness remains `NOT_RUN`. See [continuation-81.md](m03/continuation-81.md) for exact selector and scope.

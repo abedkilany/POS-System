@@ -62856,59 +62856,48 @@
     },
     "SYS-035.permissions": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "Actual editor opens and executes only the selected benign fixture row as a persisted database-view role with database manage denied. Direct database comparison and parsed JSON export independently tie output to the selected row. The resumed checkpoint moves fixture bootstrap and applicable unlock operations to the widget I/O zone without changing the scoped outcome assertions.",
+      "reason": "The actual DatabasePage SQL editor runs under a databaseView-only session. A SELECT returns only the requested fixture row; write mode is disabled, an attempted UPDATE shows the writes-not-enabled error, and an independent SQLite query confirms both original rows are unchanged. This covers the restricted actor’s read and denied write route. Execution remains NOT_RUN.",
       "case": {
         "manager": "M03",
-        "head": "0b06fe65a98cacf3655322107dd71ae35c5c075b",
+        "head": "b85f49bc71d8a0c28ea27c7d039e6b0548c30077",
         "requirement_id": "SYS-035.permissions",
-        "witness_ref": "0b06fe65a98cacf3655322107dd71ae35c5c075b",
-        "test_path": "test/runtime_audit_t01c_m03_database_test.dart",
-        "selector": "M03 read-only SQL returns the selected durable row and exports that result",
-        "reason": "Records the actual persisted custom view-only role, asserts its view grant and lack of database manage grant, and runs the query through the editor.",
+        "witness_ref": "b85f49bc71d8a0c28ea27c7d039e6b0548c30077",
+        "test_path": "test/runtime_audit_t01c_m03_w2_database_readonly_permission_test.dart",
+        "selector": "database viewer can query rows but cannot execute a SQL write",
+        "reason": "The actual DatabasePage SQL editor runs under a databaseView-only session. A SELECT returns only the requested fixture row; write mode is disabled, an attempted UPDATE shows the writes-not-enabled error, and an independent SQLite query confirms both original rows are unchanged. This covers the restricted actor’s read and denied write route. Execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 57,
-        "end_line": 131,
+        "notes": "Architect static review; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 46,
+        "end_line": 133,
         "assertions": [
           {
-            "line": 72,
-            "expression": "expect( await tester.runAsync(() => fixture.store.security.authorizeSensitiveAction( action: SensitiveAction.rolesManage, password: M03Fixture.ownerPassword, )), isTrue, )"
+            "line": 95,
+            "expression": "databaseView grant is present"
           },
           {
             "line": 99,
-            "expression": "expect(fixture.store.security.hasPermission(AppPermission.databaseView), isTrue)"
+            "expression": "database management grant is absent"
           },
           {
-            "line": 100,
-            "expression": "expect(fixture.store.security.canManageDatabase, isFalse)"
+            "line": 102,
+            "expression": "SQL write mode is disabled"
           },
           {
-            "line": 108,
-            "expression": "expect(find.text('M03 cedar'), findsOneWidget)"
-          },
-          {
-            "line": 109,
-            "expression": "expect(find.text('M03 oak'), findsNothing)"
-          },
-          {
-            "line": 110,
-            "expression": "expect(find.text('1 row(s)'), findsOneWidget)"
-          },
-          {
-            "line": 120,
-            "expression": "expect(picker.requests.single, endsWith('.json'))"
-          },
-          {
-            "line": 121,
-            "expression": "expect(contents, [ {'id': 2, 'label': 'M03 cedar'}, ])"
+            "line": 113,
+            "expression": "authorized SELECT result is visible"
           },
           {
             "line": 127,
-            "expression": "expect(rows.map((row) => row.data), [ {'id': 1, 'label': 'M03 oak'}, {'id': 2, 'label': 'M03 cedar'}, ])"
+            "expression": "UPDATE permission error is visible"
+          },
+          {
+            "line": 132,
+            "expression": "independent SQLite readback matches original rows"
           }
         ],
-        "declaration_sha256": "5da4160d0d0a78ea2559935e696c0fa28136b65e319985b06a580d5d3df18a05"
+        "declaration_sha256": "5da4160d0d0a78ea2559935e696c0fa28136b65e319985b06a580d5d3df18a05",
+        "execution": "NOT_RUN"
       }
     },
     "SYS-035.physical_reads_writes": {
@@ -70221,88 +70210,49 @@
     },
     "AUX-017.normal": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "The enabled Maintenance export control invokes the owning routine and an isolated file picker selects a specific path. The resulting filename and independently parsed JSON file contain the maintenance and timing sections. No restart or redaction is inferred.",
+      "reason": "The actual MaintenancePage normal export action runs the generated technical report through the isolated file-picker route. The saved artifact is independently read and JSON-decoded; its maintenance summary, counts, issues, startup timing records, and a unique startup event marker are present. This certifies normal report export only, with no restart or redaction claim. Execution remains NOT_RUN.",
       "case": {
         "manager": "M03",
-        "head": "804aa232fe46e14043c2e6f044dd986147fe75e7",
+        "head": "7619d2b03748e985b8aea5847376ed8f81972d40",
         "requirement_id": "AUX-017.normal",
-        "witness_ref": "804aa232fe46e14043c2e6f044dd986147fe75e7",
-        "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart",
-        "selector": "M03 maintenance exports the diagnostic report to the selected file",
-        "reason": "Uses the Maintenance page's real export control with a local file-picker fixture and confirms the exported JSON contains the maintenance and startup timing report sections.",
+        "witness_ref": "7619d2b03748e985b8aea5847376ed8f81972d40",
+        "test_path": "test/runtime_audit_t01c_m03_w2_maintenance_report_export_behavior_test.dart",
+        "selector": "maintenance page exports its generated health report as readable JSON",
+        "reason": "The actual MaintenancePage normal export action runs the generated technical report through the isolated file-picker route. The saved artifact is independently read and JSON-decoded; its maintenance summary, counts, issues, startup timing records, and a unique startup event marker are present. This certifies normal report export only, with no restart or redaction claim. Execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 15,
-        "end_line": 83,
+        "notes": "Architect static review; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 38,
+        "end_line": 99,
         "assertions": [
           {
-            "line": 31,
-            "expression": "expect(exportButton, findsOneWidget)"
-          },
-          {
-            "line": 32,
-            "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNotNull)"
-          },
-          {
-            "line": 41,
-            "expression": "expect(picker.requests, hasLength(1))"
-          },
-          {
-            "line": 42,
-            "expression": "expect(picker.requests.single, startsWith('ventio_technical_report_'))"
-          },
-          {
-            "line": 43,
-            "expression": "expect(picker.requests.single, endsWith('.json'))"
-          },
-          {
-            "line": 44,
-            "expression": "expect(report, isA<Map<String, dynamic>>())"
-          },
-          {
-            "line": 45,
-            "expression": "expect((report as Map<String, dynamic>).keys, containsAll(['maintenance', 'startupTimingSummary', 'startupTiming']))"
-          },
-          {
-            "line": 47,
-            "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
-          },
-          {
-            "line": 48,
-            "expression": "expect(fixture.store.security.canManageMaintenance, isTrue)"
-          },
-          {
-            "line": 57,
-            "expression": "expect(jsonDecode(reopenedReport!), report)"
-          },
-          {
-            "line": 75,
-            "expression": "expect(fixture.store.security.canViewMaintenance, isTrue)"
-          },
-          {
-            "line": 76,
-            "expression": "expect(fixture.store.security.canManageMaintenance, isFalse)"
-          },
-          {
-            "line": 77,
-            "expression": "expect(exportButton, findsOneWidget)"
+            "line": 64,
+            "expression": "actual export_technical_report action is tapped"
           },
           {
             "line": 78,
-            "expression": "expect(tester.widget<OutlinedButton>(exportButton).onPressed, isNull)"
-          },
-          {
-            "line": 81,
-            "expression": "expect(picker.requests, hasLength(1))"
+            "expression": "saved file is independently JSON-decoded"
           },
           {
             "line": 82,
-            "expression": "expect(jsonDecode(output.readAsStringSync()), report)"
+            "expression": "exactly one file-picker request is observed"
+          },
+          {
+            "line": 85,
+            "expression": "maintenance report fields are present"
+          },
+          {
+            "line": 90,
+            "expression": "startup timing includes the unique marker"
+          },
+          {
+            "line": 96,
+            "expression": "startupTimingSummary is present"
           }
         ],
         "declaration_sha256": "b549460ef1398e846c0d32aeb7c48c2fdac3457a6eeabf2e9f1b3fea8d428664",
-        "worker": "M03-W2"
+        "worker": "M03-W2",
+        "execution": "NOT_RUN"
       }
     },
     "AUX-017.physical_reads_writes": {
@@ -71072,40 +71022,49 @@
     },
     "AUX-013.permissions": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "The real disaster-recovery checkpoint owner is invoked under a session with neither maintenanceManage nor backupExport. The service denies before checkpoint work and the direct audit_logs row count remains unchanged.",
+      "reason": "The actual MaintenancePage checkpoint control is disabled when either maintenanceManage or backupExport is absent. Both restricted actor combinations are exercised, direct service calls reject with StateError, and independent audit, checkpoint-metadata, and last-success readbacks remain unchanged. This certifies denial before checkpoint effects for the two missing-grant cases. Execution remains NOT_RUN.",
       "case": {
         "manager": "M03",
-        "head": "c78a70aab40f483d12ca35efeb64a04827e100c2",
+        "head": "b85f49bc71d8a0c28ea27c7d039e6b0548c30077",
         "requirement_id": "AUX-013.permissions",
-        "witness_ref": "c78a70aab40f483d12ca35efeb64a04827e100c2",
+        "witness_ref": "b85f49bc71d8a0c28ea27c7d039e6b0548c30077",
         "test_path": "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
-        "selector": "M03 checkpoint creation denies a session without maintenance or export grants",
-        "reason": "Runs the indexed checkpoint command with a session lacking both required grants and directly confirms that the audit row count is unchanged after denial.",
+        "selector": "M03 checkpoint creation denies an actor without backup export grant",
+        "reason": "The actual MaintenancePage checkpoint control is disabled when either maintenanceManage or backupExport is absent. Both restricted actor combinations are exercised, direct service calls reject with StateError, and independent audit, checkpoint-metadata, and last-success readbacks remain unchanged. This certifies denial before checkpoint effects for the two missing-grant cases. Execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 9,
-        "end_line": 41,
+        "notes": "Architect static review; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 86,
+        "end_line": 112,
         "assertions": [
           {
-            "line": 29,
-            "expression": "expect(fixture.store.security.hasPermission(AppPermission.maintenanceManage), isFalse)"
+            "line": 64,
+            "expression": "checkpoint button exists"
           },
           {
-            "line": 30,
-            "expression": "expect(fixture.store.security.hasPermission(AppPermission.backupExport), isFalse)"
+            "line": 65,
+            "expression": "button is disabled without either grant"
           },
           {
-            "line": 31,
-            "expression": "expectLater( DisasterRecoveryService(fixture.store).createVerifiedCheckpoint(), throwsA(isA<StateError>()), )"
+            "line": 71,
+            "expression": "service rejection is asserted"
           },
           {
-            "line": 39,
-            "expression": "expect(after, before)"
+            "line": 76,
+            "expression": "checkpoint metadata matches preimage"
+          },
+          {
+            "line": 80,
+            "expression": "backup success metadata matches preimage"
+          },
+          {
+            "line": 81,
+            "expression": "audit count matches preimage"
           }
         ],
         "declaration_sha256": "8d59476a59f15b05a96dc81bac71fc0180f731caaa03478d915857e48cc58d4a",
-        "worker": "M03-W3"
+        "worker": "M03-W3",
+        "execution": "NOT_RUN"
       }
     },
     "AUX-013.invalid_boundary": {
@@ -71148,44 +71107,53 @@
     },
     "AUX-039.invalid_boundary": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "The real Diagnostics export action is invoked after applying a search that matches none of two known seeded log records. The saved JSON contains empty technical/audit log arrays and a maintenance summary, matching the owner’s active search filter behavior.",
+      "reason": "The real DiagnosticsPage search is set to a string matching none of two independently seeded technical records and two audit records. The visible empty technical state and the actual Download all data action are asserted; an independent file read and JSON decode confirms empty technical/audit arrays with a valid maintenance summary and local database keys. The export has no top-level filter echo, so the claim is limited to the observed no-match result and emitted arrays. Execution remains NOT_RUN.",
       "case": {
         "manager": "M03",
-        "head": "c78a70aab40f483d12ca35efeb64a04827e100c2",
+        "head": "7619d2b03748e985b8aea5847376ed8f81972d40",
         "requirement_id": "AUX-039.invalid_boundary",
-        "witness_ref": "c78a70aab40f483d12ca35efeb64a04827e100c2",
+        "witness_ref": "7619d2b03748e985b8aea5847376ed8f81972d40",
         "test_path": "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
-        "selector": "M03 all diagnostics export remains valid when the search has no matches",
-        "reason": "Exercises the owner-path all-data export after a search with zero matching technical or audit rows, then checks the saved artifact contains empty log arrays and a maintenance summary.",
+        "selector": "M03 all diagnostics export remains valid when search has no matches",
+        "reason": "The real DiagnosticsPage search is set to a string matching none of two independently seeded technical records and two audit records. The visible empty technical state and the actual Download all data action are asserted; an independent file read and JSON decode confirms empty technical/audit arrays with a valid maintenance summary and local database keys. The export has no top-level filter echo, so the claim is limited to the observed no-match result and emitted arrays. Execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "notes": "Architect static review; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
         "line": 35,
-        "end_line": 69,
+        "end_line": 109,
         "assertions": [
           {
-            "line": 50,
-            "expression": "expect(find.text(tr.text('no_technical_logs_found')), findsOneWidget)"
+            "line": 85,
+            "expression": "two technical seed rows are independently present"
           },
           {
-            "line": 63,
-            "expression": "expect(picker.requests, hasLength(1))"
+            "line": 86,
+            "expression": "two audit seed rows are independently present"
           },
           {
-            "line": 65,
-            "expression": "expect(report['technicalLogs'], isEmpty)"
+            "line": 92,
+            "expression": "actual diagnostics search is set to no-match text"
           },
           {
-            "line": 66,
-            "expression": "expect(report['auditLogs'], isEmpty)"
+            "line": 94,
+            "expression": "visible empty technical state is asserted"
           },
           {
-            "line": 67,
-            "expression": "expect(report['summary'], isA<Map<String, dynamic>>())"
+            "line": 102,
+            "expression": "decoded export has no technical logs"
+          },
+          {
+            "line": 103,
+            "expression": "decoded export has no audit logs"
+          },
+          {
+            "line": 107,
+            "expression": "saved JSON independently decodes to the observed report"
           }
         ],
         "declaration_sha256": "9f4d9261d26f976cf409a602aa0de14c868955255b6f46d66151d8f10172f72e",
-        "worker": "M03-W3"
+        "worker": "M03-W3",
+        "execution": "NOT_RUN"
       }
     },
     "SYS-028.normal": {
@@ -71224,36 +71192,49 @@
     },
     "AUX-001.normal": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "The actual Phase10HealthService runs against the initialized isolated store and returns its expected SQLite, foreign-key, audit, business, inventory, and accounting check identities without the unavailable-database fallback.",
+      "reason": "The actual MaintenancePage initial refresh runs against initialized SQLite. Independent PRAGMA quick_check and foreign_key_check reads match the page-visible Phase 10 quick-check and foreign-key results. The test reaches the owning page path; it does not claim unrelated health checks are all healthy. Execution remains NOT_RUN.",
       "case": {
         "manager": "M03",
-        "head": "c78a70aab40f483d12ca35efeb64a04827e100c2",
+        "head": "708de2a0f3aba2f59b6dd22a0e6b4f4240977efb",
         "requirement_id": "AUX-001.normal",
-        "witness_ref": "c78a70aab40f483d12ca35efeb64a04827e100c2",
+        "witness_ref": "708de2a0f3aba2f59b6dd22a0e6b4f4240977efb",
         "test_path": "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart",
-        "selector": "M03 Phase 10 health check returns the initialized database checks",
-        "reason": "Runs the owning Phase10HealthService on the initialized isolated store and asserts it returns the SQLite, foreign-key, audit, business, inventory, and accounting checks rather than the unavailable-database result.",
+        "selector": "maintenance page displays initialized SQLite health results",
+        "reason": "The actual MaintenancePage initial refresh runs against initialized SQLite. Independent PRAGMA quick_check and foreign_key_check reads match the page-visible Phase 10 quick-check and foreign-key results. The test reaches the owning page path; it does not claim unrelated health checks are all healthy. Execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
-        "line": 7,
-        "end_line": 25,
+        "notes": "Architect static review; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 77,
+        "end_line": 114,
         "assertions": [
           {
-            "line": 14,
-            "expression": "expect(report.generatedAt.isUtc, isTrue)"
+            "line": 83,
+            "expression": "expect(rawQuickCheck, isNotEmpty)"
           },
           {
-            "line": 15,
-            "expression": "expect(ids, containsAll([ 'phase10_sqlite_integrity', 'phase10_foreign_keys', 'phase10_audit_chain', 'phase10_business_data', 'phase10_inventory_traceability', 'phase10_accounting_integrity', ]))"
+            "line": 85,
+            "expression": "raw quick_check values all equal `ok`"
           },
           {
-            "line": 23,
-            "expression": "expect(ids, isNot(contains('phase10_sqlite_unavailable')))"
+            "line": 88,
+            "expression": "expect(rawForeignKeyCheck, isEmpty)"
+          },
+          {
+            "line": 107,
+            "expression": "Quick check is visible in MaintenancePage"
+          },
+          {
+            "line": 108,
+            "expression": "SQLite quick_check passed is visible"
+          },
+          {
+            "line": 109,
+            "expression": "foreign-key no-violations outcome is visible"
           }
         ],
         "declaration_sha256": "62217f27db3ede133a5c284f8a797c68b530967a6030e1a2a8b13f61d8875992",
-        "worker": "M03-W3"
+        "worker": "M03-W3",
+        "execution": "NOT_RUN"
       }
     },
     "SYS-028.invalid_boundary": {
@@ -87062,6 +87043,96 @@
         "end_line": 185,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-005.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual AssistantChatPage sends the question through the Gemini provider transport. A controlled 503 reaches the page catch path; the visible provider-unavailable message is shown and an independent SQLite query observes exactly one failed exchange retaining the original question and friendly error. This closes the app-owned failure outcome for the failed provider request; it makes no claim of provider-side rollback. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "708de2a0f3aba2f59b6dd22a0e6b4f4240977efb",
+        "requirement_id": "AUX-005.failure_atomicity",
+        "witness_ref": "708de2a0f3aba2f59b6dd22a0e6b4f4240977efb",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_page_provider_failure_atomicity_test.dart",
+        "selector": "M03 Assistant page saves the failed exchange after provider rejection",
+        "reason": "The actual AssistantChatPage sends the question through the Gemini provider transport. A controlled 503 reaches the page catch path; the visible provider-unavailable message is shown and an independent SQLite query observes exactly one failed exchange retaining the original question and friendly error. This closes the app-owned failure outcome for the failed provider request; it makes no claim of provider-side rollback. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 94,
+        "execution": "NOT_RUN",
+        "assertions": [
+          {
+            "line": 73,
+            "expression": "exactly one provider request is observed"
+          },
+          {
+            "line": 74,
+            "expression": "provider-unavailable message is visible"
+          },
+          {
+            "line": 80,
+            "expression": "one conversation row is independently queried"
+          },
+          {
+            "line": 86,
+            "expression": "one turn row is independently queried"
+          },
+          {
+            "line": 87,
+            "expression": "original user question is preserved"
+          },
+          {
+            "line": 90,
+            "expression": "assistant_status is failed"
+          }
+        ]
+      }
+    },
+    "AUX-009.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual AdminSubscribersPage triggers one subscriber-list GET through the admin account’s bearer token. A controlled 503 reaches the page error state; the exact error is visible and independent SQLite snapshots of settings and local_key_values remain identical. Since this is a failed GET, the claim is limited to the page-visible failure and client-local no-write outcome. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "28055ba052c6ab9b742ba7a0a2b608e5c7d3388d",
+        "requirement_id": "AUX-009.failure_atomicity",
+        "witness_ref": "28055ba052c6ab9b742ba7a0a2b608e5c7d3388d",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_list_failure_route_test.dart",
+        "selector": "M03 admin subscriber page shows a failed list read without local writes",
+        "reason": "The actual AdminSubscribersPage triggers one subscriber-list GET through the admin account’s bearer token. A controlled 503 reaches the page error state; the exact error is visible and independent SQLite snapshots of settings and local_key_values remain identical. Since this is a failed GET, the claim is limited to the page-visible failure and client-local no-write outcome. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 30,
+        "end_line": 70,
+        "execution": "NOT_RUN",
+        "assertions": [
+          {
+            "line": 49,
+            "expression": "request is GET"
+          },
+          {
+            "line": 50,
+            "expression": "request reaches the subscribers endpoint"
+          },
+          {
+            "line": 51,
+            "expression": "admin bearer token is asserted"
+          },
+          {
+            "line": 64,
+            "expression": "one GET request is observed"
+          },
+          {
+            "line": 65,
+            "expression": "page displays the injected failure"
+          },
+          {
+            "line": 66,
+            "expression": "independent local database snapshots are unchanged"
+          }
+        ]
+      }
     }
   },
   "reopened": {
@@ -89863,6 +89934,38 @@
       "line": 105,
       "sha256": "b5c50c6e3da9ea3df411260b3d6d810dcca929131e2a42afb4513b32108fe5a7",
       "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_assistant_page_provider_failure_atomicity_test.dart",
+      "selector": "M03 Assistant page saves the failed exchange after provider rejection",
+      "head": "708de2a0f3aba2f59b6dd22a0e6b4f4240977efb",
+      "line": 16,
+      "sha256": "f01978019433e074cc2ab75ba209637dc01047ec8d54a4212597ef86dfed4c90",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w2_maintenance_report_export_behavior_test.dart",
+      "selector": "maintenance page exports its generated health report as readable JSON",
+      "head": "7619d2b03748e985b8aea5847376ed8f81972d40",
+      "line": 38,
+      "sha256": "f7ecacf72a9e2ebe96879d319c83bc07995e48c13d0c4142635df1a384dd94f9",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_list_failure_route_test.dart",
+      "selector": "M03 admin subscriber page shows a failed list read without local writes",
+      "head": "28055ba052c6ab9b742ba7a0a2b608e5c7d3388d",
+      "line": 30,
+      "sha256": "1e2c5504646e1c71dd8ea7a6d62b26d6904e0a9e303b3614a003db880889d2da",
+      "is_accepted_support": true
+    },
+    {
+      "path": "test/runtime_audit_t01c_m03_w2_database_readonly_permission_test.dart",
+      "selector": "database viewer can query rows but cannot execute a SQL write",
+      "head": "b85f49bc71d8a0c28ea27c7d039e6b0548c30077",
+      "line": 46,
+      "sha256": "0875b2edf0d2afb200d8e2aa1ad55ec7757bf000af2f69f961d1c182aeb482dd",
+      "is_accepted_support": true
     }
   ],
   "reanchored": [
@@ -90249,7 +90352,12 @@
     "AUX-083.retry_idempotency",
     "AUX-083.concurrency",
     "AUX-083.failure_atomicity",
-    "AUX-083.restart"
+    "AUX-083.restart",
+    "AUX-001.normal",
+    "AUX-017.normal",
+    "AUX-039.invalid_boundary",
+    "AUX-013.permissions",
+    "SYS-035.permissions"
   ],
   "architect_partial_reviews": [
     {
