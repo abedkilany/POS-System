@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/snapshot/unified_snapshot.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
@@ -62,6 +63,7 @@ void main() {
   testWidgets(
     'owner detail route edits a received purchase and reposts stock and journal state',
     (tester) async {
+      // AUD-T01C-M01-W3-PUR020-SYNC
       tester.view.physicalSize = const Size(1440, 1000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -184,6 +186,65 @@ void main() {
         ],
       ).get();
       expect(replacement, hasLength(1));
+
+      final snapshotChunks = await store.sync.exportSnapshotChunks(
+        kind: 'full_store',
+        sectionIds: <String>{
+          UnifiedSnapshotCatalog.salesAndPurchases.id,
+          UnifiedSnapshotCatalog.inventoryMovements.id,
+        },
+      );
+      expect(snapshotChunks, isNotEmpty);
+      expect(
+        snapshotChunks.where((chunk) => chunk['collection'] == 'purchases'),
+        isNotEmpty,
+      );
+      expect(
+        snapshotChunks.where((chunk) => chunk['collection'] == 'stockMovements'),
+        isNotEmpty,
+      );
+      expect(
+        snapshotChunks.every(
+          (chunk) =>
+              chunk['storeId'] == store.runtime.identity.storeId &&
+              chunk['branchId'] == store.runtime.identity.branchId,
+        ),
+        isTrue,
+      );
+      final snapshot = store.sync.snapshotPayloadFromChunks(snapshotChunks);
+      final exportedPurchase = (snapshot['purchases'] as List<dynamic>)
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .singleWhere((item) => item['id'] == purchase.id);
+      expect(exportedPurchase['version'], updatedHeader['version']);
+      expect(exportedPurchase['storeId'], store.runtime.identity.storeId);
+      expect(exportedPurchase['branchId'], store.runtime.identity.branchId);
+      final exportedItems = (exportedPurchase['items'] as List<dynamic>)
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .toList(growable: false);
+      expect(exportedItems, hasLength(1));
+      expect(exportedItems.single['productId'], _productId);
+      expect(exportedItems.single['quantity'], 3);
+
+      final exportedMovements = (snapshot['stockMovements'] as List<dynamic>)
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .where((item) => item['referenceId'] == purchase.id)
+          .toList(growable: false);
+      expect(exportedMovements, hasLength(3));
+      expect(
+        exportedMovements.fold<double>(
+          0,
+          (total, movement) => total + (movement['quantity'] as num).toDouble(),
+        ),
+        3,
+      );
+      expect(
+        exportedMovements.every(
+          (movement) =>
+              movement['storeId'] == store.runtime.identity.storeId &&
+              movement['branchId'] == store.runtime.identity.branchId,
+        ),
+        isTrue,
+      );
     },
   );
 }
