@@ -94,34 +94,31 @@
       "accepted_authored_declarations": 8,
       "independently_new_accepted": 196,
       "newly_opened_again": 1,
-      "remaining": 605,
+      "remaining": 178,
       "lanes": {
-        "M01-W3": {
-          "still_open": 235,
-          "assigned": 300,
-          "PARTIAL": 152,
-          "newly_accepted": 59,
-          "ACCEPTED_NOT_RUN": 59,
-          "MISSING": 81,
-          "BLOCKED": 2
-        },
         "M01-W1": {
-          "newly_accepted": 97,
-          "assigned": 299,
-          "ACCEPTED_NOT_RUN": 97,
-          "still_open": 120,
-          "PARTIAL": 125,
-          "MISSING": 71,
-          "BLOCKED": 6
+          "assigned": 308,
+          "ACCEPTED_NOT_RUN": 284,
+          "PARTIAL": 5,
+          "MISSING": 13,
+          "BLOCKED": 6,
+          "still_open": 24
         },
         "M01-W2": {
-          "still_open": 249,
-          "assigned": 299,
-          "PARTIAL": 180,
-          "MISSING": 63,
-          "newly_accepted": 50,
-          "ACCEPTED_NOT_RUN": 50,
-          "BLOCKED": 6
+          "assigned": 290,
+          "ACCEPTED_NOT_RUN": 225,
+          "PARTIAL": 46,
+          "MISSING": 13,
+          "BLOCKED": 6,
+          "still_open": 65
+        },
+        "M01-W3": {
+          "assigned": 300,
+          "ACCEPTED_NOT_RUN": 212,
+          "PARTIAL": 59,
+          "MISSING": 27,
+          "BLOCKED": 2,
+          "still_open": 88
         }
       }
     },
@@ -274,10 +271,10 @@
     "M01-W1": {
       "model": "gpt-6-luna",
       "reasoning": "high",
-      "branch": "audit/t01c/next/m01/w1",
-      "head": "46efa378a9c59ba1ad1a968d45417c03340372a7",
+      "branch": "audit/t01c/next/m01/w1-run-2026-12-25",
+      "head": "11c675713da9940e932500fb907d10f2d300c2c7",
       "assigned_keys": 299,
-      "state": "STOPPED_AFTER_FINAL_HANDOVER",
+      "state": "STOPPED_FOR_HANDOVER",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
@@ -304,17 +301,21 @@
         "PARTIAL": 1
       },
       "closed_in_ledger": 28,
-      "open_lane_keys": 121,
+      "open_lane_keys": 24,
       "authored_declarations": 30,
-      "accepted_authored_declarations": 27
+      "accepted_authored_declarations": 27,
+      "execution": "NOT_RUN",
+      "required_model": "gpt-6-luna",
+      "required_reasoning": "high",
+      "actual_model_settings": "unverified"
     },
     "M01-W2": {
       "model": "gpt-6-luna",
       "reasoning": "high",
-      "branch": "audit/t01c/next/m01/w2",
-      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
+      "branch": "audit/t01c/next/m01/w2-run-2026-12-25",
+      "head": "701faa5fe122cc45f1ab7b36f353446382bc331f",
       "assigned_keys": 299,
-      "state": "PUBLISHED_NOT_RUN",
+      "state": "STOPPED_FOR_HANDOVER",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
         "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
@@ -332,17 +333,21 @@
         "REJECTED": 3
       },
       "closed_in_ledger": 9,
-      "open_lane_keys": 249,
+      "open_lane_keys": 65,
       "authored_declarations": 5,
-      "accepted_authored_declarations": 4
+      "accepted_authored_declarations": 4,
+      "execution": "NOT_RUN",
+      "required_model": "gpt-6-luna",
+      "required_reasoning": "high",
+      "actual_model_settings": "unverified"
     },
     "M01-W3": {
       "model": "gpt-6-luna",
       "reasoning": "high",
-      "branch": "audit/t01c/next/m01/w3",
-      "head": "7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e",
+      "branch": "audit/t01c/next/m01/w3-run-2026-12-25",
+      "head": "533c0b1c8494afa15351f7f42eb951a1cc38eb7e",
       "assigned_keys": 300,
-      "state": "PUBLISHED_NOT_RUN",
+      "state": "STOPPED_FOR_HANDOVER",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
         "test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart",
@@ -365,9 +370,13 @@
         "REJECTED": 1
       },
       "closed_in_ledger": 26,
-      "open_lane_keys": 241,
+      "open_lane_keys": 88,
       "authored_declarations": 14,
-      "accepted_authored_declarations": 12
+      "accepted_authored_declarations": 12,
+      "execution": "NOT_RUN",
+      "required_model": "gpt-6-luna",
+      "required_reasoning": "high",
+      "actual_model_settings": "unverified"
     },
     "M02-W1": {
       "model": "gpt-6-luna",
@@ -618,8 +627,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 final handover; see HANDOVER.md and CHECKPOINT.md",
-  "round_status": "M01 session stopped after final handover; T01c remains open; all execution NOT_RUN.",
+  "final_checkpoint": "M01 session handover — 2026-12-26 08:32 UTC; T01c remains open.",
+  "round_status": "M01 continuation session stopped after handover; T01c remains open; all execution NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -627,29 +636,48 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 00:35 UTC",
+    "timestamp_utc": "2026-12-26 08:32 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_pre_handover_head": "14b5069ce2d7a068a687d2675420429e2034fe90",
+    "architect_head_before_final_docs": "5c9d56b76f8ec129cef04f13b013a2e5b5fd06ea",
     "worker_heads": {
-      "M01-W1": "62be2066166d941d9bd2f5e31189332e547e94c1",
-      "M01-W2": "dbe9b6421c6194c1725568c477b4ec1d81e151c2",
-      "M01-W3": "70f8ce8d0281ac4482ac99ec5e6c552ac4bbe296"
+      "M01-W1": "11c675713da9940e932500fb907d10f2d300c2c7",
+      "M01-W2": "701faa5fe122cc45f1ab7b36f353446382bc331f",
+      "M01-W3": "533c0b1c8494afa15351f7f42eb951a1cc38eb7e"
     },
-    "worker_state": "STOPPED",
+    "worker_state": "STOPPED; no active worker sessions",
+    "worktrees_clean": true,
     "execution": "NOT_RUN",
+    "session_accepted_decisions": "322–342 (21 accepted mandatory pairs)",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 596,
-      "PARTIAL": 212,
-      "MISSING": 76,
+      "ACCEPTED_NOT_RUN": 721,
+      "PARTIAL": 110,
+      "MISSING": 53,
       "BLOCKED": 15,
-      "open": 303
+      "open": 178,
+      "lane_open": {
+        "M01-W1": 24,
+        "M01-W2": 65,
+        "M01-W3": 88
+      }
     },
     "final_scope_reopened": [
       "ACC-019.sync",
       "DLV-004.concurrency",
       "CSH-012.concurrency",
       "RPT-019.invalid_boundary"
-    ]
+    ],
+    "reopen_disposition": {
+      "ACC-019.sync": "OPEN: fixed_asset_depreciation schedule row has no mapped snapshot/outbox payload.",
+      "DLV-004.concurrency": "OPEN: duplicate print dispatch observed without an owner-approved concurrency contract.",
+      "CSH-012.concurrency": "OPEN: overlapping print dispatches observed without an owner-approved concurrency contract.",
+      "RPT-019.invalid_boundary": "ACCEPTED_NOT_RUN after the later owner-route witness entered an out-of-range date and asserted visible rejection."
+    },
+    "required_model_settings": {
+      "model": "gpt-6-luna",
+      "reasoning": "high"
+    },
+    "actual_model_settings": "unverified; runtime metadata is unavailable",
+    "t01c_status": "OPEN; this handover closes only the current M01 session"
   }
 }
