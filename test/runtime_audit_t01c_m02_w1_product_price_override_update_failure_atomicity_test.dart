@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -70,6 +71,12 @@ void main() {
           (row) =>
               row.productPriceId == price.id && row.currencyCode == 'LBP',
         );
+        final rawDurableRows = await database.customSelect(
+          '''SELECT id, amount, is_active, deleted_at
+             FROM product_price_overrides
+             WHERE product_price_id = ? AND currency_code = 'LBP' ''',
+          variables: <Variable<Object>>[Variable<String>(price.id)],
+        ).get();
 
         expect(cached?.id, before.id);
         expect(cached?.amount, 1800000);
@@ -77,6 +84,11 @@ void main() {
         expect(durable.id, before.id);
         expect(durable.amount, 900000);
         expect(durable.isActive, isTrue);
+        expect(rawDurableRows, hasLength(1));
+        expect(rawDurableRows.single.read<String>('id'), before.id);
+        expect(rawDurableRows.single.read<double>('amount'), 900000);
+        expect(rawDurableRows.single.read<int>('is_active'), 1);
+        expect(rawDurableRows.single.read<String>('deleted_at'), '');
         expect(
           afterRows.where((row) => row.productPriceId == price.id),
           hasLength(1),

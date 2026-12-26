@@ -7,10 +7,11 @@
   "source_refs": [
     "lib/data/app_store_pricing_costing.dart:520-559",
     "lib/core/storage/sqlite/business_sqlite_store_entity_upserts.dart:3-46",
-    "test/runtime_audit_t01c_m02_w1_product_price_override_failure_atomicity_test.dart:12-62"
+    "test/runtime_audit_t01c_m02_w1_product_price_override_failure_atomicity_test.dart:12-62",
+    "test/runtime_audit_t01c_m02_w1_product_price_override_update_failure_atomicity_test.dart:12-100"
   ],
   "source_observation": "setProductPriceOverride inserts or replaces the override in `_productPriceOverrides` before awaiting the typed SQLite upsert. The method has no catch/rollback around that await. If persistence throws, the in-memory active override can remain ahead of the typed product_price_overrides row.",
-  "candidate_review": "The failure case creates a known product-price row, verifies no prior durable override, injects a typed product_price_overrides insert abort, invokes setProductPriceOverride, and compares the cached amount/isActive with an independent typed-table read showing no matching durable row. The same file's successful case separately checks create and deactivate postimages, stable override ID, exact amount, active flag, and typed durable row; that normal case does not reconcile the failed-write cache split.",
-  "review_disposition": "Keep PARTIAL/NOT_RUN. The failure case documents a cache/durable split at the typed override write; the adjacent successful create/deactivate case validates ordinary durable persistence but does not establish failure rollback or recovery. Execution and an accepted consistency/recovery result remain outstanding.",
-  "scope": "Independent source/candidate review only; no test or application code changed."
+  "candidate_review": "The existing-override failure candidate first persists one active LBP override at 900000, then injects an abort on its attempted update to 1800000. It compares the cached override with the typed row and now also directly SELECTs id, amount, is_active, and deleted_at from product_price_overrides, requiring exactly one raw durable row with the original id, amount 900000, active flag 1, and empty deletion marker. The observed-by-execution status remains NOT_RUN. The separate successful create/deactivate witness is adjacent valid success-path evidence only.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. The additional raw-row witness makes the SQLite postimage and cardinality explicit, but the candidate still documents cache/durable divergence after the failed write. It does not establish rollback or an approved recovery contract; execution and consistency decision remain outstanding.",
+  "scope": "Static review and isolated test-artifact assertion change only; no test or application code changed or executed."
 }
