@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "8f0b5a7d434f92a506ae99f45d30d4dc08776ce2",
+  "scope": "EXP-011 repeated individual expense print output behavior",
+  "bundle_summary": {
+    "keys": 0,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "EXP-011.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP011-RETRY_IDEMPOTENCY",
+        "line": 89
+      },
+      "verification_logic": "The existing UI witness selects one persisted expense, dispatches the same print action twice after completion, and observes two PDF outputs. It independently compares the persisted expense row before and after. This records repeated external output with unchanged source state; it does not claim idempotency.",
+      "proposed_status": "BLOCKED_OWNER_CONTRACT",
+      "blocker": "The print action has no stable operation identity or durable output deduplication contract. Replaying the same action emits another external PDF. Owner policy must define whether duplicate print output is expected before the retry axis can close.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
