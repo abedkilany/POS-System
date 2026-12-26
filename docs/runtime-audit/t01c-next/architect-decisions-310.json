@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-015.permissions",
+      "manager": "M01",
+      "manager_head": "bcc08181702415b6a69b086803d577da4e1f69ac",
+      "witness_revision": "bcc08181702415b6a69b086803d577da4e1f69ac",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_add_product_permission_test.dart",
+      "line": 26,
+      "end_line": 76,
+      "selector": "SAL-015.permissions view-only actor cannot add a quick product",
+      "reason": "A salesView-only actor without salesCreate taps a quick-product tile in SalesPage. Static review confirms the cart remains empty, the denied-to-sell message is shown, and no sale is created. This supports the quick-product permission boundary; execution remains NOT_RUN."
+    }
+  ]
+}
