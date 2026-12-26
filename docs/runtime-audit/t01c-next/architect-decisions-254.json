@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-008.cross_module",
+      "manager": "M01",
+      "manager_head": "0d9b904c95537623f43f4818297a668706927e5d",
+      "witness_revision": "0d9b904c95537623f43f4818297a668706927e5d",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_history_consumer_test.dart",
+      "line": 17,
+      "end_line": 133,
+      "selector": "AUD-T01C-M01-W2-CSH008-CROSS Cash history displays ledger row and details",
+      "reason": "The test creates a durable Cash Ledger row, then drives CashPage's read-only history view and confirms the row's reference is visible. Opening its details shows the same ledger ID, amount and reference, while independent SQLite reads confirm the stored row identity, amount and direction. This directly evidences the ledger-to-CashPage consumer handoff; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
