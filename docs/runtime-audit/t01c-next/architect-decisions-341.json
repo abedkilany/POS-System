@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-007.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "278d9d9f1edb1519037160be5b2abf60ee62817f",
+      "witness_revision": "278d9d9f1edb1519037160be5b2abf60ee62817f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_return_replay_test.dart",
+      "line": 14,
+      "end_line": 153,
+      "selector": "AUD-T01C-M01-W2-PUR007-RETRY-IDEMPOTENCY replaying a full purchase return creates no second return",
+      "reason": "The witness creates a full two-unit purchase return, then reauthorizes and replays the identical source-line intent. The replay rejects and durable queries confirm one return document, one stock movement, one posted return journal, one supplier return transaction, one create_return event, and unchanged stock. This supports retry idempotency for full purchase returns; execution remains NOT_RUN."
+    }
+  ]
+}
