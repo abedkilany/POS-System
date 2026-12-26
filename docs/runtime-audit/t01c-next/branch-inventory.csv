@@ -101,3 +101,7 @@ audit/t01c/next/m01/architect-resume,891abd02a5d76d3723c489c20b2d87c240ffbaa0,cu
 audit/t01c/next/m01/w1-run-2026-12-25,fe4066d44f79482d3d80ca093a8ed6b2c4f35a7e,current-next,M01-W1 worker,SAL-004 restart next; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,82f63bec12483ca28dabe7d6a571d6486380d8c7,current-next,M01-W2 worker,RPT-004 invalid boundary next; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,5f5f9a8e4016e88a6307a9739de7393a2286c19b,current-next,M01-W3 worker,EXP-001 cross-module accepted in batch 37; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,d097c5545c670ac814cb9c65a971e442179404b0,current-next,M01 architect,pre-batch-38 verified head; batch 37 EXP-001 cross-module accepted; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,d0c48a748463f64923c6ff9da6d21bf984d4702e,current-next,M01-W1 worker,SAL-014 permissions next after duplicate EXP-005 invalid witness; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,abcbae8d8d0d79a4440148c5dda7fa9c98a0f7f2,current-next,M01-W2 worker,ACC-002 cross-module accepted in batch 38; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,5f5f9a8e4016e88a6307a9739de7393a2286c19b,current-next,M01-W3 worker,EXP-001 cross-module accepted in batch 37; failure atomicity next; execution NOT_RUN

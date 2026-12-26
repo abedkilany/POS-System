@@ -51818,6 +51818,21 @@
       "line": 45,
       "end_line": 152,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "abcbae8d8d0d79a4440148c5dda7fa9c98a0f7f2",
+      "requirement_id": "ACC-002.cross_module",
+      "witness_ref": "abcbae8d8d0d79a4440148c5dda7fa9c98a0f7f2",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_edit_cross_module_test.dart",
+      "selector": "AUD-T01C-M01-W2-ACC002-CROSS account edit reaches voucher posting on the same account ID",
+      "reason": "The AccountingPage owner route edits the chart account's code and name while preserving its account ID. Posting a receipt voucher through the payment account linked to that same ID succeeds; independent SQL verifies the payment_account_id and journal account_id match and the posted journal line contains the edited account code/name and amount 67. This proves the shared chart edit is consumed by accounting posting/payment validation; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 150,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -92731,6 +92746,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 45,
         "end_line": 152,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-002.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The AccountingPage owner route edits the chart account's code and name while preserving its account ID. Posting a receipt voucher through the payment account linked to that same ID succeeds; independent SQL verifies the payment_account_id and journal account_id match and the posted journal line contains the edited account code/name and amount 67. This proves the shared chart edit is consumed by accounting posting/payment validation; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "abcbae8d8d0d79a4440148c5dda7fa9c98a0f7f2",
+        "requirement_id": "ACC-002.cross_module",
+        "witness_ref": "abcbae8d8d0d79a4440148c5dda7fa9c98a0f7f2",
+        "test_path": "test/runtime_audit_t01c_m01_w2_account_edit_cross_module_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC002-CROSS account edit reaches voucher posting on the same account ID",
+        "reason": "The AccountingPage owner route edits the chart account's code and name while preserving its account ID. Posting a receipt voucher through the payment account linked to that same ID succeeds; independent SQL verifies the payment_account_id and journal account_id match and the posted journal line contains the edited account code/name and amount 67. This proves the shared chart edit is consumed by accounting posting/payment validation; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 150,
         "execution": "NOT_RUN"
       }
     }

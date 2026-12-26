@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 402,
-    "ACCEPTED_NOT_RUN": 2472,
+    "PARTIAL": 401,
+    "ACCEPTED_NOT_RUN": 2473,
     "BLOCKED": 45,
     "MISSING": 509
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 72.112,
-  "newly_accepted": 1160,
+  "accepted_percent_after": 72.1412,
+  "newly_accepted": 1161,
   "reopened_or_unanchored": 11,
-  "net_change": 1149,
-  "open_mandatory": 956,
-  "open_historical_planning": 232,
+  "net_change": 1150,
+  "open_mandatory": 955,
+  "open_historical_planning": 231,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 766,
+    "M01": 767,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 129,
+    "M01": 128,
     "M02": 363,
     "M03": 464
   },
@@ -656,8 +656,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 continuation batch 37 — EXP-001.cross_module accepted statically; T01c remains open.",
-  "round_status": "M01 continuation continues; batch 37 accepted expense draft posting into linked accounting and cash records; execution remains NOT_RUN.",
+  "final_checkpoint": "M01 continuation batch 38 — ACC-002.cross_module accepted statically; T01c remains open.",
+  "round_status": "M01 continuation continues; batch 38 accepted the edited account to payment posting consumer witness; execution remains NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,31 +665,31 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 14:08 UTC",
+    "timestamp_utc": "2026-12-26 14:20 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "891abd02a5d76d3723c489c20b2d87c240ffbaa0",
+    "architect_head_before_batch": "d097c5545c670ac814cb9c65a971e442179404b0",
     "worker_heads": {
-      "M01-W1": "fe4066d44f79482d3d80ca093a8ed6b2c4f35a7e",
-      "M01-W2": "82f63bec12483ca28dabe7d6a571d6486380d8c7",
+      "M01-W1": "d0c48a748463f64923c6ff9da6d21bf984d4702e",
+      "M01-W2": "abcbae8d8d0d79a4440148c5dda7fa9c98a0f7f2",
       "M01-W3": "5f5f9a8e4016e88a6307a9739de7393a2286c19b"
     },
-    "worker_state": "Three workers active on disjoint M01 work: W1 SAL-004.restart; W2 RPT-004.invalid_boundary; W3 next key after EXP-001.cross_module acceptance.",
+    "worker_state": "Three workers active on disjoint M01 keys: W1 SAL-014.permissions; W2 next open partial after ACC-002.cross_module acceptance; W3 EXP-001.failure_atomicity or alternate key.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 770,
-      "PARTIAL": 62,
+      "ACCEPTED_NOT_RUN": 771,
+      "PARTIAL": 61,
       "MISSING": 52,
       "BLOCKED": 15,
-      "open": 129,
+      "open": 128,
       "lane_open": {
         "M01-W1": 23,
-        "M01-W2": 39,
+        "M01-W2": 38,
         "M01-W3": 66,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "369 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module; 36 RPT-011.cross_module; 37 EXP-001.cross_module)",
+    "accepted_decisions": "370 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module; 36 RPT-011.cross_module; 37 EXP-001.cross_module; 38 ACC-002.cross_module)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
@@ -710,5 +710,6 @@
   "continuation_23_newly_accepted": 1,
   "continuation_24_newly_accepted": 1,
   "continuation_25_newly_accepted": 1,
-  "continuation_26_newly_accepted": 1
+  "continuation_26_newly_accepted": 1,
+  "continuation_27_newly_accepted": 1
 }
