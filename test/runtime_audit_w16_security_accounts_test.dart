@@ -79,7 +79,8 @@ void main() {
 
     });
 
-    test('AUD-T01C-W16-SEC-001 first bootstrap persists after SQLite reopen', () async {
+    // AUD-T01C-M02-W3-SEC-001-X-01
+    test('AUD-T01C-W16-SEC-001 first bootstrap persists identity and owner across SQLite reopen', () async {
       // AUD-T01C-W16-SEC-001-RESTART: successful initial setup survives a fresh store.
       await LocalDatabaseService.setString(BusinessSqliteStore.usersKey, '[]');
       await store.runtime.refreshAfterDatabaseChange(BusinessSqliteStore.usersKey);
@@ -93,6 +94,7 @@ void main() {
       );
       final created = store.security.users.single;
       final identityAfterSetup = store.runtime.identity;
+      expect(store.security.activeUser?.id, created.id);
       expect(created.username, 'first_bootstrap_owner');
       expect(identityAfterSetup.deviceRole, DeviceRole.host);
       expect(
@@ -101,6 +103,39 @@ void main() {
             .passwordHash,
         isNot('FirstBootstrapPass123'),
       );
+      final db = SqliteMigrationManager.database!;
+      final durableIdentityRows = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).get();
+      final compatibilityIdentityRows = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'app_identity_v1'",
+      ).get();
+      expect(durableIdentityRows, hasLength(1));
+      expect(compatibilityIdentityRows, hasLength(1));
+      final durableIdentity = AppIdentity.fromJson(
+        (jsonDecode(durableIdentityRows.single.read<String>('value')) as Map)
+            .cast<String, dynamic>(),
+      );
+      final compatibilityIdentity = AppIdentity.fromJson(
+        (jsonDecode(
+          compatibilityIdentityRows.single.read<String>('value'),
+        ) as Map)
+            .cast<String, dynamic>(),
+      );
+      expect(durableIdentity.toJson(), identityAfterSetup.toJson());
+      expect(compatibilityIdentity.toJson(), identityAfterSetup.toJson());
+      final durableOwnerRows = await db.customSelect(
+        'SELECT username, full_name, password_hash, role_id '
+        'FROM app_users WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(created.id)],
+      ).get();
+      expect(durableOwnerRows, hasLength(1));
+      expect(durableOwnerRows.single.read<String>('username'),
+          'first_bootstrap_owner');
+      expect(durableOwnerRows.single.read<String>('full_name'),
+          'First Bootstrap Owner');
+      expect(durableOwnerRows.single.read<String>('password_hash'),
+          isNot('FirstBootstrapPass123'));
 
       await support.shutdownPhase5SqliteStoreForTesting();
       await _reopenValidatedSqlite();
