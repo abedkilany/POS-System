@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-006.calculation",
+      "manager": "M01",
+      "manager_head": "782269252c9c138a5c17e8d28b6e39bf343cefde",
+      "witness_revision": "782269252c9c138a5c17e8d28b6e39bf343cefde",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_direct_expense_normal_test.dart",
+      "line": 20,
+      "end_line": 124,
+      "selector": "AUD-T01C-M01-W3-CSH006-NORMAL",
+      "reason": "The fixture amount is independently asserted in the cash operation, cash-ledger movement, expense debit, cash credit, and resulting drawer balance. The expected journal entries are balanced at 18.45 and the balance arithmetic is 75.25 minus 18.45 equals 56.80, directly covering this calculation contract; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-006.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "782269252c9c138a5c17e8d28b6e39bf343cefde",
+      "witness_revision": "782269252c9c138a5c17e8d28b6e39bf343cefde",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_direct_expense_normal_test.dart",
+      "line": 20,
+      "end_line": 124,
+      "selector": "AUD-T01C-M01-W3-CSH006-NORMAL",
+      "reason": "Independent SQL reads inspect the persisted cash_operations row, cash_ledger_transactions row, both journal_lines, and cash_locations.current_balance after the direct expense service call. The exact durable financial state and linkage are asserted; no external side effect is claimed. Execution remains NOT_RUN."
+    }
+  ]
+}
