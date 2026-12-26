@@ -1,0 +1,21 @@
+{
+  "schema_version":1,
+  "worker":"M01-W3",
+  "base_commit":"055f8ce560452450ea60b043fd67c1b9876fb31b",
+  "scope":"Closure-first index correction after SUP-005 and SAL-014 review",
+  "execution":"NOT_RUN",
+  "updates":[
+    {"requirement_id":"SUP-005.invalid_boundary","prior_index_note":"delivery-resume-19.json described missing invalid-boundary coverage.","current_disposition":"Empty supplier ledger owner-route witness proposed ACCEPTED_NOT_RUN / TEST_ONLY in delivery-resume-23.json. Scope is a valid supplier with zero purchases/payments and the empty ledger state.","execution":"NOT_RUN"},
+    {"requirement_id":"SAL-014.permissions","prior_index_note":"delivery-resume-19.json noted the W01 candidate file was absent from this W3 tree.","current_disposition":"Source/test mismatch reviewed and proposed PARTIAL / IMPLEMENTATION_DEFECT in delivery-resume-22.json. Owner source enters edit mode without permission check and exposes Save; the W01 candidate expects Save absent.","execution":"NOT_RUN"}
+  ],
+  "active_closure_proposals":[
+    "CSH-012.failure_atomicity — delivery-resume-09.json",
+    "DLV-004.concurrency — delivery-resume-16.json",
+    "SAL-004.physical_reads_writes — delivery-resume-11.json",
+    "EXP-011.concurrency — delivery-resume-18.json",
+    "EXP-010.concurrency — delivery-resume-20.json",
+    "SUP-005.invalid_boundary — delivery-resume-23.json"
+  ],
+  "withdrawn_proposal":"DLV-004.retry_idempotency remains MISSING / UNRESOLVED per delivery-resume-17.json.",
+  "execution":"NOT_RUN"
+}
