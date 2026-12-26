@@ -13,6 +13,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-M01-W2-CSH003-CROSS
   testWidgets(
     'AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal',
     (tester) async {
@@ -177,6 +178,23 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(operationId)],
       ).getSingleOrNull();
       expect(journal, isNotNull);
+      final journalLines = await SqliteMigrationManager.database!.customSelect(
+        'SELECT account_id, debit, credit FROM journal_lines WHERE entry_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(journal!.read<String>('id')),
+        ],
+      ).get();
+      expect(journalLines, hasLength(2));
+      final cashLine = journalLines.singleWhere(
+        (line) => line.read<String>('account_id') == 'acc_cash',
+      );
+      final counterpartLine = journalLines.singleWhere(
+        (line) => line.read<String>('account_id') == 'acc_owner_capital',
+      );
+      expect((cashLine.data['debit'] as num).toDouble(), depositAmount);
+      expect((cashLine.data['credit'] as num).toDouble(), 0);
+      expect((counterpartLine.data['debit'] as num).toDouble(), 0);
+      expect((counterpartLine.data['credit'] as num).toDouble(), depositAmount);
     },
   );
 
