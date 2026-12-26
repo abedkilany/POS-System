@@ -507,8 +507,8 @@
     {
       "requirement_id": "INV-003.retry_idempotency",
       "test_path": "test/runtime_audit_stock_settings_test.dart",
-      "selector": "Repeated selection keeps Unified Batch and costing history count stable",
-      "reason": "Repeats the same Batch method selection and checks active method plus in-memory and directly queried costing_method_history cardinality remain unchanged. This supports same-method replay idempotency for the SQLite test-store owner path; candidate remains PARTIAL/NOT_RUN pending independent review and broader side-effect scope."
+      "selector": "default costing uses Unified Batch and repeated selection is stable",
+      "reason": "Repeats the same Batch method selection and checks active method, in-memory and directly queried costing_method_history cardinality, typed settings value/update timestamp, and local_key_values compatibility mirror remain unchanged. This supports same-method replay idempotency for the SQLite test-store owner path; the test fixture bypasses the production-only alternative-method guard, so the row remains PARTIAL/NOT_RUN pending independent review and production-mode scope."
     },
     {
       "requirement_id": "PRD-024.concurrency",

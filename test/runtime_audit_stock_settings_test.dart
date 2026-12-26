@@ -70,6 +70,15 @@ void main() {
         .customSelect(
       'SELECT COUNT(*) AS n FROM costing_method_history',
     ).getSingle();
+    final durableMethodBefore = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT value, updated_at FROM settings "
+      "WHERE key = 'inventory_costing_method_v1'",
+    ).getSingle();
+    expect(
+      durableMethodBefore.read<String>('value'),
+      InventoryCostingMethod.batch.code,
+    );
     await store.inventory.setInventoryCostingMethod(InventoryCostingMethod.batch,
       reason: 'retry');
     expect(store.inventory.inventoryCostingMethod, InventoryCostingMethod.batch);
@@ -82,6 +91,21 @@ void main() {
       durableHistoryAfter.read<int>('n'),
       durableHistoryBefore.read<int>('n'),
     );
+    final durableMethodAfter = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT value, updated_at FROM settings "
+      "WHERE key = 'inventory_costing_method_v1'",
+    ).getSingle();
+    final mirrorMethod = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT value FROM local_key_values "
+      "WHERE key = 'inventory_costing_method_v1'",
+    ).getSingle();
+    expect(durableMethodAfter.read<String>('value'),
+        durableMethodBefore.read<String>('value'));
+    expect(durableMethodAfter.read<String>('updated_at'),
+        durableMethodBefore.read<String>('updated_at'));
+    expect(mirrorMethod.read<String>('value'), InventoryCostingMethod.batch.code);
   });
 
   test(
