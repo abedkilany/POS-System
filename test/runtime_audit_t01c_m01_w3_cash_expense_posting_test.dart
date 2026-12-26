@@ -1,4 +1,5 @@
 // AUD-T01C-M01-W3-CSH006-NORMAL
+// AUD-T01C-M01-W3-CSH006-CALCULATION
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -85,5 +86,22 @@ void main() {
     ).getSingle();
     expect(journalTotals.read<double>('debit'), 13.40);
     expect(journalTotals.read<double>('credit'), 13.40);
+    final journalLines = await database.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines '
+      'WHERE entry_id = ? ORDER BY account_id',
+      variables: <Variable<Object>>[
+        Variable<String>(result.journalEntryId),
+      ],
+    ).get();
+    expect(journalLines, hasLength(2));
+    final linesByAccount = <String, (double, double)>{
+      for (final line in journalLines)
+        line.read<String>('account_id'): (
+          line.read<double>('debit'),
+          line.read<double>('credit'),
+        ),
+    };
+    expect(linesByAccount['acc_general_expenses'], (13.40, 0.0));
+    expect(linesByAccount['acc_cash'], (0.0, 13.40));
   });
 }

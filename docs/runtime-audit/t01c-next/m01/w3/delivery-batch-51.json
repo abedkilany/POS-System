@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "f7874d3",
+  "scope": "CSH-006 direct cash expense account and amount calculation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-006.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_expense_posting_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH006-CALCULATION",
+        "line": 2
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_expense_posting_test.dart#L2",
+      "verification_logic": "For a fixture amount of 13.40 and a cash location starting at 100, query the created journal lines by account. Assert exactly two lines: debit acc_general_expenses by 13.40 and credit acc_cash by 13.40. Also assert the persisted cash balance is 86.60 and linked ledger amount is 13.40 outgoing. This witnesses the authored amount and account direction expectations; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
