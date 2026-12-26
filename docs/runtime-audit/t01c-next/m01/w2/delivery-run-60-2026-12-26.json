@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "eafd296feb2fb4061396baa2efb3a48cd82a3c6d",
+  "scope": "Purchase invoice print connection failure remains user-visible and preserves purchase rows",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-014.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_print_route_test.dart",
+        "selector": "purchase detail print action dispatches its invoice PDF",
+        "line": 53
+      },
+      "source_reference": "lib/features/purchases/purchases_page_methods_02.dart; purchase print service error handling",
+      "verification_logic": "After the purchase detail print action succeeds, the same owner-route action is repeated with a deterministic printer connection failure. The test checks that the error appears in the UI and the purchase can still be reloaded from SQLite.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; failed print boundary remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

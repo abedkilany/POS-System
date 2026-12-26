@@ -22,6 +22,7 @@ class _PurchasePrintObserver extends PrintingPlatform {
   int calls = 0;
   String? name;
   Uint8List? document;
+  bool fail = false;
 
   @override
   Future<bool> layoutPdf(
@@ -37,6 +38,7 @@ class _PurchasePrintObserver extends PrintingPlatform {
   ) async {
     calls += 1;
     this.name = name;
+    if (fail) throw StateError('printer disconnected');
     document = await onLayout(format);
     return true;
   }
@@ -110,7 +112,8 @@ void main() {
     final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
     await tester.tap(find.textContaining(purchase.purchaseNo).first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text(tr.text('print_invoice')).last);
+    final printButton = find.text(tr.text('print_invoice')).last;
+    await tester.tap(printButton);
     await tester.pumpAndSettle();
 
     expect(observer.calls, 1);
@@ -125,5 +128,11 @@ void main() {
     ).getSingle();
     expect(persistedLine.read<double>('quantity'), 2);
     expect(persistedLine.read<double>('unit_cost'), 7);
+
+    observer.fail = true;
+    await tester.tap(printButton);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('printer disconnected'), findsOneWidget);
+    expect(await store.commerce.reloadPurchaseFromSqlite(purchase.id), isNotNull);
   });
 }
