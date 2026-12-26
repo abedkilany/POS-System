@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "7c95d3c191731a1e7a6f6d5ddb01594e4a4f730a",
+  "scope": "Cash deposit through the owning cash page",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-003.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
+        "line": 18
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_03.dart:189-260; lib/core/services/cash_operation_service.dart:40-61",
+      "verification_logic": "The CashPage More cash operations menu opens the Cash deposit action, and the test selects the active drawer's derived counterpart account and posts a 25.00 deposit. Independent SQLite reads verify the posted operation, drawer balance increase from 100.00 to 125.00, incoming ledger reference and amount, and a linked cash-deposit journal entry.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; user-route posting and durable result remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
