@@ -704,7 +704,13 @@
       "M01-W2": "7d873f3bfcf1753af6224636f2b04dfd9832a28d",
       "M01-W3": "8dc9984ab5fe4d562786aea3624ed6d189105421"
     },
-    "local_w3_branch_alias": "publish-w3-aux074 -> audit/t01c/next/m01/w3-run-2026-12-25; same SHA 8dc9984ab5fe4d562786aea3624ed6d189105421"
+    "local_w3_branch_alias": "publish-w3-aux074 -> audit/t01c/next/m01/w3-run-2026-12-25; same SHA 8dc9984ab5fe4d562786aea3624ed6d189105421",
+    "unreviewed_local_candidates": {
+      "commit": "dab232289a02106d58cc666a4f0b515d871ea6de",
+      "files": 14,
+      "status": "preserved on architect branch; not run and not accepted"
+    },
+    "architect_head_after_candidate_archive": "dab232289a02106d58cc666a4f0b515d871ea6de"
   },
   "continuation_14_newly_accepted": 3,
   "continuation_15_newly_accepted": 1,
