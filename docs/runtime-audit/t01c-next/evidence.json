@@ -50738,6 +50738,21 @@
       "line": 20,
       "end_line": 213,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "bb9733091944de66edd02490f8cf6255cb7b9cf4",
+      "requirement_id": "RPT-016.cross_module",
+      "witness_ref": "bb9733091944de66edd02490f8cf6255cb7b9cf4",
+      "test_path": "test/runtime_audit_t01c_m01_w3_inventory_count_report_physical_test.dart",
+      "selector": "AUD-T01C-M01-W3-RPT016-PHYSICAL-READS-WRITES",
+      "reason": "The inventory store creates and approves a counted variance, then the AccountingPage inventory variance report reads and displays the corresponding persisted count number, product, quantities, difference, and value. Static review supports the inventory-to-accounting module handoff; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1,
+      "end_line": 131,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88590,6 +88605,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 20,
         "end_line": 213,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-016.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The inventory store creates and approves a counted variance, then the AccountingPage inventory variance report reads and displays the corresponding persisted count number, product, quantities, difference, and value. Static review supports the inventory-to-accounting module handoff; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "bb9733091944de66edd02490f8cf6255cb7b9cf4",
+        "requirement_id": "RPT-016.cross_module",
+        "witness_ref": "bb9733091944de66edd02490f8cf6255cb7b9cf4",
+        "test_path": "test/runtime_audit_t01c_m01_w3_inventory_count_report_physical_test.dart",
+        "selector": "AUD-T01C-M01-W3-RPT016-PHYSICAL-READS-WRITES",
+        "reason": "The inventory store creates and approves a counted variance, then the AccountingPage inventory variance report reads and displays the corresponding persisted count number, product, quantities, difference, and value. Static review supports the inventory-to-accounting module handoff; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1,
+        "end_line": 131,
         "execution": "NOT_RUN"
       }
     }
