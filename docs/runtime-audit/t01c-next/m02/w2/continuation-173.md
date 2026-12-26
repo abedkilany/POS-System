@@ -1,0 +1,14 @@
+# M02-W2 continuation 173
+
+**Prior head:** `11c2fe8c171a04f78a6e7c116e36f984dfbc3d5f`.
+
+**Execution:** independently reviewed all four current TEST_ONLY keys against central `required_basis` and `after_reason`. No key meets the full indexed boundary for an `ACCEPTED_NOT_RUN` proposal. The shared blocker is that the current candidates observe local state/outbox or direct state-store methods, while the central dispositions explicitly require receiver/peer behavior for these axes. No test, analyzer, build, app, runtime, or Actions execution occurred.
+
+## Shared transport boundary and per-key disposition
+
+- **`SET-012.sync` — retain PARTIAL / NOT_RUN.** The actual Settings > Printers route candidate at `test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart:18-143` checks one durable `store_profile` event, exact print payload fields, and event-linked pending/queue state. Selector: `AUD-T01C-M02-W2-SET-012-PH-02 Settings printer save persists exact invoice defaults`. Full-file SHA-256: `5c815384afe2f17c6e746fc710fd209937c4bfb6aa676e3fdaeaf5bae1759bc3`; evidence revision `80a83d72b5c178b362cd1668e25b5d63cc5d7a90`. Central `after_reason` explicitly says local AppStore change state cannot establish remote application.
+- **`SET-015.sync` — retain PARTIAL / NOT_RUN.** `test/runtime_audit_w15_device_policy_test.dart:209-252`, test revision `b563557d3075c9a3dbe42a9006c5597cb1946e34`, selector `AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook`, SHA-256 `d2c45588f8c983f1f59dbab08e7554af9f4fdc51a8ce24014b6e53c8b8282d10`. It checks the local durable event and local queue projection, not a receiving Host. The central `after_reason` names remote application as the missing obligation.
+- **`SEC-014.physical_reads_writes` — retain PARTIAL / NOT_RUN.** The W3 candidate at branch head `4c2c3911bbde814d534d91aea5c9f12e823a89e2`, `test/runtime_audit_t01c_m02_w3_suspension_restart_test.dart:39-139`, selector `AUD-T01C-M02-W3-SEC-014-R-01 suspended client projection survives SQLite AppStore restarts`, SHA-256 `7d9b5bd08af27b1110ff41fb3573a27fcfd6c621c5419411f2d957fa32b686e9`. It directly checks local identity/suspension settings and mirrors but calls `markSuspendedByHost`/`clearSuspendedByHost` directly; it does not exercise the LoginGate resume action or actual transport I/O. Central `after_reason` explicitly limits credit to the local durable projection.
+- **`SEC-014.restart` — retain PARTIAL / NOT_RUN.** Same W3 witness and locator above. It reconstructs fresh AppStore instances and verifies suspended/cleared local projections, but it never invokes the indexed LoginGate `syncNow` operation or receives a controlled peer response. The central `after_reason` explicitly limits credit to local state reopen.
+
+No `ACCEPTED_NOT_RUN` proposal is submitted for these four keys. Their remaining boundary is recorded once here and cross-referenced by the open-key index.

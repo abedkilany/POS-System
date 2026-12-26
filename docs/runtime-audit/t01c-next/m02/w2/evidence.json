@@ -697,6 +697,12 @@
       "reason": "Two separately rendered BarcodeLabelsPage instances submit the same product label through the platform seam while both layout futures are held open; the candidate confirms maximum active job count two and unchanged durable product source fields. It does not inspect semantic PDF contents or define a required print ordering/duplicate-job policy; remains PARTIAL/NOT_RUN."
     },
     {
+      "requirement_id": "BAR-002.retry_idempotency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_barcode_print_replay_test.dart",
+      "selector": "AUD-T01C-M02-W2-BAR-002-RI-01 retry after rejected barcode print dispatches again",
+      "reason": "The same UI print intent reaches the controlled platform twice after the first result is false; the second layout request returns true. This observes duplicate dispatch after a rejection but does not establish an idempotency receipt or owner policy distinguishing retry from a new intended print. Status remains PARTIAL/NOT_RUN."
+    },
+    {
       "requirement_id": "SEC-001.concurrency",
       "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
       "selector": "AUD-T01C-M02-W2-SEC-001-C-01 overlapping initial admin setup has one durable winner",
