@@ -363,3 +363,6 @@ Accepted `AUX-067.cross_module`: the Direct Host listener reconnects after its s
 
 
 W1 now owns `SYS-028.retry_idempotency`, transferred from W3 for a manual local-backup replay review. It remains MISSING pending a scoped witness; no execution was run.
+
+
+W1 additionally owns `AUX-011.permissions` and `AUX-070.sync`, reassigned from W3 and W2 respectively. The intended scopes are a restricted-actor automatic-sync permission boundary and the Direct Host publish relay after backup import. Both remain MISSING pending witness review.

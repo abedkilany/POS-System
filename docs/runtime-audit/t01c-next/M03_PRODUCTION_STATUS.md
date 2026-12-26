@@ -440,3 +440,6 @@ M03 now has 595 `ACCEPTED_NOT_RUN`, 94 `PARTIAL`, 68 `MISSING`, and 6 `BLOCKED` 
 
 
 `SYS-028.retry_idempotency` was reassigned from W3 to W1 for a distinct manual local-backup replay review. No status change has been made.
+
+
+W1 additionally owns `AUX-011.permissions` (reassigned from W3) and `AUX-070.sync` (reassigned from W2) for restricted-actor automatic-sync and backup-import Direct publication boundaries. Both remain MISSING; no disposition has been made.

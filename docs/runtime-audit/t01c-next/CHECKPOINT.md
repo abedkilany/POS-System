@@ -369,3 +369,5 @@ The ledger remains at 3,428 mandatory pairs: 2,337 accepted, 736 PARTIAL, 312 MI
 Latest worker heads: W1 `4c5a773d42ad2b8f8a4708bca47ab84f0fd939f3`; W2 `b94239d13802911b67a6e42545f3e8d6f3aed546`; W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested model configuration remains `gpt-6-luna` / `high`; runtime unverified.
 
 W1 now owns reassigned `SYS-028.retry_idempotency` from M03-W3 for a focused manual local-backup replay review; the status is still MISSING. The assignment follows W1’s local-backup context.
+
+W1 also receives `AUX-011.permissions` from W3 and `AUX-070.sync` from W2. The former is a restricted-actor automatic-sync permission review; the latter is a backup-import Direct Host publication/ACK boundary. Both remain MISSING pending independent review.
