@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -24,6 +26,49 @@ Widget _salesApp(AppStore store) => MaterialApp(
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets(
+    'SAL-014.invalid_boundary cancel restores quick-grid page snapshot',
+    (tester) async {
+      tester.view.physicalSize = const Size(1600, 1100);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'm01-w1-sal014-cancel-product',
+          code: 'M01-W1-SAL014-CANCEL',
+          name: 'M01 W1 Cancel Grid Product',
+          stock: 4,
+          price: 9,
+          cost: 3,
+        ),
+      );
+      await tester.pumpWidget(_salesApp(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+
+      await tester.tap(find.text(tr.text('edit_layout')).first);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.widgetWithText(ActionChip, tr.text('page')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text('${tr.text('page')} 2'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(TextButton, tr.text('cancel')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect(find.text('${tr.text('page')} 2'), findsNothing);
+      final saved = jsonDecode(
+        LocalDatabaseService.getString('sale_quick_product_pages_v1')!,
+      ) as List<dynamic>;
+      expect(saved, hasLength(1));
+      final page = saved.single as Map<String, dynamic>;
+      expect(page['name'], tr.text('favorites'));
+      expect(page['slots'], hasLength(12));
+    },
+  );
 
   testWidgets(
     'SAL-014.invalid_boundary malformed quick-grid storage falls back safely',
