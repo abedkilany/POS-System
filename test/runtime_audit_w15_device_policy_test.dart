@@ -205,9 +205,11 @@ void main() {
     expect((await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle()).data['device_id'], '');
   });
 
-  test('AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook',
+  test('AUD-T01C-W15-008 AUD-T01C-M02-W2-SET-002-X-01 negative-cash setting gates the real cash outflow policy hook',
     // Pair case IDs: AUD-T01C-W15-029, AUD-T01C-W15-030, AUD-T01C-W15-031, AUD-T01C-W15-032, AUD-T01C-W15-071, AUD-T01C-W15-072
     () async {
+    // M02 cross-module witness: save the setting through AppStore's shared
+    // profile route, then observe the accounting cash-outflow consumer.
     await store.sync.ensureLoaded();
     await AccountingService.createCashLocation(name: 'Policy drawer', type: 'cash_drawer', code: 'W15-CASH', storeId: store.runtime.identity.storeId, branchId: store.runtime.identity.branchId);
     final drawerId = (await SqliteMigrationManager.database!.customSelect("SELECT id FROM cash_locations WHERE code = 'W15-CASH'").getSingle()).data['id'].toString();

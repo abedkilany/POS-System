@@ -52,7 +52,8 @@ void main() {
   // AUD-T01C-W13-AUX-073-RETRY_IDEMPOTENCY
   // AUD-T01C-W13-AUX-073-REVERSAL
   // AUD-T01C-W13-AUX-073-RESTART
-  test('foundation initialization keeps newest active cost and preserves blank/history rows',
+  // AUD-T01C-M02-W2-AUX-073-RESTART-01
+  test('foundation initialization retains the active cost across a database reopen',
       () async {
     final store = await support.readyPhase5SqliteStore();
     final db = SqliteMigrationManager.database!;
@@ -140,11 +141,35 @@ void main() {
       ),
       1,
     );
+
+    // Close the actual SQLite connection, then reopen the validated file and
+    // construct a fresh application store. Reading through the reopened
+    // connection distinguishes durable recovery from the still-live instance.
+    await store.runtime.prepareForShutdown();
+    store.dispose();
+    await SqliteMigrationManager.shutdown();
+    final reopenStatus =
+        await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+    expect(reopenStatus.sqliteFoundationReady, isTrue);
+    await LocalDatabaseService.useSqliteDatabaseForTesting(
+      SqliteMigrationManager.database!,
+    );
+    await LocalDatabaseService.initialize();
     final restarted = AppStore();
     await restarted.runtime.initialize(hydrateHeavyData: false);
+    final reopenedActiveRows = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT id, average_cost FROM product_costs "
+      "WHERE product_id = 'w13-cost-product' AND deleted_at = ''",
+    ).get();
+    expect(reopenedActiveRows, hasLength(1));
+    expect(reopenedActiveRows.single.read<String>('id'), 'w13-cost-z');
+    expect(reopenedActiveRows.single.read<double>('average_cost'), 5);
     final reloadedCosts = await LocalDatabaseService.getProductCostsFromSqlite();
     expect(reloadedCosts, isNotNull);
     expect(reloadedCosts!.singleWhere((cost) => cost.productId == 'w13-cost-product').averageCost, 5);
+    await restarted.runtime.prepareForShutdown();
+    restarted.dispose();
   });
 
   // AUD-T01C-W13-AUX-073-FAILURE_ATOMICITY
