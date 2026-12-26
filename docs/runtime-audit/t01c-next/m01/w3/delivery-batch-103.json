@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "894ff200291aebbdcbac2a40e80b894f264af2ae",
+  "scope": "SAL-008 sale return to customer subledger reconciliation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-008.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL008-CROSS-MODULE",
+        "line": 113
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart#L113",
+      "verification_logic": "Create a credit sale for two units, return all units, then edit the latest return to one unit. Independently observe the durable credit note and source-sale status, reversal journal, customer account transaction balance, and warehouse quantity. Assert the receiving customer subledger balance is exactly 10 from the remaining one-unit return, the sale becomes Partially Returned, and warehouse quantity is four after the compensation and replacement return. This maps the return operation across source sale, credit note, customer ledger, journal, and inventory; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}

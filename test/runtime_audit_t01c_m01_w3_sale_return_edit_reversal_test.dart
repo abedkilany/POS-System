@@ -110,6 +110,17 @@ void main() {
       'SELECT status FROM sales WHERE id = ?',
       variables: <Variable<Object>>[Variable<String>(sale.id)],
     ).getSingle();
+    // AUD-T01C-M01-W3-SAL008-CROSS-MODULE
+    final durableCustomerBalance = await db.customSelect(
+      'SELECT COUNT(*) AS row_count, '
+      'CAST(COALESCE(SUM(debit - credit), 0) AS REAL) AS balance '
+      'FROM account_transactions WHERE account_type = ? AND account_id = ? '
+      'AND deleted_at = \'\'',
+      variables: const <Variable<Object>>[
+        Variable<String>('customer'),
+        Variable<String>(customerId),
+      ],
+    ).getSingle();
 
     expect(editedReturn.version, originalReturn.version + 1);
     expect(editedReturn.items.single.quantity, 1);
@@ -119,6 +130,8 @@ void main() {
     expect(originalJournal.read<String>('reference_id'), originalReturn.id);
     expect(reversalJournalCount.read<int>('row_count'), 1);
     expect(durableSale.read<String>('status'), 'Partially Returned');
+    expect(durableCustomerBalance.read<int>('row_count'), greaterThan(0));
+    expect(durableCustomerBalance.read<double>('balance'), 10);
     expect(
       await support.sqliteWarehouseQuantity(
         productId: productId,
