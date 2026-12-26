@@ -1,5 +1,6 @@
 // AUD-T01C-M01-W3-CSH006-NORMAL
 // AUD-T01C-M01-W3-CSH006-CALCULATION
+// AUD-T01C-M01-W3-CSH006-CROSS-MODULE
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
