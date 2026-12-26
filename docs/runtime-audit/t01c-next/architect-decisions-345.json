@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-011.permissions",
+      "manager": "M01",
+      "manager_head": "2f719c512d44021ac6799e9e1b456eca6599b73e",
+      "witness_revision": "2f719c512d44021ac6799e9e1b456eca6599b73e",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_print_denied_side_effects_test.dart",
+      "line": 51,
+      "end_line": 94,
+      "selector": "AUD-T01C-M01-EXP011-PERMISSIONS denied expense viewer cannot dispatch individual print",
+      "reason": "The ExpensePage is exercised with a restricted actor whose effective role denies expense viewing and management. The individual Print Expense action is absent; independent SQLite reads show the saved expense unchanged, the print method-channel observer records zero dispatches, and the widget reports no exception. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -91272,6 +91272,43 @@
         ],
         "declaration_sha256": "8dc86bb678a27c17beff48ababd8be430181c74a91130a481d46166270c7a610"
       }
+    },
+    "EXP-011.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The ExpensePage is exercised with a restricted actor whose effective role denies expense viewing and management. The individual Print Expense action is absent; independent SQLite reads show the saved expense unchanged, the print method-channel observer records zero dispatches, and the widget reports no exception. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "2f719c512d44021ac6799e9e1b456eca6599b73e",
+        "requirement_id": "EXP-011.permissions",
+        "witness_ref": "2f719c512d44021ac6799e9e1b456eca6599b73e",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_print_denied_side_effects_test.dart",
+        "selector": "AUD-T01C-M01-EXP011-PERMISSIONS denied expense viewer cannot dispatch individual print",
+        "reason": "The ExpensePage is exercised with a restricted actor whose effective role denies expense viewing and management. The individual Print Expense action is absent; independent SQLite reads show the saved expense unchanged, the print method-channel observer records zero dispatches, and the widget reports no exception. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 51,
+        "end_line": 94,
+        "assertions": [
+          {
+            "line": 84,
+            "expression": "await _applyExpenseViewer(store, denied: true);"
+          },
+          {
+            "line": 85,
+            "expression": "await tester.pumpWidget(_wrap(ExpensesPage(store: store)));"
+          },
+          {
+            "line": 86,
+            "expression": "await tester.pumpAndSettle(const Duration(milliseconds: 100));"
+          },
+          {
+            "line": 87,
+            "expression": ""
+          }
+        ],
+        "declaration_sha256": "e760f10c1a65c531ae753f0400cf50d8babe061ddeafd436742e53e4db396ec9"
+      }
     }
   },
   "reopened": {
