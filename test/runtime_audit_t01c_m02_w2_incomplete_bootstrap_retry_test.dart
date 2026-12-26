@@ -196,6 +196,7 @@ void main() {
       await LocalDatabaseService.setString('remember_login_v1', 'true');
       final eventsBeforeRestart = await _syncEventCount();
       final pendingChangesBeforeRestart = await _pendingSyncChangeCount();
+      final syncQueueBeforeRestart = await _syncQueueCount();
       final clientIdentity = setup.runtime.identity.copyWith(
         deviceRole: DeviceRole.client,
         syncMode: SyncMode.directConnected,
@@ -246,6 +247,7 @@ void main() {
         expect(mirroredRememberLogin.read<String>('value'), 'true');
         expect(await _syncEventCount(), eventsBeforeRestart);
         expect(await _pendingSyncChangeCount(), pendingChangesBeforeRestart);
+        expect(await _syncQueueCount(), syncQueueBeforeRestart);
       } finally {
         await db.customStatement(
           'DROP TRIGGER IF EXISTS w2_reject_remember_login_clear',
