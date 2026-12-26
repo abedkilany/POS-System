@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-019.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "28a5a382d830c7597dd402d7696b1a56d49edd58",
+      "witness_revision": "28a5a382d830c7597dd402d7696b1a56d49edd58",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_invalid_date_test.dart",
+      "line": 12,
+      "end_line": 54,
+      "selector": "AUD-T01C-M01-W2-RPT019-INVALID accounting report rejects a date before its supported range",
+      "reason": "The witness follows the Accounting page's Financial reports route into its custom date range picker, switches to text input, enters 12/31/1999 against the route's 1/1/2000 lower bound, and asserts that the dialog remains open with the visible before-range validation message. This directly exercises an invalid date and its user-visible rejection; static review only and execution remains NOT_RUN."
+    }
+  ]
+}

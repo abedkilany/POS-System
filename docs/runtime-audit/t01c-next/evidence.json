@@ -49658,6 +49658,21 @@
       "line": 104,
       "end_line": 104,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "28a5a382d830c7597dd402d7696b1a56d49edd58",
+      "requirement_id": "RPT-019.invalid_boundary",
+      "witness_ref": "28a5a382d830c7597dd402d7696b1a56d49edd58",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_invalid_date_test.dart",
+      "selector": "AUD-T01C-M01-W2-RPT019-INVALID accounting report rejects a date before its supported range",
+      "reason": "The witness follows the Accounting page's Financial reports route into its custom date range picker, switches to text input, enters 12/31/1999 against the route's 1/1/2000 lower bound, and asserts that the dialog remains open with the visible before-range validation message. This directly exercises an invalid date and its user-visible rejection; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 54,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85937,21 +85952,21 @@
       }
     },
     "RPT-019.invalid_boundary": {
-      "status": "MISSING",
-      "reason": "The witness selects the exact supported lower date bound and observes an empty report and print dispatch, but does not attempt an out-of-range date or assert a visible rejection. That does not certify the indexed invalid-boundary behavior; keep the candidate saved and open.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness follows the Accounting page's Financial reports route into its custom date range picker, switches to text input, enters 12/31/1999 against the route's 1/1/2000 lower bound, and asserts that the dialog remains open with the visible before-range validation message. This directly exercises an invalid date and its user-visible rejection; static review only and execution remains NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "14b5069ce2d7a068a687d2675420429e2034fe90",
+        "head": "28a5a382d830c7597dd402d7696b1a56d49edd58",
         "requirement_id": "RPT-019.invalid_boundary",
-        "witness_ref": "3e96e6e42cf200893bf0114f1555ffd40d70dfe8",
-        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart",
-        "selector": "accounting report custom date range honors the supported lower boundary",
-        "reason": "The witness selects the exact supported lower date bound and observes an empty report and print dispatch, but does not attempt an out-of-range date or assert a visible rejection. That does not certify the indexed invalid-boundary behavior; keep the candidate saved and open.",
+        "witness_ref": "28a5a382d830c7597dd402d7696b1a56d49edd58",
+        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_invalid_date_test.dart",
+        "selector": "AUD-T01C-M01-W2-RPT019-INVALID accounting report rejects a date before its supported range",
+        "reason": "The witness follows the Accounting page's Financial reports route into its custom date range picker, switches to text input, enters 12/31/1999 against the route's 1/1/2000 lower bound, and asserts that the dialog remains open with the visible before-range validation message. This directly exercises an invalid date and its user-visible rejection; static review only and execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": "Final scope recheck reopened this unexecuted candidate; evidence remains preserved but does not satisfy the indexed axis.",
-        "disposition": "MISSING",
-        "line": 104,
-        "end_line": 104,
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 54,
         "execution": "NOT_RUN"
       }
     },
