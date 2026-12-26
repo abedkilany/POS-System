@@ -150,30 +150,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('(0)'), findsOneWidget);
     expect(find.text('Total: 0'), findsOneWidget);
-    expect(await _matchingRows(
-      'warehouse_transfer_orders',
-      "deleted_at = ''",
-      const <Variable<Object>>[],
-    ), 0);
-    expect(await _matchingRows(
-      'pending_sync_changes',
-      "entity_type = 'warehouse_transfer_order'",
-      const <Variable<Object>>[],
-    ), 0);
-    expect(await _matchingRows(
-      'sync_events',
-      "entity_type = 'warehouse_transfer_order'",
-      const <Variable<Object>>[],
-    ), 0);
-    expect(await _matchingRows(
-      'stock_movements',
-      "movement_type IN ('transfer_out', 'transfer_in') AND deleted_at = ''",
-      const <Variable<Object>>[],
-    ), 0);
-    expect(await support.sqliteWarehouseQuantity(
-      productId: product.id,
-      warehouseId: source.id,
-      storeId: restarted.runtime.identity.storeId,
-    ), 5);
+    await tester.runAsync(() async {
+      expect(await _matchingRows(
+        'warehouse_transfer_orders',
+        "deleted_at = ''",
+        const <Variable<Object>>[],
+      ), 0);
+      expect(await _matchingRows(
+        'pending_sync_changes',
+        "entity_type = 'warehouse_transfer_order'",
+        const <Variable<Object>>[],
+      ), 0);
+      expect(await _matchingRows(
+        'sync_events',
+        "entity_type = 'warehouse_transfer_order'",
+        const <Variable<Object>>[],
+      ), 0);
+      expect(await _matchingRows(
+        'stock_movements',
+        "movement_type IN ('transfer_out', 'transfer_in') AND deleted_at = ''",
+        const <Variable<Object>>[],
+      ), 0);
+      expect(await support.sqliteWarehouseQuantity(
+        productId: product.id,
+        warehouseId: source.id,
+        storeId: restarted.runtime.identity.storeId,
+      ), 5);
+    });
   });
 }

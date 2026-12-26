@@ -69,7 +69,8 @@ void main() {
     'M03 updater cancellation aborts a local installer download',
     (tester) async {
       final fixture = await m03OpenWidgetFixture(tester);
-      await fixture.store.security.applySessionUser(
+      addTearDown(fixture.close);
+      await tester.runAsync(() => fixture.store.security.applySessionUser(
         activeUser: const AppUser(
           id: 'm03-update-cancel-view-only',
           fullName: 'M03 update cancel view-only actor',
@@ -80,7 +81,7 @@ void main() {
         currentRole: 'M03 update cancel view-only actor',
         permissions: const <String>{AppPermission.settingsView},
         rememberLogin: false,
-      );
+      ));
       final controlled = _ControlledClient();
       setAppUpdateServiceForTesting(
         AppUpdateService(downloadClientFactory: () => controlled),
