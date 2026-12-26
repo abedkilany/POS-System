@@ -8,7 +8,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  test('posted adjustment edit replaces stock effect and preserves reversal',
+  test('AUD-T01C-M02-W2-INV-005-X-01 adjustment edit updates batches and accounting',
       () async {
     final store = await support.readyPhase5SqliteStore();
     const productId = 'audit-adjust-edit-product';
@@ -63,6 +63,19 @@ void main() {
     );
 
     expect(await store.inventory.totalStockFromSqlite(productId), 2);
+    final batchBalance = await SqliteMigrationManager.database!.customSelect(
+      '''
+      SELECT COALESCE(SUM(quantity), 0) AS quantity
+      FROM inventory_batch_balances
+      WHERE store_id = ? AND warehouse_id = ? AND product_id = ?
+      ''',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(warehouse.id),
+        const Variable<String>(productId),
+      ],
+    ).getSingle();
+    expect(batchBalance.read<double>('quantity'), 2);
     expect(
       await store.inventory.manualStockAdjustmentVersion(operationId),
       2,
