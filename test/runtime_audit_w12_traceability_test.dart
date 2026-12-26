@@ -619,6 +619,16 @@ void main() {
       "deleted_at = ''",
       const <Variable<Object>>[],
     ), 0);
+    expect(await _matchingRows(
+      'pending_sync_changes',
+      "entity_type = 'warehouse_transfer_order'",
+      const <Variable<Object>>[],
+    ), 0);
+    expect(await _matchingRows(
+      'stock_movements',
+      "movement_type IN ('transfer_out', 'transfer_in') AND deleted_at = ''",
+      const <Variable<Object>>[],
+    ), 0);
     expect(await _warehouseQuantity(restarted, product.id, source.id), 5);
 
     await tester.tap(find.text(product.name).first);
