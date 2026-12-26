@@ -826,3 +826,10 @@ W3's latest verified head is `18e654616365b0205a94108f721ab8a83f66de91`. W2 is s
 Decision 240 accepted `INV-003.calculation`. Fixture-derived weighted-average cost from two receipts now agrees with the method-selected sale cost and independently persisted sale-item quantity, unit cost, method, and line cost. Current M02 count is 486 accepted and 158 open; evidence remains `NOT_RUN`.
 
 W2's latest verified head is `874126bdde840a089a938be87abf42a802ce61e3`. W1 has resumed production on its approved ref; W3 continues production. Requested worker model/effort remains `gpt-6-luna` / `high` without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:33 UTC
+
+Decision 241 accepted `INV-005.cross_module`: a posted adjustment edit updates the durable batch balance, retains the original/reversal/replacement movement chain, and creates linked balanced reversal and replacement journals with independently checked values. Current M02 count is 487 accepted and 157 open (111 PARTIAL, 28 MISSING, 18 BLOCKED). All evidence remains `NOT_RUN`.
+
+W2's latest verified head is `efbcb9080904fc31a0f331c1e01ae69c464a44a7`. W1/W3 continue on their approved refs. Requested worker configuration remains `gpt-6-luna` / `high` without independent runtime receipts; architect runtime settings remain unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-005.cross_module",
+      "manager": "M02",
+      "manager_head": "efbcb9080904fc31a0f331c1e01ae69c464a44a7",
+      "witness_revision": "efbcb9080904fc31a0f331c1e01ae69c464a44a7",
+      "test_path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
+      "line": 11,
+      "end_line": 169,
+      "selector": "AUD-T01C-M02-W2-INV-005-X-01 adjustment edit updates batches and accounting",
+      "reason": "Editing a posted inventory adjustment produces the corrected batch balance and a durable movement chain with original, reversal, and replacement rows. Direct SQLite reads also verify linked balanced reversal and replacement journals with values 20 and 8. Accepts this adjustment edit handoff across inventory batches, movements, and accounting only. Execution remains NOT_RUN."
+    }
+  ]
+}

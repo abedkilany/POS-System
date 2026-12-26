@@ -49283,6 +49283,21 @@
       "line": 141,
       "end_line": 246,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "efbcb9080904fc31a0f331c1e01ae69c464a44a7",
+      "requirement_id": "INV-005.cross_module",
+      "witness_ref": "efbcb9080904fc31a0f331c1e01ae69c464a44a7",
+      "test_path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
+      "selector": "AUD-T01C-M02-W2-INV-005-X-01 adjustment edit updates batches and accounting",
+      "reason": "Editing a posted inventory adjustment produces the corrected batch balance and a durable movement chain with original, reversal, and replacement rows. Direct SQLite reads also verify linked balanced reversal and replacement journals with values 20 and 8. Accepts this adjustment edit handoff across inventory batches, movements, and accounting only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 169,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85418,6 +85433,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 141,
         "end_line": 246,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-005.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Editing a posted inventory adjustment produces the corrected batch balance and a durable movement chain with original, reversal, and replacement rows. Direct SQLite reads also verify linked balanced reversal and replacement journals with values 20 and 8. Accepts this adjustment edit handoff across inventory batches, movements, and accounting only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "efbcb9080904fc31a0f331c1e01ae69c464a44a7",
+        "requirement_id": "INV-005.cross_module",
+        "witness_ref": "efbcb9080904fc31a0f331c1e01ae69c464a44a7",
+        "test_path": "test/runtime_audit_inventory_adjustment_edit_test.dart",
+        "selector": "AUD-T01C-M02-W2-INV-005-X-01 adjustment edit updates batches and accounting",
+        "reason": "Editing a posted inventory adjustment produces the corrected batch balance and a durable movement chain with original, reversal, and replacement rows. Direct SQLite reads also verify linked balanced reversal and replacement journals with values 20 and 8. Accepts this adjustment edit handoff across inventory batches, movements, and accounting only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 169,
         "execution": "NOT_RUN"
       }
     }
