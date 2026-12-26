@@ -198,6 +198,13 @@ void main() {
       expect(observer.calls, 2);
       expect(observer.outputs, hasLength(2));
 
+      final afterSequentialRetry = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT sale_id, status, deleted_at FROM delivery_notes WHERE id = ?',
+            variables: <Variable<Object>>[Variable<String>(note.id)],
+          ).getSingle());
+      expect(afterSequentialRetry!.data, before!.data);
+
       observer.barrier = Completer<void>();
       await tester.tap(printButton);
       await tester.pump(const Duration(milliseconds: 100));
