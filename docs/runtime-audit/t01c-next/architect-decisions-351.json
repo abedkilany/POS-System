@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-016.cross_module",
+      "manager": "M01",
+      "manager_head": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
+      "witness_revision": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
+      "test_path": "test/runtime_audit_t01c_m01_w2_tax_configuration_calculation_test.dart",
+      "line": 36,
+      "end_line": 146,
+      "selector": "AUD-T01C-M01-W2-ACC016-CALC default VAT rate and profile drive persisted purchase journal amounts",
+      "reason": "The Accounting runtime changes the VAT rate and default profile, then the Purchasing owner service consumes that configuration for two purchases using an unprofiled fixture product. Independently persisted purchase journal lines prove the Accounting setting reached Purchasing for standard VAT and zero-rated treatment. This is a distinct cross-module claim supported by the same assertions that establish the calculation axis; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-010.concurrency",
+      "manager": "M01",
+      "manager_head": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
+      "witness_revision": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
+      "test_path": "test/runtime_audit_t01c_m01_w2_payment_account_default_concurrency_test.dart",
+      "line": 11,
+      "end_line": 75,
+      "selector": "AUD-T01C-M01-W2-ACC010-CONC concurrent default payment accounts leave one default and both records",
+      "reason": "Two distinct createPaymentAccount calls concurrently request default wallet accounts. Both futures succeed and direct SQL verifies both active records and account mappings persist while exactly one active wallet default remains, with the winner among the callers. This is distinct from same-intent retry deduplication; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -91904,6 +91904,120 @@
         ],
         "declaration_sha256": "a488ba7c2453bec31ddf6c3bb3d353f4ac73401fdb93ecf89c1fa4491c10c22d"
       }
+    },
+    "ACC-016.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Accounting runtime changes the VAT rate and default profile, then the Purchasing owner service consumes that configuration for two purchases using an unprofiled fixture product. Independently persisted purchase journal lines prove the Accounting setting reached Purchasing for standard VAT and zero-rated treatment. This is a distinct cross-module claim supported by the same assertions that establish the calculation axis; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
+        "requirement_id": "ACC-016.cross_module",
+        "witness_ref": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
+        "test_path": "test/runtime_audit_t01c_m01_w2_tax_configuration_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC016-CALC default VAT rate and profile drive persisted purchase journal amounts",
+        "reason": "The Accounting runtime changes the VAT rate and default profile, then the Purchasing owner service consumes that configuration for two purchases using an unprofiled fixture product. Independently persisted purchase journal lines prove the Accounting setting reached Purchasing for standard VAT and zero-rated treatment. This is a distinct cross-module claim supported by the same assertions that establish the calculation axis; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 146,
+        "assertions": [
+          {
+            "line": 52,
+            "expression": "final productRow = await database.customSelect("
+          },
+          {
+            "line": 58,
+            "expression": "expect(productRow.read<String>('tax_profile_id'), isEmpty);"
+          },
+          {
+            "line": 61,
+            "expression": "expect(store.runtime.profile.defaultTaxProfileId, TaxProfile.standardId);"
+          },
+          {
+            "line": 104,
+            "expression": "expect(<String>{inventory, inputVat, payables}, hasLength(3));"
+          },
+          {
+            "line": 106,
+            "expression": "final persistedItems = await database.customSelect("
+          },
+          {
+            "line": 114,
+            "expression": "expect(persistedItems, hasLength(2));"
+          },
+          {
+            "line": 116,
+            "expression": "expect(item.read<double>('quantity'), quantity);"
+          },
+          {
+            "line": 117,
+            "expression": "expect(item.read<double>('unit_cost'), grossUnitCost);"
+          },
+          {
+            "line": 120,
+            "expression": "expect(await _postedAmounts(taxablePurchase.id), <String, (double, double)>{"
+          }
+        ],
+        "declaration_sha256": "ce6656565af6008a5f9072e3796be84dd36a9cd032bc80351f63f3ac6b68b35c"
+      }
+    },
+    "ACC-010.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two distinct createPaymentAccount calls concurrently request default wallet accounts. Both futures succeed and direct SQL verifies both active records and account mappings persist while exactly one active wallet default remains, with the winner among the callers. This is distinct from same-intent retry deduplication; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
+        "requirement_id": "ACC-010.concurrency",
+        "witness_ref": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
+        "test_path": "test/runtime_audit_t01c_m01_w2_payment_account_default_concurrency_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC010-CONC concurrent default payment accounts leave one default and both records",
+        "reason": "Two distinct createPaymentAccount calls concurrently request default wallet accounts. Both futures succeed and direct SQL verifies both active records and account mappings persist while exactly one active wallet default remains, with the winner among the callers. This is distinct from same-intent retry deduplication; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 75,
+        "assertions": [
+          {
+            "line": 30,
+            "expression": "final callers = await database.customSelect("
+          },
+          {
+            "line": 39,
+            "expression": "expect(callers, hasLength(2));"
+          },
+          {
+            "line": 40,
+            "expression": "expect("
+          },
+          {
+            "line": 47,
+            "expression": "expect(callers.every((row) => row.read<int>('is_active') == 1), isTrue);"
+          },
+          {
+            "line": 48,
+            "expression": "expect("
+          },
+          {
+            "line": 53,
+            "expression": "final defaults = await database.customSelect("
+          },
+          {
+            "line": 58,
+            "expression": "expect(defaults, hasLength(1));"
+          },
+          {
+            "line": 59,
+            "expression": "expect("
+          },
+          {
+            "line": 66,
+            "expression": "expect("
+          }
+        ],
+        "declaration_sha256": "5798833366a5458b06884493100967a9df33c10f9ac57a5050a600e4053e4482"
+      }
     }
   },
   "reopened": {

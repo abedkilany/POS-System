@@ -594,3 +594,8 @@ Continue active production and parallel review. Always use the central ledger fo
 ## M01 continuation batch 21 — 2026-12-26 14:15 UTC
 
 قُبل ساكناً شاهدان: `ACC-016.calculation` يثبت حساب الشراء وتوزيع net/VAT والقيود وفق profile الافتراضي من قيم fixture مستقلة، و`SAL-013.physical_reads_writes` يلتقط PDF الحقيقي ويقارن snapshot SQLite متعدد الجداول قبل/بعد الطباعة. لم يُدّعِ أي منهما فحص النص الدلالي لمتن PDF. التنفيذ `NOT_RUN`. الحالة: 2451 مقبول ساكناً، 423 جزئياً، 509 مفقوداً، 45 محجوباً؛ المفتوح 977. ضمن M01: 749 مقبول، 83 جزئي، 52 مفقود، 15 محجوب، و150 مفتوح (W1=24, W2=46, W3=79).
+
+
+## M01 continuation batch 22 — 2026-12-26 15:00 UTC
+
+قُبل ساكناً محوران: `ACC-016.cross_module` يثبت انتقال إعدادات VAT/default profile من Accounting إلى Purchasing وقيوده المحفوظة، و`ACC-010.concurrency` يثبت نجاح إنشاء حسابين افتراضيين مختلفين مع بقاء default wallet واحد في SQLite. الأول يعيد استخدام selector calculation لمحور تكامل مستقل، والثاني لا يدّعي إزالة تكرار الطلب. التنفيذ `NOT_RUN`. الحالة: 2453 مقبول ساكناً، 421 جزئياً، 509 مفقوداً، 45 محجوباً؛ المفتوح 975. ضمن M01: 751 مقبول، 81 جزئي، 52 مفقود، 15 محجوب، و148 مفتوح (W1=24, W2=45, W3=78).
