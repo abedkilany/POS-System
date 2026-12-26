@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -703,11 +704,33 @@ void main() {
         of: generalDialog.first,
         matching: find.widgetWithText(FilledButton, tr.text('save')),
       );
-      await tester.tap(brandingSave);
-      await tester.tap(generalSave);
+
+      // Hold the real SQLite connection transaction open so neither profile
+      // save can finish its durable write while the second SettingsPage action
+      // is submitted. Both immediate cache postimages must be observed first.
+      final database = SqliteMigrationManager.database!;
+      final transactionEntered = Completer<void>();
+      final releaseTransaction = Completer<void>();
+      final heldTransaction = database.transaction(() async {
+        transactionEntered.complete();
+        await releaseTransaction.future;
+      });
+      await transactionEntered.future;
+      try {
+        await tester.tap(brandingSave);
+        expect(store.runtime.profile.footerNote, footerWinner);
+        expect(find.text(tr.text('store_profile_updated')), findsNothing);
+        await tester.tap(generalSave);
+        expect(store.runtime.profile.name, storeNameWinner);
+        expect(store.runtime.profile.footerNote, initial.footerNote);
+        expect(find.text(tr.text('store_profile_updated')), findsNothing);
+      } finally {
+        if (!releaseTransaction.isCompleted) releaseTransaction.complete();
+        await heldTransaction;
+      }
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
-      final profileRow = await SqliteMigrationManager.database!
+      final profileRow = await database
           .customSelect(
             "SELECT value FROM settings WHERE key = 'store_profile_v5'",
           )
