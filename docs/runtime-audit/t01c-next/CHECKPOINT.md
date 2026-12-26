@@ -540,3 +540,6 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 الحالة الآن: 3,428 إلزامياً؛ 2,426 `ACCEPTED_NOT_RUN`, 447 `PARTIAL`, 510 `MISSING`, 45 `BLOCKED`; المفتوح 1,002. ضمن M01: 899 إجمالاً، 724 مقبولاً ساكناً، 107 جزئياً، 53 مفقوداً، 15 محجوباً، و175 مفتوحاً. مسارات ledger: W1=24، W2=62، W3=88، ومحور `ACC-020.failure_atomicity` المحجوب خارج المسارات.
 
 الرؤوس المنشورة المتحققة للعمال: W1 `2aaf59c487f577a2607afa0db6b6281f5c2dacce`, W2 `e3f22025829c0a4acbb204ecaab038e904b19e24`, W3 `3b9317cfc65ba8754afd90d665d7b6cf6c7aa4b6`. إعداد العمال المطلوب `gpt-6-luna / high`؛ بيانات runtime الفعلية غير متاحة للتحقق. لم يتغير التطبيق. لا تُعد هذه الدفعة إغلاقاً لـT01c.
+
+
+دفعت قرارات الدفعة 343 على فرع المعماري عند `5d575cb59481e1b8fc841256e7bedea714d88d62`. يتبع هذا الرأس commit توثيق صغير يحدّث `branch-inventory.csv`؛ بقي التنفيذ `NOT_RUN`.
