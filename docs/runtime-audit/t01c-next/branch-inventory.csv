@@ -1,45 +1,18 @@
 branch,last_published_commit,cohort,role,status
-audit/t01c/architect-review,9adeb3c9066a58238a3ffd99f922bf100dad2917,reference,independent architect review source,reference branch; not active
-audit/t01c/evidence-repair,b621e7efb353d42f00a1fa99c1ae7e238adb425b,reference,evidence repair source,reference branch; not active
-audit/t01c/m01/integration,a50e6b0c8f0e4a33bc179583a179c59261ebb003,original-T01c,original manager integration,frozen legacy checkpoint; session ended
-audit/t01c/m01/w01,9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m01/w02,9556de7a86e48dcc7312e0b8813bfb46678de9f2,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m01/w03,be0f3b5b6626bcf9645622047501aa1874d1f9b0,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m01/w04,6f2ccb8083a785034a64110f2c8625eaf325bad2,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m01/w05,b3ebcc7cfeda9849e0953ceea63c41e1f80a42ec,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m01/w06,29d949593b0ab015f7c9b707dc34daf0198a8fd8,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m01/w07,1d0060354469fdd1ff9e31d4e444f84447ecd033,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m01/w08,c49584ff7a16f16921f65c5385b2029b604be21b,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m02/integration,44a9c1eff827f51a37035f45343b8f130b1caf61,original-T01c,original manager integration,frozen legacy checkpoint; session ended
-audit/t01c/m02/w09,8e21290910afb55ca714df9725fd673c88be64dc,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m02/w10,620119fe8537f593e0114be9d721182b243aec1d,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m02/w11,637081c527aded0938d048648c3e806bc5574b68,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m02/w12,8de78e446ff09645f46a15f537b5fea427a3b802,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m02/w13,3eac641ef5503aabfb5a5be45fbf4ea002219a15,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m02/w14,1ccc3e712b6b57b03c09c5b4c61e00702b3e5994,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m02/w15,b928bdd2769aeb6673da9c183ed1074743c2dc24,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m02/w16,31ba4d3f2523ae3062970b9360e2209c54160859,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m03/integration,8e696b0c398818739a3b26b109071cd8eda0e28c,original-T01c,original manager integration,frozen legacy checkpoint; session ended
-audit/t01c/m03/w17,fbddc6f7be3a4c4027b8e8ef7f1b8ef987fc5b2b,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m03/w18,1ee3d9a9460be2c933b6fd98bd108120a379124b,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m03/w19,348f972992ba793124686314cccb9b6cc8a4c90f,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m03/w20,680c13c8a9713e897a560de961a3326bf0839504,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m03/w21,6f4f9b3535ea04b7b0e79d8bc794dac8bc61ee75,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m03/w22,f6f20c023cd8758afff9414361019055f18b729c,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m03/w23,e9e31f637269eea4b04c181827812cebc61d0a51,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/m03/w24,278c1817e2d00c033791f2012d8916238db357e2,original-T01c,original worker,frozen legacy checkpoint; session ended
-audit/t01c/next/architect-delivery,See HANDOVER.md temporary pause exact resume ref,current-next,architect,architect paused; all workers stopped; temporary checkpoint published
-audit/t01c/next/m01/integration,beb5efd7140c6a46b83bfaec94a0fac63dced8f7,current-next,manager integration,published checkpoint; manager session ended
-audit/t01c/next/m01/w1,6f20a2fbb0eab8237244361781764288b17c135a,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/m01/w2,805b864d4057062f53cc6018be88fdda0388561f,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/m01/w3,f5090ea38168481268431a81657ba95dad1b66d5,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/m02/integration,34284ad55ac0aa5ae508ea1730bae77930c98a6e,current-next,manager integration,published checkpoint; manager session ended
-audit/t01c/next/m02/w1,3d4e169a1b2cb8971155405dd4e1dae2c86c39a5,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/m02/w2,f2c1297ba3444455e20f554b029cd00ea2b0d121,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/m02/w3,53dcf14675f0aedc8eac2d9d4b042345e142a54f,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/m03/integration,0b06fe65a98cacf3655322107dd71ae35c5c075b,current-next,manager integration,published checkpoint; manager session ended
-audit/t01c/next/m03/w1,c64420691bfa90beab656769956b6ea97363d322,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/m03/w2,c92f0cbbcce6ce01e18b5aaf8d174ec11309b004,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/next/m03/w3,7f4858c9abb700facff3d6f7963683b3608800d1,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
-audit/t01c/preparation,d0d097c474d1e33cbb9852edf1facc1bd6d52eb3,reference,preparation source,reference branch; not active
-audit/test-registry-v1,578b9281841d620c112d2af5b7b497e1e48a6f8c,reference,test registry baseline,reference branch; not active
+android-apk-build,094091c0093b84ecaca57ff504cbd2655dcc2041,current-2026-12-26,retained branch,retained input head; unchanged by reconciliation
+audit/t01c/closeout/m02/w2,4cec6035c0abbbf4ab051336309a711c424b2c1d,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/t01c/closeout/m02/w3,082a41fd48e8ee83d85051bbe3a3e0b623811aa3,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/t01c/m04/branch-audit,4fb7f6fb3dcbdb9b17ced3d944a6f6e1b77e1fb0,current-2026-12-26,retained branch,retained input head; unchanged by reconciliation
+audit/t01c/next/architect-delivery,d837cbde97f5a559f6029b949c98a66b1135ea1d,current-2026-12-26,architect,input head; advanced by central documentation reconciliation
+audit/t01c/next/architect-m02,0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d,current-2026-12-26,architect,retained input head; unchanged by reconciliation
+audit/t01c/next/m01/architect-resume,f70b49f1e52d7165e42d352fc64e47aff15f1285,current-2026-12-26,architect,retained input head; unchanged by reconciliation
+audit/t01c/next/m01/w1-run-2026-12-25,76b140be54ff10d31305a467ae4d9032130254ee,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/t01c/next/m01/w2-run-2026-12-25,7d873f3bfcf1753af6224636f2b04dfd9832a28d,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/t01c/next/m01/w3-run-2026-12-25,8dc9984ab5fe4d562786aea3624ed6d189105421,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/t01c/next/m02/w1,5474dab379d7fa724ba88f104373562ec84f4aec,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/t01c/next/m03/architect-resume,21992f8889976dc2c9a5988d39f2944eca8e1af2,current-2026-12-26,architect,retained input head; unchanged by reconciliation
+audit/t01c/next/m03/w1-production,74d7cc02724d523b0c75395dc37005507ca40e6e,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/t01c/next/m03/w2-production,d9f17bdcc4934213ecb79b3b1370dae76af5464c,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/t01c/next/m03/w3-production,66ad262bc25c3d8ca1dfe8f9f6cccaefcedff19e,current-2026-12-26,worker lane,retained input head; unchanged by reconciliation
+audit/test-registry-v1,578b9281841d620c112d2af5b7b497e1e48a6f8c,current-2026-12-26,retained branch,retained input head; unchanged by reconciliation
+main,02b8cef554d2caf26b485b6813e366963d97ee49,current-2026-12-26,retained branch,retained input head; unchanged by reconciliation

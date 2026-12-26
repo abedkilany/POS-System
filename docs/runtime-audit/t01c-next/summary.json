@@ -11,580 +11,44 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 2076,
-    "PARTIAL": 677,
-    "MISSING": 630,
-    "BLOCKED": 45
+    "ACCEPTED_NOT_RUN": 3004,
+    "BLOCKED": 43,
+    "PARTIAL": 259,
+    "MISSING": 122
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 60.5601,
-  "newly_accepted": 764,
-  "reopened_or_unanchored": 11,
-  "net_change": 753,
-  "open_mandatory": 1352,
-  "open_historical_planning": 403,
+  "accepted_percent_after": 87.6313,
+  "newly_accepted": 1685,
+  "reopened_or_unanchored": 4,
+  "net_change": 1681,
+  "open_mandatory": 424,
+  "open_historical_planning": 74,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 529,
-    "PARTIAL": 14,
-    "DUPLICATE": 4,
-    "PENDING": 1,
-    "REJECTED": 8
+    "PENDING_INDEPENDENT_REVIEW": 393,
+    "ACCEPTED_NOT_RUN": 1037,
+    "MISSING": 4,
+    "REOPENED": 1,
+    "PARTIAL": 4,
+    "OPEN_PARTIAL": 5
   },
-  "reanchored_baseline_keys": 384,
+  "candidate_review_note": "Counts of preserved evidence entries by recorded disposition, not unique requirement acceptance.",
+  "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 343,
-    "M02": 196,
-    "M03": 158
+    "M01": 791,
+    "M02": 442,
+    "M03": 452
   },
   "remaining_by_responsibility": {
-    "M01": 525,
-    "M02": 363,
-    "M03": 464
+    "M01": 108,
+    "M02": 132,
+    "M03": 184
   },
-  "accepted_distinct_witnesses_now": 966,
+  "accepted_distinct_witnesses_now": 1881,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 547,
-  "manager_authored_distinct_declarations": 43,
-  "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 194,
-  "worker_authored_distinct_accepted": 182,
-  "managers": {
-    "m01": {
-      "branch": "audit/t01c/next/m01/integration",
-      "head": "beb5efd7140c6a46b83bfaec94a0fac63dced8f7",
-      "assigned": 898,
-      "historical_assigned": 95,
-      "commit_count": 5,
-      "head_subject": "[skip ci] Stabilize M01 resumption checkpoint",
-      "paths": [
-        "docs/runtime-audit/t01c-next/m01/CHECKPOINT.md",
-        "docs/runtime-audit/t01c-next/m01/dispositions.json",
-        "docs/runtime-audit/t01c-next/m01/evidence.json",
-        "test/runtime_audit_t01c_m01_accounting_permissions_test.dart",
-        "test/runtime_audit_t01c_m01_cash_reports_test.dart",
-        "test/runtime_audit_t01c_m01_delivery_test.dart",
-        "test/runtime_audit_t01c_m01_manual_journal_test.dart",
-        "test/runtime_audit_t01c_m01_purchase_return_refund_test.dart",
-        "test/runtime_audit_t01c_m01_supplier_trace_test.dart"
-      ],
-      "out_of_scope_paths": [],
-      "ci_skip_subjects": true,
-      "state": "EVIDENCE_RECEIVED",
-      "evidence_path": "docs/runtime-audit/t01c-next/m01/evidence.json",
-      "claimed_pairs": 105,
-      "claim_rows": 105,
-      "historical_rows": 13,
-      "historical_unique": 13,
-      "unassigned_pairs": [],
-      "unassigned_historical": [],
-      "repeated_claims": [],
-      "disposition_path": "docs/runtime-audit/t01c-next/m01/dispositions.json",
-      "resumption_model": "gpt-6-luna",
-      "resumption_reasoning": "high",
-      "untracked_assignment_keys": [],
-      "untracked_historical_cells": [],
-      "duplicate_disposition_keys": 0,
-      "duplicate_historical_cells": 0,
-      "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-      "authored_declarations": 8,
-      "accepted_authored_declarations": 8,
-      "independently_new_accepted": 196,
-      "newly_opened_again": 1,
-      "remaining": 605,
-      "lanes": {
-        "M01-W3": {
-          "still_open": 235,
-          "assigned": 300,
-          "PARTIAL": 152,
-          "newly_accepted": 59,
-          "ACCEPTED_NOT_RUN": 59,
-          "MISSING": 81,
-          "BLOCKED": 2
-        },
-        "M01-W1": {
-          "newly_accepted": 97,
-          "assigned": 299,
-          "ACCEPTED_NOT_RUN": 97,
-          "still_open": 120,
-          "PARTIAL": 125,
-          "MISSING": 71,
-          "BLOCKED": 6
-        },
-        "M01-W2": {
-          "still_open": 249,
-          "assigned": 299,
-          "PARTIAL": 180,
-          "MISSING": 63,
-          "newly_accepted": 50,
-          "ACCEPTED_NOT_RUN": 50,
-          "BLOCKED": 6
-        }
-      }
-    },
-    "m02": {
-      "branch": "audit/t01c/next/m02/integration",
-      "head": "34284ad55ac0aa5ae508ea1730bae77930c98a6e",
-      "assigned": 571,
-      "historical_assigned": 81,
-      "commit_count": 3,
-      "head_subject": "docs(audit): checkpoint M02 historical witness scope [skip ci]",
-      "paths": [
-        "docs/runtime-audit/t01c-next/m02/baseline-replacements.json",
-        "docs/runtime-audit/t01c-next/m02/checkpoint-002bb1c-static.md",
-        "docs/runtime-audit/t01c-next/m02/dispositions.json",
-        "docs/runtime-audit/t01c-next/m02/evidence.json",
-        "test/runtime_audit_t01c_m02_durable_settings_test.dart",
-        "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
-        "test/runtime_audit_t01c_m02_manufacturing_lifecycle_test.dart"
-      ],
-      "out_of_scope_paths": [],
-      "ci_skip_subjects": true,
-      "state": "EVIDENCE_RECEIVED",
-      "evidence_path": "docs/runtime-audit/t01c-next/m02/evidence.json",
-      "claimed_pairs": 64,
-      "claim_rows": 64,
-      "historical_rows": 2,
-      "historical_unique": 2,
-      "unassigned_pairs": [],
-      "unassigned_historical": [],
-      "repeated_claims": [],
-      "disposition_path": "docs/runtime-audit/t01c-next/m02/dispositions.json",
-      "resumption_model": "gpt-6-luna",
-      "resumption_reasoning": "high",
-      "untracked_assignment_keys": [],
-      "untracked_historical_cells": [],
-      "duplicate_disposition_keys": 0,
-      "duplicate_historical_cells": 0,
-      "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-      "authored_declarations": 20,
-      "accepted_authored_declarations": 18,
-      "independently_new_accepted": 119,
-      "newly_opened_again": 10,
-      "remaining": 401,
-      "lanes": {
-        "M02-W2": {
-          "still_open": 169,
-          "assigned": 190,
-          "PARTIAL": 128,
-          "BLOCKED": 5,
-          "MISSING": 36,
-          "newly_accepted": 21,
-          "ACCEPTED_NOT_RUN": 21
-        },
-        "M02-W3": {
-          "still_open": 155,
-          "assigned": 190,
-          "PARTIAL": 124,
-          "BLOCKED": 6,
-          "newly_accepted": 35,
-          "ACCEPTED_NOT_RUN": 35,
-          "MISSING": 25
-        },
-        "M02-W1": {
-          "still_open": 67,
-          "assigned": 191,
-          "PARTIAL": 86,
-          "newly_accepted": 71,
-          "ACCEPTED_NOT_RUN": 71,
-          "BLOCKED": 6,
-          "MISSING": 22
-        }
-      }
-    },
-    "m03": {
-      "branch": "audit/t01c/next/m03/integration",
-      "head": "0b06fe65a98cacf3655322107dd71ae35c5c075b",
-      "assigned": 636,
-      "historical_assigned": 122,
-      "commit_count": 4,
-      "head_subject": "test(audit): record M03 selected restore witness [skip ci]",
-      "paths": [
-        "docs/runtime-audit/t01c-next/m03/README.md",
-        "docs/runtime-audit/t01c-next/m03/blockers.json",
-        "docs/runtime-audit/t01c-next/m03/disposition.json",
-        "docs/runtime-audit/t01c-next/m03/evidence.json",
-        "test/runtime_audit_t01c_m03_database_test.dart",
-        "test/runtime_audit_t01c_m03_diagnostics_test.dart",
-        "test/runtime_audit_t01c_m03_fixture.dart",
-        "test/runtime_audit_t01c_m03_recovery_test.dart",
-        "test/runtime_audit_t01c_m03_sync_test.dart"
-      ],
-      "out_of_scope_paths": [],
-      "ci_skip_subjects": true,
-      "state": "EVIDENCE_RECEIVED",
-      "evidence_path": "docs/runtime-audit/t01c-next/m03/evidence.json",
-      "claimed_pairs": 48,
-      "claim_rows": 49,
-      "historical_rows": 0,
-      "historical_unique": 0,
-      "unassigned_pairs": [],
-      "unassigned_historical": [],
-      "repeated_claims": [
-        "SYS-002.normal"
-      ],
-      "disposition_path": "docs/runtime-audit/t01c-next/m03/disposition.json",
-      "resumption_model": "gpt-6-luna",
-      "resumption_reasoning": "high",
-      "untracked_assignment_keys": [],
-      "untracked_historical_cells": [],
-      "duplicate_disposition_keys": 0,
-      "duplicate_historical_cells": 0,
-      "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
-      "authored_declarations": 15,
-      "accepted_authored_declarations": 14,
-      "independently_new_accepted": 87,
-      "newly_opened_again": 0,
-      "remaining": 505,
-      "lanes": {
-        "M03-W2": {
-          "newly_accepted": 34,
-          "assigned": 212,
-          "ACCEPTED_NOT_RUN": 34,
-          "still_open": 178,
-          "BLOCKED": 4,
-          "MISSING": 142,
-          "PARTIAL": 32
-        },
-        "M03-W1": {
-          "newly_accepted": 17,
-          "assigned": 212,
-          "ACCEPTED_NOT_RUN": 17,
-          "still_open": 154,
-          "MISSING": 165,
-          "BLOCKED": 4,
-          "PARTIAL": 22
-        },
-        "M03-W3": {
-          "newly_accepted": 39,
-          "assigned": 212,
-          "ACCEPTED_NOT_RUN": 39,
-          "still_open": 173,
-          "PARTIAL": 35,
-          "MISSING": 134,
-          "BLOCKED": 4
-        }
-      }
-    }
-  },
-  "workers": {
-    "M01-W1": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m01/w1",
-      "head": "46efa378a9c59ba1ad1a968d45417c03340372a7",
-      "assigned_keys": 299,
-      "state": "STOPPED_AFTER_FINAL_HANDOVER",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
-        "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
-        "test/runtime_audit_t01c_m01_w1_customer_edit_persistence_test.dart",
-        "test/runtime_audit_t01c_m01_w1_customer_restart_test.dart",
-        "test/runtime_audit_t01c_m01_w1_customer_sync_test.dart",
-        "test/runtime_audit_t01c_m01_w1_held_cart_delete_test.dart",
-        "test/runtime_audit_t01c_m01_w1_held_cart_persistence_test.dart",
-        "test/runtime_audit_t01c_m01_w1_operational_summary_print_test.dart",
-        "test/runtime_audit_t01c_m01_w1_quotation_sqlite_test.dart",
-        "test/runtime_audit_t01c_m01_w1_sale_cart_line_remove_test.dart",
-        "test/runtime_audit_t01c_m01_w1_supplier_create_test.dart",
-        "test/runtime_audit_t01c_m01_w1_supplier_purchase_link_test.dart",
-        "test/runtime_audit_t01c_m01_w1_supplier_replay_test.dart",
-        "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart"
-      ],
-      "shared_support_paths": [],
-      "claimed": 30,
-      "out_of_assignment": [],
-      "repeated_keys": [],
-      "candidate_review": {
-        "ACCEPTED_NOT_RUN": 28,
-        "PENDING": 1,
-        "PARTIAL": 1
-      },
-      "closed_in_ledger": 28,
-      "open_lane_keys": 121,
-      "authored_declarations": 30,
-      "accepted_authored_declarations": 27
-    },
-    "M01-W2": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m01/w2",
-      "head": "5035bec549a6e298826db51e2c3aeb329a0d956c",
-      "assigned_keys": 299,
-      "state": "PUBLISHED_NOT_RUN",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
-        "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
-        "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
-        "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
-        "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart"
-      ],
-      "shared_support_paths": [],
-      "claimed": 15,
-      "out_of_assignment": [],
-      "repeated_keys": [],
-      "candidate_review": {
-        "ACCEPTED_NOT_RUN": 9,
-        "PARTIAL": 3,
-        "REJECTED": 3
-      },
-      "closed_in_ledger": 9,
-      "open_lane_keys": 249,
-      "authored_declarations": 5,
-      "accepted_authored_declarations": 4
-    },
-    "M01-W3": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m01/w3",
-      "head": "7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e",
-      "assigned_keys": 300,
-      "state": "PUBLISHED_NOT_RUN",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
-        "test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart",
-        "test/runtime_audit_t01c_m01_w3_accounting_sync_restart_test.dart",
-        "test/runtime_audit_t01c_m01_w3_cheque_audit_failure_test.dart",
-        "test/runtime_audit_t01c_m01_w3_cheque_rounding_test.dart",
-        "test/runtime_audit_t01c_m01_w3_cheque_sync_gap_test.dart",
-        "test/runtime_audit_t01c_m01_w3_quick_customer_storage_test.dart",
-        "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
-        "test/runtime_audit_t01c_m01_w3_supplier_payment_reversal_test.dart",
-        "test/runtime_audit_t01c_m01_w3_supplier_payment_sync_test.dart"
-      ],
-      "shared_support_paths": [],
-      "claimed": 29,
-      "out_of_assignment": [],
-      "repeated_keys": [],
-      "candidate_review": {
-        "ACCEPTED_NOT_RUN": 26,
-        "PARTIAL": 2,
-        "REJECTED": 1
-      },
-      "closed_in_ledger": 26,
-      "open_lane_keys": 241,
-      "authored_declarations": 14,
-      "accepted_authored_declarations": 12
-    },
-    "M02-W1": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m02/w1",
-      "head": "c91872171d89903d4863c170f31e5d73a203c2c9",
-      "assigned_keys": 191,
-      "state": "STOPPED_AFTER_FINAL_HANDOVER",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
-        "test/runtime_audit_t01c_m02_w1_barcode_feedback_route_test.dart",
-        "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart",
-        "test/runtime_audit_t01c_m02_w1_bulk_price_boundary_test.dart",
-        "test/runtime_audit_t01c_m02_w1_bulk_price_restart_test.dart",
-        "test/runtime_audit_t01c_m02_w1_bulk_price_snapshot_test.dart",
-        "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_concurrency_test.dart",
-        "test/runtime_audit_t01c_m02_w1_cash_drawer_unlink_test.dart",
-        "test/runtime_audit_t01c_m02_w1_catalog_create_test.dart",
-        "test/runtime_audit_t01c_m02_w1_catalog_replace_test.dart",
-        "test/runtime_audit_t01c_m02_w1_catalog_restart_test.dart",
-        "test/runtime_audit_t01c_m02_w1_catalog_taxonomy_test.dart",
-        "test/runtime_audit_t01c_m02_w1_currency_consumer_test.dart",
-        "test/runtime_audit_t01c_m02_w1_currency_override_boundary_test.dart",
-        "test/runtime_audit_t01c_m02_w1_currency_override_concurrency_test.dart",
-        "test/runtime_audit_t01c_m02_w1_currency_override_failure_test.dart",
-        "test/runtime_audit_t01c_m02_w1_currency_override_test.dart",
-        "test/runtime_audit_t01c_m02_w1_default_price_test.dart",
-        "test/runtime_audit_t01c_m02_w1_logout_concurrency_test.dart",
-        "test/runtime_audit_t01c_m02_w1_logout_normal_test.dart",
-        "test/runtime_audit_t01c_m02_w1_logout_persistence_test.dart",
-        "test/runtime_audit_t01c_m02_w1_logout_restart_test.dart",
-        "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart",
-        "test/runtime_audit_t01c_m02_w1_shortcut_reset_restart_test.dart",
-        "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
-        "test/runtime_audit_t01c_m02_w1_user_sync_consumer_test.dart",
-        "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart"
-      ],
-      "shared_support_paths": [],
-      "claimed": 55,
-      "out_of_assignment": [
-        "PRD-011.restart",
-        "SET-006.normal",
-        "SET-006.permissions"
-      ],
-      "repeated_keys": [],
-      "candidate_review": {
-        "ACCEPTED_NOT_RUN": 51,
-        "REJECTED": 3,
-        "PARTIAL": 1
-      },
-      "closed_in_ledger": 51,
-      "open_lane_keys": 70,
-      "authored_declarations": 37,
-      "accepted_authored_declarations": 35
-    },
-    "M02-W2": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m02/w2",
-      "head": "161369537e134cf0dd5ac242b40b04ef81fd8658",
-      "assigned_keys": 190,
-      "state": "PUBLISHED_NOT_RUN",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
-        "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
-        "test/runtime_audit_t01c_m02_w2_manual_adjustment_atomicity_test.dart",
-        "test/runtime_audit_t01c_m02_w2_manual_adjustment_storage_test.dart",
-        "test/runtime_audit_t01c_m02_w2_manual_adjustment_sync_test.dart"
-      ],
-      "shared_support_paths": [],
-      "claimed": 11,
-      "out_of_assignment": [],
-      "repeated_keys": [],
-      "candidate_review": {
-        "ACCEPTED_NOT_RUN": 8,
-        "DUPLICATE": 3
-      },
-      "closed_in_ledger": 8,
-      "open_lane_keys": 169,
-      "authored_declarations": 5,
-      "accepted_authored_declarations": 5
-    },
-    "M02-W3": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m02/w3",
-      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
-      "assigned_keys": 190,
-      "state": "PUBLISHED_NOT_RUN",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m02_w3_expiry_status_atomicity_test.dart",
-        "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
-        "test/runtime_audit_t01c_m02_w3_expiry_status_normal_test.dart",
-        "test/runtime_audit_t01c_m02_w3_expiry_status_restart_test.dart",
-        "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
-        "test/runtime_audit_t01c_m02_w3_manufacturing_waste_boundary_test.dart",
-        "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
-        "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart"
-      ],
-      "shared_support_paths": [],
-      "claimed": 8,
-      "out_of_assignment": [],
-      "repeated_keys": [],
-      "candidate_review": {
-        "ACCEPTED_NOT_RUN": 8
-      },
-      "closed_in_ledger": 8,
-      "open_lane_keys": 155,
-      "authored_declarations": 8,
-      "accepted_authored_declarations": 8
-    },
-    "M03-W1": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m03/w1",
-      "head": "399b8d61a6ad7d9edf9be84cb1d58c8c1b71d3f5",
-      "assigned_keys": 212,
-      "state": "STOPPED_AFTER_FINAL_HANDOVER",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m03_w1_assistant_pdf_report_content_test.dart",
-        "test/runtime_audit_t01c_m03_w1_database_row_boundary_behavior_test.dart",
-        "test/runtime_audit_t01c_m03_w1_local_auto_backup_behavior_test.dart"
-      ],
-      "shared_support_paths": [],
-      "claimed": 5,
-      "out_of_assignment": [
-        "AUX-051.normal"
-      ],
-      "repeated_keys": [],
-      "candidate_review": {
-        "PARTIAL": 1,
-        "REJECTED": 1,
-        "ACCEPTED_NOT_RUN": 3
-      },
-      "closed_in_ledger": 3,
-      "open_lane_keys": 155,
-      "authored_declarations": 13,
-      "accepted_authored_declarations": 12
-    },
-    "M03-W2": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m03/w2",
-      "head": "804aa232fe46e14043c2e6f044dd986147fe75e7",
-      "assigned_keys": 212,
-      "state": "PUBLISHED_NOT_RUN",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m03_w2_host_snapshot_rebuild_test.dart",
-        "test/runtime_audit_t01c_m03_w2_local_backup_settings_test.dart",
-        "test/runtime_audit_t01c_m03_w2_local_backup_settings_widget_test.dart",
-        "test/runtime_audit_t01c_m03_w2_maintenance_report_test.dart"
-      ],
-      "shared_support_paths": [
-        "test/runtime_audit_t01c_m03_fixture.dart"
-      ],
-      "claimed": 17,
-      "out_of_assignment": [],
-      "repeated_keys": [],
-      "candidate_review": {
-        "ACCEPTED_NOT_RUN": 16,
-        "PARTIAL": 1
-      },
-      "closed_in_ledger": 16,
-      "open_lane_keys": 178,
-      "authored_declarations": 12,
-      "accepted_authored_declarations": 11
-    },
-    "M03-W3": {
-      "model": "gpt-6-luna",
-      "reasoning": "high",
-      "branch": "audit/t01c/next/m03/w3",
-      "head": "c78a70aab40f483d12ca35efeb64a04827e100c2",
-      "assigned_keys": 212,
-      "state": "PUBLISHED_NOT_RUN",
-      "authored_paths": [
-        "test/runtime_audit_t01c_m03_w3_assistant_history_atomicity_test.dart",
-        "test/runtime_audit_t01c_m03_w3_assistant_key_test.dart",
-        "test/runtime_audit_t01c_m03_w3_audit_integrity_restart_test.dart",
-        "test/runtime_audit_t01c_m03_w3_checkpoint_boundary_test.dart",
-        "test/runtime_audit_t01c_m03_w3_checkpoint_permissions_test.dart",
-        "test/runtime_audit_t01c_m03_w3_checkpoint_restart_test.dart",
-        "test/runtime_audit_t01c_m03_w3_clear_logs_empty_boundary_test.dart",
-        "test/runtime_audit_t01c_m03_w3_clear_logs_failure_atomicity_test.dart",
-        "test/runtime_audit_t01c_m03_w3_clear_logs_permissions_test.dart",
-        "test/runtime_audit_t01c_m03_w3_clear_logs_restart_test.dart",
-        "test/runtime_audit_t01c_m03_w3_connection_indicator_test.dart",
-        "test/runtime_audit_t01c_m03_w3_diagnostics_export_boundary_test.dart",
-        "test/runtime_audit_t01c_m03_w3_diagnostics_export_test.dart",
-        "test/runtime_audit_t01c_m03_w3_health_check_test.dart",
-        "test/runtime_audit_t01c_m03_w3_integrity_test.dart",
-        "test/runtime_audit_t01c_m03_w3_local_backup_boundary_test.dart",
-        "test/runtime_audit_t01c_m03_w3_local_backup_consumer_test.dart",
-        "test/runtime_audit_t01c_m03_w3_local_backup_restart_test.dart",
-        "test/runtime_audit_t01c_m03_w3_local_backup_test.dart",
-        "test/runtime_audit_t01c_m03_w3_phase10_health_test.dart"
-      ],
-      "shared_support_paths": [],
-      "claimed": 25,
-      "out_of_assignment": [],
-      "repeated_keys": [],
-      "candidate_review": {
-        "ACCEPTED_NOT_RUN": 25
-      },
-      "closed_in_ledger": 25,
-      "open_lane_keys": 173,
-      "authored_declarations": 22,
-      "accepted_authored_declarations": 20
-    }
-  },
-  "execution_environment_concurrency": {
-    "requested_worker_concurrency": 3,
-    "available_worker_slots_alongside_architect": 3,
-    "published_worker_lanes": 9,
-    "alternate_model_used": false,
-    "active_workers_now": 3,
-    "separate_manager_agents": 0
-  },
   "blocked_reason_counts": {
     "W14-PROFILE-REPLAY-CONTRACT": 10,
     "SECURITY_USER_REPLAY_CONTRACT_UNRESOLVED": 1,
@@ -597,33 +61,157 @@
     "MANUFACTURING_REQUEST_IDENTITY": 2,
     "IMPLEMENTATION_CACHES_AND_OUTBOX_BEFORE_WRITE": 1,
     "IMPLEMENTATION_AGING_CUTOFF_OMITS_REVERSED_ORIGINAL": 2,
-    "M03-RESTORE-SELECTION": 3,
+    "M03-RESTORE-SELECTION": 2,
     "M03-MERGE-ENTRY": 2,
-    "IMPLEMENTATION_BACKUP_SETTINGS_SPLIT_WRITES": 1,
     "M03-TRACE-PERSISTENCE": 3,
-    "M03-SYNC-ATOMICITY": 3,
+    "AUTOMATIC_BACKUP_DUE_GATE_HAS_NO_TEST_CLOCK_SEAM": 1,
+    "M03-SYNC-ATOMICITY": 2,
     "W12-RECLASSIFICATION-SYNC": 1,
     "W12-BACKFILL-COMPENSATION": 1
   },
-  "continuation_02_newly_accepted": 20,
-  "active_workers_now": 3,
-  "continuation_03_newly_accepted": 29,
-  "continuation_04_newly_accepted": 24,
-  "continuation_05_newly_accepted": 7,
-  "continuation_06_newly_accepted": 12,
-  "continuation_07_newly_accepted": 15,
-  "continuation_08_newly_accepted": 17,
-  "continuation_09_newly_accepted": 26,
-  "continuation_10_newly_accepted": 21,
-  "continuation_11_newly_accepted": 17,
-  "continuation_12_newly_accepted": 23,
-  "workers_active_at_final_checkpoint": 3,
-  "final_checkpoint": "continuation checkpoint pending publication",
-  "round_status": "T01c continuation in progress; no runtime execution authorized.",
-  "continuation_13_newly_accepted": 11,
-  "round_started_at_utc": "2026-12-24 09:17:33 UTC",
-  "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
-  "round_start_accepted": 1906,
-  "round_current_net_accepted": 11,
-  "round_elapsed_minutes": 33
+  "managers": {
+    "m01": {
+      "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
+      "total": 899,
+      "ACCEPTED_NOT_RUN": 791,
+      "PARTIAL": 42,
+      "MISSING": 51,
+      "BLOCKED": 15,
+      "open": 108,
+      "state": "PAUSED_OWNER_REPORTED",
+      "actual_model_settings": "UNVERIFIED"
+    },
+    "m02": {
+      "source_snapshot": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
+      "total": 644,
+      "ACCEPTED_NOT_RUN": 512,
+      "PARTIAL": 88,
+      "MISSING": 26,
+      "BLOCKED": 18,
+      "open": 132,
+      "state": "PAUSED_OWNER_REPORTED",
+      "actual_model_settings": "UNVERIFIED"
+    },
+    "m03": {
+      "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
+      "total": 636,
+      "ACCEPTED_NOT_RUN": 452,
+      "PARTIAL": 129,
+      "MISSING": 45,
+      "BLOCKED": 10,
+      "open": 184,
+      "state": "PAUSED_OWNER_REPORTED",
+      "actual_model_settings": "UNVERIFIED"
+    }
+  },
+  "workers_active_at_final_checkpoint": 0,
+  "active_workers_now": 0,
+  "activity_verification": "Owner reports all three architects stopped. M01 and earlier M02/M03 handoffs state workers stopped, but M03 continued; no independent live process or final-stop verification.",
+  "round_status": "PAUSED / OPEN; documentation-only reconciliation; no execution authorized",
+  "final_checkpoint": "Central reconciliation of three pinned manager ledgers; no phase closure.",
+  "reconciliation": {
+    "source_snapshots": {
+      "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
+      "m01": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
+      "m02": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
+      "m03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
+    },
+    "groups": {
+      "M02": {
+        "total": 644,
+        "ACCEPTED_NOT_RUN": 512,
+        "PARTIAL": 88,
+        "MISSING": 26,
+        "BLOCKED": 18,
+        "open": 132
+      },
+      "CENTRAL_UNASSIGNED": {
+        "total": 1249,
+        "ACCEPTED_NOT_RUN": 1249,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BLOCKED": 0,
+        "open": 0
+      },
+      "M01": {
+        "total": 899,
+        "ACCEPTED_NOT_RUN": 791,
+        "PARTIAL": 42,
+        "MISSING": 51,
+        "BLOCKED": 15,
+        "open": 108
+      },
+      "M03": {
+        "total": 636,
+        "ACCEPTED_NOT_RUN": 452,
+        "PARTIAL": 129,
+        "MISSING": 45,
+        "BLOCKED": 10,
+        "open": 184
+      }
+    },
+    "net_additional_accepted_vs_central": 928,
+    "m02_reference_repairs": [
+      {
+        "requirement_id": "PRD-023.restart",
+        "previous_revision": "248811014fb5a2ea8c2d7d02e3feae3be0295d70",
+        "corrected_revision": "4cec6035c0abbbf4ab051336309a711c424b2c1d",
+        "path": "test/runtime_audit_t01c_m02_w2_quick_grid_restart_test.dart",
+        "selector": "AUD-T01C-M02-W2-PRD-023-R-01 product quick-grid slot survives SQLite and AppStore reopen",
+        "source_sha256": "04744e988d12142fed454ed6a4e3d955494b7951978fce5a081b66e074e8837a",
+        "verification": "Full UTF-8 source SHA-256 and selector matched exactly; static acceptance unchanged."
+      },
+      {
+        "requirement_id": "INV-003.normal",
+        "previous_revision": "880b663b8510fb31f3a869d67ead44fb44786133",
+        "corrected_revision": "082a41fd48e8ee83d85051bbe3a3e0b623811aa3",
+        "path": "test/runtime_audit_t01c_m02_w3_costing_method_normal_test.dart",
+        "selector": "AUD-T01C-M02-W3-INV-003-N-01 costing method transition stores the active method and FIFO opening layer",
+        "source_sha256": "effb6081475986a37cac6a5791acb1e95493ffc6466b1d3bce4d8d07350825b0",
+        "verification": "Full UTF-8 source SHA-256 and selector matched exactly; static acceptance unchanged."
+      },
+      {
+        "requirement_id": "INV-010.physical_reads_writes",
+        "previous_revision": "78e2db27614a76fe941226510c011d420e90993c",
+        "corrected_revision": "4cec6035c0abbbf4ab051336309a711c424b2c1d",
+        "path": "test/runtime_audit_w11_stock_expiry_test.dart",
+        "selector": "AUD-T01C-M02-W2-INV-010-PH-01 reversal reads and writes exact batch rows",
+        "source_sha256": "4524c8622acd4329cb5eafea1cd31c43e1ec2d595d3d376ee5aeccccc756bc8b",
+        "verification": "Full UTF-8 source SHA-256 and selector matched exactly; static acceptance unchanged."
+      },
+      {
+        "requirement_id": "MFG-012.normal",
+        "previous_revision": "e0e3803549cf51f38acb1570b48c1ee650f88f10",
+        "corrected_revision": "5474dab379d7fa724ba88f104373562ec84f4aec",
+        "path": "test/runtime_audit_t01c_m02_w1_manufacturing_selected_print_normal_test.dart",
+        "selector": "AUD-T01C-M02-W1-MFG-012-N-01 selected manufacturing order reaches successful PDF callback",
+        "source_sha256": "84bd6f537bae7894e351865192a15ae864ecc08c472360e2dc189bd49b15cb96",
+        "verification": "Full UTF-8 source SHA-256 and selector matched exactly; static acceptance unchanged."
+      },
+      {
+        "requirement_id": "MFG-012.physical_reads_writes",
+        "previous_revision": "76d3593e92ccefa0dc5423e5b95a593bc2061da7",
+        "corrected_revision": "5474dab379d7fa724ba88f104373562ec84f4aec",
+        "path": "test/runtime_audit_t01c_m02_w1_manufacturing_selected_pdf_physical_test.dart",
+        "selector": "AUD-T01C-M02-W1-MFG-012-PH-01 selected order output reads persisted order and BOM without writes",
+        "source_sha256": "c76bfe9946500958ac441a67d08bf82f42dabfd6ef6b7888d5ec46b00ef1ae65",
+        "verification": "Full UTF-8 source SHA-256 and selector matched exactly; static acceptance unchanged."
+      }
+    ],
+    "triage_counts": {
+      "FUNCTIONAL_DECISION": 32,
+      "UNRESOLVED": 286,
+      "IMPLEMENTATION_DEFECT": 69,
+      "TEST_ONLY": 26,
+      "ENVIRONMENT": 11
+    },
+    "triage_is_provisional": true,
+    "prior_summary_preserved_at": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
+    "manager_summaries_preserved_at": {
+      "M01": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
+      "M02": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
+      "M03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
+    },
+    "distinct_witness_definition": "Unique revision + path + selector; not test execution count."
+  }
 }
