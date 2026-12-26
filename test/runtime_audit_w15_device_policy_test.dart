@@ -8,6 +8,7 @@ import 'package:drift/drift.dart' hide isNotNull;
 import 'package:ventio/core/shortcuts/app_shortcuts.dart';
 import 'package:ventio/core/services/barcode_feedback_service.dart';
 import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/print_service.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -819,6 +820,76 @@ void main() {
           jsonDecode(durablePolicyRow.read<String>('value'))
               as Map<String, dynamic>;
       expect(durablePolicy['allowNegativeCashBalance'], isTrue);
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-M02-W2-SET-015-R-01 cash policy survives SQLite and AppStore reopen',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1100);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(
+          body: SettingsPage(
+            store: store,
+            themeMode: ThemeMode.light,
+            onLocaleChanged: (_) {},
+            onThemeModeChanged: (_) {},
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      final negativeCashSwitch = find.widgetWithText(
+        SwitchListTile,
+        tr.text('allow_negative_cash_balance'),
+      );
+      await tester.scrollUntilVisible(
+        negativeCashSwitch,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(store.runtime.profile.allowNegativeCashBalance, isFalse);
+      await tester.tap(negativeCashSwitch);
+      await tester.pumpAndSettle();
+      expect(store.runtime.profile.allowNegativeCashBalance, isTrue);
+      expect(AccountingService.allowNegativeCashBalance, isTrue);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await store.runtime.prepareForShutdown();
+      store.dispose();
+      await SqliteMigrationManager.shutdown();
+      final reopenStatus =
+          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+      expect(reopenStatus.sqliteFoundationReady, isTrue);
+      await LocalDatabaseService.useSqliteDatabaseForTesting(
+        SqliteMigrationManager.database!,
+      );
+      await LocalDatabaseService.initialize();
+
+      final restarted = AppStore();
+      await restarted.runtime.initialize();
+      expect(restarted.runtime.profile.allowNegativeCashBalance, isTrue);
+      expect(AccountingService.allowNegativeCashBalance, isTrue);
+      final durableRow = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final durableProfile =
+          jsonDecode(durableRow.read<String>('value')) as Map<String, dynamic>;
+      expect(durableProfile['allowNegativeCashBalance'], isTrue);
+      await restarted.runtime.prepareForShutdown();
+      restarted.dispose();
     },
   );
 }
