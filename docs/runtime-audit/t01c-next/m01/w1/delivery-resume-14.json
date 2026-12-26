@@ -1,41 +1,29 @@
 {
   "schema_version": 1,
   "worker": "M01-W1",
-  "base_commit": "b5eacd9a",
-  "scope": "PUR-012 purchase return cash refund retry, concurrency, and reversal",
+  "base_commit": "173a743da40c54ab28e5b4a0aa1dfd0f58661e4e",
+  "scope": "SAL-017.restart exact removed-line state through persisted held cart and SQLite reopen",
   "bundle_summary": {
-    "keys": 3,
+    "keys": 1,
     "review_candidates": 1,
-    "open_no_exact_witness": 2,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
   "requirements": [
     {
-      "requirement_id": "PUR-012.retry_idempotency",
-      "axis": "retry_idempotency",
+      "requirement_id": "SAL-017.restart",
+      "axis": "restart",
       "current_status": "PARTIAL",
-      "witness": "test/runtime_audit_purchase_return_refund_race_test.dart: purchase-return refund replay returns its original amount after entitlement is used",
-      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
-      "blocker": "The same-key successful replay is asserted to return its original amount and preserve one durable refund and journal. Static inspection shows the public AppStore wrapper checks refundable entitlement first and returns 0 when the first refund has consumed it, before PaymentVoucherService can load the existing idempotency-key row. Application repair is needed; no acceptance is claimed. Added exact persisted idempotency key and journal debit/credit checks.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "PUR-012.concurrency",
-      "axis": "concurrency",
-      "current_status": "PARTIAL",
-      "witness": "test/runtime_audit_purchase_return_refund_race_test.dart: concurrent purchase-return refunds cannot spend the same entitlement twice",
-      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
-      "blocker": "The owning workflow overlaps two distinct refund intents and checks the durable cash ledger and posted journal cardinality and amounts. Both calls calculate refundable entitlement before entering the service transaction, and the transaction has no in-transaction entitlement recheck. Static inspection cannot establish serialized entitlement consumption; the candidate remains open pending application repair/review and execution.",
-      "execution": "NOT_RUN"
-    },
-    {
-      "requirement_id": "PUR-012.reversal",
-      "axis": "reversal",
-      "current_status": "PARTIAL",
-      "witness": "test/runtime_audit_cash_reversal_reconciliation_test.dart: generic supplier return refund reversal refuses or restores every balance",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_held_restart_test.dart",
+        "selector": "removed cart line stays absent when remaining held cart is restored after SQLite reopen",
+        "line": 28
+      },
+      "verification_logic": "Adds two distinct products to the sales cart, removes the first line, explicitly saves the remaining cart through the held-cart workflow, closes and reopens the existing SQLite store with a fresh AppStore and SalesPage, then restores the held cart. The UI must show one cart line, only the kept product in the cart, and the removed product only in the product catalog. This checks the removed line's absence through a durable snapshot and reopen rather than inferring it from a new empty transient cart.",
       "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "The candidate now requires the owning CashReversalService workflow to append one opposite cash ledger row linked by reversal_of_id, reverse the original journal while posting balanced compensating lines, preserve the original row and allocations, restore refund entitlement, and make a repeated reversal a no-op. Execution remains NOT_RUN.",
+      "blocker": "Candidate is authored but NOT_RUN. Static flow: removal mutates the cart before hold serialization; held carts save/load through LocalDatabaseService; the exact post-reopen restored cart state is asserted.",
       "execution": "NOT_RUN"
     }
   ]
