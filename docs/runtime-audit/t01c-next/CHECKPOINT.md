@@ -386,3 +386,5 @@ Accepted `AUX-002.concurrency`: the Windows-gated Settings witness holds the fir
 ## Active checkpoint 56 — M03 backup-import Direct publication
 
 Accepted `AUX-070.sync`: the Settings backup-import action on a Direct Host emits the host_publish relay with matching store/branch identity and current sequence; the imported product is visible and the Host queue is drained. Global balance is 2,339 accepted, 737 PARTIAL, 309 MISSING, 43 BLOCKED (1,089 open). M03: 599 accepted, 96 PARTIAL, 62 MISSING, 6 BLOCKED (164 open). All execution remains `NOT_RUN`.
+
+W1 now owns `AUX-075.sync`, reassigned from W3 for the actual Settings advanced-sync monitor repair-host-links request and refreshed device-list boundary. Status remains MISSING pending a reviewed witness.

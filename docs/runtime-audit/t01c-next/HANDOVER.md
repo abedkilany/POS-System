@@ -381,3 +381,6 @@ Accepted `AUX-002.concurrency`: a held Windows updater request remains the only 
 ## Continuation 47 — backup-import Direct sync
 
 Accepted `AUX-070.sync`: the real Settings import action on a Direct Host publishes the imported state through `host_publish` and leaves the Host pending queue drained. Global ledger: 2,339 accepted, 737 PARTIAL, 309 MISSING, 43 BLOCKED (1,089 open). M03: 599 accepted, 96 PARTIAL, 62 MISSING, 6 BLOCKED (164 open). W1 head: `1cc61d3479ced676b904650d9524d1c96e3c3b56`. All execution remains `NOT_RUN`.
+
+
+W1 now owns `AUX-075.sync`, reassigned from W3 to cover the Settings advanced-sync monitor repair-host-links request and subsequent refreshed device list. It remains MISSING until an unrun witness is reviewed.

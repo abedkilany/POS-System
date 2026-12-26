@@ -458,3 +458,6 @@ Accepted `AUX-002.concurrency` for the Windows updater single-process UI in-flig
 ## Continuation 47 update
 
 Accepted `AUX-070.sync` after static review of the Settings import-to-Direct Host publication path. The witness observes the `host_publish` relay and confirms the imported product and drained Host queue. M03 now has 599 accepted, 96 PARTIAL, 62 MISSING, and 6 BLOCKED (164 open). W1 head: `1cc61d3479ced676b904650d9524d1c96e3c3b56`. Execution remains `NOT_RUN`.
+
+
+`AUX-075.sync` was reassigned from W3 to W1 for the Settings advanced-sync monitoring repair-host-links request and refreshed device-list boundary. It remains MISSING pending review.
