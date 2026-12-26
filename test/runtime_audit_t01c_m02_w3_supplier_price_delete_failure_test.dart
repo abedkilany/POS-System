@@ -55,6 +55,24 @@ void main() {
       );
 
       final db = SqliteMigrationManager.database!;
+      Future<int> durableCount(String table) async {
+        final row = await db.customSelect(
+          'SELECT COUNT(*) AS n FROM $table '
+          "WHERE entity_type = 'supplier_product_price' "
+          'AND entity_id = ? AND operation = \'delete\'',
+          variables: const <Variable<Object>>[Variable<String>(priceId)],
+        ).getSingle();
+        return row.read<int>('n');
+      }
+
+      final pendingBefore = await durableCount('pending_sync_changes');
+      final eventsBefore = await durableCount('sync_events');
+      final changesBefore = store.sync.changes.where(
+        (change) =>
+            change.entityType == 'supplier_product_price' &&
+            change.entityId == priceId &&
+            change.operation == 'delete',
+      ).length;
       await db.customStatement('''
         CREATE TEMP TRIGGER w3_abort_supplier_price_delete
         BEFORE UPDATE ON supplier_product_prices
@@ -95,6 +113,17 @@ void main() {
       expect(
         store.commerce.supplierProductPricesForProduct(productId),
         isEmpty,
+      );
+      expect(await durableCount('pending_sync_changes'), pendingBefore + 1);
+      expect(await durableCount('sync_events'), eventsBefore + 1);
+      expect(
+        store.sync.changes.where(
+          (change) =>
+              change.entityType == 'supplier_product_price' &&
+              change.entityId == priceId &&
+              change.operation == 'delete',
+        ),
+        hasLength(changesBefore + 1),
       );
     },
   );
