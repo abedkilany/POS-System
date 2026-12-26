@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "f5a8e89e7a4f8f31a6e13e2de55461fcfc177335",
+  "scope": "Credit note printer failure is visible and persisted note remains intact",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-020.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL020-NORMAL owner credit note print dispatches PDF",
+        "line": 257
+      },
+      "source_reference": "lib/features/sales/sales_page_credit_notes_returns.dart:79-90; lib/features/sales/sales_page_sale_return_save.dart:327-343",
+      "verification_logic": "After successfully dispatching a credit note PDF from the owner route, the same print action is repeated with a deterministic printer failure. The UI exposes the printer error and an independent SQLite setting read confirms the persisted credit note ID remains in the saved credit-note collection.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; printer failure behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

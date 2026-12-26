@@ -352,6 +352,19 @@ void main() {
       expect(capture.name, creditNote.creditNoteNo);
       expect(capture.document, isNotNull);
       expect(String.fromCharCodes(capture.document!), startsWith('%PDF-'));
+      capture.fail = true;
+      await tester.tap(printButton);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('printer disconnected'), findsOneWidget);
+      final persistedNotes = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT value FROM settings WHERE key = 'credit_notes_v1'
+        UNION ALL
+        SELECT value FROM local_key_values WHERE key = 'credit_notes_v1'
+        LIMIT 1
+        ''',
+      ).getSingle();
+      expect(persistedNotes.read<String>('value'), contains(creditNote.id));
 
     },
   );
