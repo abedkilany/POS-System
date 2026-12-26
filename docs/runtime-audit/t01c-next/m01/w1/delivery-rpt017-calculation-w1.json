@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "2345c92fa6ff7e24c0541d0184489e8f6069a460",
+  "source_ledger_head": "9958182726af6b3e1fdba2b03597b5cf6f331b16",
+  "scope": "RPT-017.calculation visible operational totals from exact seeded SQLite rows",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-017.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_calculation_ui_test.dart",
+        "selector": "RPT-017.calculation displays totals derived from the exact seeded rows",
+        "line": 20
+      },
+      "verification_logic": "Seeds one purchase, one sale, a cash settlement and one posted expense through the store. Reads the exact persisted document line amounts, discount and posted expense amount back from SQLite, independently derives sales/purchase/expense expectations, and checks the visible ReportsPage cards. It also derives cash in/out from matching cash-ledger rows and checks the visible cash card. No PDF is generated or inspected.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static witness candidate only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
