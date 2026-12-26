@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/accounting_service.dart';
@@ -78,5 +80,29 @@ void main() {
       persistedCursor.read<String>('value'),
       initialCursor.read<String>('value'),
     );
+
+    await db.customStatement(
+      'DROP TRIGGER m01_w3_reject_accounting_sync_event',
+    );
+    await store.sync.recordPhase8AccountingMutationForSync();
+    final recoveredEventRows = await db.customSelect(
+      "SELECT id, payload_json FROM sync_events "
+      "WHERE entity_type = 'cash_accounting_delta'",
+    ).get();
+    expect(recoveredEventRows, hasLength(initialDeltaCount.read<int>('count') + 1));
+    final locationId = persistedLocation.read<String>('id');
+    final recoveredEvent = recoveredEventRows.singleWhere((row) {
+      final payload = jsonDecode(row.read<String>('payload_json')) as Map;
+      final locations =
+          ((payload['collections'] as Map)['cashLocations'] as List)
+              .whereType<Map>();
+      return locations.any((item) => item['id'].toString() == locationId);
+    });
+    expect(recoveredEvent.read<String>('id'), isNotEmpty);
+    final recoveredCursor = await db.customSelect(
+      "SELECT value FROM settings "
+      "WHERE key = 'phase8_accounting_sync_cursor_v1'",
+    ).getSingle();
+    expect(recoveredCursor.read<String>('value'), isNot(initialCursor.read<String>('value')));
   });
 }

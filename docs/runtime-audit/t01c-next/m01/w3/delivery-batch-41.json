@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "b36911c3a0214c64ecc42e49ac15b4aa3293893e",
+  "scope": "AUX-060 failed sync event insert leaves the cursor unchanged and a later retry recovers the durable mutation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-060.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W3-AUX060-FAILURE-ATOMICITY",
+        "line": 16
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_accounting_mutation_failure_atomicity_test.dart#L16",
+      "verification_logic": "Inject an abort on cash_accounting_delta event insertion after a cash-location mutation. Assert the failure reaches the listener future, the location remains durable, no delta event is inserted, and the persisted cursor is unchanged. Remove the trigger and retry capture; assert exactly one durable delta event contains the location ID and the cursor advances only after event persistence.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
