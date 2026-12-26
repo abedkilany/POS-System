@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "20368a79789fca190de385cd8a531b5f8a2f0c58",
+  "scope": "Repeated quotation-line calculation with visible and durable totals",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "QUO-005.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_quotation_saved_total_test.dart",
+        "selector": "AUD-T01C-M01-W2-QUO005-CALC repeated quotation quantity persists the fixture-derived total",
+        "line": 14
+      },
+      "source_reference": "lib/features/sales/quotations_page.dart:398-435; lib/core/storage/sqlite/ventio_drift_database_methods_02.dart:236-255",
+      "verification_logic": "The owner route adds one fixture product three times at 17.50 USD each. It asserts one visible line at quantity three and a 52.50 USD total, saves, then reconciles the quotation model and independently persisted SQLite quantity/unit price to the fixture-derived 52.50 total.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; calculation and persisted row assertions remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
