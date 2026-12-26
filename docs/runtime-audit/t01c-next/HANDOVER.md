@@ -371,3 +371,13 @@ W1 additionally owns `AUX-011.permissions` and `AUX-070.sync`, reassigned from W
 ## Continuation 45 — failed rebuild marker boundary
 
 `SYS-006.reversal` moved from MISSING to PARTIAL. A SQLite abort at the applied-generation marker occurs after Host snapshot data was applied and the Client-only row removed; the prior Client identity/cursor remain and no ACK is sent. No compensating rollback is established. Global balance is 2,337 accepted, 737 PARTIAL, 311 MISSING, and 43 BLOCKED (1,091 open); M03 is 597 accepted, 96 PARTIAL, 64 MISSING, and 6 BLOCKED (166 open). All execution remains `NOT_RUN`.
+
+
+## Continuation 46 — updater in-flight guard
+
+Accepted `AUX-002.concurrency`: a held Windows updater request remains the only GET after the same UI callback is invoked twice, and its completion leaves one artifact. The ledger now has 2,338 accepted, 737 PARTIAL, 310 MISSING, and 43 BLOCKED (1,090 open); M03 has 598 accepted, 96 PARTIAL, 63 MISSING, and 6 BLOCKED (165 open). Execution remains `NOT_RUN`; requested model/effort is `gpt-6-luna / high`, runtime unverified.
+
+
+## Continuation 47 — backup-import Direct sync
+
+Accepted `AUX-070.sync`: the real Settings import action on a Direct Host publishes the imported state through `host_publish` and leaves the Host pending queue drained. Global ledger: 2,339 accepted, 737 PARTIAL, 309 MISSING, 43 BLOCKED (1,089 open). M03: 599 accepted, 96 PARTIAL, 62 MISSING, 6 BLOCKED (164 open). W1 head: `1cc61d3479ced676b904650d9524d1c96e3c3b56`. All execution remains `NOT_RUN`.

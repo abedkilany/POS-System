@@ -448,3 +448,13 @@ W1 additionally owns `AUX-011.permissions` (reassigned from W3) and `AUX-070.syn
 ## Continuation 45 update
 
 `SYS-006.reversal` moved to PARTIAL: a post-import applied-generation marker failure leaves snapshot data applied without reversal and with no ACK. The witness documents, but does not repair, the split. M03 now has 597 accepted, 96 PARTIAL, 64 MISSING, and 6 BLOCKED (166 open). W2 head: `749bc81f7fb0d3ff8eaf038780b8ed7c00cffa02`. All execution remains `NOT_RUN`.
+
+
+## Continuation 46 update
+
+Accepted `AUX-002.concurrency` for the Windows updater single-process UI in-flight guard. The candidate holds the first response, invokes the same callback twice, and verifies one request and one completed artifact. M03 now has 598 accepted, 96 PARTIAL, 63 MISSING, and 6 BLOCKED (165 open). Latest W1/W2 heads: `1cc61d3479ced676b904650d9524d1c96e3c3b56` / `db25fffe05862186d4ea6b094fba4264bbd13832`. Runtime configuration remains unverified; execution remains `NOT_RUN`.
+
+
+## Continuation 47 update
+
+Accepted `AUX-070.sync` after static review of the Settings import-to-Direct Host publication path. The witness observes the `host_publish` relay and confirms the imported product and drained Host queue. M03 now has 599 accepted, 96 PARTIAL, 62 MISSING, and 6 BLOCKED (164 open). W1 head: `1cc61d3479ced676b904650d9524d1c96e3c3b56`. Execution remains `NOT_RUN`.

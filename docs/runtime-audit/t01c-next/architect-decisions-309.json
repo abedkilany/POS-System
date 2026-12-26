@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-070.sync",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "1cc61d3479ced676b904650d9524d1c96e3c3b56",
+      "witness_revision": "1cc61d3479ced676b904650d9524d1c96e3c3b56",
+      "test_path": "test/runtime_audit_t01c_m03_w1_backup_import_direct_sync_test.dart",
+      "line": 49,
+      "selector": "Host backup import publishes pending authority through Direct relay",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "BACKUP_IMPORT_HOST_PUBLICATION_REACHES_DIRECT_RELAY_AND_DRAINS_QUEUE",
+      "reason": "The unrun Settings backup-import witness configures a Host in Direct mode, imports a selected product change, and observes the actual WebSocket host_publish relay with matching store/branch identity, latest sequence, changed state, and positive pending count. It then confirms the imported product value and Host target queue drained. This covers the backup-import Host publication/ACK sync boundary. Execution remains NOT_RUN.",
+      "source_sha256": "04f0c35c951c5f730aee581e5cb5c08498fa47e9c16484ff1abce827af9324e2"
+    }
+  ]
+}

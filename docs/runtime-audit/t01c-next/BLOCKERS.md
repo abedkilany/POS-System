@@ -176,3 +176,7 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - `SYS-006.reversal` is PARTIAL after a failure injected at the applied-generation marker, following Host snapshot application. The witness observes imported state without marker/ACK or compensating rollback; reversal remains open.
+
+
+- `AUX-011.permissions` remains MISSING: the automatic LAN and Direct controllers gate on role/setup/transport settings but do not inspect session permission capabilities. The source and requirements do not define whether background sync should be allowed or denied for a restricted user, so no owner policy can be inferred from a controller witness.
+- `SYS-028.retry_idempotency` remains MISSING: manual `Backup now` creates timestamped encrypted exports without a stable operation ID or replay key. A same-second filename collision is not an established retry contract.

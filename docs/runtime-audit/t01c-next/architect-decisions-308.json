@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-002.concurrency",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "db25fffe05862186d4ea6b094fba4264bbd13832",
+      "witness_revision": "db25fffe05862186d4ea6b094fba4264bbd13832",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_concurrency_test.dart",
+      "line": 17,
+      "selector": "M03 updater admits one in-flight download for the selected release",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "UPDATER_UI_GUARD_REJECTS_DUPLICATE_INFLIGHT_DOWNLOAD",
+      "reason": "The unrun Windows-gated Settings witness invokes the same selected-release download callback twice while the first loopback response is held. It observes one GET, the downloading/cancel UI state, and one completed artifact path after releasing the response. This covers the single-process UI in-flight guard for the selected update. Execution remains NOT_RUN.",
+      "source_sha256": "36d4158108a093c246a0ca5725df05524443f9b58b6dbe6d0fa29303cb90e08e"
+    }
+  ]
+}
