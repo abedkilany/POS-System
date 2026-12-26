@@ -18,7 +18,11 @@ void main() {
     );
     addTearDown(() => directory.delete(recursive: true));
     final databaseFile = File('${directory.path}/store.sqlite');
-    var fixture = await M03Fixture.open(file: databaseFile);
+    final secureValues = <String, String>{};
+    var fixture = await M03Fixture.open(
+      file: databaseFile,
+      secureStorageValues: secureValues,
+    );
     addTearDown(fixture.close);
     final settings = GoogleDriveBackupSettings(
       enabled: true,
@@ -81,7 +85,10 @@ void main() {
     expect(successBefore, isNotNull);
 
     await fixture.close();
-    fixture = await M03Fixture.open(file: databaseFile);
+    fixture = await M03Fixture.open(
+      file: databaseFile,
+      secureStorageValues: secureValues,
+    );
     addTearDown(fixture.close);
     final reopenedSettings = await GoogleDriveBackupService.loadSettings();
 
