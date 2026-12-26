@@ -85,3 +85,7 @@ audit/t01c/next/m01/architect-resume,f769eba79c7844d0eff706daed1b913fcbf685c9,cu
 audit/t01c/next/m01/w1-run-2026-12-25,415810d18084174aedda4c57a98cb6e58fa21a06,current-next,M01-W1 worker,AUX-083 empty summary boundary accepted in batch 33; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831,current-next,M01-W2 worker,AUX-083 normal/physical accepted in batch 32; next review active; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,42ead6c6d8129420f1a548541fd0d0302092e6a8,current-next,M01-W3 worker,PUR-020 sync proof pending; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,99a22341c4bf074d7ed00bf9f0a4cf2ab14a5e4b,current-next,M01 architect,pre-batch-34 verified head; batch 33 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,415810d18084174aedda4c57a98cb6e58fa21a06,current-next,M01-W1 worker,RPT-011 cross-module next; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,94032b2ac190c29f1a848fdbebb18490ea195028,current-next,M01-W2 worker,ACC-019 cross module duplicate rejected; ACC-021 cross module next; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,3b5c84f3aa3a234e7767052bf1885dbcc13aefd7,current-next,M01-W3 worker,PUR-020 sync accepted in batch 34; execution NOT_RUN

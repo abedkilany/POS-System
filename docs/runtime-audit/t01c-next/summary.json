@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 406,
-    "ACCEPTED_NOT_RUN": 2468,
+    "PARTIAL": 405,
+    "ACCEPTED_NOT_RUN": 2469,
     "BLOCKED": 45,
     "MISSING": 509
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 71.9953,
-  "newly_accepted": 1156,
+  "accepted_percent_after": 72.0245,
+  "newly_accepted": 1157,
   "reopened_or_unanchored": 11,
-  "net_change": 1145,
-  "open_mandatory": 960,
-  "open_historical_planning": 236,
+  "net_change": 1146,
+  "open_mandatory": 959,
+  "open_historical_planning": 235,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 762,
+    "M01": 763,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 133,
+    "M01": 132,
     "M02": 363,
     "M03": 464
   },
@@ -656,8 +656,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 continuation batch 33 — AUX-083.invalid_boundary accepted statically; T01c remains open.",
-  "round_status": "M01 continuation continues; batch 33 accepted the empty report summary boundary; execution remains NOT_RUN.",
+  "final_checkpoint": "M01 continuation batch 34 — PUR-020.sync accepted statically; T01c remains open.",
+  "round_status": "M01 continuation continues; batch 34 accepted the received-purchase pending sync outbox witness; execution remains NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,31 +665,31 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 13:33 UTC",
+    "timestamp_utc": "2026-12-26 13:42 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "f769eba79c7844d0eff706daed1b913fcbf685c9",
+    "architect_head_before_batch": "99a22341c4bf074d7ed00bf9f0a4cf2ab14a5e4b",
     "worker_heads": {
       "M01-W1": "415810d18084174aedda4c57a98cb6e58fa21a06",
-      "M01-W2": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
-      "M01-W3": "42ead6c6d8129420f1a548541fd0d0302092e6a8"
+      "M01-W2": "94032b2ac190c29f1a848fdbebb18490ea195028",
+      "M01-W3": "3b5c84f3aa3a234e7767052bf1885dbcc13aefd7"
     },
-    "worker_state": "Three workers active on disjoint M01 work: W1 empty report boundary accepted; W2 AUX-083 normal/physical accepted; W3 PUR-020.sync pending exact pending/outbox proof.",
+    "worker_state": "Three workers active on disjoint M01 keys: W1 RPT-011.cross_module, W2 ACC-021.cross_module, W3 next independent W3 key after PUR-020.sync acceptance.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 766,
-      "PARTIAL": 66,
+      "ACCEPTED_NOT_RUN": 767,
+      "PARTIAL": 65,
       "MISSING": 52,
       "BLOCKED": 15,
-      "open": 133,
+      "open": 132,
       "lane_open": {
         "M01-W1": 23,
         "M01-W2": 40,
-        "M01-W3": 69,
+        "M01-W3": 68,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "365 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid_boundary)",
+    "accepted_decisions": "366 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
@@ -706,5 +706,6 @@
   "continuation_19_newly_accepted": 2,
   "continuation_20_newly_accepted": 1,
   "continuation_21_newly_accepted": 3,
-  "continuation_22_newly_accepted": 1
+  "continuation_22_newly_accepted": 1,
+  "continuation_23_newly_accepted": 1
 }

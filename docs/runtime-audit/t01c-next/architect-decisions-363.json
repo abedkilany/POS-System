@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-020.sync",
+      "manager": "M01",
+      "manager_head": "3b5c84f3aa3a234e7767052bf1885dbcc13aefd7",
+      "witness_revision": "3b5c84f3aa3a234e7767052bf1885dbcc13aefd7",
+      "test_path": "test/runtime_audit_t01c_m01_w3_received_purchase_edit_owner_route_test.dart",
+      "line": 62,
+      "end_line": 317,
+      "selector": "AUD-T01C-M01-W3-PUR020-SYNC",
+      "reason": "The PurchasesPage owner edit of a received purchase sets the edited purchase payload to pending and persists exactly one unsynced edit_repost event. Direct SQL verifies the matching pending_sync_changes row and host/pending sync_queue item with store/branch scope; decoded event payload and full_store snapshot contain the updated purchase version, line quantity, and linked stock movements. This proves the purchase dataset is saved to sync rather than relying on its journal alone; execution remains NOT_RUN."
+    }
+  ]
+}
