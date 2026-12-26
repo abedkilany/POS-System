@@ -49223,6 +49223,21 @@
       "line": 40,
       "end_line": 117,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "40905018a23a44dab9c544e13ba0f903d5a1c604",
+      "requirement_id": "PRD-024.concurrency",
+      "witness_ref": "40905018a23a44dab9c544e13ba0f903d5a1c604",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_quick_add_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-024-C-01 concurrent product forms retain both quick-grid additions",
+      "reason": "Two independent ProductsPage navigators open separate product forms and dispatch both save handlers in the same event turn. Direct SQLite reads verify both product IDs survive in the quick-grid settings and that the compatibility mirror matches. Accepts this overlapping quick-grid add outcome only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 123,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85282,6 +85297,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 40,
         "end_line": 117,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-024.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two independent ProductsPage navigators open separate product forms and dispatch both save handlers in the same event turn. Direct SQLite reads verify both product IDs survive in the quick-grid settings and that the compatibility mirror matches. Accepts this overlapping quick-grid add outcome only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "40905018a23a44dab9c544e13ba0f903d5a1c604",
+        "requirement_id": "PRD-024.concurrency",
+        "witness_ref": "40905018a23a44dab9c544e13ba0f903d5a1c604",
+        "test_path": "test/runtime_audit_t01c_m02_w3_product_quick_add_concurrency_test.dart",
+        "selector": "AUD-T01C-M02-W3-PRD-024-C-01 concurrent product forms retain both quick-grid additions",
+        "reason": "Two independent ProductsPage navigators open separate product forms and dispatch both save handlers in the same event turn. Direct SQLite reads verify both product IDs survive in the quick-grid settings and that the compatibility mirror matches. Accepts this overlapping quick-grid add outcome only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 123,
         "execution": "NOT_RUN"
       }
     }

@@ -784,3 +784,10 @@ W2's current remote head is `c3e594ec8a5c3d883cfc508a87a08ab1fee93d4d`; W1/W3 co
 Decision 236 accepted `SET-016.cross_module`: the Settings device-to-cash-drawer link is independently persisted and resolved by the AccountingService consumer. Current M02 count is 482 accepted and 162 open; inventory is regenerated and evidence remains `NOT_RUN`. W2 added sync-queue cardinality to its incomplete-bootstrap startup candidate; that row remains open because the witness does not establish the indexed sync event/receiver/ACK result. W1's draft-transfer add/remove candidate remains open for lack of a posted-transfer reversal outcome.
 
 W1's latest reviewed ref is `29b89f4d10adadf878191e69be82ada40ea92483`; workers continue production on approved refs. Requested worker model/effort remains `gpt-6-luna` / `high` without independent receipts; architect runtime configuration is unverifiable. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:29 UTC
+
+Decision 237 accepted `PRD-024.concurrency`. Two independently open product forms submit in the same event turn, and direct durable settings plus mirror reads confirm both quick-grid additions survive. Current M02 count is 483 accepted and 161 open (115 PARTIAL, 28 MISSING, 18 BLOCKED). The row is now removed from the active inventory; evidence remains `NOT_RUN`.
+
+W3's latest verified ref is `40905018a23a44dab9c544e13ba0f903d5a1c604`. W1/W2 continue productive candidate work on their existing approved refs. Requested worker configuration is `gpt-6-luna` / `high` without independent runtime receipts; architect configuration remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
