@@ -407,3 +407,8 @@ Accepted `AUX-002.restart`: the installer record and artifact bytes survive reop
 
 
 W1 additionally owns `AUX-078.sync`, reassigned from W3 for the Settings sync-card account refresh and resulting Direct UI state. It remains MISSING pending a scoped witness.
+
+
+## Continuation 52 — entitlement refresh and updater readback
+
+Accepted `AUX-078.sync` for cached-account refresh updating the Direct UI control, and `AUX-002.physical_reads_writes` for direct installer-file and SQLite record readback. Global ledger: 2,344 accepted, 738 PARTIAL, 303 MISSING, and 43 BLOCKED (1,084 open); M03: 604 accepted, 97 PARTIAL, 56 MISSING, and 6 BLOCKED (159 open). All execution remains `NOT_RUN`.

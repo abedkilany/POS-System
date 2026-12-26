@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-002.physical_reads_writes",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "65061b0c7e2ae4e66c26fcc736393edf2cd0c8c0",
+      "witness_revision": "65061b0c7e2ae4e66c26fcc736393edf2cd0c8c0",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_physical_readback_test.dart",
+      "line": 11,
+      "selector": "M03 update download writes installer bytes and an independently readable record",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "UPDATE_DOWNLOAD_FILE_AND_SQLITE_RECORD_READ_BACK_MATCH",
+      "reason": "The unrun Windows-gated witness serves controlled installer bytes, directly reads the resulting artifact, and independently queries SQLite local_key_values for the download record. It compares version/build, installer path, digest, and parseable timestamp with the selected release. This covers the durable file and local-record readback boundary, not installer launch or OS installation. Execution remains NOT_RUN.",
+      "source_sha256": "98ddfd03374ad69fa76d228b433bac49c387403497bf9443fe004d4377f6878f"
+    }
+  ]
+}

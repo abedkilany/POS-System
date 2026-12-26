@@ -410,3 +410,8 @@ Accepted `AUX-075.sync`: the actual Settings SyncMonitoringSection issues one tr
 Accepted `AUX-002.restart`: a Windows-gated download record and its artifact bytes survive closing the file-backed fixture and reopening the same SQLite store with a new service instance, with no second GET. This is a store/service reopen witness, not an OS restart or installer launch. Global balance: 2,342 accepted, 738 PARTIAL, 305 MISSING, 43 BLOCKED (1,086 open). M03: 602 accepted, 97 PARTIAL, 58 MISSING, 6 BLOCKED (161 open). Execution remains `NOT_RUN`.
 
 W1 also owns `AUX-078.sync`, reassigned from W3 for the Settings sync-card account refresh and resulting Direct UI state boundary. Status remains MISSING.
+
+
+## Active checkpoint 61 — M03 entitlement refresh and updater readback
+
+Accepted `AUX-078.sync` for the Settings cached-account refresh to enabled Direct control path, and `AUX-002.physical_reads_writes` for direct file and independent SQLite record readback after download. Global balance: 2,344 accepted, 738 PARTIAL, 303 MISSING, and 43 BLOCKED (1,084 open). M03: 604 accepted, 97 PARTIAL, 56 MISSING, 6 BLOCKED (159 open). All execution remains `NOT_RUN`.
