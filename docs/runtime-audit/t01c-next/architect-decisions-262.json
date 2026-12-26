@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-020.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "f9259ee1a3e1bb13593b321534a9157bb42d60a3",
+      "witness_revision": "f9259ee1a3e1bb13593b321534a9157bb42d60a3",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "line": 257,
+      "end_line": 370,
+      "selector": "AUD-T01C-M01-W2-SAL020-NORMAL owner credit note print dispatches PDF",
+      "reason": "After a successful credit-note print, the test retries the same enabled owner-route action with a deterministic printer-disconnected error. The UI exposes the error, and an independent SQLite settings read confirms the persisted credit-note ID remains. This matches the indexed external print failure boundary; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
