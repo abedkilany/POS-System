@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "9793655e7ff15423cbe32b6f1f4b11cebae31eed",
+  "scope": "CSH-006 zero and negative expense validation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-006.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_expense_invalid_boundary_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH006-INVALID-BOUNDARY",
+        "line": 1
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_expense_invalid_boundary_test.dart#L1",
+      "verification_logic": "Against an initialized cash location, submit zero and negative expense amounts through the authorized CashOperationService path and assert ArgumentError for each. Query operations, cash ledger, journals, and location balance to assert no writes and unchanged cash balance. This directly covers these rejected amount boundaries; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
