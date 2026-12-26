@@ -50528,6 +50528,21 @@
       "line": 101,
       "end_line": 153,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "e2ab74caccf0f95ad1dbb612976423721d596cfb",
+      "requirement_id": "PUR-014.invalid_boundary",
+      "witness_ref": "e2ab74caccf0f95ad1dbb612976423721d596cfb",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_print_route_test.dart",
+      "selector": "purchase detail print action dispatches its invoice PDF",
+      "reason": "The PurchasesPage owner route first dispatches the persisted purchase invoice PDF, then the same action is repeated against a deterministic printer-disconnected failure. The UI shows the error and the purchase reloads from SQLite with its purchase line intact. This directly covers the indexed external print failure boundary; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 54,
+      "end_line": 137,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88114,6 +88129,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 101,
         "end_line": 153,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-014.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The PurchasesPage owner route first dispatches the persisted purchase invoice PDF, then the same action is repeated against a deterministic printer-disconnected failure. The UI shows the error and the purchase reloads from SQLite with its purchase line intact. This directly covers the indexed external print failure boundary; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e2ab74caccf0f95ad1dbb612976423721d596cfb",
+        "requirement_id": "PUR-014.invalid_boundary",
+        "witness_ref": "e2ab74caccf0f95ad1dbb612976423721d596cfb",
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_print_route_test.dart",
+        "selector": "purchase detail print action dispatches its invoice PDF",
+        "reason": "The PurchasesPage owner route first dispatches the persisted purchase invoice PDF, then the same action is repeated against a deterministic printer-disconnected failure. The UI shows the error and the purchase reloads from SQLite with its purchase line intact. This directly covers the indexed external print failure boundary; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 54,
+        "end_line": 137,
         "execution": "NOT_RUN"
       }
     }
