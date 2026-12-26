@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "a8c312de18a4b7a087068307b2170de473c6500b",
+  "scope": "EXP-012 required-name boundary on the expense category form",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-012.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP012-INVALID-BOUNDARY",
+        "line": 35
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart#L35",
+      "verification_logic": "Submit the category form with both required names empty, assert the localized required-field validation appears, and compare the category preference before/after to ensure the invalid submit does not mutate it. The same test then enters valid bilingual names and completes the normal create path; no other invalid input class is claimed.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}

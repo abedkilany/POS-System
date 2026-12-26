@@ -32,6 +32,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   // AUD-T01C-M01-W3-EXP012-NORMAL-CREATE
+  // AUD-T01C-M01-W3-EXP012-INVALID-BOUNDARY
   // AUD-T01C-M01-W3-EXP012-PERMISSIONS
   // AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES
   testWidgets(
@@ -94,6 +95,16 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       await tester.tap(find.text(tr.text('add')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final categoriesBeforeInvalidSave =
+          LocalDatabaseService.getString(_categoriesKey);
+      await tester.tap(find.text(tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(tr.text('required')), findsOneWidget);
+      expect(
+        LocalDatabaseService.getString(_categoriesKey),
+        categoriesBeforeInvalidSave,
+      );
 
       final fields = find.byType(TextFormField);
       await tester.enterText(fields.first, 'M01 W3 Created Category');
