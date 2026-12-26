@@ -110,7 +110,7 @@ void main() {
       final returnLine = await database.customSelect(
         '''
         SELECT source_line_id, quantity, unit_cost
-        FROM purchase_items WHERE purchase_id = ? AND deleted_at = ''
+        FROM purchase_items WHERE purchase_id = ?
         ''',
         variables: <Variable<Object>>[
           Variable<String>(returnHeader.read<String>('id')),
