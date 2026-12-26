@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "9cd40305adaa480db6cdc6e50be7752bbe9c3009",
+  "scope": "Canceling a one-unit credit-note return restores exact receivable balance and journal amounts",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-010.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_cancel_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL010-CALCULATION cancelling a one-unit return restores exact customer balance",
+        "line": 13
+      },
+      "source_reference": "lib/data/app_store_sales_returns_cancel_return.dart:1-115",
+      "verification_logic": "From a three-unit sale at $5 each, return one unit and assert customer balance $10 and stock 3; cancel the note and assert balance $15 and stock 2. Independently query return and reversal journal lines and assert each side totals $5.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; calculated balance and journal behavior remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
