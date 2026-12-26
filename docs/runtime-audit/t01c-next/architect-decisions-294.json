@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-004.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "bebb51b0568c97d279f58ae00c38d13c76faebbe",
+      "witness_revision": "bebb51b0568c97d279f58ae00c38d13c76faebbe",
+      "test_path": "test/runtime_audit_t01c_m01_w3_clear_cart_empty_boundary_test.dart",
+      "line": 16,
+      "end_line": 51,
+      "selector": "AUD-T01C-M01-W3-SAL004-INVALID-BOUNDARY",
+      "reason": "With the SalesPage cart empty, the owner F12 clear-cart shortcut leaves the count at zero, opens no confirmation dialog, creates no sale row, and raises no exception. Static review of _confirmClearCart() confirms the empty-cart early return; execution remains NOT_RUN."
+    }
+  ]
+}
