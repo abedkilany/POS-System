@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "bd3554a6601ea97149f195eddd7d69771ce8f026",
+  "scope": "CUS-008 customer receivable calculation to PDF consumer handoff",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-008.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-CUS008-CROSS-MODULE",
+        "line": 97
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart#L97",
+      "verification_logic": "Create a credit sale for a named customer and a partial customer receipt, verify the account balance is 25, then use the customer-page unpaid-account action. The printing platform observer must receive one document named unpaid-customer-accounts and a PDF byte artifact; the balance remains 25 after dispatch. This demonstrates the customer/accounting receivable path reaching the PDF printing consumer. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
