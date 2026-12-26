@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-023.restart",
+      "manager": "M02",
+      "manager_head": "248811014fb5a2ea8c2d7d02e3feae3be0295d70",
+      "witness_revision": "248811014fb5a2ea8c2d7d02e3feae3be0295d70",
+      "test_path": "test/runtime_audit_t01c_m02_w2_quick_grid_restart_test.dart",
+      "line": 28,
+      "end_line": 118,
+      "selector": "AUD-T01C-M02-W2-PRD-023-R-01 product quick-grid slot survives SQLite and AppStore reopen",
+      "reason": "The ProductsPage creates a quick-grid product, then the test closes the SQLite-backed store and reopens the validated database with a fresh AppStore. It verifies the product reload, exact durable settings/mirror agreement, and the saved slot's product ID and name through the restarted loader. Accepts this quick-grid persistence across reopen only. Execution remains NOT_RUN."
+    }
+  ]
+}
