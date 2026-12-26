@@ -1,7 +1,13 @@
+import 'dart:async';
+import 'dart:typed_data';
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/printing.dart';
+// ignore: implementation_imports
+import 'package:printing/src/interface.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/warehouse_inventory_pdf_service.dart';
 import 'package:ventio/core/services/warehouse_transfer_pdf_service.dart';
@@ -17,6 +23,36 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 bool _hasPdfHeader(List<int> bytes) =>
     bytes.length > 5 && String.fromCharCodes(bytes.take(5)) == '%PDF-';
 
+class _ConcurrentPdfCapturePlatform extends PrintingPlatform {
+  final List<Uint8List> artifacts = <Uint8List>[];
+  final Completer<void> _bothCaptured = Completer<void>();
+
+  Future<void> get bothCaptured => _bothCaptured.future;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    artifacts.add(await onLayout(format));
+    if (artifacts.length == 2 && !_bothCaptured.isCompleted) {
+      _bothCaptured.complete();
+    }
+    await bothCaptured;
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 Future<int> _rows(String table) async {
   final row = await SqliteMigrationManager.database!
       .customSelect('SELECT COUNT(*) AS n FROM $table')
@@ -26,6 +62,114 @@ Future<int> _rows(String table) async {
 
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets('AUD-T01C-M02-W2-INV-025-CON-01 overlapping indexed warehouse prints capture two durable reports',
+      (tester) async {
+    final store = await support.readyPhase5SqliteStore();
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W2 concurrent warehouse',
+      code: 'W2-CONCURRENT',
+    );
+    final product = support.phase5Product(
+      id: 'w2-concurrent-print-product',
+      code: 'W2-CONCURRENT-P',
+      name: 'W2 Concurrent Print Product',
+      stock: 0,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.inventory.adjustStock(
+      productId: product.id,
+      warehouseId: warehouse.id,
+      quantityDelta: 7,
+      reason: 'concurrent warehouse report fixture',
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w2-concurrent-report-manager',
+        fullName: 'W2 Report Manager',
+        username: 'w2-concurrent-report-manager',
+        passwordHash: '',
+        roleId: 'w2-concurrent-report-manager',
+        extraPermissions: <String>{
+          AppPermission.inventoryView,
+          AppPermission.inventoryWarehousesManage,
+        },
+      ),
+      currentRole: 'W2 Report Manager',
+      permissions: <String>{
+        AppPermission.inventoryView,
+        AppPermission.inventoryWarehousesManage,
+      },
+      rememberLogin: false,
+    );
+    final previousPlatform = PrintingPlatform.instance;
+    final capturePlatform = _ConcurrentPdfCapturePlatform();
+    PrintingPlatform.instance = capturePlatform;
+    addTearDown(() => PrintingPlatform.instance = previousPlatform);
+
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: InventoryPage(store: store)),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Warehouses'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('W2 concurrent warehouse'));
+    await tester.pumpAndSettle();
+    final printAction = find.byTooltip('Print warehouse inventory');
+    expect(printAction, findsOneWidget);
+    expect(find.text('W2 Concurrent Print Product'), findsOneWidget);
+    expect(find.text('7.0'), findsOneWidget);
+
+    final beforeMovements = await _rows('stock_movements');
+    final beforeInventory = await _rows('warehouse_inventory');
+    final exactStock = await SqliteMigrationManager.database!.customSelect(
+      '''SELECT COALESCE(SUM(quantity), 0) AS quantity FROM warehouse_inventory
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(warehouse.id),
+        Variable<String>(product.id),
+      ],
+    ).getSingle();
+    expect((exactStock.data['quantity'] as num).toDouble(), 7);
+    final expected = await WarehouseInventoryPdfService.buildWarehouseInventoryPdf(
+      warehouse: warehouse,
+      rows: <WarehouseInventoryPdfRow>[
+        WarehouseInventoryPdfRow(product: product, stock: 7),
+      ],
+      profile: store.runtime.profile,
+    );
+
+    // Two taps enter the same indexed print action before either print
+    // platform request is released, so the captured artifacts overlap.
+    await tester.tap(printAction);
+    await tester.tap(printAction);
+    await tester.pump();
+    await capturePlatform.bothCaptured;
+    expect(capturePlatform.artifacts, hasLength(2));
+    expect(capturePlatform.artifacts, everyElement(predicate<List<int>>(_hasPdfHeader)));
+    expect(capturePlatform.artifacts, everyElement(equals(expected)));
+    expect(await _rows('stock_movements'), beforeMovements);
+    expect(await _rows('warehouse_inventory'), beforeInventory);
+    final afterStock = await SqliteMigrationManager.database!.customSelect(
+      '''SELECT COALESCE(SUM(quantity), 0) AS quantity FROM warehouse_inventory
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(warehouse.id),
+        Variable<String>(product.id),
+      ],
+    ).getSingle();
+    expect((afterStock.data['quantity'] as num).toDouble(), 7);
+  });
 
   testWidgets('AUD-T01C-M02-W2-INV-025-PH-01 warehouse report reads durable stock into PDF',
       (tester) async {
