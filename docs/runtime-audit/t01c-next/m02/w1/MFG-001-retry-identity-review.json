@@ -3,14 +3,18 @@
   "owner_lane": "M02-W1",
   "requirement": "MFG-001.retry_idempotency",
   "current_status": "BLOCKED",
+  "category": "FUNCTIONAL_DECISION",
+  "reason_code": "MANUFACTURING_REQUEST_IDENTITY",
   "execution": "NOT_RUN",
   "source_refs": [
-    "lib/data/app_store_domains_inventory.dart:249-260",
-    "lib/data/app_store_manufacturing_order_lifecycle.dart:91-168",
-    "test/runtime_audit_w13_manufacturing_test.dart:618-675"
+    "lib/features/inventory/manufacturing_page_methods_02.dart:291-305",
+    "lib/data/app_store_manufacturing.dart:348-445",
+    "test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart:51-110"
   ],
-  "source_observation": "startManufacturingOrder accepts BOM, quantity, warehouse IDs/names and notes, but no caller-supplied request identity. It computes a fresh timestamp and derives both order.id and orderNo from that timestamp before persisting and recording a create sync event. Two valid calls with identical business fields therefore have no source-defined replay key and can create separate orders.",
-  "existing_witness_limit": "The referenced lifecycle test covers invalid quantities, missing/invalid stock conditions, an injected failed insert, and a later successful create. It does not replay one identified request or define whether matching valid create fields are duplicate intent or separate orders.",
-  "blocker": "Keep BLOCKED pending an owner-defined manufacturing create request identity or approved dispatch/replay boundary. Equal field values alone cannot distinguish a transport retry from a second intentional manufacturing order; asserting one outcome would invent the contract.",
-  "scope": "Source and test review only; no application or test code changed."
+  "source_observation": "The indexed create route calls createBillOfMaterials with name, outputProductId, outputQuantity, and components; notes are optional and no caller-supplied request identity is passed. The owner method validates/normalizes the BOM, creates an ID from DateTime.now().microsecondsSinceEpoch, then transactionally upserts the BOM and reconciles inventory accounts. After that transaction succeeds, it adds the BOM to the in-memory list, records a bill_of_materials create sync event, and saves sync state. Equal valid BOM fields therefore do not identify a retry versus a second intentional BOM; two calls may create different IDs, rows, component lines, and create events.",
+  "existing_witness_limit": "The existing test creates one BOM through the owner AppStore method and independently checks its normalized product/catalog values, calculated unit cost, persisted BOM row, and ordered component rows. It does not replay an identified request or define whether identical BOM fields are one intent or two intentional creations.",
+  "owner_decision_required": "Define BOM-creation request identity or an approved dispatch/replay boundary. Specify whether a replay returns the original BOM without extra BOM/component rows or bill_of_materials create events, or whether each call is a distinct creation. If replay identity is required, define its scope and retention.",
+  "recommendation": "Use a stable caller-supplied request identity to distinguish retries from intentional equal-field BOM creation. Do not infer replay from content equality.",
+  "review_disposition": "Keep BLOCKED / NOT_RUN. The current source and single-create witness do not establish the replay contract. No retry test is added and no acceptance claim is made.",
+  "scope": "Static source and existing-test review only; no test, application code, or central ledger changed."
 }

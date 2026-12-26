@@ -552,7 +552,7 @@
     },
     {
       "requirement_id": "MFG-001.retry_idempotency",
-      "reason": "Retained owner-blocked; this fixture has no request identity or approved replay boundary."
+      "reason": "Retained owner-blocked for BOM creation. The indexed createBillOfMaterials route accepts BOM fields but no request identity; equal BOM fields may be a replay or a separately intended BOM. The existing single-create fixture establishes no replay boundary."
     },
     {
       "requirement_id": "SEC-004.retry_idempotency",

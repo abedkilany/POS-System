@@ -30,19 +30,19 @@
 
 **Evidence:** `candidates.json` entry for `SEC-004.retry_idempotency`; `dispositions.json` source references `lib/data/app_store_identity_users_credentials_persistence.dart:88-90,115-120,145-179`; central pinned triage at `78c54d9de4556c1e0d3ec93216329c5f79d5f00e`.
 
-## 3. Manufacturing-order request identity
+## 3. Bill-of-materials creation replay identity
 
 **Affected key:** `MFG-001.retry_idempotency`.
 
-**Question:** How is a manufacturing-order retry distinguished from a second intentional order when BOM, quantity, warehouse, and notes are identical? Should callers provide a stable request identity, or should the API define another dispatch boundary?
+**Question:** How is a retry of BOM creation distinguished from a second intentional BOM when name, output product/quantity, component products/quantities, and notes are identical? Should the caller provide a stable request identity, or should the API define another dispatch boundary?
 
-**Options:** (A) caller supplies an operation ID and replay returns the original order; (B) each call always creates a new order and callers must not retry without an operation ID; or (C) define another explicit boundary and expected duplicate behavior.
+**Options:** (A) caller supplies an operation ID and replay returns the original BOM without another row or create event; (B) every call represents a new BOM and callers must not retry an ambiguous result without an operation ID; or (C) define another explicit boundary and expected duplicate behavior. Content-based deduplication would conflate an intentional second BOM with a retry.
 
-**Recommendation:** Add or identify a stable operation identity before deduplicating. Equal order fields are valid for separate orders and are insufficient as a replay key.
+**Recommendation:** Add or identify a stable request identity before deduplicating. Equal BOM fields can describe separately intended recipes and do not identify one retried request.
 
-**Impact:** The answer determines expected order cardinality, order IDs/numbers, and create sync events for a replay witness. Keep `BLOCKED / NOT_RUN` until resolved.
+**Impact:** The answer determines BOM row and component-line cardinality, returned BOM identity, inventory/account reconciliation side effects, and `bill_of_materials` create-event cardinality for a replay witness. Keep `BLOCKED / NOT_RUN` until resolved.
 
-**Evidence:** `MFG-001-retry-identity-review.json`, source refs `lib/data/app_store_domains_inventory.dart:249-260` and `lib/data/app_store_manufacturing_order_lifecycle.dart:91-168`; central pinned triage at `78c54d9de4556c1e0d3ec93216329c5f79d5f00e`.
+**Evidence:** `MFG-001-retry-identity-review.json`; indexed UI call `lib/features/inventory/manufacturing_page_methods_02.dart:291-305`; owner implementation `lib/data/app_store_manufacturing.dart:348-445`; existing single-create witness `test/runtime_audit_t01c_m02_w1_manufacturing_bom_test.dart:51-110`. The central row is `Create bill of materials`, `BLOCKED / MANUFACTURING_REQUEST_IDENTITY`, in reconciliation `bdc5016d2a7b0d2ca4bc3f6ee958440aebfc8bf1`.
 
 ## 4. Post-commit startup conversion recovery
 
