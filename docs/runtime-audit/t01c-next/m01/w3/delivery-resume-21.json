@@ -1,0 +1,20 @@
+{
+  "schema_version":1,
+  "worker":"M01-W3",
+  "base_commit":"a5fdf6b60edd20136d38c038091a342f7f1707c5",
+  "scope":"Closure-first index update after EXP-010/011 concurrency witnesses",
+  "execution":"NOT_RUN",
+  "updates":[
+    {"requirement_id":"EXP-010.concurrency","prior_index_note":"delivery-resume-19.json listed the W05 candidate as unavailable and no current W3 overlap witness.","current_disposition":"Owner-route held-callback witness added and proposed ACCEPTED_NOT_RUN / TEST_ONLY in delivery-resume-20.json; independent before/after SQL assertion and two output artifacts are specified.","execution":"NOT_RUN"},
+    {"requirement_id":"EXP-011.concurrency","prior_index_note":"delivery-resume-19.json listed the W05 candidate as unavailable and no current W3 overlap witness.","current_disposition":"Unique owner-route held-callback witness added and proposed ACCEPTED_NOT_RUN / TEST_ONLY in delivery-resume-18.json; independent before/after SQL assertion and two output artifacts are specified.","execution":"NOT_RUN"}
+  ],
+  "active_closure_proposals":[
+    "CSH-012.failure_atomicity — delivery-resume-09.json",
+    "DLV-004.concurrency — delivery-resume-16.json",
+    "SAL-004.physical_reads_writes — delivery-resume-11.json",
+    "EXP-011.concurrency — delivery-resume-18.json",
+    "EXP-010.concurrency — delivery-resume-20.json"
+  ],
+  "withdrawn_proposal":"DLV-004.retry_idempotency remains MISSING / UNRESOLVED per delivery-resume-17.json.",
+  "execution":"NOT_RUN"
+}
