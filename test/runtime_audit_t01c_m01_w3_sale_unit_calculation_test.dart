@@ -27,7 +27,7 @@ void main() {
             id: 'm01-w3-sal015-calculation-product',
             code: 'M01-W3-SAL015-CALC',
             name: 'Sale unit calculation item',
-            stock: 12,
+            stock: 5,
             price: 9,
             cost: 4,
           )
@@ -68,6 +68,7 @@ void main() {
     final amount = formatUsdReferenceAmount(50, store.runtime.profile);
     expect(find.textContaining('M01-W3-SAL015-CALC • $amount • 1 Box'),
         findsOneWidget);
+    expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

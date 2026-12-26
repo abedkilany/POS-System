@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "492277c69b60c773d3bc4a112244f36cfa540b80",
+  "scope": "SAL-015 barcode unit price and conversion-derived stock warning",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-015.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_unit_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL015-CALCULATION",
+        "line": 13
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_sale_unit_calculation_test.dart#L13",
+      "verification_logic": "Configure a Box sale unit with conversion 6 and price 50 against base stock 5, add one Box via barcode, and assert the cart displays the Box unit, quantity one, and 50.00 price. Also assert the owner UI marks the line with its correction warning, which is observable because one Box converts to six base units and exceeds the persisted five-unit stock. No automatic quantity rewrite is claimed; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}

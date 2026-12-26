@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Strengthen SAL-015 calculation witness with conversion-derived stock boundary",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "SAL-015.calculation",
+      "source_batch": "delivery-batch-94.json",
+      "action": "ADD_CONVERSION_DERIVED_BOUNDARY_ASSERTION",
+      "reason": "The updated witness configures one Box as six base units against stock five and asserts the owner UI's correction warning for the resulting quantity boundary; it still does not claim an automatic quantity rewrite."
+    }
+  ],
+  "remaining_candidate_keys": ["SAL-015.calculation"]
+}
