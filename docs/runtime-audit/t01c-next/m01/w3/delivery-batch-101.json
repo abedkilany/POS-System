@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "dc70d165da01a40df4f68fea392ae8b304605271",
+  "scope": "EXP-010 expense statement permission for a view-only actor",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-010.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP010-PERMISSIONS",
+        "line": 262
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart#L262",
+      "verification_logic": "Apply an actor with expenses.view and without expenses.manage, assert the exact Print expense statement owner-route button is enabled, drive its date-range and account-selection flow, and observe one PDF dispatch through the injected printing platform. This proves permitted read/print access for the restricted view-only role; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}

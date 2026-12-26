@@ -258,4 +258,61 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  // AUD-T01C-M01-W3-EXP010-PERMISSIONS
+  testWidgets(
+    'expense statement remains available to a view-only expense actor',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateExpense(Expense(
+          id: 'm01-w3-exp010-permission-expense',
+          title: 'W3 Statement Permission Fixture',
+          category: 'Office',
+          amount: 15,
+          originalAmount: 1500,
+          originalCurrency: 'USD',
+          date: DateTime.now(),
+          notes: 'view-only statement permission fixture',
+          status: 'Posted',
+        ));
+        await _setExpenseViewer(ready);
+        return ready;
+      }))!;
+      final observer = _ExpensePrintObserver();
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final statementButton = find.ancestor(
+        of: find.text(tr.text('print_expense_statement')),
+        matching: find.byType(OutlinedButton),
+      );
+      expect(statementButton, findsOneWidget);
+      expect(tester.widget<OutlinedButton>(statementButton).onPressed,
+          isNotNull);
+
+      await tester.tap(statementButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      if (find.text('Expense account filter').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      expect(observer.calls, 1);
+      expect(observer.outputs, hasLength(1));
+      expect(String.fromCharCodes(observer.outputs.single), startsWith('%PDF-'));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
