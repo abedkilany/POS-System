@@ -1,19 +1,14 @@
-# M02 architect static review — failure postimages
+# M02 production and review batch 02
 
-Static source and test review only. No runtime command was run; all cases remain `NOT_RUN`.
+Architect test checkpoint: `52d2ce0efa57ba6bab16e3d2548495909b45430b`.
+All evidence remains `NOT_RUN`.
 
-## BAR-003.failure_atomicity — W1 candidate `32aa3625`
+## Open evidence updates
 
-The UI callback processes products sequentially and awaits each `addOrUpdateProduct`. The trigger rejects the second product write. The witness compares cache with two durable product rows and sync state before and after, then drops the trigger and reloads. The first row retains its durable generated barcode; the second returns to its blank durable preimage. This is a concrete partial batch failure and later reload result. Keep `PARTIAL` / `NOT_RUN`; no atomic rollback or approved compensation is shown.
+- `INV-013.failure_atomicity` remains `PARTIAL`. An injected count-line write failure leaves cache ahead of SQLite; retrying the public operation converges the durable row and note. The first write remains non-atomic.
+- `PRD-007.retry_idempotency` remains `PARTIAL`. Replaying the same brand id and payload leaves one durable row but records a `create` and an `update` sync event. Remote delivery idempotency is not established.
+- `INV-017.failure_atomicity` remains `PARTIAL`. An injected cancellation write failure leaves the cached count cancelled while the durable count remains open. Rollback and dirty recovery are not established.
 
-## SET-009.failure_atomicity — W2 candidate `06795418`
+## Worker refs
 
-An injected identity settings write failure leaves the attempted device name in cache while the durable settings row and sync-event count remain at their preimages. After removing the trigger and reloading, cache returns to the durable device-name preimage. This documents a failure split and later reload result, not atomic rollback. Keep `PARTIAL` / `NOT_RUN`.
-
-## SEC-006.failure_atomicity — W2 candidate `8b1cae4c`
-
-A failed soft-delete leaves the user removed from cache with an in-memory delete staged while SQLite retains the active row and no durable delete event exists. Reload after trigger removal restores the active user and removes the staged delete. This is an observed split and explicit reload, not an atomicity/recovery contract. Keep `PARTIAL` / `NOT_RUN`.
-
-## SEC-010.failure_atomicity — W1 candidate `f1c17661`
-
-A failed support-reset user write leaves a changed password hash and updated timestamp in cache while SQLite retains the preimage; a subsequent reload returns the cached owner to the durable hash and timestamp. The local failure boundary is concrete, but the full support-reset remote/local recovery contract is not established. Keep `PARTIAL` / `NOT_RUN`.
+The witnesses were published to existing branches using their previously verified heads as expected parents: W1 `5474dab379d7fa724ba88f104373562ec84f4aec`, W2 `66cb75682bdf70116e694d0a5e1ed1f03d96a383`, and W3 `082a41fd48e8ee83d85051bbe3a3e0b623811aa3`. M02 counts remain 512 accepted and 132 open (87 PARTIAL, 27 MISSING, 18 BLOCKED). No application code changed; no tests, Analyzer, Build, app or Actions ran.

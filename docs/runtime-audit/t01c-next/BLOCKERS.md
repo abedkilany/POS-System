@@ -219,3 +219,7 @@ All items remain `NOT_RUN`. This list records unresolved technical boundaries; i
 
 
 Worker evidence for this continuation was published on the existing refs with expected-parent protection: W1 `2830430d3335e3f58d58fb86aab5b454bf04089b`, W2 `ad1f3ebc47f116b9601b510673e5d88bbcb03b3b`, W3 `5e5c408754a8cfc529d83558a8b7c8349ecc8425`. No worker branch was created or force-updated.
+
+## M02 continuation 15
+
+The additional `INV-013.failure_atomicity` retry witness still observes a split on the first write; `PRD-007.retry_idempotency` observes two outbox events for replay; `INV-017.failure_atomicity` observes cancelled cache state with an open durable row after failure. These are partial findings only. No new policy or application repair was introduced.

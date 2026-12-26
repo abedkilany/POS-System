@@ -342,3 +342,6 @@ audit/t01c/next/architect-m02,30bd0f0a458b85f81bc51f0440453a463ea643f2,continuat
 audit/t01c/next/m02/w1,2830430d3335e3f58d58fb86aab5b454bf04089b,continuation-14-worker-publish,M02-W1,two behavioral witness files published with expected parent; remote head verified
 audit/t01c/closeout/m02/w2,ad1f3ebc47f116b9601b510673e5d88bbcb03b3b,continuation-14-worker-publish,M02-W2,warehouse report permission witness published with expected parent; remote head verified
 audit/t01c/closeout/m02/w3,5e5c408754a8cfc529d83558a8b7c8349ecc8425,continuation-14-worker-publish,M02-W3,two behavioral witness files published with expected parent; remote head verified
+audit/t01c/next/m02/w1,5474dab379d7fa724ba88f104373562ec84f4aec,continuation-15-worker-publish,M02-W1,count-line retry recovery witness; expected parent verified
+audit/t01c/closeout/m02/w2,66cb75682bdf70116e694d0a5e1ed1f03d96a383,continuation-15-worker-publish,M02-W2,brand replay witness; expected parent verified
+audit/t01c/closeout/m02/w3,082a41fd48e8ee83d85051bbe3a3e0b623811aa3,continuation-15-worker-publish,M02-W3,inventory-count cancellation failure witness; expected parent verified

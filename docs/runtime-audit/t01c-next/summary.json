@@ -653,17 +653,17 @@
     "architect_model_reasoning": "not independently verifiable",
     "local_heads": {
       "architect": "30bd0f0a458b85f81bc51f0440453a463ea643f2",
-      "W1": "2830430d3335e3f58d58fb86aab5b454bf04089b",
-      "W2": "ad1f3ebc47f116b9601b510673e5d88bbcb03b3b",
-      "W3": "5e5c408754a8cfc529d83558a8b7c8349ecc8425"
+      "W1": "5474dab379d7fa724ba88f104373562ec84f4aec",
+      "W2": "66cb75682bdf70116e694d0a5e1ed1f03d96a383",
+      "W3": "082a41fd48e8ee83d85051bbe3a3e0b623811aa3"
     },
     "actions_run": false,
     "application_code_changed": false,
     "remote_heads": {
       "architect": "30bd0f0a458b85f81bc51f0440453a463ea643f2",
-      "W1": "2830430d3335e3f58d58fb86aab5b454bf04089b",
-      "W2": "ad1f3ebc47f116b9601b510673e5d88bbcb03b3b",
-      "W3": "5e5c408754a8cfc529d83558a8b7c8349ecc8425"
+      "W1": "5474dab379d7fa724ba88f104373562ec84f4aec",
+      "W2": "66cb75682bdf70116e694d0a5e1ed1f03d96a383",
+      "W3": "082a41fd48e8ee83d85051bbe3a3e0b623811aa3"
     },
     "session_start": {
       "accepted_not_run": 448,
@@ -683,10 +683,13 @@
       "W3": "audit/t01c/closeout/m02/w3"
     },
     "resume_point_note": "Final architect SHA is the tip of the architect ref after the session handoff commit; worker refs above are exact SHA-pinned checkpoints.",
-    "current_architect_commit_with_test_candidates": "30bd0f0a458b85f81bc51f0440453a463ea643f2"
+    "current_architect_commit_with_test_candidates": "52d2ce0efa57ba6bab16e3d2548495909b45430b"
   },
   "continuation_14_newly_accepted": 1,
   "continuation_14_missing_to_partial": 1,
   "continuation_14_partial_candidates_reviewed": 4,
-  "continuation_14_candidates_not_counted_as_closed": 5
+  "continuation_14_candidates_not_counted_as_closed": 5,
+  "continuation_15_newly_accepted": 0,
+  "continuation_15_partial_witnesses_added": 3,
+  "continuation_15_candidates_not_counted_as_closed": 3
 }
