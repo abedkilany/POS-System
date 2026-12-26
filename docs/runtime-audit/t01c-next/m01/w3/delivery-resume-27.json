@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "058cc07bb0d10aeafa8e2b60ec6818e51e32fb25",
+  "scope": "CSH-012 failure-atomicity witness strengthening after central review",
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "proposed_category": "TEST_ONLY",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "test_revision": "058cc07bb0d10aeafa8e2b60ec6818e51e32fb25",
+      "test_candidate": {
+        "path": "test/runtime_audit_t01c_m01_w3_cash_receipt_failure_atomicity_test.dart",
+        "selector": "rejected cash receipt print leaves its persisted voucher and ledger unchanged",
+        "lines": "26-45,74-104,106-310",
+        "sha256": "8e171995688d799c92ff509c8a5b0d6de1ad6068eea6cdd34518e0440763e141",
+        "execution": "NOT_RUN"
+      },
+      "fixture_and_independent_expectations": "Creates one customer credit sale, opens a specific cash drawer, settles exactly 7.5 cash with no allocations, and enters the customer account ledger. It requires exactly one live paymentReceived customer account row whose ID ends in -customer-account-payment, derives the voucher ID from that suffix, then independently queries one posted receipt voucher and one live cash-ledger row with reference_type receipt_voucher and the exact same reference_id. The exact cash row must be a 7.5 receipt/in movement, and the compatibility account row's reference_id must equal the voucher ID.",
+      "backfill_applicability": "The owner resolver at account_ledger_widgets.dart:322-350 first queries receipt_voucher with the derived exact voucher ID and only invokes backfill when that and the exact legacy-account lookup both miss. The test establishes the matching live receipt_voucher row before dispatch, so the resolver's first lookup has a matching row and does not enter backfill. The broad backfill mutation branch is therefore outside this exact posted-receipt fixture's observed route; no claim is made about legacy rows or a missing exact row.",
+      "failure_boundary_assertions": "Before/after JSON snapshots compare every column for this customer's account_transactions, cash_ledger_transactions, receipt_vouchers, and the fixture cash location, plus every row/column of sync_events, pending_sync_changes, and sync_queue. The in-memory customer account balance is compared before/after, and the selected reference remains in the visible ledger. The platform observer requires one layoutPdf dispatch and captures its name, which must equal the selected cash-ledger receipt reference_number. The injected dispatch rejection must render the English Could not print receipt message with the injected error; no uncaught exception is permitted.",
+      "source_references": [
+        {"path":"lib/data/app_store_warehouse_cash_settlement.dart","lines":"68-133","rationale":"Account settlement delegates the fixture to modern createReceipt with the customer and cash context."},
+        {"path":"lib/core/services/payment_voucher_service_methods_01.dart","lines":"18-145","rationale":"Modern createReceipt creates/posts the voucher and appends the cash movement in the voucher transaction."},
+        {"path":"lib/core/services/payment_voucher_service_methods_05.dart","lines":"5-37,115-137","rationale":"The unallocated compatibility account movement is named voucherId-customer-account-payment and stores the voucher ID as reference_id."},
+        {"path":"lib/core/services/payment_voucher_service_methods_07.dart","lines":"587-638","rationale":"The modern cash movement stores reference_type receipt_voucher and reference_id voucherId."},
+        {"path":"lib/features/accounts/account_ledger_widgets.dart","lines":"279-305,307-374","rationale":"Print UI catches dispatch failure with a snackbar; resolver derives the voucher ID, performs exact lookups, and calls backfill only when both lookups miss."},
+        {"path":"lib/core/services/payment_voucher_service_methods_06.dart","lines":"11-64,66-210","rationale":"Documents the mutation-bearing fallback (repair, soft delete/version/sync changes, and legacy inserts) whose entry is excluded for the asserted existing exact row."}
+      ],
+      "rationale": "The prior candidate failed to pin selection, prove the exact lookup path, cover complete relevant durable/sync state, and assert visible rejection. This test-only delta adds each missing assertion at the existing owner route. Static source review supports the exact route and exclusion of the backfill branch for the fixture. The proposal is still NOT_RUN and awaits independent manager review; no official central status was changed.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "commit_delivery": {
+    "test_commit": "058cc07bb0d10aeafa8e2b60ec6818e51e32fb25",
+    "test_commit_subject": "test(audit): pin rejected receipt failure effects",
+    "test_commit_body_includes_skip_ci": true,
+    "artifact_commit_subject_requirement": "[skip ci] in body"
+  },
+  "execution": "NOT_RUN"
+}
