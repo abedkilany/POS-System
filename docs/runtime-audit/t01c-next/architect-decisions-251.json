@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-008.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "abd05b39de8ce00b369c1d37327c4d2f9d7d189b",
+      "witness_revision": "abd05b39de8ce00b369c1d37327c4d2f9d7d189b",
+      "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+      "line": 252,
+      "end_line": 297,
+      "selector": "AUD-T01C-M01-W3-CUS008-EMPTY-REPORT",
+      "reason": "With a customer whose receivable balance is zero, the owning CustomersPage print action dispatches exactly one named unpaid-accounts PDF, returns a nonempty PDF payload, leaves the balance at zero, and raises no UI exception. This directly covers the empty-source boundary for the indexed report action; PDF contents remain opaque and execution is still NOT_RUN."
+    }
+  ]
+}
