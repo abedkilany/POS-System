@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-005.cross_module",
+      "manager": "M01",
+      "manager_head": "533c0b1c8494afa15351f7f42eb951a1cc38eb7e",
+      "witness_revision": "533c0b1c8494afa15351f7f42eb951a1cc38eb7e",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_transfer_physical_test.dart",
+      "line": 154,
+      "end_line": 296,
+      "selector": "AUD-T01C-M01-W3-CSH005-CROSS-MODULE",
+      "reason": "The witness drives the owner CashPage transfer action between a drawer and vault, then independently reads the persisted transfer, resulting balances for both locations, and both attributed cash-ledger rows. The companion accepted physical-trace witness independently checks transfer journal balance. This supports the UI-to-cash accounting handoff; execution remains NOT_RUN."
+    }
+  ]
+}
