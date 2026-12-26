@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "05c2795397ae0eaf1794cf9508572af38e172cad",
+  "scope": "EXP-001 new expense form retry identity review",
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "EXP-001.retry_idempotency",
+      "owner": "M01-W3",
+      "old_status": "PARTIAL",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/expenses/expenses_page_split_01.dart",
+          "lines": "765-793",
+          "rationale": "The Expenses owner route opens a new expense dialog, waits for a returned Expense, then calls addOrUpdateExpense. There is no operation token carried from the save callback to the persistence method."
+        },
+        {
+          "path": "lib/features/expenses/expenses_page_split_03.dart",
+          "lines": "350-387",
+          "rationale": "Each dialog Save callback constructs the Expense and assigns a new ID from DateTime.now().microsecondsSinceEpoch when widget.expense is null. Replaying the same new-draft intent can therefore submit a new identity instead of reusing a stable request identity."
+        },
+        {
+          "path": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart",
+          "lines": "400-437",
+          "rationale": "addOrUpdateExpense treats identity as the only create/update discriminator and appends a corresponding sync event. It has no request-level idempotency key or duplicate-intent check."
+        },
+        {
+          "path": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+          "revision": "55dbe0bb331c358b001108b100839934da26b75b",
+          "lines": "156-163",
+          "rationale": "The existing repeat test submits the same Expense id twice directly to the service. It does not repeat the actual UI save callback, which generates an ID inside the dialog on every callback."
+        }
+      ],
+      "rationale": "For this persistent create path, the UI-generated identity is allocated at Save time and no stable operation identity reaches persistence. This is a source-backed implementation-defect hypothesis, not an observed runtime failure. The existing service-level same-ID test does not cover the indexed owner route and cannot certify this key.",
+      "expected_invariant": "Repeated delivery of one in-flight new expense save intent creates one durable draft and one create sync operation; a separately opened form remains a distinct new intent.",
+      "minimal_proposed_fix": "Allocate a request identity once when the new expense dialog opens, reuse it for all save attempts from that dialog, and have the persistence boundary suppress a second operation for the same request identity.",
+      "future_focused_test": "On the actual ExpensesPage dialog, hold one Save callback and invoke the same in-flight callback twice before its result returns. Independently assert exactly one durable draft, one matching create sync event, no second row, and no unexpected posting/journal effects. Also verify a separately opened new form creates a distinct draft.",
+      "test_status": "No new witness authored in this batch; existing witness review found no owner-route retry assertion. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
