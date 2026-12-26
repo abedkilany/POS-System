@@ -91574,6 +91574,189 @@
         ],
         "declaration_sha256": "1d2702fb5a5fe755e4d4b01a930dacd0c4dc70d6fb4ff5f3d0d1d675743f5279"
       }
+    },
+    "ACC-016.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The same owner-route witness directly reads the exact persisted settings through SQLite after each action: default_vat_rate_percent from accounting_settings and defaultTaxProfileId plus profile treatment/rate from settings.store_profile_v5. These independent reads satisfy the physical read/write axis in addition to the normal-path outcome; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "7f7817fe21690ab4a31c03e89325c9bceb30e440",
+        "requirement_id": "ACC-016.physical_reads_writes",
+        "witness_ref": "7f7817fe21690ab4a31c03e89325c9bceb30e440",
+        "test_path": "test/runtime_audit_t01c_m01_w2_default_tax_settings_normal_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC016-NORMAL authorized actor saves VAT rate and default tax profile from Accounting settings",
+        "reason": "The same owner-route witness directly reads the exact persisted settings through SQLite after each action: default_vat_rate_percent from accounting_settings and defaultTaxProfileId plus profile treatment/rate from settings.store_profile_v5. These independent reads satisfy the physical read/write axis in addition to the normal-path outcome; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; this selector is reused for a distinct physical observer axis because direct SQLite assertions establish exact persisted values; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 142,
+        "assertions": [
+          {
+            "line": 71,
+            "expression": "expect(vatRate, findsOneWidget);"
+          },
+          {
+            "line": 76,
+            "expression": "final vatRow = await database.customSelect("
+          },
+          {
+            "line": 80,
+            "expression": "expect(double.parse(vatRow.read<String>('value')), 13.5);"
+          },
+          {
+            "line": 81,
+            "expression": "final profileRowAfterRate = await database.customSelect("
+          },
+          {
+            "line": 87,
+            "expression": "expect(profileAfterRate['defaultTaxProfileId'], TaxProfile.standardId);"
+          },
+          {
+            "line": 91,
+            "expression": "expect((standardAfterRate['ratePercent'] as num).toDouble(), 13.5);"
+          },
+          {
+            "line": 98,
+            "expression": "expect(defaultProfile, findsOneWidget);"
+          },
+          {
+            "line": 101,
+            "expression": "expect(profileSelector.onChanged, isNotNull);"
+          },
+          {
+            "line": 105,
+            "expression": "expect(zeroRatedChoice, findsOneWidget);"
+          },
+          {
+            "line": 109,
+            "expression": "final profileRowAfterSelection = await database.customSelect("
+          }
+        ],
+        "declaration_sha256": "1d2702fb5a5fe755e4d4b01a930dacd0c4dc70d6fb4ff5f3d0d1d675743f5279"
+      }
+    },
+    "PUR-010.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Purchases owner route creates a partial return from a received source purchase and passes the sensitive authorization step. Direct SQL verifies the persisted return document links to its source, stores the exact line quantity/cost/subtotal, and writes the matching negative stock movement linked to the return. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "7509f21cca8c7489398fd350456a0d4a4020697a",
+        "requirement_id": "PUR-010.normal",
+        "witness_ref": "7509f21cca8c7489398fd350456a0d4a4020697a",
+        "test_path": "test/runtime_audit_t01c_m01_w1_purchase_return_owner_path_test.dart",
+        "selector": "PUR-010.normal Purchases owner route creates a linked return document",
+        "reason": "The Purchases owner route creates a partial return from a received source purchase and passes the sensitive authorization step. Direct SQL verifies the persisted return document links to its source, stores the exact line quantity/cost/subtotal, and writes the matching negative stock movement linked to the return. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 28,
+        "end_line": 147,
+        "assertions": [
+          {
+            "line": 78,
+            "expression": "expect(sourcePicker, findsOneWidget);"
+          },
+          {
+            "line": 86,
+            "expression": "expect(quantityField, findsOneWidget);"
+          },
+          {
+            "line": 95,
+            "expression": "expect(passwordField, findsOneWidget);"
+          },
+          {
+            "line": 101,
+            "expression": "final returnHeader = await database.customSelect("
+          },
+          {
+            "line": 110,
+            "expression": "final returnLine = await database.customSelect("
+          },
+          {
+            "line": 119,
+            "expression": "final activeMovement = await database.customSelect("
+          },
+          {
+            "line": 131,
+            "expression": "expect(returnHeader.read<String>('status'), 'Received');"
+          },
+          {
+            "line": 132,
+            "expression": "expect(returnHeader.read<String>('document_type'), 'purchase_return');"
+          },
+          {
+            "line": 133,
+            "expression": "expect(returnHeader.read<String>('source_purchase_id'), source.id);"
+          },
+          {
+            "line": 134,
+            "expression": "expect(returnHeader.read<double>('subtotal'), 8);"
+          }
+        ],
+        "declaration_sha256": "b477f09c5d5fcfdc45332e79639ddbbb324c0672dc103aaba8aa08c773e1af6a"
+      }
+    },
+    "RPT-014.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A completed manufacturing order is independently snapshotted from SQLite. The accounting report service returns fields matching that persisted row, then the owner AccountingPage route opens the manufacturing-cost report and a final direct SQL snapshot confirms no source mutation. This establishes the physical read/no-write behavior without relying on widget text or opaque PDF output. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "b0c6c5abaf00603777f2580397aa5be8a4a7586f",
+        "requirement_id": "RPT-014.physical_reads_writes",
+        "witness_ref": "b0c6c5abaf00603777f2580397aa5be8a4a7586f",
+        "test_path": "test/runtime_audit_t01c_m01_w3_manufacturing_cost_report_physical_reads_test.dart",
+        "selector": "AUD-T01C-M01-W3-RPT014-PHYSICAL-READS-WRITES",
+        "reason": "A completed manufacturing order is independently snapshotted from SQLite. The accounting report service returns fields matching that persisted row, then the owner AccountingPage route opens the manufacturing-cost report and a final direct SQL snapshot confirms no source mutation. This establishes the physical read/no-write behavior without relying on widget text or opaque PDF output. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 57,
+        "end_line": 153,
+        "assertions": [
+          {
+            "line": 125,
+            "expression": "expect(report.orderNo, before['order_no']);"
+          },
+          {
+            "line": 126,
+            "expression": "expect(report.outputProductId, before['output_product_id']);"
+          },
+          {
+            "line": 127,
+            "expression": "expect(report.outputProductName, before['output_product_name']);"
+          },
+          {
+            "line": 128,
+            "expression": "expect(report.outputQuantity, before['actual_output_quantity']);"
+          },
+          {
+            "line": 129,
+            "expression": "expect(report.totalMaterialCost, before['total_material_cost']);"
+          },
+          {
+            "line": 130,
+            "expression": "expect(report.wasteValue, before['total_waste_cost']);"
+          },
+          {
+            "line": 131,
+            "expression": "expect(report.eligibleCost, before['total_eligible_cost']);"
+          },
+          {
+            "line": 132,
+            "expression": "expect(report.actualUnitCost, before['actual_unit_cost']);"
+          },
+          {
+            "line": 133,
+            "expression": "expect(report.status, before['status']);"
+          },
+          {
+            "line": 134,
+            "expression": "expect(report.journalEntryId, before['journal_entry_id']);"
+          }
+        ],
+        "declaration_sha256": "5fd12c6a47703bc90ac0a19a3dea16c4703494da09632350c716066bce5ab752"
+      }
     }
   },
   "reopened": {

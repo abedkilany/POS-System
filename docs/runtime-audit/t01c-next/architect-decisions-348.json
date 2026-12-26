@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-016.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "7f7817fe21690ab4a31c03e89325c9bceb30e440",
+      "witness_revision": "7f7817fe21690ab4a31c03e89325c9bceb30e440",
+      "test_path": "test/runtime_audit_t01c_m01_w2_default_tax_settings_normal_test.dart",
+      "line": 18,
+      "end_line": 142,
+      "selector": "AUD-T01C-M01-W2-ACC016-NORMAL authorized actor saves VAT rate and default tax profile from Accounting settings",
+      "reason": "The same owner-route witness directly reads the exact persisted settings through SQLite after each action: default_vat_rate_percent from accounting_settings and defaultTaxProfileId plus profile treatment/rate from settings.store_profile_v5. These independent reads satisfy the physical read/write axis in addition to the normal-path outcome; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-010.normal",
+      "manager": "M01",
+      "manager_head": "7509f21cca8c7489398fd350456a0d4a4020697a",
+      "witness_revision": "7509f21cca8c7489398fd350456a0d4a4020697a",
+      "test_path": "test/runtime_audit_t01c_m01_w1_purchase_return_owner_path_test.dart",
+      "line": 28,
+      "end_line": 147,
+      "selector": "PUR-010.normal Purchases owner route creates a linked return document",
+      "reason": "The Purchases owner route creates a partial return from a received source purchase and passes the sensitive authorization step. Direct SQL verifies the persisted return document links to its source, stores the exact line quantity/cost/subtotal, and writes the matching negative stock movement linked to the return. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-014.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "b0c6c5abaf00603777f2580397aa5be8a4a7586f",
+      "witness_revision": "b0c6c5abaf00603777f2580397aa5be8a4a7586f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_manufacturing_cost_report_physical_reads_test.dart",
+      "line": 57,
+      "end_line": 153,
+      "selector": "AUD-T01C-M01-W3-RPT014-PHYSICAL-READS-WRITES",
+      "reason": "A completed manufacturing order is independently snapshotted from SQLite. The accounting report service returns fields matching that persisted row, then the owner AccountingPage route opens the manufacturing-cost report and a final direct SQL snapshot confirms no source mutation. This establishes the physical read/no-write behavior without relying on widget text or opaque PDF output. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
