@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "c92896463193d38ab4d3c06933647587325f43ee",
+  "scope": "EXP-001 draft persistence failure side-effect review",
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "EXP-001.failure_atomicity",
+      "owner": "M01-W3",
+      "old_status": "PARTIAL",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/expenses/expenses_page_split_01.dart",
+          "lines": "792",
+          "rationale": "The indexed expense owner route calls store.commerce.addOrUpdateExpense with the form result."
+        },
+        {
+          "path": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart",
+          "lines": "400-437",
+          "rationale": "addOrUpdateExpense validates, constructs sync metadata, mutates the in-memory expense collection, and appends a sync event before awaiting _saveDirty. A failed SQLite write returns through the Future after those application-visible mutations; no rollback is present in this function."
+        },
+        {
+          "path": "lib/data/app_store_forwarding_api_startup_identity.dart",
+          "lines": "286-312",
+          "rationale": "_saveDirty forwards the requested expense and sync persistence to the storage/sync core; the caller has already changed in-memory state and event state before this await."
+        },
+        {
+          "path": "test/runtime_audit_w05_expense_lifecycle_test.dart",
+          "revision": "55dbe0bb331c358b001108b100839934da26b75b",
+          "lines": "149-154",
+          "rationale": "The existing failed-insert test injects a SQLite trigger and checks only that the durable expenses row is absent. It does not assert the in-memory collection or sync event state, so it cannot establish full failure atomicity."
+        }
+      ],
+      "prior_locator_note": "The central requirements row names witness_revision b3ebcc7cfeda9849e0953ceea63c41e1f80a42ec, but that commit does not contain test/runtime_audit_w05_expense_lifecycle_test.dart. Its parent commit 55dbe0bb331c358b001108b100839934da26b75b does contain the cited test at lines 149-154. This is a locator discrepancy, not a change to the test's stated behavior.",
+      "test_candidate": {
+        "test_revision": "5e311857fda4ad24fb651453e204a07759e0957e",
+        "path": "test/runtime_audit_t01c_m01_w3_expense_draft_atomicity_test.dart",
+        "selector": "failed draft insert leaves no durable row, in-memory draft, or sync event",
+        "lines": "47-80",
+        "sha256": "0a3ca0509dd455f9f00fc494f94149af63885a48a9fa02742899a4950b58a5e7",
+        "fixture": "Isolated phase-5 SQLite AppStore owner fixture. Install a SQLite BEFORE INSERT trigger for one unique expense id, then call the owner service path once.",
+        "independent_expected_outcomes": "The injected insert throws; an independent SQL count finds zero expenses rows for that id; the AppStore expense collection contains no matching draft; and the number of matching sync changes remains equal to the pre-operation count.",
+        "static_prediction": "The existing method mutates memory and sync event state before awaiting persistence, so the last two invariants are predicted to be violated. This is source analysis only; the test was not executed."
+      },
+      "expected_invariant": "A draft creation that reports failure leaves durable SQLite state, application-visible expense state, and queued sync state all unchanged.",
+      "minimal_proposed_fix": "Persist the new draft first and publish the in-memory collection and sync event only after durable commit, or roll back both application-visible mutations on persistence failure.",
+      "future_focused_test": "Run the isolated trigger test only in the later authorized test phase; independently query SQLite and inspect the same AppStore collection and sync event stream.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
