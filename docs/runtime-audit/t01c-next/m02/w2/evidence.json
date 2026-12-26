@@ -466,7 +466,7 @@
       "requirement_id": "SET-015.sync",
       "test_path": "test/runtime_audit_w15_device_policy_test.dart",
       "selector": "AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook",
-      "reason": "After the profile update, directly reads sync_events by change ID and checks entity type, store identity, update operation, and the exact durable allowNegativeCashBalance=false payload. This proves the local persisted outbox envelope only; remote receiver application and ACK remain unobserved. Candidate execution remains NOT_RUN and the row stays PARTIAL."
+      "reason": "After the profile update, directly reads sync_events by change ID and checks entity type, store identity, update operation, and the exact durable allowNegativeCashBalance=false payload. It also checks pending_sync_changes and sync_queue cardinalities against the event's persisted isSynced state, including both effects when transport work is queued. This proves the local persisted outbox envelope only; remote receiver application and ACK remain unobserved. Candidate execution remains NOT_RUN and the row stays PARTIAL."
     },
     {
       "requirement_id": "SET-015.concurrency",

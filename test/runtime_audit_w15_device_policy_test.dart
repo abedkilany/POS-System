@@ -232,6 +232,24 @@ void main() {
           as Map<String, dynamic>)['allowNegativeCashBalance'],
       isFalse,
     );
+    final pendingEnvelopeCount = await SqliteMigrationManager.database!
+        .customSelect(
+      'SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = ?',
+      variables: <Variable<Object>>[Variable<String>(firstSync.id)],
+    ).getSingle();
+    final queuedEnvelopeCount = await SqliteMigrationManager.database!
+        .customSelect(
+      'SELECT COUNT(*) AS n FROM sync_queue WHERE change_id = ?',
+      variables: <Variable<Object>>[Variable<String>(firstSync.id)],
+    ).getSingle();
+    expect(
+      pendingEnvelopeCount.read<int>('n'),
+      firstSync.isSynced ? 0 : 1,
+    );
+    expect(
+      queuedEnvelopeCount.read<int>('n'),
+      firstSync.isSynced ? 0 : 1,
+    );
     final durablePolicyRow = await SqliteMigrationManager.database!.customSelect(
       "SELECT value FROM settings WHERE key = 'store_profile_v5'",
     ).getSingle();
