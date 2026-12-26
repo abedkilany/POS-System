@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "2a1ad908af88580f6c65659c75e46a6452499656",
+  "source_ledger_head": "17f3cac200e489ea63e7424b15ea7605d87d1c61",
+  "scope": "CUS-001.normal customer creation through the Sales quick-customer dialog",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-001.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_quick_customer_create_test.dart",
+        "selector": "CUS-001.normal quick customer dialog creates one durable customer row",
+        "line": 28
+      },
+      "verification_logic": "Opens the Sales payment dialog from a populated cart, invokes its add-customer control, fills the quick-customer form, and saves through the owning UI. It then independently queries SQLite for exactly one active customer row with the entered name, phone and address, and confirms the durable ID is present in the application customer list.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Authored against the owning UI and durable customer table; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
