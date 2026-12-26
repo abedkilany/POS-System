@@ -1,0 +1,8 @@
+# M03-W2 production round 28
+
+- Requested model: `gpt-6-luna / high`.
+- Runtime model and reasoning configuration: unverified; runtime introspection is unavailable.
+- Execution: `NOT_RUN` (test, analyzer, build, application, and actions were not invoked).
+- `AUX-067.sync` static review: `_openHostManager` fetches ICE configuration and starts the realtime signaling socket. On listener-only restart with no authenticated peer, the inspected path emits no serialized business sync event or ACK; the existing reconnect witness already checks signaling reconnect and unchanged in-memory and durable queues. A new test against this path would duplicate that no-replay witness, so no additional `AUX-067.sync` declaration was added.
+- Remaining W2 MISSING scope was rechecked. `AUX-002.cross_module` overlaps the accepted Settings-to-updater download witness; `AUX-004.reversal` and `AUX-040.reversal` have no compensating/restore operation in their inspected routes; `AUX-034.*` crosses into external Windows installer launch; `AUX-045.concurrency` has a synchronous new-chat transition and its prior concurrency candidate was withdrawn as duplicate; and `AUX-070.*` depends on the retired Direct control-plane client. The remaining `AUX-077` polling axes also call the default retired Direct control-plane client, so they cannot produce a successful consumed-pairing adoption through this app path. `AUX-043.invalid_boundary` and `AUX-077.sync` have transferred out of W2.
+- Disposition: no distinct safe M03-W2 MISSING witness was identified in this round; further progress requires an architect reassignment or a new supported operation/seam. No test declaration was added.
