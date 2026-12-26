@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "c708fec408547863f691607ea67a5eae0d7eb5ae",
+  "scope": "SAL-004 clear cart authorization gate on an existing draft cart",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-004.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_clear_cart_permission_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL004-PERMISSIONS",
+        "line": 12
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_clear_cart_permission_test.dart#L12",
+      "verification_logic": "Create one transient cart item as a salesCreate actor and assert Clear cart is enabled. Keep the same cart mounted while removing salesCreate and assert the control is disabled; restore salesCreate and assert it is enabled again. This directly compares owner-route authorization for a sales viewer and cashier; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
