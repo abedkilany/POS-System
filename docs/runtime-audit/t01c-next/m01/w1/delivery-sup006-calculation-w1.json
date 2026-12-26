@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "1f58a89b742f1830287c1f9eda959f0df28603f4",
+  "source_ledger_head": "1ce536a634d16c0b66ed994ca0b3870596c00720",
+  "scope": "SUP-006.calculation supplier statement output oracle limitation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SUP-006.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "witness": {
+        "source_path": "lib/features/accounts/account_statement_actions.dart",
+        "source_lines": "26-51",
+        "related_calculation_source": "lib/core/services/account_statement_pdf_service.dart:144-176,247-249",
+        "selector": "supplier statement route passes bounded transactions into PDF-only aggregate output"
+      },
+      "verification_logic": "Static source trace confirms the owner action supplies supplier transactions and selected from/to dates to PDF construction, where opening/running/closing balances and period debit/credit totals are computed. The visible account ledger does not expose these date-bounded output totals, and dispatch-only evidence cannot independently certify them.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "No structured non-PDF result is exposed for independent fixture-derived comparison. Inspecting generated PDF content is outside the requested evidence scope; keep the calculation axis open until a structured output oracle or an authorized owner contract exists.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
