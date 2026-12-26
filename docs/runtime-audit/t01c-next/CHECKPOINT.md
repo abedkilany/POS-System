@@ -489,3 +489,8 @@ Accepted `AUX-070.physical_reads_writes`: after the actual Settings import, succ
 ## Active checkpoint 73 — M03 connection indicator concurrency
 
 Accepted `AUX-057.concurrency`: while the actual HostConnectionIndicator’s first Direct ICE-config request is held, the 10-second refresh tick does not issue a second Host start request; after release, the realtime signaling attempt occurs. Scope is the local overlap guard, not peer reachability or business synchronization. Global balance: 2,354 accepted, 739 PARTIAL, 292 MISSING, and 43 BLOCKED (1,074 open). M03: 614 accepted, 98 PARTIAL, 45 MISSING, and 6 BLOCKED (149 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 74 — M03 successful backup-import route
+
+Accepted `AUX-070.normal` using the existing actual Settings import/Direct publication/reopen witness. No duplicate test was added. The route imports a changed product, publishes host_publish, settles the Host queue, and preserves local state after reopen. Global balance: 2,355 accepted, 739 PARTIAL, 291 MISSING, and 43 BLOCKED (1,073 open). M03: 615 accepted, 98 PARTIAL, 44 MISSING, and 6 BLOCKED (148 open). Execution remains `NOT_RUN`.

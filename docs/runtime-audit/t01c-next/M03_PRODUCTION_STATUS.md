@@ -570,3 +570,8 @@ Accepted `AUX-070.physical_reads_writes` after independent SQLite readback of th
 ## Continuation 66 update
 
 Accepted `AUX-057.concurrency` for the actual HostConnectionIndicator periodic refresh reusing an in-flight Direct listener start. The witness does not claim peer reachability or business synchronization. M03 now has 614 accepted, 98 PARTIAL, 45 MISSING, and 6 BLOCKED (149 open). W2 head: `95b91715485f0122c422a75432112dac7d273536`. Execution remains `NOT_RUN`.
+
+
+## Continuation 67 update
+
+Accepted `AUX-070.normal` through the existing 8a06c4e witness covering successful Settings backup import, Direct host_publish, queue drain, and store reopen. No duplicate test was added. M03 now has 615 accepted, 98 PARTIAL, 44 MISSING, and 6 BLOCKED (148 open). Execution remains `NOT_RUN`.

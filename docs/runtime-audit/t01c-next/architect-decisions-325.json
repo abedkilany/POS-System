@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-070.normal",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "8a06c4eb87574c985d965a9b51d8bdc108fab8d1",
+      "witness_revision": "8a06c4eb87574c985d965a9b51d8bdc108fab8d1",
+      "test_path": "test/runtime_audit_t01c_m03_w1_backup_import_direct_restart_test.dart",
+      "line": 57,
+      "selector": "Direct backup-import product and settled Host queue survive reopen",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "BACKUP_IMPORT_DIRECT_HOST_SUCCESS_PATH_COMPLETES",
+      "reason": "The unrun existing Settings witness starts a Host with Direct configured, imports a changed product, observes a successful host_publish relay with pending work, confirms the imported product and settled Host queue, then reopens the same store and verifies the local postimage. This covers the indexed successful backup-import route without adding a duplicate test. Execution remains NOT_RUN.",
+      "source_sha256": "21e54e881a012d652759c769df003083fe253aee3e3441be95a5f7fc063fd27b"
+    }
+  ]
+}

@@ -493,3 +493,8 @@ Accepted `AUX-070.physical_reads_writes`: an independent SQLite read of products
 ## Continuation 66 — periodic connection indicator overlap
 
 Accepted `AUX-057.concurrency`: while the indicator’s initial ICE-config request is held, its next timer tick does not start a second Direct Host check. The subsequent realtime attempt is observed after release. Global ledger: 2,354 accepted, 739 PARTIAL, 292 MISSING, and 43 BLOCKED (1,074 open); M03: 614 accepted, 98 PARTIAL, 45 MISSING, and 6 BLOCKED (149 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 67 — successful backup-import route
+
+Accepted `AUX-070.normal` through the existing successful Settings import/Direct publication witness; no duplicate declaration was added. Global ledger: 2,355 accepted, 739 PARTIAL, 291 MISSING, and 43 BLOCKED (1,073 open); M03: 615 accepted, 98 PARTIAL, 44 MISSING, and 6 BLOCKED (148 open). Execution remains `NOT_RUN`.
