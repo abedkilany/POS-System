@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-012.cross_module",
+      "manager": "M01",
+      "manager_head": "8f69e4142de7706a1062ab26f050302a4bc34f1f",
+      "witness_revision": "8f69e4142de7706a1062ab26f050302a4bc34f1f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+      "line": 38,
+      "end_line": 155,
+      "selector": "AUD-T01C-M01-W3-EXP012-CROSS_MODULE",
+      "reason": "After the visible category manager creates and saves a new category, the witness opens the expense-entry category selector, finds the newly created option, and selects it. This directly proves the category-management result reaches its named expense-entry consumer; the decision is limited to that consumer path and does not claim a submitted expense or report mapping. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
