@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "743f004a8cffa04a8e4595111ed832adfc34d10b",
+  "scope": "ACC-012.failure_atomicity cheque terminal transition boundary",
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-012.failure_atomicity",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {"path":"lib/core/services/accounting_service_cash_transfers.dart","lines":"497-523,525-550","rationale":"settleCheque and bounceCheque update the cheque terminal status and notify observers, then separately await _writeAuditLog; there is no encompassing transaction or rollback if the audit insert fails."}
+      ],
+      "existing_test_candidate": {
+        "test_revision":"8dc9984ab5fe4d562786aea3624ed6d189105421",
+        "path":"test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector":"settled or bounced cheques cannot transition twice",
+        "lines":"1068-1100",
+        "sha256":"fa5262af5fc1090f7454e9d09b8c8fb12b2a0bcd0eb3260d8ee5d209999899fe",
+        "coverage_limit":"This existing candidate checks repeated settle/bounce semantics and resulting terminal status/notes. It does not inject an audit-write failure or assert atomic rollback of status and observer effects.",
+        "execution":"NOT_RUN"
+      },
+      "rationale":"Static source reveals a split-write failure boundary for both terminal transitions. Keep the row PARTIAL and classify the concrete concern as an implementation defect; no failure witness is claimed.",
+      "minimal_future_fix":"Commit terminal status and audit row together, then notify observers only after commit.",
+      "execution":"NOT_RUN"
+    }
+  ]
+}
