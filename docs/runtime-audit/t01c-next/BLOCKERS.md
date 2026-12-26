@@ -223,3 +223,7 @@ Worker evidence for this continuation was published on the existing refs with ex
 ## M02 continuation 15
 
 The additional `INV-013.failure_atomicity` retry witness still observes a split on the first write; `PRD-007.retry_idempotency` observes two outbox events for replay; `INV-017.failure_atomicity` observes cancelled cache state with an open durable row after failure. These are partial findings only. No new policy or application repair was introduced.
+
+## M02 continuation 16
+
+`BAR-002.retry_idempotency` has a bounded retry witness but remains PARTIAL: two layout callbacks are observed after a `false` result, while the platform's physical side effect and idempotent delivery receipt remain unknown.

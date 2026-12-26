@@ -954,3 +954,7 @@ Three workers were spawned with requested model `gpt-6-luna` and reasoning `high
 ## M02 continuation 15 — partial evidence batch 02
 
 Three further distinct behavioral witnesses were published to the existing worker refs: W1 `5474dab379d7fa724ba88f104373562ec84f4aec`, W2 `66cb75682bdf70116e694d0a5e1ed1f03d96a383`, W3 `082a41fd48e8ee83d85051bbe3a3e0b623811aa3`. Each used the previously verified branch head as its expected parent. `INV-013.failure_atomicity`, `PRD-007.retry_idempotency`, and `INV-017.failure_atomicity` remain `PARTIAL` because they establish bounded failure or duplicate side effects rather than atomic recovery/idempotent delivery. M02 stays 512/644 accepted with 132 open (87 PARTIAL, 27 MISSING, 18 BLOCKED). All evidence is `NOT_RUN`; no app code, test run, Analyzer, Build, app or Actions.
+
+## M02 continuation 16 — barcode retry evidence
+
+`BAR-002.retry_idempotency` is now PARTIAL after direct UI evidence of a second layout dispatch following an unsuccessful (`false`) first platform result. The test observes a second PDF layout and stable settings/product barcode, but lacks a platform side-effect receipt and does not prove idempotent delivery. This is not a closure. M02 remains 512/644 accepted and 132 open (88 PARTIAL, 26 MISSING, 18 BLOCKED). W2 ref `audit/t01c/closeout/m02/w2` is at `4cec6035c0abbbf4ab051336309a711c424b2c1d`; it was moved from the verified parent using expected-SHA protection. All tests remain `NOT_RUN`; no app code or test execution.

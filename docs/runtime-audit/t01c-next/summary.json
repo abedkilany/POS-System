@@ -12,8 +12,8 @@
   },
   "after": {
     "ACCEPTED_NOT_RUN": 2307,
-    "PARTIAL": 493,
-    "MISSING": 583,
+    "PARTIAL": 494,
+    "MISSING": 582,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
@@ -634,8 +634,8 @@
     "accepted_not_run": 512,
     "open_total": 132,
     "open_by_status": {
-      "PARTIAL": 87,
-      "MISSING": 27,
+      "PARTIAL": 88,
+      "MISSING": 26,
       "BLOCKED": 18
     },
     "accepted_since_assignment_baseline": 351,
@@ -654,7 +654,7 @@
     "local_heads": {
       "architect": "30bd0f0a458b85f81bc51f0440453a463ea643f2",
       "W1": "5474dab379d7fa724ba88f104373562ec84f4aec",
-      "W2": "66cb75682bdf70116e694d0a5e1ed1f03d96a383",
+      "W2": "4cec6035c0abbbf4ab051336309a711c424b2c1d",
       "W3": "082a41fd48e8ee83d85051bbe3a3e0b623811aa3"
     },
     "actions_run": false,
@@ -662,7 +662,7 @@
     "remote_heads": {
       "architect": "30bd0f0a458b85f81bc51f0440453a463ea643f2",
       "W1": "5474dab379d7fa724ba88f104373562ec84f4aec",
-      "W2": "66cb75682bdf70116e694d0a5e1ed1f03d96a383",
+      "W2": "4cec6035c0abbbf4ab051336309a711c424b2c1d",
       "W3": "082a41fd48e8ee83d85051bbe3a3e0b623811aa3"
     },
     "session_start": {
@@ -683,7 +683,7 @@
       "W3": "audit/t01c/closeout/m02/w3"
     },
     "resume_point_note": "Final architect SHA is the tip of the architect ref after the session handoff commit; worker refs above are exact SHA-pinned checkpoints.",
-    "current_architect_commit_with_test_candidates": "52d2ce0efa57ba6bab16e3d2548495909b45430b"
+    "current_architect_commit_with_test_candidates": "be72f4ec5cf981aa7b7fc38334b2b6b8e9a250cc"
   },
   "continuation_14_newly_accepted": 1,
   "continuation_14_missing_to_partial": 1,
@@ -691,5 +691,8 @@
   "continuation_14_candidates_not_counted_as_closed": 5,
   "continuation_15_newly_accepted": 0,
   "continuation_15_partial_witnesses_added": 3,
-  "continuation_15_candidates_not_counted_as_closed": 3
+  "continuation_15_candidates_not_counted_as_closed": 3,
+  "continuation_16_newly_accepted": 0,
+  "continuation_16_missing_to_partial": 1,
+  "continuation_16_partial_candidates_reviewed": 1
 }

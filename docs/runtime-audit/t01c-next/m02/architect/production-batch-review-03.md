@@ -1,9 +1,8 @@
-# M02 architect static review — suspension persistence
+# M02 production and review batch 03
 
-Static review only; no tests or runtime commands were run. All cases remain `NOT_RUN`.
+Architect test checkpoint: `be72f4ec5cf981aa7b7fc38334b2b6b8e9a250cc`.
+All evidence remains `NOT_RUN`.
 
-W3's `SEC-014.restart` and `SEC-014.physical_reads_writes` witness at `test/runtime_audit_t01c_m02_w3_suspension_restart_test.dart` directly calls the AppStore suspension mark/clear methods. It reads `settings` and `local_key_values` for the client identity and suspension flag/reason/timestamp, closes and reopens validated SQLite into fresh AppStore instances, and checks that suspension and the cleared state survive those restarts. The local durable projection is source-aligned and useful partial evidence.
+`BAR-002.retry_idempotency` moved from `MISSING` to `PARTIAL` after a new BarcodeLabelsPage widget test observed a repeated same-intent dispatch following a `false` platform result. The first and second layout callbacks each produced PDF bytes; the platform results were `[false, true]`. Print options and the selected product barcode remained unchanged in the observed preferences, AppStore and SQLite. The callback proves a second layout request, not whether the external printer acted on the first request or whether remote delivery is idempotent. Do not count it as closed.
 
-The witness does not tap LoginGate's “Check resume status” action or drive `UnifiedSyncFactory.activeEngine(...).syncNow()` through a controlled transport. It therefore does not establish the indexed route's receiving peer, transport result, or user feedback. Keep both axes `PARTIAL` / `NOT_RUN`; do not claim route-level restart or physical transport coverage.
-
-Refs: `lib/data/app_store_access_auth.dart:149-169`; `lib/data/app_store_domains_runtime.dart:55-110`; `lib/features/security/login_gate_page_methods_01.dart:67-92`; `lib/core/sync_unified/sync_device_state.dart:732-761`.
+The witness was published to the existing W2 ref using its verified head as expected parent: `4cec6035c0abbbf4ab051336309a711c424b2c1d`. M02 is now 512 accepted with 132 open (88 PARTIAL, 26 MISSING, 18 BLOCKED). No application code changed; no tests, Analyzer, Build, app or Actions ran.
