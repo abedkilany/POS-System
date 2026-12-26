@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-019.normal",
+      "manager": "M01",
+      "manager_head": "e72a7232e65de8cd2c25b5107690ee21f3d819fb",
+      "witness_revision": "e72a7232e65de8cd2c25b5107690ee21f3d819fb",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_invoice_share_dispatch_test.dart",
+      "line": 54,
+      "end_line": 106,
+      "selector": "SAL-019.normal invoice history action dispatches a share request",
+      "reason": "The SalesPage recent-invoices path expands a persisted sale and activates Share PDF. The PrintingPlatform observer records exactly one share dispatch with the invoice filename, and the source sale remains present. It does not inspect PDF content. Static review supports the normal share route; execution remains NOT_RUN."
+    }
+  ]
+}

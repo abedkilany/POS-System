@@ -50918,6 +50918,51 @@
       "line": 9,
       "end_line": 68,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "ecdbbac4b49a9e807251ad59b82267e4cc227a3f",
+      "requirement_id": "PUR-013.normal",
+      "witness_ref": "ecdbbac4b49a9e807251ad59b82267e4cc227a3f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_history_normal_test.dart",
+      "selector": "AUD-T01C-M01-W3-PUR013-NORMAL",
+      "reason": "The witness creates a draft purchase with an exact supplier and line, independently reads the durable purchase and item rows, then opens the workstation history and checks the visible purchase number/supplier, draft status, line count, and fixture-derived total. This supports the indexed owner route; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 101,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "a95e322ec36b60d9889ea0c70c2b29a73e192b5b",
+      "requirement_id": "SAL-005.sync",
+      "witness_ref": "a95e322ec36b60d9889ea0c70c2b29a73e192b5b",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sale_edit_sync_payload_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL005-SYNC posted sale edit persists its exact edit_repost payload",
+      "reason": "After editing a posted sale, the witness independently reads the durable sale version/total and the single pending_sync_changes edit_repost payload with the exact sale ID, invoice, version, total, item identity/quantity/price, and sync envelope. This supports the persisted sync-state requirement; remote delivery is not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 119,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "e72a7232e65de8cd2c25b5107690ee21f3d819fb",
+      "requirement_id": "SAL-019.normal",
+      "witness_ref": "e72a7232e65de8cd2c25b5107690ee21f3d819fb",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_invoice_share_dispatch_test.dart",
+      "selector": "SAL-019.normal invoice history action dispatches a share request",
+      "reason": "The SalesPage recent-invoices path expands a persisted sale and activates Share PDF. The PrintingPlatform observer records exactly one share dispatch with the invoice filename, and the source sale remains present. It does not inspect PDF content. Static review supports the normal share route; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 54,
+      "end_line": 106,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88998,6 +89043,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 9,
         "end_line": 68,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-013.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates a draft purchase with an exact supplier and line, independently reads the durable purchase and item rows, then opens the workstation history and checks the visible purchase number/supplier, draft status, line count, and fixture-derived total. This supports the indexed owner route; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "ecdbbac4b49a9e807251ad59b82267e4cc227a3f",
+        "requirement_id": "PUR-013.normal",
+        "witness_ref": "ecdbbac4b49a9e807251ad59b82267e4cc227a3f",
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_history_normal_test.dart",
+        "selector": "AUD-T01C-M01-W3-PUR013-NORMAL",
+        "reason": "The witness creates a draft purchase with an exact supplier and line, independently reads the durable purchase and item rows, then opens the workstation history and checks the visible purchase number/supplier, draft status, line count, and fixture-derived total. This supports the indexed owner route; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 101,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-005.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After editing a posted sale, the witness independently reads the durable sale version/total and the single pending_sync_changes edit_repost payload with the exact sale ID, invoice, version, total, item identity/quantity/price, and sync envelope. This supports the persisted sync-state requirement; remote delivery is not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a95e322ec36b60d9889ea0c70c2b29a73e192b5b",
+        "requirement_id": "SAL-005.sync",
+        "witness_ref": "a95e322ec36b60d9889ea0c70c2b29a73e192b5b",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_edit_sync_payload_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL005-SYNC posted sale edit persists its exact edit_repost payload",
+        "reason": "After editing a posted sale, the witness independently reads the durable sale version/total and the single pending_sync_changes edit_repost payload with the exact sale ID, invoice, version, total, item identity/quantity/price, and sync envelope. This supports the persisted sync-state requirement; remote delivery is not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 119,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-019.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The SalesPage recent-invoices path expands a persisted sale and activates Share PDF. The PrintingPlatform observer records exactly one share dispatch with the invoice filename, and the source sale remains present. It does not inspect PDF content. Static review supports the normal share route; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e72a7232e65de8cd2c25b5107690ee21f3d819fb",
+        "requirement_id": "SAL-019.normal",
+        "witness_ref": "e72a7232e65de8cd2c25b5107690ee21f3d819fb",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_invoice_share_dispatch_test.dart",
+        "selector": "SAL-019.normal invoice history action dispatches a share request",
+        "reason": "The SalesPage recent-invoices path expands a persisted sale and activates Share PDF. The PrintingPlatform observer records exactly one share dispatch with the invoice filename, and the source sale remains present. It does not inspect PDF content. Static review supports the normal share route; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 54,
+        "end_line": 106,
         "execution": "NOT_RUN"
       }
     }

@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-013.normal",
+      "manager": "M01",
+      "manager_head": "ecdbbac4b49a9e807251ad59b82267e4cc227a3f",
+      "witness_revision": "ecdbbac4b49a9e807251ad59b82267e4cc227a3f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_history_normal_test.dart",
+      "line": 17,
+      "end_line": 101,
+      "selector": "AUD-T01C-M01-W3-PUR013-NORMAL",
+      "reason": "The witness creates a draft purchase with an exact supplier and line, independently reads the durable purchase and item rows, then opens the workstation history and checks the visible purchase number/supplier, draft status, line count, and fixture-derived total. This supports the indexed owner route; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SAL-005.sync",
+      "manager": "M01",
+      "manager_head": "a95e322ec36b60d9889ea0c70c2b29a73e192b5b",
+      "witness_revision": "a95e322ec36b60d9889ea0c70c2b29a73e192b5b",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sale_edit_sync_payload_test.dart",
+      "line": 13,
+      "end_line": 119,
+      "selector": "AUD-T01C-M01-W2-SAL005-SYNC posted sale edit persists its exact edit_repost payload",
+      "reason": "After editing a posted sale, the witness independently reads the durable sale version/total and the single pending_sync_changes edit_repost payload with the exact sale ID, invoice, version, total, item identity/quantity/price, and sync envelope. This supports the persisted sync-state requirement; remote delivery is not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}
