@@ -49088,6 +49088,111 @@
       "line": 87,
       "end_line": 98,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "12ff06ff1531b213f4c8441f7ade9ec173ae7be3",
+      "requirement_id": "SET-005.cross_module",
+      "witness_ref": "12ff06ff1531b213f4c8441f7ade9ec173ae7be3",
+      "test_path": "test/runtime_audit_t01c_m02_w1_branding_sale_snapshot_test.dart",
+      "selector": "AUD-T01C-M02-W1-SET-005-X-01 branding editor footer is frozen into posted sale snapshot",
+      "reason": "A settings.manage actor edits the invoice footer through the SettingsPage branding editor. The profile is independently read from SQLite, then the posted sale snapshot is verified both in the returned sale model and after an independent SQLite sales read. Accepts this branding setting to posted-sale snapshot handoff only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 39,
+      "end_line": 137,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+      "requirement_id": "SET-004.cross_module",
+      "witness_ref": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+      "test_path": "test/runtime_audit_t01c_m02_w2_settings_legal_invoice_consumer_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-004-X-01 legal settings update invoice document output",
+      "reason": "The actual legal settings UI saves a VAT value; SQLite confirms the durable profile. Rebuilding the invoice PDF with the updated profile produces a different PDF artifact with a valid PDF signature. Accepts this legal-profile to invoice-rendering handoff only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 27,
+      "end_line": 112,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "02b9de706400c7cbbe263ffbbf882b2ff16bb44d",
+      "requirement_id": "INV-002.concurrency",
+      "witness_ref": "02b9de706400c7cbbe263ffbbf882b2ff16bb44d",
+      "test_path": "test/runtime_audit_t01c_m02_w3_inventory_sales_warehouse_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-002-C-01 concurrent sale warehouse setting reaches SalesPage sale",
+      "reason": "Two sale-warehouse setting writes are launched together. The test reads the durable winning setting, then completes a SalesPage sale and independently verifies both the sale warehouse and stock movement use that winner. Accepts this concurrent settings winner to sale/inventory receiver behavior only; no broader ordering contract is claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 113,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+      "requirement_id": "SEC-001.concurrency",
+      "witness_ref": "3842553ca787b5263894bec264ee4a5b0f4842a6",
+      "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
+      "selector": "AUD-T01C-M02-W2-SEC-001-C-01 overlapping initial admin setup has one durable winner",
+      "reason": "Two initial-admin setup invocations race against empty durable users. The witness asserts exactly one successful result, one independently read durable user, one cached user matching it, and Host identity. Accepts this bounded first-bootstrap race outcome only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 60,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "375be6ad9f5ba418ea23846f72fbeb22af8a91d9",
+      "requirement_id": "INV-014.normal",
+      "witness_ref": "375be6ad9f5ba418ea23846f72fbeb22af8a91d9",
+      "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_reset_normal_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-014-N-01 reset counted line clears count and preserves stock",
+      "reason": "The count-line reset operation clears counted state, quantity, and note while preserving an open session. Independent durable reads verify the exact line postimage and unchanged warehouse/product stock quantity 8. Accepts this count-line reset behavior only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 84,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "a1daf616aa88efd50bb0c3c08f87ccac8f81e6ff",
+      "requirement_id": "PRD-002.physical_reads_writes",
+      "witness_ref": "a1daf616aa88efd50bb0c3c08f87ccac8f81e6ff",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_quick_add_ui_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-002-X-01",
+      "reason": "Following a real product editor action, independent SQLite queries verify the product row, retail product price row, and supplier product price row with exact product/supplier IDs and values. Accepts these physical read/write postimages for the edit only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 121,
+      "end_line": 158,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "a5666f3585af83ddc4378afc11d6b93041f7ca96",
+      "requirement_id": "AUX-063.calculation",
+      "witness_ref": "a5666f3585af83ddc4378afc11d6b93041f7ca96",
+      "test_path": "test/unified_batch_phase4_test.dart",
+      "selector": "AUD-T01C-M02-W2-AUX-063-CALC-01",
+      "reason": "A durable stock movement with quantity 7 and unit carrying value 3.25 is supplied to the batch cutover. The resulting positive inventory batch independently reads opening unit_cost 3.25, and the expected quantity and batch costing method are verified. Accepts this input-to-opening-valuation calculation only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 66,
+      "end_line": 130,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -84976,6 +85081,139 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 87,
         "end_line": 98,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-005.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A settings.manage actor edits the invoice footer through the SettingsPage branding editor. The profile is independently read from SQLite, then the posted sale snapshot is verified both in the returned sale model and after an independent SQLite sales read. Accepts this branding setting to posted-sale snapshot handoff only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "12ff06ff1531b213f4c8441f7ade9ec173ae7be3",
+        "requirement_id": "SET-005.cross_module",
+        "witness_ref": "12ff06ff1531b213f4c8441f7ade9ec173ae7be3",
+        "test_path": "test/runtime_audit_t01c_m02_w1_branding_sale_snapshot_test.dart",
+        "selector": "AUD-T01C-M02-W1-SET-005-X-01 branding editor footer is frozen into posted sale snapshot",
+        "reason": "A settings.manage actor edits the invoice footer through the SettingsPage branding editor. The profile is independently read from SQLite, then the posted sale snapshot is verified both in the returned sale model and after an independent SQLite sales read. Accepts this branding setting to posted-sale snapshot handoff only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 39,
+        "end_line": 137,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-004.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual legal settings UI saves a VAT value; SQLite confirms the durable profile. Rebuilding the invoice PDF with the updated profile produces a different PDF artifact with a valid PDF signature. Accepts this legal-profile to invoice-rendering handoff only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+        "requirement_id": "SET-004.cross_module",
+        "witness_ref": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+        "test_path": "test/runtime_audit_t01c_m02_w2_settings_legal_invoice_consumer_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-004-X-01 legal settings update invoice document output",
+        "reason": "The actual legal settings UI saves a VAT value; SQLite confirms the durable profile. Rebuilding the invoice PDF with the updated profile produces a different PDF artifact with a valid PDF signature. Accepts this legal-profile to invoice-rendering handoff only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 27,
+        "end_line": 112,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-002.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two sale-warehouse setting writes are launched together. The test reads the durable winning setting, then completes a SalesPage sale and independently verifies both the sale warehouse and stock movement use that winner. Accepts this concurrent settings winner to sale/inventory receiver behavior only; no broader ordering contract is claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "02b9de706400c7cbbe263ffbbf882b2ff16bb44d",
+        "requirement_id": "INV-002.concurrency",
+        "witness_ref": "02b9de706400c7cbbe263ffbbf882b2ff16bb44d",
+        "test_path": "test/runtime_audit_t01c_m02_w3_inventory_sales_warehouse_test.dart",
+        "selector": "AUD-T01C-M02-W3-INV-002-C-01 concurrent sale warehouse setting reaches SalesPage sale",
+        "reason": "Two sale-warehouse setting writes are launched together. The test reads the durable winning setting, then completes a SalesPage sale and independently verifies both the sale warehouse and stock movement use that winner. Accepts this concurrent settings winner to sale/inventory receiver behavior only; no broader ordering contract is claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 113,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-001.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two initial-admin setup invocations race against empty durable users. The witness asserts exactly one successful result, one independently read durable user, one cached user matching it, and Host identity. Accepts this bounded first-bootstrap race outcome only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+        "requirement_id": "SEC-001.concurrency",
+        "witness_ref": "3842553ca787b5263894bec264ee4a5b0f4842a6",
+        "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
+        "selector": "AUD-T01C-M02-W2-SEC-001-C-01 overlapping initial admin setup has one durable winner",
+        "reason": "Two initial-admin setup invocations race against empty durable users. The witness asserts exactly one successful result, one independently read durable user, one cached user matching it, and Host identity. Accepts this bounded first-bootstrap race outcome only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 60,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-014.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The count-line reset operation clears counted state, quantity, and note while preserving an open session. Independent durable reads verify the exact line postimage and unchanged warehouse/product stock quantity 8. Accepts this count-line reset behavior only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "375be6ad9f5ba418ea23846f72fbeb22af8a91d9",
+        "requirement_id": "INV-014.normal",
+        "witness_ref": "375be6ad9f5ba418ea23846f72fbeb22af8a91d9",
+        "test_path": "test/runtime_audit_t01c_m02_w1_inventory_count_reset_normal_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-014-N-01 reset counted line clears count and preserves stock",
+        "reason": "The count-line reset operation clears counted state, quantity, and note while preserving an open session. Independent durable reads verify the exact line postimage and unchanged warehouse/product stock quantity 8. Accepts this count-line reset behavior only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 84,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-002.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Following a real product editor action, independent SQLite queries verify the product row, retail product price row, and supplier product price row with exact product/supplier IDs and values. Accepts these physical read/write postimages for the edit only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "a1daf616aa88efd50bb0c3c08f87ccac8f81e6ff",
+        "requirement_id": "PRD-002.physical_reads_writes",
+        "witness_ref": "a1daf616aa88efd50bb0c3c08f87ccac8f81e6ff",
+        "test_path": "test/runtime_audit_t01c_m02_w3_product_quick_add_ui_test.dart",
+        "selector": "AUD-T01C-M02-W3-PRD-002-X-01",
+        "reason": "Following a real product editor action, independent SQLite queries verify the product row, retail product price row, and supplier product price row with exact product/supplier IDs and values. Accepts these physical read/write postimages for the edit only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 121,
+        "end_line": 158,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-063.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A durable stock movement with quantity 7 and unit carrying value 3.25 is supplied to the batch cutover. The resulting positive inventory batch independently reads opening unit_cost 3.25, and the expected quantity and batch costing method are verified. Accepts this input-to-opening-valuation calculation only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "a5666f3585af83ddc4378afc11d6b93041f7ca96",
+        "requirement_id": "AUX-063.calculation",
+        "witness_ref": "a5666f3585af83ddc4378afc11d6b93041f7ca96",
+        "test_path": "test/unified_batch_phase4_test.dart",
+        "selector": "AUD-T01C-M02-W2-AUX-063-CALC-01",
+        "reason": "A durable stock movement with quantity 7 and unit carrying value 3.25 is supplied to the batch cutover. The resulting positive inventory batch independently reads opening unit_cost 3.25, and the expected quantity and batch costing method are verified. Accepts this input-to-opening-valuation calculation only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 66,
+        "end_line": 130,
         "execution": "NOT_RUN"
       }
     }

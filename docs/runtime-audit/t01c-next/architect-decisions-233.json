@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-005.cross_module",
+      "manager": "M02",
+      "manager_head": "12ff06ff1531b213f4c8441f7ade9ec173ae7be3",
+      "witness_revision": "12ff06ff1531b213f4c8441f7ade9ec173ae7be3",
+      "test_path": "test/runtime_audit_t01c_m02_w1_branding_sale_snapshot_test.dart",
+      "line": 39,
+      "end_line": 137,
+      "selector": "AUD-T01C-M02-W1-SET-005-X-01 branding editor footer is frozen into posted sale snapshot",
+      "reason": "A settings.manage actor edits the invoice footer through the SettingsPage branding editor. The profile is independently read from SQLite, then the posted sale snapshot is verified both in the returned sale model and after an independent SQLite sales read. Accepts this branding setting to posted-sale snapshot handoff only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-004.cross_module",
+      "manager": "M02",
+      "manager_head": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+      "witness_revision": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+      "test_path": "test/runtime_audit_t01c_m02_w2_settings_legal_invoice_consumer_test.dart",
+      "line": 27,
+      "end_line": 112,
+      "selector": "AUD-T01C-M02-W2-SET-004-X-01 legal settings update invoice document output",
+      "reason": "The actual legal settings UI saves a VAT value; SQLite confirms the durable profile. Rebuilding the invoice PDF with the updated profile produces a different PDF artifact with a valid PDF signature. Accepts this legal-profile to invoice-rendering handoff only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-002.concurrency",
+      "manager": "M02",
+      "manager_head": "02b9de706400c7cbbe263ffbbf882b2ff16bb44d",
+      "witness_revision": "02b9de706400c7cbbe263ffbbf882b2ff16bb44d",
+      "test_path": "test/runtime_audit_t01c_m02_w3_inventory_sales_warehouse_test.dart",
+      "line": 14,
+      "end_line": 113,
+      "selector": "AUD-T01C-M02-W3-INV-002-C-01 concurrent sale warehouse setting reaches SalesPage sale",
+      "reason": "Two sale-warehouse setting writes are launched together. The test reads the durable winning setting, then completes a SalesPage sale and independently verifies both the sale warehouse and stock movement use that winner. Accepts this concurrent settings winner to sale/inventory receiver behavior only; no broader ordering contract is claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-001.concurrency",
+      "manager": "M02",
+      "manager_head": "da7bed12459cbe53d8be8dbe469b0bb58f6241a7",
+      "witness_revision": "3842553ca787b5263894bec264ee4a5b0f4842a6",
+      "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
+      "line": 13,
+      "end_line": 60,
+      "selector": "AUD-T01C-M02-W2-SEC-001-C-01 overlapping initial admin setup has one durable winner",
+      "reason": "Two initial-admin setup invocations race against empty durable users. The witness asserts exactly one successful result, one independently read durable user, one cached user matching it, and Host identity. Accepts this bounded first-bootstrap race outcome only; execution remains NOT_RUN."
+    }
+  ]
+}

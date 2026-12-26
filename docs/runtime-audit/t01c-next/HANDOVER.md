@@ -770,3 +770,17 @@ Worker heads verified on existing approved refs: W1 `3ef19e4a1593754a193eb3bb931
 Decision 232 accepted two additional distinct M02 pairs: `SET-022.cross_module` and `INV-024.cross_module`. Current M02 count is 473 accepted and 171 open (123 PARTIAL, 30 MISSING, 18 BLOCKED). The active inventory is regenerated from the current ledger; all evidence remains `NOT_RUN`. No partial improvement was counted as acceptance.
 
 Latest remote worker refs verified: W1 `65e35fb453ec508e84912f596e49a12d54514315`, W2 `77c4dccc2c7e60682afbf67452d2c6983acfb53`, W3 `e32ac185f7ee4bd265af288d82ddc6b8d9a93444`. All continue production on their approved branches. Requested worker overrides are `gpt-6-luna` / `high` with no independent runtime receipt; architect runtime model/effort is not independently observable. No application code changed; no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:25 UTC
+
+Decision 233 accepted four additional distinct M02 pairs: `SET-005.cross_module`, `SET-004.cross_module`, `INV-002.concurrency`, and `SEC-001.concurrency`. The latter records only the bounded first-admin race invariant witnessed by two overlapping setup calls. Current M02 count is 477 accepted and 167 open (120 PARTIAL, 29 MISSING, 18 BLOCKED). The active inventory was regenerated from the current ledger. All evidence remains `NOT_RUN`; no partial improvement was counted as acceptance.
+
+Latest remote W2/W3 refs verified at review were `da7bed12459cbe53d8be8dbe469b0bb58f6241a7` and `02b9de706400c7cbbe263ffbbf882b2ff16bb44d`. W1 has continued on its approved branch. Requested worker overrides remain `gpt-6-luna` / `high`, without independent runtime receipts; architect runtime model/effort remains unverified. No application code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:26 UTC
+
+Decision 234 accepted three additional pairs: `INV-014.normal`, `PRD-002.physical_reads_writes`, and `AUX-063.calculation`. Current M02 count is 480 accepted and 164 open (117 PARTIAL, 29 MISSING, 18 BLOCKED). The inventory reflects the current ledger; evidence remains `NOT_RUN`. No partial-only improvements were counted.
+
+Latest reviewed worker heads are W1 `375be6ad9f5ba418ea23846f72fbeb22af8a91d9`, W2 `a5666f3585af83ddc4378afc11d6b93041f7ca96`, and W3 `a1daf616aa88efd50bb0c3c08f87ccac8f81e6ff`. Workers continue production on existing approved refs. Requested worker model/effort is `gpt-6-luna` / `high`, without independent runtime receipts; architect runtime model/effort remains unverified. No application code changed and no Tests, Analyzer, Build, app, or Actions were run.
