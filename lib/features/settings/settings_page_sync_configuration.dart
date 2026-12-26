@@ -51,23 +51,32 @@ extension _SyncConfiguration on _UnifiedSyncSettingsCardState {
         // check must use the refresh token as well, otherwise an otherwise
         // valid subscription is displayed as "Locked by plan" after the
         // 15-minute access-token lifetime expires.
-        final result = await AccountAuthService().refreshSession(
-          accountToken: token,
-          refreshToken: cache?.refreshToken.trim() ?? '',
-        );
-        SyncDiagnosticsLog.add(
-          '[SYNC_TRACE] directPlanAccess:session '
-          'ok=${result.ok} '
-          'store=${result.storeId} '
-          'branch=${result.branchId} '
-          'status=${result.subscriptionStatus} '
-          'allowed=${result.directSyncEnabled} '
-          'message=${result.message}',
-        );
-        if (result.ok) {
-          await AccountAuthService.cacheOnlineResult(result,
-              mode: cache?.mode ?? 'login');
-          planAllowed = result.directSyncEnabled;
+        try {
+          final result = await AccountAuthService().refreshSession(
+            accountToken: token,
+            refreshToken: cache?.refreshToken.trim() ?? '',
+          );
+          SyncDiagnosticsLog.add(
+            '[SYNC_TRACE] directPlanAccess:session '
+            'ok=${result.ok} '
+            'store=${result.storeId} '
+            'branch=${result.branchId} '
+            'status=${result.subscriptionStatus} '
+            'allowed=${result.directSyncEnabled} '
+            'message=${result.message}',
+          );
+          if (result.ok) {
+            await AccountAuthService.cacheOnlineResult(result,
+                mode: cache?.mode ?? 'login');
+            planAllowed = result.directSyncEnabled;
+          }
+        } catch (error) {
+          // A session transport failure must not bypass the independent
+          // store entitlement lookup. The fallback remains fail-closed if
+          // it cannot obtain an authoritative positive response.
+          SyncDiagnosticsLog.add(
+            '[SYNC_TRACE] directPlanAccess:sessionFailed $error',
+          );
         }
       } else {
         SyncDiagnosticsLog.add(
