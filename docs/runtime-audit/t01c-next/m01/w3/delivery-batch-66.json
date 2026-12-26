@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "fb34ea7e10ee07baecad96a540752276c844854c",
+  "scope": "ACC-012 settled cheque sync implementation gap observation",
+  "bundle_summary": {
+    "keys": 0,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "ACC-012.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cheque_settlement_sync_gap_test.dart",
+        "selector": "AUD-T01C-M01-W3-ACC012-SYNC-GAP",
+        "line": 1
+      },
+      "verification_logic": "Create a pending cheque, attach the accounting mutation capture callback, settle it, and independently assert the local original-ID record changes to cleared status. Inspect in-memory and durable serialized accounting delta collections and observe neither contains the cheque family. This is a negative implementation-gap witness only; it does not claim synchronization coverage.",
+      "proposed_status": "BLOCKED_TECHNICAL",
+      "blocker": "The current accounting snapshot has no cheque collection, so a settle mutation cannot be delivered through cash_accounting_delta. A supported sync implementation or owner-approved scope decision is required; app code changes are outside this worker task.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
