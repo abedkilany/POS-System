@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "03c8b1d19e9b58d57cb6bfa438b38f676e08330c",
+  "scope": "Purchase cancellation reversal journal failure rolls the received purchase transaction back",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-010.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-PUR010-FAILURE-ATOMICITY reversal journal failure leaves received purchase intact",
+        "line": 12
+      },
+      "source_reference": "lib/data/app_store_purchases_reversal.dart:370-500",
+      "verification_logic": "Inject an abort on the purchase_reversal journal insert; assert the purchase status/reversal flag/total, stock, original posted journal, supplier account transaction count, and cancel sync event count remain unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; injected cancellation rollback remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
