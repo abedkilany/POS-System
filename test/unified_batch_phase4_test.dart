@@ -92,6 +92,70 @@ void main() {
 
     expect(first.cutoversCreated, 1);
     expect(second.cutoversCreated, 0);
+    final sourceWarehouse = await db.customSelect(
+      '''SELECT store_id, warehouse_id, product_id, quantity
+         FROM warehouse_inventory
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: const <Variable<Object>>[
+        Variable<String>('store-1'),
+        Variable<String>('main'),
+        Variable<String>('phase4-plain'),
+      ],
+    ).getSingle();
+    expect(sourceWarehouse.read<String>('store_id'), 'store-1');
+    expect(sourceWarehouse.read<String>('warehouse_id'), 'main');
+    expect(sourceWarehouse.read<String>('product_id'), 'phase4-plain');
+    expect(sourceWarehouse.read<double>('quantity'), 7);
+    final cutovers = await db.customSelect(
+      '''SELECT store_id, warehouse_id, product_id, cutover_at,
+                opening_batch_id, opening_quantity, opening_unit_cost
+         FROM unified_batch_cutovers
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: const <Variable<Object>>[
+        Variable<String>('store-1'),
+        Variable<String>('main'),
+        Variable<String>('phase4-plain'),
+      ],
+    ).get();
+    expect(cutovers, hasLength(1));
+    expect(cutovers.single.read<String>('store_id'), 'store-1');
+    expect(cutovers.single.read<String>('warehouse_id'), 'main');
+    expect(cutovers.single.read<String>('product_id'), 'phase4-plain');
+    expect(cutovers.single.read<String>('cutover_at'),
+        '2026-08-29T01:00:00.000Z');
+    expect(cutovers.single.read<double>('opening_quantity'), 7);
+    expect(cutovers.single.read<double>('opening_unit_cost'), 2.5);
+    final openingBatchId = cutovers.single.read<String>('opening_batch_id');
+    expect(openingBatchId, isNotEmpty);
+    final batchRows = await db.customSelect(
+      '''SELECT batch_id, quantity, reserved_quantity
+         FROM inventory_batch_balances
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: const <Variable<Object>>[
+        Variable<String>('store-1'),
+        Variable<String>('main'),
+        Variable<String>('phase4-plain'),
+      ],
+    ).get();
+    expect(batchRows, hasLength(1));
+    expect(batchRows.single.read<String>('batch_id'), openingBatchId);
+    expect(batchRows.single.read<double>('quantity'), 7);
+    expect(batchRows.single.read<double>('reserved_quantity'), 0);
+    final batchHeaders = await db.customSelect(
+      '''SELECT id, initial_quantity, unit_cost, store_id, product_id
+         FROM inventory_batches
+         WHERE store_id = ? AND product_id = ?''',
+      variables: const <Variable<Object>>[
+        Variable<String>('store-1'),
+        Variable<String>('phase4-plain'),
+      ],
+    ).get();
+    expect(batchHeaders, hasLength(1));
+    expect(batchHeaders.single.read<String>('id'), openingBatchId);
+    expect(batchHeaders.single.read<double>('initial_quantity'), 7);
+    expect(batchHeaders.single.read<double>('unit_cost'), 2.5);
+    expect(batchHeaders.single.read<String>('store_id'), 'store-1');
+    expect(batchHeaders.single.read<String>('product_id'), 'phase4-plain');
     final qty = await db
         .customSelect(
           "SELECT COALESCE(SUM(quantity), 0) AS qty FROM inventory_batch_balances WHERE store_id = 'store-1' AND warehouse_id = 'main' AND product_id = 'phase4-plain'",
