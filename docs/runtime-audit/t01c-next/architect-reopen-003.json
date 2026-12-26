@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "review_type": "alternate_owner_route_permission_bypass",
+  "execution": "NOT_RUN",
+  "reopened": [
+    {
+      "requirement_id": "SAL-003.permissions",
+      "prior_decision": 295,
+      "status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The accepted witness covered only the disabled Restore button. Static source review found the restoreHeldCarts keyboard shortcut calls _showHeldCartsDialog() without a canSell permission guard, and the dialog's held-cart ListTile calls _restoreHeldCart() directly, which has no permission check. The permission axis is therefore not certified across the owner route's alternate trigger. Keep the button-specific witness as support, but require a revised witness and source contract covering the keyboard route before acceptance.",
+      "sources": [
+        "test/runtime_audit_t01c_m01_w2_held_cart_permission_test.dart",
+        "lib/features/sales/sales_page_shortcuts_cart.dart:194-196",
+        "lib/features/sales/sales_page_held_carts_scanner.dart:154-210",
+        "lib/features/sales/sales_page_held_carts_scanner.dart:213-242"
+      ],
+      "corrected_candidate_revision": "",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

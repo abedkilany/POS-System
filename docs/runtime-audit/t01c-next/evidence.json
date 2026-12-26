@@ -50866,10 +50866,10 @@
       "witness_ref": "c8e7ae5eca1462fe8d14bf490d6dbe5954b72183",
       "test_path": "test/runtime_audit_t01c_m01_w2_held_cart_permission_test.dart",
       "selector": "AUD-T01C-M01-W2-SAL003-PERMISSION viewer without sales create cannot restore held cart",
-      "reason": "A held cart is created and persisted by a salesCreate actor, then SalesPage is remounted for a salesView-only actor. The Restore control has no callback and the durable held-cart payload remains present. Static review supports the permission boundary and retained state; execution remains NOT_RUN.",
+      "reason": "The accepted witness covered only the disabled Restore button. Static source review found the restoreHeldCarts keyboard shortcut calls _showHeldCartsDialog() without a canSell permission guard, and the dialog held-cart ListTile calls _restoreHeldCart() directly, which has no permission check. The permission axis is therefore not certified across the owner route alternate trigger. Keep the button-specific witness as support, but require a revised witness and source contract covering the keyboard route before acceptance.",
       "structural_issues": [],
-      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
-      "disposition": "ACCEPTED_NOT_RUN",
+      "notes": "Button-only permission witness; alternate keyboard route remains uncovered.",
+      "disposition": "REOPENED",
       "line": 17,
       "end_line": 124,
       "execution": "NOT_RUN"
@@ -88881,8 +88881,8 @@
       }
     },
     "SAL-003.permissions": {
-      "status": "ACCEPTED_NOT_RUN",
-      "reason": "A held cart is created and persisted by a salesCreate actor, then SalesPage is remounted for a salesView-only actor. The Restore control has no callback and the durable held-cart payload remains present. Static review supports the permission boundary and retained state; execution remains NOT_RUN.",
+      "status": "PARTIAL",
+      "reason": "The accepted witness covered only the disabled Restore button. Static source review found the restoreHeldCarts keyboard shortcut calls _showHeldCartsDialog() without a canSell permission guard, and the dialog held-cart ListTile calls _restoreHeldCart() directly, which has no permission check. The permission axis is therefore not certified across the owner route alternate trigger. Keep the button-specific witness as support, but require a revised witness and source contract covering the keyboard route before acceptance.",
       "case": {
         "manager": "M01",
         "head": "c8e7ae5eca1462fe8d14bf490d6dbe5954b72183",
@@ -88892,8 +88892,8 @@
         "selector": "AUD-T01C-M01-W2-SAL003-PERMISSION viewer without sales create cannot restore held cart",
         "reason": "A held cart is created and persisted by a salesCreate actor, then SalesPage is remounted for a salesView-only actor. The Restore control has no callback and the durable held-cart payload remains present. Static review supports the permission boundary and retained state; execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
-        "disposition": "ACCEPTED_NOT_RUN",
+        "notes": "Decision 295 was reopened after static review found an alternate keyboard route that bypasses the disabled Restore button.",
+        "disposition": "REOPENED",
         "line": 17,
         "end_line": 124,
         "execution": "NOT_RUN"
@@ -89186,6 +89186,19 @@
         "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
         "lib/features/sales/sales_page_held_carts_scanner.dart:154-190"
       ],
+      "execution": "NOT_RUN"
+    },
+    "SAL-003.permissions": {
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The accepted witness covered only the disabled Restore button. Static source review found the restoreHeldCarts keyboard shortcut calls _showHeldCartsDialog() without a canSell permission guard, and the dialog held-cart ListTile calls _restoreHeldCart() directly, which has no permission check. The permission axis is therefore not certified across the owner route alternate trigger. Keep the button-specific witness as support, but require a revised witness and source contract covering the keyboard route before acceptance.",
+      "sources": [
+        "test/runtime_audit_t01c_m01_w2_held_cart_permission_test.dart",
+        "lib/features/sales/sales_page_shortcuts_cart.dart:194-196",
+        "lib/features/sales/sales_page_held_carts_scanner.dart:154-210",
+        "lib/features/sales/sales_page_held_carts_scanner.dart:213-242"
+      ],
+      "status": "PARTIAL",
+      "prior_decision": 295,
       "execution": "NOT_RUN"
     }
   },
