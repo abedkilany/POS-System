@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "baseline": "76466c1e9771c13f0069ca68eace61dd3f849625",
+  "witness_correction_commit": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+  "execution": "NOT_RUN",
+  "status": "OWNER_AUTHORIZED_CENTRAL_STATIC_ACCEPTANCE_PARTIAL_TARGET",
+  "decisions": [
+    {
+      "requirement_id": "SAL-004.physical_reads_writes",
+      "manager": "M01",
+      "lane": "M01-W3",
+      "witness_revision": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_sal004_physical_test.dart",
+      "line": 17,
+      "end_line": 98,
+      "selector": "clear cart changes no durable sale or ledger rows",
+      "reason": "Independent static review: Actual confirmed UI cart clear takes populated sale and item preimage; full independent durable snapshots of sales, accounts, stock, journals and three sync queues are equal; item count changes from one to zero. Scope no durable writes from cart clearing. Execution remains NOT_RUN.",
+      "source_refs": [
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/features/sales/sales_page_shortcuts_cart.dart:298-323"
+      ],
+      "source_sha256": "7bfdce67904b046870452d945970ae61813cf43264cee43c74d6eeec967f5ee4"
+    },
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "manager": "M01",
+      "lane": "M01-W3",
+      "witness_revision": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_csh012_failure_atomicity_test.dart",
+      "line": 110,
+      "end_line": 312,
+      "selector": "rejected cash receipt print leaves its persisted voucher and ledger unchanged",
+      "reason": "Independent static review: Actual customer ledger receipt action dispatches the exact posted receipt to a rejecting printing observer, shows failure feedback and retains full voucher, account, cash and sync preimage and balance. Scope dispatch rejection, not physical printer recovery. Execution remains NOT_RUN.",
+      "source_refs": [
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/features/accounts/account_ledger_widgets.dart:263-305"
+      ],
+      "source_sha256": "fe5f58a517e3f34c7d9ec0ab172d0f1f11a87eb57174242265a1713256db105c"
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "manager": "M01",
+      "lane": "M01-W3",
+      "witness_revision": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_dlv004_concurrency_test.dart",
+      "line": 75,
+      "end_line": 232,
+      "selector": "AUD-T01C-ARCH-DLV004: duplicate in-flight delivery print is ignored and later reprint succeeds",
+      "reason": "Independent static review: Owner-delegated page-local note ID guard is installed synchronously and disables the pending button. Held printing callback demonstrates overlapping repeated tap does not dispatch; later explicit reprint does, with full persisted note unchanged. Not printer-side exactly-once. Execution remains NOT_RUN.",
+      "source_refs": [
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/features/sales/delivery_notes_page.dart:161-186",
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/features/sales/delivery_notes_page.dart:263-268"
+      ],
+      "source_sha256": "f52c64c4bdeb42c5d72a9d20e7a83b4cde31a8f5de6444441ce87c5b018aad1d"
+    },
+    {
+      "requirement_id": "INV-009.failure_atomicity",
+      "manager": "M02",
+      "lane": "M02-W3",
+      "witness_revision": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_inv009_failure_atomicity_test.dart",
+      "line": 33,
+      "end_line": 208,
+      "selector": "AUD-T01C-M02-W3-INV-009-FA-01 failed expiry journal insert rolls batch effects back",
+      "reason": "Independent static review: Temp trigger targets inventory_waste journal reference at the actual transaction stage after batch write. Exact exception is required and complete durable batch, stock, accounting and queue preimages and stock projection must remain equal. Execution remains NOT_RUN.",
+      "source_refs": [
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/data/app_store_inventory_count_reversal_batches.dart:415-479"
+      ],
+      "source_sha256": "1d2694800d511eaa01b442de7b00bf186a8b308d848f7ca3a9366092c7e83826"
+    },
+    {
+      "requirement_id": "INV-030.restart",
+      "manager": "M02",
+      "lane": "M02-W3",
+      "witness_revision": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+      "test_path": "test/runtime_audit_architect_inv030_restart_test.dart",
+      "line": 23,
+      "end_line": 181,
+      "selector": "AUD-T01C-ARCH-INV030 transfer draft is discarded after validated SQLite reopen",
+      "reason": "Independent static review: Actual transfer draft selection and quantity change, then fresh validated SQLite reopen and fresh store identity. Empty draft, no transfer order or queue/movement, and unchanged origin quantity verified. End-of-test SQLite reads use real event loop. Execution remains NOT_RUN.",
+      "source_refs": [
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/features/inventory/warehouse_transfer_page.dart:106-138"
+      ],
+      "source_sha256": "fdf0a6ba3baf2cb80005597634188d88d5211aae66c21a48f31e73b6d64b1e4c"
+    },
+    {
+      "requirement_id": "AUX-031.normal",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "witness_revision": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_aux031_settings_manifest_test.dart",
+      "line": 20,
+      "end_line": 123,
+      "selector": "M03 Settings update action fetches and rejects an incomplete manifest",
+      "reason": "Independent static review: Real Settings/About update action uses injected service client, sends GET and shows newer version and install action. Windows-gated; no downloads or installer execution. Execution remains NOT_RUN.",
+      "source_refs": [
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/features/settings/settings_page_update_widgets.dart:85-143",
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/core/services/app_update_service_io.dart:198-211"
+      ],
+      "source_sha256": "8281488da436cc51385538ee74f7f5851778ec720fe6e27520e7b23199166dc2"
+    },
+    {
+      "requirement_id": "AUX-031.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "witness_revision": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_aux031_settings_manifest_test.dart",
+      "line": 20,
+      "end_line": 123,
+      "selector": "M03 Settings update action fetches and rejects an incomplete manifest",
+      "reason": "Independent static review: Real Settings/About update action receives incomplete second manifest and shows up-to-date state, no version or install action and no installer path. Windows-gated; scope absent installer URL. Execution remains NOT_RUN.",
+      "source_refs": [
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/features/settings/settings_page_update_widgets.dart:85-143",
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/core/services/app_update_service_io.dart:198-211"
+      ],
+      "source_sha256": "8281488da436cc51385538ee74f7f5851778ec720fe6e27520e7b23199166dc2"
+    },
+    {
+      "requirement_id": "AUX-033.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "witness_revision": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+      "test_path": "test/runtime_audit_architect_aux033_update_cancel_test.dart",
+      "line": 69,
+      "end_line": 162,
+      "selector": "M03 updater cancellation aborts a local installer download",
+      "reason": "Independent static review: Actual Settings cancel action closes controlled response after 16/1024 bytes with normal EOF, checks exact partial bytes and cleared state/installer registration. Source has explicit cancelled check after cleanup before registration; Windows-gated; installer never run. Execution remains NOT_RUN.",
+      "source_refs": [
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/features/settings/settings_page_update_widgets.dart:229-245",
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/core/services/app_update_service_io.dart:270-278",
+        "76466c1e9771c13f0069ca68eace61dd3f849625:lib/core/services/app_update_service_io.dart:344-383"
+      ],
+      "source_sha256": "da812abeee0393e606bcf88d36e7db27c1f58dc3e592195c176b6b0a32fc16ae"
+    }
+  ],
+  "prior_rows": [
+    {
+      "requirement_id": "SAL-004.physical_reads_writes",
+      "after_status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Read the exact persisted state or output artifact through an independent observer.",
+      "witness_revision": "",
+      "witness_path": "",
+      "witness_selector": ""
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "after_status": "MISSING",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The witness shows two overlapping external print dispatches complete and the note row remains unchanged. It does not prove an owner-approved concurrency contract for duplicate external print jobs; the source has no in-flight guard and the candidate documents multiple dispatches. Keep open pending owner policy or an application change.",
+      "witness_revision": "07576d83ab675a281f59a6037c32bea9bd53963c",
+      "witness_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+      "witness_selector": "AUD-T01C-M01-W3-DLV004-CONCURRENCY"
+    },
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "after_status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "witness_revision": "",
+      "witness_path": "",
+      "witness_selector": ""
+    },
+    {
+      "requirement_id": "INV-009.failure_atomicity",
+      "after_status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "Inject failure at a relevant commit stage and compare the durable, application-visible and queue effects within the affected transaction.",
+      "witness_revision": "637081c527aded0938d048648c3e806bc5574b68",
+      "witness_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "witness_selector": "AUD-T01C-W11-INV009-ADJUST-RACE: batch stock cannot be overdrawn concurrently"
+    },
+    {
+      "requirement_id": "INV-030.restart",
+      "after_status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "witness_revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "witness_path": "test/runtime_audit_w12_traceability_test.dart",
+      "witness_selector": "AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated"
+    },
+    {
+      "requirement_id": "AUX-031.normal",
+      "after_status": "PARTIAL",
+      "reason_code": "W22-UPDATE-ENTRY-POINT",
+      "reason": "The tests parse AppUpdateInfo and compare fixed versions. The indexed Settings update-check action, data fetch and resulting action/feedback are not invoked.",
+      "witness_revision": "f6f20c023cd8758afff9414361019055f18b729c",
+      "witness_path": "test/runtime_audit_w22_update_manifest_test.dart",
+      "witness_selector": "update manifest metadata is normalized for local version comparison"
+    },
+    {
+      "requirement_id": "AUX-031.invalid_boundary",
+      "after_status": "PARTIAL",
+      "reason_code": "W22-UPDATE-ENTRY-POINT",
+      "reason": "The tests parse AppUpdateInfo and compare fixed versions. The indexed Settings update-check action, data fetch and resulting action/feedback are not invoked.",
+      "witness_revision": "f6f20c023cd8758afff9414361019055f18b729c",
+      "witness_path": "test/runtime_audit_w22_update_manifest_test.dart",
+      "witness_selector": "incomplete update manifest fields do not create an install candidate"
+    },
+    {
+      "requirement_id": "AUX-033.invalid_boundary",
+      "after_status": "PARTIAL",
+      "reason_code": "SERVICE_CANCEL_REMOVES_INSTALLER_RECORD_BUT_UI_CLEANUP_UNCOVERED",
+      "reason": "The unrun Windows-gated service witness cancels after receiving partial bytes and verifies the operation fails, no installer path is registered, and the artifact remains partial. It invokes the service cancellation callback directly, not the Settings cancel button, whose UI handler also clears the downloaded update. Keep PARTIAL and open for the exact UI cleanup path. Execution remains NOT_RUN.",
+      "witness_revision": "5859ab0d14b0b683437f2b0e7caf1ede7785f099",
+      "witness_path": "test/runtime_audit_t01c_m03_w2_update_download_cancel_boundary_test.dart",
+      "witness_selector": "M03 cancelled Windows update leaves no registered installer path"
+    }
+  ],
+  "held_open": [
+    {
+      "requirement_id": "AUX-069.retry_idempotency",
+      "reason": "The actual pairing flow uses UnifiedSyncFactory.directEngine, not a retired HTTP claim endpoint. Need a real isolated Direct-peer fixture forcing successful provisional claim then failed snapshot, followed by repeated intent and identity/settings/registry cardinality readback. No usable new witness at current revision."
+    },
+    {
+      "requirement_id": "AUX-078.normal",
+      "reason": "Settings entry actually calls _refreshDirectSyncPlanAccess, with AccountAuthService refresh followed by fallback through _controlPlaneService().checkDirectSyncPlanAccess. The latter constructs DirectControlPlaneService with the retired default HTTP client (throws). Positive refresh-only witness does not prove the full indexed policy; determine and implement the supported subscription authority instead of restoring retired transport."
+    },
+    {
+      "requirement_id": "AUX-078.physical_reads_writes",
+      "reason": "Same policy gap as AUX-078.normal. Need actual Settings entry with supported authority, positive and fallback outcomes, independent cache SQLite and secure-token readback; existing standalone service witness remains PARTIAL."
+    }
+  ]
+}

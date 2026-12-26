@@ -59588,6 +59588,134 @@
       "end_line": 145,
       "execution": "NOT_RUN",
       "witness_source_sha256": "5986b000146b49ddab6f3de8683b91bd284f229e084b58ab111e5640419422ce"
+    },
+    {
+      "manager": "M01",
+      "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "requirement_id": "SAL-004.physical_reads_writes",
+      "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_sal004_physical_test.dart",
+      "selector": "clear cart changes no durable sale or ledger rows",
+      "reason": "Independent static review: Actual confirmed UI cart clear takes populated sale and item preimage; full independent durable snapshots of sales, accounts, stock, journals and three sync queues are equal; item count changes from one to zero. Scope no durable writes from cart clearing. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 98,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7bfdce67904b046870452d945970ae61813cf43264cee43c74d6eeec967f5ee4"
+    },
+    {
+      "manager": "M01",
+      "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "requirement_id": "CSH-012.failure_atomicity",
+      "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_csh012_failure_atomicity_test.dart",
+      "selector": "rejected cash receipt print leaves its persisted voucher and ledger unchanged",
+      "reason": "Independent static review: Actual customer ledger receipt action dispatches the exact posted receipt to a rejecting printing observer, shows failure feedback and retains full voucher, account, cash and sync preimage and balance. Scope dispatch rejection, not physical printer recovery. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 110,
+      "end_line": 312,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "fe5f58a517e3f34c7d9ec0ab172d0f1f11a87eb57174242265a1713256db105c"
+    },
+    {
+      "manager": "M01",
+      "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "requirement_id": "DLV-004.concurrency",
+      "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_dlv004_concurrency_test.dart",
+      "selector": "AUD-T01C-ARCH-DLV004: duplicate in-flight delivery print is ignored and later reprint succeeds",
+      "reason": "Independent static review: Owner-delegated page-local note ID guard is installed synchronously and disables the pending button. Held printing callback demonstrates overlapping repeated tap does not dispatch; later explicit reprint does, with full persisted note unchanged. Not printer-side exactly-once. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 75,
+      "end_line": 232,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "f52c64c4bdeb42c5d72a9d20e7a83b4cde31a8f5de6444441ce87c5b018aad1d"
+    },
+    {
+      "manager": "M02",
+      "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "requirement_id": "INV-009.failure_atomicity",
+      "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_inv009_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-009-FA-01 failed expiry journal insert rolls batch effects back",
+      "reason": "Independent static review: Temp trigger targets inventory_waste journal reference at the actual transaction stage after batch write. Exact exception is required and complete durable batch, stock, accounting and queue preimages and stock projection must remain equal. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 33,
+      "end_line": 208,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "1d2694800d511eaa01b442de7b00bf186a8b308d848f7ca3a9366092c7e83826"
+    },
+    {
+      "manager": "M02",
+      "head": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+      "requirement_id": "INV-030.restart",
+      "witness_ref": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+      "test_path": "test/runtime_audit_architect_inv030_restart_test.dart",
+      "selector": "AUD-T01C-ARCH-INV030 transfer draft is discarded after validated SQLite reopen",
+      "reason": "Independent static review: Actual transfer draft selection and quantity change, then fresh validated SQLite reopen and fresh store identity. Empty draft, no transfer order or queue/movement, and unchanged origin quantity verified. End-of-test SQLite reads use real event loop. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 23,
+      "end_line": 181,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "fdf0a6ba3baf2cb80005597634188d88d5211aae66c21a48f31e73b6d64b1e4c"
+    },
+    {
+      "manager": "M03",
+      "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "requirement_id": "AUX-031.normal",
+      "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_aux031_settings_manifest_test.dart",
+      "selector": "M03 Settings update action fetches and rejects an incomplete manifest",
+      "reason": "Independent static review: Real Settings/About update action uses injected service client, sends GET and shows newer version and install action. Windows-gated; no downloads or installer execution. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 123,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "8281488da436cc51385538ee74f7f5851778ec720fe6e27520e7b23199166dc2"
+    },
+    {
+      "manager": "M03",
+      "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "requirement_id": "AUX-031.invalid_boundary",
+      "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+      "test_path": "test/runtime_audit_architect_aux031_settings_manifest_test.dart",
+      "selector": "M03 Settings update action fetches and rejects an incomplete manifest",
+      "reason": "Independent static review: Real Settings/About update action receives incomplete second manifest and shows up-to-date state, no version or install action and no installer path. Windows-gated; scope absent installer URL. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 123,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "8281488da436cc51385538ee74f7f5851778ec720fe6e27520e7b23199166dc2"
+    },
+    {
+      "manager": "M03",
+      "head": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+      "requirement_id": "AUX-033.invalid_boundary",
+      "witness_ref": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+      "test_path": "test/runtime_audit_architect_aux033_update_cancel_test.dart",
+      "selector": "M03 updater cancellation aborts a local installer download",
+      "reason": "Independent static review: Actual Settings cancel action closes controlled response after 16/1024 bytes with normal EOF, checks exact partial bytes and cleared state/installer registration. Source has explicit cancelled check after cleanup before registration; Windows-gated; installer never run. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 69,
+      "end_line": 162,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "da812abeee0393e606bcf88d36e7db27c1f58dc3e592195c176b6b0a32fc16ae"
     }
   ],
   "architect_decisions": {
@@ -79719,22 +79847,23 @@
       }
     },
     "DLV-004.concurrency": {
-      "status": "MISSING",
-      "reason": "The witness shows two overlapping external print dispatches complete and the note row remains unchanged. It does not prove an owner-approved concurrency contract for duplicate external print jobs; the source has no in-flight guard and the candidate documents multiple dispatches. Keep open pending owner policy or an application change.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Owner-delegated page-local note ID guard is installed synchronously and disables the pending button. Held printing callback demonstrates overlapping repeated tap does not dispatch; later explicit reprint does, with full persisted note unchanged. Not printer-side exactly-once. Execution remains NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "14b5069ce2d7a068a687d2675420429e2034fe90",
+        "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
         "requirement_id": "DLV-004.concurrency",
-        "witness_ref": "07576d83ab675a281f59a6037c32bea9bd53963c",
-        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
-        "selector": "AUD-T01C-M01-W3-DLV004-CONCURRENCY",
-        "reason": "The witness shows two overlapping external print dispatches complete and the note row remains unchanged. It does not prove an owner-approved concurrency contract for duplicate external print jobs; the source has no in-flight guard and the candidate documents multiple dispatches. Keep open pending owner policy or an application change.",
+        "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "test_path": "test/runtime_audit_architect_dlv004_concurrency_test.dart",
+        "selector": "AUD-T01C-ARCH-DLV004: duplicate in-flight delivery print is ignored and later reprint succeeds",
+        "reason": "Independent static review: Owner-delegated page-local note ID guard is installed synchronously and disables the pending button. Held printing callback demonstrates overlapping repeated tap does not dispatch; later explicit reprint does, with full persisted note unchanged. Not printer-side exactly-once. Execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": "Final scope recheck reopened this unexecuted candidate; evidence remains preserved but does not satisfy the indexed axis.",
-        "disposition": "MISSING",
-        "line": 73,
-        "end_line": 73,
-        "execution": "NOT_RUN"
+        "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 75,
+        "end_line": 232,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "f52c64c4bdeb42c5d72a9d20e7a83b4cde31a8f5de6444441ce87c5b018aad1d"
       }
     },
     "ACC-019.sync": {
@@ -110101,6 +110230,146 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "5986b000146b49ddab6f3de8683b91bd284f229e084b58ab111e5640419422ce"
       }
+    },
+    "SAL-004.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual confirmed UI cart clear takes populated sale and item preimage; full independent durable snapshots of sales, accounts, stock, journals and three sync queues are equal; item count changes from one to zero. Scope no durable writes from cart clearing. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "requirement_id": "SAL-004.physical_reads_writes",
+        "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "test_path": "test/runtime_audit_architect_sal004_physical_test.dart",
+        "selector": "clear cart changes no durable sale or ledger rows",
+        "reason": "Independent static review: Actual confirmed UI cart clear takes populated sale and item preimage; full independent durable snapshots of sales, accounts, stock, journals and three sync queues are equal; item count changes from one to zero. Scope no durable writes from cart clearing. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 98,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7bfdce67904b046870452d945970ae61813cf43264cee43c74d6eeec967f5ee4"
+      }
+    },
+    "CSH-012.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual customer ledger receipt action dispatches the exact posted receipt to a rejecting printing observer, shows failure feedback and retains full voucher, account, cash and sync preimage and balance. Scope dispatch rejection, not physical printer recovery. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "requirement_id": "CSH-012.failure_atomicity",
+        "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "test_path": "test/runtime_audit_architect_csh012_failure_atomicity_test.dart",
+        "selector": "rejected cash receipt print leaves its persisted voucher and ledger unchanged",
+        "reason": "Independent static review: Actual customer ledger receipt action dispatches the exact posted receipt to a rejecting printing observer, shows failure feedback and retains full voucher, account, cash and sync preimage and balance. Scope dispatch rejection, not physical printer recovery. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 110,
+        "end_line": 312,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "fe5f58a517e3f34c7d9ec0ab172d0f1f11a87eb57174242265a1713256db105c"
+      }
+    },
+    "INV-009.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Temp trigger targets inventory_waste journal reference at the actual transaction stage after batch write. Exact exception is required and complete durable batch, stock, accounting and queue preimages and stock projection must remain equal. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "requirement_id": "INV-009.failure_atomicity",
+        "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "test_path": "test/runtime_audit_architect_inv009_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M02-W3-INV-009-FA-01 failed expiry journal insert rolls batch effects back",
+        "reason": "Independent static review: Temp trigger targets inventory_waste journal reference at the actual transaction stage after batch write. Exact exception is required and complete durable batch, stock, accounting and queue preimages and stock projection must remain equal. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 33,
+        "end_line": 208,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "1d2694800d511eaa01b442de7b00bf186a8b308d848f7ca3a9366092c7e83826"
+      }
+    },
+    "INV-030.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual transfer draft selection and quantity change, then fresh validated SQLite reopen and fresh store identity. Empty draft, no transfer order or queue/movement, and unchanged origin quantity verified. End-of-test SQLite reads use real event loop. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+        "requirement_id": "INV-030.restart",
+        "witness_ref": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+        "test_path": "test/runtime_audit_architect_inv030_restart_test.dart",
+        "selector": "AUD-T01C-ARCH-INV030 transfer draft is discarded after validated SQLite reopen",
+        "reason": "Independent static review: Actual transfer draft selection and quantity change, then fresh validated SQLite reopen and fresh store identity. Empty draft, no transfer order or queue/movement, and unchanged origin quantity verified. End-of-test SQLite reads use real event loop. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 23,
+        "end_line": 181,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "fdf0a6ba3baf2cb80005597634188d88d5211aae66c21a48f31e73b6d64b1e4c"
+      }
+    },
+    "AUX-031.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Real Settings/About update action uses injected service client, sends GET and shows newer version and install action. Windows-gated; no downloads or installer execution. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "requirement_id": "AUX-031.normal",
+        "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "test_path": "test/runtime_audit_architect_aux031_settings_manifest_test.dart",
+        "selector": "M03 Settings update action fetches and rejects an incomplete manifest",
+        "reason": "Independent static review: Real Settings/About update action uses injected service client, sends GET and shows newer version and install action. Windows-gated; no downloads or installer execution. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 123,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "8281488da436cc51385538ee74f7f5851778ec720fe6e27520e7b23199166dc2"
+      }
+    },
+    "AUX-031.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Real Settings/About update action receives incomplete second manifest and shows up-to-date state, no version or install action and no installer path. Windows-gated; scope absent installer URL. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "requirement_id": "AUX-031.invalid_boundary",
+        "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "test_path": "test/runtime_audit_architect_aux031_settings_manifest_test.dart",
+        "selector": "M03 Settings update action fetches and rejects an incomplete manifest",
+        "reason": "Independent static review: Real Settings/About update action receives incomplete second manifest and shows up-to-date state, no version or install action and no installer path. Windows-gated; scope absent installer URL. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 123,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "8281488da436cc51385538ee74f7f5851778ec720fe6e27520e7b23199166dc2"
+      }
+    },
+    "AUX-033.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual Settings cancel action closes controlled response after 16/1024 bytes with normal EOF, checks exact partial bytes and cleared state/installer registration. Source has explicit cancelled check after cleanup before registration; Windows-gated; installer never run. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+        "requirement_id": "AUX-033.invalid_boundary",
+        "witness_ref": "6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed",
+        "test_path": "test/runtime_audit_architect_aux033_update_cancel_test.dart",
+        "selector": "M03 updater cancellation aborts a local installer download",
+        "reason": "Independent static review: Actual Settings cancel action closes controlled response after 16/1024 bytes with normal EOF, checks exact partial bytes and cleared state/installer registration. Source has explicit cancelled check after cleanup before registration; Windows-gated; installer never run. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect-owned corrected witness independently reviewed; static acceptance only.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 69,
+        "end_line": 162,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "da812abeee0393e606bcf88d36e7db27c1f58dc3e592195c176b6b0a32fc16ae"
+      }
     }
   },
   "reopened": {
@@ -110138,7 +110407,12 @@
       "sources": [
         "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart"
       ],
-      "status": "MISSING"
+      "status": "MISSING",
+      "resolution": {
+        "status": "ACCEPTED_NOT_RUN",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_05_2026-12-27.json",
+        "witness_ref": "76466c1e9771c13f0069ca68eace61dd3f849625"
+      }
     },
     "CSH-012.concurrency": {
       "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
@@ -114840,6 +115114,20 @@
         "ids": [
           "SET-022.invalid_boundary",
           "SET-015.invalid_boundary"
+        ]
+      },
+      {
+        "baseline": "76466c1e9771c13f0069ca68eace61dd3f849625",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_05_2026-12-27.json",
+        "ids": [
+          "SAL-004.physical_reads_writes",
+          "CSH-012.failure_atomicity",
+          "DLV-004.concurrency",
+          "INV-009.failure_atomicity",
+          "INV-030.restart",
+          "AUX-031.normal",
+          "AUX-031.invalid_boundary",
+          "AUX-033.invalid_boundary"
         ]
       }
     ]

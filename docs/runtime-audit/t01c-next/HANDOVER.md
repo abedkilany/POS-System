@@ -285,3 +285,8 @@ Owner authorized independent static review of 12 manager proposals: five accepte
 ## Central acceptance batch 04 — 2026-12-26
 
 Owner authorized static acceptance: `SET-022.invalid_boundary`, `SET-015.invalid_boundary`. See [CENTRAL_ACCEPTANCE_BATCH_04_2026-12-26.json](CENTRAL_ACCEPTANCE_BATCH_04_2026-12-26.json). Current ledger: 3,428 unique requirements; 3,014 accepted statically, 249 PARTIAL, 122 MISSING, 43 BLOCKED, 414 open (87.92%). Manager remaining: M01=103, M02=128, M03=183. All execution remains NOT_RUN; managers remain paused. Two remaining M02 proposals and nine M01/M03 proposals are under targeted architect correction.
+
+
+## Central acceptance batch 05 — 2026-12-27
+
+Owner authorized review of the eleven held architect proposals. Eight accepted as scoped static witnesses (NOT_RUN) after independent source/selector and full-file SHA-256 review: `SAL-004.physical_reads_writes`, `CSH-012.failure_atomicity`, `DLV-004.concurrency`, `INV-009.failure_atomicity`, `INV-030.restart`, `AUX-031.normal`, `AUX-031.invalid_boundary`, `AUX-033.invalid_boundary`. Two witnesses received test-only event-loop/fixture cleanup corrections at 6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed. See [CENTRAL_ACCEPTANCE_BATCH_05_2026-12-27.json](CENTRAL_ACCEPTANCE_BATCH_05_2026-12-27.json). Current ledger: 3,428 mandatory keys, 3,022 ACCEPTED_NOT_RUN (88.16%), 242 PARTIAL, 121 MISSING, 43 BLOCKED, 406 open. M01=100, M02=126, M03=180. Three Direct obligations remain held, not accepted: AUX-069.retry_idempotency, AUX-078.normal, AUX-078.physical_reads_writes. No manager/worker resumption, no production branch merge, no tests/analyzer/build/Actions. Phase OPEN.
