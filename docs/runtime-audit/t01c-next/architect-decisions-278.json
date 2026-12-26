@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-007.reversal",
+      "manager": "M01",
+      "manager_head": "5755bc2d732fe0eb14c7c1efea8589df9f398a3e",
+      "witness_revision": "1d4dd3a57e418f45cb1c8e99358850294867a219",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+      "line": 18,
+      "end_line": 119,
+      "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+      "reason": "The cancellation route produces a posted reversal journal linked to the original expense journal. Independent SQLite aggregation matches lines by account ID and checks the reversal debits equal original credits and reversal credits equal original debits for the 27.00 fixture. This directly proves the compensating financial reversal; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
