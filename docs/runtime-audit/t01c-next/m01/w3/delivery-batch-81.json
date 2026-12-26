@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "37ecdd50bd33606e1aa2499b5910bf35d3a3efe1",
+  "scope": "SAL-004 clear cart durable-state trace",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-004.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_clear_cart_physical_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL004-PHYSICAL-READS-WRITES",
+        "line": 15
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_clear_cart_physical_test.dart#L15",
+      "verification_logic": "Add a catalog product to the transient SalesPage cart, independently snapshot SQLite counts for sales, sale_items, account_transactions, and sale sync_events, confirm Clear cart and then assert the cart is empty while every durable count is unchanged. The owner operation only clears the transient cart and restores scanner mode; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
