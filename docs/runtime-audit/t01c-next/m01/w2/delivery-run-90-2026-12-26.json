@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "54631686907530d92d8cd1fd619dfee8f3d99dca",
+  "scope": "Retrying a full sale return preserves one return and one set of side effects",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-007.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_full_replay_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL007-RETRY-IDEMPOTENCY repeating full return leaves one credit note and one stock restoration",
+        "line": 14
+      },
+      "source_reference": "lib/features/sales/sales_page_sale_return_save.dart:129-157; lib/data/app_store_sales_returns_create_return.dart:4-60",
+      "verification_logic": "Create a full return using the owner operation's default full-return intent, reauthorize the same actor, and replay it. Assert the replay is rejected after the sale is fully returned, with one credit note, one posted return journal, one durable return sync event, and no second stock restoration.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; replay cardinality and persisted side effects remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
