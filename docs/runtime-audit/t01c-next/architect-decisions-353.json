@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-005.sync",
+      "manager": "M01",
+      "manager_head": "c70a193bbdca1ef7712178776bcb42dbe624c73c",
+      "witness_revision": "c70a193bbdca1ef7712178776bcb42dbe624c73c",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_role_sync_test.dart",
+      "line": 12,
+      "end_line": 100,
+      "selector": "AUD-T01C-M01-W2-ACC005-SYNC account role mutation serializes both mapping rows into accounting sync payload",
+      "reason": "The account-role owner mutation is wired through the registered accounting mutation listener and sync capture path. The test reads serialized sync_changes_v1 from SQLite, finds the new cash_accounting_delta event and independently verifies its accountingSettings payload contains both the semantic role row and legacy default row with the selected account ID; the durable settings rows match. It makes no external receiver/ACK claim. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

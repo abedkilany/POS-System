@@ -92079,6 +92079,55 @@
         ],
         "declaration_sha256": "a488ba7c2453bec31ddf6c3bb3d353f4ac73401fdb93ecf89c1fa4491c10c22d"
       }
+    },
+    "ACC-005.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The account-role owner mutation is wired through the registered accounting mutation listener and sync capture path. The test reads serialized sync_changes_v1 from SQLite, finds the new cash_accounting_delta event and independently verifies its accountingSettings payload contains both the semantic role row and legacy default row with the selected account ID; the durable settings rows match. It makes no external receiver/ACK claim. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "c70a193bbdca1ef7712178776bcb42dbe624c73c",
+        "requirement_id": "ACC-005.sync",
+        "witness_ref": "c70a193bbdca1ef7712178776bcb42dbe624c73c",
+        "test_path": "test/runtime_audit_t01c_m01_w2_account_role_sync_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC005-SYNC account role mutation serializes both mapping rows into accounting sync payload",
+        "reason": "The account-role owner mutation is wired through the registered accounting mutation listener and sync capture path. The test reads serialized sync_changes_v1 from SQLite, finds the new cash_accounting_delta event and independently verifies its accountingSettings payload contains both the semantic role row and legacy default row with the selected account ID; the durable settings rows match. It makes no external receiver/ACK claim. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 100,
+        "assertions": [
+          {
+            "line": 42,
+            "expression": "final serializedState = await database.customSelect("
+          },
+          {
+            "line": 55,
+            "expression": "expect(matchingEvents, hasLength(1));"
+          },
+          {
+            "line": 70,
+            "expression": "expect(roleRows, hasLength(2));"
+          },
+          {
+            "line": 71,
+            "expression": "expect("
+          },
+          {
+            "line": 81,
+            "expression": "final durableRoleRows = await database.customSelect("
+          },
+          {
+            "line": 86,
+            "expression": "expect(durableRoleRows, hasLength(2));"
+          },
+          {
+            "line": 87,
+            "expression": "expect("
+          }
+        ],
+        "declaration_sha256": "e15a52c063fa9471444e8187d7b0c5c7cd239596ae3364b23c9a783ea051943d"
+      }
     }
   },
   "reopened": {
