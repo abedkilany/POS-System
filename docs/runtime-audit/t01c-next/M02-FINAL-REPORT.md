@@ -545,3 +545,10 @@ W3's latest verified worker head is `a8233f124df9205d5612d2debf84d081bdc5cf9a`. 
 Decision 252 accepted `SET-018.cross_module`: SettingsPage barcode sound/vibration preferences reach the SalesPage barcode feedback path and produce the configured audio/haptic calls. Current M02 count is 500 accepted and 144 open; evidence remains `NOT_RUN`.
 
 W2's latest candidate is `INV-012.failure_atomicity`, which exposes a cache-only session after injected persistence failure and remains open. W3 is progressing into the next assigned row; W1 still has not advanced beyond its last MFG-012 batch despite repeated prompts. No application code changed and no Tests, Analyzer, Build, app, or Actions were run. Requested model/effort remains `gpt-6-luna` / `high`; runtime verification is unavailable for workers and architect.
+
+
+## M02 continuation — 2026-12-26 01:45 UTC
+
+Decision 253 accepted `MFG-012.normal`: the ManufacturingPage selection and print-options route reaches a successful captured PDF layout callback, while durable order fields and sync-event count remain unchanged. Current M02 count is 501 accepted and 143 open; evidence remains `NOT_RUN`. Worker-local commit `e0e3803549cf51f38acb1570b48c1ee650f88f10` was published to the existing W1 ref as mirror `59959f09fb8177a35b7184813f00a60f3c6dd61f`; the remote tree was verified identical to the worker's local tree.
+
+W1 and W3 continue production; W2 is working on concurrent warehouse report output. Requested worker configuration remains `gpt-6-luna` / `high` without independent runtime receipts; architect configuration is unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.

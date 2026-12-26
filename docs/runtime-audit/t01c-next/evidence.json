@@ -49493,6 +49493,21 @@
       "line": 16,
       "end_line": 140,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "e0e3803549cf51f38acb1570b48c1ee650f88f10",
+      "requirement_id": "MFG-012.normal",
+      "witness_ref": "e0e3803549cf51f38acb1570b48c1ee650f88f10",
+      "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_selected_print_normal_test.dart",
+      "selector": "AUD-T01C-M02-W1-MFG-012-N-01 selected manufacturing order reaches successful PDF callback",
+      "reason": "The actual ManufacturingPage selects a persisted manufacturing order, opens print options, and invokes the PrintService layout callback captured by a fake PrintingPlatform. The callback produces a nontrivial PDF artifact with a valid signature. Direct SQLite reads confirm the order row and sync-event count remain unchanged. Accepts this one-order successful page-to-PDF output path only; OS delivery and multi-order output are not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 90,
+      "end_line": 215,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85894,6 +85909,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 16,
         "end_line": 140,
+        "execution": "NOT_RUN"
+      }
+    },
+    "MFG-012.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual ManufacturingPage selects a persisted manufacturing order, opens print options, and invokes the PrintService layout callback captured by a fake PrintingPlatform. The callback produces a nontrivial PDF artifact with a valid signature. Direct SQLite reads confirm the order row and sync-event count remain unchanged. Accepts this one-order successful page-to-PDF output path only; OS delivery and multi-order output are not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "e0e3803549cf51f38acb1570b48c1ee650f88f10",
+        "requirement_id": "MFG-012.normal",
+        "witness_ref": "e0e3803549cf51f38acb1570b48c1ee650f88f10",
+        "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_selected_print_normal_test.dart",
+        "selector": "AUD-T01C-M02-W1-MFG-012-N-01 selected manufacturing order reaches successful PDF callback",
+        "reason": "The actual ManufacturingPage selects a persisted manufacturing order, opens print options, and invokes the PrintService layout callback captured by a fake PrintingPlatform. The callback produces a nontrivial PDF artifact with a valid signature. Direct SQLite reads confirm the order row and sync-event count remain unchanged. Accepts this one-order successful page-to-PDF output path only; OS delivery and multi-order output are not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 90,
+        "end_line": 215,
         "execution": "NOT_RUN"
       }
     }
