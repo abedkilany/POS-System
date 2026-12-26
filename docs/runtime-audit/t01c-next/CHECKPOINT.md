@@ -276,3 +276,7 @@ Owner authorized independent static acceptance of `AUX-074.invalid_boundary` aft
 ## Central acceptance batch 03 — 2026-12-26
 
 Owner authorized independent static review of 12 manager proposals: five accepted (`EXP-010.concurrency`, `EXP-011.concurrency`, `SUP-005.invalid_boundary`, `INV-027.concurrency`, `PRD-025.sync`), seven held open with specific corrections/decision requirements. See [CENTRAL_ACCEPTANCE_BATCH_03_2026-12-26.json](CENTRAL_ACCEPTANCE_BATCH_03_2026-12-26.json). Current ledger: 3,428 unique requirements; 3,012 accepted statically, 251 PARTIAL, 122 MISSING, 43 BLOCKED, 416 open (87.86%). Manager remaining: M01=103, M02=130, M03=183. All execution remains NOT_RUN. No production/test code changes, execution, merge or phase closure. M01 and M03 resume under revised exit gates, with existing workers and ownership.
+
+## Central acceptance batch 04 — 2026-12-26
+
+Owner authorized static acceptance: `SET-022.invalid_boundary`, `SET-015.invalid_boundary`. See [CENTRAL_ACCEPTANCE_BATCH_04_2026-12-26.json](CENTRAL_ACCEPTANCE_BATCH_04_2026-12-26.json). Current ledger: 3,428 unique requirements; 3,014 accepted statically, 249 PARTIAL, 122 MISSING, 43 BLOCKED, 414 open (87.92%). Manager remaining: M01=103, M02=128, M03=183. All execution remains NOT_RUN; managers remain paused. Two remaining M02 proposals and nine M01/M03 proposals are under targeted architect correction.

@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3012,
+    "ACCEPTED_NOT_RUN": 3014,
     "BLOCKED": 43,
-    "PARTIAL": 251,
+    "PARTIAL": 249,
     "MISSING": 122
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 87.8646,
-  "newly_accepted": 1693,
+  "accepted_percent_after": 87.923,
+  "newly_accepted": 1695,
   "reopened_or_unanchored": 4,
-  "net_change": 1689,
-  "open_mandatory": 416,
-  "open_historical_planning": 72,
+  "net_change": 1691,
+  "open_mandatory": 414,
+  "open_historical_planning": 71,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "PENDING_INDEPENDENT_REVIEW": 393,
-    "ACCEPTED_NOT_RUN": 1045,
+    "ACCEPTED_NOT_RUN": 1047,
     "MISSING": 4,
     "REOPENED": 1,
     "PARTIAL": 4,
@@ -39,15 +39,15 @@
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
     "M01": 796,
-    "M02": 444,
+    "M02": 446,
     "M03": 453
   },
   "remaining_by_responsibility": {
     "M01": 103,
-    "M02": 130,
+    "M02": 128,
     "M03": 183
   },
-  "accepted_distinct_witnesses_now": 1889,
+  "accepted_distinct_witnesses_now": 1891,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {
     "W14-PROFILE-REPLAY-CONTRACT": 10,
@@ -78,18 +78,18 @@
       "MISSING": 51,
       "BLOCKED": 15,
       "open": 103,
-      "state": "RESUMED_REMOTE_PUBLICATIONS_OBSERVED",
+      "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     },
     "m02": {
       "source_snapshot": "0d94d3dd2004a11c8c8b7d2227c336b7c0d1510d",
       "total": 644,
-      "ACCEPTED_NOT_RUN": 514,
-      "PARTIAL": 86,
+      "ACCEPTED_NOT_RUN": 516,
+      "PARTIAL": 84,
       "MISSING": 26,
       "BLOCKED": 18,
-      "open": 130,
-      "state": "RESUMED_REMOTE_PUBLICATIONS_OBSERVED",
+      "open": 128,
+      "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     },
     "m03": {
@@ -100,15 +100,15 @@
       "MISSING": 45,
       "BLOCKED": 10,
       "open": 183,
-      "state": "RESUMED_REMOTE_PUBLICATIONS_OBSERVED",
+      "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     }
   },
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
-  "activity_verification": "Owner authorized resumption; manager and worker GitHub publications observed. Actual live processes/model settings are not independently verified.",
-  "round_status": "OPEN / RESUMED; static closure-first review, no runtime execution authorized",
-  "final_checkpoint": "Central independent acceptance batch 03: five reviewed requirements",
+  "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
+  "round_status": "OPEN / PAUSED; architect-led static correction; no runtime execution",
+  "final_checkpoint": "Central independent acceptance batch 04: 2 reviewed requirements",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -119,11 +119,11 @@
     "groups": {
       "M02": {
         "total": 644,
-        "ACCEPTED_NOT_RUN": 514,
-        "PARTIAL": 86,
+        "ACCEPTED_NOT_RUN": 516,
+        "PARTIAL": 84,
         "MISSING": 26,
         "BLOCKED": 18,
-        "open": 130
+        "open": 128
       },
       "CENTRAL_UNASSIGNED": {
         "total": 1249,
@@ -200,7 +200,7 @@
     ],
     "triage_counts": {
       "FUNCTIONAL_DECISION": 32,
-      "UNRESOLVED": 278,
+      "UNRESOLVED": 276,
       "IMPLEMENTATION_DEFECT": 69,
       "TEST_ONLY": 26,
       "ENVIRONMENT": 11
@@ -213,6 +213,6 @@
       "M03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
     },
     "distinct_witness_definition": "Unique revision + path + selector; not test execution count.",
-    "follow_on_acceptances": 8
+    "follow_on_acceptances": 10
   }
 }

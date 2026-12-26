@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "baseline": "fc297c4f2512495362bb5a1156eb15c2d8a9d148",
+  "execution": "NOT_RUN",
+  "status": "OWNER_AUTHORIZED_CENTRAL_STATIC_ACCEPTANCE",
+  "decisions": [
+    {
+      "requirement_id": "SET-022.invalid_boundary",
+      "manager": "M02",
+      "lane": "M02-W2",
+      "manager_head": "9c73dfe406acca75f8be1a6ad2c369b90f690bde",
+      "proposal_path": "docs/runtime-audit/t01c-next/m02/architect/SET-022-invalid-boundary-manager-review-01.md",
+      "witness_revision": "02858795c1a92bf4e3c42a1aa9b92894feebd9b2",
+      "test_path": "test/runtime_audit_t01c_m02_w2_financial_defaults_ui_invalid_test.dart",
+      "line": 18,
+      "end_line": 123,
+      "selector": "AUD-T01C-M02-W2-SET-022-I-03 invalid persisted financial defaults render safe editor values",
+      "source_sha256": "facbbfc85f0a1d590eed8176307e3010d7ec2b2a022d3f5134d749f1903ab501",
+      "source_refs": [
+        "02858795c1a92bf4e3c42a1aa9b92894feebd9b2:lib/features/settings/settings_page_financial_actions.dart:22-239"
+      ],
+      "reason": "Independent static review: malformed persisted currency defaults in both authoritative and compatibility rows render USD fallbacks through the actual Currency & Pricing editor; both raw rows remain unchanged. Scoped to malformed persisted defaults, not save normalization or remote behavior. Full-file SHA-256 matches; execution NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-015.invalid_boundary",
+      "manager": "M02",
+      "lane": "M02-W2",
+      "manager_head": "88de41adda9b846b5300b33abab2706f00c8d4c8",
+      "proposal_path": "docs/runtime-audit/t01c-next/m02/architect/SET-015-invalid-boundary-manager-review-01.md",
+      "witness_revision": "abd64f780293d60e3dcf66e787dd1f3b031866ea",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_invalid_ui_test.dart",
+      "line": 19,
+      "end_line": 145,
+      "selector": "AUD-T01C-M02-W2-SET-015-I-02 malformed persisted cash policy renders safe Settings value",
+      "source_sha256": "5986b000146b49ddab6f3de8683b91bd284f229e084b58ab111e5640419422ce",
+      "source_refs": [
+        "abd64f780293d60e3dcf66e787dd1f3b031866ea:lib/features/settings/settings_page_sections.dart:196-212"
+      ],
+      "reason": "Independent static review: malformed persisted string true renders the actual negative-cash policy switch false; both persisted profile rows remain unchanged. The accounting policy denies an outflow of 25 against 10 and independent durable cash balance remains 10. Scoped to malformed persisted policy and denial; no remote claim. Full-file SHA-256 matches; execution NOT_RUN."
+    }
+  ],
+  "prior_rows": [
+    {
+      "requirement_id": "SET-022.invalid_boundary",
+      "after_status": "PARTIAL",
+      "reason_code": "W14_RECONSIDERED_AXIS",
+      "reason": "The constant-expression defect was repaired and this declaration is registered. Full credit remains pending for the exact indexed boundary, consumer, durable failure point or affected field; see the declaration and the original obligation.",
+      "witness_revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "witness_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "witness_selector": "AUD-T01C-W14-SET-002-I-01 AUD-T01C-W14-SET-003-I-01 AUD-T01C-W14-SET-004-I-01 AUD-T01C-W14-SET-005-I-01 AUD-T01C-W14-SET-007-I-01 AUD-T01C-W14-SET-008-I-01 AUD-T01C-W14-SET-020-I-01 AUD-T01C-W14-SET-022-I-01 invalid persisted profile values fall back safely",
+      "previous_evidence_decision": null
+    },
+    {
+      "requirement_id": "SET-015.invalid_boundary",
+      "after_status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "witness_revision": "",
+      "witness_path": "",
+      "witness_selector": "",
+      "previous_evidence_decision": null
+    }
+  ],
+  "held_open": []
+}

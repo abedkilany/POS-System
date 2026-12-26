@@ -59556,6 +59556,38 @@
       "end_line": 223,
       "execution": "NOT_RUN",
       "witness_source_sha256": "bb5ffbfab1828c5a26978bf8a42c73ff4888bd08d81f85b2addb0a044dceb8e1"
+    },
+    {
+      "manager": "M02",
+      "head": "9c73dfe406acca75f8be1a6ad2c369b90f690bde",
+      "requirement_id": "SET-022.invalid_boundary",
+      "witness_ref": "02858795c1a92bf4e3c42a1aa9b92894feebd9b2",
+      "test_path": "test/runtime_audit_t01c_m02_w2_financial_defaults_ui_invalid_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-022-I-03 invalid persisted financial defaults render safe editor values",
+      "reason": "Independent static review: malformed persisted currency defaults in both authoritative and compatibility rows render USD fallbacks through the actual Currency & Pricing editor; both raw rows remain unchanged. Scoped to malformed persisted defaults, not save normalization or remote behavior. Full-file SHA-256 matches; execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 123,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "facbbfc85f0a1d590eed8176307e3010d7ec2b2a022d3f5134d749f1903ab501"
+    },
+    {
+      "manager": "M02",
+      "head": "88de41adda9b846b5300b33abab2706f00c8d4c8",
+      "requirement_id": "SET-015.invalid_boundary",
+      "witness_ref": "abd64f780293d60e3dcf66e787dd1f3b031866ea",
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_invalid_ui_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-015-I-02 malformed persisted cash policy renders safe Settings value",
+      "reason": "Independent static review: malformed persisted string true renders the actual negative-cash policy switch false; both persisted profile rows remain unchanged. The accounting policy denies an outflow of 25 against 10 and independent durable cash balance remains 10. Scoped to malformed persisted policy and denial; no remote claim. Full-file SHA-256 matches; execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 19,
+      "end_line": 145,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "5986b000146b49ddab6f3de8683b91bd284f229e084b58ab111e5640419422ce"
     }
   ],
   "architect_decisions": {
@@ -110029,6 +110061,46 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "bb5ffbfab1828c5a26978bf8a42c73ff4888bd08d81f85b2addb0a044dceb8e1"
       }
+    },
+    "SET-022.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: malformed persisted currency defaults in both authoritative and compatibility rows render USD fallbacks through the actual Currency & Pricing editor; both raw rows remain unchanged. Scoped to malformed persisted defaults, not save normalization or remote behavior. Full-file SHA-256 matches; execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "9c73dfe406acca75f8be1a6ad2c369b90f690bde",
+        "requirement_id": "SET-022.invalid_boundary",
+        "witness_ref": "02858795c1a92bf4e3c42a1aa9b92894feebd9b2",
+        "test_path": "test/runtime_audit_t01c_m02_w2_financial_defaults_ui_invalid_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-022-I-03 invalid persisted financial defaults render safe editor values",
+        "reason": "Independent static review: malformed persisted currency defaults in both authoritative and compatibility rows render USD fallbacks through the actual Currency & Pricing editor; both raw rows remain unchanged. Scoped to malformed persisted defaults, not save normalization or remote behavior. Full-file SHA-256 matches; execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 123,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "facbbfc85f0a1d590eed8176307e3010d7ec2b2a022d3f5134d749f1903ab501"
+      }
+    },
+    "SET-015.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: malformed persisted string true renders the actual negative-cash policy switch false; both persisted profile rows remain unchanged. The accounting policy denies an outflow of 25 against 10 and independent durable cash balance remains 10. Scoped to malformed persisted policy and denial; no remote claim. Full-file SHA-256 matches; execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "88de41adda9b846b5300b33abab2706f00c8d4c8",
+        "requirement_id": "SET-015.invalid_boundary",
+        "witness_ref": "abd64f780293d60e3dcf66e787dd1f3b031866ea",
+        "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_invalid_ui_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-015-I-02 malformed persisted cash policy renders safe Settings value",
+        "reason": "Independent static review: malformed persisted string true renders the actual negative-cash policy switch false; both persisted profile rows remain unchanged. The accounting policy denies an outflow of 25 against 10 and independent durable cash balance remains 10. Scoped to malformed persisted policy and denial; no remote claim. Full-file SHA-256 matches; execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "end_line": 145,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "5986b000146b49ddab6f3de8683b91bd284f229e084b58ab111e5640419422ce"
+      }
     }
   },
   "reopened": {
@@ -114760,6 +114832,14 @@
           "SUP-005.invalid_boundary",
           "INV-027.concurrency",
           "PRD-025.sync"
+        ]
+      },
+      {
+        "baseline": "fc297c4f2512495362bb5a1156eb15c2d8a9d148",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_04_2026-12-26.json",
+        "ids": [
+          "SET-022.invalid_boundary",
+          "SET-015.invalid_boundary"
         ]
       }
     ]
