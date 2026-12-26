@@ -18,8 +18,13 @@ void main() {
   testWidgets(
     'failed post-claim Direct snapshot restores provisional identity and settings',
     (tester) async {
-      final fixture = (await tester.runAsync(
+      final directory =
+          Directory.systemTemp.createTempSync('m03-direct-rollback-reopen-');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final databaseFile = File('${directory.path}/store.sqlite');
+      var fixture = (await tester.runAsync(
         () => M03Fixture.open(
+          file: databaseFile,
           role: DeviceRole.client,
           syncMode: SyncMode.localOnly,
         ),
@@ -155,6 +160,32 @@ void main() {
       expect(directSettings.setupComplete, isFalse);
       expect(
         directSettings.stunServer,
+        'stun:prior-settings.example:3478',
+      );
+      expect(
+        LocalDatabaseService.getString(DirectSyncSettings.storageKey),
+        persistedDirectSettingsBefore,
+      );
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(fixture.close);
+      fixture = (await tester.runAsync(
+        () => M03Fixture.open(
+          file: databaseFile,
+          role: DeviceRole.client,
+          syncMode: SyncMode.localOnly,
+        ),
+      ))!;
+      expect(fixture.store.runtime.identity.toJson(), identityBefore);
+      expect(
+        LocalDatabaseService.getString('app_identity_v1'),
+        persistedIdentityBefore,
+      );
+      final reopenedDirectSettings = DirectSyncSettings.load();
+      expect(reopenedDirectSettings.peerDeviceId, isEmpty);
+      expect(reopenedDirectSettings.setupComplete, isFalse);
+      expect(
+        reopenedDirectSettings.stunServer,
         'stun:prior-settings.example:3478',
       );
       expect(
