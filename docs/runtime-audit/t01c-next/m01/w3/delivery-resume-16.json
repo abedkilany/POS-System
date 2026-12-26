@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "282b10960bac11f4c20acdcce39c3fc4527f5d2d",
+  "scope": "DLV-004 retry and concurrency witnesses with isolated durable assertions",
+  "execution": "NOT_RUN",
+  "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+  "source_references": [
+    {"path":"lib/features/sales/delivery_notes_page.dart","lines":"160-172,249-255","rationale":"The selected delivery-note Print action calls _printNote(note), which builds a report for that note and dispatches SimpleReportPdfService.printReport."},
+    {"path":"lib/core/services/simple_report_pdf_service.dart","lines":"12-51","rationale":"The report service builds PDF bytes and delegates to PrintService; this path contains no delivery-note or sale mutation call."}
+  ],
+  "test_candidate": {
+    "test_revision":"282b10960bac11f4c20acdcce39c3fc4527f5d2d",
+    "path":"test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+    "selector":"AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note",
+    "test_lines":"74-225",
+    "sha256":"37cabd0f7d0dbe6781f8b2821e9a6db5e25d634b624f86cb578341894398f1a7",
+    "fixture":"Isolated phase-5 SQLite store with one product, a paid three-unit sale and a delivery note created from that sale; owner route opened with deliveryNotesManage permission. A PrintingPlatform observer captures outputs and can hold layoutPdf behind a Completer barrier.",
+    "execution":"NOT_RUN"
+  },
+  "requirements": [
+    {
+      "requirement_id":"DLV-004.retry_idempotency",
+      "current_status":"MISSING",
+      "current_category":"NO_WORKER_CLAIM",
+      "proposed_status":"ACCEPTED_NOT_RUN",
+      "proposed_category":"TEST_ONLY",
+      "assertion_lines":"195-206",
+      "independently_expected_assertions":"After the second sequential explicit print intent, the platform has observed two calls and two PDF outputs; a fresh direct SQL query immediately after the replay returns the exact same sale_id, status, and deleted_at row as the pre-dispatch SQL snapshot. This certifies that retrying output generation does not duplicate or alter the durable delivery note.",
+      "scope_limit":"Each explicit print intent is expected to dispatch its own PDF. The invariant is stable persisted business state across a repeated output request, not suppression of a requested external print.",
+      "overlap_review":"The pinned accepted DLV-004 normal/permissions/physical rows use old test blob a9f4d347f5e8faf3fc3e127db6487f73cf97f3ec9daa80ef541dc23fbfb89684; this witness blob is 37cabd0f7d0dbe6781f8b2821e9a6db5e25d634b624f86cb578341894398f1a7. No accepted retry case key is recorded. The test update is a distinct, isolated after-replay durable assertion.",
+      "execution":"NOT_RUN"
+    },
+    {
+      "requirement_id":"DLV-004.concurrency",
+      "current_status":"MISSING",
+      "current_category":"AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "proposed_status":"ACCEPTED_NOT_RUN",
+      "proposed_category":"TEST_ONLY",
+      "assertion_lines":"208-224",
+      "independently_expected_assertions":"While one print callback is held, two more owner-route print intents are tapped. The observer records four total calls and four completed PDF outputs. An independent SQL read after release matches the exact pre-dispatch delivery_notes sale_id, status, and deleted_at row; no tester exception occurs.",
+      "scope_limit":"Each concurrent explicit print intent is expected to dispatch its own PDF. The invariant is that overlapping external output does not mutate or duplicate durable delivery-note state.",
+      "overlap_review":"This is a separate barrier-based assertion window from the sequential replay at lines 195-206. The pinned DLV-004.concurrency candidate blob is a02ccbf15be29a57e6db7a91e91b38d8501f5ec9a468fc13da02ebb983035b50; the current test adds the isolated retry assertion and has a distinct blob. No accepted concurrency case key is recorded.",
+      "execution":"NOT_RUN"
+    }
+  ]
+}
