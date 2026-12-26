@@ -680,9 +680,9 @@
     },
     {
       "requirement_id": "SET-022.invalid_boundary",
-      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
-      "selector": "AUD-T01C-W14-SET-022-I-02 invalid persisted financial defaults normalize through AppStore reload",
-      "reason": "Seeds malformed persisted base/product/invoice/payment currency defaults in the authoritative settings row and compatibility mirror, reloads through AppStore, checks all four runtime defaults normalize to USD, and verifies the malformed durable preimage remains. This covers persisted-boundary normalization through the runtime owner but not UI entry or repaired persistence; remains PARTIAL/NOT_RUN."
+      "test_path": "test/runtime_audit_t01c_m02_w2_financial_defaults_ui_invalid_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-022-I-03 invalid persisted financial defaults render safe editor values",
+      "reason": "Seeds malformed persisted base/product/invoice/payment currency defaults in the authoritative settings row and compatibility mirror, reloads through AppStore, opens the actual Settings currency/pricing editor, and checks the four relevant DropdownButtonFormField initial values are USD with no unsupported code rendered. Direct settings and compatibility rows remain the exact malformed preimage. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "BAR-002.physical_reads_writes",
