@@ -74,4 +74,72 @@ void main() {
     expect(find.text(tr.text('expense_saved_as_draft')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  // AUD-T01C-M01-W3-EXP001-CALCULATION
+  testWidgets('new LBP expense persists the independently derived USD amount',
+      (tester) async {
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final store = await support.readyPhase5SqliteStore();
+    await store.security.applySessionUser(
+      activeUser: store.security.activeUser!,
+      currentRole: 'M01 W3 expense calculation manager',
+      permissions: <String>{
+        AppPermission.expensesView,
+        AppPermission.expensesManage,
+      },
+      rememberLogin: false,
+    );
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: ExpensesPage(store: store)),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+    await tester.tap(find.text(tr.text('add_expense')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Utilities').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.byType(DropdownButtonFormField<String>).at(1));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Electricity').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.enterText(find.byType(TextFormField).first, '11000');
+    await tester.tap(find.byType(DropdownButtonFormField<String>).at(2));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('LBP').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text(tr.text('save')).last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    final expense = store.commerce.expenses.singleWhere(
+      (item) => item.title == 'Electricity' && item.category == 'Utilities',
+    );
+    final persisted = await SqliteMigrationManager.database!.customSelect(
+      'SELECT amount, original_amount, original_currency, '
+      'exchange_rate_at_entry, expense_status FROM expenses WHERE id = ?',
+      variables: <Variable<Object>>[Variable<String>(expense.id)],
+    ).getSingle();
+    final persistedRate = persisted.read<double>('exchange_rate_at_entry');
+    final expectedAmount = 11000 / persistedRate;
+    expect(persistedRate, store.runtime.profile.usdToLbpRate);
+    expect(persisted.read<double>('amount'), closeTo(expectedAmount, 1e-8));
+    expect(persisted.read<double>('original_amount'), 11000);
+    expect(persisted.read<String>('original_currency'), 'LBP');
+    expect(expectedAmount * persistedRate, closeTo(11000, 1e-6));
+    expect(persisted.read<String>('expense_status'), 'Draft');
+    expect(tester.takeException(), isNull);
+  });
 }
