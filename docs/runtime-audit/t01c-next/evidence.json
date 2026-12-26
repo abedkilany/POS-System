@@ -49508,6 +49508,36 @@
       "line": 90,
       "end_line": 215,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "20720a9a22e2acf1a0e0a62f210caae1a6e964a4",
+      "requirement_id": "INV-025.cross_module",
+      "witness_ref": "20720a9a22e2acf1a0e0a62f210caae1a6e964a4",
+      "test_path": "test/runtime_audit_t01c_m02_w3_inventory_warehouse_print_route_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-025-X-01 selected warehouse print receives its durable stock rows",
+      "reason": "The actual InventoryPage warehouse tab routes the selected warehouse card's print action into the captured PrintingPlatform layout callback. The witness independently reads that warehouse's durable stock quantity (7.25), verifies the named output and PDF signature, and compares the callback artifact byte-for-byte with the expected warehouse report. Accepts this selected warehouse page-to-PDF cross-module path only; OS delivery is not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 126,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "8e1403d6ae91f6889775e9b114d0bd91287b84c7",
+      "requirement_id": "INV-025.concurrency",
+      "witness_ref": "8e1403d6ae91f6889775e9b114d0bd91287b84c7",
+      "test_path": "test/runtime_audit_w12_printing_test.dart",
+      "selector": "AUD-T01C-M02-W2-INV-025-CON-01 overlapping indexed warehouse prints capture two durable reports",
+      "reason": "The actual indexed warehouse print action is tapped twice while both fake platform layout requests remain pending, so the two callbacks overlap. Both outputs are captured, have PDF signatures, and exactly match the fixture-derived report; independent SQLite reads confirm stock and inventory/movement row counts are unchanged after both operations. Accepts overlapping warehouse PDF generation and its verified durable invariants only; OS delivery is not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 91,
+      "end_line": 172,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85928,6 +85958,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 90,
         "end_line": 215,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-025.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual InventoryPage warehouse tab routes the selected warehouse card's print action into the captured PrintingPlatform layout callback. The witness independently reads that warehouse's durable stock quantity (7.25), verifies the named output and PDF signature, and compares the callback artifact byte-for-byte with the expected warehouse report. Accepts this selected warehouse page-to-PDF cross-module path only; OS delivery is not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "20720a9a22e2acf1a0e0a62f210caae1a6e964a4",
+        "requirement_id": "INV-025.cross_module",
+        "witness_ref": "20720a9a22e2acf1a0e0a62f210caae1a6e964a4",
+        "test_path": "test/runtime_audit_t01c_m02_w3_inventory_warehouse_print_route_test.dart",
+        "selector": "AUD-T01C-M02-W3-INV-025-X-01 selected warehouse print receives its durable stock rows",
+        "reason": "The actual InventoryPage warehouse tab routes the selected warehouse card's print action into the captured PrintingPlatform layout callback. The witness independently reads that warehouse's durable stock quantity (7.25), verifies the named output and PDF signature, and compares the callback artifact byte-for-byte with the expected warehouse report. Accepts this selected warehouse page-to-PDF cross-module path only; OS delivery is not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 126,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-025.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual indexed warehouse print action is tapped twice while both fake platform layout requests remain pending, so the two callbacks overlap. Both outputs are captured, have PDF signatures, and exactly match the fixture-derived report; independent SQLite reads confirm stock and inventory/movement row counts are unchanged after both operations. Accepts overlapping warehouse PDF generation and its verified durable invariants only; OS delivery is not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "8e1403d6ae91f6889775e9b114d0bd91287b84c7",
+        "requirement_id": "INV-025.concurrency",
+        "witness_ref": "8e1403d6ae91f6889775e9b114d0bd91287b84c7",
+        "test_path": "test/runtime_audit_w12_printing_test.dart",
+        "selector": "AUD-T01C-M02-W2-INV-025-CON-01 overlapping indexed warehouse prints capture two durable reports",
+        "reason": "The actual indexed warehouse print action is tapped twice while both fake platform layout requests remain pending, so the two callbacks overlap. Both outputs are captured, have PDF signatures, and exactly match the fixture-derived report; independent SQLite reads confirm stock and inventory/movement row counts are unchanged after both operations. Accepts overlapping warehouse PDF generation and its verified durable invariants only; OS delivery is not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 91,
+        "end_line": 172,
         "execution": "NOT_RUN"
       }
     }
