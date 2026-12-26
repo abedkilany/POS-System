@@ -1,10 +1,12 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
 import 'package:ventio/models/app_user.dart';
@@ -31,6 +33,7 @@ void main() {
 
   // AUD-T01C-M01-W3-EXP012-NORMAL-CREATE
   // AUD-T01C-M01-W3-EXP012-PERMISSIONS
+  // AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES
   testWidgets(
     'expense category manager creates and persists a new active category',
     (tester) async {
@@ -113,6 +116,14 @@ void main() {
             entry['archived'] != true),
         hasLength(1),
       );
+      final persistedSetting = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT value FROM settings WHERE key = ?',
+            variables: const <Variable<Object>>[
+              Variable<String>(_categoriesKey),
+            ],
+          ).getSingle());
+      expect(persistedSetting!.read<String>('value'), raw);
       expect(tester.takeException(), isNull);
     },
   );
