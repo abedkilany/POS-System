@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "0add30185f50cffa88b2959b02a7826bb4f7dad6",
+  "source_ledger_head": "6d6e4412ac3279af58ad398fcfe4559660371495",
+  "scope": "SAL-015.normal SalesPage quick-product add to cart",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-015.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_add_product_cart_test.dart",
+        "selector": "SAL-015.normal quick product selection adds a priced unit to the cart",
+        "line": 25
+      },
+      "verification_logic": "Seeds a product with stock 6 and price 12.5, opens SalesPage, selects the quick-product tile, and asserts the visible cart count becomes one and the cart line shows the product code, formatted unit price and one unit. It also asserts no sale has been posted; this case covers the normal draft-cart operation only.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static witness candidate only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
