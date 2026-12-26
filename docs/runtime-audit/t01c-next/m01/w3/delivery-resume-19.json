@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "a64082d891695419a18c1450d463d4234d4f26b9",
+  "scope": "Closure-first disposition index for the exact 54 pinned M01-W3 open keys",
+  "execution": "NOT_RUN",
+  "note": "This index retains the pinned central current status/category and points to prior W3 lane artifacts for detailed evidence. It does not alter central rows or assert execution.",
+  "requirements": [
+    {
+      "requirement_id": "CUS-008.calculation",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Existing candidate only observes generated PDF bytes; calculated receivable amount inside the document is not independently observable.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CUS-008.retry_idempotency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Existing report test issues another explicit print intent; no same-request identity or deduplication oracle exists for external printing.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-002.retry_idempotency",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "Existing replay test calls the persistence API directly and checks supplier row fields, but does not exercise the indexed SuppliersPage owner route or count sync side effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SUP-005.invalid_boundary",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "Partial-settlement coverage asserts a valid amount only; there is no zero, negative, or over-settlement boundary assertion at the owner route.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-004.physical_reads_writes",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "Closure candidate in delivery-resume-11.json; proposed ACCEPTED_NOT_RUN / TEST_ONLY.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-004.restart",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Clear-cart state is transient. The current witness does not reopen the same durable store under a fresh app/service instance or establish a persisted cart contract.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.permissions",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Pinned candidate points to an unavailable W01 test file in this W3 worktree; exact test blob and restricted owner-route assertions cannot be verified here.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-014.concurrency",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Pinned candidate points to an unavailable W01 test file in this W3 worktree; no current W3 owner-route test holds concurrent quick-grid writes and queries durable preference state.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-015.physical_reads_writes",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "The cart-add action is transient until sale submission; no assigned test independently checks persisted sale/item state after the owner action.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-015.restart",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "No current W3 candidate reopens the same store after a cart-add action; pending-cart persistence policy is not evidenced by the owner route test.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-019.calculation",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Invoice share tests observe output dispatch, but PDF bytes are opaque and no independent assertion observes calculated sale values in the shared document.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-019.cross_module",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Current W3 rejection coverage does not prove the shared invoice content consumed the persisted sale/item rows; the W01 owner-route candidate is absent from this W3 tree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-019.retry_idempotency",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Repeated share is a new external user intent in the available seam; no same-request token or duplicate-suppression contract is evidenced.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-019.restart",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "No current W3 candidate reopens the store and dispatches the owner-route invoice share from the reopened sale.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-003.retry_idempotency",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "Source-backed duplicate delete sync command finding is in delivery-resume-15.json; existing delete test sends one action only.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.retry_idempotency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Closure withdrawn in delivery-resume-17.json; explicit second print tap is not same-request replay.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "current_status": "MISSING",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Held-callback concurrency candidate in delivery-resume-16.json; proposed ACCEPTED_NOT_RUN / TEST_ONLY.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-001.retry_idempotency",
+      "current_status": "PARTIAL",
+      "current_category": "WORKSTATION_SUBMISSION_SCOPE",
+      "lane_disposition": "Source-backed Save callback lacks an in-flight guard and mints a new draft identity on each submission; see delivery-resume-02.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-005.retry_idempotency",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "No current W3 owner-route test replays the same receipt/return intent and independently checks durable row cardinality and sync effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-005.concurrency",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "No current W3 owner-route candidate overlaps two receipt/return submissions at the durable commit boundary and checks both operation outcomes.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-001.retry_idempotency",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "Source-backed new draft identity per Save and missing stable request identity; see delivery-resume-05.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-001.failure_atomicity",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Source-backed memory/sync mutation before separate persistence failure; existing test candidate misses those effects; see delivery-resume-03.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.calculation",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Expense statement PDF bytes are opaque; no independent assertion inspects the rendered statement amount/period calculation.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.retry_idempotency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "The current owner-route test dispatches one statement; repeated explicit print intents have no request identity or documented deduplication behavior.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-010.concurrency",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "The pinned W05 candidate is not present in this W3 tree; the current W3 statement dispatch witness invokes one output and has no controlled overlap barrier.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.calculation",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Expense card UI amount formatting is visible, but generated PDF content is opaque and not independently checked for the converted amount.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.retry_idempotency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Sequential explicit print taps are distinct external output intents; there is no stable request identity or deduplication oracle.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-011.concurrency",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Owner-route barrier witness in delivery-resume-18.json; proposed ACCEPTED_NOT_RUN / TEST_ONLY.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.concurrency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Catalog/category owner-route tests cover one mutation or an injected sequential second-write failure; none overlaps two catalog mutations or queries final durable preference state.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-012.failure_atomicity",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Sequential paired settings writes leave category state partially committed on injected second-write failure; see delivery-resume-12.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.retry_idempotency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Category archive has no same-intent replay test or stable request identity; repeated user delete actions are not distinguished from retries.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.concurrency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "No test overlaps two category archive mutations and independently compares resulting category/type settings blobs.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.failure_atomicity",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Used-category archive persists one preference blob before the second write fails; see delivery-resume-12.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.retry_idempotency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Type deletion has no same-intent replay assertion or stable request identity; current owner test only injects one delete-write failure.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.concurrency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "No test overlaps two type archive/delete mutations and independently compares in-memory and durable type rows.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.failure_atomicity",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Injected type settings write failure leaves in-memory type removed while durable type blob retains it; see delivery-resume-12.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-001.reversal",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "No explicit opening-balance owner-route reversal flow was found; the generic journal reversal API does not by itself evidence cash-location/session restoration semantics.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.calculation",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Receipt PDF dispatch output is opaque; persisted voucher amount is not an independent assertion of the rendered receipt amount.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.retry_idempotency",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Repeated receipt printing creates a new external output intent; no same-request identity or duplicate-suppression contract is evidenced.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.concurrency",
+      "current_status": "MISSING",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "The existing combined print test has a concurrency selector but its current assertions do not independently isolate a same-operation replay contract; no new candidate is proposed.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "Owner-route failure candidate with before/after voucher and cash-ledger SQL equality is in delivery-resume-09.json; proposed ACCEPTED_NOT_RUN / TEST_ONLY.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-010.retry_idempotency",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Source generates a fresh account identity for each create call; see delivery-resume-06.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-011.failure_atomicity",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Current createCheque insert precedes a separate audit insert; historical trigger candidate has a commit/path/blob mismatch and is not reused; see delivery-resume-04.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-011.sync",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Cheque rows are omitted from the inspected unified snapshot and no alternate sync mapping was found; see delivery-resume-02.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-012.failure_atomicity",
+      "current_status": "PARTIAL",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Status update and observer notification precede a separate audit write; current candidate covers repeated transitions, not audit failure; see delivery-resume-14.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-012.reversal",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Only pending-to-cleared/bounced terminal transitions exist in the indexed service; no recovery transition is present; see delivery-resume-07.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-012.sync",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Cheque creation/status updates are not represented in the inspected sync snapshot/alternate registry; see delivery-resume-07.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-017.reversal",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "No fixed-asset disposal/reversal route was found; see delivery-resume-08.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-017.sync",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "lane_disposition": "Fixed-asset/journal writes have no inspected snapshot or alternate sync mapping; see delivery-resume-08.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.failure_atomicity",
+      "current_status": "BLOCKED",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "lane_disposition": "Blocked: master-data APIs write then audit separately, and current ledger marks the full operation blocked; see delivery-resume-02.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.sync",
+      "current_status": "BLOCKED",
+      "current_category": "ACCOUNTING_MASTER_SYNC_IMPLEMENTATION",
+      "lane_disposition": "Blocked: accounting master-data tables are absent from the current accounting sync snapshot and no authorized receiver mapping is evidenced; see delivery-resume-02.json.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-004.invalid_boundary",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "No invalid/threshold date-range case is present in the current W3 report candidates; expected error or empty-range behavior is unspecified in existing assertions.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-017.invalid_boundary",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "Available manufacturing report boundary test is RPT-014, outside this assignment; no RPT-017 operational-summary invalid-input case exists in the W3 test tree.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "AUX-060.invalid_boundary",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "lane_disposition": "No invalid accounting-mutation input case or defined rejection invariant is present in the current W3 candidates; source path needs a specific invalid value contract.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
