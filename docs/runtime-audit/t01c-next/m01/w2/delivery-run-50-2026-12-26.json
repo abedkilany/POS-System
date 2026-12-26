@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "ab3dd648842592655aeade54731d5dfda5d4211a",
+  "scope": "SalesPage credit note print action reaches PDF output",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-020.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL020-NORMAL owner credit note print dispatches PDF",
+        "line": 257
+      },
+      "source_reference": "lib/features/sales/sales_page_credit_notes_returns.dart:25-90; lib/core/services/invoice_pdf_service.dart:67-78",
+      "verification_logic": "The test creates a persisted sale return under an actor with salesCancel permission, loads the resulting credit note through the SalesPage invoice history, taps its enabled print action under salesPrint permission, and captures a non-empty PDF dispatch named for the credit note.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; credit note owner-route output remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
