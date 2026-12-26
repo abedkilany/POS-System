@@ -34,7 +34,7 @@ void main() {
       const supplierId = 'm01-w3-sup005-empty-ledger';
       final store = (await tester.runAsync(() async {
         final ready = await support.readyPhase5SqliteStore();
-        await ready.commerce.addOrUpdateSupplier(const Supplier(
+        await ready.commerce.addOrUpdateSupplier(Supplier(
           id: supplierId,
           name: 'W3 Empty Ledger Supplier',
           phone: '555-0511',
