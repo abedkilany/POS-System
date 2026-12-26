@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "ee692e5a00e47d6c4156db2c5c4999ba7262415d",
+  "scope": "Reversing credit-expense cash settlement restores the cash drawer and linked history",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-008.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008-REVERSAL reversing settlement restores drawer and payable journal",
+        "line": 15
+      },
+      "source_reference": "lib/core/services/cash_reversal_service.dart:56-145; lib/core/services/cash_operation_service.dart:74-105",
+      "verification_logic": "Settle a $45 posted credit expense as cash_withdrawal, reverse the exact operation reference, and assert one linked opposite $45 ledger row, $55→$100 expected and actual drawer balances, operation reversed status/reason, preserved original movement, and linked posted journal reversal.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; compensating settlement behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
