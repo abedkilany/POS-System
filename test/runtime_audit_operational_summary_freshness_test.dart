@@ -226,7 +226,7 @@ void main() {
   });
 
   test(
-    'a populated daily metrics cache reflects a posted sale and its cancellation',
+    'AUD-T01C-M01-W2-RPT017-REVERSAL populated report metrics consume a linked sale cancellation',
     () async {
       final store = await support.readyPhase5SqliteStore();
       addTearDown(support.shutdownPhase5SqliteStoreForTesting);
@@ -314,6 +314,79 @@ void main() {
         db,
         reference: sale.date,
       );
+
+      final cancelledSale = await db.customSelect(
+        'SELECT id, status, deleted_at FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      expect(cancelledSale.read<String>('id'), sale.id);
+      expect(cancelledSale.read<String>('status'), 'Cancelled');
+      expect(cancelledSale.read<String>('deleted_at'), '');
+      final linkedJournalPair = await db.customSelect(
+        '''
+        SELECT original.id AS original_id, original.status AS original_status,
+               reversal.id AS reversal_id,
+               reversal.reference_type AS reversal_reference_type,
+               reversal.reference_id AS reversal_reference_id,
+               reversal.reversed_entry_id AS reversal_of_id,
+               reversal.status AS reversal_status
+        FROM journal_entries original
+        JOIN journal_entries reversal
+          ON reversal.reversed_entry_id = original.id
+         AND reversal.deleted_at = ''
+        WHERE original.reference_type = 'sale'
+          AND original.reference_id = ?
+          AND original.deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).get();
+      expect(linkedJournalPair, hasLength(1));
+      final journalPair = linkedJournalPair.single;
+      expect(journalPair.read<String>('original_status'), 'reversed');
+      expect(
+        journalPair.read<String>('reversal_reference_type'),
+        'sale_reversal',
+      );
+      expect(journalPair.read<String>('reversal_reference_id'), sale.id);
+      expect(
+        journalPair.read<String>('reversal_of_id'),
+        journalPair.read<String>('original_id'),
+      );
+      expect(journalPair.read<String>('reversal_status'), 'posted');
+      final originalLines = await db.customSelect(
+        '''
+        SELECT account_id, debit, credit FROM journal_lines
+        WHERE entry_id = ? ORDER BY line_no
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(journalPair.read<String>('original_id')),
+        ],
+      ).get();
+      final reversalLines = await db.customSelect(
+        '''
+        SELECT account_id, debit, credit FROM journal_lines
+        WHERE entry_id = ? ORDER BY line_no
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(journalPair.read<String>('reversal_id')),
+        ],
+      ).get();
+      expect(originalLines, isNotEmpty);
+      expect(reversalLines, hasLength(originalLines.length));
+      for (var index = 0; index < originalLines.length; index += 1) {
+        expect(
+          reversalLines[index].read<String>('account_id'),
+          originalLines[index].read<String>('account_id'),
+        );
+        expect(
+          (reversalLines[index].read<num>('debit')).toDouble(),
+          (originalLines[index].read<num>('credit')).toDouble(),
+        );
+        expect(
+          (reversalLines[index].read<num>('credit')).toDouble(),
+          (originalLines[index].read<num>('debit')).toDouble(),
+        );
+      }
 
       final customer = await db.customSelect(
         '''
