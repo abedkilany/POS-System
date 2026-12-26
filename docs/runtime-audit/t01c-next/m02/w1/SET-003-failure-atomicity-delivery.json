@@ -3,15 +3,21 @@
   "requirement": "SET-003.failure_atomicity",
   "status": "PARTIAL",
   "execution": "NOT_RUN",
-  "candidate": "test/runtime_audit_t01c_m02_w1_branch_edit_failure_atomicity_test.dart",
-  "selector": "AUD-T01C-M02-W1-SET-003-FA-01 rejected branch edit preserves durable profile and sync events",
+  "candidate": [
+    "test/runtime_audit_t01c_m02_w1_branch_edit_failure_atomicity_test.dart",
+    "test/runtime_audit_t01c_m02_w1_branch_boundary_test.dart"
+  ],
+  "selector": [
+    "AUD-T01C-M02-W1-SET-003-FA-01 rejected branch edit preserves durable profile and sync events",
+    "AUD-T01C-M02-W1-SET-003-FA-02 Settings branch edit failure compares UI and durable profile"
+  ],
   "source_refs": [
     "lib/features/settings/settings_page_organization_actions.dart:4-99",
     "lib/features/settings/settings_page_organization_actions.dart:461-469",
     "lib/data/app_store_persistence_sync_core_maintenance.dart:343-357",
     "lib/data/app_store_persistence_sync_core_dirty_writes.dart:438-473"
   ],
-  "witness": "The candidate first persists a known organization branch, then injects failure at store_profile_v5 while changing that branch's name/code through the shared profile update path. It checks the cached branch, exact raw durable profile scalar, durable and in-memory store_profile sync-event counts, then reloads the profile and checks the branch again.",
-  "disposition": "This is a distinct branch-edit witness with exact durable and sync-state assertions. It remains PARTIAL/NOT_RUN pending independent review because the settings dialog itself is not driven.",
+  "witness": "The direct-method candidate injects failure at store_profile_v5 and compares the cached branch, raw durable profile, sync_events, in-memory sync changes, and pending_sync_changes. The UI candidate separately drives Settings > Branches & Warehouses > Edit > Save with the same trigger and compares the changed in-memory branch with the unchanged durable profile while capturing the surfaced error.",
+  "disposition": "The exact Settings caller now has a narrow unexecuted UI failure witness. Both candidates remain PARTIAL/NOT_RUN; their failure postimages are not runtime-observed and source ordering leaves rollback/recovery unresolved.",
   "verification": "Static source and diff review only; candidate was not executed."
 }

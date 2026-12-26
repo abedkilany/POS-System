@@ -9,6 +9,7 @@ import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/store_profile.dart';
 import 'package:ventio/models/user_role.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
@@ -148,4 +149,81 @@ void main() {
         .singleWhere((item) => item['code'] == 'NORTH-02');
     expect(payloadBranch['name'], 'North Annex');
   });
+
+  testWidgets(
+    'AUD-T01C-M02-W1-SET-003-FA-02 Settings branch edit failure compares UI and durable profile',
+    (tester) async {
+      tester.view.physicalSize = const Size(1100, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(support.readyPhase5SqliteStore))!;
+      const permissions = {AppPermission.settingsView, AppPermission.settingsManage};
+      await tester.runAsync(() async {
+        await store.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'm02-w1-branch-edit-failure-editor',
+            fullName: 'Branch edit failure editor',
+            username: 'm02-w1-branch-edit-failure-editor',
+            passwordHash: '',
+            roleId: 'm02-w1-branch-edit-failure-editor',
+            extraPermissions: permissions,
+          ),
+          currentRole: 'Branch edit failure editor',
+          permissions: permissions,
+          rememberLogin: false,
+        );
+        await store.runtime.updateStoreProfile(store.runtime.profile.copyWith(
+          branches: const <OrganizationBranch>[
+            OrganizationBranch(
+              id: 'm02-w1-ui-edit-failure-branch',
+              name: 'Branch Before',
+              code: 'BEFORE',
+            ),
+          ],
+        ));
+      });
+      final database = SqliteMigrationManager.database!;
+      final durableBefore = await tester.runAsync(_persistedProfile);
+      const trigger = 'm02_w1_reject_settings_branch_edit';
+      await database.customStatement('''
+        CREATE TRIGGER $trigger
+        BEFORE INSERT ON settings
+        WHEN NEW.key = 'store_profile_v5'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected Settings branch edit failure');
+        END
+      ''');
+
+      try {
+        await tester.pumpWidget(_settings(store));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Branches & Warehouses'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Edit'));
+        await tester.pumpAndSettle();
+        final fields = find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byType(TextField),
+        );
+        await tester.enterText(fields.at(0), 'Branch After');
+        await tester.enterText(fields.at(1), 'AFTER');
+        await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+        await tester.pumpAndSettle();
+
+        final caught = tester.takeException();
+        final cachedBranch = store.runtime.profile.branches.singleWhere(
+          (item) => item.id == 'm02-w1-ui-edit-failure-branch',
+        );
+        final durableAfter = await tester.runAsync(_persistedProfile);
+        expect(caught, isNotNull);
+        expect(cachedBranch.name, 'Branch After');
+        expect(cachedBranch.code, 'AFTER');
+        expect(durableAfter, durableBefore);
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+    },
+  );
 }
