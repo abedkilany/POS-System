@@ -20,8 +20,11 @@ void main() {
   });
 
   test(
-    'AUD-T01C-M01-W2-ACC022-INVALID branch table identifier rejects before branch writes',
+    'AUD-T01C-M01-W2-ACC022-INVALID branch identifier rejects and quoted payload stays literal',
     () async {
+      final costCentersBefore = await database.customSelect(
+        'SELECT * FROM cost_centers ORDER BY id',
+      ).get();
       final branchRowsBefore = await database.customSelect(
         'SELECT * FROM accounting_branches ORDER BY id',
       ).get();
@@ -63,6 +66,33 @@ void main() {
         "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'accounting_branches'",
       ).get();
       expect(branchTableStillExists, hasLength(1));
+
+      const quotedCode = "BR' ); DROP TABLE accounting_branches; --";
+      const quotedName = "Owner's branch; --";
+      await AccountingService.createSimpleMasterData(
+        table: 'accounting_branches',
+        code: '  $quotedCode  ',
+        name: '  $quotedName  ',
+      );
+      final literalBranch = await database.customSelect(
+        'SELECT code, name, is_active FROM accounting_branches WHERE code = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>("BR' ); DROP TABLE ACCOUNTING_BRANCHES; --"),
+        ],
+      ).getSingle();
+      expect(
+        literalBranch.read<String>('code'),
+        "BR' ); DROP TABLE ACCOUNTING_BRANCHES; --",
+      );
+      expect(literalBranch.read<String>('name'), quotedName);
+      expect(literalBranch.read<int>('is_active'), 1);
+      final costCentersAfter = await database.customSelect(
+        'SELECT * FROM cost_centers ORDER BY id',
+      ).get();
+      expect(
+        costCentersAfter.map((row) => row.data),
+        costCentersBefore.map((row) => row.data),
+      );
     },
   );
 }
