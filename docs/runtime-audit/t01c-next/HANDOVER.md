@@ -483,3 +483,8 @@ Accepted `AUX-005.retry_idempotency`: concurrent retries sharing one failed exch
 
 
 W1 additionally owns `AUX-070.physical_reads_writes`, transferred from W2 for direct SQLite readback of the imported product after publication and reopen. It remains MISSING pending review.
+
+
+## Continuation 65 — backup-import physical readback
+
+Accepted `AUX-070.physical_reads_writes`: an independent SQLite read of products_v4 confirms the imported row after publication and same-store reopen. The related restart decision was re-anchored to the expanded witness. Global ledger: 2,353 accepted, 739 PARTIAL, 293 MISSING, and 43 BLOCKED (1,075 open); M03: 613 accepted, 98 PARTIAL, 46 MISSING, and 6 BLOCKED (150 open). Execution remains `NOT_RUN`.

@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-070.physical_reads_writes",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "8a06c4eb87574c985d965a9b51d8bdc108fab8d1",
+      "witness_revision": "8a06c4eb87574c985d965a9b51d8bdc108fab8d1",
+      "test_path": "test/runtime_audit_t01c_m03_w1_backup_import_direct_restart_test.dart",
+      "line": 57,
+      "selector": "Direct backup-import product and settled Host queue survive reopen",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "BACKUP_IMPORT_PRODUCTS_SETTING_MATCHES_REOPENED_IMPORTED_ROW",
+      "reason": "The unrun file-backed witness performs the actual Settings backup import and successful Direct Host publication, reopens the same SQLite store, and directly queries settings.value for products_v4. It independently verifies the imported product code, name, price, and cost from persisted JSON, beyond the model-level catalog assertion. This covers physical local readback after the import/relay path. Execution remains NOT_RUN.",
+      "source_sha256": "21e54e881a012d652759c769df003083fe253aee3e3441be95a5f7fc063fd27b"
+    }
+  ]
+}

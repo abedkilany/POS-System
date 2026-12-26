@@ -560,3 +560,8 @@ Accepted `AUX-005.retry_idempotency` for same-exchange-ID retry targeting one pe
 
 
 `AUX-070.physical_reads_writes` moved from W2 to W1 for an independent raw SQLite `products_v4` readback after import and reopen. It remains MISSING pending evidence.
+
+
+## Continuation 65 update
+
+Accepted `AUX-070.physical_reads_writes` after independent SQLite readback of the imported products_v4 row following Direct publication and store reopen. `AUX-070.restart` was re-anchored to the updated witness revision. M03 now has 613 accepted, 98 PARTIAL, 46 MISSING, and 6 BLOCKED (150 open). W1 head: `8a06c4eb87574c985d965a9b51d8bdc108fab8d1`. Execution remains `NOT_RUN`.

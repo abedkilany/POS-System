@@ -4,15 +4,15 @@
       "requirement_id": "AUX-070.restart",
       "manager": "M03",
       "lane": "M03-W1",
-      "worker_head": "39f56868a5391ccec2e2412044693511a5c5744c",
-      "witness_revision": "39f56868a5391ccec2e2412044693511a5c5744c",
+      "worker_head": "8a06c4eb87574c985d965a9b51d8bdc108fab8d1",
+      "witness_revision": "8a06c4eb87574c985d965a9b51d8bdc108fab8d1",
       "test_path": "test/runtime_audit_t01c_m03_w1_backup_import_direct_restart_test.dart",
       "line": 57,
       "selector": "Direct backup-import product and settled Host queue survive reopen",
       "status": "ACCEPTED_NOT_RUN",
       "reason_code": "BACKUP_IMPORT_DIRECT_LOCAL_POSTIMAGE_AND_QUEUE_SURVIVE_REOPEN",
-      "reason": "The unrun file-backed Host witness imports a changed product through the actual Settings flow, observes a successful loopback host_publish with pending work, and checks the local product and settled Host queue. It then closes/reopens the same SQLite store and verifies the imported product, queue state, and Direct mode survive. This covers durable local postimage/queue state across store reopen; it does not claim remote persistence. Execution remains NOT_RUN.",
-      "source_sha256": "39bcd42053afc42a8de196ae575b144edf8fe980d48864553d7a7d2891772163"
+      "reason": "The unrun file-backed Host witness imports a changed product through the actual Settings flow, observes a successful loopback host_publish with pending work, and checks the local product and settled Host queue. It then closes/reopens the same SQLite store and verifies the imported product, queue state, and Direct mode survive. A separate independent SQLite query confirms the persisted products_v4 row. This covers durable local postimage/queue state across store reopen; it does not claim remote persistence. Execution remains NOT_RUN.",
+      "source_sha256": "21e54e881a012d652759c769df003083fe253aee3e3441be95a5f7fc063fd27b"
     }
   ]
 }
