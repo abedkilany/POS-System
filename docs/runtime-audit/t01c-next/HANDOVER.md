@@ -332,3 +332,18 @@ W2 has also been reassigned `AUX-011.invalid_boundary` from M03-W3 after its rou
 ## Continuation 38 — M03 reassigned lanes producing
 
 The architect accepted `AUX-011.invalid_boundary` and `SYS-039.concurrency`. Global ledger: 2,327 accepted, 730 partial, 328 missing, 43 blocked (1,101 open). M03: 587 accepted, 89 partial, 81 missing, 6 blocked (176 open). W2 is now active on reassigned `AUX-022.restart`, `AUX-082.failure_atomicity`, and `AUX-011.invalid_boundary`; the first two are PARTIAL, the last is accepted. W3 continues on its remaining M03 keys. All execution remains `NOT_RUN`.
+
+
+## Continuation 39 — M03 successful pairing and permission routes
+
+Three more witnesses were accepted: `AUX-009.permissions`, `AUX-069.normal`, and `AUX-069.restart`. Current global balance is 2,330 accepted, 730 partial, 325 missing, and 43 blocked (1,098 open); M03 is 590 accepted, 89 partial, 78 missing, and 6 blocked (173 open). W2 now owns `AUX-009.permissions`, `AUX-011.invalid_boundary`, `AUX-022.restart`, and `AUX-082.failure_atomicity`; W1/W3 keep their existing scopes. All execution remains `NOT_RUN`.
+
+
+## Continuation 40 — M03 scope and platform blockers
+
+Two additional scoped witnesses were accepted: `SYS-037.concurrency` and `AUX-026.normal`. Three pairs moved to PARTIAL: `AUX-069.cross_module`, `AUX-069.concurrency`, and `AUX-026.cross_module`. Global ledger: 2,333 accepted, 733 partial, 319 missing, 43 blocked (1,095 open); M03: 593 accepted, 92 partial, 72 missing, 6 blocked (170 open). W1 also documented the Windows-only updater platform blocker for `AUX-032` axes; no status was changed.
+
+
+## Continuation 41 — M03 endpoint and database concurrency
+
+One more witness was accepted: `SYS-012.concurrency`. Two new keys moved to PARTIAL: `SYS-005.reversal` and `AUX-025.sync`. Current global ledger: 2,334 accepted, 735 partial, 316 missing, 43 blocked (1,094 open); M03: 594 accepted, 94 partial, 69 missing, 6 blocked (169 open). W1 also documented missing deterministic seams for after-login backup and release-updater parent routes; no status change was made for those blockers. All execution remains `NOT_RUN`.

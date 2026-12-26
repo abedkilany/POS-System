@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-026.normal",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "1edafa5a488af6045b7c12281bf1f401e7cb94ba",
+      "witness_revision": "b4c84426ff7a3efc401ee92234a5b75f136eca72",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_physical_test.dart",
+      "line": 14,
+      "selector": "automatic backup writes an inspectable encrypted archive to disk",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "LOCAL_AUTO_BACKUP_WRITES_ENCRYPTED_ARCHIVE",
+      "reason": "The unrun local auto-backup witness invokes the Host worker with reason:auto and reads the written ZIP, manifest, and encrypted backup payload. Static source review confirms the after-login due wrapper delegates to this same worker when its schedule gate passes. This establishes the normal auto-worker output path. Execution remains NOT_RUN.",
+      "source_sha256": "02ef49e561295169360a75b05f40b9593e0328f4f5f7f0379e3a42fd23316198"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-005.reversal",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "78a1e584de62e866e1b99197534950792f2bb0ca",
+      "witness_revision": "78a1e584de62e866e1b99197534950792f2bb0ca",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_recovery_identity_failure_atomicity_test.dart",
+      "line": 14,
+      "selector": "failed recovery identity write leaves memory and SQLite divergent",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_RECOVERY_IDENTITY_WRITE_ABORT_SPLITS_MEMORY_AND_SQLITE",
+      "reason": "The unrun witness accepts the remote recovery claim, injects a SQLite identity-write abort, and observes that the service reports failure while in-memory identity has recovered Store/device values and the persisted identity remains at its prior value. This documents an uncompensated split state, not reversal or history preservation. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "f2a571e4457d3f9cd7d936b54c27c69337b8a1de263bae7bace9ed3559bf9b7b"
+    }
+  ]
+}

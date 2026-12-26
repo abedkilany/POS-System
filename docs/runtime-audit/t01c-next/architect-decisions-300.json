@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-069.normal",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "d58ac9e5b72d1d0958a69d076ed99d7d1f6ef45e",
+      "witness_revision": "d58ac9e5b72d1d0958a69d076ed99d7d1f6ef45e",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_setup_success_flow_test.dart",
+      "line": 17,
+      "selector": "Sync Setup completes a successful Direct pairing and snapshot",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DIRECT_SETUP_CLAIM_AND_INITIAL_SNAPSHOT_COMPLETE",
+      "reason": "The unrun Sync Setup witness drives the actual pairing UI through a successful provisional claim and initial snapshot manifest/chunk relay. It checks the claim count, Client identity and transport, persisted device token, and completed Direct settings. This establishes the normal claim-to-snapshot path. Execution remains NOT_RUN.",
+      "source_sha256": "abf4b34acb40115c937402efe8e53096051789e1c8b4b5dfef1e7f779cb1d632"
+    }
+  ]
+}

@@ -153,3 +153,14 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - `AUX-022.restart` and `AUX-082.failure_atomicity` were reassigned to W2 and now have PARTIAL witnesses: a page remount is short of process restart; an injected queue-write abort exposes a memory/durable split. W2 also closed `AUX-011.invalid_boundary` with an accepted blank-host no-request/no-queue-mutation witness.
+
+
+- `AUX-009.permissions` is accepted only for the missing-credential actor: the UI shows a sign-in error, no subscriber rows, and makes no HTTP request. It does not certify every authenticated role policy. `AUX-069.normal` and `.restart` now have successful pairing and failed rollback reopen witnesses, respectively; accepted execution remains `NOT_RUN`.
+
+
+- `AUX-069.retry_idempotency` remains MISSING: the one-time pairing code is single-use and the client has no idempotency key. A retry after claim plus snapshot failure is not an established replay contract; a fresh code is a new intent.
+- `AUX-032` normal/permissions/physical/restart candidates remain unclosed because the update downloader requires Windows, while this worker environment is non-Windows and has no injectable platform seam. The platform guard is documented; no app/build execution is allowed.
+
+
+- `AUX-012.normal`/`.sync` remain MISSING because app-after-login waits 15 seconds and dispatches to child backup workers with fixed wall-clock thresholds; no clock seam exists, so child tests do not establish the parent wrapper route.
+- `AUX-025.sync` is PARTIAL: the direct Host endpoint accepts a serialized Client push and returns an ACK, but the witness bypasses the automatic controller and live peer session. `SYS-005.reversal` is PARTIAL because an injected identity-write abort leaves memory and SQLite divergent, with no compensating state/history proof.

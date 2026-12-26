@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-069.cross_module",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "f196719bba453c6e508f748e9f054fb01cb848c2",
+      "witness_revision": "d58ac9e5b72d1d0958a69d076ed99d7d1f6ef45e",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_setup_success_flow_test.dart",
+      "line": 17,
+      "selector": "Sync Setup completes a successful Direct pairing and snapshot",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_SETUP_SNAPSHOT_RECEIVER_WITHOUT_DISTINCT_HOST_POSTIMAGE",
+      "reason": "The unrun success-flow witness drives the actual Sync Setup route through claim, manifest/chunk relay, Client identity, and Direct settings. The snapshot is generated from the same fixture, so it does not establish a distinct Host business-data postimage at the receiving Client. This covers part of the cross-module path only; keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "abf4b34acb40115c937402efe8e53096051789e1c8b4b5dfef1e7f779cb1d632"
+    }
+  ]
+}

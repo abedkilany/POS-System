@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-069.concurrency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "fc65d6609fe38c544c4069aeefb7ead20aaa1577",
+      "witness_revision": "fc65d6609fe38c544c4069aeefb7ead20aaa1577",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_setup_claim_concurrency_test.dart",
+      "line": 19,
+      "selector": "overlapping Direct Setup taps issue only one pending claim",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_SETUP_PRECLAIM_UI_EXCLUSION_ONLY",
+      "reason": "The unrun witness holds the first claim response, overlaps a second Connect tap, and checks that the busy UI disables the action and only one claim request reaches the control plane. It then injects HTTP 400 before any claim succeeds. This proves pre-claim UI exclusion, not concurrent post-claim snapshot rollback or server claim serialization. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "ba995549c48ea217284d54fb23b4951a8b051a68699f64049871fc3d7a629033"
+    }
+  ]
+}

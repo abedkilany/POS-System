@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-009.permissions",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "78be276f2ffa16790dafd64ff0a562733db15474",
+      "witness_revision": "78be276f2ffa16790dafd64ff0a562733db15474",
+      "test_path": "test/runtime_audit_t01c_m03_w2_admin_subscriber_missing_token_permissions_test.dart",
+      "line": 11,
+      "selector": "M03 subscriber page without an admin token sends no list request",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "ADMIN_SUBSCRIBER_ROUTE_DENIES_MISSING_CREDENTIALS",
+      "reason": "The unrun Admin Subscribers UI witness starts without an AccountAuthCache, asserts the explicit sign-in-again error and no subscriber rows, and observes zero HTTP requests at the service boundary. This establishes denial for the missing-credential actor on the indexed subscriber-management route. It is scoped to absent credentials. Execution remains NOT_RUN.",
+      "source_sha256": "968162d38e529dd793d5b476bca9c341e4b46c62289059243a77ca47644f3c8f"
+    }
+  ]
+}

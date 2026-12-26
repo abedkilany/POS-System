@@ -329,3 +329,24 @@ W2 now has a third M03 reassignment, `AUX-011.invalid_boundary`, focused on blan
 The ledger verifies at 3,428 mandatory pairs: 2,327 accepted, 730 PARTIAL, 328 MISSING, 43 BLOCKED; 1,101 open. M03 has 587 accepted, 89 PARTIAL, 81 MISSING, and 6 BLOCKED (176 open). Accepted since checkpoint 46: `AUX-011.invalid_boundary` and `SYS-039.concurrency`. All runtime execution remains `NOT_RUN`.
 
 Worker heads: W1 `a99fd3dad5f87270bd33970aaa0a9734062ee2b6`, W2 `a0b60d748b7d02c1bf2c2dfd9fefd1a37f7ef1e8`, W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested config remains `gpt-6-luna / high`, runtime unverified.
+
+
+## Active checkpoint 48 — M03 continued review
+
+Verified ledger: 3,428 total, 2,330 accepted, 730 PARTIAL, 325 MISSING, 43 BLOCKED (1,098 open). M03: 590 accepted, 89 PARTIAL, 78 MISSING, 6 BLOCKED (173 open). New acceptances since checkpoint 47: `AUX-009.permissions`, `AUX-069.normal`, `AUX-069.restart`. All execution remains `NOT_RUN`.
+
+Latest worker heads: W1 `d58ac9e5b72d1d0958a69d076ed99d7d1f6ef45e`; W2 `78be276f2ffa16790dafd64ff0a562733db15474`; W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested configuration is `gpt-6-luna / high`; actual runtime remains unverified.
+
+
+## Active checkpoint 49 — M03 ongoing static review
+
+Verified global counts: 2,333 accepted, 733 PARTIAL, 319 MISSING, 43 BLOCKED (1,095 open). M03: 593 accepted, 92 PARTIAL, 72 MISSING, 6 BLOCKED (170 open). Accepted in this interval: `SYS-037.concurrency` and `AUX-026.normal`; three scoped keys moved to PARTIAL. A Windows-only updater blocker was documented; execution remains `NOT_RUN`.
+
+Worker heads: W1 `3e016e74f69dfc0c8d5aaf6eaf7a9b76b6d008e7`; W2 `fa3bafd23a43a8af288254d11b9a8a2bb0189f3a`; W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested configuration remains `gpt-6-luna / high`; runtime unverified.
+
+
+## Active checkpoint 50 — M03 continued review
+
+Verified ledger: 3,428 mandatory pairs, 2,334 accepted, 735 PARTIAL, 316 MISSING, 43 BLOCKED (1,094 open). M03: 594 accepted, 94 PARTIAL, 69 MISSING, and 6 BLOCKED (169 open). Accepted since checkpoint 49: `SYS-012.concurrency`. `SYS-005.reversal` and `AUX-025.sync` are PARTIAL/open after scoped failure/endpoint witnesses. All executions remain `NOT_RUN`.
+
+Worker heads: W1 `ded01a071d58c6008b3de1bb83a7c6a78d32ce05`; W2 `171e9ded61ff06ee62e3bdedf6eafcc7f53a3c42`; W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested model configuration remains `gpt-6-luna / high`, runtime unverified.

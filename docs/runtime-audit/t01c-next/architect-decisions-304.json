@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-012.concurrency",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "171e9ded61ff06ee62e3bdedf6eafcc7f53a3c42",
+      "witness_revision": "171e9ded61ff06ee62e3bdedf6eafcc7f53a3c42",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_selected_rows_concurrency_test.dart",
+      "line": 98,
+      "selector": "M03 concurrent selected-row deletes preserve both requested removals",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "CONCURRENT_DATABASE_ROW_DELETES_PRESERVE_UNSELECTED_ROW",
+      "reason": "The unrun Database UI witness opens two pages from the same three-row JSON preimage, selects different rows, opens both delete confirmations before either completes, and invokes both. An independent SQLite query verifies both selected rows are absent and the unselected row remains. This directly covers concurrent selected-row deletion and durable final state. Execution remains NOT_RUN.",
+      "source_sha256": "5b7e1cc5357e357545281a6a48db2ffa4e5d8b75da1a9026060a74678b8b8346"
+    }
+  ]
+}

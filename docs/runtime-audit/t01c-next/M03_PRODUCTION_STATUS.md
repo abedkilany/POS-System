@@ -409,3 +409,18 @@ W2 is producing `AUX-011.invalid_boundary` next: the planned witness checks that
 ## Continuation 38 update
 
 M03 is at 587 `ACCEPTED_NOT_RUN`, 89 `PARTIAL`, 81 `MISSING`, and 6 `BLOCKED` (176 open). The architect accepted `AUX-011.invalid_boundary` on W2 and `SYS-039.concurrency` on W3. W2 continues with reassigned keys `AUX-022.restart` and `AUX-082.failure_atomicity`; their current status is PARTIAL/open. No app code changed and all execution remains `NOT_RUN`.
+
+
+## Continuation 39 update
+
+M03 now has 590 `ACCEPTED_NOT_RUN`, 89 `PARTIAL`, 78 `MISSING`, and 6 `BLOCKED` (173 open). Accepted this interval: `AUX-009.permissions`, `AUX-069.normal`, and `AUX-069.restart`. The new Direct Setup normal witness covers successful claim plus initial snapshot relay; the restart witness covers the failed post-claim rollback preimage after a fresh SQLite fixture. No test was run.
+
+
+## Continuation 40 update
+
+M03 now has 593 accepted, 92 PARTIAL, 72 MISSING, and 6 BLOCKED (170 open). Accepted: `SYS-037.concurrency` and `AUX-026.normal`. Partial: `AUX-069.cross_module`, `AUX-069.concurrency`, and `AUX-026.cross_module`. W1 documented an updater execution blocker for the Windows-only `AUX-032` path; no app/build was run and no status transition was claimed.
+
+
+## Continuation 41 update
+
+M03 has 594 `ACCEPTED_NOT_RUN`, 94 `PARTIAL`, 69 `MISSING`, and 6 `BLOCKED` (169 open). Accepted: `SYS-012.concurrency`. Partial: `SYS-005.reversal` and `AUX-025.sync`. `AUX-012` after-login scheduling and `AUX-056` release update wrapper remain blocked by unavailable deterministic platform/time seams under the no-app/build restriction; see BLOCKERS.md.

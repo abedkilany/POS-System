@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-025.sync",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "02dd604e4632d1fa5494a4e6fcbcf95d7eb0c449",
+      "witness_revision": "02dd604e4632d1fa5494a4e6fcbcf95d7eb0c449",
+      "test_path": "test/runtime_audit_direct_host_push_acceptance_test.dart",
+      "line": 14,
+      "selector": "Direct Host acknowledges an applied Client product command (R41)",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_HOST_ENDPOINT_SYNC_WITHOUT_AUTO_CONTROLLER_ROUTE",
+      "reason": "The unrun Direct Host endpoint witness asserts the serialized direct_client_push payload, accepted ack ID, updated Host product, and authoritative synced change. It invokes DirectHostSyncEndpoint directly and does not reach it through the automatic Direct controller and live Client peer session. Keep PARTIAL and open for the controller-to-peer synchronization path. Execution remains NOT_RUN.",
+      "source_sha256": "489d0864c0102ec8c65c767ec0d0af805ae67dc4d097df53a54c6770e472a1f6"
+    }
+  ]
+}

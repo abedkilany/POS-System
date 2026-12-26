@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-069.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "722b339240a33ee7ed06857bc89f556a04724e56",
+      "witness_revision": "722b339240a33ee7ed06857bc89f556a04724e56",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_setup_claim_failure_boundary_test.dart",
+      "line": 17,
+      "selector": "failed Direct claim leaves identity and settings unchanged before provisional setup",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "INVALID_DIRECT_CLAIM_HAS_NO_PROVISIONAL_MUTATION",
+      "reason": "The unrun Sync Setup UI witness submits an invalid one-time Direct claim, receives HTTP 400, and observes no snapshot relay. It compares in-memory and serialized identity/Direct settings with their pre-attempt values. This is a direct invalid-claim boundary before provisional setup. Execution remains NOT_RUN.",
+      "source_sha256": "1717eaaad026ae58b89ea85358af5a73054091afd09a08ad228af5fc79385786"
+    }
+  ]
+}

@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 730,
-    "ACCEPTED_NOT_RUN": 2327,
+    "PARTIAL": 735,
+    "ACCEPTED_NOT_RUN": 2334,
     "BLOCKED": 43,
-    "MISSING": 328
+    "MISSING": 316
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 67.8821,
-  "newly_accepted": 1015,
+  "accepted_percent_after": 68.0863,
+  "newly_accepted": 1022,
   "reopened_or_unanchored": 11,
-  "net_change": 1004,
-  "open_mandatory": 1101,
+  "net_change": 1011,
+  "open_mandatory": 1094,
   "open_historical_planning": 383,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -38,12 +38,12 @@
   "manager_or_architect_newly_accepted": {
     "M01": 153,
     "M02": 61,
-    "M03": 356
+    "M03": 363
   },
   "remaining_by_responsibility": {
     "M01": 325,
     "M02": 217,
-    "M03": 176
+    "M03": 169
   },
   "accepted_distinct_witnesses_now": 966,
   "accepted_distinct_witnesses_before": 625,
@@ -238,35 +238,35 @@
       "accepted_authored_declarations": 14,
       "independently_new_accepted": 87,
       "newly_opened_again": 0,
-      "remaining": 176,
+      "remaining": 169,
       "lanes": {
         "M03-W2": {
           "newly_accepted": 34,
           "assigned": 212,
-          "ACCEPTED_NOT_RUN": 142,
-          "still_open": 73,
+          "ACCEPTED_NOT_RUN": 145,
+          "still_open": 71,
           "BLOCKED": 2,
-          "MISSING": 33,
+          "MISSING": 31,
           "PARTIAL": 38,
-          "head": "a0b60d748b7d02c1bf2c2dfd9fefd1a37f7ef1e8"
+          "head": "171e9ded61ff06ee62e3bdedf6eafcc7f53a3c42"
         },
         "M03-W1": {
           "newly_accepted": 17,
           "assigned": 212,
-          "ACCEPTED_NOT_RUN": 143,
-          "still_open": 69,
-          "MISSING": 24,
+          "ACCEPTED_NOT_RUN": 147,
+          "still_open": 65,
+          "MISSING": 15,
           "BLOCKED": 4,
-          "PARTIAL": 41,
-          "head": "a99fd3dad5f87270bd33970aaa0a9734062ee2b6"
+          "PARTIAL": 46,
+          "head": "ded01a071d58c6008b3de1bb83a7c6a78d32ce05"
         },
         "M03-W3": {
           "newly_accepted": 39,
           "assigned": 212,
           "ACCEPTED_NOT_RUN": 138,
-          "still_open": 71,
+          "still_open": 70,
           "PARTIAL": 43,
-          "MISSING": 24,
+          "MISSING": 23,
           "BLOCKED": 4,
           "head": "a327411d7abc76fa716dec05c4aaa8d8267863e3"
         }
@@ -714,5 +714,10 @@
   "continuation_36_newly_accepted": 7,
   "continuation_36_partial_status_updates": 10,
   "continuation_37_reassigned_keys": 2,
-  "continuation_38_newly_accepted": 2
+  "continuation_38_newly_accepted": 2,
+  "continuation_39_newly_accepted": 3,
+  "continuation_40_newly_accepted": 3,
+  "continuation_40_partial_status_updates": 2,
+  "continuation_41_newly_accepted": 1,
+  "continuation_41_partial_status_updates": 2
 }

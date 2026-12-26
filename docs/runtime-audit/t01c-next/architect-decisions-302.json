@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-037.concurrency",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "fa3bafd23a43a8af288254d11b9a8a2bb0189f3a",
+      "witness_revision": "fa3bafd23a43a8af288254d11b9a8a2bb0189f3a",
+      "test_path": "test/runtime_audit_t01c_m03_w2_database_add_row_concurrency_test.dart",
+      "line": 77,
+      "selector": "M03 concurrent database Add Record operations preserve both rows",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "CONCURRENT_DATABASE_ADDS_PRESERVE_ORIGINAL_AND_BOTH_ROWS",
+      "reason": "The unrun Database UI witness opens two Add Record dialogs from the same one-row preimage, submits distinct IDs in overlap, and independently queries the durable JSON key. It asserts that the original row and both new rows remain (three rows total). This directly covers concurrent database record additions and durable cardinality. Execution remains NOT_RUN.",
+      "source_sha256": "e9921f37eaa47299f55eb79e70222b6d793cae280ab33e0d90a7963ab0f3aab4"
+    }
+  ]
+}

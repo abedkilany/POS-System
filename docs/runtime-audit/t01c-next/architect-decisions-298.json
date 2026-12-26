@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-069.restart",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "a99fd3dad5f87270bd33970aaa0a9734062ee2b6",
+      "witness_revision": "a99fd3dad5f87270bd33970aaa0a9734062ee2b6",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_provisional_rollback_test.dart",
+      "line": 19,
+      "selector": "failed post-claim Direct snapshot restores provisional identity and settings",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DIRECT_ROLLBACK_IDENTITY_AND_SETTINGS_SURVIVE_REOPEN",
+      "reason": "The unrun file-backed Sync Setup witness drives a successful provisional claim followed by a post-claim snapshot failure, checks rollback to identity and Direct-settings preimages, then closes and reopens SQLite and independently checks the same persisted preimages. This supplies the fresh-store restart outcome for the failed rollback path. It does not claim successful pairing persistence. Execution remains NOT_RUN.",
+      "source_sha256": "6a023a344c99b5b26eead5944e0ba3dbff69f2fb0251e207c15a5758d7b66e36"
+    }
+  ]
+}
