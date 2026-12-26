@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "DLV-004.cross_module",
+      "manager": "M01",
+      "manager_head": "3376a5ca0c2660a0b17e98ba308fa1ccd3166d65",
+      "witness_revision": "3376a5ca0c2660a0b17e98ba308fa1ccd3166d65",
+      "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_sale_to_print_test.dart",
+      "line": 66,
+      "end_line": 190,
+      "selector": "AUD-T01C-M01-W3-DLV004-CROSS_MODULE",
+      "reason": "The witness creates a sale through the commerce workflow, creates its delivery note, and independently checks the persisted sale link and delivery_note_items payload. It then selects that note in DeliveryNotesPage, invokes Print, and observes the selected delivery number and generated PDF at the printing platform while confirming the durable source/link/detail rows are unchanged. This directly demonstrates the sale-to-delivery-note-to-print cross-module path; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
