@@ -637,3 +637,10 @@ No application code changed. No tests, Analyzer, Build, application, or Actions 
 - Accepted `AUX-009.failure_atomicity` for the actual admin subscriber page’s failed GET, visible error, and unchanged independent local SQLite snapshot. Re-anchored already-counted health, report-export, diagnostics-export, checkpoint-permission, and read-only database-permission keys to current behavioral source files.
 - Updated totals: global 2,356 accepted, 737 PARTIAL, 292 MISSING, and 43 BLOCKED (1,072 open); 68.7281% accepted. M03: 616 accepted, 96 PARTIAL, 45 MISSING, and 6 BLOCKED (147 open).
 - The witness remains `NOT_RUN`. See [continuation-81.md](m03/continuation-81.md) for exact selector and scope.
+
+
+## Continuation 82 — open-key feasibility review
+
+- W1, W2, and W3 rechecked actual M03 `after_status` MISSING rows and found no further valid closure route under the current constraints. The scoped blockers are recorded in [continuation-82.md](m03/continuation-82.md) and [BLOCKERS.md](BLOCKERS.md).
+- Current totals remain global 2,356 accepted, 737 PARTIAL, 292 MISSING, 43 BLOCKED (1,072 open); M03 616 accepted, 96 PARTIAL, 45 MISSING, 6 BLOCKED (147 open).
+- No tests or other execution were performed; all evidence remains `NOT_RUN`.

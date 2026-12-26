@@ -211,3 +211,13 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 ## Session-close blocker summary
 
 At the final M03 continuation checkpoint, 149 M03 pairs remain open (98 PARTIAL, 45 MISSING, 6 BLOCKED). No new assignment was made during closeout. Open routes cluster around absent/retired Direct HTTP receivers, undefined idempotency or compensation contracts, external installer effects, platform-gated updater behavior, and permissions without an owner-defined automatic-sync policy. W2 Round 33 and W3 Round 17 are preserved on their existing worker branches and cited in HANDOVER. Every remaining execution state is `NOT_RUN`.
+
+
+## M03 continuation 82 — feasibility review
+
+أعاد العمال الثلاثة مراجعة مفاتيح M03 المفتوحة بحسب `after_status`. لم يظهر مسار إغلاق صالح إضافي ضمن القيود.
+
+- تبقى `AUX-012.normal/sync` مرتبطة بمشغل النسخ الاحتياطي بعد الدخول الذي يعتمد وقتاً ثابتاً ولا يوفّر seam للساعة؛ وتبقى `SYS-028.retry_idempotency` بلا هوية طلب ثابتة.
+- تبقى مسارات Direct التي تتطلب مستهلكاً دائماً أو حدث مزامنة/ACK غير قابلة للإثبات؛ العميل الافتراضي المتقاعد لا يصل إلى الخادم المحلي الوهمي. عمليات التعويض والاسترجاع المحددة بلا هوية أو مسار تطبيق.
+- تبقى تنزيلات Windows/المتصفح خارج حدود أثر التطبيق القابل للفحص، ولا يتوفر قارئ PDF لمحتوى تقرير AUX-051. حذف سجلات التشخيص لا يملك مسار استرجاع.
+- كل التنفيذ `NOT_RUN`. الرؤوس والتفاصيل في [continuation-82.md](t01c-next/m03/continuation-82.md).
