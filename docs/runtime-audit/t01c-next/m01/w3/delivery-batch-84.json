@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "ecdbbac4b49a9e807251ad59b82267e4cc227a3f",
+  "scope": "EXP-001 expense draft creation through the owner form",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-001.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_draft_normal_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP001-NORMAL",
+        "line": 13
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_draft_normal_test.dart#L13",
+      "verification_logic": "As an expensesView/expensesManage actor, use the ExpensesPage add-expense form to choose Utilities/Electricity and enter 42.50. After save, independently query the durable expense row for title, category, amount, and Draft state, and assert the owner route reports it saved as a draft. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
