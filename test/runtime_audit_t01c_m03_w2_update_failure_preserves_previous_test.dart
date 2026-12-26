@@ -64,6 +64,10 @@ void main() {
     );
     await requestCompleted.future.timeout(const Duration(seconds: 5));
 
+    // The failed target is opened before the response is checked. Read it
+    // independently to document the zero-byte artifact left by the 503 path.
+    expect(await failedFile.exists(), isTrue);
+    expect(await failedFile.length(), 0);
     expect(await priorFile.exists(), isTrue);
     expect(await priorFile.readAsBytes(), priorBytes);
     expect(await service.getDownloadedInstallerPath(prior), priorPath);
