@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "de15389aa58cac6a40285682a49a54154969de07",
+  "source_ledger_head": "1ce536a634d16c0b66ed994ca0b3870596c00720",
+  "scope": "EXP-016.failure_atomicity expense type setting failure divergence",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-016.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_catalog_atomicity_test.dart",
+        "selector": "EXP-016.failure_atomicity type persistence failure keeps the durable type catalog",
+        "line": 128
+      },
+      "verification_logic": "Installs SQLite insert/update failure triggers for the expense type setting, adds a type through ExpensesPage, then independently reads the durable type JSON and checks it remains unchanged while the new type is visible in the expense form. This is negative failure-state divergence evidence and does not claim an atomic success or rollback result.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The type catalog mutates in memory before sequential settings persistence. The candidate is NOT_RUN; failure atomicity remains open pending rollback/compensation or an owner-defined failure outcome.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
