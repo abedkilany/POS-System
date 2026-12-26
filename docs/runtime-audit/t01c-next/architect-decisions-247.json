@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-003.reversal",
+      "manager": "M01",
+      "manager_head": "dd983e47819f00150326f80444b3e9aaf080ed1c",
+      "witness_revision": "dd983e47819f00150326f80444b3e9aaf080ed1c",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_restore_reversal_test.dart",
+      "line": 14,
+      "end_line": 88,
+      "selector": "EXP-003.reversal restoring a deleted draft preserves identity and history",
+      "reason": "The witness creates an unposted expense draft, soft-deletes it, then restores that same expense identity through the store update operation. Independent SQLite and store reads confirm the original title, category, amount and Draft status are restored with the tombstone cleared, while the persisted change history retains one create, one delete and one update for the same ID. This is a direct recovery of the deleted draft and preserves attributable history; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
