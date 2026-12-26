@@ -69,3 +69,7 @@ audit/t01c/next/m01/architect-resume,a08daa059e4dfdaef8f881d8374eee94eb08f45f,cu
 audit/t01c/next/m01/w1-run-2026-12-25,3d158fcc5c487fac1eca20ec61558a34a779a41b,current-next,M01-W1 worker,AUX-074 physical evidence expansion in progress; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,f58b7099d6acf986586860eb5764dd4f294db864,current-next,M01-W2 worker,ACC-020 exact period-close consumer revision in progress; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,cc472c3c1d02d2ad68f1dbefca620e58ed1f67b6,current-next,M01-W3 worker,CSH-006.cross_module accepted in batch 29; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,d9d60a2494fa15b2955b8cd52e5b1ff229b1f41d,current-next,M01 architect,pre-batch-30 verified head; batch 29 CSH-006 cross-module accepted; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,64be6263cda7939b7e665f3cbe4fc45425634394,current-next,M01-W1 worker,AUX-074 physical witness published and accepted in batch 30; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,073ac67065a8d6ee8077a1f2e19ac5c278d6ea89,current-next,M01-W2 worker,ACC-020 owner period-close consumer witness published and accepted in batch 30; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,cc472c3c1d02d2ad68f1dbefca620e58ed1f67b6,current-next,M01-W3 worker,CSH-006 cross-module selector published; batch 29 accepted; execution NOT_RUN

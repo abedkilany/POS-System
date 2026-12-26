@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-074.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "64be6263cda7939b7e665f3cbe4fc45425634394",
+      "witness_revision": "64be6263cda7939b7e665f3cbe4fc45425634394",
+      "test_path": "test/runtime_audit_t01c_m01_w1_aux074_physical_reads_test.dart",
+      "line": 14,
+      "end_line": 203,
+      "selector": "AUD-T01C-M01-W1-AUX074-PHYSICAL_READS initialization persists the full accounting foundation and Arabic defaults",
+      "reason": "A fresh SQLite foundation is initialized, then direct SQL snapshots and exact expected values cover system chart rows and Arabic labels, role/default/VAT/engine settings, payment accounts, linked cash locations, cost center, and accounting branch. A second initialization is followed by equality checks over every mapped persisted output, directly covering the physical state and replay result; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-020.cross_module",
+      "manager": "M01",
+      "manager_head": "073ac67065a8d6ee8077a1f2e19ac5c278d6ea89",
+      "witness_revision": "073ac67065a8d6ee8077a1f2e19ac5c278d6ea89",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_period_report_consumer_test.dart",
+      "line": 14,
+      "end_line": 93,
+      "selector": "AUD-T01C-M01-W2-ACC020-CROSS created accounting period is consumed by owner close action",
+      "reason": "The AccountingPage owner flow creates a persisted period, independently reads its ID and open status, then invokes the period row's Close action. Direct SQL verifies that the same period ID is closed with a closed_at value and has exactly one linked accounting_audit_log close_period row. This matches the ledger-specified close consumer and does not claim that period bounds filter the trial balance; execution remains NOT_RUN."
+    }
+  ]
+}
