@@ -9,6 +9,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/features/barcode/barcode_scanner_page.dart';
 
 void main() {
+  // AUD-T01C-M02-W3-BAR-001-CALCULATION
   testWidgets(
     'AUD-T01C-M02-W3-BAR001-IO scanner capture returns one trimmed decoded value',
     (tester) async {
