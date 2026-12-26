@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-012.retry_idempotency",
+      "manager": "M02",
+      "manager_head": "18e654616365b0205a94108f721ab8a83f66de91",
+      "witness_revision": "18e654616365b0205a94108f721ab8a83f66de91",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_retry_test.dart",
+      "line": 10,
+      "end_line": 61,
+      "selector": "AUD-T01C-M02-W3-PRD-012-RI-01 replaying product delete by stable ID keeps one tombstone and event",
+      "reason": "The test deletes a product twice using the same stable product ID. Independent SQLite reads verify one tombstone, unchanged deleted timestamp/version on replay, exactly one delete event beyond the preimage count, and a null product lookup. Accepts this local product-delete retry outcome only. Execution remains NOT_RUN."
+    }
+  ]
+}

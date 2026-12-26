@@ -49253,6 +49253,21 @@
       "line": 13,
       "end_line": 59,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "18e654616365b0205a94108f721ab8a83f66de91",
+      "requirement_id": "PRD-012.retry_idempotency",
+      "witness_ref": "18e654616365b0205a94108f721ab8a83f66de91",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_retry_test.dart",
+      "selector": "AUD-T01C-M02-W3-PRD-012-RI-01 replaying product delete by stable ID keeps one tombstone and event",
+      "reason": "The test deletes a product twice using the same stable product ID. Independent SQLite reads verify one tombstone, unchanged deleted timestamp/version on replay, exactly one delete event beyond the preimage count, and a null product lookup. Accepts this local product-delete retry outcome only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 61,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85350,6 +85365,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 59,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-012.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test deletes a product twice using the same stable product ID. Independent SQLite reads verify one tombstone, unchanged deleted timestamp/version on replay, exactly one delete event beyond the preimage count, and a null product lookup. Accepts this local product-delete retry outcome only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "18e654616365b0205a94108f721ab8a83f66de91",
+        "requirement_id": "PRD-012.retry_idempotency",
+        "witness_ref": "18e654616365b0205a94108f721ab8a83f66de91",
+        "test_path": "test/runtime_audit_t01c_m02_w3_product_delete_retry_test.dart",
+        "selector": "AUD-T01C-M02-W3-PRD-012-RI-01 replaying product delete by stable ID keeps one tombstone and event",
+        "reason": "The test deletes a product twice using the same stable product ID. Independent SQLite reads verify one tombstone, unchanged deleted timestamp/version on replay, exactly one delete event beyond the preimage count, and a null product lookup. Accepts this local product-delete retry outcome only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 61,
         "execution": "NOT_RUN"
       }
     }
