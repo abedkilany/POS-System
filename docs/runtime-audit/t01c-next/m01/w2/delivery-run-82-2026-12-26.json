@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "a33e2f54a5f95701f8edcd3d05cfd6113ff26483",
+  "scope": "CashPage credit-expense disbursement journal-stage failure leaves no settlement",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-008.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008-FAILURE-ATOMICITY withdrawal journal failure leaves settlement absent",
+        "line": 18
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:462-503; lib/core/services/cash_operation_service.dart:142-367",
+      "verification_logic": "A $45 credit expense disbursement through CashPage injects an abort on the cash_withdrawal journal insert; assert the visible error, zero cash operation/ledger/journal, unchanged $100 drawer balance, and expense remains Posted at $45.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; injected rollback behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
