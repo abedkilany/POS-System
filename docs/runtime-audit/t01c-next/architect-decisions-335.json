@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-008.cross_module",
+      "manager": "M01",
+      "manager_head": "7301bc7154af6fc0199f8d69de99ffa0b9e62caa",
+      "witness_revision": "7301bc7154af6fc0199f8d69de99ffa0b9e62caa",
+      "test_path": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart",
+      "line": 113,
+      "end_line": 143,
+      "selector": "AUD-T01C-M01-W3-SAL008-CROSS-MODULE",
+      "reason": "After reducing a full two-unit credit return to one unit, the witness independently checks the durable credit note/source sale, linked journal reversal, customer account-transaction balance of 10, and warehouse quantity of four. The fresh customer fixture and SQL-derived account balance support the Sale Return-to-Customer Ledger/Journal/Inventory handoff; execution remains NOT_RUN."
+    }
+  ]
+}
