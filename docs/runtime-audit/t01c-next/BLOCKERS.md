@@ -190,3 +190,7 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 - `AUX-067.sync` remains MISSING: a listener-only Direct restart without an authenticated peer emits no business sync event or ACK. The accepted reconnect witness already asserts signaling reconnect and unchanged queues, so repeating it would not establish the indexed sync contract.
 - `AUX-075.cross_module` moved to W2 to inspect whether the monitoring repair request reaches a distinct durable remote receiver state beyond W1’s accepted local adoption witnesses.
+
+
+- `AUX-075.cross_module` remains open: the repo has the `/api/sync/devices/repair-host-links` request builder but no matching server receiver/persistence route, and the actual Settings service defaults to a retired HTTP client. A mocked response would prove only request serialization/fabricated response, not remote state.
+- W2 reports no remaining distinct safe MISSING witness in its current route set after the transfers; remaining keys require a receiver/seam, compensation, an external installer, or duplicate existing evidence.
