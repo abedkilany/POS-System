@@ -523,3 +523,8 @@ Accepted `AUX-043.invalid_boundary` for the actual DiagnosticsPage failed-measur
 
 
 `AUX-070.failure_atomicity` was reassigned from W2 to W1 for the imported local product state after Direct ticket publication failure. It remains MISSING pending witness review.
+
+
+## Continuation 58 update
+
+Accepted `AUX-070.failure_atomicity` for the local product postimage after a Direct ticket 503 during the actual Settings backup import. The witness independently reads the imported product from SQLite; it does not claim remote rollback. M03 now has 608 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). W1 head: `3f13328f1f129f0338336213fc03163ad0a50724`. Execution remains `NOT_RUN`.

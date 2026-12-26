@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-070.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "3f13328f1f129f0338336213fc03163ad0a50724",
+      "witness_revision": "3f13328f1f129f0338336213fc03163ad0a50724",
+      "test_path": "test/runtime_audit_t01c_m03_w1_backup_import_publish_failure_test.dart",
+      "line": 45,
+      "selector": "failed Direct ticket leaves imported backup state locally durable",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "BACKUP_IMPORT_LOCAL_POSTIMAGE_SURVIVES_BEST_EFFORT_DIRECT_TICKET_FAILURE",
+      "reason": "The unrun Settings backup-import witness configures a Direct Host publication path, injects a 503 at realtime-ticket acquisition, and independently reads the imported product from both live catalog and SQLite after the import future completes. This covers the local import postimage when best-effort publication fails; it does not claim remote atomicity or rollback. Execution remains NOT_RUN.",
+      "source_sha256": "d4beb54f4aafd0bb4a3aa37cd738a517ac19cfbd3fddffd274ef8a61c83f2baf"
+    }
+  ]
+}

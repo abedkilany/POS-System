@@ -446,3 +446,8 @@ Accepted `AUX-043.invalid_boundary` for failed timing status/detail preserved th
 
 
 W1 additionally owns `AUX-070.failure_atomicity`, transferred from W2 for the Settings backup-import local postimage when Direct ticket publication fails. It remains MISSING pending review.
+
+
+## Continuation 58 — backup import postimage
+
+Accepted `AUX-070.failure_atomicity`: the actual import’s local product state survives an injected Direct realtime-ticket failure and is confirmed by independent SQLite readback. The witness does not establish remote rollback. Global ledger: 2,348 accepted, 739 PARTIAL, 298 MISSING, and 43 BLOCKED (1,080 open); M03: 608 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). All execution remains `NOT_RUN`.
