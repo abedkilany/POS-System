@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "d0f4ce7166338e3def96b36c899288c87d37bee2",
+  "central_ledger_revision": "04879a25fa2ad88ca56c7e57a3ab2d3b97fc30f3",
+  "scope": "EXP-014 category-edit split-write failure characterization",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-014.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "tracking_lane": "M01-W1",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_edit_failure_state_test.dart",
+        "selector": "EXP-014.failure_atomicity failed category edit persists only the category key",
+        "line": 16
+      },
+      "verification_logic": "A SQLite trigger rejects the second settings write for the edited type map. Independent reads compare the category setting written first with the unchanged type-map setting after the failure.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The injected failure leaves category and type settings at different revisions. This demonstrates a split durable write rather than failure atomicity; no acceptance is claimed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
