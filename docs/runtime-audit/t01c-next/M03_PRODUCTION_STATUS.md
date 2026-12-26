@@ -471,3 +471,8 @@ Accepted `AUX-002.invalid_boundary` for mismatched installer digest rejection an
 ## Continuation 49 update
 
 Accepted `AUX-075.sync` after static review of the Settings SyncMonitoringSection repair request, second device-list response, and local Host registry adoption. The witness does not claim remote persistence beyond its controlled server response. M03 now has 601 accepted, 96 PARTIAL, 60 MISSING, and 6 BLOCKED (162 open). W1 head: `f76a936580367fe25e715ab0942c0bcb556c0438`. Execution remains `NOT_RUN`.
+
+
+## Continuation 50 update
+
+`AUX-033.invalid_boundary` moved to PARTIAL. The service cancel callback rejects the download and does not register the partial artifact, but the temporary bytes remain and the exact Settings cancel button/cleanup route is uncovered. M03 now has 601 accepted, 97 PARTIAL, 59 MISSING, and 6 BLOCKED (162 open). W2 head: `5859ab0d14b0b683437f2b0e7caf1ede7785f099`. Execution remains `NOT_RUN`.

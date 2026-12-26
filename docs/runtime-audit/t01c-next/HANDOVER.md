@@ -394,3 +394,8 @@ Accepted `AUX-002.invalid_boundary`: a mismatched SHA-256 digest rejects the Win
 ## Continuation 49 — monitoring Direct-link repair
 
 Accepted `AUX-075.sync`: the actual Settings monitoring path requests repair for one trusted Client, reloads the device list, and adopts the refreshed link in the local Host registry. The ledger is 2,341 accepted, 737 PARTIAL, 307 MISSING, and 43 BLOCKED (1,087 open); M03 is 601 accepted, 96 PARTIAL, 60 MISSING, and 6 BLOCKED (162 open). Evidence remains `NOT_RUN`.
+
+
+## Continuation 50 — updater cancellation boundary
+
+`AUX-033.invalid_boundary` moved from MISSING to PARTIAL: the service callback cancels after partial bytes and leaves no registered installer path, but the partial file remains and the Settings cancel button cleanup is not covered. Global ledger: 2,341 accepted, 738 PARTIAL, 306 MISSING, 43 BLOCKED (1,087 open); M03: 601 accepted, 97 PARTIAL, 59 MISSING, 6 BLOCKED (162 open). All evidence remains `NOT_RUN`.

@@ -180,3 +180,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 - `AUX-011.permissions` remains MISSING: the automatic LAN and Direct controllers gate on role/setup/transport settings but do not inspect session permission capabilities. The source and requirements do not define whether background sync should be allowed or denied for a restricted user, so no owner policy can be inferred from a controller witness.
 - `SYS-028.retry_idempotency` remains MISSING: manual `Backup now` creates timestamped encrypted exports without a stable operation ID or replay key. A same-second filename collision is not an established retry contract.
+
+
+- `AUX-033.invalid_boundary` is PARTIAL after direct service cancellation leaves no installer record but retains partial temporary bytes. The witness bypasses the Settings cancel handler that clears downloaded state; that UI cleanup path remains open.

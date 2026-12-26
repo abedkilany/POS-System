@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-033.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "5859ab0d14b0b683437f2b0e7caf1ede7785f099",
+      "witness_revision": "5859ab0d14b0b683437f2b0e7caf1ede7785f099",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_cancel_boundary_test.dart",
+      "line": 11,
+      "selector": "M03 cancelled Windows update leaves no registered installer path",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "SERVICE_CANCEL_REMOVES_INSTALLER_RECORD_BUT_UI_CLEANUP_UNCOVERED",
+      "reason": "The unrun Windows-gated service witness cancels after receiving partial bytes and verifies the operation fails, no installer path is registered, and the artifact remains partial. It invokes the service cancellation callback directly, not the Settings cancel button, whose UI handler also clears the downloaded update. Keep PARTIAL and open for the exact UI cleanup path. Execution remains NOT_RUN.",
+      "source_sha256": "30fca9968075b40259b74bf1b5b47ebf61888fc2af8e6bde4eec0e054ad57281"
+    }
+  ]
+}

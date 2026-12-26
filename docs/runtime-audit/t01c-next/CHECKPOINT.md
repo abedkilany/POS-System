@@ -398,3 +398,8 @@ Accepted `AUX-002.invalid_boundary`: the Windows-gated updater rejects controlle
 ## Active checkpoint 58 — M03 monitoring Direct-link repair
 
 Accepted `AUX-075.sync`: the actual Settings SyncMonitoringSection issues one trusted-client repair-host-links request, reloads the Direct device list, and adopts the refreshed link/name in the local Host registry. Global balance: 2,341 accepted, 737 PARTIAL, 307 MISSING, and 43 BLOCKED (1,087 open). M03: 601 accepted, 96 PARTIAL, 60 MISSING, 6 BLOCKED (162 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 59 — M03 updater cancellation scope
+
+`AUX-033.invalid_boundary` moved to PARTIAL: the Windows-gated service test cancels after partial bytes and confirms no installer path is registered, but the partial artifact remains and the Settings cancel button cleanup is not exercised. Global balance remains 2,341 accepted, 738 PARTIAL, 306 MISSING, and 43 BLOCKED (1,087 open). M03: 601 accepted, 97 PARTIAL, 59 MISSING, 6 BLOCKED (162 open). All execution remains `NOT_RUN`.
