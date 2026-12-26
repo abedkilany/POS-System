@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "proposal_type": "central_review_acceptance",
+  "requirement_id": "EXP-011.concurrency",
+  "owner": "M01",
+  "lane": "M01-W3",
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "current_status": "PARTIAL",
+  "current_category": "UNRESOLVED",
+  "proposed_status": "ACCEPTED_NOT_RUN",
+  "proposed_category": "SCOPED_DIRECT_WITNESS",
+  "execution": "NOT_RUN",
+  "source_evidence": [
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/features/expenses/expenses_page_split_01.dart",
+      "lines": "435-440,747-763",
+      "rationale": "The ExpensesPage card wires Print to _printExpense(context, expense), the owner-route operation driven by the witness."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/expense_pdf_service.dart",
+      "lines": "13-76",
+      "rationale": "The PDF service renders from the selected expense and dispatches output without a business expense mutation call."
+    }
+  ],
+  "test_witness": {
+    "revision": "239735ee19a8501210c531fd1b79a4ac7126323d",
+    "path": "test/runtime_audit_t01c_m01_w3_expense_print_concurrency_test.dart",
+    "selector": "AUD-T01C-M01-W3-EXP011-CONCURRENCY: overlapping expense print intents preserve the persisted expense",
+    "lines": "67-150",
+    "full_file_sha256": "ae4251407ae09e358e92ce4ea2db1298e75fc38f091de69465d94f09e00a2797",
+    "fixture": "Isolated phase-5 SQLite store with one posted expense for 12.50 USD, viewed through ExpensesPage under expensesView permission. A custom PrintingPlatform blocks layoutPdf callbacks behind Completer barriers.",
+    "independent_expected_outcomes": "While the first print callback is held, a second owner-route print intent is tapped. The observer records two calls and, after release, two valid PDF outputs. Independent SQL reads before and after match the expense title, category, amount, original_amount, and status exactly; no widget exception is observed.",
+    "accepted_case_keys_before_proposal": []
+  },
+  "rationale": "The controlled barrier proves two overlapping print intents reach external dispatch, while a direct durable-state observer confirms the posted expense remains unchanged. The pinned EXP-011.concurrency row has no accepted case key; this test is distinct from the existing normal/physical/cross-module witnesses. No execution or central acceptance is claimed."
+}
