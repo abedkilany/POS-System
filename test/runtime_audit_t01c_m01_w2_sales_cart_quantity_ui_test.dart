@@ -87,6 +87,13 @@ void main() {
         tester.widget<TextFormField>(quantityField).initialValue,
         expectedQuantity.toString(),
       );
+      final catalogProduct = await SqliteMigrationManager.database!.customSelect(
+        'SELECT id, name, price FROM products WHERE id = ?',
+        variables: const [Variable<String>(productId)],
+      ).getSingle();
+      expect(catalogProduct.read<String>('id'), productId);
+      expect(catalogProduct.read<String>('name'), productName);
+      expect((catalogProduct.read<num>('price')).toDouble(), fixtureUnitPrice);
       expect(
         find.text('\$${expectedLineTotal.toStringAsFixed(2)}'),
         findsNWidgets(2),
