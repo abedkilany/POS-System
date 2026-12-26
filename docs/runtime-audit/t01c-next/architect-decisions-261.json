@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-020.normal",
+      "manager": "M01",
+      "manager_head": "f5a8e89e7a4f8f31a6e13e2de55461fcfc177335",
+      "witness_revision": "f5a8e89e7a4f8f31a6e13e2de55461fcfc177335",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "line": 257,
+      "end_line": 357,
+      "selector": "AUD-T01C-M01-W2-SAL020-NORMAL owner credit note print dispatches PDF",
+      "reason": "The test creates a sale return, loads the resulting credit note in SalesPage under salesView, salesCancel and salesPrint grants, opens its owner-route print action, and observes the credit-note-number job plus a generated PDF artifact. This is direct successful behavior for printing the credit note; no claim is made about PDF calculation contents. Static review only and execution remains NOT_RUN."
+    }
+  ]
+}
