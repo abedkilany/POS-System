@@ -22,6 +22,7 @@ void main() {
     'AUD-T01C-M02-W2-SET-012-PH-02 Settings printer save persists exact invoice defaults',
     (tester) async {
       final store = await support.readyPhase5SqliteStore();
+      await store.sync.ensureLoaded();
       await store.security.applySessionUser(
         activeUser: store.security.activeUser!.copyWith(
           roleId: 'w2-print-settings-manager',
@@ -37,6 +38,12 @@ void main() {
         },
         rememberLogin: false,
       );
+      final db = SqliteMigrationManager.database!;
+      final syncEventsBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update'",
+      ).getSingle();
 
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('en'),
@@ -72,7 +79,6 @@ void main() {
       expect(expected.directPrint, isFalse);
       expect(expected.copies, 1);
 
-      final db = SqliteMigrationManager.database!;
       final authoritativeRow = await db.customSelect(
         "SELECT value FROM settings WHERE key = 'store_profile_v5'",
       ).getSingle();
@@ -93,6 +99,47 @@ void main() {
       expect(invoice['printerId'], expected.printerId);
       expect(invoice['directPrint'], expected.directPrint);
       expect(invoice['copies'], expected.copies);
+
+      // AUD-T01C-M02-W2-SET-012-SYNC: trace the UI save into its local outbox.
+      final syncEventsAfter = await db.customSelect(
+        "SELECT id, payload_json, is_synced FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update' ORDER BY sequence DESC LIMIT 1",
+      ).getSingle();
+      final syncEventCountAfter = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_events "
+        "WHERE entity_type = 'store_profile' AND entity_id = 'store' "
+        "AND operation = 'update'",
+      ).getSingle();
+      expect(
+        syncEventCountAfter.read<int>('n'),
+        syncEventsBefore.read<int>('n') + 1,
+      );
+      final syncPayload = jsonDecode(
+        syncEventsAfter.read<String>('payload_json'),
+      ) as Map<String, dynamic>;
+      final syncPrintSettings = syncPayload['printSettings']
+          as Map<String, dynamic>;
+      final syncDocuments = syncPrintSettings['documents']
+          as Map<String, dynamic>;
+      final syncInvoice = syncDocuments[PrintDocumentKeys.salesInvoice]
+          as Map<String, dynamic>;
+      expect(syncInvoice['format'], expected.format);
+      expect(syncInvoice['printerId'], expected.printerId);
+      expect(syncInvoice['directPrint'], expected.directPrint);
+      expect(syncInvoice['copies'], expected.copies);
+      final eventId = syncEventsAfter.read<String>('id');
+      final pendingRows = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = ?',
+        variables: <Variable<Object>>[Variable<String>(eventId)],
+      ).getSingle();
+      final queueRows = await db.customSelect(
+        'SELECT COUNT(*) AS n FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[Variable<String>(eventId)],
+      ).getSingle();
+      final expectedPending = syncEventsAfter.read<int>('is_synced') == 0 ? 1 : 0;
+      expect(pendingRows.read<int>('n'), expectedPending);
+      expect(queueRows.read<int>('n'), expectedPending);
     },
   );
 

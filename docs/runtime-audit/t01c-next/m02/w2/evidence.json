@@ -613,6 +613,12 @@
       "reason": "After selecting the configured print settings, the candidate independently reads the local_key_values profile mirror and asserts exact format, printer, direct-print flag, and copies. Platform output is not claimed; status remains PARTIAL/NOT_RUN."
     },
     {
+      "requirement_id": "SET-012.sync",
+      "test_path": "test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-012-PH-02 Settings printer save persists exact invoice defaults",
+      "reason": "The actual Settings > Printers UI save creates one durable store_profile event. The candidate now checks the exact invoice settings in that event payload and reconciles pending_sync_changes/sync_queue row counts with is_synced. This establishes a local durable outbox envelope only, not remote receiver application or ACK; remains PARTIAL/NOT_RUN."
+    },
+    {
       "requirement_id": "SET-004.failure_atomicity",
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "injected store-profile persistence failure leaves profile unchanged",
