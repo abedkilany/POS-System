@@ -451,3 +451,6 @@ W1 additionally owns `AUX-070.failure_atomicity`, transferred from W2 for the Se
 ## Continuation 58 — backup import postimage
 
 Accepted `AUX-070.failure_atomicity`: the actual import’s local product state survives an injected Direct realtime-ticket failure and is confirmed by independent SQLite readback. The witness does not establish remote rollback. Global ledger: 2,348 accepted, 739 PARTIAL, 298 MISSING, and 43 BLOCKED (1,080 open); M03: 608 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). All execution remains `NOT_RUN`.
+
+
+W1 additionally owns `AUX-070.restart`, transferred from W2 to cover the actual backup-import/Host relay path and durable local state after store reopen. It remains MISSING pending a scoped witness.

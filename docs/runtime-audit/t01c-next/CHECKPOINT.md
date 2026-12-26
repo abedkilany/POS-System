@@ -451,3 +451,5 @@ W1 also owns `AUX-070.failure_atomicity`, transferred from W2 for the local prod
 ## Active checkpoint 67 — M03 backup import after Direct ticket failure
 
 Accepted `AUX-070.failure_atomicity`: after an injected 503 at Direct realtime-ticket acquisition, the actual Settings import completes with the imported product present in both live catalog and independently queried SQLite. The claim is limited to local import postimage; remote rollback/atomicity is not established. Global balance: 2,348 accepted, 739 PARTIAL, 298 MISSING, 43 BLOCKED (1,080 open). M03: 608 accepted, 98 PARTIAL, 50 MISSING, 6 BLOCKED (154 open). Execution remains `NOT_RUN`.
+
+W1 also owns `AUX-070.restart`, transferred from W2 for the actual backup-import success/Host relay followed by file-backed local reopen and queue-state check. It remains MISSING pending review.
