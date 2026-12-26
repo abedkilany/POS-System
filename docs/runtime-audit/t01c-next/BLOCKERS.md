@@ -212,3 +212,7 @@ The final M02 tracker contains 196 open pairs: 148 PARTIAL, 30 MISSING, and 18 B
 - MISSING/BLOCKED rows that require application seams or policy decisions are preserved as such in the CSV; no app code was changed to manufacture a seam. Continue by the specific technical references in each row.
 
 All items remain `NOT_RUN`. This list records unresolved technical boundaries; it is not a substitute for the row-level evidence and does not close T01c.
+
+## M02 continuation 14 — 2026-12-26
+
+`INV-025.permissions` is closed for the warehouse inventory print action only. `SET-012.failure_atomicity` is PARTIAL, not closed: the existing witness proves a cache/durable-profile/outbox split on injected settings failure. `PRD-016.failure_atomicity` and `SEC-010.failure_atomicity` remain PARTIAL because their new witnesses demonstrate split/recovery behavior without atomic first-write rollback. `INV-014.failure_atomicity` remains PARTIAL because dirty recovery queue state and rollback are unproven. `SET-005.invalid_boundary` remains PARTIAL because the UI witness covers only the upper decimal-count range. The unresolved M02 queue is 132 requirements: 87 PARTIAL, 27 MISSING, 18 BLOCKED. All evidence remains `NOT_RUN`.

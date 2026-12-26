@@ -338,3 +338,4 @@ audit/t01c/next/architect-m02,027fe36c3a87c9b43c8ccdca28b5e355cb0e634c,session-c
 audit/t01c/next/m02/w1,34dd558ee648fb7d9da20925e8b85a688e8361f1,session-closeout-2026-12-26,M02-W1 worker lane,published and remote head verified; worker stopped; NOT_RUN
 audit/t01c/closeout/m02/w2,9384eab701ed0d5aa604e1b2929eda94d2a6abb0,session-closeout-2026-12-26,M02-W2 worker lane,published and remote head verified; worker stopped; NOT_RUN
 audit/t01c/closeout/m02/w3,7044ed9c3c430381537082ba593838a73f9e7780,session-closeout-2026-12-26,M02-W3 worker lane,published and remote head verified; worker stopped; NOT_RUN
+audit/t01c/next/architect-m02,30bd0f0a458b85f81bc51f0440453a463ea643f2,continuation-14-test-batch,M02 architect,published test batch; remote head verified before reconciliation; final architect head is in continuation-14 handover

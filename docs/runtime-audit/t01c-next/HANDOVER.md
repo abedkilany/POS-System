@@ -942,3 +942,11 @@ Exact resumption refs, verified against GitHub after publication:
 - W3: `audit/t01c/closeout/m02/w3` at `7044ed9c3c430381537082ba593838a73f9e7780`.
 
 All three worker turns were stopped after their current local evidence was saved and published. Worker and architect model configuration requested `gpt-6-luna` / `high`; actual runtime model settings were not independently verifiable. No application source changed. This is a session handoff only, not T01c closure.
+
+## M02 continuation 14 — architect review batch 01
+
+The verified input was architect ref `audit/t01c/next/architect-m02` at `1be70eeee25ed0becedfcc8690fb81e084627bdd`, with worker refs W1 `34dd558ee648fb7d9da20925e8b85a688e8361f1`, W2 `9384eab701ed0d5aa604e1b2929eda94d2a6abb0`, and W3 `7044ed9c3c430381537082ba593838a73f9e7780`. The six-test production checkpoint was published to the existing architect ref as `30bd0f0a458b85f81bc51f0440453a463ea643f2`; the subsequent reconciliation commit is the current continuation head. No worker branch was advanced or created.
+
+Static review accepted `INV-025.permissions`; the M02 result is now 512/644 accepted, 132 open (87 PARTIAL, 27 MISSING, 18 BLOCKED). `SET-012.failure_atomicity` is PARTIAL after locating and reviewing its already-present write-failure witness; its duplicate new candidate was removed and not counted. Four distinct new witnesses strengthen existing partials for pricing override updates, support-reset retry recovery, inventory-count reset failure, and UI currency decimal boundary. These remain PARTIAL because the tests expose bounded failure or one boundary case rather than full atomicity or all indexed boundaries. All remain `NOT_RUN`.
+
+Three workers were spawned with requested model `gpt-6-luna` and reasoning `high`; the spawn settings are verifiable, but separate runtime receipts are unavailable. Architect runtime model/effort is not independently verified. No application code changed. No tests, Analyzer, Build, app or Actions ran. M01 and M03 were untouched. T01c remains open.

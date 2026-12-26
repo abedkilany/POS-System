@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-025.permissions",
+      "manager": "M02",
+      "manager_head": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+      "witness_revision": "30bd0f0a458b85f81bc51f0440453a463ea643f2",
+      "test_path": "test/runtime_audit_t01c_m02_w2_inventory_report_permission_test.dart",
+      "line": 50,
+      "end_line": 170,
+      "selector": "AUD-T01C-M02-W2-INV-025-P-01 warehouse report prints for warehouse manager and is unavailable to reader",
+      "reason": "The widget test drives the warehouse inventory print action as a session with inventoryView and inventoryWarehousesManage permissions, captures the actual PrintingPlatform layout callback, and verifies the returned bytes have a PDF header. It then switches to a session with inventoryView only, confirms the action is absent and the print callback count does not increase. Direct SQLite warehouse quantity reads remain 4 before and after both actors' paths. Accepts the indexed warehouse inventory print permission boundary and its stock non-mutation only; broader report content correctness is not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}

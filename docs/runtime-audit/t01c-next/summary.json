@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 2306,
+    "ACCEPTED_NOT_RUN": 2307,
     "PARTIAL": 493,
-    "MISSING": 584,
+    "MISSING": 583,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 67.2695,
-  "newly_accepted": 987,
+  "accepted_percent_after": 67.2987,
+  "newly_accepted": 988,
   "reopened_or_unanchored": 4,
-  "net_change": 983,
-  "open_mandatory": 1122,
+  "net_change": 984,
+  "open_mandatory": 1121,
   "open_historical_planning": 276,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -37,12 +37,12 @@
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
     "M01": 343,
-    "M02": 419,
+    "M02": 420,
     "M03": 158
   },
   "remaining_by_responsibility": {
     "M01": 525,
-    "M02": 133,
+    "M02": 132,
     "M03": 464
   },
   "accepted_distinct_witnesses_now": 966,
@@ -627,18 +627,18 @@
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
   "round_start_accepted": 1906,
-  "round_current_net_accepted": 11,
+  "round_current_net_accepted": 12,
   "round_elapsed_minutes": 33,
   "m02_final_handover": {
     "scope_total": 644,
-    "accepted_not_run": 511,
-    "open_total": 133,
+    "accepted_not_run": 512,
+    "open_total": 132,
     "open_by_status": {
       "PARTIAL": 87,
-      "MISSING": 28,
+      "MISSING": 27,
       "BLOCKED": 18
     },
-    "accepted_since_assignment_baseline": 350,
+    "accepted_since_assignment_baseline": 351,
     "assignment_baseline_accepted": 98,
     "since_decision_226": {
       "new_acceptances": 0,
@@ -649,10 +649,10 @@
     "workers_stopped": true,
     "requested_worker_model": "gpt-6-luna",
     "requested_worker_reasoning": "high",
-    "worker_runtime_receipts": "not independently available",
+    "worker_runtime_receipts": "spawned with gpt-6-luna / high; runtime receipt unavailable",
     "architect_model_reasoning": "not independently verifiable",
     "local_heads": {
-      "architect": "027fe36c3a87c9b43c8ccdca28b5e355cb0e634c",
+      "architect": "30bd0f0a458b85f81bc51f0440453a463ea643f2",
       "W1": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
       "W2": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
       "W3": "7044ed9c3c430381537082ba593838a73f9e7780"
@@ -660,7 +660,7 @@
     "actions_run": false,
     "application_code_changed": false,
     "remote_heads": {
-      "architect": "027fe36c3a87c9b43c8ccdca28b5e355cb0e634c",
+      "architect": "30bd0f0a458b85f81bc51f0440453a463ea643f2",
       "W1": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
       "W2": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
       "W3": "7044ed9c3c430381537082ba593838a73f9e7780"
@@ -674,14 +674,19 @@
         "BLOCKED": 18
       }
     },
-    "session_newly_accepted": 63,
-    "decisions_final": "254-259",
+    "session_newly_accepted": 64,
+    "decisions_final": "254-260",
     "branch_refs": {
       "architect": "audit/t01c/next/architect-m02",
       "W1": "audit/t01c/next/m02/w1",
       "W2": "audit/t01c/closeout/m02/w2",
       "W3": "audit/t01c/closeout/m02/w3"
     },
-    "resume_point_note": "Final architect SHA is the tip of the architect ref after the session handoff commit; worker refs above are exact SHA-pinned checkpoints."
-  }
+    "resume_point_note": "Final architect SHA is the tip of the architect ref after the session handoff commit; worker refs above are exact SHA-pinned checkpoints.",
+    "current_architect_commit_with_test_candidates": "30bd0f0a458b85f81bc51f0440453a463ea643f2"
+  },
+  "continuation_14_newly_accepted": 1,
+  "continuation_14_missing_to_partial": 1,
+  "continuation_14_partial_candidates_reviewed": 4,
+  "continuation_14_candidates_not_counted_as_closed": 5
 }

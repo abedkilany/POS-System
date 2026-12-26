@@ -1,27 +1,22 @@
-# M02 architect static review — production batch 01
+# M02 production and review batch 01
 
-These are source/test inspections only. No test, analyzer, build, application, or Actions command was run. Every candidate remains `NOT_RUN`.
+Architect checkpoint: `30bd0f0a458b85f81bc51f0440453a463ea643f2`.
+All evidence remains `NOT_RUN`.
 
-## W2 PRD-024.concurrency — candidate `806555e2`
+## Static acceptance
 
-The widget witness opens two product forms and asserts both quick-grid IDs in the final settings row and mirror. The form submissions are tapped sequentially; there is no storage barrier or assertion that both handlers captured the same preimage before a write. It therefore does not establish a lost-update schedule. Keep `MISSING` / `NOT_RUN`.
+- `INV-025.permissions` is accepted for the warehouse inventory print permission boundary. The Settings permission actor reaches the real warehouse report UI action and the captured platform layout callback returns PDF bytes; the inventory-only reader cannot dispatch the action. Direct SQLite warehouse quantity reads remain unchanged. This decision does not certify general PDF content correctness.
 
-Refs: `test/runtime_audit_t01c_m02_w2_quick_product_concurrency_test.dart`; `lib/features/products/products_page_methods_02.dart:606-679`; `lib/core/services/local_database_service_impl_03.dart:79-117`.
+## Open evidence updates
 
-## W1 SEC-014.permissions — candidate `e28d8962`
+- `SET-012.failure_atomicity` moved from `MISSING` to `PARTIAL` after review found its existing behavioral witness in `test/runtime_audit_t01c_m02_w2_print_settings_retry_test.dart`. It compares the attempted live print profile, durable profile/mirror preimages, and the resulting sync event and queue state after an injected write failure. A failure split is observed; atomic rollback is not established.
+- `PRD-016.failure_atomicity` stays `PARTIAL`. A new existing-override failure test adds durable row identity, active state and cardinality to the prior failed-create/cache-split coverage.
+- `SEC-010.failure_atomicity` stays `PARTIAL`. A successful retry converges cache and SQLite after an injected first-write split; the first attempt remains non-atomic.
+- `INV-014.failure_atomicity` stays `PARTIAL`. An injected reset write failure compares the cleared AppStore line with the still-counted SQLite line; dirty recovery and rollback remain unproven.
+- `SET-005.invalid_boundary` stays `PARTIAL`. The SettingsPage add-currency path clamps decimal inputs 7 and 8 to 6 in memory and SQLite. Other boundary cases remain open.
 
-The test seeds a suspended client with no active user and checks the suspended notice and “Check resume status” affordance. It does not tap the action, identify the actor policy, or observe a sync request/result. Visibility alone does not prove permission behavior. Keep `MISSING` / `NOT_RUN`.
+## Worker production
 
-Refs: `test/runtime_audit_t01c_m02_w1_suspended_client_resume_affordance_test.dart`; `lib/features/security/login_gate_page.dart:221-235`; `lib/features/security/login_gate_page_methods_01.dart:67-92`; `lib/core/sync_unified/unified_auto_sync_controller.dart:121-132`.
+Three workers were spawned with requested `gpt-6-luna` / `high`; these model and reasoning values are verified from the spawn configuration. No separate runtime receipt is available. W1, W2 and W3 each produced behavioral test files in the architect checkout. No worker branch advanced in this batch. The architect runtime model/effort is not independently verifiable.
 
-## W3 SEC-012.concurrency — candidate `a319e50d`
-
-The completer barrier proves two mocked POST calls reach the transport before either response is released. Both responses are synthetic success; the candidate does not update or inspect server credential state, owner cache, or durable local state, and it bypasses the single-dialog `saving` guard. Keep `MISSING` / `NOT_RUN` pending an observable and supported multi-caller credential contract.
-
-Refs: `test/runtime_audit_t01c_m02_w3_owner_password_concurrency_test.dart`; `lib/core/services/account_auth_service.dart:487-509`; `lib/features/account/store_account_dashboard_page.dart:60-111`.
-
-## W2 SET-009.failure_atomicity — candidate `06795418`
-
-The injected app identity settings failure leaves the changed device name in cache while the settings row and sync event retain their preimages. After removing the trigger, a full reload restores the durable device-name preimage. This is a failure split plus subsequent reload result; it does not establish atomic rollback or an approved recovery contract. Keep `MISSING` / `NOT_RUN`.
-
-Refs: `test/runtime_audit_t01c_m02_w2_device_name_failure_atomicity_test.dart`; `lib/data/app_store_identity_users.dart:64-90`; `lib/data/app_store_persistence_sync_core_maintenance.dart:343-357`.
+No application code changed. No test, Analyzer, Build, app or GitHub Action was run. No M01 or M03 requirement was changed.
