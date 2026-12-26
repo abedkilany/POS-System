@@ -56,7 +56,7 @@ See [M03_FINAL_REPORT.md](M03_FINAL_REPORT.md) for the before/after totals, exac
 
 This closes the current M03 continuation session only. It does not declare T01c complete.
 
-- Global ledger: 3,428 mandatory pairs; 2,354 accepted statically, 739 PARTIAL, 292 MISSING, and 43 BLOCKED; 1,074 open. Acceptance is 68.6698%. Since the starting M03 checkpoint, this session recorded 1,042 newly accepted pairs and 11 reopened/unanchored pairs (net +1,031). Every execution state remains `NOT_RUN`.
+- Global ledger: 3,428 mandatory pairs; 2,354 accepted statically, 739 PARTIAL, 292 MISSING, and 43 BLOCKED; 1,074 open. Acceptance is 68.6698%. Cumulative T01c ledger totals are 1,042 newly accepted pairs and 11 reopened/unanchored pairs (net +1,031). In this continuation alone, four M03 pairs were accepted and eight were reopened (net −4). Every execution state remains `NOT_RUN`.
 - M03: 614 accepted, 98 PARTIAL, 45 MISSING, and 6 BLOCKED; 149 open. This is the next architect's exact scope checkpoint.
 - Last reviewed worker heads: W1 `74d7cc02724d523b0c75395dc37005507ca40e6e`; W2 `d9f17bdcc4934213ecb79b3b1370dae76af5464c`; W3 `66ad262bc25c3d8ca1dfe8f9f6cccaefcedff19e`. Requested configuration was `gpt-6-luna / high`; the workers' actual runtime configuration was not introspectable and remains unverified. No worker is active at session close.
 - Architect resume branch: `audit/t01c/next/m03/architect-resume`, at the final handover commit recorded in this file's publishing commit. The parent checkpoint before this final documentation commit is `79089969635b9ad6983a1af9ac9d638f124d6762`.
