@@ -1,0 +1,6 @@
+# M03-W3 proposal — `SYS-029.concurrency`
+
+- **Pinned central current:** `PARTIAL / UNRESOLVED`, reason `CONCURRENT_DRIVE_SETTINGS_SAVE_INTERLEAVES_FIELDS`; source snapshot `21992f8889976dc2c9a5988d39f2944eca8e1af2`; execution `NOT_RUN`.
+- **Proposed:** `PARTIAL / IMPLEMENTATION_DEFECT`. Existing candidate `test/runtime_audit_t01c_m03_w3_drive_backup_settings_concurrency_test.dart:102-205`, selector `M03 overlapping Drive settings saves expose their field write order`, full-file SHA-256 `f4c0551ebdf99c7d0d20fcad894f2c81c01864bee140ca7cc814f340d98b5e56`, gates save A at its secure-secret write, lets save B complete, then resumes A. Independent service and SQLite reads produce B's enabled/client ID with A's folder/count, a durable mixture matching neither complete submitted settings object.
+- **Indexed route:** the Settings card `_save` calls `GoogleDriveBackupService.saveSettings` (`lib/features/settings/settings_page_backup_widgets.dart:456-464`); the service issues separate awaited writes (`lib/core/services/google_drive_backup_service_split_02.dart:77-102`).
+- **Limit:** this candidate is authored and unrun. It proves the interleaving outcome on the settings service boundary; no implementation repair or winner-order claim is made. Keep PARTIAL pending independent review and runtime evidence.
