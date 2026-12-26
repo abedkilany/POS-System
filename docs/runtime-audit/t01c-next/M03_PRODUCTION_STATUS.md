@@ -575,3 +575,8 @@ Accepted `AUX-057.concurrency` for the actual HostConnectionIndicator periodic r
 ## Continuation 67 update
 
 Accepted `AUX-070.normal` through the existing 8a06c4e witness covering successful Settings backup import, Direct host_publish, queue drain, and store reopen. No duplicate test was added. M03 now has 615 accepted, 98 PARTIAL, 44 MISSING, and 6 BLOCKED (148 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 68 update
+
+Accepted `AUX-031.permissions` for the actual Check for Updates action with a settings.view-only actor; no network call was made. W2’s fresh scope report found no remaining distinct supported declaration; `AUX-075.cross_module` remains open for absent receiver/persistence. M03 now has 616 accepted, 98 PARTIAL, 43 MISSING, and 6 BLOCKED (147 open). W3 head: `138aefee82c3c8cb2be6906b8af2fab1afc82849`. Execution remains `NOT_RUN`.

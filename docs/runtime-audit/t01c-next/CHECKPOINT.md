@@ -494,3 +494,8 @@ Accepted `AUX-057.concurrency`: while the actual HostConnectionIndicator’s fir
 ## Active checkpoint 74 — M03 successful backup-import route
 
 Accepted `AUX-070.normal` using the existing actual Settings import/Direct publication/reopen witness. No duplicate test was added. The route imports a changed product, publishes host_publish, settles the Host queue, and preserves local state after reopen. Global balance: 2,355 accepted, 739 PARTIAL, 291 MISSING, and 43 BLOCKED (1,073 open). M03: 615 accepted, 98 PARTIAL, 44 MISSING, and 6 BLOCKED (148 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 75 — M03 update-check permission
+
+Accepted `AUX-031.permissions`: a `settings.view`-only user without `settings.manage` can reach the enabled Check for Updates action. The test does not invoke the network. W2’s round-31 scope report confirms `AUX-075.cross_module` remains blocked by absent receiver/persistence and retired client; W2 found no remaining distinct supported candidate in its lane. Global balance: 2,356 accepted, 739 PARTIAL, 290 MISSING, and 43 BLOCKED (1,072 open). M03: 616 accepted, 98 PARTIAL, 43 MISSING, and 6 BLOCKED (147 open).

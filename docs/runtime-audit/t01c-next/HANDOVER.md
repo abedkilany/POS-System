@@ -498,3 +498,8 @@ Accepted `AUX-057.concurrency`: while the indicator’s initial ICE-config reque
 ## Continuation 67 — successful backup-import route
 
 Accepted `AUX-070.normal` through the existing successful Settings import/Direct publication witness; no duplicate declaration was added. Global ledger: 2,355 accepted, 739 PARTIAL, 291 MISSING, and 43 BLOCKED (1,073 open); M03: 615 accepted, 98 PARTIAL, 44 MISSING, and 6 BLOCKED (148 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 68 — updater check permission
+
+Accepted `AUX-031.permissions`: a restricted settings viewer can reach the enabled Check for Updates action without invoking the network. W2’s round-31 review records no remaining distinct supported W2 candidate; `AUX-075.cross_module` remains blocked by missing receiver persistence. Global ledger: 2,356 accepted, 739 PARTIAL, 290 MISSING, and 43 BLOCKED (1,072 open); M03: 616 accepted, 98 PARTIAL, 43 MISSING, and 6 BLOCKED (147 open). All execution remains `NOT_RUN`.

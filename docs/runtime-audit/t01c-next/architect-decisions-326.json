@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-031.permissions",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "138aefee82c3c8cb2be6906b8af2fab1afc82849",
+      "witness_revision": "138aefee82c3c8cb2be6906b8af2fab1afc82849",
+      "test_path": "test/runtime_audit_t01c_m03_w3_update_check_permissions_test.dart",
+      "line": 16,
+      "selector": "M03 settings viewer without settings.manage can reach check for updates",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "SETTINGS_VIEWER_CAN_REACH_UPDATE_CHECK_ACTION",
+      "reason": "The unrun Settings UI witness applies only settings.view, verifies settings.manage is absent, opens About, and checks the exact Check for Updates action is present and enabled without invoking a network request. This covers the restricted Settings viewer’s access to the update-check action. It is distinct from the updater install action witness. Execution remains NOT_RUN.",
+      "source_sha256": "13ec72d1b7b44cbaafe122918b7875f097dcbb7fb22fe462de9b48d71d7cf48d"
+    }
+  ]
+}

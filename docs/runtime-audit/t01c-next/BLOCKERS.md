@@ -197,3 +197,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - `AUX-005.retry_idempotency` is now accepted for local SQLite retry identity using an existing same-exchange-ID concurrent retry witness. The page-level provider transport remains outside the accepted scope.
+
+
+- W2’s latest lane review found no distinct supported remaining declaration: unresolved updater cross-module/reversal cases overlap existing evidence or lack compensation, installer launch is external, and Direct receiver paths lack an observable server implementation. `AUX-075.cross_module` remains open for the absent receiver/persistence route.
