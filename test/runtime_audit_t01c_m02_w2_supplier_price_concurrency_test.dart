@@ -77,6 +77,9 @@ void main() {
       final durableHistory =
           jsonDecode(durable.read<String>('price_history_json')) as List<dynamic>;
       expect(durableHistory, hasLength(1));
+      final retainedHistory = durableHistory.single as Map<String, dynamic>;
+      expect(retainedHistory['oldCost'], 2.5);
+      expect(retainedHistory['newCost'], 3.5);
       expect(
         durableHistory
             .map((entry) =>
@@ -95,6 +98,48 @@ void main() {
         eventsAfter.read<int>('n') - eventsBefore.read<int>('n'),
         2,
       );
+      final updateEvents = await db.customSelect(
+        "SELECT id, payload_json FROM sync_events "
+        "WHERE entity_type = 'supplier_product_price' "
+        "AND entity_id = ? AND operation = 'update' ORDER BY sequence ASC",
+        variables: const <Variable<Object>>[Variable<String>(priceId)],
+      ).get();
+      expect(updateEvents, hasLength(2));
+      final updatePayloads = updateEvents
+          .map((event) =>
+              jsonDecode(event.read<String>('payload_json')) as Map<String, dynamic>)
+          .toList(growable: false);
+      expect(
+        updatePayloads.map((payload) => payload['cost']).toList(),
+        <double>[2.5, 3.5],
+      );
+      final firstEventHistory =
+          (updatePayloads[0]['priceHistory'] as List<dynamic>).single
+              as Map<String, dynamic>;
+      expect(firstEventHistory['oldCost'], 2);
+      expect(firstEventHistory['newCost'], 2.5);
+      final secondEventHistory =
+          (updatePayloads[1]['priceHistory'] as List<dynamic>).single
+              as Map<String, dynamic>;
+      expect(secondEventHistory['oldCost'], 2.5);
+      expect(secondEventHistory['newCost'], 3.5);
+      for (final event in updateEvents) {
+        final eventId = event.read<String>('id');
+        expect(
+          (await db.customSelect(
+            'SELECT COUNT(*) AS n FROM pending_sync_changes WHERE event_id = ?',
+            variables: <Variable<Object>>[Variable<String>(eventId)],
+          ).getSingle()).read<int>('n'),
+          1,
+        );
+        expect(
+          (await db.customSelect(
+            'SELECT COUNT(*) AS n FROM sync_queue WHERE change_id = ?',
+            variables: <Variable<Object>>[Variable<String>(eventId)],
+          ).getSingle()).read<int>('n'),
+          1,
+        );
+      }
     },
   );
 }

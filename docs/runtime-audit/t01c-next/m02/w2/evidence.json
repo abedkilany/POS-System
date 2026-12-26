@@ -568,7 +568,7 @@
       "requirement_id": "PRD-020.concurrency",
       "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_concurrency_test.dart",
       "selector": "AUD-T01C-M02-W2-PRD-020-C-01 concurrent supplier cost edits expose stale history postimage",
-      "reason": "Two overlapping updates start from the same caller snapshot; the candidate checks final cache and SQLite coherence, row version, one retained latest history step, and two durable update events. This exposes the stale history input boundary and is not a safety claim; status remains PARTIAL/NOT_RUN."
+      "reason": "Two overlapping updates start from the same caller snapshot; the candidate checks final cache and SQLite coherence, row version, and both ordered update event payloads with their event-linked pending/outbox rows. The durable row retains only the second history step even though the first event independently carries the earlier 2.0-to-2.5 step; this exposes stale history loss and is not a safety claim. Status remains PARTIAL/NOT_RUN pending defect review."
     },
     {
       "requirement_id": "PRD-020.invalid_boundary",
