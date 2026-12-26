@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-010.permissions",
+      "manager": "M01",
+      "manager_head": "cb5adfcb6c7d822ece406130f2db67b127f2c8b0",
+      "witness_revision": "cb5adfcb6c7d822ece406130f2db67b127f2c8b0",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+      "line": 262,
+      "end_line": 317,
+      "selector": "AUD-T01C-M01-W3-EXP010-PERMISSIONS",
+      "reason": "The witness applies an expenses.view-only actor without expenses.manage, confirms the owner-page statement print action is enabled, drives the statement date/account flow, and observes exactly one dispatch through the printing observer. This supports permitted view-only statement access and dispatch without making a semantic PDF-content claim; execution remains NOT_RUN."
+    }
+  ]
+}
