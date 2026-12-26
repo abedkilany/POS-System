@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "24478ca21ddf538c3319b9f174f409d961fed1f1",
+  "scope": "SAL-004.physical_reads_writes direct durable-state witness",
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-004.physical_reads_writes",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "proposed_category": "TEST_ONLY",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/sales/sales_page_cart_panel.dart",
+          "lines": "237-242",
+          "rationale": "The sales cart owner route exposes Clear cart only while the transient cart is nonempty and the user can sell."
+        },
+        {
+          "path": "lib/features/sales/sales_page_shortcuts_cart.dart",
+          "lines": "298-322",
+          "rationale": "After confirmation, the owner handler clears the in-memory cart and selection state and restores scanner mode; it has no persistence call."
+        }
+      ],
+      "test_candidate": {
+        "test_revision": "b74c881331d2fd7b8e9138aceb7e40ca3985058d56ee3cbb3b4d330f9899cf42",
+        "path": "test/runtime_audit_t01c_m01_w3_clear_cart_physical_test.dart",
+        "selector": "clear cart changes no durable sale or ledger rows",
+        "lines": "16-90",
+        "case_key": "AUD-T01C-M01-W3-SAL004-PHYSICAL-READS-WRITES",
+        "sha256": "b74c881331d2fd7b8e9138aceb7e40ca3985058d56ee3cbb3b4d330f9899cf42",
+        "fixture": "Isolated phase-5 SQLite store; one persisted catalog product is added to the transient SalesPage cart under a salesCreate session. The test confirms the rendered cart has one item, invokes the actual Clear cart confirmation, and observes the rendered cart become empty.",
+        "independently_expected_assertions": "A direct SQL snapshot before and after the owner action independently counts sales, sale_items, account_transactions, and sale sync_events; all four counts are identical. The cart count changes from one to zero and tester.takeException() is null.",
+        "execution": "NOT_RUN"
+      },
+      "overlap_review": "Pinned SAL-004.physical_reads_writes has no accepted case key or linked witness blob. The exact test file hash is not used by another accepted SAL-004 axis.",
+      "rationale": "The actual owner handler is transient-only, and the isolated owner-route witness directly compares independent persisted-table and sync-event counts before and after clearing the cart. This covers both the intended in-memory effect and the absence of durable sale/ledger writes.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
