@@ -1,0 +1,15 @@
+{
+  "worker": "M02-W1",
+  "requirement": "INV-010.normal",
+  "candidate_status": "ACCEPTANCE_READY_PENDING_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-INV-010-N-01 expiry adjustment reversal restores batch stock and links journal reversal",
+  "test_path": "test/runtime_audit_t01c_m02_w1_expiry_adjustment_reversal_normal_test.dart",
+  "source_refs": [
+    "lib/data/app_store_inventory_batch_reversal.dart:4-220",
+    "lib/data/app_store_inventory_count_reversal_batches.dart:366-545",
+    "test/runtime_audit_t01c_m02_w1_expiry_adjustment_reversal_normal_test.dart"
+  ],
+  "candidate_behavior": "The test posts a two-unit expiry disposal against a five-unit batch, then calls the indexed reverseExpiryBatchAdjustment operation. Direct SQLite-backed reads verify stock returns to five, one reversal movement references the original with quantity +2 and the same batch, the original expiry journal is no longer active, its posted journal reversal points to the original entry, and a reverse_expiry_batch sync event contains the original movement ID.",
+  "scope_limit": "Covers one negative expiry adjustment and its successful local reversal. It does not claim positive expiry-adjustment reversal, downstream-consumption rejection, retry semantics, or remote sync delivery. The test is authored but unexecuted; architect review determines central disposition."
+}
