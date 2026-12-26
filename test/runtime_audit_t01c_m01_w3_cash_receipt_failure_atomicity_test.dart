@@ -1,0 +1,235 @@
+import 'dart:typed_data';
+
+import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/src/callback.dart';
+import 'package:printing/src/interface.dart';
+import 'package:printing/src/output_type.dart';
+import 'package:printing/src/printer.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/accounting_service.dart';
+import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/customers/customers_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/customer.dart';
+import 'package:ventio/models/product.dart';
+import 'package:ventio/models/sale_item.dart';
+import 'package:ventio/models/user_role.dart';
+
+import 'phase5_manufacturing_transfer_test.dart' as support;
+
+class _RejectedReceiptPrintPlatform extends PrintingPlatform {
+  int calls = 0;
+
+  @override
+  Future<bool> layoutPdf(
+    Printer? printer,
+    LayoutCallback onLayout,
+    String name,
+    PdfPageFormat format,
+    bool dynamicLayout,
+    bool usePrinterSettings,
+    OutputType outputType,
+    bool forceCustomPrintPaper,
+    bool windowsModernDialog,
+  ) async {
+    calls += 1;
+    throw StateError('M01 W3 injected receipt dispatch rejection');
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Only cash receipt dispatch is observed.');
+}
+
+Future<void> _setReceiptActor(AppStore store) async {
+  const permissions = <String>{
+    AppPermission.customersView,
+    AppPermission.customersLedgerView,
+    AppPermission.customersPaymentManage,
+    AppPermission.cashBoxManage,
+  };
+  await store.security.applySessionUser(
+    activeUser: const AppUser(
+      id: 'm01-w3-csh012-failure-operator',
+      fullName: 'W3 Failure Receipt Operator',
+      username: 'm01-w3-csh012-failure-operator',
+      roleId: 'm01-w3-csh012-failure-operator',
+      passwordHash: '',
+      extraPermissions: permissions,
+    ),
+    currentRole: 'W3 Failure Receipt Operator',
+    permissions: permissions,
+    rememberLogin: false,
+  );
+}
+
+Future<List<Map<String, dynamic>>> _cashReceiptRows(String customerId) async {
+  final rows = await SqliteMigrationManager.database!.customSelect(
+    "SELECT id, amount, reference_id FROM cash_ledger_transactions "
+    "WHERE party_id = ? AND type = 'receipt' AND deleted_at = '' ORDER BY id",
+    variables: <Variable<Object>>[Variable<String>(customerId)],
+  ).get();
+  return rows.map((row) => row.data).toList(growable: false);
+}
+
+Future<List<Map<String, dynamic>>> _voucherRows(String customerId) async {
+  final rows = await SqliteMigrationManager.database!.customSelect(
+    "SELECT id, amount, status FROM receipt_vouchers "
+    "WHERE customer_id = ? AND deleted_at = '' ORDER BY id",
+    variables: <Variable<Object>>[Variable<String>(customerId)],
+  ).get();
+  return rows.map((row) => row.data).toList(growable: false);
+}
+
+void main() {
+  tearDown(support.shutdownPhase5SqliteStoreForTesting);
+
+  testWidgets(
+    'rejected cash receipt print leaves its persisted voucher and ledger unchanged',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateCustomer(Customer(
+          id: 'm01-w3-csh012-failure-customer',
+          name: 'W3 Failure Receipt Customer',
+          phone: '555-1214',
+          address: 'W3 Failure Receipt Lane',
+        ));
+        await ready.catalog.addOrUpdateProduct(Product(
+          id: 'm01-w3-csh012-failure-product',
+          code: 'W3-CSH012-FAILURE',
+          name: 'W3 Failure Receipt Product',
+          price: 30,
+          cost: 12,
+          stock: 5,
+          category: 'Audit',
+        ));
+        await ready.commerce.createSale(
+          customerId: 'm01-w3-csh012-failure-customer',
+          customerName: 'W3 Failure Receipt Customer',
+          paymentMethod: 'Credit',
+          paymentStatus: 'credit',
+          items: const <SaleItem>[
+            SaleItem(
+              productId: 'm01-w3-csh012-failure-product',
+              productName: 'W3 Failure Receipt Product',
+              unitPrice: 30,
+              quantity: 1,
+            ),
+          ],
+        );
+        await _setReceiptActor(ready);
+        await AccountingService.createCashLocation(
+          name: 'W3 failure receipt drawer',
+          type: 'cash_drawer',
+          code: 'W3-CSH012-FAILURE-DRAWER',
+          isDefault: false,
+          storeId: ready.runtime.identity.storeId,
+          branchId: ready.runtime.identity.branchId,
+          deviceId: ready.sync.deviceId,
+          createdBy: 'W3 Failure Receipt Operator',
+        );
+        final location = await SqliteMigrationManager.database!.customSelect(
+          "SELECT id FROM cash_locations "
+          "WHERE code = 'W3-CSH012-FAILURE-DRAWER' AND deleted_at = ''",
+        ).getSingle();
+        final locationId = location.read<String>('id');
+        await AccountingService.openCashDrawer(
+          authorization: ready,
+          drawerNo: 'W3-CSH012-FAILURE',
+          openingBalance: 0,
+          cashLocationId: locationId,
+          openedBy: 'W3 Failure Receipt Operator',
+          openedByUserId: ready.security.activeUser!.id,
+          storeId: ready.runtime.identity.storeId,
+          branchId: ready.runtime.identity.branchId,
+          deviceId: ready.sync.deviceId,
+        );
+        await ready.accounting.settleAccountPayment(
+          accountType: 'customer',
+          accountId: 'm01-w3-csh012-failure-customer',
+          accountName: 'W3 Failure Receipt Customer',
+          amount: 7.5,
+          paymentMethod: 'Cash',
+          referenceNo: 'W3-CSH012-FAILURE-RECEIPT',
+          notes: 'receipt print failure fixture',
+          idempotencyKey: 'm01-w3-csh012-failure-payment',
+        );
+        return ready;
+      }))!;
+
+      final observer = _RejectedReceiptPrintPlatform();
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(body: CustomersPage(store: store)),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(
+        tester.element(find.byType(CustomersPage)),
+      );
+      final customerTile = find.ancestor(
+        of: find.text('W3 Failure Receipt Customer').first,
+        matching: find.byType(ListTile),
+      );
+      final ledgerButton = find.descendant(
+        of: customerTile,
+        matching: find.byTooltip(tr.text('account_ledger')),
+      );
+      await tester.tap(ledgerButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final receiptButton = find.byTooltip('Print receipt');
+      expect(receiptButton, findsOneWidget);
+
+      final beforeLedger = await tester.runAsync(
+        () => _cashReceiptRows('m01-w3-csh012-failure-customer'),
+      )!;
+      final beforeVouchers = await tester.runAsync(
+        () => _voucherRows('m01-w3-csh012-failure-customer'),
+      )!;
+      expect(beforeLedger, hasLength(1));
+      expect(beforeLedger.single['amount'], 7.5);
+      expect(beforeVouchers, hasLength(1));
+      expect(beforeVouchers.single['amount'], 7.5);
+      expect(beforeVouchers.single['status'], 'posted');
+
+      await tester.tap(receiptButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      expect(observer.calls, 1);
+      expect(
+        await tester.runAsync(
+          () => _cashReceiptRows('m01-w3-csh012-failure-customer'),
+        ),
+        beforeLedger,
+      );
+      expect(
+        await tester.runAsync(
+          () => _voucherRows('m01-w3-csh012-failure-customer'),
+        ),
+        beforeVouchers,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
