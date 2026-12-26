@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sync_sqlite_store.dart';
-import 'package:ventio/core/sync_unified/unified_auto_sync_controller.dart';
+import 'package:ventio/core/sync_unified/unified_auto_sync_controller.dart'
+    show UnifiedAutoDirectSyncController, UnifiedSyncFactory;
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/product.dart';
 
@@ -77,6 +78,7 @@ void main() {
           syncMode: SyncMode.directConnected,
         ),
       ))!;
+      addTearDown(fixture.close);
 
       expect(paths, isNotEmpty);
       expect(paths.every((path) => path == '/api/sync/ice-config'), isTrue);
