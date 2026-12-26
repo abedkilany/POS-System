@@ -542,3 +542,10 @@ No application code changed. No tests, Analyzer, Build, application, or Actions 
 - Accepted `AUX-005.failure_atomicity` for the real Assistant page provider-503 catch path, visible error, and independently queried failed SQLite exchange. Re-anchored the already-counted `AUX-001.normal` to a real MaintenancePage initial-refresh witness with independent SQLite PRAGMA confirmation.
 - Updated global totals: 2,355 accepted, 738 PARTIAL, 292 MISSING, and 43 BLOCKED (1,073 open); 68.6989% accepted. M03: 615 accepted, 97 PARTIAL, 45 MISSING, and 6 BLOCKED (148 open).
 - Both new witnesses are static-only and `NOT_RUN`. W2 found no safe PDF content decoder for `AUX-051.calculation`; it remains PARTIAL. Existing diagnostics download coverage for `AUX-038.physical_reads_writes` was reused without duplication. See [continuation-79.md](m03/continuation-79.md) for paths, selectors, and runtime configuration limits.
+
+
+## Continuation 80 — maintenance report exports
+
+- Re-anchored already-counted `AUX-017.normal` to an actual MaintenancePage report export with decoded file readback, and `AUX-039.invalid_boundary` to an actual no-match diagnostics export. No aggregate pair totals changed.
+- Current totals remain global 2,355 accepted, 738 PARTIAL, 292 MISSING, and 43 BLOCKED (1,073 open); M03 615 accepted, 97 PARTIAL, 45 MISSING, and 6 BLOCKED (148 open).
+- Both test files remain `NOT_RUN`. See [continuation-80.md](m03/continuation-80.md) for witness scope and remaining feasibility notes.
