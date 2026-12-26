@@ -1,0 +1,6 @@
+# M03-W3 proposal — `AUX-078.concurrency`
+
+- **Pinned central current:** `PARTIAL / UNRESOLVED`, reason `DIRECT_ENTITLEMENT_OVERLAP_WRITES_SINGLE_LOCAL_CACHE_ROW`; source snapshot `21992f8889976dc2c9a5988d39f2944eca8e1af2`; execution `NOT_RUN`.
+- **Proposed:** `PARTIAL / TEST_ONLY`. Existing candidate `test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart:87-157`, selector `M03 overlapping Direct entitlement refreshes persist one coherent cache`, file SHA-256 `566552453217e185fba4a45eb94393638cd4de4c7bb7b9bcfae86992ef9fcffd`, gates two refresh responses, overlaps calls, then independently queries one persisted cache row with Direct enabled and reads back the refreshed account token. The Round 27 Settings-entry candidate at lines 101-170 covers the owning Sync-entry refresh path for one call.
+- **Indexed route:** `lib/features/settings/settings_page_sync.dart:105-107`; `lib/features/settings/settings_page_sync_configuration.dart:15-115`.
+- **Limit:** parallel refresh is exercised at service level, not by overlapping Settings-card initialization; receiver token-rotation concurrency remains unknown. Retain PARTIAL pending those exact route/receiver assertions. No acceptance is claimed.

@@ -1,0 +1,6 @@
+# M03-W3 proposal — `AUX-078.retry_idempotency`
+
+- **Pinned central current:** `PARTIAL / UNRESOLVED`, reason `DIRECT_ENTITLEMENT_REPLAY_SENDS_DUPLICATE_REFRESH`; source snapshot `21992f8889976dc2c9a5988d39f2944eca8e1af2`; execution `NOT_RUN`.
+- **Proposed:** `PARTIAL / TEST_ONLY`. Existing candidate `test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart:159-218`, selector `M03 replayed Direct entitlement refresh reuses the same refresh token`, file SHA-256 `566552453217e185fba4a45eb94393638cd4de4c7bb7b9bcfae86992ef9fcffd`, sends the same refresh token twice, checks identical request bodies and controlled successful results, then asserts one stable resulting account token/Direct entitlement. The additional Round 27 Settings-entry candidate at lines 101-170 traces the successful refresh from the indexed Settings Sync entry.
+- **Indexed route:** `lib/features/settings/settings_page_sync.dart:105-107`; refresh logic at `lib/features/settings/settings_page_sync_configuration.dart:15-115`.
+- **Limit:** Settings-level replay is not exercised, and mock responses cannot establish receiver-side refresh-token rotation or replay semantics. Retain PARTIAL pending the exact parent replay assertion and receiver contract evidence. No acceptance is claimed.
