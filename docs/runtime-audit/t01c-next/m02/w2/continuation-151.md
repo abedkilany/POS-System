@@ -1,17 +1,18 @@
 # M02-W2 continuation 151
 
-**Prior head:** `784c9258164463ac4e67250c3948323322cfda19`.
+**Agent configuration:** requested `gpt-6-luna` / `high`; no independent runtime configuration readback is exposed in this session.
 
-**Agent configuration:** launched with `gpt-6-luna` / `high`; there is no independent runtime readback available.
+**Execution:** authored behavioral candidates only. No test, analyzer, build, application, or Actions were run. Both axes remain NOT_RUN pending architect review; no acceptance is claimed.
 
-**Execution:** added a behavioral concurrency candidate and performed structural checks only. No test, analyzer, build, application, or runtime execution. `SEC-001.concurrency` remains MISSING / NOT_RUN pending independent review.
+## INV-025 calculation candidate
 
-## SEC-001 overlapping first-admin bootstrap
+Added `AUD-T01C-M02-W2-INV-025-CAL-01` at `test/runtime_audit_w12_printing_test.dart:177-264`. The fixture persists 2.375 units, confirms that exact quantity in the expanded InventoryPage warehouse row and via an independent `warehouse_inventory` query, then invokes the indexed print action. The captured artifact is checked against a PDF built from the independently read fixture quantity. This is a candidate for the fractional quantity and output-format witness; it remains PARTIAL / NOT_RUN because the repository has no semantic PDF text reader.
 
-`test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart` starts two distinct calls to `StoreBootstrapService.completeInitialAdminSetup` against one empty SQLite-backed AppStore. It checks that only one call wins, that one admin row is durable, that the loaded user cache matches that row, and that the setup leaves Host identity. The source checks existing users before its asynchronous identity write and password hash, then creates and persists the admin; no shared setup lock is visible in this path (`lib/core/services/store_bootstrap_service.dart:16-115`). This candidate states the single-winner invariant suggested by the existing sequential repeat-setup rejection. Its outcome is unverified and it does not assert that the current implementation passes.
+## SET-012 physical read/write candidate
+
+Added `AUD-T01C-M02-W2-SET-012-PH-02` at `test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart:19-95`. It opens the Settings > Printers editor and saves through its UI action, then independently reads the authoritative `settings.store_profile_v5` row and compatibility `local_key_values.store_profile_v5` mirror. The exact sales-invoice format, printer ID, direct-print flag, and copy count are asserted in both durable rows. It remains PARTIAL / NOT_RUN pending review.
 
 ## Structural checks
 
 - `git diff --check` passed.
-- The evidence manifest JSON parses and records the candidate as NOT_RUN.
-- The M02 requirement remains MISSING until an independent review assesses the concurrency invariant and witness.
+- No runtime evidence was collected.

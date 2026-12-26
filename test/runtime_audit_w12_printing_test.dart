@@ -24,6 +24,9 @@ bool _hasPdfHeader(List<int> bytes) =>
     bytes.length > 5 && String.fromCharCodes(bytes.take(5)) == '%PDF-';
 
 class _ConcurrentPdfCapturePlatform extends PrintingPlatform {
+  _ConcurrentPdfCapturePlatform({this.expectedRequests = 2});
+
+  final int expectedRequests;
   final List<Uint8List> artifacts = <Uint8List>[];
   final Completer<void> _bothCaptured = Completer<void>();
 
@@ -42,7 +45,7 @@ class _ConcurrentPdfCapturePlatform extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     artifacts.add(await onLayout(format));
-    if (artifacts.length == 2 && !_bothCaptured.isCompleted) {
+    if (artifacts.length == expectedRequests && !_bothCaptured.isCompleted) {
       _bothCaptured.complete();
     }
     await bothCaptured;
@@ -169,6 +172,95 @@ void main() {
       ],
     ).getSingle();
     expect((afterStock.data['quantity'] as num).toDouble(), 7);
+  });
+
+  testWidgets('AUD-T01C-M02-W2-INV-025-CAL-01 indexed print preserves fixture fractional quantity',
+      (tester) async {
+    final store = await support.readyPhase5SqliteStore();
+    final warehouse = await store.inventory.createWarehouse(
+      name: 'W2 fractional warehouse',
+      code: 'W2-FRACTIONAL',
+    );
+    final product = support.phase5Product(
+      id: 'w2-fractional-print-product',
+      code: 'W2-FRACTIONAL-P',
+      name: 'W2 Fractional Print Product',
+      stock: 0,
+    );
+    await store.catalog.addOrUpdateProduct(product);
+    await store.inventory.adjustStock(
+      productId: product.id,
+      warehouseId: warehouse.id,
+      quantityDelta: 2.375,
+      reason: 'fractional warehouse report fixture',
+    );
+    await store.security.applySessionUser(
+      activeUser: const AppUser(
+        id: 'w2-fractional-report-manager',
+        fullName: 'W2 Report Manager',
+        username: 'w2-fractional-report-manager',
+        passwordHash: '',
+        roleId: 'w2-fractional-report-manager',
+        extraPermissions: <String>{
+          AppPermission.inventoryView,
+          AppPermission.inventoryWarehousesManage,
+        },
+      ),
+      currentRole: 'W2 Report Manager',
+      permissions: <String>{
+        AppPermission.inventoryView,
+        AppPermission.inventoryWarehousesManage,
+      },
+      rememberLogin: false,
+    );
+    final previousPlatform = PrintingPlatform.instance;
+    final capturePlatform = _ConcurrentPdfCapturePlatform(expectedRequests: 1);
+    PrintingPlatform.instance = capturePlatform;
+    addTearDown(() => PrintingPlatform.instance = previousPlatform);
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+      home: Scaffold(body: InventoryPage(store: store)),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Warehouses'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('W2 fractional warehouse'));
+    await tester.pumpAndSettle();
+    expect(find.text('W2 Fractional Print Product'), findsOneWidget);
+    expect(find.text('2.375'), findsOneWidget);
+    final physicalStock = await SqliteMigrationManager.database!.customSelect(
+      '''SELECT COALESCE(SUM(quantity), 0) AS quantity FROM warehouse_inventory
+         WHERE store_id = ? AND warehouse_id = ? AND product_id = ?''',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(warehouse.id),
+        Variable<String>(product.id),
+      ],
+    ).getSingle();
+    final expectedQuantity = (physicalStock.data['quantity'] as num).toDouble();
+    expect(expectedQuantity, 2.375);
+    final expectedArtifact =
+        await WarehouseInventoryPdfService.buildWarehouseInventoryPdf(
+      warehouse: warehouse,
+      rows: <WarehouseInventoryPdfRow>[
+        WarehouseInventoryPdfRow(product: product, stock: expectedQuantity),
+      ],
+      profile: store.runtime.profile,
+    );
+
+    await tester.tap(find.byTooltip('Print warehouse inventory'));
+    await tester.pump();
+    await capturePlatform.bothCaptured;
+    expect(capturePlatform.artifacts, hasLength(1));
+    expect(_hasPdfHeader(capturePlatform.artifacts.single), isTrue);
+    expect(capturePlatform.artifacts.single, expectedArtifact);
   });
 
   testWidgets('AUD-T01C-M02-W2-INV-025-PH-01 warehouse report reads durable stock into PDF',
