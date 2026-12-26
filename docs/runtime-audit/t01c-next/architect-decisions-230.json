@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-060.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "c86bf41a49ca1c0fa633f78cd3b95120cc80d93f",
+      "witness_revision": "c86bf41a49ca1c0fa633f78cd3b95120cc80d93f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_accounting_mutation_failure_atomicity_test.dart",
+      "line": 16,
+      "end_line": 109,
+      "selector": "AUD-T01C-M01-W3-AUX060-FAILURE-ATOMICITY",
+      "reason": "The witness injects an abort into insertion of the accounting-delta sync event after a cash-location mutation is durably created. It observes the failure, confirms no delta event was inserted and the persisted capture cursor did not advance, removes the fault, retries capture, and verifies exactly one durable event contains the location while the cursor advances after persistence. This supports atomic failure handling of the sync capture boundary and recovery of the earlier durable mutation; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
