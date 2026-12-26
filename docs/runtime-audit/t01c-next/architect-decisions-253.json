@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-008.cross_module",
+      "manager": "M01",
+      "manager_head": "607ebab1fff5304e37fb23f4548a7db0c40b8561",
+      "witness_revision": "607ebab1fff5304e37fb23f4548a7db0c40b8561",
+      "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+      "line": 96,
+      "end_line": 272,
+      "selector": "AUD-T01C-M01-W3-CUS008-CROSS-MODULE",
+      "reason": "The test creates a credit sale and partial customer receipt, verifies the resulting receivable balance, then drives the CustomersPage unpaid-account report action. The printing platform receives the named PDF artifact through the output consumer, with one dispatch and unchanged receivable state. This evidences the customer/accounting-to-print handoff; PDF contents are not treated as semantic calculation evidence, and execution remains NOT_RUN."
+    }
+  ]
+}
