@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-017.restart",
+      "manager": "M01",
+      "manager_head": "2a1ad908af88580f6c65659c75e46a6452499656",
+      "witness_revision": "2a1ad908af88580f6c65659c75e46a6452499656",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_held_restart_test.dart",
+      "line": 28,
+      "end_line": 108,
+      "selector": "removed cart line stays absent when remaining held cart is restored after SQLite reopen",
+      "reason": "The UI test adds two distinct products, removes one cart line, explicitly persists the remaining cart through the held-cart workflow, closes and reopens the validated SQLite store with a fresh AppStore/SalesPage, then restores that exact held cart. The reopened cart has one line for the kept product; the removed product appears only in the catalog. This establishes the removed-line state across an explicit durable hold and restart checkpoint; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
