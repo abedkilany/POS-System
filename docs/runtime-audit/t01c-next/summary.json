@@ -734,5 +734,6 @@
   "continuation_49_partial_status_updates": 1,
   "continuation_50_newly_accepted": 1,
   "continuation_51_reassigned_keys": 1,
-  "continuation_52_newly_accepted": 2
+  "continuation_52_newly_accepted": 2,
+  "continuation_53_reassigned_keys": 1
 }

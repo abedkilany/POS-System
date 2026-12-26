@@ -489,3 +489,6 @@ Accepted `AUX-002.restart` for durable installer record/path and artifact bytes 
 ## Continuation 52 update
 
 Accepted `AUX-078.sync` for the positive cached-account refresh and actual Direct switch state, and `AUX-002.physical_reads_writes` for installer file bytes plus an independent SQLite download-record query. M03 now has 604 accepted, 97 PARTIAL, 56 MISSING, and 6 BLOCKED (159 open). Worker heads: W1 `7de92a60e4a601e41071a3d31ed0c5e00ce321cc`, W2 `65061b0c7e2ae4e66c26fcc736393edf2cd0c8c0`. Execution remains `NOT_RUN`.
+
+
+`AUX-077.sync` was reassigned from W2 to W1 for the Settings pairing-status timer, consumed payload, and local Host Registry adoption route. It remains MISSING until reviewed.
