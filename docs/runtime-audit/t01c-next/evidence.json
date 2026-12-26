@@ -51263,6 +51263,36 @@
       "line": 12,
       "end_line": 118,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+      "requirement_id": "SAL-014.normal",
+      "witness_ref": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+      "test_path": "test/runtime_audit_t01c_m01_w3_quick_grid_normal_test.dart",
+      "selector": "quick product grid saves a configured product slot",
+      "reason": "The owning SalesPage path configures a Catalog-backed product in an empty quick-grid slot, saves the alias, observes it rendered in the grid, and independently checks the persisted slot productId and shortName. This supports successful quick-grid configuration; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 78,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+      "requirement_id": "SAL-014.cross_module",
+      "witness_ref": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+      "test_path": "test/runtime_audit_t01c_m01_w3_quick_grid_normal_test.dart",
+      "selector": "quick product grid saves a configured product slot",
+      "reason": "The witness creates a product through Catalog, selects that catalog product from Sales quick-grid configuration, observes its configured alias rendered in Sales, and checks that the persisted Sales slot retains the exact Catalog product ID. This supports the Catalog-to-Sales handoff; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 78,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -89780,6 +89810,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 12,
         "end_line": 118,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-014.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owning SalesPage path configures a Catalog-backed product in an empty quick-grid slot, saves the alias, observes it rendered in the grid, and independently checks the persisted slot productId and shortName. This supports successful quick-grid configuration; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+        "requirement_id": "SAL-014.normal",
+        "witness_ref": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+        "test_path": "test/runtime_audit_t01c_m01_w3_quick_grid_normal_test.dart",
+        "selector": "quick product grid saves a configured product slot",
+        "reason": "The owning SalesPage path configures a Catalog-backed product in an empty quick-grid slot, saves the alias, observes it rendered in the grid, and independently checks the persisted slot productId and shortName. This supports successful quick-grid configuration; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 78,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-014.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness creates a product through Catalog, selects that catalog product from Sales quick-grid configuration, observes its configured alias rendered in Sales, and checks that the persisted Sales slot retains the exact Catalog product ID. This supports the Catalog-to-Sales handoff; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+        "requirement_id": "SAL-014.cross_module",
+        "witness_ref": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+        "test_path": "test/runtime_audit_t01c_m01_w3_quick_grid_normal_test.dart",
+        "selector": "quick product grid saves a configured product slot",
+        "reason": "The witness creates a product through Catalog, selects that catalog product from Sales quick-grid configuration, observes its configured alias rendered in Sales, and checks that the persisted Sales slot retains the exact Catalog product ID. This supports the Catalog-to-Sales handoff; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 78,
         "execution": "NOT_RUN"
       }
     }
