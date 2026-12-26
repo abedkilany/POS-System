@@ -345,6 +345,18 @@ class AppUpdateService {
       client.close(force: true);
     }
 
+    // A cancelled transport can terminate its stream normally rather than
+    // throw. Never validate or register its partial installer as complete.
+    if (cancelled) {
+      status.value = status.value.copyWith(
+        downloading: false,
+        installing: false,
+        clearDownloadProgress: true,
+        clearDownloadedInstallerPath: true,
+      );
+      throw StateError('Update download cancelled.');
+    }
+
     final expectedHash = update.sha256.trim().toLowerCase();
     if (expectedHash.isNotEmpty) {
       final actualHash = sha256.convert(bytes).toString().toLowerCase();

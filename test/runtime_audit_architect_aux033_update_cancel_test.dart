@@ -53,7 +53,8 @@ class _ControlledClient implements HttpClient {
     if (cancelled) return;
     cancelled = force;
     if (!response.controller.isClosed) {
-      response.controller.addError(const HttpException('controlled cancellation'));
+      // A transport may finish cleanly when forcibly closed. Exercise
+      // cancellation independently of an HttpException from the response.
       response.controller.close();
     }
   }
