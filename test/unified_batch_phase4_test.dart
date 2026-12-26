@@ -144,6 +144,62 @@ void main() {
     expect(meta!.data['value'], '2026-08-29T01:00:00.000Z');
   });
 
+  test(
+    'AUD-T01C-M02-W2-AUX-063-FA-01 cutover insert failure rolls back all closure state',
+    () async {
+      final db = VentioDriftDatabase(NativeDatabase.memory());
+      await db.initializeFoundation();
+      addTearDown(db.close);
+      final product = _product(id: 'phase4-atomic', expiry: false);
+      await _persistProduct(db, product);
+      await _warehouseQty(db, product, 4);
+      await db.customStatement('''
+        CREATE TRIGGER w2_reject_phase4_batch
+        BEFORE INSERT ON inventory_batches
+        BEGIN
+          SELECT RAISE(ABORT, 'injected phase 4 batch insert failure');
+        END
+      ''');
+
+      try {
+        await expectLater(
+          UnifiedBatchPhase4ClosureService(db).close(
+            storeId: 'store-1',
+            branchId: 'main',
+            deviceId: 'device-1',
+            closedAt: DateTime.utc(2026, 8, 29, 1),
+          ),
+          throwsA(anything),
+        );
+
+        final batchRows = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM inventory_batches WHERE store_id = 'store-1' AND product_id = 'phase4-atomic'",
+        ).getSingle();
+        final balanceRows = await db.customSelect(
+          "SELECT COUNT(*) AS n FROM inventory_batch_balances WHERE store_id = 'store-1' AND product_id = 'phase4-atomic'",
+        ).getSingle();
+        final closure = await db.customSelect(
+          "SELECT value FROM migration_meta WHERE key = 'unified_batch_phase4_closed_at'",
+        ).getSingleOrNull();
+        final costingMethod = await db.customSelect(
+          "SELECT value FROM settings WHERE key = 'inventory_costing_method_v1'",
+        ).getSingleOrNull();
+        expect(batchRows.read<int>('n'), 0);
+        expect(balanceRows.read<int>('n'), 0);
+        expect(closure, isNull);
+        expect(costingMethod, isNull);
+        final sourceQuantity = await db.customSelect(
+          "SELECT quantity FROM warehouse_inventory WHERE store_id = 'store-1' AND warehouse_id = 'main' AND product_id = 'phase4-atomic'",
+        ).getSingle();
+        expect((sourceQuantity.data['quantity'] as num).toDouble(), 4);
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS w2_reject_phase4_batch',
+        );
+      }
+    },
+  );
+
   test('phase 4 repairs duplicate post-cutover costing rows idempotently',
       () async {
     final db = VentioDriftDatabase(NativeDatabase.memory());
