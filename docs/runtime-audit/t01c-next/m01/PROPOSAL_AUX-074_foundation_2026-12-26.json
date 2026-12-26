@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "proposal_type": "central_review_acceptance",
+  "owner": "M01",
+  "lane": "M01-W2",
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "test_revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+  "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+  "full_file_sha256": "7ddf77d2cc5e5a41115ac4f2b44f765cfb6b8f271fba6a337b9b60b5fece9c5c",
+  "source_revision": "02b8cef554d2caf26b485b6813e366963d97ee49",
+  "source_path": "lib/core/storage/sqlite/ventio_drift_database_methods_01.dart",
+  "source_lines": "105-130",
+  "execution": "NOT_RUN",
+  "accepted_case_keys_before_proposal": [],
+  "proposals": [
+    {
+      "requirement_id": "AUX-074.invalid_boundary",
+      "current_status": "PARTIAL",
+      "current_category": "UNRESOLVED",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "proposed_category": "SCOPED_DIRECT_WITNESS",
+      "selector": "foundation migration restores designated Arabic labels on legacy accounting defaults",
+      "test_lines": "1371-1409",
+      "fixture": "The test changes persisted legacy values for the default cash account, cash payment account, main cost center, and main accounting branch to inconsistent English names or empty descriptions/notes, then calls initializeFoundation.",
+      "independent_expected_outcomes": "Independent SQLite queries assert the canonical Arabic names and descriptions/notes for all four rows: acc_cash, pa_cash, cc_main, and br_main."
+    }
+  ],
+  "rationale": "The existing selector directly covers the exact invalid legacy-value repair boundary with independent persisted assertions for all four affected default-row families. The related recovery selector is not proposed for closure because its injected failure occurs at the first seed insert and cannot establish rollback after earlier writes. The invalid-boundary row has no accepted_case_keys in the reconciled ledger. This is a manager proposal for independent central review only; no test was run and no central status was changed."
+}
