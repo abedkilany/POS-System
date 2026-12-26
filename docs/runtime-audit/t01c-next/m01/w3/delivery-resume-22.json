@@ -1,0 +1,34 @@
+{
+  "schema_version":1,
+  "worker":"M01-W3",
+  "base_commit":"ae8a7fc12414adc7b71b81bbc52e325ad2f15c6e",
+  "scope":"SAL-014.permissions source/test mismatch",
+  "execution":"NOT_RUN",
+  "requirements":[
+    {
+      "requirement_id":"SAL-014.permissions",
+      "current_status":"PARTIAL",
+      "current_category":"AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "proposed_status":"PARTIAL",
+      "proposed_category":"IMPLEMENTATION_DEFECT",
+      "source_revision":"8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references":[
+        {"path":"lib/features/sales/sales_page_quick_products.dart","lines":"138-150","rationale":"_startQuickGridEditing sets _quickGridEditMode true without checking sales or layout-management permission; _saveQuickGridEditing likewise has no permission guard before saving the preference."},
+        {"path":"lib/features/sales/sales_page_desktop_layout.dart","lines":"143-158","rationale":"When edit mode is true, the owner UI exposes Cancel and Save callbacks; the non-edit state exposes Edit layout without an explicit permission gate."}
+      ],
+      "test_candidate_mismatch":{
+        "test_revision":"9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+        "path":"test/runtime_audit_w01_sales_behavior_test.dart",
+        "selector":"AUD-T01C-W01-0059 view-only role cannot edit quick-grid layout",
+        "central_locator_line":"2416",
+        "manager_reviewed_assertion_lines":"2440-2444",
+        "mismatch":"The cited test taps Edit layout and expects no Save control for a view-only role. The current owner source unconditionally enters edit mode and shows Save when the mode is true.",
+        "evidence_limit":"That W01 file is absent from the current W3 tree and the pinned row has no source SHA-256. Its assertion is not counted as a valid permission witness.",
+        "execution":"NOT_RUN"
+      },
+      "rationale":"The route and source disagree with the candidate's expected permission denial. Preserve this as a source-backed defect hypothesis and do not propose acceptance until permission ownership is reconciled and an owner-route witness independently checks denied and authorized actions.",
+      "minimal_future_fix":"Gate entry and save callbacks with the owner-approved quick-grid management permission and keep the editing state closed for denied actors.",
+      "execution":"NOT_RUN"
+    }
+  ]
+}
