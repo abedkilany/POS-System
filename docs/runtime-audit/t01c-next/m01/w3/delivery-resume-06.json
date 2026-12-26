@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "181e6ef37807a357270f421db9ea2e5f046b5c54",
+  "scope": "ACC-010 payment account duplicate-intent review",
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "ACC-010.retry_idempotency",
+      "owner": "M01-W3",
+      "old_status": "PARTIAL",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/accounting/accounting_page_advanced_operations.dart",
+          "lines": "74-80",
+          "rationale": "After the Accounting form is confirmed, the owner route forwards the entered name, type, account id, and default flag to createPaymentAccount."
+        },
+        {
+          "path": "lib/core/services/accounting_service_cash_transfers.dart",
+          "lines": "397-446",
+          "rationale": "The service creates a fresh `_newId('payacc')` on every call and inserts each row within a transaction. The transaction resets existing same-type defaults before insertion, but there is no request identity or duplicate-intent check."
+        },
+        {
+          "path": "lib/core/storage/sqlite/ventio_drift_database_methods_05.dart",
+          "lines": "317-337",
+          "rationale": "payment_accounts has a primary key on id and non-unique indexes on account_id and type; the schema does not prevent two rows for the same name/type/account request."
+        }
+      ],
+      "existing_test_candidate": {
+        "test_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+        "path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "concurrent payment account creation retries keep one account record",
+        "lines": "1465-1481",
+        "sha256": "fa5262af5fc1090f7454e9d09b8c8fb12b2a0bcd0eb3260d8ee5d209999899fe",
+        "fixture": "Isolated in-memory Drift database; invoke createPaymentAccount twice concurrently with the same name, type, account id, store, branch, and isDefault=true.",
+        "independent_expected_outcomes": "SQL queries expect exactly one payment_accounts row for the name and exactly one active default row of that type.",
+        "static_prediction": "Both calls allocate distinct primary keys and each transaction inserts a row; the second clears the first default then creates another row. Source predicts the one-row expectation is violated while one-default may still hold. Execution remains NOT_RUN."
+      },
+      "accepted_overlap_check": "The central ACC-010.retry_idempotency row has no accepted_case_keys. This existing test candidate is not accepted and is not duplicated by a new test in this batch.",
+      "rationale": "The service and schema expose a missing duplicate-intent guard for two concurrent submissions of the same create request. The existing test supplies a precise cardinality oracle but has not been executed; this is a source-backed defect hypothesis, not a claimed test failure or acceptance.",
+      "expected_invariant": "Two concurrent deliveries of the same payment-account creation intent produce one durable account and one active default for that account type.",
+      "minimal_proposed_fix": "Carry a stable request identity to the service and deduplicate within the same transaction; preserve separate accounts when they represent distinct user intents.",
+      "future_focused_test": "Drive the Accounting page form and same in-flight create callback twice, then independently query exact payment-account rows and default flags; also verify a separately opened create form can represent a distinct intent.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
