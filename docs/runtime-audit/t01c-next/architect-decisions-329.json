@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-005.restart",
+      "manager": "M01",
+      "manager_head": "9cd6d26aa48f29bef260e5ccd8568a14cc1c1410",
+      "witness_revision": "9cd6d26aa48f29bef260e5ccd8568a14cc1c1410",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_receipt_restart_test.dart",
+      "line": 10,
+      "end_line": 80,
+      "selector": "received purchase and stock receipt survive SQLite reopening",
+      "reason": "The witness receives a four-unit credit purchase, closes the isolated SQLite store, reopens through validated SQLite initialization, and independently checks persisted purchase status/version, product stock, receipt movement type/quantity, and receive sync event. This supports restart persistence for the purchase receipt; execution remains NOT_RUN."
+    }
+  ]
+}
