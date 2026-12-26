@@ -460,3 +460,8 @@ W2 documented `AUX-075.cross_module` as blocked by the absent receiver/persisten
 
 
 W2 now owns `AUX-057.concurrency`, transferred from W3 to inspect periodic connection-indicator refresh overlap. It remains MISSING pending a distinct witness.
+
+
+## Continuation 59 — backup import across store reopen
+
+Accepted `AUX-070.restart`: the actual import and successful Host relay leave the local product and queue state durable across reopening the same store. No remote persistence claim is made. Global ledger: 2,349 accepted, 739 PARTIAL, 297 MISSING, and 43 BLOCKED (1,079 open); M03: 609 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). All execution remains `NOT_RUN`.

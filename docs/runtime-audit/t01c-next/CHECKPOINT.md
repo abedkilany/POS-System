@@ -457,3 +457,8 @@ W1 also owns `AUX-070.restart`, transferred from W2 for the actual backup-import
 W2 additionally documented the `AUX-075.cross_module` receiver limitation and identified no other distinct supported W2 MISSING route in its current scope. Its local registry path remains covered by W1; no status changed.
 
 `AUX-057.concurrency` moved from W3 to W2 for an independent periodic Settings/shell connection-indicator overlap review. It remains MISSING pending a distinct timer/refresh witness.
+
+
+## Active checkpoint 68 — M03 import relay and local restart
+
+Accepted `AUX-070.restart`: actual Settings backup import on a Direct Host publishes successfully, settles the Host queue, and preserves the imported product, queue state, and Direct mode after same-store reopen. The witness does not claim remote persistence. Global balance: 2,349 accepted, 739 PARTIAL, 297 MISSING, and 43 BLOCKED (1,079 open). M03: 609 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). Execution remains `NOT_RUN`.

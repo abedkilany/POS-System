@@ -537,3 +537,8 @@ W2’s `AUX-075.cross_module` review found no matching receiver/persistence impl
 
 
 `AUX-057.concurrency` was transferred from W3 to W2 for a distinct periodic connection-indicator refresh overlap review. It remains MISSING pending evidence.
+
+
+## Continuation 59 update
+
+Accepted `AUX-070.restart` for local product/queue postimage after a successful Direct Host publication and same-file store reopen. The witness does not claim remote persistence. M03 now has 609 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). W1 head: `39f56868a5391ccec2e2412044693511a5c5744c`. Execution remains `NOT_RUN`.
