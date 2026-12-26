@@ -580,3 +580,8 @@ Accepted `AUX-070.normal` through the existing 8a06c4e witness covering successf
 ## Continuation 68 update
 
 Accepted `AUX-031.permissions` for the actual Check for Updates action with a settings.view-only actor; no network call was made. W2’s fresh scope report found no remaining distinct supported declaration; `AUX-075.cross_module` remains open for absent receiver/persistence. M03 now has 616 accepted, 98 PARTIAL, 43 MISSING, and 6 BLOCKED (147 open). W3 head: `138aefee82c3c8cb2be6906b8af2fab1afc82849`. Execution remains `NOT_RUN`.
+
+
+## Continuation 69 update
+
+Accepted `AUX-031.restart` for restoration of matching cached installer path and bytes after SQLite store reopen followed by update check. M03 now has 617 accepted, 98 PARTIAL, 42 MISSING, and 6 BLOCKED (146 open). W3 head: `b6a820b07e4384efe0f1337e3a2adcb442057cb0`. Execution remains `NOT_RUN`.

@@ -503,3 +503,8 @@ Accepted `AUX-070.normal` through the existing successful Settings import/Direct
 ## Continuation 68 — updater check permission
 
 Accepted `AUX-031.permissions`: a restricted settings viewer can reach the enabled Check for Updates action without invoking the network. W2’s round-31 review records no remaining distinct supported W2 candidate; `AUX-075.cross_module` remains blocked by missing receiver persistence. Global ledger: 2,356 accepted, 739 PARTIAL, 290 MISSING, and 43 BLOCKED (1,072 open); M03: 616 accepted, 98 PARTIAL, 43 MISSING, and 6 BLOCKED (147 open). All execution remains `NOT_RUN`.
+
+
+## Continuation 69 — update-check installer restore
+
+Accepted `AUX-031.restart`: after reopening the file-backed store, a manifest check restores the matching cached installer path and intact bytes. The witness does not cover installer launch or OS restart. Global ledger: 2,357 accepted, 739 PARTIAL, 289 MISSING, and 43 BLOCKED (1,071 open); M03: 617 accepted, 98 PARTIAL, 42 MISSING, and 6 BLOCKED (146 open). Execution remains `NOT_RUN`.

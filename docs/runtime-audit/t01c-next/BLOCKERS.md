@@ -200,3 +200,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - W2’s latest lane review found no distinct supported remaining declaration: unresolved updater cross-module/reversal cases overlap existing evidence or lack compensation, installer launch is external, and Direct receiver paths lack an observable server implementation. `AUX-075.cross_module` remains open for the absent receiver/persistence route.
+
+
+- `AUX-070.cross_module` remains open: the accepted local Host relay witnesses observe only outbound host_publish; no remote receiving consumer or persisted receiver state exists in the repository. A loopback server response cannot establish that external state.

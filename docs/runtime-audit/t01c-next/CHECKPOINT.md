@@ -499,3 +499,8 @@ Accepted `AUX-070.normal` using the existing actual Settings import/Direct publi
 ## Active checkpoint 75 — M03 update-check permission
 
 Accepted `AUX-031.permissions`: a `settings.view`-only user without `settings.manage` can reach the enabled Check for Updates action. The test does not invoke the network. W2’s round-31 scope report confirms `AUX-075.cross_module` remains blocked by absent receiver/persistence and retired client; W2 found no remaining distinct supported candidate in its lane. Global balance: 2,356 accepted, 739 PARTIAL, 290 MISSING, and 43 BLOCKED (1,072 open). M03: 616 accepted, 98 PARTIAL, 43 MISSING, and 6 BLOCKED (147 open).
+
+
+## Active checkpoint 76 — M03 update-check installer restoration
+
+Accepted `AUX-031.restart`: after file-backed store reopen, one update manifest check restores the matching cached installer path and intact bytes. The witness is limited to local store/service reopen, not installer launch or OS restart. Global balance: 2,357 accepted, 739 PARTIAL, 289 MISSING, and 43 BLOCKED (1,071 open). M03: 617 accepted, 98 PARTIAL, 42 MISSING, and 6 BLOCKED (146 open). Execution remains `NOT_RUN`.

@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-031.restart",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "b6a820b07e4384efe0f1337e3a2adcb442057cb0",
+      "witness_revision": "b6a820b07e4384efe0f1337e3a2adcb442057cb0",
+      "test_path": "test/runtime_audit_t01c_m03_w3_update_check_restart_test.dart",
+      "line": 12,
+      "selector": "M03 update check after store reopen restores the matching installer record",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "UPDATE_CHECK_RESTORES_MATCHING_INSTALLER_PATH_AFTER_STORE_REOPEN",
+      "reason": "The unrun Windows-gated witness seeds a file-backed installer record and artifact, closes/reopens the SQLite fixture, injects one manifest response through AppUpdateService’s supported client seam, and verifies the returned release plus restored installer path and intact bytes. This covers update-check restoration of matching cached installer state after store reopen; it does not claim installer launch or OS restart. Execution remains NOT_RUN.",
+      "source_sha256": "72cbec635f1acb166d4f6a3fb311fb8189023144909c6b5b6fc6e5f94fd310ec"
+    }
+  ]
+}
