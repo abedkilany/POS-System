@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-011.reversal",
+      "manager": "M01",
+      "manager_head": "8789c9c991f60ecb5b94ebc741bd58793076f585",
+      "witness_revision": "8789c9c991f60ecb5b94ebc741bd58793076f585",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cheque_reversal_test.dart",
+      "line": 11,
+      "end_line": 72,
+      "selector": "AUD-T01C-M01-W3-ACC011-REVERSAL",
+      "reason": "The witness creates a received pending cheque, then exercises the existing bounce recovery route on that exact ID. It independently verifies the same cheque number, direction and amount remain attributable, the status becomes bounced, the recovery reason is recorded, and exactly one accounting audit row links the same entity ID to the actor and reason. Since the created cheque has no posted journal to reverse, this is the operation's non-destructive recovery disposition rather than a claimed compensating journal. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
