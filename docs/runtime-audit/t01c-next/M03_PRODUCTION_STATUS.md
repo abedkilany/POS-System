@@ -466,3 +466,8 @@ Accepted `AUX-070.sync` after static review of the Settings import-to-Direct Hos
 ## Continuation 48 update
 
 Accepted `AUX-002.invalid_boundary` for mismatched installer digest rejection and cleanup. The Windows-gated witness does not cover manifest parsing. M03 now has 600 accepted, 96 PARTIAL, 61 MISSING, and 6 BLOCKED (163 open). W2 head: `aa20dc2871c7c340a8bea17e310e6453ef3fd6b9`. Execution remains `NOT_RUN`.
+
+
+## Continuation 49 update
+
+Accepted `AUX-075.sync` after static review of the Settings SyncMonitoringSection repair request, second device-list response, and local Host registry adoption. The witness does not claim remote persistence beyond its controlled server response. M03 now has 601 accepted, 96 PARTIAL, 60 MISSING, and 6 BLOCKED (162 open). W1 head: `f76a936580367fe25e715ab0942c0bcb556c0438`. Execution remains `NOT_RUN`.

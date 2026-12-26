@@ -389,3 +389,8 @@ W1 now owns `AUX-075.sync`, reassigned from W3 to cover the Settings advanced-sy
 ## Continuation 48 — installer digest validation
 
 Accepted `AUX-002.invalid_boundary`: a mismatched SHA-256 digest rejects the Windows update artifact and leaves no retained file or registered installer path. The ledger is 2,340 accepted, 737 PARTIAL, 308 MISSING, and 43 BLOCKED (1,088 open); M03 is 600 accepted, 96 PARTIAL, 61 MISSING, and 6 BLOCKED (163 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 49 — monitoring Direct-link repair
+
+Accepted `AUX-075.sync`: the actual Settings monitoring path requests repair for one trusted Client, reloads the device list, and adopts the refreshed link in the local Host registry. The ledger is 2,341 accepted, 737 PARTIAL, 307 MISSING, and 43 BLOCKED (1,087 open); M03 is 601 accepted, 96 PARTIAL, 60 MISSING, and 6 BLOCKED (162 open). Evidence remains `NOT_RUN`.

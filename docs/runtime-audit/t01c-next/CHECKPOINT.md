@@ -393,3 +393,8 @@ W1 now owns `AUX-075.sync`, reassigned from W3 for the actual Settings advanced-
 ## Active checkpoint 57 — M03 installer integrity boundary
 
 Accepted `AUX-002.invalid_boundary`: the Windows-gated updater rejects controlled bytes with a mismatched SHA-256 digest and leaves no artifact or persisted installer path. Global balance is 2,340 accepted, 737 PARTIAL, 308 MISSING, 43 BLOCKED (1,088 open). M03: 600 accepted, 96 PARTIAL, 61 MISSING, and 6 BLOCKED (163 open). All execution remains `NOT_RUN`.
+
+
+## Active checkpoint 58 — M03 monitoring Direct-link repair
+
+Accepted `AUX-075.sync`: the actual Settings SyncMonitoringSection issues one trusted-client repair-host-links request, reloads the Direct device list, and adopts the refreshed link/name in the local Host registry. Global balance: 2,341 accepted, 737 PARTIAL, 307 MISSING, and 43 BLOCKED (1,087 open). M03: 601 accepted, 96 PARTIAL, 60 MISSING, 6 BLOCKED (162 open). Execution remains `NOT_RUN`.
