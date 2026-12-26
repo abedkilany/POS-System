@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-077.sync",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "da5b4b871a771df237a2e19f419ce40d1d4613eb",
+      "witness_revision": "da5b4b871a771df237a2e19f419ce40d1d4613eb",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_status_sync_test.dart",
+      "line": 17,
+      "selector": "Direct pairing status poll adopts the consumed client into Host registry",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "PAIRING_STATUS_TIMER_ADOPTS_CONSUMED_CLIENT_AND_MARKS_STATUS",
+      "reason": "The unrun Settings witness enters the Sync card with a persisted valid pairing code, advances the timer through one status poll, and checks the exact POST body. A consumed response's client ID/name/token/Host ID/claim time are adopted into the local Host registry and the UI shows consumed status. This covers the timer-driven poll and local adoption boundary, not remote persistence. Execution remains NOT_RUN.",
+      "source_sha256": "a5ac081d8d776ee753b8697849d796d107028100d35bdbc52d68d7bc1f8a9c3f"
+    }
+  ]
+}

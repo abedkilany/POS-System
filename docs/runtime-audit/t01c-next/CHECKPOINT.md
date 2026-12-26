@@ -417,3 +417,8 @@ W1 also owns `AUX-078.sync`, reassigned from W3 for the Settings sync-card accou
 Accepted `AUX-078.sync` for the Settings cached-account refresh to enabled Direct control path, and `AUX-002.physical_reads_writes` for direct file and independent SQLite record readback after download. Global balance: 2,344 accepted, 738 PARTIAL, 303 MISSING, and 43 BLOCKED (1,084 open). M03: 604 accepted, 97 PARTIAL, 56 MISSING, 6 BLOCKED (159 open). All execution remains `NOT_RUN`.
 
 W1 also owns `AUX-077.sync`, reassigned from W2 for the timer-driven Direct pairing-status poll and consumed Host Registry adoption. It remains MISSING pending review.
+
+
+## Active checkpoint 62 — M03 consumed pairing status
+
+Accepted `AUX-077.sync`: the actual Settings pairing-status timer sends the exact status request, adopts a consumed client into the local Host registry, and marks the UI consumed. Global balance: 2,345 accepted, 738 PARTIAL, 302 MISSING, and 43 BLOCKED (1,083 open). M03: 605 accepted, 97 PARTIAL, 55 MISSING, and 6 BLOCKED (158 open). Execution remains `NOT_RUN`.

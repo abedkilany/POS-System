@@ -415,3 +415,8 @@ Accepted `AUX-078.sync` for cached-account refresh updating the Direct UI contro
 
 
 W1 now owns `AUX-077.sync`, transferred from W2 to cover the timer-driven pairing-status poll and consumed Host Registry adoption route. It remains MISSING pending witness review.
+
+
+## Continuation 53 — pairing monitor status sync
+
+Accepted `AUX-077.sync`: the actual Settings pairing timer posts the code/store/branch, adopts the consumed client fields into the local Host registry, and marks the UI consumed. Global ledger: 2,345 accepted, 738 PARTIAL, 302 MISSING, and 43 BLOCKED (1,083 open); M03: 605 accepted, 97 PARTIAL, 55 MISSING, and 6 BLOCKED (158 open). Execution remains `NOT_RUN`.
