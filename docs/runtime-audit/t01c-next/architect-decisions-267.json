@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-005.permissions",
+      "manager": "M01",
+      "manager_head": "6368fab6c664a223e177e180241253b9869a1da1",
+      "witness_revision": "6368fab6c664a223e177e180241253b9869a1da1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "line": 146,
+      "end_line": 237,
+      "selector": "AUD-T01C-M01-W2-SAL005-PERMISSION sales viewer cannot edit posted invoice",
+      "reason": "The test opens a persisted posted invoice as a salesView-only actor and confirms salesEdit is absent. SalesPage still shows the Edit sale action but its callback is null, directly evidencing denial at the owning action gate for this actor. Static review only and execution remains NOT_RUN."
+    }
+  ]
+}

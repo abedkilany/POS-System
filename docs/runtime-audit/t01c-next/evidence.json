@@ -50378,6 +50378,21 @@
       "line": 18,
       "end_line": 119,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "6368fab6c664a223e177e180241253b9869a1da1",
+      "requirement_id": "SAL-005.permissions",
+      "witness_ref": "6368fab6c664a223e177e180241253b9869a1da1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL005-PERMISSION sales viewer cannot edit posted invoice",
+      "reason": "The test opens a persisted posted invoice as a salesView-only actor and confirms salesEdit is absent. SalesPage still shows the Edit sale action but its callback is null, directly evidencing denial at the owning action gate for this actor. Static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 146,
+      "end_line": 237,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -87812,6 +87827,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 18,
         "end_line": 119,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-005.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test opens a persisted posted invoice as a salesView-only actor and confirms salesEdit is absent. SalesPage still shows the Edit sale action but its callback is null, directly evidencing denial at the owning action gate for this actor. Static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "6368fab6c664a223e177e180241253b9869a1da1",
+        "requirement_id": "SAL-005.permissions",
+        "witness_ref": "6368fab6c664a223e177e180241253b9869a1da1",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL005-PERMISSION sales viewer cannot edit posted invoice",
+        "reason": "The test opens a persisted posted invoice as a salesView-only actor and confirms salesEdit is absent. SalesPage still shows the Edit sale action but its callback is null, directly evidencing denial at the owning action gate for this actor. Static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 146,
+        "end_line": 237,
         "execution": "NOT_RUN"
       }
     }
