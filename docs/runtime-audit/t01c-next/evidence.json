@@ -49328,6 +49328,36 @@
       "line": 14,
       "end_line": 120,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "d08abee0c6d3c4878e173cc74483b5c11dc1a0e3",
+      "requirement_id": "INV-025.normal",
+      "witness_ref": "d08abee0c6d3c4878e173cc74483b5c11dc1a0e3",
+      "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_inventory_pdf_normal_test.dart",
+      "selector": "AUD-T01C-M02-W1-INV-025-N-01 warehouse inventory output builds for persisted stock",
+      "reason": "The witness seeds and independently reads a persisted warehouse batch balance of 3, builds the warehouse inventory PDF, and verifies a PDF signature and nontrivial artifact size. It then confirms stock and movement cardinality are unchanged. Accepts this successful warehouse-report output path only; rendered content decoding and platform print completion are not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 76,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "0d4de7aaa61e9933775fb6142f75329a3e793c7b",
+      "requirement_id": "PRD-021.cross_module",
+      "witness_ref": "0d4de7aaa61e9933775fb6142f75329a3e793c7b",
+      "test_path": "test/runtime_audit_t01c_m02_w2_product_editor_supplier_price_remove_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-021-X-01 product editor removal persists through supplier pricing owner",
+      "reason": "A real ProductsPage edit removes the seeded supplier-price entry. Independent SQLite reads verify the durable tombstone and matching delete sync event for its ID; the supplier pricing owner no longer exposes a live row. Accepts this product-editor to supplier-pricing/sync receiver handoff only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 25,
+      "end_line": 112,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85520,6 +85550,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 120,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-025.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness seeds and independently reads a persisted warehouse batch balance of 3, builds the warehouse inventory PDF, and verifies a PDF signature and nontrivial artifact size. It then confirms stock and movement cardinality are unchanged. Accepts this successful warehouse-report output path only; rendered content decoding and platform print completion are not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "d08abee0c6d3c4878e173cc74483b5c11dc1a0e3",
+        "requirement_id": "INV-025.normal",
+        "witness_ref": "d08abee0c6d3c4878e173cc74483b5c11dc1a0e3",
+        "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_inventory_pdf_normal_test.dart",
+        "selector": "AUD-T01C-M02-W1-INV-025-N-01 warehouse inventory output builds for persisted stock",
+        "reason": "The witness seeds and independently reads a persisted warehouse batch balance of 3, builds the warehouse inventory PDF, and verifies a PDF signature and nontrivial artifact size. It then confirms stock and movement cardinality are unchanged. Accepts this successful warehouse-report output path only; rendered content decoding and platform print completion are not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 76,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PRD-021.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A real ProductsPage edit removes the seeded supplier-price entry. Independent SQLite reads verify the durable tombstone and matching delete sync event for its ID; the supplier pricing owner no longer exposes a live row. Accepts this product-editor to supplier-pricing/sync receiver handoff only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "0d4de7aaa61e9933775fb6142f75329a3e793c7b",
+        "requirement_id": "PRD-021.cross_module",
+        "witness_ref": "0d4de7aaa61e9933775fb6142f75329a3e793c7b",
+        "test_path": "test/runtime_audit_t01c_m02_w2_product_editor_supplier_price_remove_test.dart",
+        "selector": "AUD-T01C-M02-W2-PRD-021-X-01 product editor removal persists through supplier pricing owner",
+        "reason": "A real ProductsPage edit removes the seeded supplier-price entry. Independent SQLite reads verify the durable tombstone and matching delete sync event for its ID; the supplier pricing owner no longer exposes a live row. Accepts this product-editor to supplier-pricing/sync receiver handoff only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 25,
+        "end_line": 112,
         "execution": "NOT_RUN"
       }
     }

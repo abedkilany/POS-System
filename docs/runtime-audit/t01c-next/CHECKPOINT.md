@@ -833,3 +833,10 @@ W3's latest verified branch head is `1bc2ba2df87d487376cbe56bd635cf6e0f7fccf9`. 
 Decision 243 accepted `INV-010.normal` for one successful negative expiry-adjustment reversal, including stock/batch restoration, linked movement, journal reversal, and sync payload. Current M02 count is 489 accepted and 155 open; evidence remains `NOT_RUN`.
 
 W1's latest verified head is `cf913f9538dd12c8ba119734b65320c9a5df8198`; W2/W3 continue on their approved branches. Requested worker config is `gpt-6-luna` / `high`, without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:36 UTC
+
+Decision 244 accepted `INV-025.normal` for successful PDF artifact generation from independently verified warehouse stock, and `PRD-021.cross_module` for the ProductsPage supplier-price removal handoff to durable supplier pricing and sync event state. Current M02 count is 491 accepted and 153 open; evidence remains `NOT_RUN`.
+
+W1/W2 latest reviewed refs are `d08abee0c6d3c4878e173cc74483b5c11dc1a0e3` and `0d4de7aaa61e9933775fb6142f75329a3e793c7b`. W3 continues production on its existing ref. Requested worker overrides remain `gpt-6-luna` / `high` without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
