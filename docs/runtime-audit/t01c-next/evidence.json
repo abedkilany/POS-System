@@ -51698,6 +51698,51 @@
       "line": 50,
       "end_line": 145,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "f02941b47c2609833eb00b0c7c4f46cd14650818",
+      "requirement_id": "CSH-006.invalid_boundary",
+      "witness_ref": "f02941b47c2609833eb00b0c7c4f46cd14650818",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_expense_invalid_amount_test.dart",
+      "selector": "AUD-T01C-M01-W1-CSH006-BOUNDARY sub-cent cash expense rejects before durable writes",
+      "reason": "The indexed cash expense service rounds the 0.004 fixture amount to zero and rejects it with ArgumentError before entering the write transaction. Independent SQL verifies the drawer remains at 100 and no cash operation, journal, or ledger row was inserted; the mutation listener also remains untouched. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 88,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
+      "requirement_id": "AUX-083.normal",
+      "witness_ref": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
+      "test_path": "test/runtime_audit_t01c_m01_w2_embedded_report_permission_test.dart",
+      "selector": "AUD-T01C-M01-W2-AUX083-NORMAL",
+      "reason": "After the persisted daily_metrics row is cleared, the ReportsPage owner route rebuilds and displays the fixture sale summary. The selector covers the report operation's successful rebuild outcome, while the same test independently verifies the saved sales_total=34 and sales_count=1 row. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 96,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
+      "requirement_id": "AUX-083.physical_reads_writes",
+      "witness_ref": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
+      "test_path": "test/runtime_audit_t01c_m01_w2_embedded_report_permission_test.dart",
+      "selector": "AUD-T01C-M01-W2-AUX083-PHYSICAL-READS-WRITES",
+      "reason": "The report-route rebuild is followed by an independent SQLite query against daily_metrics for the exact sales_total=34 and sales_count=1 persisted output. This directly identifies the durable table, columns, and values affected by the summary rebuild; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 96,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -92459,6 +92504,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 50,
         "end_line": 145,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-006.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The indexed cash expense service rounds the 0.004 fixture amount to zero and rejects it with ArgumentError before entering the write transaction. Independent SQL verifies the drawer remains at 100 and no cash operation, journal, or ledger row was inserted; the mutation listener also remains untouched. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "f02941b47c2609833eb00b0c7c4f46cd14650818",
+        "requirement_id": "CSH-006.invalid_boundary",
+        "witness_ref": "f02941b47c2609833eb00b0c7c4f46cd14650818",
+        "test_path": "test/runtime_audit_t01c_m01_w1_cash_expense_invalid_amount_test.dart",
+        "selector": "AUD-T01C-M01-W1-CSH006-BOUNDARY sub-cent cash expense rejects before durable writes",
+        "reason": "The indexed cash expense service rounds the 0.004 fixture amount to zero and rejects it with ArgumentError before entering the write transaction. Independent SQL verifies the drawer remains at 100 and no cash operation, journal, or ledger row was inserted; the mutation listener also remains untouched. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-083.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the persisted daily_metrics row is cleared, the ReportsPage owner route rebuilds and displays the fixture sale summary. The selector covers the report operation's successful rebuild outcome, while the same test independently verifies the saved sales_total=34 and sales_count=1 row. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
+        "requirement_id": "AUX-083.normal",
+        "witness_ref": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
+        "test_path": "test/runtime_audit_t01c_m01_w2_embedded_report_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-AUX083-NORMAL",
+        "reason": "After the persisted daily_metrics row is cleared, the ReportsPage owner route rebuilds and displays the fixture sale summary. The selector covers the report operation's successful rebuild outcome, while the same test independently verifies the saved sales_total=34 and sales_count=1 row. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 96,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-083.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The report-route rebuild is followed by an independent SQLite query against daily_metrics for the exact sales_total=34 and sales_count=1 persisted output. This directly identifies the durable table, columns, and values affected by the summary rebuild; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
+        "requirement_id": "AUX-083.physical_reads_writes",
+        "witness_ref": "3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831",
+        "test_path": "test/runtime_audit_t01c_m01_w2_embedded_report_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-AUX083-PHYSICAL-READS-WRITES",
+        "reason": "The report-route rebuild is followed by an independent SQLite query against daily_metrics for the exact sales_total=34 and sales_count=1 persisted output. This directly identifies the durable table, columns, and values affected by the summary rebuild; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 96,
         "execution": "NOT_RUN"
       }
     }

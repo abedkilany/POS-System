@@ -77,3 +77,7 @@ audit/t01c/next/m01/architect-resume,dd33e23ba7ed14f9db719e36615cd646346cdbd6,cu
 audit/t01c/next/m01/w1-run-2026-12-25,64be6263cda7939b7e665f3cbe4fc45425634394,current-next,M01-W1 worker,CSH-006 invalid-boundary next; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,1315a6c8a1055420ea999e0f91e42f5a13949322,current-next,M01-W2 worker,CSH-011 calc candidate pending strict output review; AUX-083 selectors assigned; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,6d43c04c96362df52a579af82ba2fc8405aa1247,current-next,M01-W3 worker,PUR-015 reversal accepted in batch 31; PUR-020 sync next; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,cd60cc55b2526b67ef19a049514a985930ac7298,current-next,M01 architect,pre-batch-32 verified head; batch 31 PUR-015 reversal accepted; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,f02941b47c2609833eb00b0c7c4f46cd14650818,current-next,M01-W1 worker,CSH-006 invalid boundary accepted in batch 32; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,3b70fc7e3ad69d1ca6cb73d3facb88f2d3429831,current-next,M01-W2 worker,AUX-083 normal/physical selectors accepted in batch 32; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,6d43c04c96362df52a579af82ba2fc8405aa1247,current-next,M01-W3 worker,PUR-015 reversal accepted in batch 31; PUR-020 sync active; execution NOT_RUN
