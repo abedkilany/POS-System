@@ -731,3 +731,10 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 ## M01 continuation batch 50 — 2026-12-26 UTC
 
 قُبلت `SAL-019.physical_reads_writes`، `RPT-020.reversal`، و`PUR-014.concurrency`: مشاركة فاتورة واحدة دون كتابة مرتبطة؛ dashboard يعكس شراءً مرتجعاً بصافي 0؛ وطباعتان متداخلتان لنفس الشراء مع ثبات لقطة SQLite. الإجمالي: 2,492 accepted؛ 383 partial؛ 508 missing؛ 45 blocked؛ 936 open. M01: 790 accepted؛ 43 partial؛ 51 missing؛ 15 blocked؛ 109 open. `NOT_RUN`؛ العمل مستمر.
+
+
+## M01 final session checkpoint — batch 51 — 2026-12-26
+
+قُبل `RPT-017.reversal` بعد مراجعة الشاهد المحدّث الذي يثبت حالة البيع `Cancelled`، زوج القيد الأصلي/العكسي ورابطه، وقيم السطور المتعاكسة، ثم يثبت انعكاس ذلك في مؤشرات التقرير. النتائج حسب الأزواج الفريدة: 3,428 إجمالي؛ 2,493 accepted؛ 382 partial؛ 508 missing؛ 45 blocked؛ 935 open. M01: 791 accepted؛ 42 partial؛ 51 missing؛ 15 blocked؛ 108 open. التنفيذ `NOT_RUN`.
+
+أُوقف W1/W2/W3 بعد حفظ/نشر العمل الجاري القريب من الاكتمال؛ رؤوسهم المنشورة: W1 `76b140be54ff10d31305a467ae4d9032130254ee`، W2 `7d873f3bfcf1753af6224636f2b04dfd9832a28d`، W3 `8dc9984ab5fe4d562786aea3624ed6d189105421`. رأس المعماري قبل commit هذا التسليم `885c8a7cb188efc90ab2e9863d43f4638d7eaeda`. إعداد النموذج المطلوب `gpt-6-luna/high`؛ الإعداد الفعلي غير متحقق من metadata التشغيل. نقطة الاستئناف: فرع المعماري بعد commit التسليم؛ T01c ما زال مفتوحاً.

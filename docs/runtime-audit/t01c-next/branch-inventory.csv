@@ -153,3 +153,7 @@ audit/t01c/next/m01/architect-resume,8293255,current-next,M01 architect,pre-batc
 audit/t01c/next/m01/w1-run-2026-12-25,76b140be54ff10d31305a467ae4d9032130254ee,current-next,M01-W1 worker,SAL-019 physical reads/writes accepted in batch 50; SAL-015 physical assigned next; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,26c1e20177adc28fdcf9b19b37b3481bdbb9338c,current-next,M01-W2 worker,RPT-020 reversal accepted in batch 50; new candidate scan; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,8dc9984ab5fe4d562786aea3624ed6d189105421,current-next,M01-W3 worker,PUR-014 concurrency accepted in batch 50; new candidate scan; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,885c8a7cb188efc90ab2e9863d43f4638d7eaeda,current-next,M01 architect,pre-batch-51 final handover; batch 50 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,76b140be54ff10d31305a467ae4d9032130254ee,current-next,M01-W1 worker,stopped clean after SAL-015 was not started; remote head verified; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,7d873f3bfcf1753af6224636f2b04dfd9832a28d,current-next,M01-W2 worker,stopped clean after RPT-017 reversal witness push; remote head verified; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,8dc9984ab5fe4d562786aea3624ed6d189105421,current-next,M01-W3 worker,stopped clean after discovery; remote head verified; execution NOT_RUN

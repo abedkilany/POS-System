@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-017.reversal",
+      "manager": "M01",
+      "manager_head": "7d873f3bfcf1753af6224636f2b04dfd9832a28d",
+      "witness_revision": "7d873f3bfcf1753af6224636f2b04dfd9832a28d",
+      "test_path": "test/runtime_audit_operational_summary_freshness_test.dart",
+      "line": 228,
+      "end_line": 448,
+      "selector": "AUD-T01C-M01-W2-RPT017-REVERSAL populated report metrics consume a linked sale cancellation",
+      "reason": "The owner cancellation-to-report flow retains the sale as an attributable Cancelled row. Independent SQLite verifies exactly one posted sale_reversal journal linked to the original, original status reversed, and equal/opposite account lines; the existing report assertions confirm metrics fall to zero after cancellation. This links compensating ledger state to dashboard/report consumption without treating the original as deleted history; execution remains NOT_RUN."
+    }
+  ]
+}

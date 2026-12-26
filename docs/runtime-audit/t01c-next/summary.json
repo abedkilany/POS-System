@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 383,
-    "ACCEPTED_NOT_RUN": 2492,
+    "PARTIAL": 382,
+    "ACCEPTED_NOT_RUN": 2493,
     "BLOCKED": 45,
     "MISSING": 508
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 72.6954,
-  "newly_accepted": 1180,
+  "accepted_percent_after": 72.7246,
+  "newly_accepted": 1181,
   "reopened_or_unanchored": 11,
-  "net_change": 1169,
-  "open_mandatory": 936,
-  "open_historical_planning": 222,
+  "net_change": 1170,
+  "open_mandatory": 935,
+  "open_historical_planning": 221,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 786,
+    "M01": 787,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 109,
+    "M01": 108,
     "M02": 363,
     "M03": 464
   },
@@ -655,9 +655,9 @@
   "continuation_10_newly_accepted": 21,
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
-  "workers_active_at_final_checkpoint": 3,
-  "final_checkpoint": "M01 continuation batch 50 — SAL-019 physical, RPT-020 reversal, and PUR-014 concurrency accepted statically; T01c remains open and production continues.",
-  "round_status": "M01 continuation continues; batch 50 accepted invoice physical tracing, dashboard reversal consumption, and concurrent purchase printing; execution remains NOT_RUN.",
+  "workers_active_at_final_checkpoint": 0,
+  "final_checkpoint": "M01 batch 51 — RPT-017.reversal accepted statically; session handed over; T01c remains open.",
+  "round_status": "Session handover complete after batch 51; M01/T01c remains open with execution NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,37 +665,37 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 17:10 UTC",
+    "timestamp_utc": "2026-12-26 final session handover",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "8293255",
+    "architect_head_before_batch": "885c8a7cb188efc90ab2e9863d43f4638d7eaeda",
     "worker_heads": {
       "M01-W1": "76b140be54ff10d31305a467ae4d9032130254ee",
-      "M01-W2": "26c1e20177adc28fdcf9b19b37b3481bdbb9338c",
+      "M01-W2": "7d873f3bfcf1753af6224636f2b04dfd9832a28d",
       "M01-W3": "8dc9984ab5fe4d562786aea3624ed6d189105421"
     },
-    "worker_state": "Three workers active on disjoint M01 keys: W1 SAL-015.physical_reads_writes; W2 selecting a new positive owner-path candidate; W3 selecting a distinct candidate after PUR-014.concurrency. Batch 50 accepted SAL-019.physical_reads_writes, RPT-020.reversal, and PUR-014.concurrency.",
+    "worker_state": "All three workers stopped after securing and publishing their current work. W1 stopped SAL-015 discovery without a new test; W2 completed the near-finished RPT-017.reversal update; W3 stopped discovery without another test. Worker refs are clean and match their published remote heads.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 790,
-      "PARTIAL": 43,
+      "ACCEPTED_NOT_RUN": 791,
+      "PARTIAL": 42,
       "MISSING": 51,
       "BLOCKED": 15,
-      "open": 109,
+      "open": 108,
       "lane_open": {
         "M01-W1": 22,
         "M01-W2": 31,
-        "M01-W3": 55,
+        "M01-W3": 54,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "373 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module; 36 RPT-011.cross_module; 37 EXP-001.cross_module; 38 ACC-002.cross_module; 39 AUX-079.permissions; 40 ACC-022.cross_module and RPT-017.concurrency); 41 AUX-074.cross_module; 42 ACC-007.retry_idempotency; 43 ACC-021.invalid_boundary; 44 CUS-001.retry_idempotency, ACC-022.invalid_boundary, SAL-020.physical_reads_writes; 45 SUP-001.retry_idempotency and SAL-014.retry_idempotency; 46 AUX-074.failure_atomicity; 47 PUR-008.reversal and PUR-001.reversal; 48 SAL-019.invalid_boundary; 49 SAL-019.concurrency; 50 SAL-019.physical_reads_writes, RPT-020.reversal, PUR-014.concurrency",
+    "accepted_decisions": "373 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module; 36 RPT-011.cross_module; 37 EXP-001.cross_module; 38 ACC-002.cross_module; 39 AUX-079.permissions; 40 ACC-022.cross_module and RPT-017.concurrency); 41 AUX-074.cross_module; 42 ACC-007.retry_idempotency; 43 ACC-021.invalid_boundary; 44 CUS-001.retry_idempotency, ACC-022.invalid_boundary, SAL-020.physical_reads_writes; 45 SUP-001.retry_idempotency and SAL-014.retry_idempotency; 46 AUX-074.failure_atomicity; 47 PUR-008.reversal and PUR-001.reversal; 48 SAL-019.invalid_boundary; 49 SAL-019.concurrency; 50 SAL-019.physical_reads_writes, RPT-020.reversal, PUR-014.concurrency; 51 RPT-017.reversal",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
     },
     "actual_model_settings": "unverified; runtime metadata unavailable",
-    "t01c_status": "OPEN; ongoing continuation, no final handover.",
+    "t01c_status": "OPEN; current session handed over, M01 completion not claimed.",
     "architect_head_after_batch_before_inventory_note": "3cbb7db11ba0043e17ab48258bf613d3ba1d910a"
   },
   "continuation_14_newly_accepted": 3,
@@ -723,5 +723,6 @@
   "continuation_36_newly_accepted": 2,
   "continuation_37_newly_accepted": 1,
   "continuation_38_newly_accepted": 1,
-  "continuation_39_newly_accepted": 3
+  "continuation_39_newly_accepted": 3,
+  "continuation_40_newly_accepted": 1
 }
