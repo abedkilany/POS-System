@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-011.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "b4f839dcba09e20a5b2b8885a27fab829b40c484",
+      "witness_revision": "b4f839dcba09e20a5b2b8885a27fab829b40c484",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+      "line": 229,
+      "end_line": 260,
+      "selector": "AUD-T01C-M01-W3-EXP011-INVALID-BOUNDARY-EMPTY-SOURCE",
+      "reason": "With zero active persisted expenses, the expense page has no individual-print control, the platform observer receives no dispatch, and the UI raises no exception. This directly covers the empty-data boundary specified for the print route. The separate downstream platform-failure witness is not used for this decision; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
