@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "baseline": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "execution": "NOT_RUN",
+  "status": "OWNER_AUTHORIZED_CENTRAL_STATIC_ACCEPTANCE",
+  "decisions": [
+    {
+      "requirement_id": "SAL-016.restart",
+      "manager": "M01",
+      "lane": "M01-W2",
+      "manager_head": "92574bfb438eb08beaf3329e04b4641cad832152",
+      "proposal_path": "docs/runtime-audit/t01c-next/m01/PROPOSAL_SAL-016_restart_2026-12-26.json",
+      "witness_revision": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+      "test_path": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "line": 1897,
+      "end_line": 1925,
+      "selector": "AUD-T01C-W01-0045 unposted cart add and quantity change do not survive restart",
+      "source_sha256": "a488ba7c2453bec31ddf6c3bb3d353f4ac73401fdb93ecf89c1fa4491c10c22d",
+      "source_refs": [
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/features/sales/sales_page_shortcuts_cart.dart:126-143",
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/features/sales/sales_page_credit_notes_returns.dart:202-213"
+      ],
+      "reason": "Independent static review verifies the actual SalesPage selected-cart quantity increment to two, a validated existing SQLite file reopen with a fresh AppStore, and independently expected empty unposted cart, ten stock units, and no persisted sales. Scoped to the restart behavior of an unposted cart quantity edit. Full-file SHA-256 and selector match the manager proposal. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SYS-017.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "manager_head": "2334ca4e501b7c0cb28d92c15aeb73ca8cbc4a36",
+      "proposal_path": "docs/runtime-audit/t01c-next/m03/decision-SYS-017-invalid-boundary.md",
+      "witness_revision": "f308c02f6f79eb8e070779b5c1bc7918bd5ab1ae",
+      "test_path": "test/runtime_audit_t01c_m03_w2_auto_retry_disabled_boundary_test.dart",
+      "line": 16,
+      "end_line": 106,
+      "selector": "SYS-017 disabled automatic retry preserves a due failed Host queue",
+      "source_sha256": "010076e0e4da1bb73636cfaa186d182e9c40c9e23cb2e35a3f13dd018d4a4787",
+      "source_refs": [
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/core/sync_unified/unified_auto_sync_controller.dart:189-228",
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/core/sync_unified/unified_auto_sync_controller.dart:273-330",
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/core/sync_unified/unified_auto_sync_controller.dart:373-401",
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/core/services/sync_queue_recovery_service.dart:7-23"
+      ],
+      "reason": "Independent static review verifies the bounded LAN automatic-controller start with autoSyncEnabled=false and a persisted failed Host queue item. The witness directly checks failed in-memory state plus unchanged persisted status, attempt count and due time. Source retryFailed would move failed target items to pending and clear retry time; durable and memory assertions establish the disabled control boundary, independently of the negative HTTP observation in a widget test. No claim of successful retry, receiver behavior, or periodic timer coverage. Full-file SHA-256 and selector match. Execution remains NOT_RUN."
+    }
+  ],
+  "prior_rows": [
+    {
+      "requirement_id": "SAL-016.restart",
+      "after_status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "Use fresh application/service instances across the relevant durable file reopen and assert identity, state and required side effects.",
+      "witness_revision": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+      "witness_path": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "witness_selector": "AUD-T01C-W01-0045 unposted cart add and quantity change do not survive restart",
+      "previous_evidence_decision": null
+    },
+    {
+      "requirement_id": "SYS-017.invalid_boundary",
+      "after_status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "witness_revision": "",
+      "witness_path": "",
+      "witness_selector": "",
+      "previous_evidence_decision": null
+    }
+  ],
+  "held_open": [
+    {
+      "requirement_id": "AUX-033.invalid_boundary",
+      "reason": "Widget test uses default HttpClient override; loopback download is not demonstrated reachable without isolated test-only HTTP seam."
+    },
+    {
+      "requirement_id": "AUX-069.retry_idempotency",
+      "reason": "Durable Direct settings preimage captured before fixture saves; rollback restores settings immediately before claim, so current assertion compares wrong snapshot. Additional harness/import/transport checks required."
+    }
+  ]
+}

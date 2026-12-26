@@ -59428,6 +59428,38 @@
       "line": 45,
       "end_line": 185,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "92574bfb438eb08beaf3329e04b4641cad832152",
+      "requirement_id": "SAL-016.restart",
+      "witness_ref": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+      "test_path": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "selector": "AUD-T01C-W01-0045 unposted cart add and quantity change do not survive restart",
+      "reason": "Independent static review verifies the actual SalesPage selected-cart quantity increment to two, a validated existing SQLite file reopen with a fresh AppStore, and independently expected empty unposted cart, ten stock units, and no persisted sales. Scoped to the restart behavior of an unposted cart quantity edit. Full-file SHA-256 and selector match the manager proposal. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1897,
+      "end_line": 1925,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "a488ba7c2453bec31ddf6c3bb3d353f4ac73401fdb93ecf89c1fa4491c10c22d"
+    },
+    {
+      "manager": "M03",
+      "head": "2334ca4e501b7c0cb28d92c15aeb73ca8cbc4a36",
+      "requirement_id": "SYS-017.invalid_boundary",
+      "witness_ref": "f308c02f6f79eb8e070779b5c1bc7918bd5ab1ae",
+      "test_path": "test/runtime_audit_t01c_m03_w2_auto_retry_disabled_boundary_test.dart",
+      "selector": "SYS-017 disabled automatic retry preserves a due failed Host queue",
+      "reason": "Independent static review verifies the bounded LAN automatic-controller start with autoSyncEnabled=false and a persisted failed Host queue item. The witness directly checks failed in-memory state plus unchanged persisted status, attempt count and due time. Source retryFailed would move failed target items to pending and clear retry time; durable and memory assertions establish the disabled control boundary, independently of the negative HTTP observation in a widget test. No claim of successful retry, receiver behavior, or periodic timer coverage. Full-file SHA-256 and selector match. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 106,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "010076e0e4da1bb73636cfaa186d182e9c40c9e23cb2e35a3f13dd018d4a4787"
     }
   ],
   "architect_decisions": {
@@ -109741,6 +109773,46 @@
           }
         ]
       }
+    },
+    "SAL-016.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review verifies the actual SalesPage selected-cart quantity increment to two, a validated existing SQLite file reopen with a fresh AppStore, and independently expected empty unposted cart, ten stock units, and no persisted sales. Scoped to the restart behavior of an unposted cart quantity edit. Full-file SHA-256 and selector match the manager proposal. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "92574bfb438eb08beaf3329e04b4641cad832152",
+        "requirement_id": "SAL-016.restart",
+        "witness_ref": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+        "test_path": "test/runtime_audit_w01_sales_behavior_test.dart",
+        "selector": "AUD-T01C-W01-0045 unposted cart add and quantity change do not survive restart",
+        "reason": "Independent static review verifies the actual SalesPage selected-cart quantity increment to two, a validated existing SQLite file reopen with a fresh AppStore, and independently expected empty unposted cart, ten stock units, and no persisted sales. Scoped to the restart behavior of an unposted cart quantity edit. Full-file SHA-256 and selector match the manager proposal. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1897,
+        "end_line": 1925,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "a488ba7c2453bec31ddf6c3bb3d353f4ac73401fdb93ecf89c1fa4491c10c22d"
+      }
+    },
+    "SYS-017.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review verifies the bounded LAN automatic-controller start with autoSyncEnabled=false and a persisted failed Host queue item. The witness directly checks failed in-memory state plus unchanged persisted status, attempt count and due time. Source retryFailed would move failed target items to pending and clear retry time; durable and memory assertions establish the disabled control boundary, independently of the negative HTTP observation in a widget test. No claim of successful retry, receiver behavior, or periodic timer coverage. Full-file SHA-256 and selector match. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "2334ca4e501b7c0cb28d92c15aeb73ca8cbc4a36",
+        "requirement_id": "SYS-017.invalid_boundary",
+        "witness_ref": "f308c02f6f79eb8e070779b5c1bc7918bd5ab1ae",
+        "test_path": "test/runtime_audit_t01c_m03_w2_auto_retry_disabled_boundary_test.dart",
+        "selector": "SYS-017 disabled automatic retry preserves a due failed Host queue",
+        "reason": "Independent static review verifies the bounded LAN automatic-controller start with autoSyncEnabled=false and a persisted failed Host queue item. The witness directly checks failed in-memory state plus unchanged persisted status, attempt count and due time. Source retryFailed would move failed target items to pending and clear retry time; durable and memory assertions establish the disabled control boundary, independently of the negative HTTP observation in a widget test. No claim of successful retry, receiver behavior, or periodic timer coverage. Full-file SHA-256 and selector match. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 106,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "010076e0e4da1bb73636cfaa186d182e9c40c9e23cb2e35a3f13dd018d4a4787"
+      }
     }
   },
   "reopened": {
@@ -114446,6 +114518,16 @@
         "verification": "Full UTF-8 source SHA-256 and selector matched exactly; static acceptance unchanged."
       }
     ],
-    "execution": "NOT_RUN"
+    "execution": "NOT_RUN",
+    "follow_on_decisions": [
+      {
+        "baseline": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_01_2026-12-26.json",
+        "ids": [
+          "SAL-016.restart",
+          "SYS-017.invalid_boundary"
+        ]
+      }
+    ]
   }
 }
