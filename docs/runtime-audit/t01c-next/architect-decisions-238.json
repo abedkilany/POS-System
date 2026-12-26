@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-002.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "2884b370a8c0a357a738e702dfc2cdb382aacf04",
+      "witness_revision": "2884b370a8c0a357a738e702dfc2cdb382aacf04",
+      "test_path": "test/runtime_audit_t01c_m02_w1_store_profile_invalid_reload_test.dart",
+      "line": 13,
+      "end_line": 59,
+      "selector": "AUD-T01C-M02-W1-SET-002-I-01 invalid persisted financial profile reloads with safe values",
+      "reason": "The test seeds malformed persisted profile fields including unsupported currencies, negative exchange rate, unknown display mode, invalid precision and numbering values, and blank/valid branches. AppStore reload exposes safe fallback values while retaining the valid branch. An independent SQLite read confirms the malformed source payload was actually present. Accepts these persisted-profile reload boundaries only; it does not claim write-back repair. Execution remains NOT_RUN."
+    }
+  ]
+}
