@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "0e745b2bc217b2b7459e16f8313d35f6d0c27cd6",
+  "source_ledger_head": "e74284785697d90c5de4567100abca62c787fcb1",
+  "scope": "SAL-014.invalid_boundary quick-product grid malformed saved state",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-014.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_quick_grid_corrupt_boundary_test.dart",
+        "selector": "SAL-014.invalid_boundary malformed quick-grid storage falls back safely",
+        "line": 28
+      },
+      "verification_logic": "Writes malformed JSON to the quick-product page preference, opens SalesPage, and asserts an active product remains rendered, no sale line for that product was created, and its persisted warehouse quantity remains 7. This exercises the owner UI route and the malformed preference fallback; no app code or execution was used.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static witness candidate only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
