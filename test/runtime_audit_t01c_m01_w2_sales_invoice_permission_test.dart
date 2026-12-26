@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/src/callback.dart';
@@ -22,6 +23,7 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 class _InvoicePrintCapture extends PrintingPlatform {
   String? name;
   Uint8List? document;
+  bool fail = false;
 
   @override
   Future<bool> layoutPdf(
@@ -36,6 +38,7 @@ class _InvoicePrintCapture extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     this.name = name;
+    if (fail) throw StateError('printer disconnected');
     document = await onLayout(format);
     return true;
   }
@@ -236,6 +239,17 @@ void main() {
       expect(capture.name, sale.invoiceNo);
       expect(capture.document, isNotNull);
       expect(String.fromCharCodes(capture.document!), startsWith('%PDF-'));
+
+      capture.fail = true;
+      await tester.tap(printButton);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('printer disconnected'), findsOneWidget);
+      final persistedSale = await SqliteMigrationManager.database!.customSelect(
+        'SELECT id, invoice_no FROM sales WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>(sale.id)],
+      ).getSingle();
+      expect(persistedSale.read<String>('id'), sale.id);
+      expect(persistedSale.read<String>('invoice_no'), sale.invoiceNo);
     },
   );
 }
