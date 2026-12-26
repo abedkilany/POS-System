@@ -40,17 +40,21 @@ void main() {
       const drawerId = 'm01-w2-cash-deposit-drawer';
       const sessionId = 'm01-w2-cash-deposit-session';
       const at = '2045-03-10T09:00:00.000Z';
+      const openingBalance = 100.0;
+      const depositAmount = 25.0;
+      const expectedBalance = openingBalance + depositAmount;
       await SqliteMigrationManager.database!.customInsert(
         '''
         INSERT INTO cash_locations
           (id, code, name, type, account_id, current_balance, created_at,
            updated_at, store_id, branch_id, device_id)
-        VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', 100, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, 'cash_drawer', 'acc_cash', ?, ?, ?, ?, ?, ?)
         ''',
         variables: <Variable<Object>>[
           const Variable<String>(drawerId),
           const Variable<String>('M01-W2-DEPOSIT'),
           const Variable<String>('M01 W2 Deposit Drawer'),
+          const Variable<double>(openingBalance),
           const Variable<String>(at),
           const Variable<String>(at),
           Variable<String>(identity.storeId),
@@ -63,13 +67,15 @@ void main() {
         INSERT INTO cash_drawer_sessions
           (id, drawer_no, cash_location_id, opened_at, status,
            opening_balance, expected_cash, store_id, branch_id)
-        VALUES (?, ?, ?, ?, 'open', 100, 100, ?, ?)
+        VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?)
         ''',
         variables: <Variable<Object>>[
           const Variable<String>(sessionId),
           const Variable<String>('M01-W2-DEPOSIT-SHIFT'),
           const Variable<String>(drawerId),
           const Variable<String>(at),
+          const Variable<double>(openingBalance),
+          const Variable<double>(openingBalance),
           Variable<String>(identity.storeId),
           Variable<String>(identity.branchId),
         ],
@@ -136,7 +142,7 @@ void main() {
             widget.decoration?.labelText == 'Amount',
       );
       expect(amount, findsOneWidget);
-      await tester.enterText(amount, '25');
+      await tester.enterText(amount, depositAmount.toStringAsFixed(0));
       await tester.tap(find.widgetWithText(FilledButton, 'Post'));
       await tester.pumpAndSettle();
 
@@ -149,13 +155,13 @@ void main() {
         variables: const [Variable<String>(drawerId)],
       ).getSingle();
       final operationId = operation.read<String>('id');
-      expect((operation.read<num>('amount')).toDouble(), 25);
+      expect((operation.read<num>('amount')).toDouble(), depositAmount);
       expect(operation.read<String>('status'), 'posted');
       final balance = await SqliteMigrationManager.database!.customSelect(
         'SELECT current_balance FROM cash_locations WHERE id = ?',
         variables: const [Variable<String>(drawerId)],
       ).getSingle();
-      expect((balance.read<num>('current_balance')).toDouble(), 125);
+      expect((balance.read<num>('current_balance')).toDouble(), expectedBalance);
       final ledger = await SqliteMigrationManager.database!.customSelect(
         '''
         SELECT direction, amount, reference_id FROM cash_ledger_transactions
@@ -164,7 +170,7 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(operationId)],
       ).getSingle();
       expect(ledger.read<String>('direction'), 'in');
-      expect((ledger.read<num>('amount')).toDouble(), 25);
+      expect((ledger.read<num>('amount')).toDouble(), depositAmount);
       expect(ledger.read<String>('reference_id'), operationId);
       final journal = await SqliteMigrationManager.database!.customSelect(
         "SELECT id FROM journal_entries WHERE reference_type = 'cash_deposit' AND reference_id = ?",
