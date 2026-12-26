@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -76,11 +77,22 @@ void main() {
       });
 
       final update = await service.checkForUpdate();
+      final rawRecordRow = await fixture.database.customSelect(
+        'SELECT value FROM local_key_values '
+        'WHERE key = \'ventio_update_download_record_v1\'',
+      ).getSingle();
+      final rawRecord = jsonDecode(rawRecordRow.read<String>('value'))
+          as Map<String, dynamic>;
 
       expect(manifestReads, 1);
       expect(update?.version, version);
       expect(update?.build, build);
       expect(AppUpdateService.status.value.downloadedInstallerPath, installer.path);
+      expect(rawRecord['version'], version);
+      expect(rawRecord['build'], build);
+      expect(rawRecord['installerPath'], installer.path);
+      expect(rawRecord['sha256'], digest);
+      expect(DateTime.tryParse(rawRecord['downloadedAt'] as String), isNotNull);
       expect(await service.getDownloadedInstallerPath(update!), installer.path);
       expect(await installer.readAsBytes(), const <int>[77, 48, 51, 45, 85, 80, 68]);
     },
