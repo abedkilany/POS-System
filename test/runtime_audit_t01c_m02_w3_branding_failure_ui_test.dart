@@ -72,6 +72,11 @@ void main() {
 
       final pendingBefore = await profileSyncCount('pending_sync_changes');
       final eventsBefore = await profileSyncCount('sync_events');
+      final queueBefore = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_queue q "
+        'JOIN sync_events e ON e.id = q.change_id '
+        "WHERE e.entity_type = 'store_profile'",
+      ).getSingle();
       await db.customStatement('''
         CREATE TEMP TRIGGER w3_abort_branding_profile_save
         BEFORE INSERT ON settings
@@ -125,6 +130,12 @@ void main() {
       expect(decodedAfter['footerNote'], before.footerNote);
       expect(await profileSyncCount('pending_sync_changes'), pendingBefore);
       expect(await profileSyncCount('sync_events'), eventsBefore);
+      final queueAfter = await db.customSelect(
+        "SELECT COUNT(*) AS n FROM sync_queue q "
+        'JOIN sync_events e ON e.id = q.change_id '
+        "WHERE e.entity_type = 'store_profile'",
+      ).getSingle();
+      expect(queueAfter.read<int>('n'), queueBefore.read<int>('n'));
       await db.customStatement(
         'DROP TRIGGER IF EXISTS w3_abort_branding_profile_save',
       );
