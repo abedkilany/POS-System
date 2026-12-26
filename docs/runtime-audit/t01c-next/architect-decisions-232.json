@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-022.cross_module",
+      "manager": "M02",
+      "manager_head": "65e35fb453ec508e84912f596e49a12d54514315",
+      "witness_revision": "65e35fb453ec508e84912f596e49a12d54514315",
+      "test_path": "test/runtime_audit_t01c_m02_w1_default_invoice_currency_pricing_test.dart",
+      "line": 38,
+      "end_line": 158,
+      "selector": "AUD-T01C-M02-W1-SET-022-X-01 invoice currency setting selects product price override",
+      "reason": "A SettingsPage actor changes the default sale invoice currency from USD to LBP. The pricing consumer switches the product's USD valuation from 10 to 20 using the persisted LBP override of 1,800,000 and fixed rate 90,000. Direct SQLite reads confirm both profile choice and override. Accepts this settings-to-product-pricing handoff only; invoice posting and other currencies are not claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-024.cross_module",
+      "manager": "M02",
+      "manager_head": "e32ac185f7ee4bd265af288d82ddc6b8d9a93444",
+      "witness_revision": "e32ac185f7ee4bd265af288d82ddc6b8d9a93444",
+      "test_path": "test/runtime_audit_t01c_m02_w3_cost_repair_normal_test.dart",
+      "line": 87,
+      "end_line": 98,
+      "selector": "AUD-T01C-M02-W3-INV-024-X-01",
+      "reason": "After the MaintenancePage repairs a product cost from positive batch valuation, the witness reads the persisted product cost and runs the inventory health receiver. Its traceability check reports healthy with a positive batch count and zero issues. Accepts this maintenance repair to inventory health handoff only. Execution remains NOT_RUN."
+    }
+  ]
+}

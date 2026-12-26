@@ -747,3 +747,26 @@ Resume integrity was verified from architect checkpoint `38c93a9545b925272acf59d
 The 196 open rows were reallocated evenly by stable queue order in [M02-resume-assignments.csv](M02-resume-assignments.csv): W1 owns rows 1,4,7,… (66); W2 rows 2,5,8,… (65); W3 rows 3,6,9,… (65). The assigned rows are taken from this architect checkpoint's inventory, not stale worker-branch copies (the W3 copy had 264 rows). Workers were instructed to produce behavioral test code, prioritize fully closable rows, leave unresolved/blocked contracts open, never modify application code, and never run tests, Analyzer, Build, app, or Actions. Architect retains all independent review and acceptance decisions.
 
 Worker dispatch overrides were set to `gpt-6-luna` / `high`; the runtime provides no separate worker receipt, so sampled runtime settings are not independently verified. The architect's requested `gpt-6-luna` / `high` setting is also not independently observable in this session. All evidence remains `NOT_RUN`; no new requirement has been accepted at dispatch.
+
+
+## M02 continuation — 2026-12-26 01:23 UTC
+
+Decisions 227 and 228 statically accepted nine exact witnesses: `PRD-021.normal`, `SET-015.physical_reads_writes`, `AUX-073.restart`, `MFG-012.invalid_boundary`, `SET-002.cross_module`, `SET-008.invalid_boundary`, `PRD-001.cross_module`, `BAR-001.cross_module`, and `BAR-001.permissions`. The tests remain `NOT_RUN`. W2's first direct-service-only `SET-002.cross_module` tagging was not accepted; the later SettingsPage-to-AccountingService action witness supplied the exact UI consumer path. W3's updated `PRD-001.cross_module` witness now verifies the saved product renders on SalesPage.
+
+M02 now has 457 statically accepted, 139 PARTIAL, 30 MISSING, and 18 BLOCKED; 187 remain open. Repository totals are 3,428 mandatory pairs: 2,252 accepted, 545 partial, 586 missing, and 45 blocked. No status was changed merely by improving partial evidence or changing a missing row to partial. Updated open inventory: [M02-remaining.csv](M02-remaining.csv). Latest remote worker heads observed at this checkpoint: W1 `a349e6036aca5ab434daad6e46d0f2db4e66c5b3`, W2 `4ac4051492655ed2799d521167723ae63d125fdd`, W3 `3625924e33411fad1415213c84c1bd1c1331ba77`. All workers remain assigned production batches on their existing branches.
+
+Worker dispatch overrides remain `gpt-6-luna` / `high`; no separate runtime receipt is available. Architect requested model/effort remains independently unverifiable. No application code was changed and no tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:23 UTC
+
+Decisions 227–231 have accepted 23 distinct M02 pairs since the checkpoint. Current M02 count is 471 accepted and 173 open (125 PARTIAL, 30 MISSING, 18 BLOCKED). The 173-row `M02-remaining.csv` was regenerated from the current ledger after the latest decisions. No PARTIAL improvement or MISSING-to-PARTIAL move was counted as acceptance. All executions remain `NOT_RUN`.
+
+Worker heads verified on existing approved refs: W1 `3ef19e4a1593754a193eb3bb931a11e265bed122`, W2 `77c4dccc2c7e60682afbf67452d2c6983acfb53`, W3 `1fb5ce864f2df48de7dc9e98508dae14aaae4f6b`. Workers continue new candidate production on the existing branches. Original assignments remain in `M02-resume-assignments.csv`, and accepted rows are removed from the active inventory. Requested worker overrides are `gpt-6-luna` / `high`; separate runtime receipts remain unavailable. Architect requested model/effort is not independently observable. No application code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:24 UTC
+
+Decision 232 accepted two additional distinct M02 pairs: `SET-022.cross_module` and `INV-024.cross_module`. Current M02 count is 473 accepted and 171 open (123 PARTIAL, 30 MISSING, 18 BLOCKED). The active inventory is regenerated from the current ledger; all evidence remains `NOT_RUN`. No partial improvement was counted as acceptance.
+
+Latest remote worker refs verified: W1 `65e35fb453ec508e84912f596e49a12d54514315`, W2 `77c4dccc2c7e60682afbf67452d2c6983acfb53`, W3 `e32ac185f7ee4bd265af288d82ddc6b8d9a93444`. All continue production on their approved branches. Requested worker overrides are `gpt-6-luna` / `high` with no independent runtime receipt; architect runtime model/effort is not independently observable. No application code changed; no Tests, Analyzer, Build, app, or Actions were run.

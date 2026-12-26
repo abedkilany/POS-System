@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-002.cross_module",
+      "manager": "M02",
+      "manager_head": "5ffb7d73eb5c6c7dc93462739b39cf0168183f57",
+      "witness_revision": "5ffb7d73eb5c6c7dc93462739b39cf0168183f57",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "line": 739,
+      "end_line": 823,
+      "selector": "AUD-T01C-M02-W2-SET-002-X-01 settings UI changes accounting cash policy",
+      "reason": "The witness drives the negative-cash setting through SettingsPage, then observes the receiving AccountingService policy change: the same cash outflow rejected before the update is allowed afterward. It also checks the updated StoreProfile and its sync-change payload. Accepts this Settings-to-accounting consumer handoff only; no remote delivery is claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-008.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "5ffb7d73eb5c6c7dc93462739b39cf0168183f57",
+      "witness_revision": "5ffb7d73eb5c6c7dc93462739b39cf0168183f57",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "line": 685,
+      "end_line": 736,
+      "selector": "AUD-T01C-M02-W2-SET-008-I-01 blank invoice prefix saves the documented default",
+      "reason": "The settings document-numbering UI accepts a whitespace-only invoice prefix and the resulting profile uses the documented `INV-` fallback. The test reads the persisted StoreProfile row and confirms the durable field is also `INV-`. Accepts this empty-input boundary and fallback only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-001.cross_module",
+      "manager": "M02",
+      "manager_head": "3625924e33411fad1415213c84c1bd1c1331ba77",
+      "witness_revision": "3625924e33411fad1415213c84c1bd1c1331ba77",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_quick_add_ui_test.dart",
+      "line": 18,
+      "end_line": 119,
+      "selector": "AUD-T01C-M02-W3-PRD-001-X-02 product editor persists the selected sales quick-product slot",
+      "reason": "The ProductsPage editor enables and saves the sales quick-product slot. Direct SQLite reads verify the product and the `settings` and `local_key_values` receiver state; then a freshly pumped SalesPage renders the product from that saved slot. Accepts this product-editor to SalesPage quick-product consumer route only; price and supplier-price draft interactions are not claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "BAR-001.cross_module",
+      "manager": "M02",
+      "manager_head": "3625924e33411fad1415213c84c1bd1c1331ba77",
+      "witness_revision": "9d2320d3873e19514e3b3e36e60cf3ea589e45fc",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_product_route_test.dart",
+      "line": 51,
+      "end_line": 107,
+      "selector": "AUD-T01C-M02-W3-BAR-001-X-02 product editor receives the barcode scanner result",
+      "reason": "A controlled fake scanner stream is launched from the product editor, emits a whitespace-padded barcode, and the product form receives the normalized decoded value through the caller callback. Accepts this scanner-to-product-editor receiver handoff only; save persistence and the separate Sales scanner route are not claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "BAR-001.permissions",
+      "manager": "M02",
+      "manager_head": "3625924e33411fad1415213c84c1bd1c1331ba77",
+      "witness_revision": "9d2320d3873e19514e3b3e36e60cf3ea589e45fc",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_product_route_test.dart",
+      "line": 110,
+      "end_line": 137,
+      "selector": "AUD-T01C-M02-W3-BAR-001-P-02 product viewer cannot enter barcode editing or scanner flow",
+      "reason": "A session with productsView only sees the Add Product affordance disabled. Activating it opens no dialog or scanner control and creates no product. Accepts the view-only denial at this product-create/scanner entry point only; edit and Sales scanner permissions are not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}

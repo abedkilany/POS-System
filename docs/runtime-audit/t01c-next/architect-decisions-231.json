@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-002.calculation",
+      "manager": "M02",
+      "manager_head": "3ef19e4a1593754a193eb3bb931a11e265bed122",
+      "witness_revision": "3ef19e4a1593754a193eb3bb931a11e265bed122",
+      "test_path": "test/runtime_audit_t01c_m02_w1_product_edit_price_sync_test.dart",
+      "line": 32,
+      "end_line": 225,
+      "selector": "AUD-T01C-M02-W1-PRD-002-CAL-SYNC-01 product editor persists sale-unit ratio and sale consumes it",
+      "reason": "The authorized Products editor creates a sale unit with conversion 3 and price USD 36. A sale of quantity 2 persists conversion 3, base quantity 6, unit price 36, and total 72, verified through both sale state and SQLite sale_items. Accepts this sale-unit price and quantity conversion only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-002.cross_module",
+      "manager": "M02",
+      "manager_head": "1fb5ce864f2df48de7dc9e98508dae14aaae4f6b",
+      "witness_revision": "1fb5ce864f2df48de7dc9e98508dae14aaae4f6b",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_quick_add_ui_test.dart",
+      "line": 74,
+      "end_line": 159,
+      "selector": "AUD-T01C-M02-W3-PRD-002-X-01",
+      "reason": "The actual product editor saves a supplier-price entry and quick-add configuration. Independent SQLite reads verify the supplier product price, product postimage, quick-add settings, and compatibility mirror; the SalesPage then displays the updated product. Accepts this product editor to supplier-price and SalesPage receiver handoff only. Execution remains NOT_RUN."
+    }
+  ]
+}

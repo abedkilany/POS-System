@@ -1,0 +1,48 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-021.normal",
+      "manager": "M02",
+      "manager_head": "bb90c7916fceac9eff5fc629459721bcbc4a44c7",
+      "witness_revision": "999506faa7dcf43f4e857fbabe0eea512ee9cfb5",
+      "test_path": "test/runtime_audit_t01c_m02_w1_supplier_price_delete_ui_test.dart",
+      "line": 34,
+      "end_line": 181,
+      "selector": "AUD-T01C-M02-W1-PRD-021-N-01 product editor removal persists supplier price deletion",
+      "reason": "The behavioral witness opens the existing product in ProductsPage, removes Supplier A through the supplier-price editor card, saves, and observes Supplier A absent from the AppStore projection while Supplier B remains unchanged. Direct SQLite reads verify the removed price's durable tombstone and pending sync state plus its create/delete event sequence and delete payload. Accepts the successful product-editor deletion route only; no retry, concurrency, transport delivery, or failure recovery is claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-015.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "bb90c7916fceac9eff5fc629459721bcbc4a44c7",
+      "witness_revision": "27dd067af70c48fcf0c0650f1169e15232ca925c",
+      "test_path": "test/runtime_audit_t01c_m02_w1_negative_cash_policy_physical_reads_test.dart",
+      "line": 40,
+      "end_line": 106,
+      "selector": "AUD-T01C-M02-W1-SET-015-PH-01 Settings toggle writes exact policy rows",
+      "reason": "An actor with settingsManage toggles the negative-cash policy through SettingsPage. The witness observes the updated AppStore and AccountingService policy projection, directly reads and compares the durable settings and local_key_values profile rows, and checks the matching store_profile sync payload. Accepts these local physical reads/writes and queued payload only; no transport delivery or other SET-015 axis is claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-073.restart",
+      "manager": "M02",
+      "manager_head": "cae35821db90f3caa8f36db3213bd9a17f050c85",
+      "witness_revision": "cae35821db90f3caa8f36db3213bd9a17f050c85",
+      "test_path": "test/runtime_audit_w13_cost_snapshot_normalization_test.dart",
+      "line": 55,
+      "end_line": 173,
+      "selector": "foundation initialization retains the active cost across a database reopen",
+      "reason": "The test seeds duplicate active cost rows, runs the foundation normalization, verifies its selected row, closes the SQLite connection, reopens the validated database, constructs a fresh AppStore, and independently reads the exact surviving row and cost again. Accepts restart durability of this normalization result only; no failure, concurrency, retry, or other normalization axis is claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "MFG-012.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "9d2320d3873e19514e3b3e36e60cf3ea589e45fc",
+      "witness_revision": "fbf14364441bca86070dcf17fc31601e30472a6b",
+      "test_path": "test/runtime_audit_w13_manufacturing_component_ui_test.dart",
+      "line": 446,
+      "end_line": 552,
+      "selector": "AUD-T01C-M02-W3-MFG-012-INVALID-BOUNDARY-02 print remains unavailable without a selected order",
+      "reason": "After creating a persisted manufacturing order, the witness drives the manufacturing-orders UI with no selected order. The Print selected action remains disabled and opens no print dialog; direct SQLite counts show no stock movement or manufacturing sync-event mutation. Accepts the zero-selection boundary only; print artifact delivery and other output behavior are not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}

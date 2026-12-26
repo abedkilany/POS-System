@@ -1,0 +1,81 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-007.cross_module",
+      "manager": "M02",
+      "manager_head": "ff293633a42685842ed45d40b9eadf65d6cef2e9",
+      "witness_revision": "ff293633a42685842ed45d40b9eadf65d6cef2e9",
+      "test_path": "test/runtime_audit_t01c_m02_w1_exchange_rate_ui_sale_consumer_test.dart",
+      "line": 40,
+      "end_line": 141,
+      "selector": "AUD-T01C-M02-W1-SET-007-X-01 Settings exchange rate drives durable sale amount",
+      "reason": "The Settings currency-pricing UI saves a USD-to-LBP rate of 90,000. A sale consumer then posts a USD 10 item in LBP, and direct SQLite reads verify the durable profile rate and sale transaction amount, base amount, base currency, and captured invoice rate. Accepts this exchange-rate-to-sale consumer route only; other consumers and transport delivery are not claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-023.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "a005503ebf41eaa0264d4db361058500889fde7d",
+      "witness_revision": "4ac4051492655ed2799d521167723ae63d125fdd",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 75,
+      "end_line": 190,
+      "selector": "AUD-T01C-W12-012 AUD-T01C-M02-W2-INV-023-PH-01 traceBatch reads the transfer batch postimage",
+      "reason": "The traceBatch behavior returns the persisted transfer movement, and the test independently queries SQLite for that movement's identity, type, quantity, reference, and group. It matches those exact values to the returned trace object and also checks the batch balance. Accepts the physical-read trace/output scope only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-031.restart",
+      "manager": "M02",
+      "manager_head": "a005503ebf41eaa0264d4db361058500889fde7d",
+      "witness_revision": "a005503ebf41eaa0264d4db361058500889fde7d",
+      "test_path": "test/runtime_audit_w12_traceability_test.dart",
+      "line": 578,
+      "end_line": 785,
+      "selector": "AUD-T01C-W12-016 AUD-T01C-M02-W2-INV-031-R-01 transfer draft stays empty after SQLite reopen",
+      "reason": "After a visible transfer draft is created and edited, the test closes the SQLite connection and reopens the validated database, initializes a fresh AppStore and page, and verifies the draft is empty, no transfer order exists, and source stock remains five. Accepts restart behavior for the unsubmitted transfer draft only; posted transfer behavior is not claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-002.normal",
+      "manager": "M02",
+      "manager_head": "35563d20140b2a31fbbe2f07c9386d60d24199af",
+      "witness_revision": "35563d20140b2a31fbbe2f07c9386d60d24199af",
+      "test_path": "test/runtime_audit_t01c_m02_w3_product_quick_add_ui_test.dart",
+      "line": 18,
+      "end_line": 122,
+      "selector": "AUD-T01C-M02-W3-PRD-001-X-02 product editor saves edits and SalesPage renders its quick product",
+      "reason": "The existing product editor changes a product name and saves the edit. Direct SQLite reads verify the updated product and quick-product slot, and SalesPage subsequently renders the updated name from that saved slot. Accepts the normal product-edit route and its selected sales quick-product receiver only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-009.cross_module",
+      "manager": "M02",
+      "manager_head": "35563d20140b2a31fbbe2f07c9386d60d24199af",
+      "witness_revision": "35563d20140b2a31fbbe2f07c9386d60d24199af",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 389,
+      "end_line": 706,
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "reason": "After adjusting two batch units at unit cost four, the witness checks the batch balance and movement and reads the linked posted waste journal with balanced debit and credit totals of eight. This confirms the inventory adjustment's accounting receiver state for the fixture. Accepts this batch-adjustment-to-ledger scope only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-009.reversal",
+      "manager": "M02",
+      "manager_head": "35563d20140b2a31fbbe2f07c9386d60d24199af",
+      "witness_revision": "35563d20140b2a31fbbe2f07c9386d60d24199af",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 389,
+      "end_line": 706,
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "reason": "The fixture reverses the expired-batch adjustment, verifies stock and batch balance restoration, preserves the original movement, and checks exactly one linked reversal movement. The reversal journal points to the original journal and each account's debit/credit values are swapped. Accepts the adjustment's compensating/reversal behavior only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-010.cross_module",
+      "manager": "M02",
+      "manager_head": "35563d20140b2a31fbbe2f07c9386d60d24199af",
+      "witness_revision": "35563d20140b2a31fbbe2f07c9386d60d24199af",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 389,
+      "end_line": 706,
+      "selector": "AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal",
+      "reason": "The reverseExpiryBatchAdjustment route restores the batch/stock state and creates a posted linked reversal journal. The test independently verifies the journal reversal points to the original waste entry and carries inverse lines for the same accounts. Accepts this inventory-reversal-to-accounting receiver scope only. Execution remains NOT_RUN."
+    }
+  ]
+}

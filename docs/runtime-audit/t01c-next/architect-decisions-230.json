@@ -1,0 +1,59 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PRD-002.sync",
+      "manager": "M02",
+      "manager_head": "4a37342515ea3c6d9673118863f062ebaa5be7b4",
+      "witness_revision": "a349e6036aca5ab434daad6e46d0f2db4e66c5b3",
+      "test_path": "test/runtime_audit_t01c_m02_w1_product_edit_price_sync_test.dart",
+      "line": 33,
+      "end_line": 137,
+      "selector": "AUD-T01C-M02-W1-PRD-002-CAL-SYNC-01 product editor price reaches price row and product event",
+      "reason": "The authorized product editor changes the retail price, and direct SQLite reads verify both the price row and the matching product update event payload with the exact product ID and price. Accepts synchronization payload creation for this local edit only; transport delivery is not claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-015.restart",
+      "manager": "M02",
+      "manager_head": "4df10fcbae12079e4a46a3742800a9e99e0fa2dd",
+      "witness_revision": "3d41b7fda415587e5d9069bb5d5697b65ebbc106",
+      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
+      "line": 835,
+      "end_line": 894,
+      "selector": "AUD-T01C-M02-W2-SET-015-R-01 cash policy survives SQLite and AppStore reopen",
+      "reason": "The SettingsPage toggle changes the cash policy, then the test closes the SQLite connection, reopens the validated database, constructs a fresh AppStore, and verifies the profile setting and AccountingService consumer still read the enabled value. A direct durable settings row is also checked after reopen. Accepts restart persistence for this policy only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SEC-001.cross_module",
+      "manager": "M02",
+      "manager_head": "5807a8ad8b0e8a20c90a313379b35a4c330b5604",
+      "witness_revision": "5807a8ad8b0e8a20c90a313379b35a4c330b5604",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "line": 82,
+      "end_line": 158,
+      "selector": "AUD-T01C-W16-SEC-001 first bootstrap persists identity and owner across SQLite reopen",
+      "reason": "First-admin bootstrap establishes Host runtime identity and provisions the owner. The witness links the active owner session ID to the created user, directly reads matching durable and compatibility identity projections plus the app_users row, then reopens SQLite and verifies the same identity and owner login through a fresh AppStore. Accepts this bootstrap identity-to-local-security receiver handoff only. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-004.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "4a37342515ea3c6d9673118863f062ebaa5be7b4",
+      "witness_revision": "4a37342515ea3c6d9673118863f062ebaa5be7b4",
+      "test_path": "test/runtime_audit_t01c_m02_w1_organization_legal_blank_boundary_test.dart",
+      "line": 39,
+      "end_line": 108,
+      "selector": "AUD-T01C-M02-W1-SET-004-I-01 whitespace legal name trims and falls back to store name",
+      "reason": "The authorized Organization legal details UI receives a whitespace-only legal name and persists it as empty while retaining the ordinary store name. Direct profile SQLite reads and the visible legal-name summary verify the fallback to the store name. Accepts this empty legal-name boundary only; tax identifiers and document rendering are not claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-025.invalid_boundary",
+      "manager": "M02",
+      "manager_head": "4df10fcbae12079e4a46a3742800a9e99e0fa2dd",
+      "witness_revision": "7ec3feccb0aa8ad6775099cdf8cae340d0da3a11",
+      "test_path": "test/runtime_audit_w12_printing_test.dart",
+      "line": 30,
+      "end_line": 192,
+      "selector": "AUD-T01C-W12-024 AUD-T01C-M02-W2-INV-025-I-01 empty warehouse report is a valid boundary artifact",
+      "reason": "The empty-warehouse boundary independently queries zero warehouse_inventory rows, builds a PDF and checks its PDF signature, then verifies stock movement state is unchanged. Accepts the empty-data PDF boundary only; platform print dispatch and artifact content are not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}
