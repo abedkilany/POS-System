@@ -420,3 +420,8 @@ W1 now owns `AUX-077.sync`, transferred from W2 to cover the timer-driven pairin
 ## Continuation 53 — pairing monitor status sync
 
 Accepted `AUX-077.sync`: the actual Settings pairing timer posts the code/store/branch, adopts the consumed client fields into the local Host registry, and marks the UI consumed. Global ledger: 2,345 accepted, 738 PARTIAL, 302 MISSING, and 43 BLOCKED (1,083 open); M03: 605 accepted, 97 PARTIAL, 55 MISSING, and 6 BLOCKED (158 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 54 — updater failure scope and Direct repair restart
+
+`AUX-002.failure_atomicity` moved to PARTIAL: the prior artifact and record survive a failed newer download, while failed-target cleanup remains unasserted. `AUX-075.restart` was reassigned to W1 for a file-backed monitoring repair/reopen route. Global ledger: 2,345 accepted, 739 PARTIAL, 301 MISSING, and 43 BLOCKED (1,083 open); M03: 605 accepted, 98 PARTIAL, 54 MISSING, and 6 BLOCKED (158 open). All execution remains `NOT_RUN`.

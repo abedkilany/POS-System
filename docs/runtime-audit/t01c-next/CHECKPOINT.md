@@ -422,3 +422,8 @@ W1 also owns `AUX-077.sync`, reassigned from W2 for the timer-driven Direct pair
 ## Active checkpoint 62 — M03 consumed pairing status
 
 Accepted `AUX-077.sync`: the actual Settings pairing-status timer sends the exact status request, adopts a consumed client into the local Host registry, and marks the UI consumed. Global balance: 2,345 accepted, 738 PARTIAL, 302 MISSING, and 43 BLOCKED (1,083 open). M03: 605 accepted, 97 PARTIAL, 55 MISSING, and 6 BLOCKED (158 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 63 — M03 updater failure preimage and repair restart
+
+`AUX-002.failure_atomicity` moved to PARTIAL: a failed newer download preserves prior installer bytes/record, but failed-target cleanup is not asserted and remains open. `AUX-075.restart` was reassigned from W3 to W1 for a file-backed monitoring repair/reopen check. Global balance: 2,345 accepted, 739 PARTIAL, 301 MISSING, 43 BLOCKED (1,083 open). M03: 605 accepted, 98 PARTIAL, 54 MISSING, 6 BLOCKED (158 open). Execution remains `NOT_RUN`.

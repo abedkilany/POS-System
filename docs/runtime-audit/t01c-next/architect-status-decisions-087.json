@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-002.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "63eac89cc08d4bd3d4064890ac53a566cdde6764",
+      "witness_revision": "63eac89cc08d4bd3d4064890ac53a566cdde6764",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_failure_preserves_previous_test.dart",
+      "line": 11,
+      "selector": "AUX-002 failed newer download preserves the prior installer record",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "FAILED_NEWER_DOWNLOAD_PRESERVES_PRIOR_BUT_NEW_TEMP_RESIDUE_UNASSERTED",
+      "reason": "The unrun Windows-gated witness proves a 503 for a newer release leaves the prior installer bytes and durable record intact. The service opens the new target file before the HTTP response and the candidate does not assert cleanup of that failed target, so the full file/record failure preimage is not established. Keep PARTIAL for preserved prior state; failed-target cleanup remains open. Execution remains NOT_RUN.",
+      "source_sha256": "981f26dfc0ffc86d871ebc3fe2aa050dbff4b089befb7ce2bfd52d62539a4657"
+    }
+  ]
+}

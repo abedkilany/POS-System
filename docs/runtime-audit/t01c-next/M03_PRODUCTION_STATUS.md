@@ -497,3 +497,8 @@ Accepted `AUX-078.sync` for the positive cached-account refresh and actual Direc
 ## Continuation 53 update
 
 Accepted `AUX-077.sync` for the timer-driven Settings status POST, consumed response adoption into the local Host Registry, and consumed UI status. The claim is limited to local adoption. M03 now has 605 accepted, 97 PARTIAL, 55 MISSING, and 6 BLOCKED (158 open). W1 head: `da5b4b871a771df237a2e19f419ce40d1d4613eb`. Execution remains `NOT_RUN`.
+
+
+## Continuation 54 update
+
+`AUX-002.failure_atomicity` moved to PARTIAL because a 503 leaves the prior installer intact, but the failed new target file is not checked for cleanup. `AUX-075.restart` moved from W3 to W1 for a file-backed Direct monitoring repair/reopen witness. M03 now has 605 accepted, 98 PARTIAL, 54 MISSING, and 6 BLOCKED (158 open). Execution remains `NOT_RUN`.

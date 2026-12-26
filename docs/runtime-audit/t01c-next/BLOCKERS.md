@@ -183,3 +183,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - `AUX-033.invalid_boundary` is PARTIAL after direct service cancellation leaves no installer record but retains partial temporary bytes. The witness bypasses the Settings cancel handler that clears downloaded state; that UI cleanup path remains open.
+
+
+- `AUX-002.failure_atomicity` is PARTIAL: the prior installer bytes and record survive an HTTP 503 for a newer release, but the service opens the new target before receiving the response and the witness does not check the failed target’s cleanup.
