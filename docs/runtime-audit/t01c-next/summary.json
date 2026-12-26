@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 418,
-    "ACCEPTED_NOT_RUN": 2456,
+    "PARTIAL": 417,
+    "ACCEPTED_NOT_RUN": 2457,
     "BLOCKED": 45,
     "MISSING": 509
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 71.6453,
-  "newly_accepted": 1144,
+  "accepted_percent_after": 71.6744,
+  "newly_accepted": 1145,
   "reopened_or_unanchored": 11,
-  "net_change": 1133,
-  "open_mandatory": 972,
-  "open_historical_planning": 245,
+  "net_change": 1134,
+  "open_mandatory": 971,
+  "open_historical_planning": 244,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 750,
+    "M01": 751,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 145,
+    "M01": 144,
     "M02": 363,
     "M03": 464
   },
@@ -644,7 +644,7 @@
     "W12-BACKFILL-COMPENSATION": 1
   },
   "continuation_02_newly_accepted": 20,
-  "active_workers_now": 0,
+  "active_workers_now": 3,
   "continuation_03_newly_accepted": 29,
   "continuation_04_newly_accepted": 24,
   "continuation_05_newly_accepted": 7,
@@ -656,8 +656,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 continuation batch 14 — 2026-12-26 09:26 UTC; T01c remains open.",
-  "round_status": "M01 continuation batch 14 recorded three static acceptances; all execution remains NOT_RUN; T01c remains open.",
+  "final_checkpoint": "M01 continuation batch 26 — CSH-005.reversal accepted statically; T01c remains open.",
+  "round_status": "M01 continuation continues; batch 26 accepted one owner-route cash transfer reversal witness; all execution remains NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,38 +665,39 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 16:30 UTC",
+    "timestamp_utc": "2026-12-26 current continuation",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "21ad168",
+    "architect_head_before_batch": "d6446c7a4e405d2e33eaaea98f4709ee6b4aeb35",
     "worker_heads": {
-      "M01-W1": "ccbda021af65917a542c79c663d6b4ad1b2b01ef",
-      "M01-W2": "c70a193bbdca1ef7712178776bcb42dbe624c73c",
-      "M01-W3": "98024e727219d0389707c809842eebc063b13b09"
+      "M01-W1": "3d158fcc5c487fac1eca20ec61558a34a779a41b",
+      "M01-W2": "f58b7099d6acf986586860eb5764dd4f294db864",
+      "M01-W3": "782269252c9c138a5c17e8d28b6e39bf343cefde"
     },
-    "worker_state": "Three workers active on disjoint M01 follow-up keys; batch 354 accepted owner purchase cross-module state evidence.",
+    "worker_state": "Three workers active on disjoint M01 continuation tasks; W1 CSH-005 candidate statically accepted, W2 ACC-020 criterion correction in progress, W3 CSH-006 candidate awaiting architect acceptance.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 754,
-      "PARTIAL": 78,
+      "ACCEPTED_NOT_RUN": 755,
+      "PARTIAL": 77,
       "MISSING": 52,
       "BLOCKED": 15,
-      "open": 145,
+      "open": 144,
       "lane_open": {
         "M01-W1": 24,
         "M01-W2": 44,
-        "M01-W3": 76,
+        "M01-W3": 75,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "354 (1 accepted mandatory pair: PUR-020.cross_module)",
+    "accepted_decisions": "355 (1 accepted mandatory pair: CSH-005.reversal)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
     },
     "actual_model_settings": "unverified; runtime metadata unavailable",
-    "t01c_status": "OPEN; this batch does not close T01c",
+    "t01c_status": "OPEN; continuation is ongoing, not final handover.",
     "architect_head_after_batch_before_inventory_note": "3cbb7db11ba0043e17ab48258bf613d3ba1d910a"
   },
-  "continuation_14_newly_accepted": 3
+  "continuation_14_newly_accepted": 3,
+  "continuation_15_newly_accepted": 1
 }

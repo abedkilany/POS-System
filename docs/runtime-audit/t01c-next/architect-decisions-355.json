@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-005.reversal",
+      "manager": "M01",
+      "manager_head": "3d158fcc5c487fac1eca20ec61558a34a779a41b",
+      "witness_revision": "3d158fcc5c487fac1eca20ec61558a34a779a41b",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_transfer_owner_reversal_test.dart",
+      "line": 13,
+      "end_line": 203,
+      "selector": "CSH-005 owner reversal restores both cash locations and links compensations",
+      "reason": "The cash history owner route reverses a persisted cash transfer. Independent SQLite reads verify that the original two transfer movements remain, each location has one linked opposite movement of the same amount, both location balances return to their pre-transfer values, the transfer is marked void with reversal metadata, and the original journal has a linked posted reversal journal. The test exercises the owner UI action and its persisted financial effects; execution remains NOT_RUN."
+    }
+  ]
+}
