@@ -726,3 +726,8 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 ## M01 continuation batch 49 — 2026-12-26 UTC
 
 قُبل `SAL-019.concurrency`: حاجز منصة المشاركة يثبت تداخل طلبي share مستقلين، مع ثبات لقطة SQLite للفواتير وآثارها قبل التحرير وبعده. لا يوجد ادعاء بمحتوى PDF. الإجمالي: 2,489 accepted؛ 386 partial؛ 508 missing؛ 45 blocked؛ 939 open. M01: 787 accepted؛ 46 partial؛ 51 missing؛ 15 blocked؛ 112 open (W1=22، W2=33، W3=56، خارج lanes=1). التنفيذ `NOT_RUN`؛ الإنتاج مستمر.
+
+
+## M01 continuation batch 50 — 2026-12-26 UTC
+
+قُبلت `SAL-019.physical_reads_writes`، `RPT-020.reversal`، و`PUR-014.concurrency`: مشاركة فاتورة واحدة دون كتابة مرتبطة؛ dashboard يعكس شراءً مرتجعاً بصافي 0؛ وطباعتان متداخلتان لنفس الشراء مع ثبات لقطة SQLite. الإجمالي: 2,492 accepted؛ 383 partial؛ 508 missing؛ 45 blocked؛ 936 open. M01: 790 accepted؛ 43 partial؛ 51 missing؛ 15 blocked؛ 109 open. `NOT_RUN`؛ العمل مستمر.

@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-019.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "76b140be54ff10d31305a467ae4d9032130254ee",
+      "witness_revision": "76b140be54ff10d31305a467ae4d9032130254ee",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_invoice_share_physical_test.dart",
+      "line": 121,
+      "end_line": 189,
+      "selector": "AUD-T01C-W01-SAL019-PHYSICAL share dispatch reads invoice context and leaves persisted state unchanged",
+      "reason": "The SalesPage owner route opens a persisted invoice and dispatches exactly one platform share using the invoice number as filename. Independent SQLite snapshots cover the sale header and posted snapshot, lines, linked journal/lines, account and cash ledger rows, stock movements, sale sync events, and store-profile settings; all remain identical after dispatch. The output assertion is limited to a nonempty PDF header and makes no content claim; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-020.reversal",
+      "manager": "M01",
+      "manager_head": "26c1e20177adc28fdcf9b19b37b3481bdbb9338c",
+      "witness_revision": "26c1e20177adc28fdcf9b19b37b3481bdbb9338c",
+      "test_path": "test/runtime_audit_t01c_m01_w2_dashboard_purchase_return_reversal_test.dart",
+      "line": 14,
+      "end_line": 133,
+      "selector": "AUD-T01C-M01-W2-RPT020-REVERSAL dashboard nets a linked owner purchase return from persisted rows",
+      "reason": "A received credit purchase is created and then fully returned through the owner purchase-return route. Independent SQL verifies both persisted document types, their source linkage, exact quantities/costs and equal 33.00 amounts; a source-row net calculation yields zero. The dashboard summary's totalPurchasesAmount changes from 33.00 to that independent net zero, demonstrating that dashboard metrics consume the reversal; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-014.concurrency",
+      "manager": "M01",
+      "manager_head": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "witness_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_print_concurrency_test.dart",
+      "line": 118,
+      "end_line": 224,
+      "selector": "AUD-T01C-M01-W3-PUR014-CONCURRENCY: overlapping purchase prints dispatch two independent invoice requests",
+      "reason": "The PurchasesPage owner action is invoked twice while a gated PrintingPlatform layoutPdf adapter holds both futures, proving real overlap. The platform receives two independent dispatches with the same persisted purchase number. Independent SQLite snapshots of purchase header/lines, stock movements, journals/lines, account and cash ledger rows, audit, and sync events remain unchanged while the requests are pending and after release. No PDF content semantics are asserted; execution remains NOT_RUN."
+    }
+  ]
+}

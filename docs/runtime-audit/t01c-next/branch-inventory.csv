@@ -149,3 +149,7 @@ audit/t01c/next/m01/architect-resume,93ce665,current-next,M01 architect,pre-batc
 audit/t01c/next/m01/w1-run-2026-12-25,7e86317e0a924da6ae5c119186b557eea7968ba1,current-next,M01-W1 worker,SAL-019 physical reads/writes in progress; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,102ffc0e7601fc36ce46b33169e4b584d45428ca,current-next,M01-W2 worker,searching a fresh unassigned M01 candidate; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,d2f95085f7c2e9b5303d28f687df455fe17ee888,current-next,M01-W3 worker,SAL-019 concurrency accepted in batch 49; PUR-014 concurrency assigned next; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,8293255,current-next,M01 architect,pre-batch-50 verified head; batch 49 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,76b140be54ff10d31305a467ae4d9032130254ee,current-next,M01-W1 worker,SAL-019 physical reads/writes accepted in batch 50; SAL-015 physical assigned next; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,26c1e20177adc28fdcf9b19b37b3481bdbb9338c,current-next,M01-W2 worker,RPT-020 reversal accepted in batch 50; new candidate scan; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,8dc9984ab5fe4d562786aea3624ed6d189105421,current-next,M01-W3 worker,PUR-014 concurrency accepted in batch 50; new candidate scan; execution NOT_RUN
