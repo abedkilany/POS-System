@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "f9259ee1a3e1bb13593b321534a9157bb42d60a3",
+  "scope": "Restore held sale cart from catalog data with fixture-derived quantity and total",
+  "bundle_summary": {"keys": 2, "review_candidates": 2, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-003.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+        "line": 19
+      },
+      "source_reference": "lib/features/sales/sales_page_held_carts_scanner.dart:154-190",
+      "verification_logic": "The SalesPage user adds a catalog product, holds the cart through the exit prompt, opens the held-cart list, and restores the named cart. Assertions verify the restored product line and the persisted held-cart record.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; held-cart restoration remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-003.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+        "line": 19
+      },
+      "source_reference": "lib/features/sales/sales_page_held_carts_scanner.dart:169-179; lib/features/sales/sales_page_cart_panel.dart",
+      "verification_logic": "The fixture catalog price is 12.00 and the held line quantity is 1. After restoration the test checks the quantity field and the two visible 12.00 line/total values, tying the restored unit to the expected fixture calculation.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; restored line calculation remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
