@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "ab7c6ba0dc0f791810600cb7e5e4d9dd0d0b1269",
+  "central_ledger_revision": "bab9512bd3c70b579af46c7188c3d75b1b83a5a1",
+  "scope": "EXP-003 recoverable draft deletion and attribution history",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-003.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "tracking_lane": "M01-W1",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_draft_restore_reversal_test.dart",
+        "selector": "EXP-003.reversal restoring a deleted draft preserves identity and history",
+        "line": 14
+      },
+      "verification_logic": "A persisted unposted draft is soft-deleted and then restored through the same expense identity. Independent SQLite reads check the original ID, title, category, amount, Draft status, and cleared tombstone; the persisted sync change stream retains one create, one delete, and one update for that same expense ID.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The static witness has not been executed. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
