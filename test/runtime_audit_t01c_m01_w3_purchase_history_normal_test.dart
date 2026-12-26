@@ -68,6 +68,14 @@ void main() {
       'FROM purchase_items WHERE purchase_id = ?',
       variables: <Variable<Object>>[Variable<String>(purchase.id)],
     ).getSingle();
+    // AUD-T01C-M01-W3-PUR013-PHYSICAL-READS-WRITES
+    final durableLineSummary =
+        await SqliteMigrationManager.database!.customSelect(
+      'SELECT COUNT(*) AS row_count, '
+      'CAST(COALESCE(SUM(quantity * unit_cost), 0) AS REAL) AS subtotal '
+      'FROM purchase_items WHERE purchase_id = ?',
+      variables: <Variable<Object>>[Variable<String>(purchase.id)],
+    ).getSingle();
     expect(durablePurchase.read<String>('purchase_no'), purchase.purchaseNo);
     expect(durablePurchase.read<String>('supplier_name'),
         'Purchase history audit supplier');
@@ -75,6 +83,8 @@ void main() {
     expect(durableLine.read<String>('product_id'), productId);
     expect(durableLine.read<double>('quantity'), 3);
     expect(durableLine.read<double>('unit_cost'), 6);
+    expect(durableLineSummary.read<int>('row_count'), 1);
+    expect(durableLineSummary.read<double>('subtotal'), 18);
 
     await tester.pumpWidget(MaterialApp(
       locale: const Locale('en'),
@@ -100,7 +110,8 @@ void main() {
     );
     expect(find.text('Draft · 1 ${tr.text('items')}'), findsOneWidget);
     expect(
-      find.text(formatUsdReferenceAmount(18, store.runtime.profile)),
+      find.text(formatUsdReferenceAmount(
+          durableLineSummary.read<double>('subtotal'), store.runtime.profile)),
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
