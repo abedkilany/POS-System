@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SUP-003.normal",
+      "manager": "M01",
+      "manager_head": "cf6d4c05a39f7fdf577f4fa15524fdb230bea7ca",
+      "witness_revision": "cf6d4c05a39f7fdf577f4fa15524fdb230bea7ca",
+      "test_path": "test/runtime_audit_t01c_m01_w2_supplier_delete_cross_module_test.dart",
+      "line": 101,
+      "end_line": 153,
+      "selector": "AUD-T01C-M01-W2-SUP003-NORMAL supplier owner action deletes confirmed supplier",
+      "reason": "The SuppliersPage owner route opens the delete confirmation for a persisted supplier and confirms the action under suppliersManage permission. An independent SQLite read verifies the same supplier ID remains as a tombstone with a nonempty deleted_at value. This directly witnesses successful supplier deletion through the UI; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
