@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "8275812e588532714feff56a4f26eb68af532633",
+  "scope": "CSH-005 durable cash transfer and accounting reconciliation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-005.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_transfer_physical_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH005-PHYSICAL-READS-WRITES",
+        "line": 84
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_transfer_physical_test.dart#L84",
+      "verification_logic": "Create distinct source and destination cash locations, seed balances 100 and 30, then transfer 20 through AccountingService. Independently query the durable transfer row, both location balances, the two directional cash-ledger rows, and the posted balanced journal lines. Assert the transfer attribution and amount, resulting balances 80 and 50, both ledger destinations with total movement 40, and debit/credit totals 20 each. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
