@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/services/accounting_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/models/supplier.dart';
 
@@ -31,8 +32,8 @@ void main() {
       accountType: 'supplier',
       accountId: supplierId,
       accountName: 'M01 W3 supplier payment fixture',
-      amount: 14.60,
-      discount: 1.25,
+      amount: 17.25,
+      discount: 2.75,
       paymentMethod: 'Bank transfer',
       referenceNo: 'M01-W3-SUP004',
       date: DateTime.utc(2030, 4, 20),
@@ -42,8 +43,8 @@ void main() {
       accountType: 'supplier',
       accountId: supplierId,
       accountName: 'M01 W3 supplier payment fixture',
-      amount: 14.60,
-      discount: 1.25,
+      amount: 17.25,
+      discount: 2.75,
       paymentMethod: 'Bank transfer',
       referenceNo: 'M01-W3-SUP004',
       date: DateTime.utc(2030, 4, 20),
@@ -70,9 +71,9 @@ void main() {
     ).getSingle();
     final voucherId = voucher.read<String>('id');
     expect(voucher.read<String>('supplier_id'), supplierId);
-    expect(voucher.read<double>('amount'), 14.60);
-    expect(voucher.read<double>('discount'), 1.25);
-    expect(voucher.read<double>('unallocated_amount'), 14.60);
+    expect(voucher.read<double>('amount'), 17.25);
+    expect(voucher.read<double>('discount'), 2.75);
+    expect(voucher.read<double>('unallocated_amount'), 17.25);
     expect(voucher.read<String>('status'), 'posted');
 
     final entry = await db.customSelect(
@@ -91,8 +92,34 @@ void main() {
       ''',
       variables: <Variable<Object>>[Variable<String>(entry.read<String>('id'))],
     ).getSingle();
-    expect(totals.read<double>('debit'), closeTo(15.85, 0.0001));
-    expect(totals.read<double>('credit'), closeTo(15.85, 0.0001));
+    expect(totals.read<double>('debit'), closeTo(20.00, 0.0001));
+    expect(totals.read<double>('credit'), closeTo(20.00, 0.0001));
+    final payableId = await AccountingService.resolveAccountRole('accounts_payable');
+    final discountId =
+        await AccountingService.resolveAccountRole('supplier_settlement_discount');
+    final bankAccount = await db.customSelect(
+      "SELECT account_id FROM payment_accounts "
+      "WHERE deleted_at = '' AND is_active = 1 AND type = 'bank' "
+      "ORDER BY is_default DESC, name LIMIT 1",
+    ).getSingleOrNull();
+    final bankAccountId = bankAccount?.read<String>('account_id') ??
+        await AccountingService.resolveAccountRole('bank');
+    final lines = await db.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines '
+      'WHERE entry_id = ? AND deleted_at = \'\'',
+      variables: <Variable<Object>>[Variable<String>(entry.read<String>('id'))],
+    ).get();
+    expect(lines, hasLength(3));
+    final lineByAccount = <String, (double, double)>{
+      for (final line in lines)
+        line.read<String>('account_id'): (
+          line.read<double>('debit'),
+          line.read<double>('credit'),
+        ),
+    };
+    expect(lineByAccount[payableId], (20.0, 0.0));
+    expect(lineByAccount[bankAccountId], (0.0, 17.25));
+    expect(lineByAccount[discountId], (0.0, 2.75));
     final postedEntries = await db.customSelect(
       '''
       SELECT COUNT(*) AS n FROM journal_entries
