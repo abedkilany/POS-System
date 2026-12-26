@@ -716,3 +716,8 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 ## M01 continuation batch 47 — 2026-12-26 UTC
 
 قُبل `PUR-008.reversal` و`PUR-001.reversal`: تعديل مرتجع شراء منشور يحافظ على تعويضات المخزون والقيود والدفتر مع روابط عكس وسجل تدقيق/مزامنة؛ وحذف مسودة purchase يحولها إلى tombstone ويربط delete sync/audit بالهوية نفسها دون حركة مخزون أو قيد أو نقد. الإجمالي: 2,487 accepted؛ 388 partial؛ 508 missing؛ 45 blocked؛ 941 open. M01: 785 accepted؛ 48 partial؛ 51 missing؛ 15 blocked؛ 114 open. التنفيذ `NOT_RUN`؛ دورة الإنتاج مستمرة.
+
+
+## M01 continuation batch 48 — 2026-12-26 UTC
+
+قُبل `SAL-019.invalid_boundary`: رفض platform share لملف invoice يمر عبر مسار Sales وتظهر رسالة الخطأ، بينما تبقى صفوف البيع والآثار المرتبطة بها بلا تغيير. الإجمالي: 2,488 accepted؛ 387 partial؛ 508 missing؛ 45 blocked؛ 940 open. M01: 786 accepted؛ 47 partial؛ 51 missing؛ 15 blocked؛ 113 open. التنفيذ `NOT_RUN`؛ الإنتاج مستمر.

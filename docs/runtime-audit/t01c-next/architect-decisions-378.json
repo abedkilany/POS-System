@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-019.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "6479768c6b8659807520e9b08dcade61d06f6292",
+      "witness_revision": "6479768c6b8659807520e9b08dcade61d06f6292",
+      "test_path": "test/runtime_audit_t01c_m01_w3_invoice_share_rejection_test.dart",
+      "line": 125,
+      "end_line": 202,
+      "selector": "AUD-T01C-M01-W3-SAL019-INVALID-BOUNDARY: rejected invoice share is surfaced without changing sale state",
+      "reason": "Through the SalesPage owner route, a persisted sale invoice is shared to a deterministic platform adapter that rejects the request. The test observes exactly one dispatch with the invoice filename, the surfaced error message, and no uncaught widget exception. Independent SQLite snapshots confirm the sale, lines, stock, journals, account/cash ledgers, audit, and sync state remain unchanged. The PDF check is limited to its header and makes no content claim; execution remains NOT_RUN."
+    }
+  ]
+}
