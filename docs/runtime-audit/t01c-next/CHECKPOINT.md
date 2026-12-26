@@ -732,3 +732,8 @@ Continuation resume checkpoint: Decision 226 accepted `SET-015.cross_module` nar
 - Since Decision 226, no additional acceptance was recorded. Ten formerly MISSING rows were independently reviewed and moved to PARTIAL; the open total did not change. Candidate failures/replay/concurrency notes are retained with explicit row reasons and source references.
 - No app-code changes or runtime/test/analyzer/build/action execution. Structural ledger verification and `git diff --check` only.
 - Resume at this branch and the final commit listed in `HANDOVER.md`; T01c remains in progress.
+
+
+## M02 resume checkpoint — 2026-12-26 01:13 UTC
+
+M02 is still 448 `ACCEPTED_NOT_RUN`, 148 `PARTIAL`, 30 `MISSING`, and 18 `BLOCKED` (196 open). Architect checkpoint `38c93a9545b925272acf59d435dd63ca14562f30` and all three approved worker refs were verified. The 196-row queue is split 66/65/65 in [M02-resume-assignments.csv](M02-resume-assignments.csv), derived from the architect inventory; the W3 branch copy contained 264 rows. Three workers are active on existing W1/W2/W3 refs and are producing behavioral tests. Their launch override is gpt-6-luna/high; independent runtime receipts are unavailable. The architect's requested model and effort are not independently observable. No acceptance has been added yet; all evidence remains `NOT_RUN`.

@@ -51,6 +51,11 @@ No application code was edited. No test, analyzer, build, app, or GitHub Action 
 Resume from the final architect branch commit containing this handover (the branch must still be `audit/t01c/next/architect-m02`). First compare all four local heads with GitHub. Then read this report, [M02-remaining.csv](M02-remaining.csv), worker evidence manifests and current `BLOCKERS.md`; continue only M02-owned open requirements. Keep W1/W2/W3 in their existing ownership lanes. Do not re-review already accepted rows unless ledger references are inconsistent. Preserve `NOT_RUN`; never accept an item without an adequate behavioral witness. Do not modify application code or merge to `main`/central.
 
 
+## Resume from architect checkpoint 38c93a9 — 2026-12-26 01:13 UTC
+
+The M02 queue reconciles to 644 pairs: 448 accepted, 148 partial, 30 missing and 18 blocked. The open 196 keys were evenly reassigned in [M02-resume-assignments.csv](M02-resume-assignments.csv) (W1 66, W2 65, W3 65), based on the architect checkpoint inventory rather than older worker-branch copies. Verified worker heads: W1 `dd902765492f38dafac8285505945f5cb049d73d`, W2 `8c4d743d6b3b399356392be312260ece35b2617e`, W3 `5a64c09d5f0624c1c2ee8e10b637d0095546a315`. Each worker has a dedicated worktree on its approved branch and is assigned behavioral test production. No candidate is accepted before architect review. Tests remain `NOT_RUN`; application code is untouched. Worker dispatch overrides were explicitly set to gpt-6-luna/high, without separate runtime receipts. Architect requested model/effort cannot be independently verified.
+
+
 ## M02 continuation — 2026-12-25 17:31 UTC
 
 Decision 206 accepted `INV-020.failure_atomicity` for the late SQLite order-update failure boundary in transfer editing. Its witness checks prior durable version/items, source and destination stock, active movement count, and posted-edit sync count; the scope is limited to this transaction boundary. M02 now has 427 accepted, 150 partial, 49 missing, and 18 blocked. Repository totals are 2,222 accepted and 1,206 open. All evidence remains `NOT_RUN`.
