@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "d1d3d2585745db1187c9f999d58c31c45ce7c848",
+  "scope": "ACC-012 settled cheque reversal gap observation",
+  "bundle_summary": {
+    "keys": 0,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "ACC-012.reversal",
+      "axis": "reversal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cheque_settlement_reversal_gap_test.dart",
+        "selector": "AUD-T01C-M01-W3-ACC012-REVERSAL-GAP",
+        "line": 1
+      },
+      "verification_logic": "Create a pending issued cheque, settle it, then attempt the available bounce transition. Independently read the original cheque and linked journal records. The cheque stays under the original ID and amount in cleared status with its original notes; no compensating journal exists. This is evidence of the current missing reversal path and does not claim a safe reversal.",
+      "proposed_status": "BLOCKED_TECHNICAL",
+      "blocker": "The service exposes settle/bounce transitions from pending state only; after settlement the attempted bounce is a no-op and there is no supported reopen or compensating operation for this status-only mutation. Owner-approved recovery behavior or an implementation change is needed; app code changes are outside this worker task.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
