@@ -125,3 +125,7 @@ audit/t01c/next/m01/architect-resume,c84fd02,current-next,M01 architect,pre-batc
 audit/t01c/next/m01/w1-run-2026-12-25,90239bf4fec22ba873815c24f1d621702fded2ec,current-next,M01-W1 worker,PUR-001 and ACC-010 retry identities absent; CUS-001 retry assigned next; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,3bc1a32c27fd8cee8473ca98b05da82e5596bb9e,current-next,M01-W2 worker,ACC-021 invalid boundary accepted in batch 43; ACC-022 invalid boundary assigned next; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,b6f87899defff53d335fe17923b2bc00be9f8f46,current-next,M01-W3 worker,EXP-001 and ACC-002 retry contracts absent; SAL-020 physical tracing assigned next; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,a29ceb3,current-next,M01 architect,pre-batch-44 verified head; batch 43 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,fe951a2f70f616cdef4f07d1517dbeb46d8aa03e,current-next,M01-W1 worker,CUS-001 retry accepted in batch 44; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,483e936ec33e969c6963b11822f70eedfc15a07a,current-next,M01-W2 worker,ACC-022 invalid boundary accepted in batch 44; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,465e26ad86c56826d2874584545cfb5c7132dae3,current-next,M01-W3 worker,SAL-020 physical reads/writes accepted in batch 44; execution NOT_RUN

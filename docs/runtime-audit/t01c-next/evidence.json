@@ -51923,6 +51923,51 @@
       "line": 20,
       "end_line": 100,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "fe951a2f70f616cdef4f07d1517dbeb46d8aa03e",
+      "requirement_id": "CUS-001.retry_idempotency",
+      "witness_ref": "fe951a2f70f616cdef4f07d1517dbeb46d8aa03e",
+      "test_path": "test/runtime_audit_t01c_m01_w1_customer_duplicate_name_replay_test.dart",
+      "selector": "CUS-001.retry_idempotency duplicate-name replay is rejected without customer or log writes",
+      "reason": "The owner AppStore create/update path gives each save a customer ID, while its documented active-name uniqueness rule rejects a replay carrying the same normalized customer name under a new ID. The test verifies the specific ArgumentError and independently compares customer, sync event, pending change, audit, and create-log rows before and after replay, plus the in-memory customer cache. This adds retry side-effect proof beyond the accepted blank-name boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 19,
+      "end_line": 139,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "483e936ec33e969c6963b11822f70eedfc15a07a",
+      "requirement_id": "ACC-022.invalid_boundary",
+      "witness_ref": "483e936ec33e969c6963b11822f70eedfc15a07a",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_branch_boundary_test.dart",
+      "selector": "AUD-T01C-M01-W2-ACC022-INVALID branch identifier rejects and quoted payload stays literal",
+      "reason": "The branch owner service rejects a near-miss table identifier before SQL; full accounting_branches and branch audit snapshots remain unchanged. The allowed accounting_branches path then stores SQL-like quoted code/name as literal values with documented trim/uppercase behavior, while cost_centers remain unchanged. This directly covers both branch identifier and payload boundaries; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 22,
+      "end_line": 99,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "465e26ad86c56826d2874584545cfb5c7132dae3",
+      "requirement_id": "SAL-020.physical_reads_writes",
+      "witness_ref": "465e26ad86c56826d2874584545cfb5c7132dae3",
+      "test_path": "test/runtime_audit_t01c_m01_w3_sale_return_print_physical_test.dart",
+      "selector": "AUD-T01C-M01-W3-SAL020 physical sale-return read and print dispatch preserve persisted state",
+      "reason": "The SalesPage owner route loads a persisted sale return/credit note and dispatches exactly one print operation named with that credit-note number. Independent SQLite snapshots cover the sale and lines, persisted credit-note setting, stock movements, journal entries/lines, account transactions, cash ledger, audit, and sync rows; they remain identical across print dispatch. The PDF claim is limited to a valid PDF header, with no content semantics asserted; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 126,
+      "end_line": 221,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -92969,6 +93014,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 20,
         "end_line": 100,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CUS-001.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner AppStore create/update path gives each save a customer ID, while its documented active-name uniqueness rule rejects a replay carrying the same normalized customer name under a new ID. The test verifies the specific ArgumentError and independently compares customer, sync event, pending change, audit, and create-log rows before and after replay, plus the in-memory customer cache. This adds retry side-effect proof beyond the accepted blank-name boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "fe951a2f70f616cdef4f07d1517dbeb46d8aa03e",
+        "requirement_id": "CUS-001.retry_idempotency",
+        "witness_ref": "fe951a2f70f616cdef4f07d1517dbeb46d8aa03e",
+        "test_path": "test/runtime_audit_t01c_m01_w1_customer_duplicate_name_replay_test.dart",
+        "selector": "CUS-001.retry_idempotency duplicate-name replay is rejected without customer or log writes",
+        "reason": "The owner AppStore create/update path gives each save a customer ID, while its documented active-name uniqueness rule rejects a replay carrying the same normalized customer name under a new ID. The test verifies the specific ArgumentError and independently compares customer, sync event, pending change, audit, and create-log rows before and after replay, plus the in-memory customer cache. This adds retry side-effect proof beyond the accepted blank-name boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "end_line": 139,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-022.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The branch owner service rejects a near-miss table identifier before SQL; full accounting_branches and branch audit snapshots remain unchanged. The allowed accounting_branches path then stores SQL-like quoted code/name as literal values with documented trim/uppercase behavior, while cost_centers remain unchanged. This directly covers both branch identifier and payload boundaries; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "483e936ec33e969c6963b11822f70eedfc15a07a",
+        "requirement_id": "ACC-022.invalid_boundary",
+        "witness_ref": "483e936ec33e969c6963b11822f70eedfc15a07a",
+        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_branch_boundary_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC022-INVALID branch identifier rejects and quoted payload stays literal",
+        "reason": "The branch owner service rejects a near-miss table identifier before SQL; full accounting_branches and branch audit snapshots remain unchanged. The allowed accounting_branches path then stores SQL-like quoted code/name as literal values with documented trim/uppercase behavior, while cost_centers remain unchanged. This directly covers both branch identifier and payload boundaries; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 22,
+        "end_line": 99,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-020.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The SalesPage owner route loads a persisted sale return/credit note and dispatches exactly one print operation named with that credit-note number. Independent SQLite snapshots cover the sale and lines, persisted credit-note setting, stock movements, journal entries/lines, account transactions, cash ledger, audit, and sync rows; they remain identical across print dispatch. The PDF claim is limited to a valid PDF header, with no content semantics asserted; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "465e26ad86c56826d2874584545cfb5c7132dae3",
+        "requirement_id": "SAL-020.physical_reads_writes",
+        "witness_ref": "465e26ad86c56826d2874584545cfb5c7132dae3",
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_return_print_physical_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL020 physical sale-return read and print dispatch preserve persisted state",
+        "reason": "The SalesPage owner route loads a persisted sale return/credit note and dispatches exactly one print operation named with that credit-note number. Independent SQLite snapshots cover the sale and lines, persisted credit-note setting, stock movements, journal entries/lines, account transactions, cash ledger, audit, and sync rows; they remain identical across print dispatch. The PDF claim is limited to a valid PDF header, with no content semantics asserted; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 126,
+        "end_line": 221,
         "execution": "NOT_RUN"
       }
     }

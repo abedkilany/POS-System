@@ -696,3 +696,8 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 ## M01 continuation batch 43 — 2026-12-26 UTC
 
 قُبل `ACC-021.invalid_boundary` بعد مراجعة witness W2 `3bc1a32c27fd8cee8473ca98b05da82e5596bb9e`: اسم جدول غير مسموح يُرفض قبل SQL؛ snapshots كاملة لمراكز التكلفة والفروع والتدقيق ثابتة. مسار cost center المسموح يخزن code/name مقتبسين حرفياً بعد التطبيع المحدد، دون تغيير الفروع. الحالة: 2,479 accepted؛ 396 partial؛ 508 missing؛ 45 blocked؛ 949 open. M01: 777 accepted؛ 56 partial؛ 51 missing؛ 15 blocked؛ 122 open (W1=23، W2=35، W3=63، خارج lanes=1). التنفيذ `NOT_RUN`؛ الإنتاج مستمر.
+
+
+## M01 continuation batch 44 — 2026-12-26 UTC
+
+قُبلت ثلاثة شواهد: `CUS-001.retry_idempotency` (رفض duplicate-name replay مع ثبات العميل والمزامنة والتدقيق والسجل)، `ACC-022.invalid_boundary` (رفض table identifier غير مدعوم ثم تخزين payload مقتبس حرفياً في جدول الفروع المسموح)، و`SAL-020.physical_reads_writes` (قراءة credit note محفوظة وإرسال print واحد مع ثبات الجداول المرتبطة). الإجمالي: 2,482 accepted؛ 393 partial؛ 508 missing؛ 45 blocked؛ 946 open. M01: 780 accepted؛ 53 partial؛ 51 missing؛ 15 blocked؛ 119 open. التنفيذ `NOT_RUN`؛ استمر إنتاج الاختبارات والمراجعة.
