@@ -182,6 +182,21 @@ void main() {
       );
       expect(reopened.store.sync.pendingChangesForTarget('host'), isEmpty);
       expect(reopened.store.runtime.identity.syncMode, SyncMode.directConnected);
+      final physicalProducts = await reopened.database.customSelect(
+        "SELECT value FROM settings WHERE key = 'products_v4'",
+      ).getSingle();
+      final physicalRows =
+          jsonDecode(physicalProducts.read<String>('value')) as List<dynamic>;
+      final physicalProduct = physicalRows.singleWhere(
+        (row) => row['id'] == 'm03-w1-import-restart-product',
+      );
+      expect(physicalProduct, containsPair('code', 'M03-IMPORT-RESTART'));
+      expect(
+        physicalProduct,
+        containsPair('name', 'Imported product survives restart'),
+      );
+      expect(physicalProduct, containsPair('price', 29));
+      expect(physicalProduct, containsPair('cost', 11));
     },
   );
 }
