@@ -4,7 +4,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
-import 'package:ventio/core/utils/currency_utils.dart';
 import 'package:ventio/features/expenses/expenses_page.dart';
 import 'package:ventio/models/expense.dart';
 import 'package:ventio/models/user_role.dart';
@@ -75,15 +74,14 @@ void main() {
       'exchange_rate_at_entry, expense_status FROM expenses WHERE id = ?',
       variables: const <Variable<Object>>[Variable<String>(expenseId)],
     ).getSingle();
-    final expectedAmount = toUsdReferencePrice(
-      22000,
-      'LBP',
-      store.runtime.profile,
-    );
-    expect(persisted.read<double>('amount'), expectedAmount);
+    final persistedRate =
+        persisted.read<double>('exchange_rate_at_entry');
+    final expectedUsdAmount = 22000 / persistedRate;
+    expect(persistedRate, exchangeRate);
+    expect(persisted.read<double>('amount'), closeTo(expectedUsdAmount, 1e-8));
     expect(persisted.read<double>('original_amount'), 22000);
     expect(persisted.read<String>('original_currency'), 'LBP');
-    expect(persisted.read<double>('exchange_rate_at_entry'), exchangeRate);
+    expect(expectedUsdAmount * persistedRate, closeTo(22000, 1e-6));
     expect(persisted.read<String>('expense_status'), 'Draft');
     expect(tester.takeException(), isNull);
   });

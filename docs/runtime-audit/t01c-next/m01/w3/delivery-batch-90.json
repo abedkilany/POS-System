@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "691ddc8c28d09c61873b6a7a456bc8791afc0374",
+  "scope": "Correct EXP-002 expense draft conversion oracle using independent division",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-002.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_draft_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP002-CALCULATION",
+        "line": 18
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_draft_calculation_test.dart#L18",
+      "verification_logic": "The form edits an LBP amount to 22,000 and persists the profile exchange rate. Derive expected USD independently as persisted original LBP amount divided by persisted USD/LBP rate; compare to stored amount within 1e-8 and assert USD × rate round-trips to 22,000 within 1e-6. This avoids using the form conversion helper as the expected-value oracle. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}

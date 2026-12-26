@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Replace circular EXP-002 calculation oracle in batch 89",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "EXP-002.calculation",
+      "source_batch": "delivery-batch-89.json",
+      "action": "REPLACE_EXPECTED_VALUE_ORACLE",
+      "reason": "Derive expected USD amount independently as the persisted LBP amount divided by the persisted exchange rate; assert the USD/LBP round-trip within stated precision."
+    }
+  ],
+  "remaining_candidate_keys": ["EXP-002.calculation"]
+}
