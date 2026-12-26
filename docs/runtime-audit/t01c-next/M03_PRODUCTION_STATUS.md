@@ -534,3 +534,6 @@ Accepted `AUX-070.failure_atomicity` for the local product postimage after a Dir
 
 
 W2’s `AUX-075.cross_module` review found no matching receiver/persistence implementation and a retired default client; a mock would not prove remote state. No status change was made. W2 reports its remaining current lane has no distinct supported route under these constraints.
+
+
+`AUX-057.concurrency` was transferred from W3 to W2 for a distinct periodic connection-indicator refresh overlap review. It remains MISSING pending evidence.

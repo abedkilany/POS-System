@@ -457,3 +457,6 @@ W1 additionally owns `AUX-070.restart`, transferred from W2 to cover the actual 
 
 
 W2 documented `AUX-075.cross_module` as blocked by the absent receiver/persistence route and retired default client; a mock cannot establish remote state. W2 reports no further distinct supported route in its current lane. The key remains open and no status changed.
+
+
+W2 now owns `AUX-057.concurrency`, transferred from W3 to inspect periodic connection-indicator refresh overlap. It remains MISSING pending a distinct witness.

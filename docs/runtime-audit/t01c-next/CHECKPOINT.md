@@ -455,3 +455,5 @@ Accepted `AUX-070.failure_atomicity`: after an injected 503 at Direct realtime-t
 W1 also owns `AUX-070.restart`, transferred from W2 for the actual backup-import success/Host relay followed by file-backed local reopen and queue-state check. It remains MISSING pending review.
 
 W2 additionally documented the `AUX-075.cross_module` receiver limitation and identified no other distinct supported W2 MISSING route in its current scope. Its local registry path remains covered by W1; no status changed.
+
+`AUX-057.concurrency` moved from W3 to W2 for an independent periodic Settings/shell connection-indicator overlap review. It remains MISSING pending a distinct timer/refresh witness.
