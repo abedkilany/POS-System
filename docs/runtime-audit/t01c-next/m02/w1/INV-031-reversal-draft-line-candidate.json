@@ -1,0 +1,14 @@
+{
+  "worker": "M02-W1",
+  "requirement": "INV-031.reversal",
+  "candidate_status": "ACCEPTANCE_READY_PENDING_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-INV-031-R-01 removing transfer draft line leaves no order or stock change",
+  "test_path": "test/runtime_audit_t01c_m02_w1_transfer_draft_remove_test.dart",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:144-148,601-624",
+    "test/runtime_audit_t01c_m02_w1_transfer_draft_remove_test.dart"
+  ],
+  "candidate_behavior": "The test adds a stocked product to the warehouse-transfer UI draft, removes its draft line through the delete action, and confirms no persisted transfer order exists and source warehouse stock remains 7.",
+  "scope_limit": "Covers the draft line removal action through the owning UI and verifies no posted transfer or stock mutation. It does not claim cancellation/reversal of a submitted transfer order or multi-line draft behavior. The test is authored but unexecuted; architect review determines central disposition."
+}
