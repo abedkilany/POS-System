@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-015.cross_module",
+      "manager": "M01",
+      "manager_head": "d979a1a65b0f88deedc58152906c590c9844cdad",
+      "witness_revision": "d979a1a65b0f88deedc58152906c590c9844cdad",
+      "test_path": "test/runtime_audit_t01c_m01_w3_sale_cart_catalog_cross_module_test.dart",
+      "line": 15,
+      "end_line": 77,
+      "selector": "AUD-T01C-M01-W3-SAL015-CROSS-MODULE",
+      "reason": "The witness creates and independently reads a persisted Catalog product and wholesale price, then selects the wholesale tier in Sales and asserts the resulting cart line carries the Catalog product code, effective 9.00 price, and quantity. This supports the Catalog-to-Sales product/price handoff; execution remains NOT_RUN."
+    }
+  ]
+}
