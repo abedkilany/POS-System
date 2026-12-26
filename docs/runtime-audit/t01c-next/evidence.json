@@ -49808,6 +49808,66 @@
       "line": 15,
       "end_line": 109,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+      "requirement_id": "AUX-033.physical_reads_writes",
+      "witness_ref": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+      "selector": "M03 updater cancellation aborts a local installer download",
+      "reason": "The active Settings update cancellation waits until progress bytes are written, cancels the transfer, then independently reads the unique temporary installer and confirms the exact sixteen bytes remain on disk while no installer path is registered. This directly observes the cancellation write residue; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 114,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+      "requirement_id": "AUX-033.restart",
+      "witness_ref": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+      "selector": "M03 updater cancellation aborts a local installer download",
+      "reason": "After canceling the active Settings download, the test clears static updater state and asks a fresh AppUpdateService to recover the installer path. It returns null although the exact partial temp file remains on disk, proving canceled state is not restored as a valid installer after service reopen; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 95,
+      "end_line": 111,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "25bdabbbe876d1f3ed9c1a5051883ace51e79680",
+      "requirement_id": "AUX-054.invalid_boundary",
+      "witness_ref": "25bdabbbe876d1f3ed9c1a5051883ace51e79680",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_consent_stale_revision_test.dart",
+      "selector": "stale assistant data-sharing consent revision is not accepted",
+      "reason": "The consent service is seeded with a stale Gemini v2 consent revision for the active store/user scope and reports no current consent. Granting consent writes the current v3 revision, which the service then recognizes. This proves stale-consent rejection and current revision storage; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 69,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9",
+      "requirement_id": "AUX-033.permissions",
+      "witness_ref": "c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+      "selector": "M03 updater cancellation aborts a local installer download",
+      "reason": "The actual Settings update download/cancel flow runs for a settings.view-only actor with settings.manage absent. The actor starts the local installer transfer and the Cancel action remains available and aborts it; this proves the observed permission/access behavior on the update card. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 114,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86518,6 +86578,82 @@
         "end_line": 109,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-033.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The active Settings update cancellation waits until progress bytes are written, cancels the transfer, then independently reads the unique temporary installer and confirms the exact sixteen bytes remain on disk while no installer path is registered. This directly observes the cancellation write residue; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+        "requirement_id": "AUX-033.physical_reads_writes",
+        "witness_ref": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+        "selector": "M03 updater cancellation aborts a local installer download",
+        "reason": "The active Settings update cancellation waits until progress bytes are written, cancels the transfer, then independently reads the unique temporary installer and confirms the exact sixteen bytes remain on disk while no installer path is registered. This directly observes the cancellation write residue; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 114,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-033.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After canceling the active Settings download, the test clears static updater state and asks a fresh AppUpdateService to recover the installer path. It returns null although the exact partial temp file remains on disk, proving canceled state is not restored as a valid installer after service reopen; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+        "requirement_id": "AUX-033.restart",
+        "witness_ref": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+        "selector": "M03 updater cancellation aborts a local installer download",
+        "reason": "After canceling the active Settings download, the test clears static updater state and asks a fresh AppUpdateService to recover the installer path. It returns null although the exact partial temp file remains on disk, proving canceled state is not restored as a valid installer after service reopen; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 95,
+        "end_line": 111,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-054.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The consent service is seeded with a stale Gemini v2 consent revision for the active store/user scope and reports no current consent. Granting consent writes the current v3 revision, which the service then recognizes. This proves stale-consent rejection and current revision storage; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "25bdabbbe876d1f3ed9c1a5051883ace51e79680",
+        "requirement_id": "AUX-054.invalid_boundary",
+        "witness_ref": "25bdabbbe876d1f3ed9c1a5051883ace51e79680",
+        "test_path": "test/runtime_audit_t01c_m03_w1_assistant_consent_stale_revision_test.dart",
+        "selector": "stale assistant data-sharing consent revision is not accepted",
+        "reason": "The consent service is seeded with a stale Gemini v2 consent revision for the active store/user scope and reports no current consent. Granting consent writes the current v3 revision, which the service then recognizes. This proves stale-consent rejection and current revision storage; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 69,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-033.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Settings update download/cancel flow runs for a settings.view-only actor with settings.manage absent. The actor starts the local installer transfer and the Cancel action remains available and aborts it; this proves the observed permission/access behavior on the update card. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9",
+        "requirement_id": "AUX-033.permissions",
+        "witness_ref": "c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+        "selector": "M03 updater cancellation aborts a local installer download",
+        "reason": "The actual Settings update download/cancel flow runs for a settings.view-only actor with settings.manage absent. The actor starts the local installer transfer and the Cancel action remains available and aborts it; this proves the observed permission/access behavior on the update card. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 114,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -90126,6 +90262,24 @@
       }
     },
     {
+      "requirement_id": "AUX-058.concurrency",
+      "status": "PARTIAL",
+      "reason_code": "SQLITE_OVERLAPPING_SHUTDOWN_PRESERVES_COMMITTED_ROW_NO_APP_GUARD",
+      "reason": "Two overlapping SqliteMigrationManager.shutdown calls both complete without error, reset the manager state, and preserve an independently queried committed row across a file-backed database reopen. This covers the storage close helper but not the Windows close-request entrypoint or active app exit guard; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3a2f9ed994234d3a57dcc7609371db95c5bbd91f",
+        "requirement_id": "AUX-058.concurrency",
+        "witness_ref": "3a2f9ed994234d3a57dcc7609371db95c5bbd91f",
+        "test_path": "test/runtime_audit_t01c_m03_w3_shutdown_concurrency_test.dart",
+        "line": 12,
+        "selector": "M03 overlapping graceful database shutdowns preserve committed data",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "745f2fc6b95991a353f58edfe687036a861363b52284af7f27409ae41b424985"
+      }
+    },
+    {
       "requirement_id": "AUX-065.failure_atomicity",
       "status": "PARTIAL",
       "reason_code": "OBSERVED_COMPACTION_EVENT_QUEUE_SPLIT",
@@ -90579,6 +90733,24 @@
       }
     },
     {
+      "requirement_id": "SYS-018.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "HOST_TRANSFER_REPLAY_CREATES_TWO_UI_COMMANDS",
+      "reason": "The actual Settings Sync UI request is tapped twice; each replay creates a distinct persisted host_transfer/request change and matching pending queue row with the same reason payload. This strengthens the local duplicate-effect observation, while peer receipt/ACK and remote transfer state remain unobserved; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "a8746e31d2fa28d425edfec5c1519a7fe917bcef",
+        "requirement_id": "SYS-018.retry_idempotency",
+        "witness_ref": "a8746e31d2fa28d425edfec5c1519a7fe917bcef",
+        "test_path": "test/runtime_audit_t01c_m03_w3_host_transfer_settings_replay_test.dart",
+        "line": 11,
+        "selector": "M03 replaying the Settings Host-transfer request creates two local commands",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "cc1144c13d7429c98ff37f50fc3624de7269dac18a37bbaaa99445bd904ff43c"
+      }
+    },
+    {
       "requirement_id": "SYS-019.retry_idempotency",
       "status": "PARTIAL",
       "reason_code": "HOST_TRANSFER_REPLAY_APPENDS_DUPLICATE_EVENT_PAIR",
@@ -90648,6 +90820,24 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "2d0bbc010f87093d0f85fe6e15bacbfaa1e674eae1b9e179ec6f0642cd12a607"
+      }
+    },
+    {
+      "requirement_id": "SYS-022.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "PAIRING_CODE_REPLAY_CREATES_NEW_CODE_WITHOUT_STABLE_INTENT_KEY",
+      "reason": "Repeating the successful Direct pairing-code creation action causes two backend claim requests and returns two distinct locally generated one-time codes, with no stable replay key. The witness establishes duplicate creation at the service boundary, but the backend active-code cardinality and whether each tap is a new intended code remain unknown; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "131ed938db594377be69ef051c8c54e62b3a8ae0",
+        "requirement_id": "SYS-022.retry_idempotency",
+        "witness_ref": "131ed938db594377be69ef051c8c54e62b3a8ae0",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_code_success_replay_test.dart",
+        "line": 12,
+        "selector": "M03 repeated Direct code creation issues two fresh claims and codes",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "3e65f1b1d200c7440ef0f0d5efaf8276ed9f52e5c64f840be2414732c5c0950f"
       }
     },
     {

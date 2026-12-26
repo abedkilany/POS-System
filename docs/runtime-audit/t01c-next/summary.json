@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 713,
-    "ACCEPTED_NOT_RUN": 2305,
+    "PARTIAL": 714,
+    "ACCEPTED_NOT_RUN": 2309,
     "BLOCKED": 43,
-    "MISSING": 367
+    "MISSING": 362
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 67.2404,
-  "newly_accepted": 993,
+  "accepted_percent_after": 67.3571,
+  "newly_accepted": 997,
   "reopened_or_unanchored": 11,
-  "net_change": 982,
-  "open_mandatory": 1123,
+  "net_change": 986,
+  "open_mandatory": 1119,
   "open_historical_planning": 383,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -38,12 +38,12 @@
   "manager_or_architect_newly_accepted": {
     "M01": 343,
     "M02": 196,
-    "M03": 334
+    "M03": 338
   },
   "remaining_by_responsibility": {
     "M01": 525,
     "M02": 363,
-    "M03": 198
+    "M03": 194
   },
   "accepted_distinct_witnesses_now": 966,
   "accepted_distinct_witnesses_before": 625,
@@ -647,5 +647,65 @@
   "continuation_32_newly_accepted": 2,
   "continuation_33_newly_accepted": 1,
   "continuation_34_newly_accepted": 1,
-  "continuation_35_newly_accepted": 1
+  "continuation_35_newly_accepted": 1,
+  "final_session_handoff": {
+    "scope": "M03",
+    "scope_total": 763,
+    "accepted_not_run": 569,
+    "open": 194,
+    "remaining_by_status": {
+      "PARTIAL": 73,
+      "MISSING": 115,
+      "BLOCKED": 6
+    },
+    "resume_baseline_commit": "fba0a05867e7a4062c21dd49ef8722f91e2296eb",
+    "resume_baseline_m03": {
+      "ACCEPTED_NOT_RUN": 401,
+      "PARTIAL": 18,
+      "MISSING": 337,
+      "BLOCKED": 7
+    },
+    "net_accepted_since_resume": 168,
+    "all_execution": "NOT_RUN",
+    "tests_analyzer_build_app_actions_run": false,
+    "app_code_changed": false,
+    "merge_to_central": false,
+    "architect_and_worker_model_reasoning_requested": "gpt-6-luna/high",
+    "runtime_model_reasoning_introspection": "unavailable; assignment/report only",
+    "workers_stopped": true,
+    "unpublished_changes_at_closeout": false,
+    "lane_final_counts": {
+      "M03-W1": {
+        "total": 180,
+        "ACCEPTED_NOT_RUN": 120,
+        "PARTIAL": 19,
+        "MISSING": 40,
+        "BLOCKED": 1,
+        "open": 60,
+        "net_accepted_since_resume": 50,
+        "head": "d55fe772c8a499e35e9c716b478a4cd918ccd1f6"
+      },
+      "M03-W2": {
+        "total": 184,
+        "ACCEPTED_NOT_RUN": 121,
+        "PARTIAL": 24,
+        "MISSING": 38,
+        "BLOCKED": 1,
+        "open": 63,
+        "net_accepted_since_resume": 76,
+        "head": "c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9"
+      },
+      "M03-W3": {
+        "total": 168,
+        "ACCEPTED_NOT_RUN": 97,
+        "PARTIAL": 30,
+        "MISSING": 37,
+        "BLOCKED": 4,
+        "open": 71,
+        "net_accepted_since_resume": 42,
+        "head": "a8746e31d2fa28d425edfec5c1519a7fe917bcef"
+      }
+    },
+    "architect_pre_handoff_head": "434beff5fa34114a781317a4936ceabfc4d4441e"
+  }
 }

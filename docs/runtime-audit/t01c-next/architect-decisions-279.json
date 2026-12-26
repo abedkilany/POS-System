@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-033.permissions",
+      "manager": "M03",
+      "manager_head": "c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9",
+      "witness_revision": "c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+      "line": 17,
+      "end_line": 114,
+      "selector": "M03 updater cancellation aborts a local installer download",
+      "reason": "The actual Settings update download/cancel flow runs for a settings.view-only actor with settings.manage absent. The actor starts the local installer transfer and the Cancel action remains available and aborts it; this proves the observed permission/access behavior on the update card. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-054.invalid_boundary",
+      "manager": "M03",
+      "manager_head": "25bdabbbe876d1f3ed9c1a5051883ace51e79680",
+      "witness_revision": "25bdabbbe876d1f3ed9c1a5051883ace51e79680",
+      "test_path": "test/runtime_audit_t01c_m03_w1_assistant_consent_stale_revision_test.dart",
+      "line": 15,
+      "end_line": 69,
+      "selector": "stale assistant data-sharing consent revision is not accepted",
+      "reason": "The consent service is seeded with a stale Gemini v2 consent revision for the active store/user scope and reports no current consent. Granting consent writes the current v3 revision, which the service then recognizes. This proves stale-consent rejection and current revision storage; execution remains NOT_RUN."
+    }
+  ]
+}

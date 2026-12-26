@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-058.concurrency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "3a2f9ed994234d3a57dcc7609371db95c5bbd91f",
+      "witness_revision": "3a2f9ed994234d3a57dcc7609371db95c5bbd91f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_shutdown_concurrency_test.dart",
+      "line": 12,
+      "selector": "M03 overlapping graceful database shutdowns preserve committed data",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "SQLITE_OVERLAPPING_SHUTDOWN_PRESERVES_COMMITTED_ROW_NO_APP_GUARD",
+      "reason": "Two overlapping SqliteMigrationManager.shutdown calls both complete without error, reset the manager state, and preserve an independently queried committed row across a file-backed database reopen. This covers the storage close helper but not the Windows close-request entrypoint or active app exit guard; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "745f2fc6b95991a353f58edfe687036a861363b52284af7f27409ae41b424985"
+    }
+  ]
+}

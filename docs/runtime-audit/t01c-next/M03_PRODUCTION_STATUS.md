@@ -329,3 +329,22 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Ledger: 2,305 accepted, 713 partial, 367 missing, 43 blocked (1,123 open) globally. M03: 565 accepted and 198 open (120 MISSING, 72 PARTIAL, 6 BLOCKED). All remain `NOT_RUN`.
 - Latest remote heads: W1 `3e432b211f0ff2b0a666b823c8b64a0c4bbc9f80`, W2 `59025674efac4b50d22a27ecd94553b6b374ec20`, W3 `e6aa8c91462cdb907ef4d88f42bae96dc26e54e9`. W1's latest malformed-profile case is supplemental to already accepted AUX-055 invalid-boundary evidence; W2 continues a local update-cancel readback; W3 has moved to a diagnostics delete failure-preservation boundary.
 - No tests, analyzer, build, app, or Actions were run. Model assignments remain gpt-6-luna/high by request; runtime introspection remains unavailable.
+
+
+## Final session handoff — 2026-12-25 (M03 owner closeout)
+
+المسؤولية لا تزال مفتوحة ضمن T01c. عند نقطة الإقفال بلغ نطاق M03 **763** زوجاً إلزامياً: **569 ACCEPTED_NOT_RUN** و**194 مفتوحاً** (115 MISSING، 73 PARTIAL، 6 BLOCKED). مقارنة بفرع الاستئناف المعتمد `fba0a05867e7a4062c21dd49ef8722f91e2296eb` (401 مقبول، 362 مفتوحاً: 337 MISSING، 18 PARTIAL، 7 BLOCKED)، صافي الإنجاز **168 قبولاً إضافياً**؛ تحولت 222 حالة مفتوحة إلى قبول، مع إعادة فتح/تغيير تصنيف بعض الحالات. لذلك يعتمد فرق الحالات القابل لإعادة الإنتاج على CSV عند commit الأساس، لا على الرقم السردي الأولي 56/408. إجمالي المشروع: 3,428؛ 2,309 مقبول، 714 جزئي، 362 مفقود، 43 محجوب، 1,119 مفتوح. كل 3,428 execution values هي `NOT_RUN`.
+
+| المسار | الإجمالي | مقبول | PARTIAL | MISSING | BLOCKED | مفتوح | صافي القبول منذ fba | آخر commit منشور |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| M03-W1 | 180 | 120 | 19 | 40 | 1 | 60 | +50 | `d55fe772c8a499e35e9c716b478a4cd918ccd1f6` |
+| M03-W2 | 184 | 121 | 24 | 38 | 1 | 63 | +76 | `c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9` |
+| M03-W3 | 168 | 97 | 30 | 37 | 4 | 71 | +42 | `a8746e31d2fa28d425edfec5c1519a7fe917bcef` |
+
+الـ 763 موزعة على هذه المسارات الثلاثة المعينة و231 صفاً مركزياً غير موزع على lane في `requirements.csv`. لا تخصم الصفوف غير الموزعة أو تكرر مفاتيح المتطلبات عند متابعة العمل؛ المفتاح الفريد هو `(requirement_id, axis)`. فرق الفروع الثلاثة منذ أساس الاستئناف يحوي 194 مسار اختبار؛ لا يحتوي أي منها على `lib/` أو تعديل تطبيق. آخر الحالات غير المحتسبة: مرشح W1 لـ`AUX-076.cross_module` إضافي لشاهد مقبول سابقاً، ومرشح W3 لـ`SYS-018.retry_idempotency` يدعم PARTIAL فقط؛ لم يُحتسب أي منهما قبولاً جديداً.
+
+حالة النماذج: الإعداد المطلوب لكل من المعماري وW1/W2/W3 هو `gpt-6-luna` / `high`. العمال أبلغوا/كُلّفوا بهذا الإعداد، لكن لا تتاح أداة introspection موثوقة للتحقق من runtime الفعلي لأي عامل أو للمعماري؛ سجّل ذلك كـ **assigned/reported, runtime unverified**، لا كتحقق مؤكد. أوقف العمال الثلاثة بعد إنهاء ما كان لديهم فقط؛ لم يبدأوا دفعات جديدة.
+
+رؤوس الفروع المحلية والبعيدة متطابقة عند التحقق: المعماري `434beff5fa34114a781317a4936ceabfc4d4441e`؛ W1 `d55fe772c8a499e35e9c716b478a4cd918ccd1f6`؛ W2 `c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9`؛ W3 `a8746e31d2fa28d425edfec5c1519a7fe917bcef`. worktrees العمال نظيفة. نقطة الاستئناف الدقيقة بعد نشر هذا التسليم هي رأس فرع `audit/t01c/next/m03/architect-resume` المسجل في branch inventory، ثم استئناف مراجعة المتطلبات المفتوحة ضمن M03 فقط؛ لا تعِد فتح مفاتيح مقبولة إلا عند ظهور شاهد جديد يغير الحكم.
+
+لم تُشغّل Tests أو Analyzer أو Build أو التطبيق أو Actions. تم فقط التحقق البنيوي للدفتر وفحوص Git. لا دمج إلى main أو الفرع المركزي، ولا إغلاق لمرحلة T01c.

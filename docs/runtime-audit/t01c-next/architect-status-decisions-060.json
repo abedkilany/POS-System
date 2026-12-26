@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-022.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "131ed938db594377be69ef051c8c54e62b3a8ae0",
+      "witness_revision": "131ed938db594377be69ef051c8c54e62b3a8ae0",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_code_success_replay_test.dart",
+      "line": 12,
+      "selector": "M03 repeated Direct code creation issues two fresh claims and codes",
+      "from": "PARTIAL",
+      "to": "PARTIAL",
+      "reason_code": "PAIRING_CODE_REPLAY_CREATES_NEW_CODE_WITHOUT_STABLE_INTENT_KEY",
+      "reason": "Repeating the successful Direct pairing-code creation action causes two backend claim requests and returns two distinct locally generated one-time codes, with no stable replay key. The witness establishes duplicate creation at the service boundary, but the backend active-code cardinality and whether each tap is a new intended code remain unknown; keep PARTIAL/open. Execution remains NOT_RUN.",
+      "source_sha256": "3e65f1b1d200c7440ef0f0d5efaf8276ed9f52e5c64f840be2414732c5c0950f"
+    }
+  ]
+}

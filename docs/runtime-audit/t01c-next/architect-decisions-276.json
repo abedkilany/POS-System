@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-033.physical_reads_writes",
+      "manager": "M03",
+      "manager_head": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+      "witness_revision": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+      "line": 15,
+      "end_line": 114,
+      "selector": "M03 updater cancellation aborts a local installer download",
+      "reason": "The active Settings update cancellation waits until progress bytes are written, cancels the transfer, then independently reads the unique temporary installer and confirms the exact sixteen bytes remain on disk while no installer path is registered. This directly observes the cancellation write residue; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-033.restart",
+      "manager": "M03",
+      "manager_head": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+      "witness_revision": "92a6a3b6acb2b37b6c2cf940f9394ebe565a6d62",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_cancel_test.dart",
+      "line": 95,
+      "end_line": 111,
+      "selector": "M03 updater cancellation aborts a local installer download",
+      "reason": "After canceling the active Settings download, the test clears static updater state and asks a fresh AppUpdateService to recover the installer path. It returns null although the exact partial temp file remains on disk, proving canceled state is not restored as a valid installer after service reopen; execution remains NOT_RUN."
+    }
+  ]
+}
