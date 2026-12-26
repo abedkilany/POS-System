@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "ae6b530ea253a71d721b70d18e99d16d6751592b",
+  "source_ledger_head": "5baafcffa66f707fb4478a10704406c850ff239d",
+  "scope": "EXP-010.normal ExpensePage statement print dispatch",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-010.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_statement_dispatch_test.dart",
+        "selector": "EXP-010.normal ExpensePage statement action dispatches to the print platform",
+        "line": 58
+      },
+      "verification_logic": "Seeds a posted expense, opens ExpensesPage, selects the statement action, accepts the default month-to-date interval and all-account filter, and observes one successful `PrintingPlatform.layoutPdf` dispatch named `expense-statement`. The observer records dispatch only; the test makes no PDF content or calculation claim.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Authored through the owning ExpensePage route with a platform dispatch observer; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
