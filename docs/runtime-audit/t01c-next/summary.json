@@ -12,8 +12,8 @@
   },
   "after": {
     "ACCEPTED_NOT_RUN": 2243,
-    "PARTIAL": 545,
-    "MISSING": 595,
+    "PARTIAL": 554,
+    "MISSING": 586,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
@@ -606,7 +606,7 @@
     "W12-BACKFILL-COMPENSATION": 1
   },
   "continuation_02_newly_accepted": 20,
-  "active_workers_now": 3,
+  "active_workers_now": 0,
   "continuation_03_newly_accepted": 29,
   "continuation_04_newly_accepted": 24,
   "continuation_05_newly_accepted": 7,
@@ -617,13 +617,44 @@
   "continuation_10_newly_accepted": 21,
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
-  "workers_active_at_final_checkpoint": 3,
-  "final_checkpoint": "continuation checkpoint pending publication",
-  "round_status": "T01c continuation in progress; no runtime execution authorized.",
+  "workers_active_at_final_checkpoint": 0,
+  "final_checkpoint": "M02 final handover; T01c remains open",
+  "round_status": "M02 session handed over; T01c continuation remains open; no runtime execution authorized.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
   "round_start_accepted": 1906,
   "round_current_net_accepted": 11,
-  "round_elapsed_minutes": 33
+  "round_elapsed_minutes": 33,
+  "m02_final_handover": {
+    "scope_total": 644,
+    "accepted_not_run": 448,
+    "open_total": 196,
+    "open_by_status": {
+      "PARTIAL": 148,
+      "MISSING": 30,
+      "BLOCKED": 18
+    },
+    "accepted_since_assignment_baseline": 350,
+    "assignment_baseline_accepted": 98,
+    "since_decision_226": {
+      "new_acceptances": 0,
+      "missing_to_partial": 10
+    },
+    "execution": "NOT_RUN",
+    "phase_status": "T01c remains open",
+    "workers_stopped": true,
+    "requested_worker_model": "gpt-6-luna",
+    "requested_worker_reasoning": "high",
+    "worker_runtime_receipts": "not independently available",
+    "architect_model_reasoning": "not independently verifiable",
+    "local_heads": {
+      "architect": "20d072c1d2158c35615622a66e36349c26329557",
+      "W1": "dd902765492f38dafac8285505945f5cb049d73d",
+      "W2": "8c4d743d6b3b399356392be312260ece35b2617e",
+      "W3": "5a64c09d5f0624c1c2ee8e10b637d0095546a315"
+    },
+    "actions_run": false,
+    "application_code_changed": false
+  }
 }

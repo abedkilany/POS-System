@@ -720,3 +720,21 @@ Checkpoint: M02 remains 446 accepted / 197 open (132 PARTIAL, 47 MISSING, 18 BLO
 
 
 Checkpoint: 446 accepted / 197 open (132 PARTIAL, 47 MISSING, 18 BLOCKED), all NOT_RUN. W2 added specific PDF inventory gaps for semantic content, retry identity, and overlapping print calls; W3 independently reviewed retry/concurrency and confirms no app receipt or adapter exposes platform results. W1 reviewed PRD-021 cross-module and SET-012 physical/concurrency gaps. Several supplemental PRD-020/PRD-019 assertions were observed against already accepted rows and did not change counts. Worker commits captured: W1 20cd3e5c03ee9c26ab29398beb6472000d3a46bc, W2 c0c3336c0195bc3b52086d5010e6d61c311a1cb5, W3 73446cbbc704e79dd61d8ffc922827876ab489f5. No app code changes; only structural ledger/diff checks, no tests/analyzer/build/app/Actions. Requested gpt-6-luna/high config remains independently unverifiable for workers and architect.
+## M02 Final session handover — 2026-12-25
+
+This is a session handover only; T01c remains open. Final ledger scope is 644 M02-tracked mandatory pairs: 448 `ACCEPTED_NOT_RUN` and 196 open (148 `PARTIAL`, 30 `MISSING`, 18 `BLOCKED`). The M02 open inventory is `M02-remaining.csv`; the repository-wide structural reconciliation is 3,428 mandatory pairs, 2,243 accepted, 554 partial, 586 missing, and 45 blocked. All evidence remains `NOT_RUN`.
+
+Since the M02 assignment baseline of 98 accepted pairs, the ledger now records 448 accepted (+350 net). In the resumed continuation after Decision 226, one additional acceptance was recorded (Decision 226 itself); subsequent candidate work produced no further acceptances and moved ten missing rows to partial after review. Do not count those status changes as accepted work.
+
+Final captured branch heads and publication status:
+
+| Lane | Ref | Final local commit | Status |
+| --- | --- | --- | --- |
+| Architect | `audit/t01c/next/architect-m02` | `20d072c1d2158c35615622a66e36349c26329557` | pending final documentation commit/push |
+| W1 | `audit/t01c/next/m02/w1` | `dd902765492f38dafac8285505945f5cb049d73d` | worker stopped; publish/verify in closeout |
+| W2 | `audit/t01c/closeout/m02/w2` | `8c4d743d6b3b399356392be312260ece35b2617e` | published closeout ref; worker stopped |
+| W3 | `audit/t01c/closeout/m02/w3` | `5a64c09d5f0624c1c2ee8e10b637d0095546a315` | published closeout ref; worker stopped |
+
+The three worker sessions are stopped/unavailable at handover; no new batch was launched. Worker launch overrides were explicitly set to `gpt-6-luna` / `high`, but no independent runtime receipt is available. The architect runtime model and reasoning level cannot be independently verified. No alternate model was intentionally selected. No application code changed and no Tests, Analyzer, Build, app, or Actions were run. Structural ledger verification and Git diff checks only.
+
+Resume from the architect branch's final published commit. First verify all four final refs against their published heads and read the last M02 section in this file, `CHECKPOINT.md`, `BLOCKERS.md`, and the M02 inventory. Continue only after reassigning the 196 open M02 rows; keep M01/M03 ownership untouched. Candidate-only material and all PARTIAL/MISSING/BLOCKED rows remain unaccepted unless a fresh independent behavioral review supplies the missing witness. T01c is not closed.

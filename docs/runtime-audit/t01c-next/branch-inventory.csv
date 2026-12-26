@@ -330,3 +330,7 @@ audit/t01c/next/architect-m02,c3ca8537,current-next,M02 architect continuation,l
 audit/t01c/next/m02/w1,20cd3e5c03ee9c26ab29398beb6472000d3a46bc,current-next,M02-W1 continuation worker,PRD-021 handoff review
 audit/t01c/next/m02-w2,c0c3336c0195bc3b52086d5010e6d61c311a1cb5,current-next,M02-W2 continuation worker,INV-025 overlap seam blocker
 audit/t01c/next/m02-w3,73446cbbc704e79dd61d8ffc922827876ab489f5,current-next,M02-W3 continuation worker,INV-025 concurrency review
+audit/t01c/next/architect-m02,20d072c1d2158c35615622a66e36349c26329557,closeout-2026-12-25,M02 architect,architect head before handover documentation commit; exact final head is in final closeout commit
+audit/t01c/next/m02/w1,dd902765492f38dafac8285505945f5cb049d73d,closeout-2026-12-25,M02-W1,worker stopped; verify/publish established ref
+audit/t01c/closeout/m02/w2,8c4d743d6b3b399356392be312260ece35b2617e,closeout-2026-12-25,M02-W2,preserved worker tip; existing remote history diverges
+audit/t01c/closeout/m02/w3,5a64c09d5f0624c1c2ee8e10b637d0095546a315,closeout-2026-12-25,M02-W3,preserved worker tip; existing remote history diverges

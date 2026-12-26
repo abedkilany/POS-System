@@ -187,3 +187,14 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `BAR-003.failure_atomicity` remains MISSING: the candidate injects a second product write failure and observes a cached/durable split, but no batch transaction or approved compensation is present. Evidence remains NOT_RUN and does not establish successful atomicity.
+## M02 final open inventory — 2026-12-25
+
+The final M02 tracker contains 196 open pairs: 148 PARTIAL, 30 MISSING, and 18 BLOCKED. `M02-remaining.csv` is the row-level source of truth; each item retains its technical source references and reason. The unaccepted continuation findings include:
+
+- Transport and cross-module outcomes: `SEC-014.cross_module` lacks a deterministic receiver/response fixture and observable durable ACK/state; `SEC-014.sync` lacks exact decoded response and applied state evidence.
+- Concurrency: `PRD-024.concurrency` does not establish overlapping submissions with a shared preimage and receiver result; `SEC-012.concurrency` proves only mocked POST overlap, not credential/server/cache outcomes.
+- Replay: repeated profile writes in `SET-012/014/015.retry_idempotency` show repeated durable update effects and no replay identity or approved contract.
+- Failure recovery: reviewed role, settings, registration and profile writes show bounded failure splits in several `SEC-*` and `SET-*` rows but do not prove rollback, compensation, or an approved recovery outcome.
+- MISSING/BLOCKED rows that require application seams or policy decisions are preserved as such in the CSV; no app code was changed to manufacture a seam. Continue by the specific technical references in each row.
+
+All items remain `NOT_RUN`. This list records unresolved technical boundaries; it is not a substitute for the row-level evidence and does not close T01c.
