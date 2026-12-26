@@ -1,0 +1,12 @@
+{
+  "worker": "M02-W1",
+  "requirement": "AUX-063.normal",
+  "status": "PARTIAL_RETAIN_NOT_RUN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/data/app_store_startup_migrations.dart:73-105",
+    "lib/core/services/unified_batch_phase4_closure_service.dart:46-145",
+    "test/unified_batch_phase4_test.dart:64-115"
+  ],
+  "blocker": "The existing successful-path test exercises UnifiedBatchPhase4ClosureService directly and reads the durable cutover, batch, and costing rows. The production AppStore startup call is guarded by !LocalDatabaseService.isSqliteDatabaseForTesting; the SQLite test setup sets that flag, so a test using the supported fixture does not traverse the startup caller or startup gating. No deterministic test seam is exposed for that native-only path, and application changes are out of scope."
+}
