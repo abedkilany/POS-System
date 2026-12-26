@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-007.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "a33e2f54a5f95701f8edcd3d05cfd6113ff26483",
+      "witness_revision": "a33e2f54a5f95701f8edcd3d05cfd6113ff26483",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_draft_cancel_boundary_test.dart",
+      "line": 12,
+      "end_line": 58,
+      "selector": "AUD-T01C-M01-W2-EXP007-INVALID-BOUNDARY draft expense cancellation is rejected without writes",
+      "reason": "Attempting to cancel the persisted 27.00 Draft expense throws the documented StateError. Static review confirms draft expenses must use delete; the witness checks unchanged status/version/amount/reason and no expense journal or cancellation sync event. This supports the invalid-state boundary; execution remains NOT_RUN."
+    }
+  ]
+}
