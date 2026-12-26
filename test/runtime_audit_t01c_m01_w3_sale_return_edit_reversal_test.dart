@@ -72,6 +72,7 @@ void main() {
       returnedQuantities: const <String, double>{productId: 1},
     );
     final db = SqliteMigrationManager.database!;
+    // AUD-T01C-M01-W3-SAL008-PHYSICAL-READS-WRITES
     final durableCreditNotes = await db.customSelect(
       'SELECT value FROM settings WHERE key = ? '
       'UNION ALL SELECT value FROM local_key_values WHERE key = ? LIMIT 1',

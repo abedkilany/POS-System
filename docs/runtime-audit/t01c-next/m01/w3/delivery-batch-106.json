@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "96280916550e6a5dbfd306ef511cdfec2fc83a86",
+  "scope": "SAL-008 exact durable edit-return state and inventory readback",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-008.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL008-PHYSICAL-READS-WRITES",
+        "line": 75
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart#L75",
+      "verification_logic": "After editing a sale return, independently read the serialized credit-note value from SQLite settings/local_key_values, exact journal and reversal rows, source-sale status, customer account transaction aggregate, and warehouse_inventory quantity through a separate SQL observer. Assert the durable state matches the one-unit replacement return and preserves original sale attribution. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
