@@ -50753,6 +50753,21 @@
       "line": 1,
       "end_line": 131,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "ac6a374bfddddba382d716893e97c55cc58af902",
+      "requirement_id": "SAL-020.permissions",
+      "witness_ref": "ac6a374bfddddba382d716893e97c55cc58af902",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL020-PERMISSION credit note viewer without print grant cannot print return",
+      "reason": "A persisted credit note is opened on SalesPage as a salesView/salesCancel actor without salesPrint. Static review confirms the credit note print button is omitted by the salesPrint gate while the note remains in persisted settings. This supports the print permission boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 466,
+      "end_line": 566,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88624,6 +88639,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 1,
         "end_line": 131,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-020.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A persisted credit note is opened on SalesPage as a salesView/salesCancel actor without salesPrint. Static review confirms the credit note print button is omitted by the salesPrint gate while the note remains in persisted settings. This supports the print permission boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "ac6a374bfddddba382d716893e97c55cc58af902",
+        "requirement_id": "SAL-020.permissions",
+        "witness_ref": "ac6a374bfddddba382d716893e97c55cc58af902",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL020-PERMISSION credit note viewer without print grant cannot print return",
+        "reason": "A persisted credit note is opened on SalesPage as a salesView/salesCancel actor without salesPrint. Static review confirms the credit note print button is omitted by the salesPrint gate while the note remains in persisted settings. This supports the print permission boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 466,
+        "end_line": 566,
         "execution": "NOT_RUN"
       }
     }
