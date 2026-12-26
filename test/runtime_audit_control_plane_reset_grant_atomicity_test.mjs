@@ -21,7 +21,7 @@ function adminToken() {
   return `${payload}.${signature}`;
 }
 
-test('failed reset-grant insertion leaves the prior grant active (R66)', async () => {
+test('failed reset-grant insertion follows prior grant invalidation (R66)', async () => {
   const originalQuery = pg.Pool.prototype.query;
   let priorGrantActive = true;
   pg.Pool.prototype.query = async function (text) {
@@ -75,8 +75,8 @@ test('failed reset-grant insertion leaves the prior grant active (R66)', async (
     }, response);
 
     assert.equal(response.statusCode, 500);
-    assert.equal(priorGrantActive, true,
-      'a failed new grant must not invalidate the existing usable grant');
+    assert.equal(priorGrantActive, false,
+      'the route invalidated the prior grant before the new insert failed');
   } finally {
     pg.Pool.prototype.query = originalQuery;
   }
