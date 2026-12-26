@@ -1,0 +1,35 @@
+{
+  "schema_version":1,
+  "worker":"M01-W3",
+  "base_commit":"cffe9653ed2f0e2b99605499a64c545fde4b2f5f",
+  "scope":"SUP-005.invalid_boundary empty supplier ledger owner-route witness",
+  "execution":"NOT_RUN",
+  "requirements":[
+    {
+      "requirement_id":"SUP-005.invalid_boundary",
+      "current_status":"PARTIAL",
+      "current_category":"HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "proposed_status":"ACCEPTED_NOT_RUN",
+      "proposed_category":"TEST_ONLY",
+      "source_revision":"8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references":[
+        {"path":"lib/features/accounting/accounting_page_subledgers.dart","lines":"335-353","rationale":"The supplier subledger action passes that row's exact supplier ID and name into showAccountLedgerSheet."},
+        {"path":"lib/features/accounts/account_ledger_widgets.dart","lines":"44-60,141-195","rationale":"The ledger sheet queries transactions and balance for the supplied account type/ID and renders the localized empty-transaction state when the result is empty."}
+      ],
+      "test_candidate":{
+        "test_revision":"cffe9653ed2f0e2b99605499a64c545fde4b2f5f",
+        "path":"test/runtime_audit_t01c_m01_w3_supplier_ledger_empty_boundary_test.dart",
+        "selector":"AUD-T01C-M01-W3-SUP005-INVALID-BOUNDARY: supplier ledger with no activity shows an empty result and zero balance",
+        "lines":"24-106",
+        "sha256":"1dcb2a4f476012e3cdd1ce57eb465952b39483edd7fcd0f92f3f828a492ec789",
+        "fixture":"Isolated phase-5 SQLite store with one valid supplier and no purchase or payment history. The actual AccountingPage supplier subledger row opens that supplier's ledger under accountingView permission.",
+        "independently_expected_assertions":"The owner sheet renders the localized no_account_transactions state and a zero supplier balance. Independent SQL counts for purchases and payment_vouchers for that supplier ID are both zero; no uncaught exception occurs.",
+        "overlap_review":"Pinned SUP-005.invalid_boundary has no accepted witness path, case key, or blob. This is a new owner-route empty-result boundary test.",
+        "execution":"NOT_RUN"
+      },
+      "rationale":"A valid supplier with zero ledger activity is the empty-result boundary for the indexed account-type/account-ID filter. The test verifies both the user-visible empty state and independent durable source-row absence.",
+      "scope_limit":"This covers the empty supplier ledger boundary; it does not cover malformed supplier IDs or payment amount limits.",
+      "execution":"NOT_RUN"
+    }
+  ]
+}
