@@ -91309,6 +91309,112 @@
         ],
         "declaration_sha256": "e760f10c1a65c531ae753f0400cf50d8babe061ddeafd436742e53e4db396ec9"
       }
+    },
+    "ACC-005.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Accounting administration / Account mapping owner route is entered as an accountingView actor without accountingManage. The role selector is explicitly read-only, cannot open a choice, and independently queried role/default account setting rows are unchanged; the test also confirms the actor can view accounting. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "43f07acc6eb1dffc93f881c8b8a7e64ad6f5c7de",
+        "requirement_id": "ACC-005.permissions",
+        "witness_ref": "43f07acc6eb1dffc93f881c8b8a7e64ad6f5c7de",
+        "test_path": "test/runtime_audit_t01c_m01_w2_account_role_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC005-PERM restricted accounting viewer cannot change cash account role",
+        "reason": "The Accounting administration / Account mapping owner route is entered as an accountingView actor without accountingManage. The role selector is explicitly read-only, cannot open a choice, and independently queried role/default account setting rows are unchanged; the test also confirms the actor can view accounting. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 98,
+        "assertions": [
+          {
+            "line": 38,
+            "expression": "expect(before, hasLength(2));"
+          },
+          {
+            "line": 52,
+            "expression": "expect(store.security.canViewAccounting, isTrue);"
+          },
+          {
+            "line": 53,
+            "expression": "expect(store.security.hasPermission(AppPermission.accountingManage), isFalse);"
+          },
+          {
+            "line": 77,
+            "expression": "expect(find.text(tr.text('account_roles_read_only')), findsOneWidget);"
+          },
+          {
+            "line": 79,
+            "expression": "expect(selectors, findsWidgets);"
+          },
+          {
+            "line": 83,
+            "expression": "expect(cashRoleSelector.onChanged, isNull);"
+          },
+          {
+            "line": 86,
+            "expression": "expect(find.text(requested.name), findsNothing);"
+          },
+          {
+            "line": 93,
+            "expression": "expect(after.map((row) => row.data), orderedEquals("
+          }
+        ],
+        "declaration_sha256": "7336a80611ce5c2db16b9fb8b5f418c830c8365aba64c9821fb44bfb3a80e5a3"
+      }
+    },
+    "PUR-020.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test creates a received purchase with an item and snapshots persisted status/version/paid amount plus product/quantity/unit cost. A purchasesView-only user has no edit_purchase action and the snapshot remains exact; the owner sees the action and the source remains unchanged. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "1f8ab6726c11955349be86838c712d725fb77da9",
+        "requirement_id": "PUR-020.permissions",
+        "witness_ref": "1f8ab6726c11955349be86838c712d725fb77da9",
+        "test_path": "test/runtime_audit_t01c_m01_w3_received_purchase_edit_permission_test.dart",
+        "selector": "AUD-T01C-M01-W3-PUR020-PERM: received-purchase edit permission boundary",
+        "reason": "The test creates a received purchase with an item and snapshots persisted status/version/paid amount plus product/quantity/unit cost. A purchasesView-only user has no edit_purchase action and the snapshot remains exact; the owner sees the action and the source remains unchanged. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 54,
+        "end_line": 159,
+        "assertions": [
+          {
+            "line": 93,
+            "expression": "expect(purchase.isReceived, isTrue);"
+          },
+          {
+            "line": 95,
+            "expression": "expect("
+          },
+          {
+            "line": 109,
+            "expression": "expect("
+          },
+          {
+            "line": 128,
+            "expression": "expect(before['status'], 'Received');"
+          },
+          {
+            "line": 129,
+            "expression": "expect(before['product_id'], _productId);"
+          },
+          {
+            "line": 130,
+            "expression": "expect(before['quantity'], 3);"
+          },
+          {
+            "line": 131,
+            "expression": "expect(before['unit_cost'], 8);"
+          },
+          {
+            "line": 132,
+            "expression": "expect("
+          }
+        ],
+        "declaration_sha256": "801776aed54ab680fe46b133d9d5b40d706f35c3789994d9b45d3c444c4ebb4b"
+      }
     }
   },
   "reopened": {

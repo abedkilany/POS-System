@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-005.permissions",
+      "manager": "M01",
+      "manager_head": "43f07acc6eb1dffc93f881c8b8a7e64ad6f5c7de",
+      "witness_revision": "43f07acc6eb1dffc93f881c8b8a7e64ad6f5c7de",
+      "test_path": "test/runtime_audit_t01c_m01_w2_account_role_permission_test.dart",
+      "line": 18,
+      "end_line": 98,
+      "selector": "AUD-T01C-M01-W2-ACC005-PERM restricted accounting viewer cannot change cash account role",
+      "reason": "The Accounting administration / Account mapping owner route is entered as an accountingView actor without accountingManage. The role selector is explicitly read-only, cannot open a choice, and independently queried role/default account setting rows are unchanged; the test also confirms the actor can view accounting. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-020.permissions",
+      "manager": "M01",
+      "manager_head": "1f8ab6726c11955349be86838c712d725fb77da9",
+      "witness_revision": "1f8ab6726c11955349be86838c712d725fb77da9",
+      "test_path": "test/runtime_audit_t01c_m01_w3_received_purchase_edit_permission_test.dart",
+      "line": 54,
+      "end_line": 159,
+      "selector": "AUD-T01C-M01-W3-PUR020-PERM: received-purchase edit permission boundary",
+      "reason": "The test creates a received purchase with an item and snapshots persisted status/version/paid amount plus product/quantity/unit cost. A purchasesView-only user has no edit_purchase action and the snapshot remains exact; the owner sees the action and the source remains unchanged. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
