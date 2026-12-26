@@ -13,13 +13,15 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'M03 Settings download registers a completed local installer',
+    'AUX-002.normal Settings download registers the exact local installer',
     (tester) async {
       final fixture = await m03OpenWidgetFixture(tester);
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
+      final requestReceived = Completer<HttpRequest>();
       final responseCompleted = Completer<void>();
       server.listen((request) async {
+        if (!requestReceived.isCompleted) requestReceived.complete(request);
         request.response.statusCode = HttpStatus.ok;
         request.response.contentLength = 8;
         request.response.add(<int>[77, 48, 51, 45, 85, 80, 68, 84]);
@@ -61,6 +63,9 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, tr.text('install_update')));
       await tester.pump();
 
+      final request = await tester.runAsync(
+        () => requestReceived.future.timeout(const Duration(seconds: 5)),
+      );
       await tester.runAsync(
         () => responseCompleted.future.timeout(const Duration(seconds: 5)),
       );
@@ -76,6 +81,7 @@ void main() {
       final installerPath = AppUpdateService.status.value.downloadedInstallerPath;
       expect(installerPath, isNotNull);
       final requiredInstallerPath = installerPath!;
+      expect(request!.uri.path, '/$fileName');
       expect(File(requiredInstallerPath).existsSync(), isTrue);
       final writtenBytes = await tester.runAsync(
         () => File(requiredInstallerPath).readAsBytes(),
