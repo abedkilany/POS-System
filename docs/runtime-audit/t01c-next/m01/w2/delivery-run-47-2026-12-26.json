@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "ab29b803b74e28b9f2f5f589f0c05d19128eccd1",
+  "scope": "SalesPage invoice action reaches the PDF print consumer",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-013.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL013-NORMAL owner invoice print dispatches PDF",
+        "line": 143
+      },
+      "source_reference": "lib/features/sales/sales_page_invoice_workflows.dart:475-489; lib/core/services/invoice_pdf_service_impl_01.dart:100-127",
+      "verification_logic": "The SalesPage owner-route test expands a persisted invoice and taps its enabled Print invoice action as an actor granted salesPrint. A PrintingPlatform observer captures the requested job name and rendered bytes; assertions check the invoice number and PDF header.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; owner-route print behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
