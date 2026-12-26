@@ -51593,6 +51593,21 @@
       "line": 13,
       "end_line": 203,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "782269252c9c138a5c17e8d28b6e39bf343cefde",
+      "requirement_id": "CSH-006.normal",
+      "witness_ref": "782269252c9c138a5c17e8d28b6e39bf343cefde",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_direct_expense_normal_test.dart",
+      "selector": "AUD-T01C-M01-W3-CSH006-NORMAL",
+      "reason": "The indexed direct cash expense service branch posts a fixture amount of 18.45. Independent SQLite queries verify the persisted operation and cash-ledger row, the linked expense debit and cash credit journal lines, and the drawer balance decreasing from 75.25 to 56.80. This witnesses the named service branch and exact financial outcome without claiming a separate cash menu route; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 124,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -92221,6 +92236,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 13,
         "end_line": 203,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-006.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The indexed direct cash expense service branch posts a fixture amount of 18.45. Independent SQLite queries verify the persisted operation and cash-ledger row, the linked expense debit and cash credit journal lines, and the drawer balance decreasing from 75.25 to 56.80. This witnesses the named service branch and exact financial outcome without claiming a separate cash menu route; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "782269252c9c138a5c17e8d28b6e39bf343cefde",
+        "requirement_id": "CSH-006.normal",
+        "witness_ref": "782269252c9c138a5c17e8d28b6e39bf343cefde",
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_direct_expense_normal_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH006-NORMAL",
+        "reason": "The indexed direct cash expense service branch posts a fixture amount of 18.45. Independent SQLite queries verify the persisted operation and cash-ledger row, the linked expense debit and cash credit journal lines, and the drawer balance decreasing from 75.25 to 56.80. This witnesses the named service branch and exact financial outcome without claiming a separate cash menu route; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 124,
         "execution": "NOT_RUN"
       }
     }

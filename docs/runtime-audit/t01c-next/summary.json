@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 417,
-    "ACCEPTED_NOT_RUN": 2457,
+    "PARTIAL": 416,
+    "ACCEPTED_NOT_RUN": 2458,
     "BLOCKED": 45,
     "MISSING": 509
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 71.6744,
-  "newly_accepted": 1145,
+  "accepted_percent_after": 71.7036,
+  "newly_accepted": 1146,
   "reopened_or_unanchored": 11,
-  "net_change": 1134,
-  "open_mandatory": 971,
-  "open_historical_planning": 244,
+  "net_change": 1135,
+  "open_mandatory": 970,
+  "open_historical_planning": 243,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 751,
+    "M01": 752,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 144,
+    "M01": 143,
     "M02": 363,
     "M03": 464
   },
@@ -656,8 +656,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 continuation batch 26 — CSH-005.reversal accepted statically; T01c remains open.",
-  "round_status": "M01 continuation continues; batch 26 accepted one owner-route cash transfer reversal witness; all execution remains NOT_RUN.",
+  "final_checkpoint": "M01 continuation batch 27 — CSH-006.normal accepted statically; T01c remains open.",
+  "round_status": "M01 continuation continues; batch 27 accepted one direct cash expense witness; all execution remains NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,39 +665,40 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 current continuation",
+    "timestamp_utc": "2026-12-26 12:59 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "d6446c7a4e405d2e33eaaea98f4709ee6b4aeb35",
+    "architect_head_before_batch": "d8679d5c2d3f3c8baf5e4798b6a0e1a97a80c96f",
     "worker_heads": {
       "M01-W1": "3d158fcc5c487fac1eca20ec61558a34a779a41b",
       "M01-W2": "f58b7099d6acf986586860eb5764dd4f294db864",
       "M01-W3": "782269252c9c138a5c17e8d28b6e39bf343cefde"
     },
-    "worker_state": "Three workers active on disjoint M01 continuation tasks; W1 CSH-005 candidate statically accepted, W2 ACC-020 criterion correction in progress, W3 CSH-006 candidate awaiting architect acceptance.",
+    "worker_state": "Three workers remain active on disjoint M01 work; W1 published CSH-005, W3 published CSH-006, and W2 is revising ACC-020 against the ledger-specified period-close consumer.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 755,
-      "PARTIAL": 77,
+      "ACCEPTED_NOT_RUN": 756,
+      "PARTIAL": 76,
       "MISSING": 52,
       "BLOCKED": 15,
-      "open": 144,
+      "open": 143,
       "lane_open": {
         "M01-W1": 24,
         "M01-W2": 44,
-        "M01-W3": 75,
+        "M01-W3": 74,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "355 (1 accepted mandatory pair: CSH-005.reversal)",
+    "accepted_decisions": "356 (batch 26: CSH-005.reversal; batch 27: CSH-006.normal)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
     },
     "actual_model_settings": "unverified; runtime metadata unavailable",
-    "t01c_status": "OPEN; continuation is ongoing, not final handover.",
+    "t01c_status": "OPEN; continuation ongoing, no final handover.",
     "architect_head_after_batch_before_inventory_note": "3cbb7db11ba0043e17ab48258bf613d3ba1d910a"
   },
   "continuation_14_newly_accepted": 3,
-  "continuation_15_newly_accepted": 1
+  "continuation_15_newly_accepted": 1,
+  "continuation_16_newly_accepted": 1
 }

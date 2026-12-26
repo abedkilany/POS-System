@@ -57,3 +57,7 @@ audit/t01c/next/m01/architect-resume,d6446c7a4e405d2e33eaaea98f4709ee6b4aeb35,cu
 audit/t01c/next/m01/w1-run-2026-12-25,3d158fcc5c487fac1eca20ec61558a34a779a41b,current-next,M01-W1 worker,CSH-005.reversal owner route witness published; architect accepted in batch 26; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,f58b7099d6acf986586860eb5764dd4f294db864,current-next,M01-W2 worker,ACC-020 candidate revised after exact consumer criterion review; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,782269252c9c138a5c17e8d28b6e39bf343cefde,current-next,M01-W3 worker,CSH-006.normal owner service witness published for architect review; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,d8679d5c2d3f3c8baf5e4798b6a0e1a97a80c96f,current-next,M01 architect,pre-batch-27 verified head; CSH-005 accepted; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,3d158fcc5c487fac1eca20ec61558a34a779a41b,current-next,M01-W1 worker,CSH-005 reversal accepted in batch 26; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,f58b7099d6acf986586860eb5764dd4f294db864,current-next,M01-W2 worker,ACC-020 exact consumer criterion correction pending; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,782269252c9c138a5c17e8d28b6e39bf343cefde,current-next,M01-W3 worker,CSH-006.normal accepted in batch 27; execution NOT_RUN
