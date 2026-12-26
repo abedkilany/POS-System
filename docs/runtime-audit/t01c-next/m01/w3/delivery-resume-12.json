@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "99f08ce3cb3962f97d37a4feb7057ea355d616b7",
+  "scope": "EXP-012/015/018 expense catalog failure boundary findings",
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-012.failure_atomicity",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {"path":"lib/features/expenses/expenses_page_split_03.dart","lines":"177-184,392-409","rationale":"The owner route saves category and type preference blobs in two sequential settings writes without a shared transaction."}
+      ],
+      "test_candidate": {
+        "test_revision":"25ae7013738fcd016024ea3f25e34e4f271fa4f0",
+        "path":"test/runtime_audit_t01c_m01_w3_expense_catalog_failure_atomicity_test.dart",
+        "selector":"failure on the second catalog preference write leaves a partial category update",
+        "lines":"43-115",
+        "sha256":"49fa276376d0661269e9bd88e74442f34d9dbf764241820c759fbc0b7187d76b",
+        "fixture_and_assertions":"Through ExpensesPage, insert a SQLite trigger aborting the expense_types_master_v1 write after category save. The exact injected exception is observed; independent settings reads show the category blob has changed and contains the new category while the types blob remains byte-equal to its pre-action value.",
+        "execution":"NOT_RUN"
+      },
+      "rationale":"The injected second-write failure leaves a partial catalog commit, violating atomicity across the paired category/type catalog update. This is source-backed negative evidence, not a runtime claim.",
+      "minimal_future_fix":"Persist both catalog blobs atomically or roll back the first write when the second fails.",
+      "execution":"NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-015.failure_atomicity",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {"path":"lib/features/expenses/expenses_page_split_03.dart","lines":"392-409,435-501","rationale":"Deleting a used category changes its category archived flag, then on dialog completion sequentially writes categories before types through _saveCatalog."}
+      ],
+      "test_candidate": {
+        "test_revision":"f484b20ca582b6242204ab51b9829200ce4138cd",
+        "path":"test/runtime_audit_t01c_m01_w3_expense_category_archive_atomicity_gap_test.dart",
+        "selector":"used category archive fails after its category preference is persisted",
+        "lines":"45-139",
+        "sha256":"208cbc19e631eaf15e010b932ac9393ed64428c4fb2bbbd2d8b4f58679a0dab2",
+        "fixture_and_assertions":"An existing posted expense uses the category; a trigger rejects the second expense_types_master_v1 settings insert. The widget surfaces the injected exception, while direct settings reads show the category archived flag persisted and the types blob unchanged.",
+        "execution":"NOT_RUN"
+      },
+      "rationale":"A failure after the category preference write leaves the requested archive partially durable; the test proves a split commit at the indexed category archive owner route.",
+      "minimal_future_fix":"Make both related preference writes atomic and reconcile in-memory state on failure.",
+      "execution":"NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-018.failure_atomicity",
+      "current_status": "MISSING",
+      "current_category": "NO_WORKER_CLAIM",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {"path":"lib/features/expenses/expenses_page_split_03.dart","lines":"412-432,435-501","rationale":"Type deletion mutates the in-memory type list in the dialog and persists through the same sequential category/type writes on dialog completion."}
+      ],
+      "test_candidate": {
+        "test_revision":"e175fc78d8fcc8f561a941189859cfb85a0a7593",
+        "path":"test/runtime_audit_t01c_m01_w3_expense_type_archive_atomicity_gap_test.dart",
+        "selector":"type deletion write failure leaves in-memory and durable catalog divergent",
+        "lines":"44-145",
+        "sha256":"343ce7265e1ddae714eb2df8436fce6f17eaaadf2091a130db17745548f01618",
+        "fixture_and_assertions":"An existing Utilities expense preserves the built-in Gas type. A trigger aborts the type settings write after the owner-route delete action. The error is observed; settings reads show the durable types blob unchanged and categories unchanged, while reopening the type manager in the same widget shows Gas missing from memory.",
+        "execution":"NOT_RUN"
+      },
+      "rationale":"The failed persistence call leaves the UI's in-memory catalog changed while durable settings retain the type. The failure boundary is static evidence of non-atomic state handling, not a runtime outcome claim.",
+      "minimal_future_fix":"Restore the type list on write failure and persist catalog mutations with atomic state replacement.",
+      "execution":"NOT_RUN"
+    }
+  ]
+}
