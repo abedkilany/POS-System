@@ -1535,6 +1535,17 @@ void main() {
         0,
       );
       expect(
+        await _count(
+          'sync_events',
+          "entity_type = 'stock_movement' AND operation = 'adjust_batch' "
+              "AND payload_json LIKE ?",
+          const <Variable<Object>>[
+            Variable<String>('%w3-inv009-failure-product%'),
+          ],
+        ),
+        0,
+      );
+      expect(
         store.inventory.stockMovements.where(
           (movement) =>
               movement.batchId == batchId && movement.type == 'inventory_loss',
