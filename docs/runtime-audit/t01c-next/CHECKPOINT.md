@@ -509,3 +509,9 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 نُشر المعماري حتى `0bc79547d5ba2fba00b258194b16bef6d42da175` بعد قرارات 332–333، بقبول `PUR-015.permissions` و`EXP-010.permissions`. الإجماليات: 3,428 إلزامياً، 2,414 `ACCEPTED_NOT_RUN`, 459 `PARTIAL`, 510 `MISSING`, 45 `BLOCKED`, و1,014 مفتوحاً. M01: 899 إجمالاً، 712 مقبولاً، 119 جزئياً، 53 مفقوداً، 15 محجوباً، و187 مفتوحاً.
 
 رؤوس العمال التي تحققت عبر `git ls-remote`: W1 `14496db3a330d33213d4fc3b265b2437ac35e940`, W2 `8c9d93ede424d45c59f04f57b8cabfa69554ae75`, W3 `cb5adfcb6c7d822ece406130f2db67b127f2c8b0`. لم يُقبل مرشح W2 `DLV-001.restart` لأنه مقبول مسبقاً في السجل المركزي؛ شواهده لا تُحتسب مرة ثانية. لا تزال نتيجة PDF الدلالية خارج نطاق الادعاء، وتبقى حالات الصلاحيات/ذرّية الفشل غير المثبتة مفتوحة. كل التنفيذ `NOT_RUN`، ولا تعديل تطبيق أو تشغيل اختبارات/Analyzer/Build/app/Actions.
+
+## M01 continuation checkpoint — 2026-12-26 03:26 UTC
+
+تقدم رأس المعماري المنشور إلى `de37b976743a8ac77048ccb5e091b356c22a1e4a` بعد قرارات 334–337: `SAL-008.reversal`, `SAL-008.cross_module`, `SAL-003.retry_idempotency`, و`EXP-010.invalid_boundary`. الحالة الإجمالية: 3,428 إلزامياً، 2,418 `ACCEPTED_NOT_RUN`, 455 `PARTIAL`, 510 `MISSING`, 45 `BLOCKED`, و1,010 مفتوحاً. M01: 899 مفتاحاً، 716 مقبولاً، 115 جزئياً، 53 مفقوداً، 15 محجوباً، و183 مفتوحاً.
+
+الرؤوس البعيدة المتحققة حالياً: W1 `b61d4b2115c7f2a2c9c7ccfe5ba5b52e913651a1`, W2 `3c9522e39410b5ab68bafb99f942c494f92d6326`, W3 `931a1dc3b18afd981d49a9090029a0728b11f323`. بقي `DLV-001.restart` من دفعة W2 خارج القبول لأنه مكرر لمفتاح مقبول. جميع قرارات القبول ساكنة فقط؛ التنفيذ `NOT_RUN`, ولا تغييرات تطبيقية أو اختبارات/Analyzer/Build/app/Actions.
