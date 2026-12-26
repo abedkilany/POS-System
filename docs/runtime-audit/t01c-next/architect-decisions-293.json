@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-003.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "b447479d8e65f0152e7fd8c2967feeb239c2f5a1",
+      "witness_revision": "b447479d8e65f0152e7fd8c2967feeb239c2f5a1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_failure_atomicity_test.dart",
+      "line": 17,
+      "end_line": 170,
+      "selector": "AUD-T01C-M01-W2-CSH003-FAILURE-ATOMICITY rejected journal commit leaves cash deposit state unchanged",
+      "reason": "The CashPage deposit owner route is forced to fail at the journal insert with a SQLite abort trigger. The CashOperationService performs the journal and cash writes inside one transaction; the witness checks the visible error and no cash operation, deposit ledger, journal, or drawer balance change after failure. Static review supports failure atomicity; execution remains NOT_RUN."
+    }
+  ]
+}
