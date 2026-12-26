@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "f5302188daedceb4909c58f2e2f59e3a40709e16",
+  "scope": "Final closure-first correction for CSH-012 and W3 disposition index",
+  "execution": "NOT_RUN",
+  "updates": [
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "prior_proposal": "delivery-resume-09.json proposed ACCEPTED_NOT_RUN / TEST_ONLY; central architect rejection comment 8097609722 is accepted as review feedback.",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {"path":"lib/data/app_store_warehouse_cash_settlement.dart","lines":"68-133","rationale":"The fixture calls customer settleAccountPayment, which delegates to PaymentVoucherService.createReceipt with the customer, amount, cash location/session, and stable idempotency key."},
+        {"path":"lib/core/services/payment_voucher_service_methods_01.dart","lines":"18-145","rationale":"createReceipt creates or returns a posted receipt voucher and, for cash, appends the voucher cash movement before compatibility movement; this establishes the intended modern flow but does not prove which row the test's later print lookup selected."},
+        {"path":"lib/core/services/payment_voucher_service_methods_07.dart","lines":"587-638","rationale":"The modern receipt cash movement uses reference_type receipt_voucher and reference_id equal to the voucher ID unless a technical reference is explicitly supplied."},
+        {"path":"lib/features/accounts/account_ledger_widgets.dart","lines":"307-374","rationale":"Print selection derives a voucher ID from the account transaction suffix, then queries receipt_voucher by exact reference ID, next legacy_account_transaction by exact transaction ID, and calls backfill if both miss. The test does not assert selected account transaction ID or selected cash-ledger reference_type/reference_id."},
+        {"path":"lib/core/services/payment_voucher_service_methods_06.dart","lines":"11-64,66-210","rationale":"The fallback runs a repair transaction, can soft-delete a duplicate with sync_status pending and incremented version, and inserts eligible legacy receipt/payment rows. Test equality of selected receipt amount/id rows is not a complete no-write oracle for this branch."},
+        {"path":"lib/features/accounts/account_ledger_widgets.dart","lines":"279-305","rationale":"Dispatch errors are caught and rendered as a snackbar; the test checks no uncaught exception but does not assert the expected visible rejection."},
+        {"path":"test/runtime_audit_t01c_m01_w3_cash_receipt_failure_atomicity_test.dart","lines":"68-93,158-220","rationale":"The fixture snapshots only active receipt ledger id/amount/reference_id and voucher id/amount/status. It does not snapshot account_transactions, cash-location balance, sync/outbox/queue state, full visible ledger/voucher/balance, exact selection/dispatch payload, or rejection text."}
+      ],
+      "coverage_limit": "The modern fixture intends to create one posted cash receipt, and source shows the expected exact voucher reference. However, the current test does not pin that reference or prove the pre-backfill lookup succeeded. Backfill applicability therefore remains open, as do complete durable/application-visible and sync/outbox/queue invariants, deterministic selection/dispatch, and the user-visible rejection assertion. No existing candidate meets the full failure_atomicity axis.",
+      "disposition": "Withdraw closure proposal; retain the current PARTIAL row and leave the unresolved failure boundary open. No test or source edits and no execution were performed.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "remaining_active_closure_proposals": [
+    "DLV-004.concurrency — delivery-resume-16.json",
+    "SAL-004.physical_reads_writes — delivery-resume-11.json",
+    "EXP-011.concurrency — delivery-resume-18.json",
+    "EXP-010.concurrency — delivery-resume-20.json",
+    "SUP-005.invalid_boundary — delivery-resume-23.json"
+  ],
+  "other_scope_dispositions": "The exact 54-key index remains delivery-resume-19.json, with subsequent corrections in delivery-resume-21.json and delivery-resume-24.json. Existing source-backed defect hypotheses, external-owner missing candidates, and blocked environment/contract cases remain as recorded there and in the cited per-key artifacts. DLV-004.retry_idempotency remains MISSING / UNRESOLVED per delivery-resume-17.json. No new independently supportable closure candidate was identified in this final pass.",
+  "execution": "NOT_RUN"
+}
