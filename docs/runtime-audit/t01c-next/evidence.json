@@ -50048,6 +50048,36 @@
       "line": 18,
       "end_line": 179,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+      "requirement_id": "CSH-003.calculation",
+      "witness_ref": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+      "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
+      "reason": "The owner-route test uses explicit fixture values of opening balance 100.00 and deposit 25.00, then checks operation and ledger amount 25.00 and the derived persisted cash balance 125.00. This directly reconciles the deposit calculation through the CashPage action and durable records; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 179,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+      "requirement_id": "CSH-003.physical_reads_writes",
+      "witness_ref": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+      "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
+      "reason": "After the CashPage deposit action, independent SQLite queries inspect the persisted cash operation, changed cash-location balance, incoming ledger transaction and linked journal entry. The ledger reference ties to the operation ID and its amount matches the fixture, directly evidencing durable writes; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 179,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -87059,6 +87089,44 @@
         "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
         "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
         "reason": "The CashPage owner route opens More cash operations → Cash deposit, posts a positive amount against a selected chart counterpart account, and independently queries SQLite to confirm the posted operation, drawer balance increase, incoming ledger row tied to the operation, and linked journal entry. This is direct successful behavior for CSH-003.normal; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 179,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-003.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner-route test uses explicit fixture values of opening balance 100.00 and deposit 25.00, then checks operation and ledger amount 25.00 and the derived persisted cash balance 125.00. This directly reconciles the deposit calculation through the CashPage action and durable records; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+        "requirement_id": "CSH-003.calculation",
+        "witness_ref": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
+        "reason": "The owner-route test uses explicit fixture values of opening balance 100.00 and deposit 25.00, then checks operation and ledger amount 25.00 and the derived persisted cash balance 125.00. This directly reconciles the deposit calculation through the CashPage action and durable records; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 179,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-003.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the CashPage deposit action, independent SQLite queries inspect the persisted cash operation, changed cash-location balance, incoming ledger transaction and linked journal entry. The ledger reference ties to the operation ID and its amount matches the fixture, directly evidencing durable writes; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+        "requirement_id": "CSH-003.physical_reads_writes",
+        "witness_ref": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
+        "reason": "After the CashPage deposit action, independent SQLite queries inspect the persisted cash operation, changed cash-location balance, incoming ledger transaction and linked journal entry. The ledger reference ties to the operation ID and its amount matches the fixture, directly evidencing durable writes; static review only and execution remains NOT_RUN.",
         "structural_issues": [],
         "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
         "disposition": "ACCEPTED_NOT_RUN",
