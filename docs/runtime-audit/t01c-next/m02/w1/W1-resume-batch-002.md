@@ -53,5 +53,6 @@ This resume pass reconciled W1's assigned IDs against the pinned central triage 
 - Categories: 19 UNRESOLVED, 7 FUNCTIONAL_DECISION, 4 IMPLEMENTATION_DEFECT, 1 ENVIRONMENT.
 - The seven FUNCTIONAL_DECISION rows are grouped into four owner questions in [W1-owner-decision-questions-resume.md](W1-owner-decision-questions-resume.md).
 - The four IMPLEMENTATION_DEFECT rows have source-backed invariant, proposed-fix direction, and focused future-test notes in [W1-implementation-defect-review-resume.md](W1-implementation-defect-review-resume.md).
+- The ENVIRONMENT row has a concrete service seam, isolated future approach, and missing prerequisites in [W1-SEC-013-environment-seam-resume.md](W1-SEC-013-environment-seam-resume.md).
 - No independent test seam was identified that would resolve the remaining status without running tests, changing production code, or inventing owner policy. Existing candidates remain `NOT_RUN`; implementation-defect records remain hypotheses, not runtime failures.
 - Preserve this lane's scope. Any category/status changes require new evidence and manager/architect review; these worker proposals are not central acceptance.
