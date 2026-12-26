@@ -205,11 +205,9 @@ void main() {
     expect((await SqliteMigrationManager.database!.customSelect('SELECT device_id FROM cash_locations WHERE id = ?', variables: <Variable<Object>>[Variable<String>(backup)]).getSingle()).data['device_id'], '');
   });
 
-  test('AUD-T01C-W15-008 AUD-T01C-M02-W2-SET-002-X-01 negative-cash setting gates the real cash outflow policy hook',
+  test('AUD-T01C-W15-008 negative-cash setting gates the real cash outflow policy hook',
     // Pair case IDs: AUD-T01C-W15-029, AUD-T01C-W15-030, AUD-T01C-W15-031, AUD-T01C-W15-032, AUD-T01C-W15-071, AUD-T01C-W15-072
     () async {
-    // M02 cross-module witness: save the setting through AppStore's shared
-    // profile route, then observe the accounting cash-outflow consumer.
     await store.sync.ensureLoaded();
     await AccountingService.createCashLocation(name: 'Policy drawer', type: 'cash_drawer', code: 'W15-CASH', storeId: store.runtime.identity.storeId, branchId: store.runtime.identity.branchId);
     final drawerId = (await SqliteMigrationManager.database!.customSelect("SELECT id FROM cash_locations WHERE code = 'W15-CASH'").getSingle()).data['id'].toString();
@@ -682,4 +680,145 @@ void main() {
     final unlinkedRows = (unlinkedDelta.payload['collections'] as Map)['cashLocations'] as List;
     expect(unlinkedRows.any((row) => row['id'] == drawerId && row['device_id'] == ''), isTrue);
   });
+
+  testWidgets(
+    'AUD-T01C-M02-W2-SET-008-I-01 blank invoice prefix saves the documented default',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(
+          body: SettingsPage(
+            store: store,
+            themeMode: ThemeMode.light,
+            onLocaleChanged: (_) {},
+            onThemeModeChanged: (_) {},
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      await tester.tap(find.text(tr.text('settings_documents')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('edit')));
+      await tester.pumpAndSettle();
+
+      final invoicePrefixField = find.byWidgetPredicate(
+        (widget) => widget is TextField &&
+            widget.decoration?.labelText == tr.text('invoice_prefix'),
+      );
+      expect(invoicePrefixField, findsOneWidget);
+      await tester.enterText(invoicePrefixField, '   ');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')));
+      await tester.pumpAndSettle();
+
+      expect(store.runtime.profile.documentNumbering.invoicePrefix, 'INV-');
+      final storedProfile = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final json = jsonDecode(storedProfile.read<String>('value'))
+          as Map<String, dynamic>;
+      expect(
+        (json['documentNumbering'] as Map<String, dynamic>)['invoicePrefix'],
+        'INV-',
+      );
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-M02-W2-SET-002-X-01 settings UI changes accounting cash policy',
+    (tester) async {
+      tester.view.physicalSize = const Size(1400, 1100);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await store.sync.ensureLoaded();
+      await AccountingService.createCashLocation(
+        name: 'Settings policy drawer',
+        type: 'cash_drawer',
+        code: 'W2-SET-002-CASH',
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+      );
+      final drawerId = (await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM cash_locations WHERE code = 'W2-SET-002-CASH'",
+      ).getSingle()).read<String>('id');
+      await AccountingService.recordOpeningCashLocationBalance(
+        cashLocationId: drawerId,
+        amount: 10,
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+      );
+      expect(store.runtime.profile.allowNegativeCashBalance, isFalse);
+      await expectLater(
+        AccountingService.ensureCashOutflowAllowed(
+          cashLocationId: drawerId,
+          amount: 25,
+        ),
+        throwsStateError,
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        home: Scaffold(
+          body: SettingsPage(
+            store: store,
+            themeMode: ThemeMode.light,
+            onLocaleChanged: (_) {},
+            onThemeModeChanged: (_) {},
+          ),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage)));
+      final negativeCashSwitch = find.widgetWithText(
+        SwitchListTile,
+        tr.text('allow_negative_cash_balance'),
+      );
+      await tester.scrollUntilVisible(
+        negativeCashSwitch,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(negativeCashSwitch, findsOneWidget);
+      await tester.tap(negativeCashSwitch);
+      await tester.pumpAndSettle();
+
+      expect(store.runtime.profile.allowNegativeCashBalance, isTrue);
+      expect(AccountingService.allowNegativeCashBalance, isTrue);
+      await AccountingService.ensureCashOutflowAllowed(
+        cashLocationId: drawerId,
+        amount: 25,
+      );
+      final settingChange = store.sync.changes.lastWhere(
+        (change) => change.entityType == 'store_profile',
+      );
+      expect(settingChange.payload['allowNegativeCashBalance'], isTrue);
+      final durablePolicyRow = await SqliteMigrationManager.database!
+          .customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final durablePolicy =
+          jsonDecode(durablePolicyRow.read<String>('value'))
+              as Map<String, dynamic>;
+      expect(durablePolicy['allowNegativeCashBalance'], isTrue);
+    },
+  );
 }
