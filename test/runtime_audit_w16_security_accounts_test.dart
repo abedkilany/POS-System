@@ -1135,7 +1135,7 @@ void main() {
       expect(find.text('Unknown'), findsWidgets);
     });
 
-    testWidgets('AUD-T01C-W16-SEC-012 owner password UI authorizes before remote and local update', (tester) async {
+    testWidgets('AUD-T01C-W16-SEC-012 AUD-T01C-M02-W3-SEC-012-PHYSICAL owner password UI authorizes before remote and local update', (tester) async {
       // AUD-T01C-W16-SEC-012-CROSS: a remote success updates the matching local owner.
       // AUD-T01C-W16-SEC-012-PERMISSION-DENIAL: wrong current password makes no remote request.
       tester.view.physicalSize = const Size(1280, 1000);
@@ -1227,6 +1227,11 @@ void main() {
         expect(receivedBody?['newPassword'], 'OwnerChanged987');
         expect(await store.security.login('owner', 'OwnerPass123'), isFalse);
         expect(await store.security.login('owner', 'OwnerChanged987'), isTrue);
+        final durableOwnerBeforeReopen =
+            (await BusinessSqliteStore.readUsers(SqliteMigrationManager.database!))
+                .singleWhere((user) => user.username == 'owner');
+        expect(durableOwnerBeforeReopen.passwordHash, isNot('OwnerChanged987'));
+        final expectedPersistedHash = durableOwnerBeforeReopen.passwordHash;
 
         await support.shutdownPhase5SqliteStoreForTesting();
         await _reopenValidatedSqlite();
@@ -1240,6 +1245,7 @@ void main() {
             SqliteMigrationManager.database!,
           )).singleWhere((user) => user.username == 'owner');
           expect(durableOwner.passwordHash, isNot('OwnerChanged987'));
+          expect(durableOwner.passwordHash, expectedPersistedHash);
         } finally {
           await restarted.runtime.prepareForShutdown();
           restarted.dispose();
