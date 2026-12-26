@@ -49823,6 +49823,21 @@
       "line": 16,
       "end_line": 126,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "3fa838fe84e0af48290198e40b2f5515c8792a79",
+      "requirement_id": "QUO-005.restart",
+      "witness_ref": "3fa838fe84e0af48290198e40b2f5515c8792a79",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+      "selector": "AUD-T01C-M01-W2-QUO005-RESTART repeated quotation line survives SQLite reopen",
+      "reason": "The witness saves one quotation line at quantity 2 and unit price 11.00, closes the SQLite store, initializes a fresh store from the validated file, and verifies the restored quotation identity, product, quantity and line total in the new model. An independent SQL read confirms the persisted quantity and unit price, and the reopened QuotationsPage displays one item totaling 22.00 USD. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 217,
+      "end_line": 315,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86554,6 +86569,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 16,
         "end_line": 126,
+        "execution": "NOT_RUN"
+      }
+    },
+    "QUO-005.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness saves one quotation line at quantity 2 and unit price 11.00, closes the SQLite store, initializes a fresh store from the validated file, and verifies the restored quotation identity, product, quantity and line total in the new model. An independent SQL read confirms the persisted quantity and unit price, and the reopened QuotationsPage displays one item totaling 22.00 USD. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "3fa838fe84e0af48290198e40b2f5515c8792a79",
+        "requirement_id": "QUO-005.restart",
+        "witness_ref": "3fa838fe84e0af48290198e40b2f5515c8792a79",
+        "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-QUO005-RESTART repeated quotation line survives SQLite reopen",
+        "reason": "The witness saves one quotation line at quantity 2 and unit price 11.00, closes the SQLite store, initializes a fresh store from the validated file, and verifies the restored quotation identity, product, quantity and line total in the new model. An independent SQL read confirms the persisted quantity and unit price, and the reopened QuotationsPage displays one item totaling 22.00 USD. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 217,
+        "end_line": 315,
         "execution": "NOT_RUN"
       }
     }
