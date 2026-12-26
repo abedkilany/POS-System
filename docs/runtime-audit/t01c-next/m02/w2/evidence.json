@@ -464,9 +464,9 @@
     },
     {
       "requirement_id": "SET-015.invalid_boundary",
-      "test_path": "test/runtime_audit_w15_device_policy_test.dart",
-      "selector": "AUD-T01C-M02-W2-SET-015-INVALID malformed persisted cash policy falls back to denial",
-      "reason": "Writes a malformed string where the typed StoreProfile bool is expected, reloads profile state, and checks the false fallback reaches AccountingService by denying an overdrawn cash outflow while the invalid durable value remains. This covers malformed persisted data, not interactive input; candidate execution remains NOT_RUN and the row stays PARTIAL pending independent review."
+      "test_path": "test/runtime_audit_t01c_m02_w2_negative_cash_invalid_ui_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-015-I-02 malformed persisted cash policy renders safe Settings value",
+      "reason": "Seeds a malformed persisted negative-cash boolean, reloads through AppStore, and opens the actual Settings General consumer. It checks the switch and AccountingService both resolve to false, the settings and compatibility rows remain the malformed preimage, an overdrawn outflow is denied, and the cash-location balance is unchanged. Candidate execution remains NOT_RUN."
     },
     {
       "requirement_id": "SET-015.cross_module",
