@@ -1,0 +1,15 @@
+{
+  "worker": "M02-W1",
+  "requirement": "PRD-017.failure_atomicity",
+  "candidate_status": "PARTIAL_RETAIN_PENDING_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-PRD-017-FA-01 failed override removal compares cached and durable rows",
+  "test_path": "test/runtime_audit_t01c_m02_w1_remove_price_override_failure_test.dart",
+  "source_refs": [
+    "lib/data/app_store_pricing_costing.dart:562-580",
+    "lib/core/storage/sqlite/business_sqlite_store_entity_readers.dart:291-304",
+    "test/runtime_audit_t01c_m02_w1_remove_price_override_failure_test.dart"
+  ],
+  "candidate_behavior": "The test creates an existing LBP override, injects a SQLite BEFORE UPDATE abort for that exact row, and calls removeProductPriceOverride as a products.edit actor. It observes the resulting cached override as inactive while an independent BusinessSqliteStore read still shows the durable row active at the original amount.",
+  "scope_limit": "Covers only a failure during removal of one existing product price override and the cache/durable divergence. This does not establish rollback or recovery semantics, event/outbox behavior, other currencies, or successful removal. Expected disposition remains PARTIAL / NOT_RUN pending architect review and owner recovery guidance."
+}
