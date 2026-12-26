@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "5bf20fe85076cc09ed52cc53c1fdfa0d48e7affd",
+  "scope": "SAL-016 permission blocker: salesView actor can change draft cart quantity without salesCreate",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 1, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-016.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_quantity_permission_bypass_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL016-PERMISSION-BYPASS salesView actor can increase sale cart quantity without salesCreate",
+        "line": 17
+      },
+      "source_reference": "lib/features/sales/sales_page_cart_panel.dart:84-91; lib/features/sales/sales_page_credit_notes_returns.dart:202-214",
+      "verification_logic": "Create a draft cart as a salesCreate actor, switch the live session to salesView only, and assert the increase control remains active and changes quantity from one to two while no durable sale has been posted.",
+      "proposed_status": "OPEN_TECHNICAL_BLOCKER",
+      "blocker": "The cart quantity control and mutation handler have no salesCreate guard. Owner route must enforce the permission before this axis can close. App code is outside this worker's assigned scope. Not executed; behavior remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
