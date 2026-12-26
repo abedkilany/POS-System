@@ -93,3 +93,7 @@ audit/t01c/next/m01/architect-resume,55332332063b34f344757317715581fbc0620743,cu
 audit/t01c/next/m01/w1-run-2026-12-25,415810d18084174aedda4c57a98cb6e58fa21a06,current-next,M01-W1 worker,RPT-011 cross-module report next; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,a2bfa65cc41fd2eb1dc8997a59ef572d99a22719,current-next,M01-W2 worker,ACC-021 cross-module accepted in batch 35; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,3b5c84f3aa3a234e7767052bf1885dbcc13aefd7,current-next,M01-W3 worker,CSH-012 failure atomicity review active; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,f7865a7833dd40d71dd6c851a7c6869bcec8fe27,current-next,M01 architect,pre-batch-36 verified head; batch 35 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,fe4066d44f79482d3d80ca093a8ed6b2c4f35a7e,current-next,M01-W1 worker,RPT-011 cross-module accepted in batch 36; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,82f63bec12483ca28dabe7d6a571d6486380d8c7,current-next,M01-W2 worker,CSH-003 cross-module was a duplicate; RPT-004 boundary active; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,3b5c84f3aa3a234e7767052bf1885dbcc13aefd7,current-next,M01-W3 worker,PUR-020 sync accepted in batch 34; EXP-001 cross-module active; execution NOT_RUN

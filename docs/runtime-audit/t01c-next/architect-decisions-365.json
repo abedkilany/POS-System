@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-011.cross_module",
+      "manager": "M01",
+      "manager_head": "fe4066d44f79482d3d80ca093a8ed6b2c4f35a7e",
+      "witness_revision": "fe4066d44f79482d3d80ca093a8ed6b2c4f35a7e",
+      "test_path": "test/runtime_audit_t01c_m01_w1_cash_drawer_variance_cross_module_test.dart",
+      "line": 17,
+      "end_line": 124,
+      "selector": "AUD-T01C-M01-W1-RPT011-CROSS accounting report matches independently persisted closed drawer variance",
+      "reason": "A cash drawer is opened and closed through accounting owner services with a 7-unit shortage. Independent SQL verifies the exact closed cash_drawer_sessions values and store/branch scope; listCashDrawerVarianceReport returns the same session as shortage with expected 100, counted 93, and balance -7, and the AccountingPage variance section displays that drawer. This closes the Cash-to-Accounting report consumer boundary; execution remains NOT_RUN."
+    }
+  ]
+}
