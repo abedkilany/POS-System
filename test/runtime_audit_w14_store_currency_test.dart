@@ -569,6 +569,21 @@ void main() {
       await store.runtime.reloadAllAfterDatabaseChange();
 
       final saved = store.runtime.profile;
+      final persistedRow = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final persisted =
+          jsonDecode(persistedRow.read<String>('value')) as Map<String, dynamic>;
+      expect(persisted['country'], saved.country);
+      expect(persisted['legalName'], saved.legalName);
+      expect(persisted['logoFileName'], saved.logoFileName);
+      expect(persisted['defaultSaleInvoiceCurrency'],
+          saved.defaultSaleInvoiceCurrency);
+      final persistedDocumentNumbering =
+          persisted['documentNumbering'] as Map<String, dynamic>;
+      expect(persistedDocumentNumbering['invoicePrefix'],
+          saved.documentNumbering.invoicePrefix);
+      expect(persisted['branches'], saved.branches.map((item) => item.toJson()).toList());
       if (saved.country == 'W14 winner A') {
         expect(saved.legalName, 'Concurrent Legal A');
         expect(saved.logoFileName, 'concurrent-a.png');
