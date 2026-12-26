@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-008.reversal",
+      "manager": "M01",
+      "manager_head": "8889788b5edf5babd07a17a9df188f24b90906bd",
+      "witness_revision": "8889788b5edf5babd07a17a9df188f24b90906bd",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_reversal_test.dart",
+      "line": 15,
+      "end_line": 174,
+      "selector": "AUD-T01C-M01-W2-EXP008-REVERSAL reversing settlement restores drawer and payable journal",
+      "reason": "A 45.00 cash withdrawal settles the posted credit expense, then its exact operation reference is reversed. Static review confirms the linked incoming compensation row, drawer and expected-cash restoration from 55.00 to 100.00, reversed operation reason/status, and posted linked accounting reversal journal. This supports the settlement reversal axis; execution remains NOT_RUN."
+    }
+  ]
+}
