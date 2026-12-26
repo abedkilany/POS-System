@@ -50603,6 +50603,66 @@
       "line": 18,
       "end_line": 119,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "86233b7bdf9a5617e38394558483a426d2a8f275",
+      "requirement_id": "EXP-007.physical_reads_writes",
+      "witness_ref": "1bb8ec3ac35ef214182bd12acb6eced95f14bd2e",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+      "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+      "reason": "The owner-route witness reads the persisted expense status and cancellation reason, the SQLite-backed sync_changes_v1 collection for the exact expense/cancel event and payload, and the linked reversal journal. Static review supports the persisted read/write axis; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 137,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "86233b7bdf9a5617e38394558483a426d2a8f275",
+      "requirement_id": "EXP-007.cross_module",
+      "witness_ref": "86233b7bdf9a5617e38394558483a426d2a8f275",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+      "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+      "reason": "The expense cancellation route is followed by independent persisted checks for the cancel sync event, swapped accounting journal lines, and Cash Ledger expense and reversal rows linked by reversal_of_id at the fixture amount. Static review supports the requested cross-module linkage; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 160,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "2345c92fa6ff7e24c0541d0184489e8f6069a460",
+      "requirement_id": "EXP-010.normal",
+      "witness_ref": "2345c92fa6ff7e24c0541d0184489e8f6069a460",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_statement_dispatch_test.dart",
+      "selector": "EXP-010.normal ExpensePage statement action dispatches to the print platform",
+      "reason": "The ExpensesPage owner route seeds a posted expense, opens the statement action, accepts its default interval and all-account filter, then observes exactly one successful PrintingPlatform.layoutPdf dispatch named expense-statement. It makes no PDF content or calculation claim. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 58,
+      "end_line": 96,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "50350343b542f6b45b64e13016cf5191f93f6dca",
+      "requirement_id": "EXP-007.retry_idempotency",
+      "witness_ref": "50350343b542f6b45b64e13016cf5191f93f6dca",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_replay_test.dart",
+      "selector": "AUD-T01C-M01-W2-EXP007-RETRY replaying posted expense cancellation leaves one durable reversal",
+      "reason": "The same posted expense cancellation is submitted twice. Static source review confirms cancelExpense returns before reversal and sync recording when the expense is already cancelled; the witness independently checks one linked posted reversal and exactly one persisted cancellation sync event. This supports sequential retry idempotency; concurrent behavior is not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 82,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88284,6 +88344,82 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 18,
         "end_line": 119,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-007.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner-route witness reads the persisted expense status and cancellation reason, the SQLite-backed sync_changes_v1 collection for the exact expense/cancel event and payload, and the linked reversal journal. Static review supports the persisted read/write axis; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "86233b7bdf9a5617e38394558483a426d2a8f275",
+        "requirement_id": "EXP-007.physical_reads_writes",
+        "witness_ref": "1bb8ec3ac35ef214182bd12acb6eced95f14bd2e",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+        "reason": "The owner-route witness reads the persisted expense status and cancellation reason, the SQLite-backed sync_changes_v1 collection for the exact expense/cancel event and payload, and the linked reversal journal. Static review supports the persisted read/write axis; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 137,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-007.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The expense cancellation route is followed by independent persisted checks for the cancel sync event, swapped accounting journal lines, and Cash Ledger expense and reversal rows linked by reversal_of_id at the fixture amount. Static review supports the requested cross-module linkage; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "86233b7bdf9a5617e38394558483a426d2a8f275",
+        "requirement_id": "EXP-007.cross_module",
+        "witness_ref": "86233b7bdf9a5617e38394558483a426d2a8f275",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+        "reason": "The expense cancellation route is followed by independent persisted checks for the cancel sync event, swapped accounting journal lines, and Cash Ledger expense and reversal rows linked by reversal_of_id at the fixture amount. Static review supports the requested cross-module linkage; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 160,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-010.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The ExpensesPage owner route seeds a posted expense, opens the statement action, accepts its default interval and all-account filter, then observes exactly one successful PrintingPlatform.layoutPdf dispatch named expense-statement. It makes no PDF content or calculation claim. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "2345c92fa6ff7e24c0541d0184489e8f6069a460",
+        "requirement_id": "EXP-010.normal",
+        "witness_ref": "2345c92fa6ff7e24c0541d0184489e8f6069a460",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_statement_dispatch_test.dart",
+        "selector": "EXP-010.normal ExpensePage statement action dispatches to the print platform",
+        "reason": "The ExpensesPage owner route seeds a posted expense, opens the statement action, accepts its default interval and all-account filter, then observes exactly one successful PrintingPlatform.layoutPdf dispatch named expense-statement. It makes no PDF content or calculation claim. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 58,
+        "end_line": 96,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-007.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The same posted expense cancellation is submitted twice. Static source review confirms cancelExpense returns before reversal and sync recording when the expense is already cancelled; the witness independently checks one linked posted reversal and exactly one persisted cancellation sync event. This supports sequential retry idempotency; concurrent behavior is not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "50350343b542f6b45b64e13016cf5191f93f6dca",
+        "requirement_id": "EXP-007.retry_idempotency",
+        "witness_ref": "50350343b542f6b45b64e13016cf5191f93f6dca",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_replay_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-RETRY replaying posted expense cancellation leaves one durable reversal",
+        "reason": "The same posted expense cancellation is submitted twice. Static source review confirms cancelExpense returns before reversal and sync recording when the expense is already cancelled; the witness independently checks one linked posted reversal and exactly one persisted cancellation sync event. This supports sequential retry idempotency; concurrent behavior is not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 82,
         "execution": "NOT_RUN"
       }
     }

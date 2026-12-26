@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-007.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "86233b7bdf9a5617e38394558483a426d2a8f275",
+      "witness_revision": "1bb8ec3ac35ef214182bd12acb6eced95f14bd2e",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+      "line": 20,
+      "end_line": 137,
+      "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+      "reason": "The owner-route witness reads the persisted expense status and cancellation reason, the SQLite-backed sync_changes_v1 collection for the exact expense/cancel event and payload, and the linked reversal journal. Static review supports the persisted read/write axis; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-007.cross_module",
+      "manager": "M01",
+      "manager_head": "86233b7bdf9a5617e38394558483a426d2a8f275",
+      "witness_revision": "86233b7bdf9a5617e38394558483a426d2a8f275",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+      "line": 20,
+      "end_line": 160,
+      "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+      "reason": "The expense cancellation route is followed by independent persisted checks for the cancel sync event, swapped accounting journal lines, and Cash Ledger expense and reversal rows linked by reversal_of_id at the fixture amount. Static review supports the requested cross-module linkage; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-010.normal",
+      "manager": "M01",
+      "manager_head": "2345c92fa6ff7e24c0541d0184489e8f6069a460",
+      "witness_revision": "2345c92fa6ff7e24c0541d0184489e8f6069a460",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_statement_dispatch_test.dart",
+      "line": 58,
+      "end_line": 96,
+      "selector": "EXP-010.normal ExpensePage statement action dispatches to the print platform",
+      "reason": "The ExpensesPage owner route seeds a posted expense, opens the statement action, accepts its default interval and all-account filter, then observes exactly one successful PrintingPlatform.layoutPdf dispatch named expense-statement. It makes no PDF content or calculation claim. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-007.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "50350343b542f6b45b64e13016cf5191f93f6dca",
+      "witness_revision": "50350343b542f6b45b64e13016cf5191f93f6dca",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_replay_test.dart",
+      "line": 14,
+      "end_line": 82,
+      "selector": "AUD-T01C-M01-W2-EXP007-RETRY replaying posted expense cancellation leaves one durable reversal",
+      "reason": "The same posted expense cancellation is submitted twice. Static source review confirms cancelExpense returns before reversal and sync recording when the expense is already cancelled; the witness independently checks one linked posted reversal and exactly one persisted cancellation sync event. This supports sequential retry idempotency; concurrent behavior is not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}
