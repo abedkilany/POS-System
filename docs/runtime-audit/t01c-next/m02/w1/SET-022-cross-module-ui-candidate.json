@@ -1,0 +1,16 @@
+{
+  "worker": "M02-W1",
+  "requirement": "SET-022.cross_module",
+  "candidate_status": "ACCEPTANCE_READY_PENDING_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-SET-022-X-01 invoice currency setting selects product price override",
+  "test_path": "test/runtime_audit_t01c_m02_w1_default_invoice_currency_pricing_test.dart",
+  "source_refs": [
+    "lib/features/settings/settings_page_financial_actions.dart:31-60,161-181,205-240",
+    "lib/data/app_store_core_loading.dart:455-473",
+    "lib/data/app_store_pricing_costing.dart:210-250",
+    "lib/core/storage/sqlite/ventio_drift_database_methods_03.dart:414-423"
+  ],
+  "candidate_behavior": "A settings.manage actor changes the default sale invoice currency from USD to LBP in the General > Currencies and pricing dialog. The test reads the persisted store profile and confirms the LBP override remains 1,800,000. Before the UI change the product's selected USD price is 10; after the setting change, the pricing consumer selects the LBP override and converts it at 90,000 LBP/USD to USD 20.",
+  "scope_limit": "Covers the UI profile setting, its persisted value, and the local product price consumer for one fixed USD/LBP rate and one override. It does not claim invoice posting behavior, other currencies, exchange-rate update behavior, or remote sync delivery. The test is authored but unexecuted; architect review determines central disposition."
+}
