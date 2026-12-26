@@ -35,6 +35,7 @@ void main() {
   // AUD-T01C-M01-W3-EXP012-INVALID-BOUNDARY
   // AUD-T01C-M01-W3-EXP012-PERMISSIONS
   // AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES
+  // AUD-T01C-M01-W3-EXP012-CROSS_MODULE
   testWidgets(
     'expense category manager creates and persists a new active category',
     (tester) async {
@@ -115,6 +116,15 @@ void main() {
       expect(find.text('M01 W3 Created Category'), findsOneWidget);
       await tester.tap(find.text(tr.text('done')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final categoryDropdown =
+          find.byType(DropdownButtonFormField<String>).first;
+      await tester.tap(categoryDropdown);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final createdCategoryOption = find.text('M01 W3 Created Category');
+      expect(createdCategoryOption, findsOneWidget);
+      await tester.tap(createdCategoryOption);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
       final raw = LocalDatabaseService.getString(_categoriesKey);
       expect(raw, isNotNull);
       final categories = (jsonDecode(raw!) as List<dynamic>)
@@ -135,6 +145,8 @@ void main() {
             ],
           ).getSingle());
       expect(persistedSetting!.read<String>('value'), raw);
+      await tester.tap(find.text(tr.text('cancel')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(tester.takeException(), isNull);
     },
   );

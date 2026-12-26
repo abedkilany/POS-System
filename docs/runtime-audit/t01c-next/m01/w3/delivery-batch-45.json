@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "dcbb0b31a52285f797ff468987a67ade2cc08ca1",
+  "scope": "EXP-012 new expense category consumed by the expense-entry category selector",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-012.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP012-CROSS_MODULE",
+        "line": 38
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart#L38",
+      "verification_logic": "Create a new category through the nested manager, close the manager, open the expense form's category selector, find and select the newly created category, then verify the saved category setting directly in SQLite. This observes the category catalog reaching its consumer, the expense-entry form; the candidate does not assert a submitted expense or a downstream report.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": [
+    {
+      "requirement_id": "EXP-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "reason": "No approved replay contract for category creation is asserted."
+    },
+    {
+      "requirement_id": "EXP-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "reason": "No concurrent category edit contract is exercised."
+    },
+    {
+      "requirement_id": "EXP-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "reason": "No setting-write failure is injected."
+    },
+    {
+      "requirement_id": "EXP-012.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "reason": "No restart boundary is crossed."
+    }
+  ]
+}
