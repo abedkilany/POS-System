@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-007.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "aca51d30df7623d05e14eb70b564ef9654293889",
+      "witness_revision": "aca51d30df7623d05e14eb70b564ef9654293889",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_failure_atomicity_test.dart",
+      "line": 13,
+      "end_line": 100,
+      "selector": "AUD-T01C-M01-W2-SAL007-FAILURE-ATOMICITY return journal failure preserves sale inventory and sync state",
+      "reason": "The witness creates a credited sale, injects an abort at the sale_return journal insert, and asserts unchanged sale status/returned amount/version, stock, original posted journal count, no return journal, no credit note, and no return sync event. This structurally covers the specified precommit failure boundary; execution remains NOT_RUN."
+    }
+  ]
+}
