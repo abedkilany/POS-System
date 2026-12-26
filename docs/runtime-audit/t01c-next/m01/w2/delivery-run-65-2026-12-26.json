@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "1bb8ec3ac35ef214182bd12acb6eced95f14bd2e",
+  "scope": "Expense cancellation reaches both accounting and Cash Ledger reversals",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-007.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+        "line": 20
+      },
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:650-711; lib/core/services/cash_reversal_service.dart; Cash Ledger and Accounting journal",
+      "verification_logic": "The UI cancellation is followed by independent checks of cancelled expense state, the durable sync cancel event, swapped original/reversal journal lines, and the cash ledger's outgoing expense row plus linked incoming reversal row with matching amount.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; cross-module cancellation effects remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

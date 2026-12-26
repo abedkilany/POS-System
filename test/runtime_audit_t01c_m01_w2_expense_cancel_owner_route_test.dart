@@ -110,6 +110,29 @@ void main() {
           Map<String, dynamic>.from(cancelChange['payload'] as Map);
       expect(cancelPayload['status'], 'Cancelled');
       expect(cancelPayload['cancelReason'], 'M01 W2 owner-route reason');
+      final cashRows = await SqliteMigrationManager.database!.customSelect(
+        '''
+        SELECT id, type, direction, amount, reversal_of_id
+        FROM cash_ledger_transactions
+        WHERE reference_id = ?
+          AND reference_type IN ('expense', 'expense_reversal')
+          AND deleted_at = ''
+        ORDER BY reversal_of_id
+        ''',
+        variables: const <Variable<Object>>[Variable<String>(expenseId)],
+      ).get();
+      expect(cashRows, hasLength(2));
+      final originalCash = cashRows.singleWhere(
+        (row) => row.read<String>('type') == 'expense',
+      );
+      final reversedCash = cashRows.singleWhere(
+        (row) => row.read<String>('type') == 'reversal',
+      );
+      expect(originalCash.read<String>('direction'), 'out');
+      expect(reversedCash.read<String>('direction'), 'in');
+      expect((reversedCash.read<num>('amount')).toDouble(), amount);
+      expect(reversedCash.read<String>('reversal_of_id'),
+          originalCash.read<String>('id'));
       final reversal = await SqliteMigrationManager.database!.customSelect(
         '''
         SELECT SUM(original_line.debit) AS original_debit,
