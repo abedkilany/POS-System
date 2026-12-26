@@ -30,6 +30,10 @@ No branch is classified `DELETE_CANDIDATE`: the unique branches have distinct re
 
 GitHub's `state=all` PR listing currently exposes PR #1 (`codex/p0-ci-auth` → `main`), which does not name any of the audited heads. No PR linkage was observed for the 69 refs in that listing. M01/M02/M03 resume integrity is protected by retaining the seven requested architect/current refs and all nine exact worker delivery refs. Other branches are tag-preserved; their work must be restored from tags if needed.
 
+## Delivery and audit artifacts found at branch heads
+
+A filename scan across the original 69 branch trees found `docs/runtime-audit` handover files in 18 heads, checkpoint files in 67, evidence files in 38, decision files in 67, and source review files in 67. The retained worker delivery and architect/resume refs are preserved directly; the other 53 historical heads are preserved by verified annotated tags. This confirms artifact presence but does not claim the semantic contents are identical across branches.
+
 ## Limitations
 
 The repository contains many historical commits. This audit establishes ref names, heads, ancestry coverage against the approved 16, and immutable commit objects; it does not certify semantic equivalence of every cherry-pick or reimplementation. Therefore every unapproved head is retained, and deletion count is zero. `ARCHIVE_MANIFEST.csv` status is verified: 53 annotated tags are present on GitHub and each peeled target matches the original branch head SHA.
