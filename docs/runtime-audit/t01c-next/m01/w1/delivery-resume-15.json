@@ -1,29 +1,34 @@
 {
   "schema_version": 1,
   "worker": "M01-W1",
-  "base_commit": "796e819d864d3ea714ab59b40d50a5b4f8b7b6dd",
-  "scope": "SAL-017.restart exact removed-line state through persisted held cart and SQLite reopen",
+  "base_commit": "f2d49c9c",
+  "scope": "AUX-029 overlapping accounting sync recovery",
+  "reconciled_acceptances": [
+    {
+      "requirement_id": "PUR-012.reversal",
+      "architect_disposition": "ACCEPTED_NOT_RUN",
+      "source_delivery": "delivery-resume-14.json"
+    }
+  ],
   "bundle_summary": {
     "keys": 1,
     "review_candidates": 1,
-    "gap_characterizations": 0,
     "open_no_exact_witness": 0,
     "acceptance_claimed": false
   },
   "execution": "NOT_RUN",
   "requirements": [
     {
-      "requirement_id": "SAL-017.restart",
-      "axis": "restart",
-      "current_status": "PARTIAL",
+      "requirement_id": "AUX-029.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
       "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_held_restart_test.dart",
-        "selector": "removed cart line stays absent when remaining held cart is restored after SQLite reopen",
-        "line": 28
+        "test_path": "test/runtime_audit_t01c_m01_w1_accounting_sync_recovery_concurrency_test.dart",
+        "selector": "AUX-029.concurrency overlapping startup recovery captures one accounting delta"
       },
-      "verification_logic": "Adds two distinct products to the sales cart, removes the first line, explicitly saves the remaining cart through the held-cart workflow, closes and reopens the existing SQLite store with a fresh AppStore and SalesPage, then restores the held cart. The UI must show one cart line, only the kept product in the cart, and the removed product only in the product catalog. This checks the removed line's absence through a durable snapshot and reopen rather than inferring it from a new empty transient cart.",
       "proposed_status": "REVIEW_CANDIDATE",
-      "blocker": "Candidate is authored but NOT_RUN. Static flow: removal mutates the cart before hold serialization; held carts save/load through LocalDatabaseService; the exact post-reopen restored cart state is asserted.",
+      "verification_logic": "Overlap four calls to the owning startup recovery operation after seeding one durable accounting mutation. Assert one in-memory and serialized accounting delta, the payload's exact account identity, one durable pending queue row keyed to that delta ID, and a persisted recovery cursor.",
+      "blocker": "No static blocker found for this candidate. Execution remains NOT_RUN.",
       "execution": "NOT_RUN"
     }
   ]

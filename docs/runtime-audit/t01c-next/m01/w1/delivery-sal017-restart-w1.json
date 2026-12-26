@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "796e819d864d3ea714ab59b40d50a5b4f8b7b6dd",
+  "source_ledger_head": "569d95068dfb684fdfe2d7ac562df5a1cf982221",
+  "scope": "SAL-017.restart exact removed-line state through persisted held cart and SQLite reopen",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-017.restart",
+      "axis": "restart",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_line_held_restart_test.dart",
+        "selector": "removed cart line stays absent when remaining held cart is restored after SQLite reopen",
+        "line": 28
+      },
+      "verification_logic": "Adds two distinct products to the sales cart, removes the first line, explicitly saves the remaining cart through the held-cart workflow, closes and reopens the existing SQLite store with a fresh AppStore and SalesPage, then restores the held cart. The UI must show one cart line, only the kept product in the cart, and the removed product only in the product catalog. This checks the removed line's absence through a durable snapshot and reopen rather than inferring it from a new empty transient cart.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Candidate is authored but NOT_RUN. Static flow: removal mutates the cart before hold serialization; held carts save/load through LocalDatabaseService; the exact post-reopen restored cart state is asserted.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
