@@ -339,3 +339,6 @@ audit/t01c/next/m02/w1,34dd558ee648fb7d9da20925e8b85a688e8361f1,session-closeout
 audit/t01c/closeout/m02/w2,9384eab701ed0d5aa604e1b2929eda94d2a6abb0,session-closeout-2026-12-26,M02-W2 worker lane,published and remote head verified; worker stopped; NOT_RUN
 audit/t01c/closeout/m02/w3,7044ed9c3c430381537082ba593838a73f9e7780,session-closeout-2026-12-26,M02-W3 worker lane,published and remote head verified; worker stopped; NOT_RUN
 audit/t01c/next/architect-m02,30bd0f0a458b85f81bc51f0440453a463ea643f2,continuation-14-test-batch,M02 architect,published test batch; remote head verified before reconciliation; final architect head is in continuation-14 handover
+audit/t01c/next/m02/w1,2830430d3335e3f58d58fb86aab5b454bf04089b,continuation-14-worker-publish,M02-W1,two behavioral witness files published with expected parent; remote head verified
+audit/t01c/closeout/m02/w2,ad1f3ebc47f116b9601b510673e5d88bbcb03b3b,continuation-14-worker-publish,M02-W2,warehouse report permission witness published with expected parent; remote head verified
+audit/t01c/closeout/m02/w3,5e5c408754a8cfc529d83558a8b7c8349ecc8425,continuation-14-worker-publish,M02-W3,two behavioral witness files published with expected parent; remote head verified

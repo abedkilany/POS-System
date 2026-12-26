@@ -17,6 +17,6 @@ All evidence remains `NOT_RUN`.
 
 ## Worker production
 
-Three workers were spawned with requested `gpt-6-luna` / `high`; these model and reasoning values are verified from the spawn configuration. No separate runtime receipt is available. W1, W2 and W3 each produced behavioral test files in the architect checkout. No worker branch advanced in this batch. The architect runtime model/effort is not independently verifiable.
+Three workers were spawned with requested `gpt-6-luna` / `high`; these model and reasoning values are verified from the spawn configuration. No separate runtime receipt is available. Their witnesses were published to the existing worker refs with protected parent checks: W1 `2830430d3335e3f58d58fb86aab5b454bf04089b`, W2 `ad1f3ebc47f116b9601b510673e5d88bbcb03b3b`, and W3 `5e5c408754a8cfc529d83558a8b7c8349ecc8425`. The architect runtime model/effort is not independently verifiable.
 
 No application code changed. No test, Analyzer, Build, app or GitHub Action was run. No M01 or M03 requirement was changed.

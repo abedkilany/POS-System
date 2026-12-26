@@ -216,3 +216,6 @@ All items remain `NOT_RUN`. This list records unresolved technical boundaries; i
 ## M02 continuation 14 — 2026-12-26
 
 `INV-025.permissions` is closed for the warehouse inventory print action only. `SET-012.failure_atomicity` is PARTIAL, not closed: the existing witness proves a cache/durable-profile/outbox split on injected settings failure. `PRD-016.failure_atomicity` and `SEC-010.failure_atomicity` remain PARTIAL because their new witnesses demonstrate split/recovery behavior without atomic first-write rollback. `INV-014.failure_atomicity` remains PARTIAL because dirty recovery queue state and rollback are unproven. `SET-005.invalid_boundary` remains PARTIAL because the UI witness covers only the upper decimal-count range. The unresolved M02 queue is 132 requirements: 87 PARTIAL, 27 MISSING, 18 BLOCKED. All evidence remains `NOT_RUN`.
+
+
+Worker evidence for this continuation was published on the existing refs with expected-parent protection: W1 `2830430d3335e3f58d58fb86aab5b454bf04089b`, W2 `ad1f3ebc47f116b9601b510673e5d88bbcb03b3b`, W3 `5e5c408754a8cfc529d83558a8b7c8349ecc8425`. No worker branch was created or force-updated.
