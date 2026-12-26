@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "proposal_type": "central_review_acceptance",
+  "requirement_id": "DLV-004.concurrency",
+  "owner": "M01",
+  "lane": "M01-W3",
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "current_status": "MISSING",
+  "current_category": "UNRESOLVED",
+  "proposed_status": "ACCEPTED_NOT_RUN",
+  "proposed_category": "SCOPED_DIRECT_WITNESS",
+  "execution": "NOT_RUN",
+  "source_evidence": [
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/features/sales/delivery_notes_page.dart",
+      "lines": "160-172,249-255",
+      "rationale": "The selected delivery-note detail's Print action calls _printNote(note) and dispatches a PDF for that exact note."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/simple_report_pdf_service.dart",
+      "lines": "12-51",
+      "rationale": "The report service builds bytes and dispatches them through PrintService without mutating delivery-note or sale state."
+    }
+  ],
+  "test_witness": {
+    "revision": "d92ecff7fa16b541526761849112eba84b6e7505",
+    "path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+    "selector": "AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note",
+    "lines": "74-219",
+    "concurrency_lines": "201-217",
+    "full_file_sha256": "a02ccbf15be29a57e6db7a91e91b38d8501f5ec9a468fc13da02ebb983035b50",
+    "fixture": "Isolated phase-5 SQLite store with one product, a paid sale for three units, and a delivery note created from that sale. The DeliveryNotesPage owner route is used with deliveryNotesManage permission. The observer holds layoutPdf on a Completer barrier while two more explicit print intents are tapped before release.",
+    "independent_expected_outcomes": "The observer sees four calls and four PDF outputs, including the two overlapping calls. Independent SQL reads before and after dispatch return identical delivery_notes sale_id, status, and deleted_at fields. No widget exception is observed.",
+    "accepted_case_keys_before_proposal": []
+  },
+  "same_blob_overlap_review": "The pinned test file is also cited for other DLV-004 axes. This concurrency proposal relies on its separate barrier window and assertions at lines 201-217; it does not reuse those axes' assertions. The central DLV-004.concurrency row has no accepted case key.",
+  "rationale": "Two owner-route print operations overlap while external output is held behind a barrier. Each explicit intent produces one PDF, and durable delivery-note state remains identical before and after the overlapping dispatches. This is a static acceptance proposal only; no execution or central acceptance is claimed."
+}
