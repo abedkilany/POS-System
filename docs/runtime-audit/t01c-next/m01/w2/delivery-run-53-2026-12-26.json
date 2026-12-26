@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+  "scope": "ExpensesPage cancellation and exact posted journal reversal",
+  "bundle_summary": {"keys": 2, "review_candidates": 2, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-007.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+        "line": 19
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:453-459,689-739",
+      "verification_logic": "The ExpensesPage owner route opens the posted expense menu, enters a cancellation reason and confirms. Independent SQLite reads assert the expense is cancelled with the exact reason and a posted reversal journal exists.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; expense cancellation owner route remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-007.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+        "line": 19
+      },
+      "source_reference": "lib/core/services/accounting_service_journal_reversals.dart; journal_entries and journal_lines",
+      "verification_logic": "For a fixture expense of 27.00, independent SQLite aggregation compares original and reversal journal-line debits and credits by matching account IDs. The candidate asserts each reversal side swaps the original side and total original debits plus credits equal the fixture amount.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; reversal amounts remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
