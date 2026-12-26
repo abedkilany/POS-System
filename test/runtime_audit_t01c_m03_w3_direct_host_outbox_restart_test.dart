@@ -23,7 +23,7 @@ void main() {
         syncMode: SyncMode.directConnected,
         secureStorageValues: secureValues,
       );
-      addTearDown(fixture.close);
+      addTearDown(() => fixture.close());
 
       await fixture.store.sync.updateAppIdentityLocalOnly(
         fixture.store.runtime.identity.copyWith(activeSyncTransport: 'direct'),
