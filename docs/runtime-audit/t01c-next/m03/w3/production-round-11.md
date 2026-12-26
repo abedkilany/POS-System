@@ -1,0 +1,7 @@
+# M03-W3 T01c Production Round 11
+
+- Reviewed `AUX-005.retry_idempotency` from the current central ledger. The exact retry identity and one-row persistence behavior already have a direct SQLite witness in `test/runtime_audit_w21_assistant_history_behavior_test.dart`, selector `failed exchange retry reuses its row and preserves the original question` (lines 243–302). It checks retry by the same `exchangeId`, preserves the original question, and reads the completed exchange back from SQLite.
+- The UI path delegates retry to `AssistantChatHistoryStore.retryExchange` (`lib/features/assistant/assistant_chat_page_split_02.dart`, lines 320–324). `AssistantChatPage` constructs its conversation service directly (split_02.dart, lines 3–5), so a new end-to-end provider retry witness would need an injectable provider transport seam. No distinct non-duplicate behavioral selector was identified in this pass.
+- Blocker/next action: review and link the existing W21 direct persistence witness for `AUX-005.retry_idempotency`; do not add a duplicate store-level retry test. A follow-up UI transport test needs a page/service injection seam or an approved deterministic provider boundary.
+- Requested/assigned worker configuration: `gpt-6-luna` / `high`. Runtime configuration is not introspectable and remains unverified.
+- No application code or test files changed. Static source inspection only; tests, analyzer, build, app, and Actions were not run. Execution remains `NOT_RUN`.
