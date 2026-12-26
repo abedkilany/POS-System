@@ -254,8 +254,8 @@
           "newly_accepted": 17,
           "assigned": 212,
           "ACCEPTED_NOT_RUN": 147,
-          "still_open": 65,
-          "MISSING": 15,
+          "still_open": 66,
+          "MISSING": 16,
           "BLOCKED": 4,
           "PARTIAL": 46,
           "head": "ded01a071d58c6008b3de1bb83a7c6a78d32ce05"
@@ -264,9 +264,9 @@
           "newly_accepted": 39,
           "assigned": 212,
           "ACCEPTED_NOT_RUN": 138,
-          "still_open": 70,
+          "still_open": 69,
           "PARTIAL": 43,
-          "MISSING": 23,
+          "MISSING": 22,
           "BLOCKED": 4,
           "head": "a327411d7abc76fa716dec05c4aaa8d8267863e3"
         }
@@ -719,5 +719,6 @@
   "continuation_40_newly_accepted": 3,
   "continuation_40_partial_status_updates": 2,
   "continuation_41_newly_accepted": 1,
-  "continuation_41_partial_status_updates": 2
+  "continuation_41_partial_status_updates": 2,
+  "continuation_42_reassigned_keys": 1
 }

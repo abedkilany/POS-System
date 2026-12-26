@@ -350,3 +350,6 @@ Worker heads: W1 `3e016e74f69dfc0c8d5aaf6eaf7a9b76b6d008e7`; W2 `fa3bafd23a43a8a
 Verified ledger: 3,428 mandatory pairs, 2,334 accepted, 735 PARTIAL, 316 MISSING, 43 BLOCKED (1,094 open). M03: 594 accepted, 94 PARTIAL, 69 MISSING, and 6 BLOCKED (169 open). Accepted since checkpoint 49: `SYS-012.concurrency`. `SYS-005.reversal` and `AUX-025.sync` are PARTIAL/open after scoped failure/endpoint witnesses. All executions remain `NOT_RUN`.
 
 Worker heads: W1 `ded01a071d58c6008b3de1bb83a7c6a78d32ce05`; W2 `171e9ded61ff06ee62e3bdedf6eafcc7f53a3c42`; W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested model configuration remains `gpt-6-luna / high`, runtime unverified.
+
+
+W1 now owns reassigned `AUX-024.concurrency` from M03-W3 after reporting its prior remaining missing set was blocked or duplicated. This assignment has no candidate disposition yet.

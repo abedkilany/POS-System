@@ -347,3 +347,6 @@ Two additional scoped witnesses were accepted: `SYS-037.concurrency` and `AUX-02
 ## Continuation 41 — M03 endpoint and database concurrency
 
 One more witness was accepted: `SYS-012.concurrency`. Two new keys moved to PARTIAL: `SYS-005.reversal` and `AUX-025.sync`. Current global ledger: 2,334 accepted, 735 partial, 316 missing, 43 blocked (1,094 open); M03: 594 accepted, 94 partial, 69 missing, 6 blocked (169 open). W1 also documented missing deterministic seams for after-login backup and release-updater parent routes; no status change was made for those blockers. All execution remains `NOT_RUN`.
+
+
+W1’s prior MISSING set had no remaining directly testable key under current constraints. The architect reassigned `AUX-024.concurrency` from M03-W3 to W1 for the automatic LAN overlap boundary; it remains MISSING and is under review. W3 was told to avoid this key.

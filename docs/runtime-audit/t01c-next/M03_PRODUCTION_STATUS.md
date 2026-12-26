@@ -424,3 +424,6 @@ M03 now has 593 accepted, 92 PARTIAL, 72 MISSING, and 6 BLOCKED (170 open). Acce
 ## Continuation 41 update
 
 M03 has 594 `ACCEPTED_NOT_RUN`, 94 `PARTIAL`, 69 `MISSING`, and 6 `BLOCKED` (169 open). Accepted: `SYS-012.concurrency`. Partial: `SYS-005.reversal` and `AUX-025.sync`. `AUX-012` after-login scheduling and `AUX-056` release update wrapper remain blocked by unavailable deterministic platform/time seams under the no-app/build restriction; see BLOCKERS.md.
+
+
+W1’s remaining assigned missing set is blocked by platform/time seams or a single-use replay contract. `AUX-024.concurrency` has been moved from W3 to W1 for a fresh LAN auto-sync overlap witness; no status change yet.

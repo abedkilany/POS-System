@@ -164,3 +164,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 - `AUX-012.normal`/`.sync` remain MISSING because app-after-login waits 15 seconds and dispatches to child backup workers with fixed wall-clock thresholds; no clock seam exists, so child tests do not establish the parent wrapper route.
 - `AUX-025.sync` is PARTIAL: the direct Host endpoint accepts a serialized Client push and returns an ACK, but the witness bypasses the automatic controller and live peer session. `SYS-005.reversal` is PARTIAL because an injected identity-write abort leaves memory and SQLite divergent, with no compensating state/history proof.
+
+
+- W1’s previous lane is exhausted for directly testable MISSING keys. `AUX-024.concurrency` is reassigned from W3 to W1 for a new LAN auto-controller overlap case; it remains MISSING until a static witness is reviewed.
