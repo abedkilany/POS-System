@@ -430,3 +430,6 @@ Accepted `AUX-077.sync`: the actual Settings pairing timer posts the code/store/
 ## Continuation 55 — Direct repair state after reopen
 
 Accepted `AUX-075.restart`: the monitoring repair route’s local Host link/name/token survives reopening the same file-backed store. Global ledger: 2,346 accepted, 739 PARTIAL, 300 MISSING, and 43 BLOCKED (1,082 open); M03: 606 accepted, 98 PARTIAL, 53 MISSING, and 6 BLOCKED (157 open). Evidence remains `NOT_RUN`.
+
+
+W1 now owns `AUX-043.invalid_boundary`, transferred from W2 to cover failed startup-timing details copied through the actual DiagnosticsPage action. It remains MISSING pending a scoped witness.

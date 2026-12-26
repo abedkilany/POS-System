@@ -432,3 +432,5 @@ Accepted `AUX-077.sync`: the actual Settings pairing-status timer sends the exac
 ## Active checkpoint 64 — M03 Direct repair registry reopen
 
 Accepted `AUX-075.restart`: the file-backed Direct monitoring repair/re-list path populates the local Host registry, and the repaired Host link, refreshed name, and Client token survive reopening the same store. Global balance: 2,346 accepted, 739 PARTIAL, 300 MISSING, and 43 BLOCKED (1,082 open). M03: 606 accepted, 98 PARTIAL, 53 MISSING, and 6 BLOCKED (157 open). All execution remains `NOT_RUN`.
+
+W1 also owns `AUX-043.invalid_boundary`, reassigned from W2 for a failed startup-timing measurement preserved by the actual DiagnosticsPage clipboard action. Status remains MISSING pending review.

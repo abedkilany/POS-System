@@ -507,3 +507,6 @@ Accepted `AUX-077.sync` for the timer-driven Settings status POST, consumed resp
 ## Continuation 55 update
 
 Accepted `AUX-075.restart` for durable local registry state after the real monitoring repair/re-list route and same-store reopen. No remote persistence claim is made. M03 now has 606 accepted, 98 PARTIAL, 53 MISSING, and 6 BLOCKED (157 open). W1 head: `f74eb54d9d61e99e11b0ec831a82a7def2bf30be`. Execution remains `NOT_RUN`.
+
+
+`AUX-043.invalid_boundary` was reassigned from W2 to W1 for the real DiagnosticsPage clipboard output of a failed startup timing measurement. It remains MISSING pending review.
