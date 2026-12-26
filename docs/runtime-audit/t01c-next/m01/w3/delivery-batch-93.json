@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "291274f9ad7c1578251c6bbe5501459d3e3589d3",
+  "scope": "SAL-015 Catalog-to-Sales product and effective price handoff",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-015.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_cart_catalog_cross_module_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL015-CROSS-MODULE",
+        "line": 15
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_sale_cart_catalog_cross_module_test.dart#L15",
+      "verification_logic": "Create a Catalog product and a persisted wholesale price-list amount, independently read the durable product identity/stock, then add that product from SalesPage using the wholesale tier and assert the cart line renders the product code, effective 9.00 unit price, and quantity one. This traces Catalog price/product data into a Sales draft line; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
