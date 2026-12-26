@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-012.permissions",
+      "manager": "M01",
+      "manager_head": "71689e57f4cf9dbb32895697c17fcd57c5d5a9a8",
+      "witness_revision": "71689e57f4cf9dbb32895697c17fcd57c5d5a9a8",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+      "line": 33,
+      "end_line": 63,
+      "selector": "AUD-T01C-M01-W3-EXP012-PERMISSIONS",
+      "reason": "The witness starts ExpensesPage with an expensesView-only actor and inspects the exact Add Expense action, confirming it is disabled so the nested category-manager route cannot be opened. It then switches to an expensesManage actor and reaches the category manager through the parent route. This establishes the relevant denied and authorized actor boundary for the grouped category-management action; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
