@@ -71,7 +71,7 @@ Future<double> _warehouseQuantity(
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  test('AUD-T01C-W12-012 traceBatch rejects bad bounds and follows a transfer batch',
+  test('AUD-T01C-W12-012 AUD-T01C-M02-W2-INV-023-PH-01 traceBatch reads the transfer batch postimage',
       () async {
     // AUD-T01C-W12-INV023-INVALID_BOUNDARY
     // AUD-T01C-W12-INV023-PERMISSIONS
@@ -121,7 +121,7 @@ void main() {
       ],
     ).getSingle();
     final persistedTransferMovement = await SqliteMigrationManager.database!.customSelect(
-      "SELECT movement_type, quantity, reference_id, movement_group_id "
+      "SELECT id, movement_type, quantity, reference_id, movement_group_id "
       "FROM stock_movements WHERE batch_id = ? AND store_id = ? "
       "AND movement_type = 'transfer_in' AND deleted_at = ''",
       variables: <Variable<Object>>[
@@ -176,6 +176,16 @@ void main() {
       (trace['references'] as Map<String, dynamic>)['warehouseTransfer'],
       contains(order.id),
     );
+    final tracedTransferMovement =
+        (trace['movements'] as List<dynamic>).cast<Map<String, dynamic>>()
+            .singleWhere(
+      (movement) =>
+          movement['id'] == persistedTransferMovement.read<String>('id'),
+    );
+    expect(tracedTransferMovement['movementType'], 'transfer_in');
+    expect(tracedTransferMovement['quantity'], 2);
+    expect(tracedTransferMovement['referenceId'], order.id);
+    expect(tracedTransferMovement['movementGroupId'], order.id);
   });
 
   test('AUD-T01C-W12-013 integrity audit flags broken transfer batch conservation',
