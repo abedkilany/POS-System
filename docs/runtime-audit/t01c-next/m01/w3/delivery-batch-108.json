@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "c443a70de690580d96f0bb319179f53985a2ca20",
+  "scope": "CashPage transfer reaches both cash locations and cash ledger",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-005.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_transfer_physical_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH005-CROSS-MODULE",
+        "line": 154
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_cash_transfer_physical_test.dart#L154",
+      "verification_logic": "Drive a cash transfer from CashPage between a drawer and vault, then independently query the transfer, both resulting cash-location balances, and both cash-ledger rows. This maps the UI action into durable cash transfer and cash-ledger state; the companion physical-trace witness checks journal balancing. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
