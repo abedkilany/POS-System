@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+  "scope": "PUR-001 retry gap and three source-backed accounting concerns",
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "PUR-001.retry_idempotency",
+      "owner": "M01-W3",
+      "old_status": "PARTIAL",
+      "old_category": "TEST_ONLY",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/purchases/purchases_page_dialog_actions_02.dart",
+          "lines": "431-490",
+          "rationale": "The purchase dialog Save callback enters savePurchaseFromDialog without an in-flight guard, then calls createPurchase for a new purchase. Its dialog close state is checked only by cancelPurchaseDialog at lines 516-525."
+        },
+        {
+          "path": "lib/data/app_store_purchases_create.dart",
+          "lines": "29-62, 89-107, 164-174",
+          "rationale": "Each createPurchase call awaits product flush and reads persisted sequence state, increments the counter, constructs a new purchase id, then inserts that purchase in its own SQLite transaction. Repeating the dialog callback can therefore allocate and persist two distinct draft identities; no request id or duplicate guard is visible on this route."
+        }
+      ],
+      "test_candidate": {
+        "test_revision": "238934aa787d9585da79a20c4956ccf9800cb065",
+        "path": "test/runtime_audit_t01c_m01_w3_purchase_dialog_retry_test.dart",
+        "selector": "purchase dialog repeated in-flight save callback writes one durable draft",
+        "lines": "23-123",
+        "sha256": "e1ff0ca3400a71b7325b3d7299fad4bea8f19adec5f1d1d31ef1f4b6753626ff",
+        "fixture": "Isolated phase-5 SQLite store; one owner-routed PurchasesPage dialog, one supplier, one zero-stock product, and one line with quantity 2 and unit cost 6. The same visible Save callback is invoked twice before pumping completion.",
+        "independent_expected_outcomes": "Exactly one in-memory draft and one durable purchases row; exactly one durable purchase_items row for quantity 2 and unit cost 6, subtotal 12, and product stock remains 0 because the dialog's receiveNow default is false.",
+        "evidence_limit": "The test is authored but not executed. Static code flow predicts duplicate identities; this proposal does not claim a runtime failure or acceptance."
+      },
+      "expected_invariant": "A repeated in-flight save intent from the purchase dialog produces exactly one purchase draft and one set of durable side effects, matching the existing workstation requirement.",
+      "minimal_proposed_fix": "Add an in-flight guard to the dialog save path and clear it safely on failure; keep any retry after a failed attempt from reusing partially committed side effects.",
+      "future_focused_test": "Execute the new isolated dialog test and retain independent SQLite row and inventory assertions; separately verify a failed first attempt permits one safe retry.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-011.sync",
+      "owner": "M01-W3",
+      "old_status": "MISSING",
+      "old_category": "IMPLEMENTATION_DEFECT",
+      "proposed_status": "MISSING",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/core/services/accounting_service_cash_transfers.dart",
+          "lines": "449-495",
+          "rationale": "createCheque inserts the cheque into cheques, notifies, and writes the audit log; this function has no explicit sync enqueue or snapshot serialization call."
+        },
+        {
+          "path": "lib/core/snapshot/unified_snapshot.dart",
+          "lines": "128-161",
+          "rationale": "The accounting and cash snapshot collection lists omit cheques, so the existing unified snapshot route does not carry the cheque family."
+        },
+        {
+          "path": "lib/features/accounting/accounting_page_advanced_operations.dart",
+          "lines": "87-149",
+          "rationale": "The Accounting owner UI reaches AccountingService.createCheque through the cheque form."
+        }
+      ],
+      "rationale": "The existing negative evidence remains consistent with the source: the indexed cheque route writes a durable cheque while the unified snapshot registry omits cheques. There is no supported same-company receiving-state witness in this lane. This is a static missing-implementation finding, not a runtime result.",
+      "minimal_proposed_fix": "Under separately authorized production scope, register cheque state in a supported sync/export/import path with company and permission isolation and explicit delivery/ACK evidence.",
+      "future_focused_test": "Create a cheque through the owner route on one isolated store, sync to an authorized same-company receiver, and independently assert exact cheque fields and no cross-company disclosure.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.failure_atomicity",
+      "owner": "M01-W3",
+      "old_status": "BLOCKED",
+      "old_category": "IMPLEMENTATION_DEFECT",
+      "proposed_status": "BLOCKED",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/accounting/accounting_page_advanced.dart",
+          "lines": "249-257",
+          "rationale": "The Accounting owner route opens the accounting_branches master-data action."
+        },
+        {
+          "path": "lib/features/accounting/accounting_page_advanced_operations.dart",
+          "lines": "154-185",
+          "rationale": "After confirmation, the route calls createSimpleMasterData and refreshes only after it returns."
+        },
+        {
+          "path": "lib/core/services/accounting_service_accounting_helpers.dart",
+          "lines": "3-31, 123-147",
+          "rationale": "createSimpleMasterData awaits the master-row INSERT, then notifies mutation, then separately awaits _writeAuditLog. A late audit insert error can reject after the branch row already exists and observers have been notified."
+        },
+        {
+          "path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+          "lines": "1075-1100",
+          "rationale": "The existing test covers successful cost-center/branch inserts and duplicate-code rejection, not an injected late audit failure or unchanged durable state."
+        }
+      ],
+      "rationale": "The source ordering validates the previously recorded transaction concern. The current test seam does not inject an audit-write failure, so the key remains BLOCKED and no execution failure is claimed.",
+      "expected_invariant": "If branch creation reports failure at the audit stage, neither the master-data row nor its notification is externally visible; successful creation commits both the row and its audit record.",
+      "minimal_proposed_fix": "Place the branch insert and audit insert in one database transaction, and notify only after that transaction commits.",
+      "future_focused_test": "Use an isolated database or an authorized audit-write failure seam to fail the audit insert after the branch insert attempt, then independently query accounting_branches and accounting_audit_log and assert rollback of both effects.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-022.sync",
+      "owner": "M01-W3",
+      "old_status": "BLOCKED",
+      "old_category": "IMPLEMENTATION_DEFECT",
+      "proposed_status": "BLOCKED",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/core/services/accounting_service_accounting_helpers.dart",
+          "lines": "3-31",
+          "rationale": "createSimpleMasterData persists either cost_centers or accounting_branches and has no explicit sync enqueue."
+        },
+        {
+          "path": "lib/core/snapshot/unified_snapshot.dart",
+          "lines": "128-161",
+          "rationale": "Neither cost_centers nor accounting_branches is registered in the unified snapshot collection lists."
+        },
+        {
+          "path": "lib/features/accounting/accounting_page_advanced_operations.dart",
+          "lines": "154-185",
+          "rationale": "The owner route creates these master-data rows through createSimpleMasterData."
+        }
+      ],
+      "rationale": "Existing negative evidence remains source-consistent. The positive snapshot witness was removed; the current source does not identify a supported same-company delivery route or receiving-state assertion. Keep blocked pending implementation evidence or separate authorization.",
+      "minimal_proposed_fix": "Under separately authorized production scope, add both master-data families to an authorized sync/export/import contract with tenant isolation, conflict rules, and delivery/ACK behavior.",
+      "future_focused_test": "Create one cost center and one accounting branch on an isolated source store, transfer them to an authorized same-company receiver, and independently verify exact receiver rows plus denial of a different-company receiver.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
