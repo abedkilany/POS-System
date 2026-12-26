@@ -137,3 +137,7 @@ audit/t01c/next/m01/architect-resume,30e80a3,current-next,M01 architect,pre-batc
 audit/t01c/next/m01/w1-run-2026-12-25,b2a6db4248b49ce02a6b313d3af8a9ec6529570b,current-next,M01-W1 worker,PUR-008 reversal in progress; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,e89cb259fe5eb010be99d35f1cb71b997e4b72fa,current-next,M01-W2 worker,PUR-001 reversal recheck assigned; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,148601f37055a9210f53c4424cc1b92691ddaff1,current-next,M01-W3 worker,AUX-074 recovery accepted in batch 46; next candidate discovery in progress; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,2dd0a26,current-next,M01 architect,pre-batch-47 verified head; batches 45-46 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,7e86317e0a924da6ae5c119186b557eea7968ba1,current-next,M01-W1 worker,PUR-008 posted return reversal accepted in batch 47; SAL-019 physical reads/writes assigned next; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,102ffc0e7601fc36ce46b33169e4b584d45428ca,current-next,M01-W2 worker,PUR-001 draft deletion compensation accepted in batch 47; fresh candidate selection in progress; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,148601f37055a9210f53c4424cc1b92691ddaff1,current-next,M01-W3 worker,AUX-074 recovery accepted in batch 46; SAL-019 invalid boundary assigned next; execution NOT_RUN

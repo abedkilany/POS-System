@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-008.reversal",
+      "manager": "M01",
+      "manager_head": "7e86317e0a924da6ae5c119186b557eea7968ba1",
+      "witness_revision": "7e86317e0a924da6ae5c119186b557eea7968ba1",
+      "test_path": "test/runtime_audit_t01c_m01_w1_pur008_posted_return_reversal_test.dart",
+      "line": 20,
+      "end_line": 264,
+      "selector": "AUD-T01C-W01-PUR008-REVERSAL edited posted return preserves linked compensations and history",
+      "reason": "The guarded owner path creates a received purchase, fully returns it, then edits that same posted return to a smaller quantity. Independent SQL verifies the returned document/version and replacement line, each rebuilt receipt movement paired with its linked negative reversal, zero net stock movement, reversed and posted journal pairs with inverse totals and no active purchase journal, supplier invoice/return ledger amounts, no cash movement, and linked return/edit-return audit and sync actions. This directly exercises the posted return reversal/rebuild pipeline; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "PUR-001.reversal",
+      "manager": "M01",
+      "manager_head": "102ffc0e7601fc36ce46b33169e4b584d45428ca",
+      "witness_revision": "102ffc0e7601fc36ce46b33169e4b584d45428ca",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_draft_reversal_test.dart",
+      "line": 14,
+      "end_line": 146,
+      "selector": "AUD-T01C-M01-W2-PUR001-REVERSAL draft creation then owner delete retains only linked tombstone and lifecycle evidence",
+      "reason": "The draft create operation is followed by the supported owner delete action on the same purchase identity. Independent SQL confirms the draft becomes a tombstone with no active row, retains its exact purchase line, records create and delete sync events plus the delete audit under the same ID, and leaves inventory, stock movement, journal, supplier transaction, and cash ledger counts unchanged. This establishes the documented semantic compensation for an unreceived draft; execution remains NOT_RUN."
+    }
+  ]
+}
