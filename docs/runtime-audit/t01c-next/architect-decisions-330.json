@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-007.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "fb35944411fbd4f97aac6e6da71b08fbc1c9d2ef",
+      "witness_revision": "fb35944411fbd4f97aac6e6da71b08fbc1c9d2ef",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_full_replay_test.dart",
+      "line": 14,
+      "end_line": 118,
+      "selector": "AUD-T01C-M01-W2-SAL007-RETRY-IDEMPOTENCY repeating full return leaves one credit note and one stock restoration",
+      "reason": "The witness performs the full-return intent, reauthorizes the same actor, and retries it. The replay is rejected after the sale is fully returned, while SQLite stock remains at the post-return amount and credit-note, posted return-journal, and durable return-event cardinalities remain one. This supports retry idempotency for full sale return; execution remains NOT_RUN."
+    }
+  ]
+}
