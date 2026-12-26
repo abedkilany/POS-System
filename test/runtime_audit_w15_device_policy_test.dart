@@ -352,7 +352,7 @@ void main() {
     },
   );
 
-  test('AUD-T01C-W15-009 persisted invoice print settings select configured output',
+  test('AUD-T01C-W15-009 AUD-T01C-M02-W2-SET-012-PH-01 persisted invoice print settings select configured output',
     // Pair case IDs: AUD-T01C-W15-044, AUD-T01C-W15-045, AUD-T01C-W15-046, AUD-T01C-W15-073
     () async {
     await store.sync.ensureLoaded();
@@ -375,9 +375,17 @@ void main() {
         .customSelect(
       "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
     ).getSingle();
+    final authoritativeProfileRow = await SqliteMigrationManager.database!
+        .customSelect(
+      "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+    ).getSingle();
     final mirroredProfile =
         jsonDecode(mirroredProfileRow.read<String>('value'))
             as Map<String, dynamic>;
+    final authoritativeProfile =
+        jsonDecode(authoritativeProfileRow.read<String>('value'))
+            as Map<String, dynamic>;
+    expect(authoritativeProfile, mirroredProfile);
     final mirroredPrintSettings =
         mirroredProfile['printSettings'] as Map<String, dynamic>;
     final mirroredInvoiceSettings =
