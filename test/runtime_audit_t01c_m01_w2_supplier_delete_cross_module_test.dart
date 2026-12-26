@@ -1,5 +1,11 @@
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/features/suppliers/suppliers_page.dart';
+import 'package:ventio/models/app_user.dart';
+import 'package:ventio/models/user_role.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/models/supplier.dart';
@@ -90,4 +96,61 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'AUD-T01C-M01-W2-SUP003-NORMAL supplier owner action deletes confirmed supplier',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      const supplierId = 'm01-w2-supplier-owner-delete';
+      const supplierName = 'M01 W2 owner-route supplier';
+      await store.commerce.addOrUpdateSupplier(
+        const Supplier(id: supplierId, name: supplierName, phone: '', address: ''),
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm01-w2-supplier-deleter',
+          fullName: 'M01 W2 supplier deleter',
+          username: 'm01-w2-supplier-deleter',
+          roleId: 'm01-w2-supplier-deleter-role',
+          passwordHash: '',
+        ),
+        currentRole: 'M01 W2 supplier deleter',
+        permissions: const <AppPermission>{AppPermission.suppliersView, AppPermission.suppliersManage},
+        rememberLogin: false,
+      );
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: SuppliersPage(store: store),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(supplierName), findsOneWidget);
+      final tr = AppLocalizations.of(tester.element(find.byType(SuppliersPage)));
+      await tester.tap(find.byTooltip(tr.text('delete')).last);
+      await tester.pumpAndSettle();
+      expect(find.text(tr.text('confirm_delete')), findsOneWidget);
+      await tester.tap(find.text(tr.text('delete')).last);
+      await tester.pumpAndSettle();
+
+      final persisted = await SqliteMigrationManager.database!.customSelect(
+        'SELECT id, deleted_at FROM suppliers WHERE id = ?',
+        variables: const <Variable<Object>>[Variable<String>(supplierId)],
+      ).getSingle();
+      expect(persisted.read<String>('id'), supplierId);
+      expect(persisted.read<String>('deleted_at'), isNotEmpty);
+    },
+  );
+
 }
