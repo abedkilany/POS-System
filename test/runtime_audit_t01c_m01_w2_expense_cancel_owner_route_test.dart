@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -91,6 +93,23 @@ void main() {
       ).getSingle();
       expect(state.read<String>('expense_status'), 'Cancelled');
       expect(state.read<String>('cancel_reason'), 'M01 W2 owner-route reason');
+      final syncState = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'sync_changes_v1' "
+        "UNION ALL SELECT value FROM local_key_values "
+        "WHERE key = 'sync_changes_v1' LIMIT 1",
+      ).getSingle();
+      final syncChanges = jsonDecode(syncState.read<String>('value'))
+          as List<dynamic>;
+      final cancelChange = syncChanges
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .singleWhere((item) =>
+              item['entityType'] == 'expense' &&
+              item['entityId'] == expenseId &&
+              item['operation'] == 'cancel');
+      final cancelPayload =
+          Map<String, dynamic>.from(cancelChange['payload'] as Map);
+      expect(cancelPayload['status'], 'Cancelled');
+      expect(cancelPayload['cancelReason'], 'M01 W2 owner-route reason');
       final reversal = await SqliteMigrationManager.database!.customSelect(
         '''
         SELECT SUM(original_line.debit) AS original_debit,

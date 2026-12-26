@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "5755bc2d732fe0eb14c7c1efea8589df9f398a3e",
+  "scope": "Expense cancellation writes a durable cancel event to the sync changes collection",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-007.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+        "line": 20
+      },
+      "source_reference": "lib/data/app_store_catalog_parties_expenses_expense_posting.dart:650-711; lib/data/app_store_persistence_sync_core_outbox.dart:92-160; sync_changes_v1 SQLite-backed setting",
+      "verification_logic": "After the ExpensesPage cancellation action, the test reads the persisted sync_changes_v1 JSON, locates the exact expense/cancel event and checks its payload records Cancelled status and the submitted reason. It separately checks the expense row and compensating journal lines.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; durable sync change remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
