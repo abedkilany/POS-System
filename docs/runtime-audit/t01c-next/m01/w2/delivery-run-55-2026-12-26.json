@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "6368fab6c664a223e177e180241253b9869a1da1",
+  "scope": "Held-cart save and restore update the persisted held-cart collection",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-003.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+        "line": 19
+      },
+      "source_reference": "lib/features/sales/sales_page_held_carts_scanner.dart:141-147,181-185",
+      "verification_logic": "Independent SQLite reads of the sale_held_carts_v1 setting verify that the product and held-cart name are serialized after hold, then verify the collection is empty after the owner route restores the cart. The restored cart line is also checked in the visible SalesPage UI.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; durable held-cart write/read behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

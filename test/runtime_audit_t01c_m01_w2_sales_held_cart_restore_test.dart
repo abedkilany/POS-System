@@ -85,6 +85,13 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, tr.text('hold')));
       await tester.pumpAndSettle();
 
+      final heldSnapshot = await SqliteMigrationManager.database!.customSelect(
+        "SELECT value FROM settings WHERE key = 'sale_held_carts_v1' "
+        "UNION ALL SELECT value FROM local_key_values "
+        "WHERE key = 'sale_held_carts_v1' LIMIT 1",
+      ).getSingle();
+      expect(heldSnapshot.read<String>('value'), contains(productId));
+      expect(heldSnapshot.read<String>('value'), contains('M01 W2 Restore Witness'));
       final restoreButton = find.text('${tr.text('restore')} (1)');
       expect(restoreButton, findsOneWidget);
       await tester.tap(restoreButton);
@@ -112,8 +119,7 @@ void main() {
         LIMIT 1
         ''',
       ).getSingle();
-      expect(saved.read<String>('value'), contains(productId));
-      expect(saved.read<String>('value'), contains('M01 W2 Restore Witness'));
+      expect(saved.read<String>('value'), '[]');
     },
   );
 }
