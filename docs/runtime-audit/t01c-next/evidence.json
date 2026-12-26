@@ -49718,6 +49718,21 @@
       "line": 90,
       "end_line": 266,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "9cac4f2b374075114eab72f948cd0ba0ff93f56d",
+      "requirement_id": "EXP-013.concurrency",
+      "witness_ref": "9cac4f2b374075114eab72f948cd0ba0ff93f56d",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_overlap_idempotency_test.dart",
+      "selector": "EXP-013.concurrency overlapping category editors persist one category",
+      "reason": "The visible category manager opens two add editors against the same shared category list before either is completed. Both editors submit the same category name; the second completion encounters the first editor's updated shared list and is prevented from adding a duplicate. The final persisted settings row is independently read and contains exactly one matching category. This is direct overlap of two in-flight create flows with a durable uniqueness invariant; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 86,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86316,6 +86331,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 90,
         "end_line": 266,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-013.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The visible category manager opens two add editors against the same shared category list before either is completed. Both editors submit the same category name; the second completion encounters the first editor's updated shared list and is prevented from adding a duplicate. The final persisted settings row is independently read and contains exactly one matching category. This is direct overlap of two in-flight create flows with a durable uniqueness invariant; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9cac4f2b374075114eab72f948cd0ba0ff93f56d",
+        "requirement_id": "EXP-013.concurrency",
+        "witness_ref": "9cac4f2b374075114eab72f948cd0ba0ff93f56d",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_overlap_idempotency_test.dart",
+        "selector": "EXP-013.concurrency overlapping category editors persist one category",
+        "reason": "The visible category manager opens two add editors against the same shared category list before either is completed. Both editors submit the same category name; the second completion encounters the first editor's updated shared list and is prevented from adding a duplicate. The final persisted settings row is independently read and contains exactly one matching category. This is direct overlap of two in-flight create flows with a durable uniqueness invariant; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 86,
         "execution": "NOT_RUN"
       }
     }

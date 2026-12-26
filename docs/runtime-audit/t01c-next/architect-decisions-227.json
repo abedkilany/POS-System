@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-013.concurrency",
+      "manager": "M01",
+      "manager_head": "9cac4f2b374075114eab72f948cd0ba0ff93f56d",
+      "witness_revision": "9cac4f2b374075114eab72f948cd0ba0ff93f56d",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_overlap_idempotency_test.dart",
+      "line": 17,
+      "end_line": 86,
+      "selector": "EXP-013.concurrency overlapping category editors persist one category",
+      "reason": "The visible category manager opens two add editors against the same shared category list before either is completed. Both editors submit the same category name; the second completion encounters the first editor's updated shared list and is prevented from adding a duplicate. The final persisted settings row is independently read and contains exactly one matching category. This is direct overlap of two in-flight create flows with a durable uniqueness invariant; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
