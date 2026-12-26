@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 401,
-    "ACCEPTED_NOT_RUN": 2474,
+    "PARTIAL": 399,
+    "ACCEPTED_NOT_RUN": 2476,
     "BLOCKED": 45,
     "MISSING": 508
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 72.1704,
-  "newly_accepted": 1162,
+  "accepted_percent_after": 72.2287,
+  "newly_accepted": 1164,
   "reopened_or_unanchored": 11,
-  "net_change": 1151,
-  "open_mandatory": 954,
-  "open_historical_planning": 231,
+  "net_change": 1153,
+  "open_mandatory": 952,
+  "open_historical_planning": 229,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 768,
+    "M01": 770,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 127,
+    "M01": 125,
     "M02": 363,
     "M03": 464
   },
@@ -656,8 +656,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 continuation batch 39 — AUX-079.permissions accepted statically; T01c remains open.",
-  "round_status": "M01 continuation continues; batch 39 accepted the Dashboard page/refresh permission boundary; execution remains NOT_RUN.",
+  "final_checkpoint": "M01 continuation batch 40 — ACC-022.cross_module and RPT-017.concurrency accepted statically; T01c remains open.",
+  "round_status": "M01 continuation continues; batch 40 accepted accounting branch scope and concurrent operational summary witnesses; execution remains NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,31 +665,31 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 14:35 UTC",
+    "timestamp_utc": "2026-12-26 14:45 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "bbd8573a49a2e1da7c9fb13310831ef62b9e9dee",
+    "architect_head_before_batch": "2695e14715e820c44f6762a3616bb19915535b99",
     "worker_heads": {
-      "M01-W1": "d0c48a748463f64923c6ff9da6d21bf984d4702e",
-      "M01-W2": "abcbae8d8d0d79a4440148c5dda7fa9c98a0f7f2",
+      "M01-W1": "c7dd52b652fea1ec219026715725db897a820748",
+      "M01-W2": "68be59fde8adc630b76ca32c3656350abda11f4f",
       "M01-W3": "b6f87899defff53d335fe17923b2bc00be9f8f46"
     },
-    "worker_state": "Three workers active on disjoint M01 follow-ups: W1 ACC-022.cross_module; W2 RPT-017.concurrency; W3 next open key after AUX-079.permissions.",
+    "worker_state": "Three workers active on disjoint M01 keys: W1 next open key after ACC-022.cross_module; W2 next key after RPT-017.concurrency; W3 AUX-079.permissions accepted and next key in progress.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 772,
-      "PARTIAL": 61,
+      "ACCEPTED_NOT_RUN": 774,
+      "PARTIAL": 59,
       "MISSING": 51,
       "BLOCKED": 15,
-      "open": 127,
+      "open": 125,
       "lane_open": {
         "M01-W1": 23,
         "M01-W2": 38,
-        "M01-W3": 65,
+        "M01-W3": 63,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "371 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module; 36 RPT-011.cross_module; 37 EXP-001.cross_module; 38 ACC-002.cross_module; 39 AUX-079.permissions)",
+    "accepted_decisions": "373 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module; 36 RPT-011.cross_module; 37 EXP-001.cross_module; 38 ACC-002.cross_module; 39 AUX-079.permissions; 40 ACC-022.cross_module and RPT-017.concurrency)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
@@ -712,5 +712,6 @@
   "continuation_25_newly_accepted": 1,
   "continuation_26_newly_accepted": 1,
   "continuation_27_newly_accepted": 1,
-  "continuation_28_newly_accepted": 1
+  "continuation_28_newly_accepted": 1,
+  "continuation_29_newly_accepted": 2
 }

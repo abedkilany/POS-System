@@ -109,3 +109,7 @@ audit/t01c/next/m01/architect-resume,bbd8573a49a2e1da7c9fb13310831ef62b9e9dee,cu
 audit/t01c/next/m01/w1-run-2026-12-25,d0c48a748463f64923c6ff9da6d21bf984d4702e,current-next,M01-W1 worker,ACC-022 cross-module next after duplicate EXP-005 witness; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,abcbae8d8d0d79a4440148c5dda7fa9c98a0f7f2,current-next,M01-W2 worker,ACC-002 cross-module accepted in batch 38; RPT-017 concurrency next; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,b6f87899defff53d335fe17923b2bc00be9f8f46,current-next,M01-W3 worker,AUX-079 permissions accepted in batch 39; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,2695e14715e820c44f6762a3616bb19915535b99,current-next,M01 architect,pre-batch-40 verified head; batch 39 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,c7dd52b652fea1ec219026715725db897a820748,current-next,M01-W1 worker,ACC-022 cross-module accepted in batch 40; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,68be59fde8adc630b76ca32c3656350abda11f4f,current-next,M01-W2 worker,RPT-017 concurrency accepted in batch 40; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,b6f87899defff53d335fe17923b2bc00be9f8f46,current-next,M01-W3 worker,AUX-079 permissions accepted in batch 39; execution NOT_RUN

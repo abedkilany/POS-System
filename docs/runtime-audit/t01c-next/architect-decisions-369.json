@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-022.cross_module",
+      "manager": "M01",
+      "manager_head": "c7dd52b652fea1ec219026715725db897a820748",
+      "witness_revision": "c7dd52b652fea1ec219026715725db897a820748",
+      "test_path": "test/runtime_audit_t01c_m01_w1_acc022_branch_general_ledger_cross_module_test.dart",
+      "line": 16,
+      "end_line": 147,
+      "selector": "ACC-022.cross_module AccountingPage branch scopes a posted journal in General Ledger",
+      "reason": "The AccountingPage owner flow creates an accounting branch, then a posted journal is written with that exact branch ID alongside an unscoped control journal. Independent SQL verifies both journal scopes and lines; GeneralLedgerReport(branchId: createdId) returns the target lines and excludes the unscoped control. This proves the created branch master data is consumed across journal/report paths; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-017.concurrency",
+      "manager": "M01",
+      "manager_head": "68be59fde8adc630b76ca32c3656350abda11f4f",
+      "witness_revision": "68be59fde8adc630b76ca32c3656350abda11f4f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_operational_summary_concurrency_test.dart",
+      "line": 15,
+      "end_line": 209,
+      "selector": "AUD-T01C-M01-W2-RPT017-CONC concurrent operational summary requests agree with SQLite sources",
+      "reason": "Two overlapping summaryFor requests for the same store, revision, and date return identical results. Independent SQLite aggregates establish sales 24, purchases 15, and expenses 9 and match daily_metrics and each summary; complete snapshots of source sales, lines, purchases, lines, expenses, and daily_metrics remain unchanged after both requests. This verifies the shared report concurrency boundary and durable invariants; execution remains NOT_RUN."
+    }
+  ]
+}
