@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-015.normal",
+      "manager": "M01",
+      "manager_head": "ee11cb90228e01effb3dc3fccb72598961281f75",
+      "witness_revision": "ee11cb90228e01effb3dc3fccb72598961281f75",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_add_product_cart_test.dart",
+      "line": 25,
+      "end_line": 68,
+      "selector": "SAL-015.normal quick product selection adds a priced unit to the cart",
+      "reason": "Selecting the seeded product tile in SalesPage changes the visible cart from zero items to one and displays the same product code, formatted price, and unit quantity; no sale is posted. This supports the normal draft-cart operation; execution remains NOT_RUN."
+    }
+  ]
+}

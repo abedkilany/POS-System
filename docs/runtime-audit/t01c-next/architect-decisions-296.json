@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-004.permissions",
+      "manager": "M01",
+      "manager_head": "83442fc523c7d42f5911700d60c728830689e1ac",
+      "witness_revision": "83442fc523c7d42f5911700d60c728830689e1ac",
+      "test_path": "test/runtime_audit_t01c_m01_w3_clear_cart_permission_test.dart",
+      "line": 12,
+      "end_line": 75,
+      "selector": "AUD-T01C-M01-W3-SAL004-PERMISSIONS",
+      "reason": "With a draft cart item present, the SalesPage Clear cart action is enabled for a salesCreate actor, disabled for a salesView-only actor, and enabled again after the grant is restored. Static review supports the owner-route permission gate and state transition; execution remains NOT_RUN."
+    }
+  ]
+}
