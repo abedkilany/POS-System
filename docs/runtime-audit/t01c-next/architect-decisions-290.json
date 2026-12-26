@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-025.restart",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "a1088c3b8eb4ac2d614f9d673dacb059b5c640c8",
+      "witness_revision": "a1088c3b8eb4ac2d614f9d673dacb059b5c640c8",
+      "test_path": "test/runtime_audit_t01c_m03_w1_auto_direct_sync_restart_test.dart",
+      "line": 19,
+      "selector": "automatic Direct failure leaves queue and product durable across reopen",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DIRECT_FAILURE_LOCAL_STATE_SURVIVES_SQLITE_REOPEN",
+      "reason": "The unrun witness seeds a file-backed Direct Client product and sync queue, injects HTTP 500 during automatic ICE bootstrap, closes the controller and store, opens a fresh fixture on the same SQLite file, and compares the product and serialized queue with their pre-attempt values. This directly covers durable local state across reopen after this automatic failure boundary. It does not claim remote commit behavior. Execution remains NOT_RUN.",
+      "source_sha256": "4fe6219cece1a552912a782afb3fcf3dc7759cf4357186f42c56feac115a58e8"
+    }
+  ]
+}

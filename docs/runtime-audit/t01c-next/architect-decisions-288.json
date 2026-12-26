@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-022.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "9349683874709799d2a660237c392ed7004f456a",
+      "witness_revision": "9349683874709799d2a660237c392ed7004f456a",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_delete_cancel_test.dart",
+      "line": 14,
+      "selector": "M03 cancelling subscriber deletion preserves the list and sends no DELETE",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DELETE_CONFIRMATION_CANCEL_HAS_NO_MUTATION",
+      "reason": "The unrun widget witness opens the actual Admin Subscribers delete confirmation for a listed subscriber and cancels it. It asserts the subscriber remains visible and that the mocked admin endpoint receives no DELETE request. This is a direct cancellation boundary for the indexed delete action with an observable no-mutation result. Execution remains NOT_RUN.",
+      "source_sha256": "27a01e924454687b7a00acce5aaa396c31ea4421539de492729d0d767fd230c1"
+    }
+  ]
+}

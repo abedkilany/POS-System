@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-050.permissions",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "c908ffc9a24f09d844abeca7565094cbab73eb08",
+      "witness_revision": "c908ffc9a24f09d844abeca7565094cbab73eb08",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_export_permission_test.dart",
+      "line": 38,
+      "selector": "AUX-050.permissions restricted actor can export a saved report",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "SAVED_ASSISTANT_REPORT_EXPORT_REACHABLE_WITHOUT_PERMISSION",
+      "reason": "The unrun UI witness sets an active user with no permissions and canViewSales=false, loads that actor's saved sales summary report, opens the actual Assistant export control, invokes the file picker, and checks a nonempty workbook artifact. Static source review finds no permission check in the export callback. This documents a restricted-actor access path, but the owner-approved policy for exporting previously saved assistant reports is unresolved; keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "f40ebf42114c29a9fbe8f888840729a25cc93da00b1d17a3c166eebd99b3ee0d"
+    }
+  ]
+}

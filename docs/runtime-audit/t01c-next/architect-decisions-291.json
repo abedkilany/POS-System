@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-027.concurrency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "964a2e858dd5326cac36938a08bce54ae5d9aaf1",
+      "witness_revision": "964a2e858dd5326cac36938a08bce54ae5d9aaf1",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_due_concurrency_test.dart",
+      "line": 14,
+      "selector": "automatic Google Drive due check does not overlap an active upload",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DRIVE_DUE_CHECK_SKIPS_ACTIVE_UPLOAD",
+      "reason": "The unrun witness holds the mocked Drive upload request, invokes runDueBackup on the same Host store while createBackupNow is active, and observes no additional HTTP requests. After releasing the upload, it checks the returned file ID and persisted success checkpoint. The test directly covers the automatic due-check concurrency guard around an active upload. Execution remains NOT_RUN.",
+      "source_sha256": "15c117a8b9a7a91a5ede65f429b587cd1e629fd3472e9d42ba916ce22a4713ca"
+    }
+  ]
+}

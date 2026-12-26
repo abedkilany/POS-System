@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-022.concurrency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "3bcace982169cb5c3de6f54ce4d4857381db7df5",
+      "witness_revision": "3bcace982169cb5c3de6f54ce4d4857381db7df5",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_delete_concurrency_test.dart",
+      "line": 49,
+      "selector": "M03 concurrent subscriber deletes preserve both request identities and refresh both pages",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "CONCURRENT_ADMIN_DELETES_KEEP_REQUEST_IDENTITY",
+      "reason": "The unrun widget witness opens two actual Admin Subscribers pages, confirms deletion of distinct subscribers concurrently, gates the mocked receiver until both DELETE requests arrive, checks each account ID and admin token, then observes both pages refresh to the empty receiver state. This exercises the concurrent cross-module delete boundary for both operations. Execution remains NOT_RUN.",
+      "source_sha256": "6ad64467caa188374632d2a795f8ba0185be350af6e2b7947ae22054a4486c87"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-027.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "71e0a7702080f7f548be2f431921594e55f49067",
+      "witness_revision": "71e0a7702080f7f548be2f431921594e55f49067",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_auto_retry_test.dart",
+      "line": 14,
+      "selector": "automatic Google Drive upload retry leaves one artifact per cadence",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DRIVE_UPLOAD_RETRY_AFTER_PRECOMMIT_503_ONLY",
+      "reason": "The unrun witness injects HTTP 503 on the first upload, verifies no local success checkpoint, replays the auto artifact worker, and checks exactly one successful remote `.vtb` artifact per cadence. It covers a pre-commit rejected upload retry but bypasses runDueBackup's scheduled trigger and does not cover replay after a remote acknowledgement with a failed local checkpoint. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "e13c87a80a582a861cacc283b6fbb9ea29e499f06896c2765df339fe6c555160"
+    }
+  ]
+}

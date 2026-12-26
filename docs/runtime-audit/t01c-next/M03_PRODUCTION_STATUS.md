@@ -356,3 +356,48 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 - Current ledger: 2,313 accepted, 714 partial, 358 missing, and 43 blocked (1,115 open) globally. M03: 573 accepted and 190 open (111 MISSING, 73 PARTIAL, 6 BLOCKED). Every evidence item remains `NOT_RUN`.
 - Latest remote worker heads: W1 `2267436cd00b03a4e4b81d2d9700a15ee4122e18`, W2 `77706fff8a997e640f972edb49957336f8f110c9`, W3 `618d68997eeceba82e2e2dd2b6a9fca137c2c210`. All three are continuing with fresh MISSING-first M03 batches.
 - Requested worker and architect settings are `gpt-6-luna` / `high`; they are assigned/reported, but the active runtime settings are unverified because no reliable introspection is available. No application code changed. No tests, analyzer, build, app, or Actions ran.
+## Active production checkpoint 39 — M03 continuation
+
+- Decision `285` accepts `AUX-082.sync`: a missing Client outbox row is restored, sent through the LAN sync controller, acknowledged, and read back as synced in SQLite.
+- Current ledger: 2,315 accepted, 714 partial, 356 missing, and 43 blocked (1,113 open) globally. M03: 575 accepted and 188 open (109 MISSING, 73 PARTIAL, 6 BLOCKED). Every entry remains `NOT_RUN`.
+- Remote worker heads: W1 `c2e0c33fc603b33faff3006e8b392530ab61e150`, W2 `8a84fb28232a430d361dab65ae75296d9cf3e903`, W3 `1d36ea8404b6723e4d831259bfa95cb7f4310257`. Workers are on active M03 batches using the current `tracking_lane` and MISSING-first selection.
+- Review limits: `AUX-076.sync` remains MISSING because the test repeats already accepted registry adoption and no distinct sync receiver contract is established. `AUX-045.concurrency` remains MISSING because its test repeats the accepted retry/cardinality witness and does not establish separate concurrent persistence. `AUX-082.restart` is pending a teardown fix for the reopened file-backed fixture.
+- Requested settings remain `gpt-6-luna` / `high`; assignment is documented, runtime introspection is unavailable. No app source changed and no tests, analyzer, build, app, or Actions ran.
+## Active production checkpoint 40 — M03 Direct Host restart
+
+- Decision `286` accepts `AUX-082.restart`: Direct Host file-backed SQLite reopen rebuilds the missing queue row and a repeated reload keeps exactly one pending outbox item.
+- Current ledger: 2,316 accepted, 714 partial, 355 missing, and 43 blocked (1,112 open) globally. M03: 576 accepted, 108 MISSING, 73 PARTIAL, and 6 BLOCKED (187 open). Every evidence item remains `NOT_RUN`.
+- Verified worker heads: W1 `c2e0c33fc603b33faff3006e8b392530ab61e150`, W2 `c908ffc9a24f09d844abeca7565094cbab73eb08`, and W3 `0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f`.
+- W1's `AUX-076.sync` test remains supplemental to accepted registry adoption witnesses and does not establish a separate required sync receiver; no status changed. W2's `AUX-045.concurrency` candidate was withdrawn as duplicate of accepted `AUX-045.retry_idempotency`; `AUX-050.permissions` is submitted for review as an unrun restricted-actor export outcome with access policy unresolved. W3's restart candidate was accepted after fixing cleanup for the reopened fixture.
+- Requested model settings are `gpt-6-luna` / `high`; runtime introspection is unavailable. No application code changed and no tests, analyzer, build, app, or Actions ran.
+## Active production checkpoint 41 — M03 failure and replay boundaries
+
+- Status decisions `063`–`064` move `SYS-007.failure_atomicity` and `AUX-021.retry_idempotency` from MISSING to PARTIAL. They document an unrun reset failure split and repeated subscriber update side effects; neither closes the pair or claims runtime success.
+- Current ledger: 2,316 accepted, 716 partial, 353 missing, and 43 blocked (1,112 open) globally. M03: 576 accepted, 106 MISSING, 75 PARTIAL, and 6 BLOCKED (187 open). All evidence remains `NOT_RUN`.
+- Verified worker heads: W1 `bfa68551af00270dc3eb636dc1ab972409597693`, W2 `c908ffc9a24f09d844abeca7565094cbab73eb08`, W3 `0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f`.
+- `AUX-076.sync` remains MISSING as duplicate supplemental evidence, `AUX-045.concurrency` remains MISSING as duplicate retry evidence, and `AUX-050.permissions` remains open pending an approved saved-report export access contract. Workers continue with distinct open M03 keys.
+- Requested architect and worker settings remain `gpt-6-luna` / `high`; actual runtime model and reasoning level are unverified. No app code changed and no tests, analyzer, build, app, or Actions ran.
+## Active production checkpoint 42 — saved-report permissions
+
+- Status decision `065` moves `AUX-050.permissions` to PARTIAL/open. A no-permission actor can reach the saved assistant report Excel export path; whether that route must be denied under the owner policy is unresolved.
+- Current ledger: 2,316 accepted, 717 partial, 352 missing, and 43 blocked (1,112 open) globally. M03: 576 accepted, 105 MISSING, 76 PARTIAL, and 6 BLOCKED (187 open). All evidence remains `NOT_RUN`.
+- Worker heads remain W1 `bfa68551af00270dc3eb636dc1ab972409597693`, W2 `c908ffc9a24f09d844abeca7565094cbab73eb08`, and W3 `0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f`; all three are continuing on current M03 work.
+- The worker reports distinguish requested `gpt-6-luna` / `high` from actual runtime, which is unverified. No app source changed and no tests, analyzer, build, app, or Actions ran.
+## Active production checkpoint 43 — Direct Host outbox concurrency
+
+- Decision `287` accepts `AUX-082.concurrency`: concurrent Direct Host reload/reconciliation calls preserve one event and one durable pending Host queue row.
+- Current ledger: 2,317 accepted, 717 partial, 351 missing, and 43 blocked (1,111 open) globally. M03: 577 accepted, 104 MISSING, 76 PARTIAL, and 6 BLOCKED (186 open). All evidence remains `NOT_RUN`.
+- Latest verified worker heads: W1 `bfa68551af00270dc3eb636dc1ab972409597693`, W2 `3b8ad8956694191ecb3c33e00cb7b642ffa651d6`, and W3 `65834884eff66d17b763f56cb64a2daf52fc0bdc`.
+- Workers continue on distinct open M03 keys. W2's `AUX-077.permissions` candidate and W1's subscriber replay candidate remain pending partial review; no unreviewed candidate changes central status.
+- Requested model settings are `gpt-6-luna` / `high`; actual runtime model and reasoning level are unverified. No app code changed and no tests, analyzer, build, app, or Actions ran.
+## Active production checkpoint 44 — Direct pairing-code permissions
+
+- Status decision `066` moves `AUX-077.permissions` to PARTIAL/open. The unrun witness reaches the live pairing-code reveal control as a sync-view actor without sync-manage; owner policy remains unresolved.
+- Current ledger: 2,317 accepted, 718 partial, 350 missing, and 43 blocked (1,111 open) globally. M03: 577 accepted, 103 MISSING, 77 PARTIAL, and 6 BLOCKED (186 open). All execution values remain `NOT_RUN`.
+- Verified worker heads: W1 `bfa68551af00270dc3eb636dc1ab972409597693`, W2 `3b8ad8956694191ecb3c33e00cb7b642ffa651d6`, W3 `65834884eff66d17b763f56cb64a2daf52fc0bdc`. All three continue on the existing branches.
+- Requested settings are `gpt-6-luna` / `high`; runtime introspection remains unavailable. No app code changed and no tests, analyzer, build, app, or Actions ran.
+
+
+## Continuation 37 update
+
+The M03 open balance is now 178: 585 `ACCEPTED_NOT_RUN`, 89 `PARTIAL`, 83 `MISSING`, and 6 `BLOCKED`. Accepted this interval: `AUX-026.physical_reads_writes`, `AUX-026.restart`, and `AUX-069.physical_reads_writes`. Partial transitions: `AUX-022.restart`, `AUX-022.physical_reads_writes`, `AUX-026.failure_atomicity`, `AUX-026.concurrency`, `AUX-027.retry_idempotency`, and `AUX-082.failure_atomicity`. W2 is producing on the two reassigned keys after its previous lane was exhausted. No application code changed and all execution remains `NOT_RUN`.

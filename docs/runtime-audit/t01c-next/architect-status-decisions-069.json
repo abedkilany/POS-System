@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-025.concurrency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "8a4f0f83fe0951adad46d05f9a8ced191125105a",
+      "witness_revision": "8a4f0f83fe0951adad46d05f9a8ced191125105a",
+      "test_path": "test/runtime_audit_t01c_m03_w1_auto_direct_sync_concurrency_test.dart",
+      "line": 15,
+      "selector": "overlapping automatic Direct starts share one in-flight client bootstrap",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DIRECT_START_OVERLAP_BOOTSTRAP_ONLY",
+      "reason": "The unrun witness holds the ICE bootstrap request and overlaps a second start on the same controller, then observes only one request before releasing an injected failure. This supports the controller's in-flight bootstrap guard but does not establish concurrent push/pull behavior after a peer session or durable state invariants. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "4e05944532fc921f5d4c0159d8aaa71c4ff122230a378a4d069c23d491ce1686"
+    }
+  ]
+}

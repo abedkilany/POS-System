@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-022.cross_module",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "6bf1b7618511b1777151628ae6b03e0575328bb0",
+      "witness_revision": "6bf1b7618511b1777151628ae6b03e0575328bb0",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_delete_cross_module_test.dart",
+      "line": 30,
+      "selector": "M03 confirmed subscriber delete reaches endpoint and refreshes the page",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "ADMIN_DELETE_RECEIVER_AND_PAGE_REFRESH",
+      "reason": "The unrun widget witness confirms deletion from the actual Admin Subscribers page, checks that the receiving admin endpoint gets the expected account ID and bearer token, then observes the page's follow-up GET return an empty subscriber list. The initiating UI action, receiver effect, and refreshed consumer state are all asserted. Execution remains NOT_RUN.",
+      "source_sha256": "50862d2743da019e21b530f3321af6a77dab455f10a9a53185eaa6c6b65fc390"
+    }
+  ]
+}

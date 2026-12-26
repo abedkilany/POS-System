@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-077.permissions",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "3b8ad8956694191ecb3c33e00cb7b642ffa651d6",
+      "witness_revision": "3b8ad8956694191ecb3c33e00cb7b642ffa651d6",
+      "test_path": "test/runtime_audit_t01c_m03_w2_pairing_code_view_permission_test.dart",
+      "line": 14,
+      "selector": "AUX-077.permissions sync-view actor can reveal the Direct pairing code",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "VIEW_ONLY_ACTOR_CAN_REVEAL_DIRECT_PAIRING_CODE",
+      "reason": "The unrun Settings Sync witness applies settingsView and syncView without syncManage, seeds a live persisted Direct pairing code, opens the actual Sync settings route, and shows the code in the UI while the stored value remains unchanged. This documents a restricted-actor access path, but the owner-approved authorization rule for revealing a live pairing code is unresolved; keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "786d6df218dfb9e22c14fb5b8c8c851f1f0eaf3acbddccbd6a9b4ec24c2fa1ae"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-027.restart",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "b4c84426ff7a3efc401ee92234a5b75f136eca72",
+      "witness_revision": "fab72e6453e89d17e4c2aa1dc48d1bfb203077d8",
+      "test_path": "test/runtime_audit_t01c_m03_w1_google_drive_auto_restart_test.dart",
+      "line": 14,
+      "selector": "automatic Google Drive success checkpoint survives store reopen",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "DRIVE_AUTO_CHECKPOINT_REOPENS_WITHOUT_DUE_TRIGGER",
+      "reason": "The unrun witness invokes createBackupNow with reason auto, observes three uploads and a persisted success marker, then reopens the file-backed SQLite store and checks settings and checkpoint persistence. It bypasses runDueBackup's wall-clock due trigger and does not exercise post-restart scheduling. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "04a6da5f34206b0fe9537a6a726300bd3be15621f42b604c17599274b9a01081"
+    }
+  ]
+}

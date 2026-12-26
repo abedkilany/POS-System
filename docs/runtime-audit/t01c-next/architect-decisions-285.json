@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-082.sync",
+      "manager": "M03",
+      "manager_head": "840089e678ab0f423b053c2b6673371f9d1f4746",
+      "witness_revision": "840089e678ab0f423b053c2b6673371f9d1f4746",
+      "test_path": "test/runtime_audit_t01c_m03_w3_outbox_reconcile_sync_test.dart",
+      "line": 14,
+      "end_line": 123,
+      "selector": "M03 Client outbox reconciliation sends the restored change and persists its ACK",
+      "reason": "The test removes the Client's durable queue row for an unsynced identity change, drives the production reload/reconciliation path, and independently checks the restored pending Host entry. It then runs the LAN sync controller against a loopback Host fixture, checks the exact app_identity payload and push/pull routes, returns an ACK for the restored change, and reads the durable queue row as synced. This covers the required outbox-to-receiver sync and ACK boundary; execution remains NOT_RUN."
+    }
+  ]
+}

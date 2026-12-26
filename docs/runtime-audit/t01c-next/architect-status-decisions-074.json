@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-022.restart",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "a6be578c6844cec1bc2c482be5b8d6b610333f14",
+      "witness_revision": "a6be578c6844cec1bc2c482be5b8d6b610333f14",
+      "test_path": "test/runtime_audit_t01c_m03_w2_admin_subscriber_delete_restart_test.dart",
+      "line": 31,
+      "selector": "M03 confirmed subscriber deletion remains absent after page remount",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "ADMIN_DELETE_STATE_SURVIVES_PAGE_REMOUNT_ONLY",
+      "reason": "The unrun UI witness confirms a server-backed subscriber deletion and remounts the Admin Subscribers page, which issues a fresh GET and shows the subscriber remains absent. This establishes receiver state across a page remount but not a fresh application/service process or local durable-store reopen. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "5bf4ebc5a359b6582801447a5b49a5520c24d169cf8e3dc1b6876dabbe07551f"
+    }
+  ]
+}

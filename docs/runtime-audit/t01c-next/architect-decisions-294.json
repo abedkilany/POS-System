@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-026.restart",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "05ccd2993858361c88337de6149327fb638eee68",
+      "witness_revision": "05ccd2993858361c88337de6149327fb638eee68",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_restart_test.dart",
+      "line": 11,
+      "selector": "local automatic backup settings and artifact survive app reopen",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "LOCAL_AUTO_BACKUP_SETTINGS_AND_ARTIFACT_REOPEN",
+      "reason": "The unrun witness creates a real local archive through the auto worker path on a file-backed store, closes and reopens the SQLite fixture, then checks backup settings, last-success timestamp, file existence, and exact artifact bytes. Static source review confirms the automatic due wrapper delegates to the same createBackupNow reason:auto path. This establishes durable state across a fresh service/store instance. Execution remains NOT_RUN.",
+      "source_sha256": "214f79fabfb32e38856965fe5d42bb94b358462f283c47edfcd37782e3329e16"
+    }
+  ]
+}

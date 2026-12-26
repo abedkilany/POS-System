@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-082.concurrency",
+      "manager": "M03",
+      "manager_head": "65834884eff66d17b763f56cb64a2daf52fc0bdc",
+      "witness_revision": "65834884eff66d17b763f56cb64a2daf52fc0bdc",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_host_outbox_concurrency_test.dart",
+      "line": 10,
+      "end_line": 60,
+      "selector": "M03 overlapping Direct Host reloads restore one pending outbox row",
+      "reason": "The Direct Host fixture creates one durable unsynced identity change, removes its queue row, and starts two reload/reconciliation calls together. The witness checks that the same change ID remains in memory and independently queries SQLite to verify exactly one sync event and one pending Host queue row after the overlap. This covers concurrent Direct Host outbox repair; execution remains NOT_RUN."
+    }
+  ]
+}

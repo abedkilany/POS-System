@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-069.physical_reads_writes",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "a99fd3dad5f87270bd33970aaa0a9734062ee2b6",
+      "witness_revision": "a99fd3dad5f87270bd33970aaa0a9734062ee2b6",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_provisional_rollback_test.dart",
+      "line": 19,
+      "selector": "failed post-claim Direct snapshot restores provisional identity and settings",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DIRECT_ROLLBACK_PERSISTED_PREIMAGE_READBACK",
+      "reason": "The unrun Sync Setup witness captures application identity and serialized identity/Direct settings, injects a failure after provisional claim during snapshot rebuild, then closes and reopens the file-backed SQLite fixture. It independently checks that the persisted identity and settings remain at their pre-operation values after reopen. This supplies the exact physical persistence readback for this failure path. Execution remains NOT_RUN.",
+      "source_sha256": "6a023a344c99b5b26eead5944e0ba3dbff69f2fb0251e207c15a5758d7b66e36"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "SYS-007.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "f285c66d31d9f94e39fc1779a8344779c147aadb",
+      "witness_revision": "f285c66d31d9f94e39fc1779a8344779c147aadb",
+      "test_path": "test/runtime_audit_t01c_m03_w1_settings_business_reset_failure_atomicity_test.dart",
+      "line": 22,
+      "selector": "Settings business reset failure leaves durable product preimage and cleared runtime state",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "SETTINGS_RESET_PRODUCTS_ABORT_SPLITS_MEMORY_AND_DURABLE_STATE",
+      "reason": "The Settings Backups reset path clears the in-memory product collection and sync queues, rotates and persists device identity, and only then calls _saveAll() for the business rows. The unrun UI witness injects an abort at the products_v4 write and independently compares the durable product preimage with cleared runtime state and rotated identity/queue. Static ordering supports a failure split, not whole-operation rollback or atomicity. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "4712be7cdc3943027743f4ac3057f4d128cc6d59028b4a235e5be801c227fc13"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-026.concurrency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "e6b9b96a37f8c1bb819ce66dea5e135fa85142c0",
+      "witness_revision": "e6b9b96a37f8c1bb819ce66dea5e135fa85142c0",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_concurrency_test.dart",
+      "line": 11,
+      "selector": "overlapping local automatic backups reject the second writer",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "LOCAL_AUTO_BACKUP_WRITER_GUARD_ONLY",
+      "reason": "The unrun witness overlaps two createBackupNow reason:auto calls, expects the second writer to fail, and checks that the first artifact exists with one output in its directory. It covers the worker active-run guard but bypasses runDueBackup's automatic due-check wrapper. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "981a6eed712a69d73933b994b3fa587f66969c2546b4fae4fa29f97b29f8f6f0"
+    }
+  ]
+}

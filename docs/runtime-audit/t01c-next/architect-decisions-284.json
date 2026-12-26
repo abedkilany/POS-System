@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-021.cross_module",
+      "manager": "M03",
+      "manager_head": "5a499e6026057a1e7d8e849760496cd05bd2633f",
+      "witness_revision": "5a499e6026057a1e7d8e849760496cd05bd2633f",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_cross_module_test.dart",
+      "line": 15,
+      "end_line": 110,
+      "selector": "admin subscriber edit reaches the account login consumer",
+      "reason": "The Settings Administration UI saves directSyncEnabled for a specific subscriber through the admin PATCH route, then the account login consumer reads that same account and returns the updated flag. The witness checks one PATCH, account identity continuity, and the receiving login result, covering the named admin-edit to login-consumer boundary; execution remains NOT_RUN."
+    }
+  ]
+}

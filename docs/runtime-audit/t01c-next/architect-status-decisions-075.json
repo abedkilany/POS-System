@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-026.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "95c590363b7ce9f20d720ac447e1e713bb97595e",
+      "witness_revision": "95c590363b7ce9f20d720ac447e1e713bb97595e",
+      "test_path": "test/runtime_audit_t01c_m03_w1_local_auto_backup_failure_test.dart",
+      "line": 11,
+      "selector": "invalid backup root leaves no artifact or success checkpoint",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "LOCAL_AUTO_BACKUP_FAILS_BEFORE_ARTIFACT_CREATION",
+      "reason": "The unrun witness supplies a file where a backup directory is required, expects a filesystem failure, and verifies the blocker file and prior success checkpoint remain unchanged with no Daily artifact directory. It covers a pre-creation failure only and does not inject a write failure after archive creation begins. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "671e95450544f4a078f558773a34aa0327e9563cb8e5eb79acffa91e9ee3b440"
+    }
+  ]
+}

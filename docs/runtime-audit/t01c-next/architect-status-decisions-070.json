@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-045.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "186613d3b7e6da6ad2edc8b8785e519d7a19ccb6",
+      "witness_revision": "186613d3b7e6da6ad2edc8b8785e519d7a19ccb6",
+      "test_path": "test/runtime_audit_t01c_m03_w2_assistant_new_conversation_failure_test.dart",
+      "line": 8,
+      "selector": "AUX-045.failure_atomicity failed first turn insert leaves an orphan conversation",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "ASSISTANT_EXCHANGE_INSERT_FAILURE_SPLITS_ROWS",
+      "reason": "The unrun witness injects an abort at the first assistant turn insert and independently queries SQLite, observing one durable conversation row with zero turns while the app history projection hides the orphan. This establishes a concrete split-state failure boundary, not atomicity or rollback. Keep PARTIAL and open. Execution remains NOT_RUN.",
+      "source_sha256": "04cef37c751cfc3b357354f82f94b774068155da8a19091dbc7ac27b3894aac0"
+    }
+  ]
+}

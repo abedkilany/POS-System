@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-021.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "bfa68551af00270dc3eb636dc1ab972409597693",
+      "witness_revision": "bfa68551af00270dc3eb636dc1ab972409597693",
+      "test_path": "test/runtime_audit_t01c_m03_w1_subscriber_replay_boundary_test.mjs",
+      "line": 40,
+      "selector": "replaying the same subscriber update writes all three rows again",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "SUBSCRIBER_REPLAY_REWRITES_THREE_ROWS",
+      "reason": "The unrun server-handler witness submits the same accountId and identical subscriber update body twice; the query recorder observes the handler issue account, store, and subscription UPDATEs on both attempts, each updating updated_at. This documents repeated side effects for the bounded replay, but does not establish an approved idempotency key or timestamp/replay contract. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "source_sha256": "c31343248641fca74125a591f6c19fbf5ebe7840086ceedbada2004525d37f64"
+    }
+  ]
+}

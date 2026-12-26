@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-082.restart",
+      "manager": "M03",
+      "manager_head": "0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f",
+      "witness_revision": "0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_host_outbox_restart_test.dart",
+      "line": 13,
+      "end_line": 98,
+      "selector": "M03 Direct Host restart rebuilds its missing pending outbox row once",
+      "reason": "The file-backed Direct Host fixture creates one durable unsynced identity change, removes its queue row, closes the original fixture, and reopens the same SQLite file in a fresh fixture. The test checks the stable change ID and Host/pending queue row in both the application projection and an independent joined SQLite query, then replays reload reconciliation and confirms exactly one durable serialized queue item. The reopened fixture is closed at teardown; execution remains NOT_RUN."
+    }
+  ]
+}

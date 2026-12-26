@@ -49928,6 +49928,66 @@
       "line": 28,
       "end_line": 109,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "5a499e6026057a1e7d8e849760496cd05bd2633f",
+      "requirement_id": "AUX-021.cross_module",
+      "witness_ref": "5a499e6026057a1e7d8e849760496cd05bd2633f",
+      "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_cross_module_test.dart",
+      "selector": "admin subscriber edit reaches the account login consumer",
+      "reason": "The Settings Administration UI saves directSyncEnabled for a specific subscriber through the admin PATCH route, then the account login consumer reads that same account and returns the updated flag. The witness checks one PATCH, account identity continuity, and the receiving login result, covering the named admin-edit to login-consumer boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 110,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "840089e678ab0f423b053c2b6673371f9d1f4746",
+      "requirement_id": "AUX-082.sync",
+      "witness_ref": "840089e678ab0f423b053c2b6673371f9d1f4746",
+      "test_path": "test/runtime_audit_t01c_m03_w3_outbox_reconcile_sync_test.dart",
+      "selector": "M03 Client outbox reconciliation sends the restored change and persists its ACK",
+      "reason": "The test removes the Client's durable queue row for an unsynced identity change, drives the production reload/reconciliation path, and independently checks the restored pending Host entry. It then runs the LAN sync controller against a loopback Host fixture, checks the exact app_identity payload and push/pull routes, returns an ACK for the restored change, and reads the durable queue row as synced. This covers the required outbox-to-receiver sync and ACK boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 123,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f",
+      "requirement_id": "AUX-082.restart",
+      "witness_ref": "0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_host_outbox_restart_test.dart",
+      "selector": "M03 Direct Host restart rebuilds its missing pending outbox row once",
+      "reason": "The file-backed Direct Host fixture creates one durable unsynced identity change, removes its queue row, closes the original fixture, and reopens the same SQLite file in a fresh fixture. The test checks the stable change ID and Host/pending queue row in both the application projection and an independent joined SQLite query, then replays reload reconciliation and confirms exactly one durable serialized queue item. The reopened fixture is closed at teardown; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 98,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "65834884eff66d17b763f56cb64a2daf52fc0bdc",
+      "requirement_id": "AUX-082.concurrency",
+      "witness_ref": "65834884eff66d17b763f56cb64a2daf52fc0bdc",
+      "test_path": "test/runtime_audit_t01c_m03_w3_direct_host_outbox_concurrency_test.dart",
+      "selector": "M03 overlapping Direct Host reloads restore one pending outbox row",
+      "reason": "The Direct Host fixture creates one durable unsynced identity change, removes its queue row, and starts two reload/reconciliation calls together. The witness checks that the same change ID remains in memory and independently queries SQLite to verify exactly one sync event and one pending Host queue row after the overlap. This covers concurrent Direct Host outbox repair; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 10,
+      "end_line": 60,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86790,6 +86850,82 @@
         "end_line": 109,
         "execution": "NOT_RUN"
       }
+    },
+    "AUX-021.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Settings Administration UI saves directSyncEnabled for a specific subscriber through the admin PATCH route, then the account login consumer reads that same account and returns the updated flag. The witness checks one PATCH, account identity continuity, and the receiving login result, covering the named admin-edit to login-consumer boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "5a499e6026057a1e7d8e849760496cd05bd2633f",
+        "requirement_id": "AUX-021.cross_module",
+        "witness_ref": "5a499e6026057a1e7d8e849760496cd05bd2633f",
+        "test_path": "test/runtime_audit_t01c_m03_w1_admin_subscriber_cross_module_test.dart",
+        "selector": "admin subscriber edit reaches the account login consumer",
+        "reason": "The Settings Administration UI saves directSyncEnabled for a specific subscriber through the admin PATCH route, then the account login consumer reads that same account and returns the updated flag. The witness checks one PATCH, account identity continuity, and the receiving login result, covering the named admin-edit to login-consumer boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 110,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-082.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test removes the Client's durable queue row for an unsynced identity change, drives the production reload/reconciliation path, and independently checks the restored pending Host entry. It then runs the LAN sync controller against a loopback Host fixture, checks the exact app_identity payload and push/pull routes, returns an ACK for the restored change, and reads the durable queue row as synced. This covers the required outbox-to-receiver sync and ACK boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "840089e678ab0f423b053c2b6673371f9d1f4746",
+        "requirement_id": "AUX-082.sync",
+        "witness_ref": "840089e678ab0f423b053c2b6673371f9d1f4746",
+        "test_path": "test/runtime_audit_t01c_m03_w3_outbox_reconcile_sync_test.dart",
+        "selector": "M03 Client outbox reconciliation sends the restored change and persists its ACK",
+        "reason": "The test removes the Client's durable queue row for an unsynced identity change, drives the production reload/reconciliation path, and independently checks the restored pending Host entry. It then runs the LAN sync controller against a loopback Host fixture, checks the exact app_identity payload and push/pull routes, returns an ACK for the restored change, and reads the durable queue row as synced. This covers the required outbox-to-receiver sync and ACK boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 123,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-082.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The file-backed Direct Host fixture creates one durable unsynced identity change, removes its queue row, closes the original fixture, and reopens the same SQLite file in a fresh fixture. The test checks the stable change ID and Host/pending queue row in both the application projection and an independent joined SQLite query, then replays reload reconciliation and confirms exactly one durable serialized queue item. The reopened fixture is closed at teardown; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f",
+        "requirement_id": "AUX-082.restart",
+        "witness_ref": "0c59f830c1a83c89fc92ce1cd6ac3e760f331e3f",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_host_outbox_restart_test.dart",
+        "selector": "M03 Direct Host restart rebuilds its missing pending outbox row once",
+        "reason": "The file-backed Direct Host fixture creates one durable unsynced identity change, removes its queue row, closes the original fixture, and reopens the same SQLite file in a fresh fixture. The test checks the stable change ID and Host/pending queue row in both the application projection and an independent joined SQLite query, then replays reload reconciliation and confirms exactly one durable serialized queue item. The reopened fixture is closed at teardown; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 98,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-082.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Direct Host fixture creates one durable unsynced identity change, removes its queue row, and starts two reload/reconciliation calls together. The witness checks that the same change ID remains in memory and independently queries SQLite to verify exactly one sync event and one pending Host queue row after the overlap. This covers concurrent Direct Host outbox repair; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "65834884eff66d17b763f56cb64a2daf52fc0bdc",
+        "requirement_id": "AUX-082.concurrency",
+        "witness_ref": "65834884eff66d17b763f56cb64a2daf52fc0bdc",
+        "test_path": "test/runtime_audit_t01c_m03_w3_direct_host_outbox_concurrency_test.dart",
+        "selector": "M03 overlapping Direct Host reloads restore one pending outbox row",
+        "reason": "The Direct Host fixture creates one durable unsynced identity change, removes its queue row, and starts two reload/reconciliation calls together. The witness checks that the same change ID remains in memory and independently queries SQLite to verify exactly one sync event and one pending Host queue row after the overlap. This covers concurrent Direct Host outbox repair; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 10,
+        "end_line": 60,
+        "execution": "NOT_RUN"
+      }
     }
   },
   "reopened": {
@@ -91271,6 +91407,78 @@
         "disposition": "OPEN_PARTIAL",
         "execution": "NOT_RUN",
         "source_sha256": "c6bc10efe2b46a75d39eac40ae0d0c532619ca3b302a423b80ac1a5999c53f42"
+      }
+    },
+    {
+      "requirement_id": "SYS-007.failure_atomicity",
+      "status": "PARTIAL",
+      "reason_code": "SETTINGS_RESET_PRODUCTS_ABORT_SPLITS_MEMORY_AND_DURABLE_STATE",
+      "reason": "The Settings Backups reset path clears the in-memory product collection and sync queues, rotates and persists device identity, and only then calls _saveAll() for the business rows. The unrun UI witness injects an abort at the products_v4 write and independently compares the durable product preimage with cleared runtime state and rotated identity/queue. Static ordering supports a failure split, not whole-operation rollback or atomicity. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "f285c66d31d9f94e39fc1779a8344779c147aadb",
+        "requirement_id": "SYS-007.failure_atomicity",
+        "witness_ref": "f285c66d31d9f94e39fc1779a8344779c147aadb",
+        "test_path": "test/runtime_audit_t01c_m03_w1_settings_business_reset_failure_atomicity_test.dart",
+        "line": 22,
+        "selector": "Settings business reset failure leaves durable product preimage and cleared runtime state",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "4712be7cdc3943027743f4ac3057f4d128cc6d59028b4a235e5be801c227fc13"
+      }
+    },
+    {
+      "requirement_id": "AUX-021.retry_idempotency",
+      "status": "PARTIAL",
+      "reason_code": "SUBSCRIBER_REPLAY_REWRITES_THREE_ROWS",
+      "reason": "The unrun server-handler witness submits the same accountId and identical subscriber update body twice; the query recorder observes the handler issue account, store, and subscription UPDATEs on both attempts, each updating updated_at. This documents repeated side effects for the bounded replay, but does not establish an approved idempotency key or timestamp/replay contract. Keep PARTIAL and open; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "bfa68551af00270dc3eb636dc1ab972409597693",
+        "requirement_id": "AUX-021.retry_idempotency",
+        "witness_ref": "bfa68551af00270dc3eb636dc1ab972409597693",
+        "test_path": "test/runtime_audit_t01c_m03_w1_subscriber_replay_boundary_test.mjs",
+        "line": 40,
+        "selector": "replaying the same subscriber update writes all three rows again",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "c31343248641fca74125a591f6c19fbf5ebe7840086ceedbada2004525d37f64"
+      }
+    },
+    {
+      "requirement_id": "AUX-050.permissions",
+      "status": "PARTIAL",
+      "reason_code": "SAVED_ASSISTANT_REPORT_EXPORT_REACHABLE_WITHOUT_PERMISSION",
+      "reason": "The unrun UI witness sets an active user with no permissions and canViewSales=false, loads that actor's saved sales summary report, opens the actual Assistant export control, invokes the file picker, and checks a nonempty workbook artifact. Static source review finds no permission check in the export callback. This documents a restricted-actor access path, but the owner-approved policy for exporting previously saved assistant reports is unresolved; keep PARTIAL and open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "c908ffc9a24f09d844abeca7565094cbab73eb08",
+        "requirement_id": "AUX-050.permissions",
+        "witness_ref": "c908ffc9a24f09d844abeca7565094cbab73eb08",
+        "test_path": "test/runtime_audit_t01c_m03_w2_assistant_export_permission_test.dart",
+        "line": 38,
+        "selector": "AUX-050.permissions restricted actor can export a saved report",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "f40ebf42114c29a9fbe8f888840729a25cc93da00b1d17a3c166eebd99b3ee0d"
+      }
+    },
+    {
+      "requirement_id": "AUX-077.permissions",
+      "status": "PARTIAL",
+      "reason_code": "VIEW_ONLY_ACTOR_CAN_REVEAL_DIRECT_PAIRING_CODE",
+      "reason": "The unrun Settings Sync witness applies settingsView and syncView without syncManage, seeds a live persisted Direct pairing code, opens the actual Sync settings route, and shows the code in the UI while the stored value remains unchanged. This documents a restricted-actor access path, but the owner-approved authorization rule for revealing a live pairing code is unresolved; keep PARTIAL and open. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "3b8ad8956694191ecb3c33e00cb7b642ffa651d6",
+        "requirement_id": "AUX-077.permissions",
+        "witness_ref": "3b8ad8956694191ecb3c33e00cb7b642ffa651d6",
+        "test_path": "test/runtime_audit_t01c_m03_w2_pairing_code_view_permission_test.dart",
+        "line": 14,
+        "selector": "AUX-077.permissions sync-view actor can reveal the Direct pairing code",
+        "disposition": "OPEN_PARTIAL",
+        "execution": "NOT_RUN",
+        "source_sha256": "786d6df218dfb9e22c14fb5b8c8c851f1f0eaf3acbddccbd6a9b4ec24c2fa1ae"
       }
     }
   ]
