@@ -138,4 +138,83 @@ void main() {
     },
   );
 
+  test(
+    'AUD-T01C-M02-W2-INV-003-CALC-01 selected weighted average drives sale cost',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'w2-inv-003-costing',
+          code: 'W2-INV-003',
+          stock: 0,
+          price: 10,
+          cost: 2,
+        ),
+      );
+      await store.commerce.createPurchase(
+        supplierId: 'w2-inv-003-supplier',
+        supplierName: 'W2 costing supplier',
+        receiveNow: true,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'w2-inv-003-costing',
+            productName: 'W2 costing product',
+            quantity: 2,
+            unitCost: 3,
+          ),
+        ],
+      );
+      await store.commerce.createPurchase(
+        supplierId: 'w2-inv-003-supplier',
+        supplierName: 'W2 costing supplier',
+        receiveNow: true,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'w2-inv-003-costing',
+            productName: 'W2 costing product',
+            quantity: 4,
+            unitCost: 7,
+          ),
+        ],
+      );
+      await store.catalog.ensureProductCostsLoaded();
+      final weightedAverage = store.catalog.productCosts
+          .singleWhere((cost) => cost.productId == 'w2-inv-003-costing')
+          .averageCost;
+      expect(weightedAverage, greaterThan(0));
+
+      await store.inventory.setInventoryCostingMethod(
+        InventoryCostingMethod.weightedAverage,
+        reason: 'W2 indexed calculation witness',
+      );
+      final sale = await store.commerce.createSale(
+        customerId: 'w2-inv-003-customer',
+        customerName: 'W2 costing customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: 'w2-inv-003-costing',
+            productName: 'W2 costing product',
+            quantity: 3,
+            unitPrice: 10,
+          ),
+        ],
+      );
+
+      expect(store.inventory.inventoryCostingMethod,
+          InventoryCostingMethod.weightedAverage);
+      expect(sale.items.single.costingMethodAtSale,
+          InventoryCostingMethod.weightedAverage);
+      expect(
+        sale.items.single.lineCost,
+        closeTo(weightedAverage * 3, 0.000001),
+      );
+    },
+  );
+
 }
