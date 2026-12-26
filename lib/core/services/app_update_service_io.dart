@@ -175,7 +175,11 @@ class AppUpdateUiState {
 }
 
 class AppUpdateService {
-  AppUpdateService({http.Client? client}) : _client = client ?? http.Client();
+  AppUpdateService({
+    http.Client? client,
+    HttpClient Function()? downloadClientFactory,
+  })  : _client = client ?? http.Client(),
+        _downloadClientFactory = downloadClientFactory ?? HttpClient.new;
 
   static final ValueNotifier<AppUpdateUiState> status =
       ValueNotifier<AppUpdateUiState>(const AppUpdateUiState());
@@ -187,6 +191,7 @@ class AppUpdateService {
   );
 
   final http.Client _client;
+  final HttpClient Function() _downloadClientFactory;
 
   bool get isSupported => !kIsWeb && Platform.isWindows;
 
@@ -265,7 +270,7 @@ class AppUpdateService {
       throw UnsupportedError('Ventio updates are only supported on Windows.');
     }
     final uri = Uri.parse(update.windowsUrl.trim());
-    final client = HttpClient();
+    final client = _downloadClientFactory();
     var cancelled = false;
     registerCancel?.call(() {
       cancelled = true;
@@ -315,11 +320,23 @@ class AppUpdateService {
       }
     } on HttpException {
       if (cancelled) {
+        status.value = status.value.copyWith(
+          downloading: false,
+          installing: false,
+          clearDownloadProgress: true,
+          clearDownloadedInstallerPath: true,
+        );
         throw StateError('Update download cancelled.');
       }
       rethrow;
     } catch (error) {
       if (cancelled) {
+        status.value = status.value.copyWith(
+          downloading: false,
+          installing: false,
+          clearDownloadProgress: true,
+          clearDownloadedInstallerPath: true,
+        );
         throw StateError('Update download cancelled.');
       }
       rethrow;
@@ -448,7 +465,15 @@ class AppUpdateService {
 
 final AppUpdateService _appUpdateServiceSingleton = AppUpdateService();
 
-AppUpdateService getAppUpdateService() => _appUpdateServiceSingleton;
+AppUpdateService? _updateServiceForTesting;
+
+@visibleForTesting
+void setAppUpdateServiceForTesting(AppUpdateService? service) {
+  _updateServiceForTesting = service;
+}
+
+AppUpdateService getAppUpdateService() =>
+    _updateServiceForTesting ?? _appUpdateServiceSingleton;
 
 int _compareSemanticVersion(String a, String b) {
   final left = _semanticParts(a);

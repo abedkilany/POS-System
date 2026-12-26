@@ -18,6 +18,7 @@ class DeliveryNotesPage extends StatefulWidget {
 }
 
 class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
+  final Set<String> _printingNoteIds = <String>{};
   void _handleStoreChanged() {
     if (!mounted) return;
     setState(() {});
@@ -158,21 +159,31 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
   }
 
   Future<void> _printNote(DeliveryNote note) async {
-    final tr = AppLocalizations.of(context);
-    await SimpleReportPdfService.printReport(
-      context: context,
-      profile: widget.store.runtime.profile,
-      documentKey: PrintDocumentKeys.deliveryNote,
-      title: '${tr.text('delivery_note')} ${note.deliveryNo}',
-      arabic: tr.locale.languageCode == 'ar',
-      lines: [
-        '${tr.text('customer')}: ${note.customerName}',
-        '${tr.text('invoice')}: ${note.invoiceNo}',
-        '${tr.text('status')}: ${_statusLabel(tr, note.status)}',
-        ...note.items.map((item) =>
-            '${item.productName} • ${item.quantity} ${item.unitName}'.trim()),
-      ],
-    );
+    if (!mounted || _printingNoteIds.contains(note.id)) return;
+    setState(() => _printingNoteIds.add(note.id));
+    try {
+      final tr = AppLocalizations.of(context);
+      await SimpleReportPdfService.printReport(
+        context: context,
+        profile: widget.store.runtime.profile,
+        documentKey: PrintDocumentKeys.deliveryNote,
+        title: '${tr.text('delivery_note')} ${note.deliveryNo}',
+        arabic: tr.locale.languageCode == 'ar',
+        lines: [
+          '${tr.text('customer')}: ${note.customerName}',
+          '${tr.text('invoice')}: ${note.invoiceNo}',
+          '${tr.text('status')}: ${_statusLabel(tr, note.status)}',
+          ...note.items.map((item) =>
+              '${item.productName} • ${item.quantity} ${item.unitName}'.trim()),
+        ],
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _printingNoteIds.remove(note.id));
+      } else {
+        _printingNoteIds.remove(note.id);
+      }
+    }
   }
 
   @override
@@ -250,7 +261,9 @@ class _DeliveryNotesPageState extends State<DeliveryNotesPage> {
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           TextButton.icon(
-                            onPressed: () => _printNote(note),
+                            onPressed: _printingNoteIds.contains(note.id)
+                                ? null
+                                : () => _printNote(note),
                             icon: const Icon(Icons.print_outlined),
                             label: Text(tr.text('print')),
                           ),
