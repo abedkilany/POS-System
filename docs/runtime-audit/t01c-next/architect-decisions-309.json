@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-007.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "5bf20fe85076cc09ed52cc53c1fdfa0d48e7affd",
+      "witness_revision": "5bf20fe85076cc09ed52cc53c1fdfa0d48e7affd",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_failure_atomicity_test.dart",
+      "line": 18,
+      "end_line": 127,
+      "selector": "AUD-T01C-M01-W2-EXP007-FAILURE-ATOMICITY journal reversal failure leaves expense posted",
+      "reason": "The ExpensesPage owner cancellation route is forced to fail at the expense reversal journal insert. Static source review confirms the journal reversal stage occurs before expense status and sync writes; the witness checks visible failure, unchanged expense status/version/reason, original journal still posted, no reversal journal, and no cancellation sync event. This supports failure atomicity; execution remains NOT_RUN."
+    }
+  ]
+}
