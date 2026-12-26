@@ -225,4 +225,37 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  // AUD-T01C-M01-W3-EXP011-INVALID-BOUNDARY-EMPTY-SOURCE
+  testWidgets(
+    'empty expense source exposes no individual print action',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await _setExpenseViewer(ready);
+        return ready;
+      }))!;
+      final observer = _ExpensePrintObserver();
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final count = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT COUNT(*) AS n FROM expenses WHERE deleted_at = \'\'',
+          ).getSingle());
+      expect(count!.read<int>('n'), 0);
+      expect(find.byTooltip(tr.text('print_expense')), findsNothing);
+      expect(observer.calls, 0);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
