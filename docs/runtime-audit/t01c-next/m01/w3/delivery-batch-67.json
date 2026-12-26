@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "f80b5c57e9a9f202d2c2449b852f7e10b50e07e5",
+  "scope": "EXP-015 used category archive second preference write failure",
+  "bundle_summary": {
+    "keys": 0,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "EXP-015.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_archive_atomicity_gap_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP015-FAILURE-ATOMICITY-GAP",
+        "line": 1
+      },
+      "verification_logic": "Seed a used expense category, inject an abort on the second settings-key write, and invoke the UI archive action. The independent settings reads show the category preference persisted as archived while the types preference remained at its prior value, with an observed UI exception. This is a negative partial-commit witness; it does not claim atomicity or closure.",
+      "proposed_status": "BLOCKED_TECHNICAL",
+      "blocker": "The category archive action saves categories and types in sequential independent settings writes. An injected failure in the second write leaves the first persisted, so the operation is not atomic across its catalog state. App code changes are outside this workstream; requirement remains open.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
