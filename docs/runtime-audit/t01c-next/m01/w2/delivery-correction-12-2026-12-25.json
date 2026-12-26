@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "architect_decisions": [219],
+  "correction_type": "architect_acceptance_reconciliation",
+  "execution": "NOT_RUN",
+  "note": "Architect decision 219 accepted PUR-004.restart from the previously delivered SQLite reopen witness. Delivery run 28 is now historical candidate metadata and does not add an open claim. The new calculation candidate is recorded separately in delivery run 29.",
+  "accepted_not_run": [
+    {
+      "requirement_id": "PUR-004.restart",
+      "witness": "test/runtime_audit_w02_purchase_gap_cases_test.dart :: purchase writes survive closing and reopening the SQLite app store",
+      "source_delivery": "delivery-run-28-2026-12-25.json"
+    }
+  ]
+}
