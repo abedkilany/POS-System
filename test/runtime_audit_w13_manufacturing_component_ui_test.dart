@@ -443,6 +443,114 @@ void main() {
     );
   });
 
+  // AUD-T01C-M02-W3-MFG-012-INVALID-BOUNDARY-02
+  testWidgets(
+      'AUD-T01C-M02-W3-MFG-012-INVALID-BOUNDARY-02 print remains unavailable without a selected order',
+      (tester) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await support.readyPhase5SqliteStore();
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w3-mfg012-unselected-raw',
+      code: 'W3-MFG012-RAW',
+      name: 'W3 MFG012 raw',
+      stock: 0,
+      cost: 4,
+    ));
+    await store.catalog.addOrUpdateProduct(support.phase5Product(
+      id: 'w3-mfg012-unselected-finished',
+      code: 'W3-MFG012-FINISHED',
+      name: 'W3 MFG012 finished',
+      stock: 0,
+      cost: 0,
+    ));
+    final raw = await store.inventory.createWarehouse(
+      name: 'W3 MFG012 raw warehouse',
+    );
+    final finished = await store.inventory.createWarehouse(
+      name: 'W3 MFG012 finished warehouse',
+    );
+    await store.inventory.adjustStock(
+      productId: 'w3-mfg012-unselected-raw',
+      warehouseId: raw.id,
+      quantityDelta: 2,
+      reason: 'Seed stock for unselected print boundary',
+    );
+    final bom = await store.inventory.createBillOfMaterials(
+      name: 'W3 MFG012 unselected print recipe',
+      outputProductId: 'w3-mfg012-unselected-finished',
+      outputQuantity: 1,
+      components: const <BillOfMaterialsLine>[
+        BillOfMaterialsLine(
+          productId: 'w3-mfg012-unselected-raw',
+          productName: 'W3 MFG012 raw',
+          quantity: 1,
+          unitCost: 4,
+        ),
+      ],
+    );
+    final started = await store.inventory.startManufacturingOrder(
+      bomId: bom.id,
+      quantity: 1,
+      rawMaterialsWarehouseId: raw.id,
+      finishedGoodsWarehouseId: finished.id,
+    );
+    final order = await store.inventory.finishManufacturingOrder(
+      orderId: started.id,
+      actualQuantity: 1,
+    );
+    final db = SqliteMigrationManager.database!;
+    final movementsBefore = await db.customSelect(
+      'SELECT COUNT(*) AS n FROM stock_movements WHERE reference_id = ? AND deleted_at = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(order.id),
+        const Variable<String>(''),
+      ],
+    ).getSingle();
+    final eventsBefore = await db.customSelect(
+      'SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = ? AND entity_id = ?',
+      variables: <Variable<Object>>[
+        const Variable<String>('manufacturing_order'),
+        Variable<String>(order.id),
+      ],
+    ).getSingle();
+
+    await tester.pumpWidget(_wrap(ManufacturingPage(store: store)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final tr = AppLocalizations.of(tester.element(find.byType(ManufacturingPage)));
+    await tester.tap(find.text(tr.text('manufacturing_orders')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    final printButton = find.widgetWithText(FilledButton, 'Print selected');
+    expect(printButton, findsOneWidget);
+    expect(tester.widget<FilledButton>(printButton).onPressed, isNull);
+    await tester.tap(printButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+    expect(find.text('Print options'), findsNothing);
+    expect(
+      (await db.customSelect(
+        'SELECT COUNT(*) AS n FROM stock_movements WHERE reference_id = ? AND deleted_at = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(order.id),
+          const Variable<String>(''),
+        ],
+      ).getSingle()).data['n'],
+      movementsBefore.data['n'],
+    );
+    expect(
+      (await db.customSelect(
+        'SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = ? AND entity_id = ?',
+        variables: <Variable<Object>>[
+          const Variable<String>('manufacturing_order'),
+          Variable<String>(order.id),
+        ],
+      ).getSingle()).data['n'],
+      eventsBefore.data['n'],
+    );
+  });
+
   // AUD-T01C-W13-MFG-013-INVALID_BOUNDARY
   testWidgets('order details remain readable after the linked recipe is unavailable',
       (tester) async {
