@@ -2,7 +2,7 @@
 
 ## Scope and disposition
 
-Updated the four Settings-entry proposals after closure review. The test full-file SHA-256 is `c228ca432e7bfffc36ae1aa8a75167a2c07a25cc47cfd6f5fdb09b3c40f251e1`; the shared fixture full-file SHA-256 is `108a753cc46ef70f6e0078fa43c1b0e84ab5a7c58650f0360348d0f4783c397a`. The source revision that includes the assertions is recorded in the follow-up metadata commit for this round.
+Updated the four Settings-entry proposals after closure review. Source revision: `8d5afb224fd4feabbe0443719a9781759c7746fd`. The test full-file SHA-256 is `c228ca432e7bfffc36ae1aa8a75167a2c07a25cc47cfd6f5fdb09b3c40f251e1`; the shared fixture full-file SHA-256 is `108a753cc46ef70f6e0078fa43c1b0e84ab5a7c58650f0360348d0f4783c397a`.
 
 - `AUX-031.normal` and `.invalid_boundary`: propose `ACCEPTED_NOT_RUN / TEST_ONLY`. The complete manifest case now asserts that the Settings action renders Install Update. The incomplete-manifest case now asserts that Check for updates remains rendered, with no latest update or installer path. The witness remains Windows-gated.
 - `AUX-078.normal` and `.physical_reads_writes`: propose `ACCEPTED_NOT_RUN / TEST_ONLY`. Alongside cached-session refresh, the witness now mounts the Settings Sync entry with no account cache and exercises the local Host fallback entitlement request. It asserts one positive response, an enabled Direct capability switch, and an unchanged independent SQLite key/value snapshot with no account cache created.
