@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-012.normal",
+      "manager": "M01",
+      "manager_head": "b36911c3a0214c64ecc42e49ac15b4aa3293893e",
+      "witness_revision": "b36911c3a0214c64ecc42e49ac15b4aa3293893e",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+      "line": 29,
+      "end_line": 93,
+      "selector": "AUD-T01C-M01-W3-EXP012-NORMAL-CREATE",
+      "reason": "The witness uses the visible Add Expense and manage-categories routes under an expensesManage session, creates a bilingual category, observes it in the manager, then independently reads the persisted master category setting and confirms exactly one active matching item. This establishes the normal create path only; other EXP-012 axes remain open. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

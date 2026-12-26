@@ -49733,6 +49733,21 @@
       "line": 17,
       "end_line": 86,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "b36911c3a0214c64ecc42e49ac15b4aa3293893e",
+      "requirement_id": "EXP-012.normal",
+      "witness_ref": "b36911c3a0214c64ecc42e49ac15b4aa3293893e",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+      "selector": "AUD-T01C-M01-W3-EXP012-NORMAL-CREATE",
+      "reason": "The witness uses the visible Add Expense and manage-categories routes under an expensesManage session, creates a bilingual category, observes it in the manager, then independently reads the persisted master category setting and confirms exactly one active matching item. This establishes the normal create path only; other EXP-012 axes remain open. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 29,
+      "end_line": 93,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86350,6 +86365,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 17,
         "end_line": 86,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-012.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness uses the visible Add Expense and manage-categories routes under an expensesManage session, creates a bilingual category, observes it in the manager, then independently reads the persisted master category setting and confirms exactly one active matching item. This establishes the normal create path only; other EXP-012 axes remain open. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "b36911c3a0214c64ecc42e49ac15b4aa3293893e",
+        "requirement_id": "EXP-012.normal",
+        "witness_ref": "b36911c3a0214c64ecc42e49ac15b4aa3293893e",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP012-NORMAL-CREATE",
+        "reason": "The witness uses the visible Add Expense and manage-categories routes under an expensesManage session, creates a bilingual category, observes it in the manager, then independently reads the persisted master category setting and confirms exactly one active matching item. This establishes the normal create path only; other EXP-012 axes remain open. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 29,
+        "end_line": 93,
         "execution": "NOT_RUN"
       }
     }
