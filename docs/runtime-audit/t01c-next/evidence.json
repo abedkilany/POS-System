@@ -49538,6 +49538,21 @@
       "line": 91,
       "end_line": 172,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "76a98671b4a0fd30240d7bee1ef880d71d942d31",
+      "requirement_id": "SEC-012.physical_reads_writes",
+      "witness_ref": "76a98671b4a0fd30240d7bee1ef880d71d942d31",
+      "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+      "selector": "AUD-T01C-W16-SEC-012 AUD-T01C-M02-W3-SEC-012-PHYSICAL owner password UI authorizes before remote and local update",
+      "reason": "The real StoreAccountDashboardPage password flow performs its mocked remote-success path, then directly reloads the owner row from SQLite before and after a validated SQLite reopen. It confirms the persisted password hash survives restart exactly and the new credential succeeds while the old one fails. Accepts this local durable credential read/write and reopen path only; remote server persistence remains represented by the mocked response and is not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1138,
+      "end_line": 1253,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85996,6 +86011,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 91,
         "end_line": 172,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SEC-012.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real StoreAccountDashboardPage password flow performs its mocked remote-success path, then directly reloads the owner row from SQLite before and after a validated SQLite reopen. It confirms the persisted password hash survives restart exactly and the new credential succeeds while the old one fails. Accepts this local durable credential read/write and reopen path only; remote server persistence remains represented by the mocked response and is not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "76a98671b4a0fd30240d7bee1ef880d71d942d31",
+        "requirement_id": "SEC-012.physical_reads_writes",
+        "witness_ref": "76a98671b4a0fd30240d7bee1ef880d71d942d31",
+        "test_path": "test/runtime_audit_w16_security_accounts_test.dart",
+        "selector": "AUD-T01C-W16-SEC-012 AUD-T01C-M02-W3-SEC-012-PHYSICAL owner password UI authorizes before remote and local update",
+        "reason": "The real StoreAccountDashboardPage password flow performs its mocked remote-success path, then directly reloads the owner row from SQLite before and after a validated SQLite reopen. It confirms the persisted password hash survives restart exactly and the new credential succeeds while the old one fails. Accepts this local durable credential read/write and reopen path only; remote server persistence remains represented by the mocked response and is not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1138,
+        "end_line": 1253,
         "execution": "NOT_RUN"
       }
     }
