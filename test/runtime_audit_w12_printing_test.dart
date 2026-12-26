@@ -27,7 +27,7 @@ Future<int> _rows(String table) async {
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  testWidgets('AUD-T01C-W12-024 AUD-T01C-M02-W2-INV-025-I-01 empty warehouse report is a valid boundary artifact',
+  testWidgets('AUD-T01C-M02-W2-INV-025-PH-01 warehouse report reads durable stock into PDF',
       (tester) async {
     // AUD-T01C-W12-INV025-INVALID_BOUNDARY
     // AUD-T01C-W12-INV025-PERMISSIONS
@@ -173,6 +173,7 @@ void main() {
       ),
     ]);
     expect(generated, everyElement(predicate<List<int>>(_hasPdfHeader)));
+    expect(generated.first, isNot(equals(emptyReport)));
     expect(await _rows('stock_movements'), beforeMovements);
     expect(await _rows('warehouse_inventory'), greaterThan(0));
     final persistedStockAfterPrintBuild =
