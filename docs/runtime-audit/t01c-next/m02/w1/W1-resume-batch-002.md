@@ -39,7 +39,7 @@ This resume pass reconciled W1's assigned IDs against the pinned central triage 
 | `INV-013.failure_atomicity` | PARTIAL / IMPLEMENTATION_DEFECT | retain | [failure atomicity review](INV-013-failure-atomicity-review.json) |
 | `MFG-001.retry_idempotency` | BLOCKED / FUNCTIONAL_DECISION | retain | [request identity review](MFG-001-retry-identity-review.json) |
 | `AUX-063.normal` | PARTIAL / UNRESOLVED | retain | [normal, physical, and cross-module delivery](AUX-063-normal-physical-cross-delivery.json) |
-| `AUX-063.physical_reads_writes` | PARTIAL / UNRESOLVED | retain | [normal, physical, and cross-module delivery](AUX-063-normal-physical-cross-delivery.json) |
+| `AUX-063.physical_reads_writes` | PARTIAL / UNRESOLVED | retain | [physical reads/writes witness review](AUX-063-physical-reads-writes-witness-review.md) |
 | `AUX-063.cross_module` | PARTIAL / UNRESOLVED | retain | [normal, physical, and cross-module delivery](AUX-063-normal-physical-cross-delivery.json) |
 | `AUX-063.failure_atomicity` | PARTIAL / UNRESOLVED | retain | [scoped failure-atomicity witness review](AUX-063-failure-atomicity-scoped-witness-review.md) |
 | `AUX-063.reversal` | MISSING / FUNCTIONAL_DECISION | retain | [post-commit reversal blocker](AUX-063-reversal-independent-blocker.json) |
