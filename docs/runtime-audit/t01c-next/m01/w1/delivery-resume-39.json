@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "704954087cc4cac309e049036383baaa2b7e1b23",
+  "central_ledger_revision": "ad6746eaced8a4c2e60932d673029b61d72acd54",
+  "scope": "PUR-012 stable refund replay and concurrent entitlement consumption",
+  "bundle_summary": {
+    "keys": 2,
+    "review_candidates": 2,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "tracking_lane": "M01-W1",
+      "witness": {
+        "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+        "selector": "purchase-return refund replay returns its original amount after entitlement is used",
+        "line": 643
+      },
+      "verification_logic": "The test posts a 40-unit purchase-return cash refund with a stable key, replays the same key after entitlement use, and independently checks the original returned amount, one ledger row with the derived idempotency key, one posted journal, and balanced 40 debit/credit totals.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness is unexecuted; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "PUR-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "tracking_lane": "M01-W1",
+      "witness": {
+        "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+        "selector": "concurrent purchase-return refunds cannot spend the same entitlement twice",
+        "line": 699
+      },
+      "verification_logic": "Two distinct refund requests overlap against one 40-unit return entitlement. Independent SQLite queries check total refunded amount remains 40, one refund ledger row remains, and only one balanced posted journal entry exists.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness is unexecuted; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
