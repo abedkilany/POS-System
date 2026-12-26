@@ -887,3 +887,10 @@ W3 latest verified head is `2050dc59e939e6feffa5fbc3f5f3311dec68ac14`. W1/W2 con
 Decision 251 accepted `BAR-002.cross_module`. The actual BarcodeLabelsPage product-selection and print-options route persists show-price and sends a different PDF through the captured printing layout callback. Current M02 count is 499 accepted and 145 open; evidence remains `NOT_RUN`.
 
 W3's latest verified worker head is `a8233f124df9205d5612d2debf84d081bdc5cf9a`. W1/W2 continue producing on approved refs; failure-split witnesses remain open. Requested worker model/effort remains `gpt-6-luna` / `high` without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:44 UTC
+
+Decision 252 accepted `SET-018.cross_module`: SettingsPage barcode sound/vibration preferences reach the SalesPage barcode feedback path and produce the configured audio/haptic calls. Current M02 count is 500 accepted and 144 open; evidence remains `NOT_RUN`.
+
+W2's latest candidate is `INV-012.failure_atomicity`, which exposes a cache-only session after injected persistence failure and remains open. W3 is progressing into the next assigned row; W1 still has not advanced beyond its last MFG-012 batch despite repeated prompts. No application code changed and no Tests, Analyzer, Build, app, or Actions were run. Requested model/effort remains `gpt-6-luna` / `high`; runtime verification is unavailable for workers and architect.
