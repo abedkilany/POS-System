@@ -43,6 +43,7 @@ void main() {
       addTearDown(() => server.close(force: true));
       var manifestCount = 0;
       var claimCount = 0;
+      final claimStatuses = <int>[];
       server.listen((request) async {
         if (request.uri.path == '/api/sync/realtime') {
           final socket = await WebSocketTransformer.upgrade(request);
@@ -96,6 +97,7 @@ void main() {
           claimCount += 1;
           if (claimCount > 1) {
             request.response.statusCode = HttpStatus.conflict;
+            claimStatuses.add(request.response.statusCode);
             request.response.write(
                 '{"ok":false,"error":"Pairing code expired or already used."}');
             await request.response.close();
@@ -109,6 +111,7 @@ void main() {
             'deviceToken': 'm03-w1-provisional-pair-token',
             'transport': 'direct',
           }));
+          claimStatuses.add(request.response.statusCode);
         } else if (request.uri.path == '/api/sync/realtime-ticket') {
           request.response.headers.contentType = ContentType.json;
           request.response.write('{"ticket":"m03-w1-provisional-ticket"}');
@@ -187,6 +190,7 @@ void main() {
       await tester.pump();
 
       expect(claimCount, 2);
+      expect(claimStatuses, <int>[HttpStatus.ok, HttpStatus.conflict]);
       expect(manifestCount, manifestsAfterRollback);
       expect(fixture.store.runtime.identity.toJson(), identityBefore);
       expect(
