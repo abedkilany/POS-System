@@ -819,3 +819,10 @@ W2's latest verified head is `874126bdde840a089a938be87abf42a802ce61e3`. W1 has 
 Decision 241 accepted `INV-005.cross_module`: a posted adjustment edit updates the durable batch balance, retains the original/reversal/replacement movement chain, and creates linked balanced reversal and replacement journals with independently checked values. Current M02 count is 487 accepted and 157 open (111 PARTIAL, 28 MISSING, 18 BLOCKED). All evidence remains `NOT_RUN`.
 
 W2's latest verified head is `efbcb9080904fc31a0f331c1e01ae69c464a44a7`. W1/W3 continue on their approved refs. Requested worker configuration remains `gpt-6-luna` / `high` without independent runtime receipts; architect runtime settings remain unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:34 UTC
+
+Decision 242 accepted `INV-017.concurrency`. Concurrent approval/cancellation of one inventory count has exactly one winner, and durable status, movement, journal, and warehouse quantity agree with that winner. Current M02 count is 488 accepted and 156 open (110 PARTIAL, 28 MISSING, 18 BLOCKED). Evidence remains `NOT_RUN`.
+
+W3's latest verified branch head is `1bc2ba2df87d487376cbe56bd635cf6e0f7fccf9`. W1/W2 continue production on their existing approved refs. Requested worker config remains `gpt-6-luna` / `high`, without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.

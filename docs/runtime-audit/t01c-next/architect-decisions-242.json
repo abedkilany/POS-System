@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-017.concurrency",
+      "manager": "M02",
+      "manager_head": "1bc2ba2df87d487376cbe56bd635cf6e0f7fccf9",
+      "witness_revision": "1bc2ba2df87d487376cbe56bd635cf6e0f7fccf9",
+      "test_path": "test/runtime_audit_w12_counts_transfers_test.dart",
+      "line": 1143,
+      "end_line": 1193,
+      "selector": "AUD-T01C-M02-W3-INV-017-C-01",
+      "reason": "Overlapping approval and cancellation of one counted inventory session produce exactly one successful operation and one durable terminal state. The test independently verifies that the approved winner creates one movement and one posted journal with stock 5, while the cancelled winner leaves no movement/journal and stock 0. Accepts this session approval/cancellation race outcome only. Execution remains NOT_RUN."
+    }
+  ]
+}
