@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "7da9840dfaf36c73d42469a2d701151264009069",
+  "central_ledger_revision": "15f571bcf7dd81f781b82aaf9df9dcb3fb5956b4",
+  "scope": "EXP-017 type-edit save failure state characterization",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-017.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "tracking_lane": "M01-W1",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_type_edit_failure_state_test.dart",
+        "selector": "EXP-017.failure_atomicity failed type rename leaves cached and SQLite catalogs divergent",
+        "line": 16
+      },
+      "verification_logic": "An injected SQLite trigger rejects the settings write after a visible expense-type rename. The candidate compares the unchanged durable setting with the renamed item that remains visible when the type manager is reopened.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The test documents a cached-versus-durable divergence after the injected failed write. It does not establish failure atomicity and makes no acceptance claim. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
