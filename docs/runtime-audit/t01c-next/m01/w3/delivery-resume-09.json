@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "cb1e51566cb7aca53a01cbea28c13f5de81e59bf",
+  "scope": "CSH-012.failure_atomicity owner-route locator correction and closure-first candidate",
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "current_status": "PARTIAL",
+      "current_category": "UNRESOLVED",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "proposed_category": "TEST_ONLY",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/customers/customers_page.dart",
+          "lines": "428-433,503-512",
+          "rationale": "Customer ledger actions open showAccountLedgerSheet for the selected customer."
+        },
+        {
+          "path": "lib/features/accounts/account_ledger_widgets.dart",
+          "lines": "263-305",
+          "rationale": "The actual receipt owner route exposes Print receipt, calls _printReceipt, dispatches CashReceiptPdfService.printReceipt, and catches a rejected dispatch without a business-state mutation call. This corrects delivery-resume-04's incorrect cash_history_panel.dart locator."
+        },
+        {
+          "path": "lib/core/services/cash_receipt_pdf_service.dart",
+          "lines": "84-121",
+          "rationale": "Receipt PDF service delegates rendered receipt bytes to printing; the inspected path has no cash, voucher, ledger, or sync write."
+        }
+      ],
+      "test_candidate": {
+        "test_revision": "638b43977f8590995037eab63a77572c75a4d18d",
+        "path": "test/runtime_audit_t01c_m01_w3_cash_receipt_failure_atomicity_test.dart",
+        "selector": "rejected cash receipt print leaves its persisted voucher and ledger unchanged",
+        "lines": "91-233",
+        "sha256": "9cdf565260c7898e9ceac473a328947a6ad8ed62a3147bd417e0718c33842341",
+        "fixture": "Isolated phase-5 SQLite store, one customer, one credit sale, one cash drawer, and one posted 7.50 cash receipt. The widget enters the customer ledger owner route; an injected PrintingPlatform throws from layoutPdf.",
+        "independently_expected_assertions": "Before and after the rejected dispatch, independently queried ordered cash_ledger_transactions rows and receipt_vouchers rows are exactly equal; each has one row at 7.50 and voucher status posted. The platform sees one call and tester.takeException() is null.",
+        "execution": "NOT_RUN"
+      },
+      "overlap_review": "No accepted case key or linked witness is recorded for CSH-012.failure_atomicity in the pinned reconciliation. Existing receipt tests use other selectors; this candidate is a separate failure-atomicity selector and blob.",
+      "rationale": "The exact owner route, isolated durable-state fixture, injected print rejection, and independent before/after SQL assertions directly cover the failure-atomicity invariant. This is a manager review proposal only; the test remains unexecuted.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
