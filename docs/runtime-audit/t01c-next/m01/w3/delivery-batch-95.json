@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "58170e4e69949f8feb5ea186c2283b117e404ba1",
+  "scope": "PUR-005 receive and direct purchase cancellation reversal",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-005.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_receipt_reversal_test.dart",
+        "selector": "purchase cancellation reverses a received purchase and its stock",
+        "line": 10
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_purchase_receipt_reversal_test.dart#L10",
+      "verification_logic": "Receive a 2 × 6 credit purchase, verify stock is 2, then cancel the received purchase. Independently query the durable purchase status/reversal flag and linked stock movement rows, assert purchase_receive and purchase_cancel movements net to zero, and verify physical stock returns to zero. This tests the direct reversal boundary of receipt; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
