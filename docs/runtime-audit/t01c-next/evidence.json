@@ -50993,6 +50993,81 @@
       "line": 14,
       "end_line": 155,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "d2f8f18f877e05adc4310202f2a97db2b2f822d2",
+      "requirement_id": "SAL-010.calculation",
+      "witness_ref": "d2f8f18f877e05adc4310202f2a97db2b2f822d2",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_cancel_calculation_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL010-CALCULATION cancelling a one-unit return restores exact customer balance",
+      "reason": "For a three-unit sale at 5.00 each, a one-unit return reduces the customer balance from 15.00 to 10.00 and restores one stock unit; cancellation returns the balance to 15.00 and stock to 2. Static review also confirms the return and linked reversal journal lines each total 5.00 on both debit and credit sides. This supports the calculation axis; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 124,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "a350703c010abfd18c19725317bb687b4e9a7c5f",
+      "requirement_id": "RPT-017.physical_reads_writes",
+      "witness_ref": "a350703c010abfd18c19725317bb687b4e9a7c5f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_operational_summary_inventory_physical_test.dart",
+      "selector": "AUD-T01C-M01-W3-RPT017-PHYSICAL-READS-WRITES",
+      "reason": "The witness independently reads the durable product stock, threshold, and tracking flag, then asserts the ReportsPage stock-alert section displays the same product code, name, and stock quantity. Static source review confirms the report summary uses the SQLite stock-alert query when the database is available. This supports the report read path; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 66,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "8ace68433015b506c92cf9b53a17555e67e9c564",
+      "requirement_id": "RPT-017.cross_module",
+      "witness_ref": "8ace68433015b506c92cf9b53a17555e67e9c564",
+      "test_path": "test/runtime_audit_t01c_m01_w3_operational_summary_sales_cross_module_test.dart",
+      "selector": "AUD-T01C-M01-W3-RPT017-CROSS-MODULE",
+      "reason": "A two-unit paid sale is created through the Sales domain and independently read from its durable invoice/transaction row at 40.00. ReportsPage then displays the same monthly sales total. Static review supports the Sales-to-Reports consumer handoff; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 80,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "7d0f8c9a471effc0481e0395c5b36749ff172037",
+      "requirement_id": "SAL-019.permissions",
+      "witness_ref": "7d0f8c9a471effc0481e0395c5b36749ff172037",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_invoice_share_permission_test.dart",
+      "selector": "SAL-019.permissions invoice share is disabled without sales.export",
+      "reason": "A sales.view-only actor opens a persisted sale through the SalesPage recent-invoices route. The Share PDF control is disabled; attempting the control produces no platform share dispatch and leaves the sale present. It makes no PDF content claim. Static review supports the permission boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 51,
+      "end_line": 123,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "59dbc5d1f2be01a77eb3a95842817e9113f663f0",
+      "requirement_id": "CSH-003.reversal",
+      "witness_ref": "59dbc5d1f2be01a77eb3a95842817e9113f663f0",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_reversal_test.dart",
+      "selector": "AUD-T01C-M01-W2-CSH003-REVERSAL deposit reversal compensates the drawer and preserves linked history",
+      "reason": "A posted 25.00 cash deposit is reversed by its exact reference. Static review confirms the witness checks the linked outgoing compensation row, restored drawer and expected cash balances, reversed operation reason/status, linked accounting reversal journal, and zero additional reversal on retry. This supports the reversal axis; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 175,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -89168,6 +89243,101 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 155,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-010.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "For a three-unit sale at 5.00 each, a one-unit return reduces the customer balance from 15.00 to 10.00 and restores one stock unit; cancellation returns the balance to 15.00 and stock to 2. Static review also confirms the return and linked reversal journal lines each total 5.00 on both debit and credit sides. This supports the calculation axis; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "d2f8f18f877e05adc4310202f2a97db2b2f822d2",
+        "requirement_id": "SAL-010.calculation",
+        "witness_ref": "d2f8f18f877e05adc4310202f2a97db2b2f822d2",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_cancel_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL010-CALCULATION cancelling a one-unit return restores exact customer balance",
+        "reason": "For a three-unit sale at 5.00 each, a one-unit return reduces the customer balance from 15.00 to 10.00 and restores one stock unit; cancellation returns the balance to 15.00 and stock to 2. Static review also confirms the return and linked reversal journal lines each total 5.00 on both debit and credit sides. This supports the calculation axis; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 124,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-017.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness independently reads the durable product stock, threshold, and tracking flag, then asserts the ReportsPage stock-alert section displays the same product code, name, and stock quantity. Static source review confirms the report summary uses the SQLite stock-alert query when the database is available. This supports the report read path; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a350703c010abfd18c19725317bb687b4e9a7c5f",
+        "requirement_id": "RPT-017.physical_reads_writes",
+        "witness_ref": "a350703c010abfd18c19725317bb687b4e9a7c5f",
+        "test_path": "test/runtime_audit_t01c_m01_w3_operational_summary_inventory_physical_test.dart",
+        "selector": "AUD-T01C-M01-W3-RPT017-PHYSICAL-READS-WRITES",
+        "reason": "The witness independently reads the durable product stock, threshold, and tracking flag, then asserts the ReportsPage stock-alert section displays the same product code, name, and stock quantity. Static source review confirms the report summary uses the SQLite stock-alert query when the database is available. This supports the report read path; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 66,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-017.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A two-unit paid sale is created through the Sales domain and independently read from its durable invoice/transaction row at 40.00. ReportsPage then displays the same monthly sales total. Static review supports the Sales-to-Reports consumer handoff; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "8ace68433015b506c92cf9b53a17555e67e9c564",
+        "requirement_id": "RPT-017.cross_module",
+        "witness_ref": "8ace68433015b506c92cf9b53a17555e67e9c564",
+        "test_path": "test/runtime_audit_t01c_m01_w3_operational_summary_sales_cross_module_test.dart",
+        "selector": "AUD-T01C-M01-W3-RPT017-CROSS-MODULE",
+        "reason": "A two-unit paid sale is created through the Sales domain and independently read from its durable invoice/transaction row at 40.00. ReportsPage then displays the same monthly sales total. Static review supports the Sales-to-Reports consumer handoff; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 80,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-019.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A sales.view-only actor opens a persisted sale through the SalesPage recent-invoices route. The Share PDF control is disabled; attempting the control produces no platform share dispatch and leaves the sale present. It makes no PDF content claim. Static review supports the permission boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "7d0f8c9a471effc0481e0395c5b36749ff172037",
+        "requirement_id": "SAL-019.permissions",
+        "witness_ref": "7d0f8c9a471effc0481e0395c5b36749ff172037",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_invoice_share_permission_test.dart",
+        "selector": "SAL-019.permissions invoice share is disabled without sales.export",
+        "reason": "A sales.view-only actor opens a persisted sale through the SalesPage recent-invoices route. The Share PDF control is disabled; attempting the control produces no platform share dispatch and leaves the sale present. It makes no PDF content claim. Static review supports the permission boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 51,
+        "end_line": 123,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-003.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A posted 25.00 cash deposit is reversed by its exact reference. Static review confirms the witness checks the linked outgoing compensation row, restored drawer and expected cash balances, reversed operation reason/status, linked accounting reversal journal, and zero additional reversal on retry. This supports the reversal axis; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "59dbc5d1f2be01a77eb3a95842817e9113f663f0",
+        "requirement_id": "CSH-003.reversal",
+        "witness_ref": "59dbc5d1f2be01a77eb3a95842817e9113f663f0",
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH003-REVERSAL deposit reversal compensates the drawer and preserves linked history",
+        "reason": "A posted 25.00 cash deposit is reversed by its exact reference. Static review confirms the witness checks the linked outgoing compensation row, restored drawer and expected cash balances, reversed operation reason/status, linked accounting reversal journal, and zero additional reversal on retry. This supports the reversal axis; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 175,
         "execution": "NOT_RUN"
       }
     }

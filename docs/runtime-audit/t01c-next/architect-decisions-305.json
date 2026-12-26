@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-017.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "a350703c010abfd18c19725317bb687b4e9a7c5f",
+      "witness_revision": "a350703c010abfd18c19725317bb687b4e9a7c5f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_operational_summary_inventory_physical_test.dart",
+      "line": 14,
+      "end_line": 66,
+      "selector": "AUD-T01C-M01-W3-RPT017-PHYSICAL-READS-WRITES",
+      "reason": "The witness independently reads the durable product stock, threshold, and tracking flag, then asserts the ReportsPage stock-alert section displays the same product code, name, and stock quantity. Static source review confirms the report summary uses the SQLite stock-alert query when the database is available. This supports the report read path; execution remains NOT_RUN."
+    }
+  ]
+}

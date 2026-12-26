@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-010.calculation",
+      "manager": "M01",
+      "manager_head": "d2f8f18f877e05adc4310202f2a97db2b2f822d2",
+      "witness_revision": "d2f8f18f877e05adc4310202f2a97db2b2f822d2",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_cancel_calculation_test.dart",
+      "line": 13,
+      "end_line": 124,
+      "selector": "AUD-T01C-M01-W2-SAL010-CALCULATION cancelling a one-unit return restores exact customer balance",
+      "reason": "For a three-unit sale at 5.00 each, a one-unit return reduces the customer balance from 15.00 to 10.00 and restores one stock unit; cancellation returns the balance to 15.00 and stock to 2. Static review also confirms the return and linked reversal journal lines each total 5.00 on both debit and credit sides. This supports the calculation axis; execution remains NOT_RUN."
+    }
+  ]
+}
