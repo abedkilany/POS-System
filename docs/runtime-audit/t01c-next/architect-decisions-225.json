@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-014.cross_module",
+      "manager": "M01",
+      "manager_head": "20368a79789fca190de385cd8a531b5f8a2f0c58",
+      "witness_revision": "20368a79789fca190de385cd8a531b5f8a2f0c58",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+      "line": 18,
+      "end_line": 191,
+      "selector": "AUD-T01C-M01-W2-EXP014-XMOD category rename appears in expense entry form after SQLite reopen",
+      "reason": "The witness renames an expense category through the management UI, verifies the changed settings row, closes and reopens the SQLite-backed store, then selects the renamed category and its Electricity type in the expense entry form. Saving 37.50 and independently reading the durable expenses row confirms the renamed category is consumed by the expense workflow after restart. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
