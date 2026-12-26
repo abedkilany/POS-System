@@ -15,7 +15,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   testWidgets(
-    'AUD-T01C-M02-W3-PRD-001-X-02 product editor persists the selected sales quick-product slot',
+    'AUD-T01C-M02-W3-PRD-001-X-02 product editor saves edits and SalesPage renders its quick product',
     (tester) async {
       tester.view.physicalSize = const Size(1200, 900);
       tester.view.devicePixelRatio = 1;
@@ -55,6 +55,12 @@ void main() {
       await tester.tap(find.byTooltip(tr.text('edit')).first);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
+      // AUD-T01C-M02-W3-PRD-002-N-01
+      const editedProductName = 'M02 W3 Edited Quick Add';
+      final nameField = find.byType(TextFormField).at(1);
+      await tester.ensureVisible(nameField);
+      await tester.enterText(nameField, editedProductName);
+
       final addToQuickProducts = find.widgetWithText(
         SwitchListTile,
         tr.text('add_to_quick_products'),
@@ -74,7 +80,7 @@ void main() {
         variables: <Variable<Object>>[Variable<String>(productId)],
       ).getSingle();
       expect(productRow.read<String>('id'), productId);
-      expect(productRow.read<String>('name'), productName);
+      expect(productRow.read<String>('name'), editedProductName);
       expect(productRow.read<String>('barcode'), 'M02-W3-QUICK-ADD-BARCODE');
 
       const storageKey = 'sale_quick_product_pages_v1';
@@ -90,7 +96,7 @@ void main() {
         (slot) => slot['productId'] == productId,
       );
       expect(matchingSlots, hasLength(1));
-      expect(matchingSlots.single['shortName'], productName);
+      expect(matchingSlots.single['shortName'], editedProductName);
 
       final mirrorRows = await db.customSelect(
         'SELECT value FROM local_key_values WHERE key = ?',
@@ -113,7 +119,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      expect(find.text(productName), findsOneWidget);
+      expect(find.text(editedProductName), findsOneWidget);
     },
   );
 }

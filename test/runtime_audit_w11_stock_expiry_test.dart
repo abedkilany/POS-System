@@ -374,6 +374,7 @@ void main() {
 // Assigned case IDs: AUD-T01C-W11-INV-008-PERMISSIONS
 // Assigned case IDs: AUD-T01C-W11-INV-008-FAILURE_ATOMICITY
 // Assigned case IDs: AUD-T01C-W11-INV-008-SYNC
+  // AUD-T01C-M02-W3-INV-009-X-01 / INV-009-REV-01 / INV-010-X-01
   // Assigned case IDs: AUD-T01C-W11-INV-010-RETRY_IDEMPOTENCY
   // Assigned case IDs: AUD-T01C-W11-INV-010-INVALID_BOUNDARY
   // Assigned case IDs: AUD-T01C-W11-INV-010-PERMISSIONS
@@ -393,6 +394,7 @@ void main() {
         id: 'w11-batch-product',
         code: 'W11-BATCH',
         stock: 0,
+        cost: 4,
       ),
     );
     final warehouse = await store.inventory.createWarehouse(
@@ -519,6 +521,40 @@ void main() {
         .singleWhere((movement) =>
             movement.batchId == batchId && movement.quantity == -2);
     expect(await store.inventory.totalStockFromSqlite('w11-batch-product'), 3);
+    final batchBalanceAfterAdjustment = await db.customSelect(
+      'SELECT quantity FROM inventory_batch_balances '
+      'WHERE batch_id = ? AND warehouse_id = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(batchId),
+        Variable<String>(warehouse.id),
+      ],
+    ).getSingle();
+    expect(batchBalanceAfterAdjustment.read<double>('quantity'), 3);
+    expect(original.unitCost, 4);
+    final adjustmentJournal = await db.customSelect(
+      "SELECT id, status FROM journal_entries "
+      "WHERE reference_type = 'inventory_waste' AND reference_id = ? "
+      "AND deleted_at = '' AND status = 'posted'",
+      variables: <Variable<Object>>[
+        Variable<String>(original.movementGroupId),
+      ],
+    ).getSingle();
+    final adjustmentJournalTotals = await db.customSelect(
+      'SELECT SUM(debit) AS debit, SUM(credit) AS credit '
+      'FROM journal_lines WHERE entry_id = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(adjustmentJournal.read<String>('id')),
+      ],
+    ).getSingle();
+    expect(adjustmentJournalTotals.read<double>('debit'), 8);
+    expect(adjustmentJournalTotals.read<double>('credit'), 8);
+    final adjustmentJournalLines = await db.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines '
+      'WHERE entry_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[
+        Variable<String>(adjustmentJournal.read<String>('id')),
+      ],
+    ).get();
     await store.security.applySessionUser(
       activeUser: const AppUser(
         id: 'w11-batch-reversal-viewer',
@@ -568,6 +604,15 @@ void main() {
     ]);
     expect(reversed.where((result) => result), hasLength(1));
     expect(await store.inventory.totalStockFromSqlite('w11-batch-product'), 5);
+    final batchBalanceAfterReversal = await db.customSelect(
+      'SELECT quantity FROM inventory_batch_balances '
+      'WHERE batch_id = ? AND warehouse_id = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(batchId),
+        Variable<String>(warehouse.id),
+      ],
+    ).getSingle();
+    expect(batchBalanceAfterReversal.read<double>('quantity'), 5);
     await expectLater(
       store.inventory.reverseExpiryBatchAdjustment(original.id),
       throwsStateError,
@@ -606,6 +651,40 @@ void main() {
     expect(reversalMovement.read<String>('batchId'), batchId);
     expect(reversalMovement.read<double>('quantity'), 2);
     expect(reversalMovement.read<String>('sourceId'), original.id);
+    final journalReversal = await db.customSelect(
+      "SELECT id, reversed_entry_id FROM journal_entries "
+      "WHERE reference_type = 'inventory_waste_reversal' "
+      'AND reference_id = ? AND deleted_at = ? AND status = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(original.movementGroupId),
+        const Variable<String>(''),
+        const Variable<String>('posted'),
+      ],
+    ).getSingle();
+    expect(
+      journalReversal.read<String>('reversed_entry_id'),
+      adjustmentJournal.read<String>('id'),
+    );
+    final journalReversalLines = await db.customSelect(
+      'SELECT account_id, debit, credit FROM journal_lines '
+      'WHERE entry_id = ? ORDER BY line_no',
+      variables: <Variable<Object>>[
+        Variable<String>(journalReversal.read<String>('id')),
+      ],
+    ).get();
+    expect(journalReversalLines, hasLength(adjustmentJournalLines.length));
+    expect(
+      journalReversalLines.map((row) => (
+        row.read<String>('account_id'),
+        row.read<double>('debit'),
+        row.read<double>('credit'),
+      )),
+      unorderedEquals(adjustmentJournalLines.map((row) => (
+        row.read<String>('account_id'),
+        row.read<double>('credit'),
+        row.read<double>('debit'),
+      ))),
+    );
     final originalMovement = await db.customSelect(
       'SELECT quantity, deleted_at FROM stock_movements WHERE id = ?',
       variables: <Variable<Object>>[Variable<String>(original.id)],
