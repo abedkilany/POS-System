@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "3376a5ca0c2660a0b17e98ba308fa1ccd3166d65",
+  "scope": "M01-W3 unpaid customer receivables report normal path",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-008.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-CUS008-NORMAL",
+        "line": 90
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart#L90",
+      "verification_logic": "Seed a credit sale and a posted partial receipt for an unpaid customer, open the customer page with the customersLedgerView grant, invoke Print unpaid customer accounts, and observe one completed platform dispatch containing a generated PDF artifact. The settled customer fixture is independently set to zero balance; this candidate claims only the normal successful report path.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": [
+    {
+      "requirement_id": "CUS-008.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "reason": "No out-of-range report boundary is exercised by this normal-path witness."
+    },
+    {
+      "requirement_id": "CUS-008.calculation",
+      "axis": "calculation",
+      "current_status": "MISSING",
+      "reason": "The PDF body is opaque to this observer; no report amount claim is made."
+    },
+    {
+      "requirement_id": "CUS-008.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "reason": "Fixture rows are independently read before the report, but the observer does not trace report-side reads."
+    },
+    {
+      "requirement_id": "CUS-008.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "reason": "No exact persisted-to-report content mapping is observed."
+    },
+    {
+      "requirement_id": "CUS-008.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "reason": "A second report dispatch is not an approved idempotency contract."
+    }
+  ]
+}

@@ -27,6 +27,7 @@ class _ReceivablePrintObserver extends PrintingPlatform {
 
   final Completer<void>? hold;
   int calls = 0;
+  final names = <String>[];
   final output = Completer<Uint8List>();
 
   @override
@@ -42,6 +43,7 @@ class _ReceivablePrintObserver extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     calls += 1;
+    names.add(name);
     if (hold != null) await hold!.future;
     final bytes = await onLayout(format);
     if (!output.isCompleted) output.complete(bytes);
@@ -232,6 +234,7 @@ void main() {
         () => observer.output.future.timeout(const Duration(seconds: 10)),
       );
       expect(observer.calls, 1);
+      expect(observer.names, <String>['unpaid-customer-accounts']);
       expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
       expect(bytes.length, greaterThan(500));
       await tester.tap(printButton);
