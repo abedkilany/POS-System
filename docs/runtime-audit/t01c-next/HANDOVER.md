@@ -366,3 +366,8 @@ W1 now owns `SYS-028.retry_idempotency`, transferred from W3 for a manual local-
 
 
 W1 additionally owns `AUX-011.permissions` and `AUX-070.sync`, reassigned from W3 and W2 respectively. The intended scopes are a restricted-actor automatic-sync permission boundary and the Direct Host publish relay after backup import. Both remain MISSING pending witness review.
+
+
+## Continuation 45 — failed rebuild marker boundary
+
+`SYS-006.reversal` moved from MISSING to PARTIAL. A SQLite abort at the applied-generation marker occurs after Host snapshot data was applied and the Client-only row removed; the prior Client identity/cursor remain and no ACK is sent. No compensating rollback is established. Global balance is 2,337 accepted, 737 PARTIAL, 311 MISSING, and 43 BLOCKED (1,091 open); M03 is 597 accepted, 96 PARTIAL, 64 MISSING, and 6 BLOCKED (166 open). All execution remains `NOT_RUN`.

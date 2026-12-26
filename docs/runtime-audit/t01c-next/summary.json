@@ -11,10 +11,10 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 736,
+    "PARTIAL": 737,
     "ACCEPTED_NOT_RUN": 2337,
     "BLOCKED": 43,
-    "MISSING": 312
+    "MISSING": 311
   },
   "accepted_percent_before": 38.5939,
   "accepted_percent_after": 68.1739,
@@ -725,5 +725,6 @@
   "continuation_43_newly_accepted": 2,
   "continuation_43_partial_status_updates": 1,
   "continuation_44_reassigned_keys": 1,
-  "continuation_45_reassigned_keys": 2
+  "continuation_45_reassigned_keys": 2,
+  "continuation_45_partial_status_updates": 1
 }

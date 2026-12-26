@@ -443,3 +443,8 @@ M03 now has 595 `ACCEPTED_NOT_RUN`, 94 `PARTIAL`, 68 `MISSING`, and 6 `BLOCKED` 
 
 
 W1 additionally owns `AUX-011.permissions` (reassigned from W3) and `AUX-070.sync` (reassigned from W2) for restricted-actor automatic-sync and backup-import Direct publication boundaries. Both remain MISSING; no disposition has been made.
+
+
+## Continuation 45 update
+
+`SYS-006.reversal` moved to PARTIAL: a post-import applied-generation marker failure leaves snapshot data applied without reversal and with no ACK. The witness documents, but does not repair, the split. M03 now has 597 accepted, 96 PARTIAL, 64 MISSING, and 6 BLOCKED (166 open). W2 head: `749bc81f7fb0d3ff8eaf038780b8ed7c00cffa02`. All execution remains `NOT_RUN`.

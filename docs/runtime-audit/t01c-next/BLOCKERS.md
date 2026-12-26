@@ -173,3 +173,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - `AUX-002.retry_idempotency` is PARTIAL after a Windows-gated repeated-download witness confirmed stable local artifact path, bytes, and installer record. It sends two GETs and does not establish partial-transfer retry or request deduplication.
+
+
+- `SYS-006.reversal` is PARTIAL after a failure injected at the applied-generation marker, following Host snapshot application. The witness observes imported state without marker/ACK or compensating rollback; reversal remains open.

@@ -371,3 +371,8 @@ Latest worker heads: W1 `4c5a773d42ad2b8f8a4708bca47ab84f0fd939f3`; W2 `b94239d1
 W1 now owns reassigned `SYS-028.retry_idempotency` from M03-W3 for a focused manual local-backup replay review; the status is still MISSING. The assignment follows W1’s local-backup context.
 
 W1 also receives `AUX-011.permissions` from W3 and `AUX-070.sync` from W2. The former is a restricted-actor automatic-sync permission review; the latter is a backup-import Direct Host publication/ACK boundary. Both remain MISSING pending independent review.
+
+
+## Active checkpoint 54 — M03 failed rebuild reversal boundary
+
+`SYS-006.reversal` moved from MISSING to PARTIAL after a marker-write abort following Host snapshot application. The witness records the applied Host state and removed Client-only row with no marker/ACK, but does not establish compensation. Global balance remains 2,337 accepted, 737 PARTIAL, 311 MISSING, and 43 BLOCKED (1,091 open). M03: 597 accepted, 96 PARTIAL, 64 MISSING, 6 BLOCKED (166 open). Execution remains `NOT_RUN`.
