@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/direct_control_plane_service.dart';
 import 'package:ventio/core/services/direct_sync_settings.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/lan_sync_service.dart';
 import 'package:ventio/features/settings/sync_setup_page.dart';
 import 'package:ventio/models/app_identity.dart';
@@ -24,6 +25,11 @@ void main() {
         ),
       ))!;
       final identityBefore = fixture.store.runtime.identity.toJson();
+      final persistedIdentityBefore =
+          LocalDatabaseService.getString('app_identity_v1');
+      final persistedDirectSettingsBefore = LocalDatabaseService.getString(
+        DirectSyncSettings.storageKey,
+      );
       final snapshot = await fixture.store.recovery.exportUnifiedSnapshotEnvelope(
         kind: 'full_store',
       );
@@ -140,12 +146,20 @@ void main() {
 
       expect(manifestCount, greaterThanOrEqualTo(2));
       expect(fixture.store.runtime.identity.toJson(), identityBefore);
+      expect(
+        LocalDatabaseService.getString('app_identity_v1'),
+        persistedIdentityBefore,
+      );
       final directSettings = DirectSyncSettings.load();
       expect(directSettings.peerDeviceId, isEmpty);
       expect(directSettings.setupComplete, isFalse);
       expect(
         directSettings.stunServer,
         'stun:prior-settings.example:3478',
+      );
+      expect(
+        LocalDatabaseService.getString(DirectSyncSettings.storageKey),
+        persistedDirectSettingsBefore,
       );
     },
   );
