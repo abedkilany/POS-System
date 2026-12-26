@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-083.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "415810d18084174aedda4c57a98cb6e58fa21a06",
+      "witness_revision": "415810d18084174aedda4c57a98cb6e58fa21a06",
+      "test_path": "test/runtime_audit_t01c_m01_w1_empty_report_summary_boundary_test.dart",
+      "line": 10,
+      "end_line": 52,
+      "selector": "AUD-T01C-M01-W1-AUX083-EMPTY empty report rebuild returns zero and persists no daily metrics",
+      "reason": "With no active sales, purchases, or expenses and daily_metrics cleared, ReportsSnapshotService.summaryFor returns zero for every requested period total. Independent SQLite reads verify that the empty source boundary leaves no daily_metrics row and no aggregate values. This proves the defined empty-summary outcome and its durable state; execution remains NOT_RUN."
+    }
+  ]
+}
