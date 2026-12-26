@@ -32,6 +32,11 @@ Future<int> _pendingSyncChangeCount() async =>
             .getSingle())
         .read<int>('count');
 
+Future<int> _syncQueueCount() async => (await SqliteMigrationManager.database!
+        .customSelect('SELECT COUNT(*) AS count FROM sync_queue')
+        .getSingle())
+    .read<int>('count');
+
 Future<String> _persistedSessionValue(String key) async =>
     (await SqliteMigrationManager.database!.customSelect(
       'SELECT value FROM settings WHERE key = ?',
@@ -43,7 +48,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   test(
-    'AUD-T01C-M02-W2-AUX-061 repeated incomplete-bootstrap startup stays invalidated',
+    'AUD-T01C-M02-W2-AUX-061-S-01 incomplete bootstrap invalidation leaves sync queues unchanged',
     () async {
       final setup = await support.readyPhase5SqliteStore();
       final ownerId = setup.security.storeOwnerUser!.id;
@@ -51,6 +56,7 @@ void main() {
       await LocalDatabaseService.setString('remember_login_v1', 'true');
       final eventsBeforeRestart = await _syncEventCount();
       final pendingChangesBeforeRestart = await _pendingSyncChangeCount();
+      final syncQueueBeforeRestart = await _syncQueueCount();
       final clientIdentity = setup.runtime.identity.copyWith(
         deviceRole: DeviceRole.client,
         syncMode: SyncMode.directConnected,
@@ -87,6 +93,7 @@ void main() {
         );
         expect(await _syncEventCount(), eventsBeforeRestart);
         expect(await _pendingSyncChangeCount(), pendingChangesBeforeRestart);
+        expect(await _syncQueueCount(), syncQueueBeforeRestart);
       } finally {
         await firstStartup.runtime.prepareForShutdown();
         firstStartup.dispose();
@@ -106,6 +113,7 @@ void main() {
         expect(await _persistedSessionValue('remember_login_v1'), 'false');
         expect(await _syncEventCount(), eventsBeforeRestart);
         expect(await _pendingSyncChangeCount(), pendingChangesBeforeRestart);
+        expect(await _syncQueueCount(), syncQueueBeforeRestart);
         expect(
           (await BusinessSqliteStore.readUsers(
             SqliteMigrationManager.database!,

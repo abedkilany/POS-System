@@ -1,0 +1,14 @@
+{
+  "worker_lane": "M02-W2",
+  "requirement": "AUX-015.reversal",
+  "status_effect": "none; remains MISSING / NOT_RUN pending architect review",
+  "source_refs": [
+    "lib/features/maintenance/product_cost_repair_service.dart:47-180",
+    "lib/features/maintenance/product_cost_repair_service.dart:535-577",
+    "lib/features/maintenance/maintenance_page_split_02.dart:101-145"
+  ],
+  "source_observation": "The exposed maintenance operation repairs purchase and manufacturing batch costs, rebuilds product costs, and may post inventory batch revaluation entries. The inspected service and maintenance route expose no reversal, compensation, or restore operation for a completed repair.",
+  "blocker": "A reversal witness cannot be produced from the current application API without inventing a new operation or modifying application code, which is outside this worker task. A database-only mutation would not prove application-level compensation.",
+  "execution": "NOT_RUN",
+  "scope": "Source inspection only; no test, analyzer, build, application, or Actions execution."
+}
