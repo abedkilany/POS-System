@@ -8,6 +8,7 @@ import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/products/products_page.dart';
 import 'package:ventio/features/sales/sales_page.dart';
+import 'package:ventio/models/supplier.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -36,6 +37,15 @@ void main() {
           unit: 'piece',
         ),
       );
+      await store.commerce.addOrUpdateSupplier(
+        Supplier(
+          id: 'm02-w3-supplier',
+          name: 'M02 W3 Supplier',
+          phone: '',
+          address: '',
+          notes: '',
+        ),
+      );
 
       await tester.pumpWidget(
         MaterialApp(
@@ -61,6 +71,29 @@ void main() {
       await tester.ensureVisible(nameField);
       await tester.enterText(nameField, editedProductName);
 
+      // AUD-T01C-M02-W3-PRD-002-X-01
+      final supplierPricesTitle = find.text(tr.text('supplier_prices')).last;
+      await tester.ensureVisible(supplierPricesTitle);
+      await tester.tap(supplierPricesTitle);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final addSupplierPrice = find.widgetWithText(
+        FilledButton,
+        tr.text('add'),
+      );
+      await tester.ensureVisible(addSupplierPrice);
+      await tester.tap(addSupplierPrice);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final supplierDialogFields = find.descendant(
+        of: find.byType(AlertDialog).last,
+        matching: find.byType(TextFormField),
+      );
+      final supplierCost = supplierDialogFields.first;
+      await tester.enterText(supplierCost, '2.75');
+      final supplierSku = supplierDialogFields.at(1);
+      await tester.enterText(supplierSku, 'M02-W3-SUPPLIER-SKU');
+      await tester.tap(find.widgetWithText(FilledButton, tr.text('save')).last);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
       final addToQuickProducts = find.widgetWithText(
         SwitchListTile,
         tr.text('add_to_quick_products'),
@@ -82,6 +115,26 @@ void main() {
       expect(productRow.read<String>('id'), productId);
       expect(productRow.read<String>('name'), editedProductName);
       expect(productRow.read<String>('barcode'), 'M02-W3-QUICK-ADD-BARCODE');
+
+      final supplierPriceRows = await db.customSelect(
+        'SELECT product_id, supplier_id, cost, currency, supplier_sku '
+        'FROM supplier_product_prices WHERE product_id = ? AND supplier_id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('m02-w3-supplier'),
+        ],
+      ).get();
+      expect(supplierPriceRows, hasLength(1));
+      expect(supplierPriceRows.single.read<String>('product_id'), productId);
+      expect(
+        supplierPriceRows.single.read<String>('supplier_id'),
+        'm02-w3-supplier',
+      );
+      expect(supplierPriceRows.single.read<double>('cost'), 2.75);
+      expect(
+        supplierPriceRows.single.read<String>('supplier_sku'),
+        'M02-W3-SUPPLIER-SKU',
+      );
 
       const storageKey = 'sale_quick_product_pages_v1';
       final settingRows = await db.customSelect(
