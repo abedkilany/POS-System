@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "b75cc790a41b01de9c381d085be1e39a7353b25e",
+  "source_ledger_head": "e1a016123aaf36d9bd01685450129ece6d868b9e",
+  "scope": "SAL-004.normal SalesPage clear-cart confirmation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-004.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_sales_clear_cart_ui_test.dart",
+        "selector": "SAL-004.normal SalesPage confirmation clears the active cart",
+        "line": 25
+      },
+      "verification_logic": "Seeds an active product, adds it through SalesPage, observes the item count increase from zero to one, confirms Clear Cart in the owner UI, then observes the count return to zero and the transient cart contain no saved sale. No PDF output is involved.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static witness candidate only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
