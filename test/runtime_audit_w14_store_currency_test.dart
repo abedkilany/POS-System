@@ -1,11 +1,15 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:drift/drift.dart' hide isNotNull;
+import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
+import 'package:ventio/features/settings/settings_page.dart';
 import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/sale_item.dart';
@@ -583,6 +587,141 @@ void main() {
         expect(saved.defaultSaleInvoiceCurrency,
             initial.defaultSaleInvoiceCurrency);
       }
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-M02-W3-SET-005-C-01 concurrent SettingsPage branding and general saves leave one complete durable profile',
+    (tester) async {
+      tester.view.physicalSize = const Size(1600, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm02-w3-settings-race-manager',
+          fullName: 'M02 W3 Settings Race Manager',
+          username: 'm02-w3-settings-race-manager',
+          passwordHash: '',
+          roleId: 'm02-w3-settings-race-manager',
+        ),
+        currentRole: 'M02 W3 Settings Race Manager',
+        permissions: <String>{AppPermission.settingsView, AppPermission.settingsManage},
+        rememberLogin: false,
+      );
+      final initial = store.runtime.profile;
+      const footerWinner = 'Concurrent branding footer witness';
+      const storeNameWinner = 'Concurrent general profile witness';
+
+      Widget settingsNavigator(String key) => Navigator(
+            key: ValueKey<String>(key),
+            onGenerateRoute: (_) => MaterialPageRoute<void>(
+              builder: (_) => SettingsPage(
+                store: store,
+                onLocaleChanged: (_) {},
+                onThemeModeChanged: (_) {},
+                themeMode: ThemeMode.light,
+              ),
+            ),
+          );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          home: Row(
+            children: <Widget>[
+              Expanded(child: settingsNavigator('m02-settings-left')),
+              const VerticalDivider(width: 1),
+              Expanded(child: settingsNavigator('m02-settings-right')),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SettingsPage).first));
+      final left = find.byKey(const ValueKey<String>('m02-settings-left'));
+      final right = find.byKey(const ValueKey<String>('m02-settings-right'));
+      final brandingCard = find.ancestor(
+        of: find.descendant(
+          of: left,
+          matching: find.text(tr.text('organization_branding')),
+        ),
+        matching: find.byType(Card),
+      );
+      final generalCard = find.ancestor(
+        of: find.descendant(
+          of: right,
+          matching: find.text(tr.text('organization_general')),
+        ),
+        matching: find.byType(Card),
+      );
+      final brandingEdit = find.descendant(
+        of: brandingCard.first,
+        matching: find.widgetWithText(FilledButton, tr.text('edit')),
+      );
+      final generalEdit = find.descendant(
+        of: generalCard.first,
+        matching: find.widgetWithText(FilledButton, tr.text('edit')),
+      );
+      await tester.ensureVisible(brandingEdit);
+      await tester.tap(brandingEdit);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.ensureVisible(generalEdit);
+      await tester.tap(generalEdit);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final brandingDialog = find.ancestor(
+        of: find.text(tr.text('organization_branding')),
+        matching: find.byType(AlertDialog),
+      );
+      final generalDialog = find.ancestor(
+        of: find.text(tr.text('organization_general')),
+        matching: find.byType(AlertDialog),
+      );
+      await tester.enterText(
+        find.descendant(of: brandingDialog.first, matching: find.byType(TextField)),
+        footerWinner,
+      );
+      await tester.enterText(
+        find.descendant(of: generalDialog.first, matching: find.byType(TextField)).first,
+        storeNameWinner,
+      );
+      final brandingSave = find.descendant(
+        of: brandingDialog.first,
+        matching: find.widgetWithText(FilledButton, tr.text('save')),
+      );
+      final generalSave = find.descendant(
+        of: generalDialog.first,
+        matching: find.widgetWithText(FilledButton, tr.text('save')),
+      );
+      await tester.tap(brandingSave);
+      await tester.tap(generalSave);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+
+      final profileRow = await SqliteMigrationManager.database!
+          .customSelect(
+            "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+          )
+          .getSingle();
+      final durable = StoreProfile.fromJson(
+        jsonDecode(profileRow.read<String>('value')) as Map<String, dynamic>,
+      );
+      final brandingWon = durable.name == initial.name &&
+          durable.footerNote == footerWinner;
+      final generalWon = durable.name == storeNameWinner &&
+          durable.footerNote == initial.footerNote;
+      expect(brandingWon || generalWon, isTrue);
+      expect(store.runtime.profile.name, durable.name);
+      expect(store.runtime.profile.footerNote, durable.footerNote);
     },
   );
 
