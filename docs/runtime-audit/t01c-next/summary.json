@@ -667,7 +667,7 @@
   "session_handover": {
     "timestamp_utc": "2026-12-26 final session handover",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "885c8a7cb188efc90ab2e9863d43f4638d7eaeda",
+    "architect_head_before_batch": "6df18be5f583cb6a5393ff5b09393d00c978390b",
     "worker_heads": {
       "M01-W1": "76b140be54ff10d31305a467ae4d9032130254ee",
       "M01-W2": "7d873f3bfcf1753af6224636f2b04dfd9832a28d",
@@ -696,7 +696,15 @@
     },
     "actual_model_settings": "unverified; runtime metadata unavailable",
     "t01c_status": "OPEN; current session handed over, M01 completion not claimed.",
-    "architect_head_after_batch_before_inventory_note": "3cbb7db11ba0043e17ab48258bf613d3ba1d910a"
+    "architect_head_after_batch_before_inventory_note": "6df18be5f583cb6a5393ff5b09393d00c978390b (published handover commit)",
+    "architect_head_verified_before_final_branch_note": "6df18be5f583cb6a5393ff5b09393d00c978390b",
+    "remote_heads_verified": {
+      "architect": "6df18be5f583cb6a5393ff5b09393d00c978390b",
+      "M01-W1": "76b140be54ff10d31305a467ae4d9032130254ee",
+      "M01-W2": "7d873f3bfcf1753af6224636f2b04dfd9832a28d",
+      "M01-W3": "8dc9984ab5fe4d562786aea3624ed6d189105421"
+    },
+    "local_w3_branch_alias": "publish-w3-aux074 -> audit/t01c/next/m01/w3-run-2026-12-25; same SHA 8dc9984ab5fe4d562786aea3624ed6d189105421"
   },
   "continuation_14_newly_accepted": 3,
   "continuation_15_newly_accepted": 1,
@@ -724,5 +732,6 @@
   "continuation_37_newly_accepted": 1,
   "continuation_38_newly_accepted": 1,
   "continuation_39_newly_accepted": 3,
-  "continuation_40_newly_accepted": 1
+  "continuation_40_newly_accepted": 1,
+  "continuation_41_newly_accepted": 1
 }
