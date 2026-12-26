@@ -65,3 +65,7 @@ audit/t01c/next/m01/architect-resume,93b9c10d8e85f1f1ad9cc60671a245b56e2a6039,cu
 audit/t01c/next/m01/w1-run-2026-12-25,3d158fcc5c487fac1eca20ec61558a34a779a41b,current-next,M01-W1 worker,AUX-074 physical evidence expansion active; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,f58b7099d6acf986586860eb5764dd4f294db864,current-next,M01-W2 worker,ACC-020 period-close consumer correction active; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,782269252c9c138a5c17e8d28b6e39bf343cefde,current-next,M01-W3 worker,CSH-006.cross_module owner route investigation active; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,a08daa059e4dfdaef8f881d8374eee94eb08f45f,current-next,M01 architect,pre-batch-29 verified head; CSH-006 normal/calculation/physical accepted; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,3d158fcc5c487fac1eca20ec61558a34a779a41b,current-next,M01-W1 worker,AUX-074 physical evidence expansion in progress; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,f58b7099d6acf986586860eb5764dd4f294db864,current-next,M01-W2 worker,ACC-020 exact period-close consumer revision in progress; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,cc472c3c1d02d2ad68f1dbefca620e58ed1f67b6,current-next,M01-W3 worker,CSH-006.cross_module accepted in batch 29; execution NOT_RUN

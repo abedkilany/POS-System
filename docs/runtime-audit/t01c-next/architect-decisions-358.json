@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-006.cross_module",
+      "manager": "M01",
+      "manager_head": "cc472c3c1d02d2ad68f1dbefca620e58ed1f67b6",
+      "witness_revision": "cc472c3c1d02d2ad68f1dbefca620e58ed1f67b6",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_direct_expense_normal_test.dart",
+      "line": 20,
+      "end_line": 124,
+      "selector": "AUD-T01C-M01-W3-CSH006-CROSS_MODULE",
+      "reason": "The direct cash expense service operation is the indexed Cash service branch. Its persisted result links the cash operation to a cash-ledger movement and to an Accounting journal entry; independent SQL verifies the expense debit, cash credit, and drawer balance. This closes the named Cash-to-Accounting service boundary without claiming an unexposed cash menu route; execution remains NOT_RUN."
+    }
+  ]
+}

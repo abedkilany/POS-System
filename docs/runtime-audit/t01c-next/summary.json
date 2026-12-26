@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 414,
-    "ACCEPTED_NOT_RUN": 2460,
+    "PARTIAL": 413,
+    "ACCEPTED_NOT_RUN": 2461,
     "BLOCKED": 45,
     "MISSING": 509
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 71.762,
-  "newly_accepted": 1148,
+  "accepted_percent_after": 71.7911,
+  "newly_accepted": 1149,
   "reopened_or_unanchored": 11,
-  "net_change": 1137,
-  "open_mandatory": 968,
-  "open_historical_planning": 241,
+  "net_change": 1138,
+  "open_mandatory": 967,
+  "open_historical_planning": 240,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 754,
+    "M01": 755,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 141,
+    "M01": 140,
     "M02": 363,
     "M03": 464
   },
@@ -656,8 +656,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 continuation batch 28 — CSH-006.calculation and CSH-006.physical_reads_writes accepted statically; T01c remains open.",
-  "round_status": "M01 continuation continues; batch 28 accepted two distinct CSH-006 evidence axes; execution remains NOT_RUN.",
+  "final_checkpoint": "M01 continuation batch 29 — CSH-006.cross_module accepted statically; T01c remains open.",
+  "round_status": "M01 continuation continues; batch 29 accepted the Cash-to-Accounting service boundary; execution remains NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,41 +665,42 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 13:02 UTC",
+    "timestamp_utc": "2026-12-26 13:04 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "93b9c10d8e85f1f1ad9cc60671a245b56e2a6039",
+    "architect_head_before_batch": "a08daa059e4dfdaef8f881d8374eee94eb08f45f",
     "worker_heads": {
       "M01-W1": "3d158fcc5c487fac1eca20ec61558a34a779a41b",
       "M01-W2": "f58b7099d6acf986586860eb5764dd4f294db864",
-      "M01-W3": "782269252c9c138a5c17e8d28b6e39bf343cefde"
+      "M01-W3": "cc472c3c1d02d2ad68f1dbefca620e58ed1f67b6"
     },
-    "worker_state": "Three workers active on disjoint M01 tasks: W1 AUX-074 physical evidence expansion; W2 ACC-020 exact consumer revision; W3 CSH-006 cross-module route review or alternate W3 key.",
+    "worker_state": "Three workers active on disjoint M01 follow-ups: W1 AUX-074 physical evidence, W2 ACC-020 period-close consumer correction, W3 continuing on a separate W3 key.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 758,
-      "PARTIAL": 74,
+      "ACCEPTED_NOT_RUN": 759,
+      "PARTIAL": 73,
       "MISSING": 52,
       "BLOCKED": 15,
-      "open": 141,
+      "open": 140,
       "lane_open": {
         "M01-W1": 24,
         "M01-W2": 44,
-        "M01-W3": 72,
+        "M01-W3": 71,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "357 (batch 26: CSH-005.reversal; batch 27: CSH-006.normal; batch 28: CSH-006.calculation and CSH-006.physical_reads_writes)",
+    "accepted_decisions": "358 (batch 26: CSH-005.reversal; batch 27: CSH-006.normal; batch 28: CSH-006.calculation and physical_reads_writes; batch 29: CSH-006.cross_module)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
     },
     "actual_model_settings": "unverified; runtime metadata unavailable",
-    "t01c_status": "OPEN; ongoing continuation, no final handover.",
+    "t01c_status": "OPEN; continuing work, not final handover.",
     "architect_head_after_batch_before_inventory_note": "3cbb7db11ba0043e17ab48258bf613d3ba1d910a"
   },
   "continuation_14_newly_accepted": 3,
   "continuation_15_newly_accepted": 1,
   "continuation_16_newly_accepted": 1,
-  "continuation_17_newly_accepted": 2
+  "continuation_17_newly_accepted": 2,
+  "continuation_18_newly_accepted": 1
 }
