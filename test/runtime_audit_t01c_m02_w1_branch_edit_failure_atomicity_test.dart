@@ -30,6 +30,9 @@ void main() {
       final syncBefore = await database.customSelect(
         "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'store_profile'",
       ).getSingle();
+      final pendingBefore = await database.customSelect(
+        "SELECT COUNT(*) AS n FROM pending_sync_changes WHERE entity_type = 'store_profile'",
+      ).getSingle();
       final cachedSyncBefore = store.sync.changes
           .where((item) => item.entityType == 'store_profile')
           .length;
@@ -76,10 +79,17 @@ void main() {
         final syncAfter = await database.customSelect(
           "SELECT COUNT(*) AS n FROM sync_events WHERE entity_type = 'store_profile'",
         ).getSingle();
+        final pendingAfter = await database.customSelect(
+          "SELECT COUNT(*) AS n FROM pending_sync_changes WHERE entity_type = 'store_profile'",
+        ).getSingle();
         expect(durableAfter.read<String>('value'), durableBefore.read<String>('value'));
         expect(
           (syncAfter.data['n'] as num).toInt(),
           (syncBefore.data['n'] as num).toInt(),
+        );
+        expect(
+          (pendingAfter.data['n'] as num).toInt(),
+          (pendingBefore.data['n'] as num).toInt(),
         );
         expect(
           store.sync.changes.where((item) => item.entityType == 'store_profile'),
