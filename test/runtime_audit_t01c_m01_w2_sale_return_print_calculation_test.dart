@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -83,12 +85,43 @@ void main() {
         returnedQuantities: <String, double>{productId: returnedQuantity},
       );
 
+      // Credit notes are persisted as the settings JSON key; read that
+      // durable payload directly rather than relying only on the returned
+      // in-memory CreditNote object.
+      final persistedCreditNotesRow = await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'credit_notes_v1'",
+      ).getSingle();
+      final persistedCreditNotes = jsonDecode(
+        persistedCreditNotesRow.read<String>('value'),
+      ) as List<dynamic>;
+      final persistedCreditNote = persistedCreditNotes
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .singleWhere((item) => item['id'] == note.id);
+      final persistedNoteItems = persistedCreditNote['items'] as List<dynamic>;
+      final persistedNoteItem =
+          Map<String, dynamic>.from(persistedNoteItems.single as Map);
+
       expect(note.items, hasLength(1));
       expect(note.items.single.productId, productId);
       expect(note.items.single.quantity, returnedQuantity);
       expect(note.items.single.unitPrice, persistedUnitPrice);
       expect(note.items.single.lineTotal, expectedReturnedAmount);
       expect(note.amount, expectedReturnedAmount);
+      expect(
+        (persistedNoteItem['quantity'] as num).toDouble(),
+        returnedQuantity,
+      );
+      expect(
+        (persistedNoteItem['unitPrice'] as num).toDouble(),
+        persistedUnitPrice,
+      );
+      expect(
+        (persistedNoteItem['quantity'] as num).toDouble() *
+            (persistedNoteItem['unitPrice'] as num).toDouble(),
+        expectedReturnedAmount,
+      );
+      expect((persistedCreditNote['amount'] as num).toDouble(),
+          expectedReturnedAmount);
     },
   );
 }
