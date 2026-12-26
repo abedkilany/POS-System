@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "0d9b904c95537623f43f4818297a668706927e5d",
+  "scope": "Cash history ledger record is present in the unified sync snapshot",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-008.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_history_consumer_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH008-CROSS Cash history displays ledger row and details",
+        "line": 17
+      },
+      "source_reference": "lib/features/cash/cash_history_panel.dart:77-139; lib/core/snapshot/unified_snapshot.dart:140-160",
+      "verification_logic": "After the CashPage history route displays the exact ledger row and its details, the test exports full_store snapshot chunks, decodes the payload and asserts the matching cashLedgerTransactions record retains its ID, amount, direction and reference number.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; serialized sync payload remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

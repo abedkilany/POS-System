@@ -129,6 +129,15 @@ void main() {
       expect(find.text(ledgerId), findsOneWidget);
       expect(find.text('23.45 USD'), findsOneWidget);
       expect(find.textContaining(referenceNumber), findsOneWidget);
+
+      final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
+      final payload = store.sync.snapshotPayloadFromChunks(chunks);
+      final ledgerRows = (payload['cashLedgerTransactions'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+      final snapshotRow = ledgerRows.singleWhere((row) => row['id'] == ledgerId);
+      expect(snapshotRow['amount'], 23.45);
+      expect(snapshotRow['direction'], 'in');
+      expect(snapshotRow['reference_number'], referenceNumber);
     },
   );
 }
