@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "abd05b39de8ce00b369c1d37327c4d2f9d7d189b",
+  "scope": "CUS-008 receivable report physical-state and artifact observation",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-008.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-CUS008-PHYSICAL_READS_WRITES",
+        "line": 96
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart#L96",
+      "verification_logic": "The customer page report path queries the persisted customer, sale, and receipt voucher before dispatch; a platform observer captures the named PDF artifact. After print, re-query the same SQLite customer/sales/receipt state and compare it with the pre-print rows, then verify the receivable balance is unchanged. This observes the physical source records and output artifact while checking print purity. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}

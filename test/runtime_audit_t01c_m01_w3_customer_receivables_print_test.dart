@@ -245,6 +245,29 @@ void main() {
         store.accounting.accountBalance('customer', 'm01-w3-cus008-customer'),
         25,
       );
+      final customerAfterPrint = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT name, phone FROM customers WHERE id = ?',
+            variables: <Variable<Object>>[
+              const Variable<String>('m01-w3-cus008-customer'),
+            ],
+          ).getSingle());
+      expect(customerAfterPrint!.data, durableCustomer.data);
+      final saleAfterPrint = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT COUNT(*) AS n, SUM(total) AS total FROM sales '
+            "WHERE customer_id = 'm01-w3-cus008-customer' AND deleted_at = ''",
+          ).getSingle());
+      expect(saleAfterPrint!.read<int>('n'), persistedSales.read<int>('n'));
+      expect(saleAfterPrint.read<double>('total'),
+          persistedSales.read<double>('total'));
+      final paymentAfterPrint = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            "SELECT customer_id, amount, status FROM receipt_vouchers "
+            "WHERE idempotency_key = 'm01-w3-cus008-partial-payment' "
+            "AND deleted_at = ''",
+          ).getSingle());
+      expect(paymentAfterPrint!.data, persistedPayment.data);
       expect(tester.takeException(), isNull);
     },
   );
