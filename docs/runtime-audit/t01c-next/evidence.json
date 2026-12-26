@@ -91415,6 +91415,165 @@
         ],
         "declaration_sha256": "801776aed54ab680fe46b133d9d5b40d706f35c3789994d9b45d3c444c4ebb4b"
       }
+    },
+    "SAL-008.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner SalesPage invoice-history route edits a persisted return after the sensitive-action check. Direct SQLite JSON reads before/after show the same return row increments version, quantity changes from 1 to 2, amount from 10 to 20, and status remains; the operation reference is replaced. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "228e4b5c00d175c28592475551a35b9ba6d0c5ea",
+        "requirement_id": "SAL-008.normal",
+        "witness_ref": "228e4b5c00d175c28592475551a35b9ba6d0c5ea",
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_return_edit_owner_path_test.dart",
+        "selector": "SAL-008.normal invoice history edit updates the persisted latest return",
+        "reason": "The owner SalesPage invoice-history route edits a persisted return after the sensitive-action check. Direct SQLite JSON reads before/after show the same return row increments version, quantity changes from 1 to 2, amount from 10 to 20, and status remains; the operation reference is replaced. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 31,
+        "end_line": 153,
+        "assertions": [
+          {
+            "line": 80,
+            "expression": "expect("
+          },
+          {
+            "line": 93,
+            "expression": "expect(before['version'], originalReturn.version);"
+          },
+          {
+            "line": 94,
+            "expression": "expect(before['amount'], 10);"
+          },
+          {
+            "line": 95,
+            "expression": "expect((before['items'] as List<dynamic>).single['quantity'], 1);"
+          },
+          {
+            "line": 108,
+            "expression": "expect(editReturn, findsOneWidget);"
+          },
+          {
+            "line": 116,
+            "expression": "expect(quantityField, findsOneWidget);"
+          },
+          {
+            "line": 125,
+            "expression": "expect(passwordField, findsOneWidget);"
+          },
+          {
+            "line": 132,
+            "expression": "expect(after['version'], originalReturn.version + 1);"
+          }
+        ],
+        "declaration_sha256": "cbd445e5cbaf365a785f4c9fda1281e34519fcd1056e71f1c343f4e05de00a64"
+      }
+    },
+    "RPT-004.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner cash-flow statement route is denied to a reportsView-only actor with an explicit no-access state. An accountingView actor can open the statement and see the seeded journal description; independent SQLite reads confirm the source journal and lines remain unchanged across both visits. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "4d8212a6db7c10ed820561ff8d401d9b96a482a0",
+        "requirement_id": "RPT-004.permissions",
+        "witness_ref": "4d8212a6db7c10ed820561ff8d401d9b96a482a0",
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_flow_statement_permission_test.dart",
+        "selector": "AUD-T01C-M01-W3-RPT004-PERM: the cash-flow statement uses accountingView",
+        "reason": "The owner cash-flow statement route is denied to a reportsView-only actor with an explicit no-access state. An accountingView actor can open the statement and see the seeded journal description; independent SQLite reads confirm the source journal and lines remain unchanged across both visits. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 84,
+        "end_line": 142,
+        "assertions": [
+          {
+            "line": 116,
+            "expression": "expect(store.security.canViewAccounting, isFalse);"
+          },
+          {
+            "line": 120,
+            "expression": "expect(find.text(deniedTr.text('no_access_accounting_data')), findsOneWidget);"
+          },
+          {
+            "line": 121,
+            "expression": "expect(find.text(deniedTr.text('cash_flow_statement')), findsNothing);"
+          },
+          {
+            "line": 122,
+            "expression": "expect(await _persistedSourceSnapshot(), before);"
+          },
+          {
+            "line": 129,
+            "expression": "expect(store.security.canViewAccounting, isTrue);"
+          },
+          {
+            "line": 137,
+            "expression": "expect(find.text(readerTr.text('cash_flow_details')), findsOneWidget);"
+          },
+          {
+            "line": 138,
+            "expression": "expect(find.text(_description), findsOneWidget);"
+          },
+          {
+            "line": 139,
+            "expression": "expect(await _persistedSourceSnapshot(), before);"
+          }
+        ],
+        "declaration_sha256": "262150aa99ff7545a67a7c43280fa908a7972322ee3ec2cfee68d9ecd3ae3b80"
+      }
+    },
+    "ACC-016.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The authorized Accounting settings route saves a 13.5% default VAT rate and then selects a zero-rated default profile. Independent SQLite reads verify the persisted rate, standard profile rate, selected default profile ID, and zero-rated treatment. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "7f7817fe21690ab4a31c03e89325c9bceb30e440",
+        "requirement_id": "ACC-016.normal",
+        "witness_ref": "7f7817fe21690ab4a31c03e89325c9bceb30e440",
+        "test_path": "test/runtime_audit_t01c_m01_w2_default_tax_settings_normal_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC016-NORMAL authorized actor saves VAT rate and default tax profile from Accounting settings",
+        "reason": "The authorized Accounting settings route saves a 13.5% default VAT rate and then selects a zero-rated default profile. Independent SQLite reads verify the persisted rate, standard profile rate, selected default profile ID, and zero-rated treatment. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 142,
+        "assertions": [
+          {
+            "line": 71,
+            "expression": "expect(vatRate, findsOneWidget);"
+          },
+          {
+            "line": 80,
+            "expression": "expect(double.parse(vatRow.read<String>('value')), 13.5);"
+          },
+          {
+            "line": 87,
+            "expression": "expect(profileAfterRate['defaultTaxProfileId'], TaxProfile.standardId);"
+          },
+          {
+            "line": 91,
+            "expression": "expect((standardAfterRate['ratePercent'] as num).toDouble(), 13.5);"
+          },
+          {
+            "line": 98,
+            "expression": "expect(defaultProfile, findsOneWidget);"
+          },
+          {
+            "line": 101,
+            "expression": "expect(profileSelector.onChanged, isNotNull);"
+          },
+          {
+            "line": 105,
+            "expression": "expect(zeroRatedChoice, findsOneWidget);"
+          },
+          {
+            "line": 115,
+            "expression": "expect(persistedProfile['defaultTaxProfileId'], TaxProfile.zeroRatedId);"
+          }
+        ],
+        "declaration_sha256": "1d2702fb5a5fe755e4d4b01a930dacd0c4dc70d6fb4ff5f3d0d1d675743f5279"
+      }
     }
   },
   "reopened": {

@@ -1,0 +1,37 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-008.normal",
+      "manager": "M01",
+      "manager_head": "228e4b5c00d175c28592475551a35b9ba6d0c5ea",
+      "witness_revision": "228e4b5c00d175c28592475551a35b9ba6d0c5ea",
+      "test_path": "test/runtime_audit_t01c_m01_w1_sale_return_edit_owner_path_test.dart",
+      "line": 31,
+      "end_line": 153,
+      "selector": "SAL-008.normal invoice history edit updates the persisted latest return",
+      "reason": "The owner SalesPage invoice-history route edits a persisted return after the sensitive-action check. Direct SQLite JSON reads before/after show the same return row increments version, quantity changes from 1 to 2, amount from 10 to 20, and status remains; the operation reference is replaced. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "RPT-004.permissions",
+      "manager": "M01",
+      "manager_head": "4d8212a6db7c10ed820561ff8d401d9b96a482a0",
+      "witness_revision": "4d8212a6db7c10ed820561ff8d401d9b96a482a0",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_flow_statement_permission_test.dart",
+      "line": 84,
+      "end_line": 142,
+      "selector": "AUD-T01C-M01-W3-RPT004-PERM: the cash-flow statement uses accountingView",
+      "reason": "The owner cash-flow statement route is denied to a reportsView-only actor with an explicit no-access state. An accountingView actor can open the statement and see the seeded journal description; independent SQLite reads confirm the source journal and lines remain unchanged across both visits. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-016.normal",
+      "manager": "M01",
+      "manager_head": "7f7817fe21690ab4a31c03e89325c9bceb30e440",
+      "witness_revision": "7f7817fe21690ab4a31c03e89325c9bceb30e440",
+      "test_path": "test/runtime_audit_t01c_m01_w2_default_tax_settings_normal_test.dart",
+      "line": 18,
+      "end_line": 142,
+      "selector": "AUD-T01C-M01-W2-ACC016-NORMAL authorized actor saves VAT rate and default tax profile from Accounting settings",
+      "reason": "The authorized Accounting settings route saves a 13.5% default VAT rate and then selects a zero-rated default profile. Independent SQLite reads verify the persisted rate, standard profile rate, selected default profile ID, and zero-rated treatment. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
