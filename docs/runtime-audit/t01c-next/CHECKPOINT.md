@@ -681,3 +681,8 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 ## M01 continuation batch 40 — 2026-12-26 14:45 UTC
 
 قُبل ساكناً `ACC-022.cross_module`: إنشاء فرع من واجهة Accounting ثم ترحيل قيد بفرعه، ويعيد تقرير General Ledger المفلتر سطري القيد المطابقين ويستبعد قيداً ضابطاً بلا فرع. وقُبل `RPT-017.concurrency`: طلبان متداخلان للملخص التشغيلي يعيدان النتائج نفسها المطابقة لمجاميع SQLite المستقلة (بيع 24، شراء 15، مصروف 9)، مع ثبات كامل لصفوف المصادر والملخص. الحالة الكلية: 2,476 مقبولاً، 399 جزئياً، 508 مفقوداً، 45 محجوباً؛ المفتوح 952. ضمن M01: 774 مقبولاً، 59 جزئياً، 51 مفقوداً، 15 محجوباً؛ المفتوح 125 (W1=23، W2=38، W3=63، خارج المسارات=1). التنفيذ `NOT_RUN`. تستمر الدورة.
+
+
+## M01 continuation batch 41 — 2026-12-26 UTC
+
+قُبل `AUX-074.cross_module` بعد مراجعة witness W2 `eda407541f7dbd42c93a2b74e0ff7952eb117b2b`: foundation defaults (bank and receivables accounts) are consumed by posted bank receipt voucher; SQLite independently confirms IDs, account codes/names, and balanced debit/credit. `AUX-060.invalid_boundary` was not accepted because it exercises incoming delta application rather than the local accounting mutation capture listener specified by the pair. `RPT-017.invalid_boundary` remains open because no user boundary input or defined rejection policy exists. Totals: 2,477 accepted; 398 partial; 508 missing; 45 blocked; 951 open. M01: 775 accepted; 58 partial; 51 missing; 15 blocked; 124 open (W1=23, W2=37, W3=63, outside lanes=1). Execution remains `NOT_RUN`; workers continue on disjoint keys.

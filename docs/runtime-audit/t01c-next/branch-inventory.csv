@@ -113,3 +113,7 @@ audit/t01c/next/m01/architect-resume,2695e14715e820c44f6762a3616bb19915535b99,cu
 audit/t01c/next/m01/w1-run-2026-12-25,c7dd52b652fea1ec219026715725db897a820748,current-next,M01-W1 worker,ACC-022 cross-module accepted in batch 40; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,68be59fde8adc630b76ca32c3656350abda11f4f,current-next,M01-W2 worker,RPT-017 concurrency accepted in batch 40; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,b6f87899defff53d335fe17923b2bc00be9f8f46,current-next,M01-W3 worker,AUX-079 permissions accepted in batch 39; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,21a9717430d4a5949aa3ab082c56ccd337f0c9de,current-next,M01 architect,pre-batch-41 verified head; batch 40 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,90239bf4fec22ba873815c24f1d621702fded2ec,current-next,M01-W1 worker,AUX-060 candidate not accepted: incoming delta service differs from local capture listener; ACC-013 reversal and sync left open after review; SUP-005 invalid boundary assigned next; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,eda407541f7dbd42c93a2b74e0ff7952eb117b2b,current-next,M01-W2 worker,AUX-074 cross-module accepted in batch 41; ACC-007 retry idempotency assigned next; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,b6f87899defff53d335fe17923b2bc00be9f8f46,current-next,M01-W3 worker,RPT-017 invalid boundary and ACC-017 reversal left open; SAL-019 cross-module left open: no content consumer oracle; EXP-012 concurrency assigned next; execution NOT_RUN
