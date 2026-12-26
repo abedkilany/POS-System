@@ -50708,6 +50708,36 @@
       "line": 1,
       "end_line": 131,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "26f527d9cda745c63790943d05ba7516f6bad6d4",
+      "requirement_id": "EXP-008.permissions",
+      "witness_ref": "26f527d9cda745c63790943d05ba7516f6bad6d4",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_permission_test.dart",
+      "selector": "AUD-T01C-M01-W2-EXP008-PERMISSION cash manager without expense access cannot disburse expense",
+      "reason": "The CashPage route is mounted with an actor that has cashBoxManage but lacks expensesManage. Static review confirms the Expenses action has a null callback and no cash operation is written for the drawer. This supports the permission denial boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 99,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "0e745b2bc217b2b7459e16f8313d35f6d0c27cd6",
+      "requirement_id": "RPT-017.calculation",
+      "witness_ref": "0e745b2bc217b2b7459e16f8313d35f6d0c27cd6",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_calculation_ui_test.dart",
+      "selector": "RPT-017.calculation displays totals derived from the exact seeded rows",
+      "reason": "The witness derives sales, purchase, posted expense, and cash in/out totals from exact persisted fixture rows, checks those independently computed values, and asserts the corresponding visible ReportsPage cards. It makes no PDF claim. Static review supports the displayed calculations; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 213,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88522,6 +88552,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 1,
         "end_line": 131,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-008.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The CashPage route is mounted with an actor that has cashBoxManage but lacks expensesManage. Static review confirms the Expenses action has a null callback and no cash operation is written for the drawer. This supports the permission denial boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "26f527d9cda745c63790943d05ba7516f6bad6d4",
+        "requirement_id": "EXP-008.permissions",
+        "witness_ref": "26f527d9cda745c63790943d05ba7516f6bad6d4",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008-PERMISSION cash manager without expense access cannot disburse expense",
+        "reason": "The CashPage route is mounted with an actor that has cashBoxManage but lacks expensesManage. Static review confirms the Expenses action has a null callback and no cash operation is written for the drawer. This supports the permission denial boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 99,
+        "execution": "NOT_RUN"
+      }
+    },
+    "RPT-017.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness derives sales, purchase, posted expense, and cash in/out totals from exact persisted fixture rows, checks those independently computed values, and asserts the corresponding visible ReportsPage cards. It makes no PDF claim. Static review supports the displayed calculations; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "0e745b2bc217b2b7459e16f8313d35f6d0c27cd6",
+        "requirement_id": "RPT-017.calculation",
+        "witness_ref": "0e745b2bc217b2b7459e16f8313d35f6d0c27cd6",
+        "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_calculation_ui_test.dart",
+        "selector": "RPT-017.calculation displays totals derived from the exact seeded rows",
+        "reason": "The witness derives sales, purchase, posted expense, and cash in/out totals from exact persisted fixture rows, checks those independently computed values, and asserts the corresponding visible ReportsPage cards. It makes no PDF claim. Static review supports the displayed calculations; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 213,
         "execution": "NOT_RUN"
       }
     }

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-008.permissions",
+      "manager": "M01",
+      "manager_head": "26f527d9cda745c63790943d05ba7516f6bad6d4",
+      "witness_revision": "26f527d9cda745c63790943d05ba7516f6bad6d4",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_permission_test.dart",
+      "line": 17,
+      "end_line": 99,
+      "selector": "AUD-T01C-M01-W2-EXP008-PERMISSION cash manager without expense access cannot disburse expense",
+      "reason": "The CashPage route is mounted with an actor that has cashBoxManage but lacks expensesManage. Static review confirms the Expenses action has a null callback and no cash operation is written for the drawer. This supports the permission denial boundary; execution remains NOT_RUN."
+    }
+  ]
+}
