@@ -22,6 +22,9 @@ import 'package:ventio/models/user_role.dart';
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
 class _ExpensePrintObserver extends PrintingPlatform {
+  _ExpensePrintObserver({this.failLayout = false});
+
+  final bool failLayout;
   int calls = 0;
   final outputs = <Uint8List>[];
 
@@ -38,6 +41,7 @@ class _ExpensePrintObserver extends PrintingPlatform {
     bool windowsModernDialog,
   ) async {
     calls += 1;
+    if (failLayout) throw StateError('injected printing platform failure');
     outputs.add(await onLayout(format));
     return true;
   }
@@ -159,6 +163,65 @@ void main() {
             ],
           ).getSingle());
       expect(after!.data, before.data);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  // AUD-T01C-M01-W3-EXP011-INVALID-BOUNDARY-PLATFORM-FAILURE
+  testWidgets(
+    'expense print platform failure shows an error and preserves the expense',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateExpense(Expense(
+          id: 'm01-w3-exp011-print-failure',
+          title: 'W3 Print Failure Fixture',
+          category: 'Office',
+          amount: 12.5,
+          originalAmount: 1250,
+          originalCurrency: 'USD',
+          date: DateTime(2026, 2, 11),
+          notes: 'preserve after platform failure',
+          status: 'Posted',
+        ));
+        await _setExpenseViewer(ready);
+        return ready;
+      }))!;
+
+      final observer = _ExpensePrintObserver(failLayout: true);
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final row = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT title, amount, original_amount FROM expenses WHERE id = ?',
+            variables: <Variable<Object>>[
+              const Variable<String>('m01-w3-exp011-print-failure'),
+            ],
+          ).getSingle());
+      final before = row!.data;
+
+      await tester.tap(find.byTooltip(tr.text('print_expense')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 1);
+      expect(find.byType(SnackBar), findsOneWidget);
+      final after = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT title, amount, original_amount FROM expenses WHERE id = ?',
+            variables: <Variable<Object>>[
+              const Variable<String>('m01-w3-exp011-print-failure'),
+            ],
+          ).getSingle());
+      expect(after!.data, before);
       expect(tester.takeException(), isNull);
     },
   );
