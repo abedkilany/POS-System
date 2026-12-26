@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "159b7a3208ef4d052841ef530a329fa11436b6d9",
+  "scope": "DLV-003.retry_idempotency delete replay and sync effects",
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "DLV-003.retry_idempotency",
+      "current_status": "PARTIAL",
+      "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {"path":"lib/data/app_store_sales_returns.dart","lines":"220-240","rationale":"deleteDeliveryNote finds the row by ID without excluding an already soft-deleted note, then rewrites updatedAt, records a new sync change, saves and notifies on every call."},
+        {"path":"lib/data/app_store_persistence_sync_core_outbox.dart","lines":"92-113","rationale":"Each _recordSyncChange call generates a fresh changeId and a fresh clientMutationId, so replaying the same delete request creates another sync command."},
+        {"path":"lib/features/sales/delivery_notes_page.dart","lines":"139-158","rationale":"The indexed owner route confirms and dispatches the deletion to store.commerce.deleteDeliveryNote(note.id)."}
+      ],
+      "existing_test_candidate": {
+        "test_revision":"2857f713eb6b5be77ba4f7249b06e102fca103df",
+        "path":"test/runtime_audit_t01c_m01_w3_delivery_note_delete_physical_test.dart",
+        "selector":"delivery note delete confirmation soft-deletes its persisted note and preserves linked sale",
+        "lines":"18-103",
+        "sha256":"84f193ce52d6d1bd3f71d93842af384ab0d72daa65837071944ffdc15ede2c05",
+        "coverage_limit":"The owner-route test checks one delete action, deleted_at, and sale_id. It does not replay the same intent or count delete sync events, so it cannot certify retry idempotency.",
+        "execution":"NOT_RUN"
+      },
+      "rationale":"The current source persists a new sync envelope for every call and retains the soft-deleted entity in the in-memory collection, so an identical retry is not suppressed. This is a static defect hypothesis; no witness was executed.",
+      "minimal_future_fix":"Treat already deleted rows as no-ops or use a stable mutation identity and verify a replay does not append another sync event.",
+      "execution":"NOT_RUN"
+    }
+  ]
+}
