@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "9cac4f2b374075114eab72f948cd0ba0ff93f56d",
+  "central_ledger_revision": "6a067746547c32cc1a895bfdc5567e084e7fb214",
+  "scope": "EXP-016 overlapping expense type creation through the visible editor",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-016.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "tracking_lane": "M01-W1",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_type_concurrency_test.dart",
+        "selector": "EXP-016.concurrency overlapping type editors persist one expense type",
+        "line": 16
+      },
+      "verification_logic": "The visible expense type manager receives two overlapping add-editor callbacks under the Office category for the same type label. Both dialogs are submitted; after the manager persists the catalog, an independent SQLite query checks the category's durable type list contains exactly one matching item.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The authored test was not executed. No application code was changed; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
