@@ -437,3 +437,6 @@ M03 now has 595 `ACCEPTED_NOT_RUN`, 94 `PARTIAL`, 68 `MISSING`, and 6 `BLOCKED` 
 ## Continuation 44 update
 
 `AUX-002.retry_idempotency` moved to PARTIAL after the unrun Windows-gated test confirmed stable artifact path, bytes, and persisted record across two downloads. The server receives two GETs; request deduplication and partial-transfer retry remain uncovered. M03 now has 597 accepted, 95 PARTIAL, 65 MISSING, and 6 BLOCKED (166 open). Latest W2 head: `b94239d13802911b67a6e42545f3e8d6f3aed546`. Requested model setting: `gpt-6-luna / high`; actual runtime unverified. No tests, analyzer, build, app, or actions were run.
+
+
+`SYS-028.retry_idempotency` was reassigned from W3 to W1 for a distinct manual local-backup replay review. No status change has been made.

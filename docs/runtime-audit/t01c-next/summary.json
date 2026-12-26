@@ -723,5 +723,6 @@
   "continuation_42_reassigned_keys": 1,
   "continuation_42_newly_accepted": 1,
   "continuation_43_newly_accepted": 2,
-  "continuation_43_partial_status_updates": 1
+  "continuation_43_partial_status_updates": 1,
+  "continuation_44_reassigned_keys": 1
 }

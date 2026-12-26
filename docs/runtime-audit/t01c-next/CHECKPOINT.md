@@ -367,3 +367,5 @@ Worker heads: W1 `ded01a071d58c6008b3de1bb83a7c6a78d32ce05`; W2 `cba269c49a7fdea
 The ledger remains at 3,428 mandatory pairs: 2,337 accepted, 736 PARTIAL, 312 MISSING, and 43 BLOCKED (1,091 open). M03 has 597 accepted, 95 PARTIAL, 65 MISSING, and 6 BLOCKED (166 open). `AUX-002.retry_idempotency` moved from MISSING to PARTIAL: the Windows-gated witness verifies stable local artifact state across repeated downloads but observes two GET requests and does not cover partial-transfer retry or server deduplication. All execution remains `NOT_RUN`.
 
 Latest worker heads: W1 `4c5a773d42ad2b8f8a4708bca47ab84f0fd939f3`; W2 `b94239d13802911b67a6e42545f3e8d6f3aed546`; W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested model configuration remains `gpt-6-luna` / `high`; runtime unverified.
+
+W1 now owns reassigned `SYS-028.retry_idempotency` from M03-W3 for a focused manual local-backup replay review; the status is still MISSING. The assignment follows W1’s local-backup context.
