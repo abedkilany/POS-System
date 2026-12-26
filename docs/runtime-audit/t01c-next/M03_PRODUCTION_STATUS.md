@@ -585,3 +585,8 @@ Accepted `AUX-031.permissions` for the actual Check for Updates action with a se
 ## Continuation 69 update
 
 Accepted `AUX-031.restart` for restoration of matching cached installer path and bytes after SQLite store reopen followed by update check. M03 now has 617 accepted, 98 PARTIAL, 42 MISSING, and 6 BLOCKED (146 open). W3 head: `b6a820b07e4384efe0f1337e3a2adcb442057cb0`. Execution remains `NOT_RUN`.
+
+
+## Continuation 70 update
+
+Accepted `AUX-031.physical_reads_writes` for direct SQLite record fields and artifact-byte readback after update check and store reopen. `AUX-031.restart` now cites the expanded test revision. M03 has 618 accepted, 98 PARTIAL, 41 MISSING, and 6 BLOCKED (145 open). W3 head: `297de5de7052192af079ca091222fe1f4044bef1`. Execution remains `NOT_RUN`.

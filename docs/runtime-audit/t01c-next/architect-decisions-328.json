@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-031.physical_reads_writes",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "297de5de7052192af079ca091222fe1f4044bef1",
+      "witness_revision": "297de5de7052192af079ca091222fe1f4044bef1",
+      "test_path": "test/runtime_audit_t01c_m03_w3_update_check_restart_test.dart",
+      "line": 12,
+      "selector": "M03 update check after store reopen restores the matching installer record",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "UPDATE_CHECK_RAW_SQLITE_RECORD_AND_ARTIFACT_READBACK_MATCH",
+      "reason": "The unrun Windows-gated check-after-store-reopen witness independently queries local_key_values for the raw installer record and verifies version/build/path/digest/timestamp, then reads the actual artifact bytes. This covers physical SQLite and file readback after update checking; it does not claim installer launch or OS installation. Execution remains NOT_RUN.",
+      "source_sha256": "647ba6c60f713696ba9da8f7d04f7caf38c1017c23ba84521c8cf398a0d33c91"
+    }
+  ]
+}

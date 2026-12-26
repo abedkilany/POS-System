@@ -504,3 +504,8 @@ Accepted `AUX-031.permissions`: a `settings.view`-only user without `settings.ma
 ## Active checkpoint 76 — M03 update-check installer restoration
 
 Accepted `AUX-031.restart`: after file-backed store reopen, one update manifest check restores the matching cached installer path and intact bytes. The witness is limited to local store/service reopen, not installer launch or OS restart. Global balance: 2,357 accepted, 739 PARTIAL, 289 MISSING, and 43 BLOCKED (1,071 open). M03: 617 accepted, 98 PARTIAL, 42 MISSING, and 6 BLOCKED (146 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 77 — M03 update-check physical readback
+
+Accepted `AUX-031.physical_reads_writes`: after reopening the store and checking for updates, an independent raw SQLite query verifies the persisted installer record and the artifact bytes. The related `AUX-031.restart` witness was re-anchored to the expanded declaration. Global balance: 2,358 accepted, 739 PARTIAL, 288 MISSING, and 43 BLOCKED (1,070 open). M03: 618 accepted, 98 PARTIAL, 41 MISSING, and 6 BLOCKED (145 open). Execution remains `NOT_RUN`.

@@ -508,3 +508,8 @@ Accepted `AUX-031.permissions`: a restricted settings viewer can reach the enabl
 ## Continuation 69 — update-check installer restore
 
 Accepted `AUX-031.restart`: after reopening the file-backed store, a manifest check restores the matching cached installer path and intact bytes. The witness does not cover installer launch or OS restart. Global ledger: 2,357 accepted, 739 PARTIAL, 289 MISSING, and 43 BLOCKED (1,071 open); M03: 617 accepted, 98 PARTIAL, 42 MISSING, and 6 BLOCKED (146 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 70 — update-check physical readback
+
+Accepted `AUX-031.physical_reads_writes`: the check-after-reopen witness directly reads the installer record from SQLite and verifies the artifact bytes. The related restart witness is re-anchored to the expanded test revision. Global ledger: 2,358 accepted, 739 PARTIAL, 288 MISSING, and 43 BLOCKED (1,070 open); M03: 618 accepted, 98 PARTIAL, 41 MISSING, and 6 BLOCKED (145 open). Execution remains `NOT_RUN`.
