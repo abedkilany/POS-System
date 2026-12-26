@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-013.cross_module",
+      "manager": "M01",
+      "manager_head": "4a45f69241ed1959ba63302d5c1eb9d61328288d",
+      "witness_revision": "f9259ee1a3e1bb13593b321534a9157bb42d60a3",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "line": 143,
+      "end_line": 253,
+      "selector": "AUD-T01C-M01-W2-SAL013-NORMAL owner invoice print dispatches PDF",
+      "reason": "The authorized SalesPage invoice action reaches the PrintingPlatform consumer; the observer receives a job named for the persisted invoice and a generated PDF byte artifact. This directly evidences the sales-to-platform print handoff, without treating PDF contents as calculation proof. Static review only and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SAL-020.cross_module",
+      "manager": "M01",
+      "manager_head": "4a45f69241ed1959ba63302d5c1eb9d61328288d",
+      "witness_revision": "f9259ee1a3e1bb13593b321534a9157bb42d60a3",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "line": 257,
+      "end_line": 370,
+      "selector": "AUD-T01C-M01-W2-SAL020-NORMAL owner credit note print dispatches PDF",
+      "reason": "The authorized SalesPage credit-note action reaches the PrintingPlatform consumer; the observer receives a job named for the persisted credit note and a generated PDF byte artifact. This directly evidences the return/credit-note-to-platform print handoff, without making a claim about semantic PDF contents. Static review only and execution remains NOT_RUN."
+    }
+  ]
+}
