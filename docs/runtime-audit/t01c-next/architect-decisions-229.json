@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-016.concurrency",
+      "manager": "M01",
+      "manager_head": "da5912a57d1b76a65a38e76f42e6ba323d7a6010",
+      "witness_revision": "da5912a57d1b76a65a38e76f42e6ba323d7a6010",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_type_concurrency_test.dart",
+      "line": 16,
+      "end_line": 92,
+      "selector": "EXP-016.concurrency overlapping type editors persist one expense type",
+      "reason": "The visible type manager opens two add editors against the same Office type list before either completes. Both submit the same type label; after the first editor updates the shared list, the second cannot add a duplicate. The final SQLite settings row is independently read and contains exactly one matching type under Office. This directly covers overlapping create flows and the durable uniqueness invariant; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
