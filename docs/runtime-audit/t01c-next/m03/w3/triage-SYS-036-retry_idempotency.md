@@ -1,0 +1,6 @@
+# M03-W3 proposal — `SYS-036.retry_idempotency`
+
+- **Pinned central current:** `PARTIAL / UNRESOLVED`, reason `AXIS_NOT_INDEPENDENTLY_CERTIFIED`; source snapshot `21992f8889976dc2c9a5988d39f2944eca8e1af2`; execution `NOT_RUN`.
+- **Proposed:** `PARTIAL / TEST_ONLY`. Existing authored candidate `test/runtime_audit_t01c_m03_w3_database_sql_retry_idempotency_test.dart:47-101`, selector `M03 replayed idempotent SQL keeps one row and records both attempts`, full-file SHA-256 `25c2635df744cca9721fb330d3565af9ef24959f2a6e45dbb1ec5b6d56eb4025`, uses the actual DatabasePage SQL write flow, authorizes the sensitive action, executes the same `INSERT OR IGNORE` statement twice, and independently checks one business key/value row plus two SQL-write audit rows.
+- **Indexed route:** `lib/features/database/database_page_methods_02.dart:35-42,70-81` exposes write-mode and execute controls; `SYS-036` source contract is `lib/features/database/database_page_methods_02.dart:35-81`.
+- **Limit:** this scoped idempotent statement preserves business-row cardinality while recording each user execution in audit history. The editor accepts arbitrary SQL, so no generic idempotency guarantee follows for other statements. Keep PARTIAL/open; the witness is unrun and does not claim side-effect-free replay.
