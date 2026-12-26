@@ -355,3 +355,8 @@ W1’s prior MISSING set had no remaining directly testable key under current co
 ## Continuation 42 — Direct listener recovery
 
 Accepted `AUX-067.cross_module`: the Direct Host listener reconnects after its signaling WebSocket closes without consuming or replaying pending Host outbox state. Global balance is 2,335 accepted, 735 partial, 315 missing, and 43 blocked (1,093 open). M03: 595 accepted, 94 partial, 68 missing, 6 blocked (168 open). All execution remains `NOT_RUN`.
+
+
+## Continuation 44 — updater retry scope
+
+`AUX-002.retry_idempotency` moved from MISSING to PARTIAL. Its Windows-gated witness confirms the same local artifact path, bytes, and installer record after two downloads, while the loopback server sees two GETs; partial-transfer retry and request deduplication remain uncovered. The ledger is 2,337 accepted, 736 PARTIAL, 312 MISSING, and 43 BLOCKED (1,091 open). M03 is 597 accepted, 95 PARTIAL, 65 MISSING, and 6 BLOCKED (166 open). Latest worker heads are W1 `4c5a773d42ad2b8f8a4708bca47ab84f0fd939f3`, W2 `b94239d13802911b67a6e42545f3e8d6f3aed546`, and W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. All evidence remains `NOT_RUN`; model configuration was requested as `gpt-6-luna / high`, runtime unverified.

@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-002.permissions",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "bbd2d3992c071f2ce576404572ce068c9d661b3b",
+      "witness_revision": "bbd2d3992c071f2ce576404572ce068c9d661b3b",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_settings_view_permission_test.dart",
+      "line": 19,
+      "selector": "M03 settings viewer without settings.manage can reach the updater action",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "SETTINGS_VIEWER_CAN_REACH_WINDOWS_UPDATE_ACTION",
+      "reason": "The unrun Windows-gated Settings UI witness applies settings.view without settings.manage, loads a newer update state, opens About Ventio, and confirms the Install Update action is enabled while no installer is present. It establishes authorized access to this scoped updater action for the settings viewer; it does not execute download or installation. Execution remains NOT_RUN.",
+      "source_sha256": "28d2356d576a198944a54fea8161feeb8f38fe4e339eacd7edd046a3b5cab7bb"
+    }
+  ]
+}

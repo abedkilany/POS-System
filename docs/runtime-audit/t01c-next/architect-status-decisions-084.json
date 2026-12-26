@@ -1,0 +1,19 @@
+{
+  "status_decisions": [
+    {
+      "requirement_id": "AUX-002.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "b94239d13802911b67a6e42545f3e8d6f3aed546",
+      "witness_revision": "b94239d13802911b67a6e42545f3e8d6f3aed546",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_retry_idempotency_test.dart",
+      "line": 11,
+      "selector": "M03 retrying the same Windows update reuses one local artifact path",
+      "from": "MISSING",
+      "to": "PARTIAL",
+      "reason_code": "REPEATED_DOWNLOAD_STABILIZES_LOCAL_ARTIFACT_BUT_REPEATS_REQUEST",
+      "reason": "The unrun Windows-gated witness downloads the same release twice and confirms stable local path, bytes, and persisted installer record. The server observes two GET requests, and no partial-transfer retry or server deduplication contract is established. Keep PARTIAL and open for the remaining replay/idempotency boundary. Execution remains NOT_RUN.",
+      "source_sha256": "300b7608dfe206dea958f61c50a5f3d6d3d01ed8bb242dd6955738415f0e8bc5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-024.concurrency",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "4c5a773d42ad2b8f8a4708bca47ab84f0fd939f3",
+      "witness_revision": "4c5a773d42ad2b8f8a4708bca47ab84f0fd939f3",
+      "test_path": "test/runtime_audit_t01c_m03_w1_auto_lan_sync_concurrency_test.dart",
+      "line": 18,
+      "selector": "overlapping automatic LAN triggers keep one Client sync in flight",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "OVERLAPPING_AUTOMATIC_LAN_TRIGGERS_KEEP_SINGLE_PUSH_AND_ACK",
+      "reason": "The unrun witness uses the real UnifiedAutoLanSyncController with a local HTTP Host, holds the first /changes/push request, and allows another pending-work debounce trigger to overlap. It observes one push in flight, releases the first response, and verifies the ACK drains the Client pending queue. This covers the indexed controller-trigger concurrency boundary; it does not establish concurrent Host-side processing. Execution remains NOT_RUN.",
+      "source_sha256": "de36144c48d2c2f403f8fb62232c9eaa3c6079044eeb2dd5c5861db812730bac"
+    }
+  ]
+}

@@ -170,3 +170,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - `AUX-067.cross_module` is now accepted for the listener-recovery no-replay boundary: only ICE/realtime reconnect requests recur, and the in-memory and durable pending Host outbox remains unchanged.
+
+
+- `AUX-002.retry_idempotency` is PARTIAL after a Windows-gated repeated-download witness confirmed stable local artifact path, bytes, and installer record. It sends two GETs and does not establish partial-transfer retry or request deduplication.
