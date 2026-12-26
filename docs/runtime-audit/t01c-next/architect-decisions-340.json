@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-005.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "c443a70de690580d96f0bb319179f53985a2ca20",
+      "witness_revision": "c443a70de690580d96f0bb319179f53985a2ca20",
+      "test_path": "test/runtime_audit_t01c_m01_w3_cash_transfer_physical_test.dart",
+      "line": 84,
+      "end_line": 151,
+      "selector": "AUD-T01C-M01-W3-CSH005-PHYSICAL-READS-WRITES",
+      "reason": "The witness independently queries the cash transfer row, source/destination balances, both attributed cash-ledger entries, and posted journal lines after a 20-unit transfer. It checks balances move 100/30 to 80/50, each location has the expected ledger entry, and debit/credit totals are 20. This supports the transfer's physical read/write trace; execution remains NOT_RUN."
+    }
+  ]
+}
