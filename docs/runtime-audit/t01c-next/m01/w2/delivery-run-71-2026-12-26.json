@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "90c268dbe19857324b212945410f34f82e462d03",
+  "scope": "Cash deposit owner route rolls back when the journal stage rejects the transaction",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-003.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH003-FAILURE-ATOMICITY rejected journal commit leaves cash deposit state unchanged",
+        "line": 17
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_03.dart:210-267; lib/core/services/cash_operation_service.dart:142-365",
+      "verification_logic": "A CashPage deposit injects a SQLite abort at the posted journal insert; assert the visible error and zero cash operation, deposit ledger, journal, and drawer balance delta after the failed request.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; injected failure rollback remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
