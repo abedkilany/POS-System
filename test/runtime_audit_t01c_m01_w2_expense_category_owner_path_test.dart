@@ -153,6 +153,47 @@ void main() {
           .widget<DropdownButtonFormField<String>>(categoryDropdown)
           .items;
       expect(categoryItems?.map((item) => item.value), contains('Utilities W2'));
+
+      await tester.tap(categoryDropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Utilities W2').last);
+      await tester.pumpAndSettle();
+      final typeDropdown = find.byWidgetPredicate(
+        (widget) =>
+            widget is DropdownButtonFormField<String> &&
+            widget.decoration.labelText ==
+                reopenedTranslations.text('expense_type'),
+      );
+      expect(typeDropdown, findsOneWidget);
+      await tester.tap(typeDropdown);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Electricity').last);
+      await tester.pumpAndSettle();
+
+      final amount = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration?.labelText == reopenedTranslations.text('amount'),
+      );
+      expect(amount, findsOneWidget);
+      await tester.enterText(amount, '37.50');
+      await tester.tap(find.widgetWithText(
+        FilledButton,
+        reopenedTranslations.text('save'),
+      ));
+      await tester.pumpAndSettle();
+
+      final savedExpense = await SqliteMigrationManager.database!.customSelect(
+        'SELECT category, title, amount FROM expenses '
+        'WHERE category = ? AND title = ?',
+        variables: const [
+          Variable<String>('Utilities W2'),
+          Variable<String>('Electricity'),
+        ],
+      ).getSingle();
+      expect(savedExpense.read<String>('category'), 'Utilities W2');
+      expect(savedExpense.read<String>('title'), 'Electricity');
+      expect((savedExpense.read<num>('amount')).toDouble(), 37.5);
     },
   );
 }

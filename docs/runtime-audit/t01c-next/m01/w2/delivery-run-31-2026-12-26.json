@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "28a5a382d830c7597dd402d7696b1a56d49edd58",
+  "scope": "Renamed expense category reaches the persisted expense consumer",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-014.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_category_owner_path_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP014-XMOD category rename appears in expense entry form after SQLite reopen",
+        "line": 19
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_03.dart:392-482; lib/features/expenses/expenses_page_split_01.dart:760-804",
+      "verification_logic": "After renaming Utilities to Utilities W2 and reopening SQLite into a fresh AppStore, the test opens the expense-entry consumer, selects the renamed category and its Electricity type, saves a 37.50 expense, then independently reads category, title and amount from the expenses SQLite row.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; the reopened UI-to-expense persistence path remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
