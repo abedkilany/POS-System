@@ -847,3 +847,10 @@ W1/W2 latest reviewed refs are `d08abee0c6d3c4878e173cc74483b5c11dc1a0e3` and `0
 Decision 245 accepted `INV-025.physical_reads_writes`: an independently read durable warehouse quantity drives a distinct PDF artifact, with repeated output and unchanged physical inventory verified. Current M02 count is 492 accepted and 152 open; execution remains `NOT_RUN`.
 
 W2's latest verified branch head is `f01716411e1aea4352c61ed8570b00e509c3b79b`; W1/W3 continue production. Requested worker config is `gpt-6-luna` / `high` without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:38 UTC (credential fallback)
+
+Decision 246 accepted `MFG-012.physical_reads_writes` and `INV-010.physical_reads_writes`, based on worker-local commits `76d3593e92ccefa0dc5423e5b95a593bc2061da7` and `78e2db27614a76fe941226510c011d420e90993c`. Their exact tree contents were also published through the authenticated GitHub API to the existing refs: W1 mirror `249f7f47594dfc79806f3f254ffe70e0d729205f`, W2 mirror `d038758bcd1daf9e7c9cef530be1dddff3bf6df2`. The worker witness SHAs are retained in the ledger because the local verification script resolves local Git objects; the mirrored GitHub tree contents are identical. W3 local commit `880b663b8510fb31f3a869d67ead44fb44786133` was mirrored to `8dfca0abda08ca92c58b83a1f65d93650bdc7596`.
+
+Current M02 count is 494 accepted and 150 open (104 PARTIAL, 28 MISSING, 18 BLOCKED). All evidence remains `NOT_RUN`. Workers have been notified; future candidate snapshots will be mirrored onto the existing refs if HTTPS credentials remain unavailable. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.

@@ -3,8 +3,8 @@
     {
       "requirement_id": "MFG-012.physical_reads_writes",
       "manager": "M02",
-      "manager_head": "249f7f47594dfc79806f3f254ffe70e0d729205f",
-      "witness_revision": "249f7f47594dfc79806f3f254ffe70e0d729205f",
+      "manager_head": "76d3593e92ccefa0dc5423e5b95a593bc2061da7",
+      "witness_revision": "76d3593e92ccefa0dc5423e5b95a593bc2061da7",
       "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_selected_pdf_physical_test.dart",
       "line": 16,
       "end_line": 140,
@@ -14,8 +14,8 @@
     {
       "requirement_id": "INV-010.physical_reads_writes",
       "manager": "M02",
-      "manager_head": "d038758bcd1daf9e7c9cef530be1dddff3bf6df2",
-      "witness_revision": "d038758bcd1daf9e7c9cef530be1dddff3bf6df2",
+      "manager_head": "78e2db27614a76fe941226510c011d420e90993c",
+      "witness_revision": "78e2db27614a76fe941226510c011d420e90993c",
       "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
       "line": 387,
       "end_line": 584,
