@@ -272,3 +272,7 @@ Owner authorized independent static acceptance of `SAL-016.restart` and `SYS-017
 ## Central acceptance batch 02 — 2026-12-26
 
 Owner authorized independent static acceptance of `AUX-074.invalid_boundary` after exact source/selector and full-file SHA-256 review. See [CENTRAL_ACCEPTANCE_BATCH_02_2026-12-26.json](CENTRAL_ACCEPTANCE_BATCH_02_2026-12-26.json). Current ledger: 3,428 unique requirements; 3,007 accepted statically, 256 PARTIAL, 122 MISSING, 43 BLOCKED, 421 open (87.72%). Manager remaining: M01=106, M02=132, M03=183. CSH-012.failure_atomicity, AUX-033.invalid_boundary and AUX-069.retry_idempotency remain open pending targeted corrections. All execution remains NOT_RUN; no production/test code changes, execution, branch merges or phase closure.
+
+## Central acceptance batch 03 — 2026-12-26
+
+Owner authorized independent static review of 12 manager proposals: five accepted (`EXP-010.concurrency`, `EXP-011.concurrency`, `SUP-005.invalid_boundary`, `INV-027.concurrency`, `PRD-025.sync`), seven held open with specific corrections/decision requirements. See [CENTRAL_ACCEPTANCE_BATCH_03_2026-12-26.json](CENTRAL_ACCEPTANCE_BATCH_03_2026-12-26.json). Current ledger: 3,428 unique requirements; 3,012 accepted statically, 251 PARTIAL, 122 MISSING, 43 BLOCKED, 416 open (87.86%). Manager remaining: M01=103, M02=130, M03=183. All execution remains NOT_RUN. No production/test code changes, execution, merge or phase closure. M01 and M03 resume under revised exit gates, with existing workers and ownership.

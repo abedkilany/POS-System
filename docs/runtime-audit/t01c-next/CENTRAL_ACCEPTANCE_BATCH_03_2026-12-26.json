@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "baseline": "46eeb4aa84c3c2d4e806afa9fc6f23bf32cb053e",
+  "execution": "NOT_RUN",
+  "status": "OWNER_AUTHORIZED_CENTRAL_STATIC_ACCEPTANCE",
+  "decisions": [
+    {
+      "requirement_id": "EXP-010.concurrency",
+      "manager": "M01",
+      "lane": "M01-W3",
+      "manager_head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+      "proposal_path": "docs/runtime-audit/t01c-next/m01/PROPOSAL_EXP-010_concurrency_2026-12-26.json",
+      "witness_revision": "21313544cc0f33d8e784e6acb731294c3e371c88",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_statement_concurrency_test.dart",
+      "line": 67,
+      "end_line": 150,
+      "selector": "AUD-T01C-M01-W3-EXP010-CONCURRENCY: overlapping expense statements return separate PDFs without changing expense rows",
+      "source_sha256": "94c34c31c301c268585e6569f2e3846b04e149d4949355e15c08f4d11aed3b15",
+      "source_refs": [
+        "8dc9984ab5fe4d562786aea3624ed6d189105421:lib/features/expenses/expenses_page_split_01.dart:282-289",
+        "8dc9984ab5fe4d562786aea3624ed6d189105421:lib/core/services/account_statement_pdf_service.dart:87-141",
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/features/accounts/account_statement_actions.dart:53-85"
+      ],
+      "reason": "Independent static review: Actual ExpensesPage statement route traverses date and account filters twice; the first dispatch is held behind a barrier until the second enters. Both PDF headers and sizes are independently checked and exact persisted expense fields remain unchanged. Scoped to two explicit print intents; not a duplicate-tap deduplication or printer hardware claim. Full-file SHA-256 matches; execution NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-011.concurrency",
+      "manager": "M01",
+      "lane": "M01-W3",
+      "manager_head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+      "proposal_path": "docs/runtime-audit/t01c-next/m01/PROPOSAL_EXP-011_concurrency_2026-12-26.json",
+      "witness_revision": "239735ee19a8501210c531fd1b79a4ac7126323d",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_concurrency_test.dart",
+      "line": 67,
+      "end_line": 150,
+      "selector": "AUD-T01C-M01-W3-EXP011-CONCURRENCY: overlapping expense print intents preserve the persisted expense",
+      "source_sha256": "ae4251407ae09e358e92ce4ea2db1298e75fc38f091de69465d94f09e00a2797",
+      "source_refs": [
+        "8dc9984ab5fe4d562786aea3624ed6d189105421:lib/features/expenses/expenses_page_split_01.dart:435-440,747-763",
+        "8dc9984ab5fe4d562786aea3624ed6d189105421:lib/core/services/expense_pdf_service.dart:13-76",
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/core/services/expense_pdf_service.dart:85-110"
+      ],
+      "reason": "Independent static review: Actual expense card Print action twice overlaps at the controlled layoutPdf barrier; two PDF artifacts and independent unchanged persisted expense fields are checked. Scoped to two explicit print requests, not physical printer certification. Full-file SHA-256 matches; execution NOT_RUN."
+    },
+    {
+      "requirement_id": "SUP-005.invalid_boundary",
+      "manager": "M01",
+      "lane": "M01-W3",
+      "manager_head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+      "proposal_path": "docs/runtime-audit/t01c-next/m01/PROPOSAL_SUP-005_invalid_boundary_2026-12-26.json",
+      "witness_revision": "cffe9653ed2f0e2b99605499a64c545fde4b2f5f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_ledger_empty_boundary_test.dart",
+      "line": 24,
+      "end_line": 106,
+      "selector": "AUD-T01C-M01-W3-SUP005-INVALID-BOUNDARY: supplier ledger with no activity shows an empty result and zero balance",
+      "source_sha256": "1dcb2a4f476012e3cdd1ce57eb465952b39483edd7fcd0f92f3f828a492ec789",
+      "source_refs": [
+        "8dc9984ab5fe4d562786aea3624ed6d189105421:lib/features/accounting/accounting_page_subledgers.dart:335-353",
+        "8dc9984ab5fe4d562786aea3624ed6d189105421:lib/features/accounts/account_ledger_widgets.dart:141-195",
+        "8dc9984ab5fe4d562786aea3624ed6d189105421:lib/data/app_store_core_loading_projections.dart:283-315"
+      ],
+      "reason": "Independent static review: Actual AccountingPage supplier ledger with an isolated supplier with no purchases or payments renders empty state; exact account identity has zero balance and independent durable purchase and payment row counts are zero. Scoped to the zero-activity boundary. Full-file SHA-256 matches; execution NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-027.concurrency",
+      "manager": "M02",
+      "lane": "M02-W2",
+      "manager_head": "87ba2808e0e80a6890c9498f917bc23169637134",
+      "proposal_path": "docs/runtime-audit/t01c-next/m02/architect/INV-027-and-PRD-025-acceptance-review-01.md",
+      "witness_revision": "a289b5dc54821216f35cbcf39cef8f34ea2b596c",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "line": 25,
+      "end_line": 246,
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "source_sha256": "2b40cce7b80e34f3cd25a6a1f4bee469146ec6687b1ab0e54f0a9a11aada4990",
+      "source_refs": [
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/features/inventory/inventory_page_split_01.dart:317-341"
+      ],
+      "reason": "Independent static review: Actual page CSV actions overlap at two held picker calls, both produce the same independently checked fixture CSV, and durable batch/balance fields and event/pending/queue counts remain unchanged. Scoped to simultaneous local exports. Full-file SHA-256 matches; execution NOT_RUN."
+    },
+    {
+      "requirement_id": "PRD-025.sync",
+      "manager": "M02",
+      "lane": "M02-W2",
+      "manager_head": "87ba2808e0e80a6890c9498f917bc23169637134",
+      "proposal_path": "docs/runtime-audit/t01c-next/m02/architect/INV-027-and-PRD-025-acceptance-review-01.md",
+      "witness_revision": "5f7aff4ad65c6464931db26500fabe92d5113fe0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_csv_sync_test.dart",
+      "line": 62,
+      "end_line": 223,
+      "selector": "AUD-T01C-M02-W2-PRD-025-SY-01 supplier CSV import writes its exact sync payload",
+      "source_sha256": "bb5ffbfab1828c5a26978bf8a42c73ff4888bd08d81f85b2addb0a044dceb8e1",
+      "source_refs": [
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/features/products/products_page_components_03.dart:369-453",
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/features/products/products_page_methods_03.dart:263-277",
+        "02b8cef554d2caf26b485b6813e366963d97ee49:lib/data/app_store_supplier_insights.dart:212-334"
+      ],
+      "reason": "Independent static review: Actual supplier CSV editor import and Save, independent durable normalized price row, exact create-event identity and business payload, unsynced state and matching pending/queue cardinality satisfy the indexed local serialization/staging contract; no remote receive/ACK claim. Full-file SHA-256 matches; execution NOT_RUN."
+    }
+  ],
+  "prior_rows": [
+    {
+      "requirement_id": "EXP-010.concurrency",
+      "after_status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "witness_revision": "b3ebcc7cfeda9849e0953ceea63c41e1f80a42ec",
+      "witness_path": "test/runtime_audit_w05_expense_print_test.dart",
+      "witness_selector": "[AUD-T01C-W05-053] concurrent statement builds both return valid output artifacts",
+      "previous_evidence_decision": null
+    },
+    {
+      "requirement_id": "EXP-011.concurrency",
+      "after_status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "witness_revision": "b3ebcc7cfeda9849e0953ceea63c41e1f80a42ec",
+      "witness_path": "test/runtime_audit_w05_expense_print_test.dart",
+      "witness_selector": "[AUD-T01C-W05-076] concurrent individual expense PDF builds return independent valid artifacts",
+      "previous_evidence_decision": null
+    },
+    {
+      "requirement_id": "SUP-005.invalid_boundary",
+      "after_status": "PARTIAL",
+      "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "reason": "Historical planning link has source evidence or a candidate locator, with no independent semantic certification of this exact function-axis pair in this review. Drive a meaningful invalid or threshold input and assert the defined outcome and relevant invariants.",
+      "witness_revision": "",
+      "witness_path": "",
+      "witness_selector": "",
+      "previous_evidence_decision": null
+    },
+    {
+      "requirement_id": "INV-027.concurrency",
+      "after_status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "Overlap work on the pertinent boundary and assert the outcomes of all relevant operations and durable invariants.",
+      "witness_revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "witness_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "witness_selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "previous_evidence_decision": null
+    },
+    {
+      "requirement_id": "PRD-025.sync",
+      "after_status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "Assert the exact event payload, serialized section, receiving application state or ACK required by this operation’s indexed contract.",
+      "witness_revision": "620119fe8537f593e0114be9d721182b243aec1d",
+      "witness_path": "test/runtime_audit_w10_pricing_test.dart",
+      "witness_selector": "supplier price CSV import preserves amount metadata and reaches purchase comparison",
+      "previous_evidence_decision": null
+    }
+  ],
+  "held_open": [
+    {
+      "requirement_id": "SAL-004.physical_reads_writes",
+      "reason": "Proposal uses the full-file SHA-256 as a Git revision (64 hex, invalid commit locator). The current W3 branch contains matching bytes, but only row counts are compared; exact persisted pre/post rows and relevant sync/outbox checks are missing. Repair the locator and strengthen the no-delta witness."
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "reason": "The central after_reason explicitly requires owner-approved duplicate external print concurrency policy. This candidate has the same hash as the prior rejected concurrency evidence; two outputs alone do not establish policy. Obtain a decision; do not re-propose unchanged."
+    },
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "reason": "Corrected route/postimage assertions are substantively improved. However the test uses await tester.runAsync(...)! on the Future, not (await tester.runAsync(...))!, so nullable returned lists are dereferenced at .single. Correct nullable result handling throughout; keep exact route, full state and visible rejection checks."
+    },
+    {
+      "requirement_id": "AUX-031.normal",
+      "reason": "Shared witness omits direct flutter/material.dart import for ThemeMode, FilledButton, ExpansionTile and Switch; the fixture imports Material but does not export it. Correct imports and verify client construction in runWithClient zone. For AUX-078 ensure independent secure-store reads, cache token absence (both account and refresh), and exact visible capability in both branches."
+    },
+    {
+      "requirement_id": "AUX-031.invalid_boundary",
+      "reason": "Shared witness omits direct flutter/material.dart import for ThemeMode, FilledButton, ExpansionTile and Switch; the fixture imports Material but does not export it. Correct imports and verify client construction in runWithClient zone. For AUX-078 ensure independent secure-store reads, cache token absence (both account and refresh), and exact visible capability in both branches."
+    },
+    {
+      "requirement_id": "AUX-078.normal",
+      "reason": "Shared witness omits direct flutter/material.dart import for ThemeMode, FilledButton, ExpansionTile and Switch; the fixture imports Material but does not export it. Correct imports and verify client construction in runWithClient zone. For AUX-078 ensure independent secure-store reads, cache token absence (both account and refresh), and exact visible capability in both branches."
+    },
+    {
+      "requirement_id": "AUX-078.physical_reads_writes",
+      "reason": "Shared witness omits direct flutter/material.dart import for ThemeMode, FilledButton, ExpansionTile and Switch; the fixture imports Material but does not export it. Correct imports and verify client construction in runWithClient zone. For AUX-078 ensure independent secure-store reads, cache token absence (both account and refresh), and exact visible capability in both branches."
+    }
+  ]
+}

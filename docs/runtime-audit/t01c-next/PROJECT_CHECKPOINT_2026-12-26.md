@@ -5,16 +5,16 @@ Status: OPEN / RESUMED. All execution NOT_RUN. The canonical central ledger now 
 | Scope | Total | Accepted | Partial | Missing | Blocked | Open |
 |---|---:|---:|---:|---:|---:|---:|
 | Central unassigned | 1249 | 1249 | 0 | 0 | 0 | 0 |
-| M01 | 899 | 793 | 40 | 51 | 15 | 106 |
-| M02 | 644 | 512 | 88 | 26 | 18 | 132 |
+| M01 | 899 | 796 | 37 | 51 | 15 | 103 |
+| M02 | 644 | 514 | 86 | 26 | 18 | 130 |
 | M03 | 636 | 453 | 128 | 45 | 10 | 183 |
-| Total | 3428 | 3007 | 256 | 122 | 43 | 421 |
+| Total | 3428 | 3012 | 251 | 122 | 43 | 416 |
 
-Coverage 87.72%. The 928 previously unintegrated static acceptances are now represented in the central documentation ledger. Three subsequent independent static acceptances have been recorded in central batches 01 and 02; no runtime acceptance is claimed. The M03 discrepancy is explained by 231 unassigned accepted keys included in the old original scope and 104 tracked keys excluded (37 open). The five M02 broken locators were repaired against exact matching stored SHA-256 and selectors. M01's archive contains 12 duplicate blobs and two different versions to delta-review before new work. There are 298 historical partial dispositions, none approved closed; 73 remaining mandatory rows are flagged historical planning gaps.
+Coverage 87.86%. The 928 previously unintegrated static acceptances are now represented in the central documentation ledger. Eight subsequent independent static acceptances have been recorded in central batches 01–03; no runtime acceptance is claimed. The M03 discrepancy is explained by 231 unassigned accepted keys included in the old original scope and 104 tracked keys excluded (37 open). The five M02 broken locators were repaired against exact matching stored SHA-256 and selectors. M01's archive contains 12 duplicate blobs and two different versions to delta-review before new work. There are 298 historical partial dispositions, none approved closed; 72 remaining mandatory rows are flagged historical planning gaps.
 
 ## Resume and limits
 
-See [gap-triage.csv](gap-triage.csv) for all 421 open mandatory keys and provisional classification. The owner authorized continuation of the three existing managers. Remote publications are observed; actual live processes are not independently verified. Requested model gpt-6-luna/high; actual runtime configuration unverified.
+See [gap-triage.csv](gap-triage.csv) for all 416 open mandatory keys and provisional classification. The owner authorized continuation of the three existing managers. Remote publications are observed; actual live processes are not independently verified. Requested model gpt-6-luna/high; actual runtime configuration unverified.
 
 Preserve all 17 current branches and 53 archived tags. The original manager snapshots are preserved at the refs in the reconciliation report; manager branches have continued independently. This reconciliation does not materialize all test files on the central branch, change application/test code, run tests, analyzer, build, app, Actions, merge to main, or claim phase closure. Follow T01c → T02 → T03 → T04 → T05, with separate authorization for execution or implementation work.
 
@@ -26,3 +26,7 @@ Owner authorized independent static acceptance of `SAL-016.restart` and `SYS-017
 ## Central acceptance batch 02 — 2026-12-26
 
 Owner authorized independent static acceptance of `AUX-074.invalid_boundary` after exact source/selector and full-file SHA-256 review. See [CENTRAL_ACCEPTANCE_BATCH_02_2026-12-26.json](CENTRAL_ACCEPTANCE_BATCH_02_2026-12-26.json). Current ledger: 3,428 unique requirements; 3,007 accepted statically, 256 PARTIAL, 122 MISSING, 43 BLOCKED, 421 open (87.72%). Manager remaining: M01=106, M02=132, M03=183. CSH-012.failure_atomicity, AUX-033.invalid_boundary and AUX-069.retry_idempotency remain open pending targeted corrections. All execution remains NOT_RUN; no production/test code changes, execution, branch merges or phase closure.
+
+## Central acceptance batch 03 — 2026-12-26
+
+Owner authorized independent static review of 12 manager proposals: five accepted (`EXP-010.concurrency`, `EXP-011.concurrency`, `SUP-005.invalid_boundary`, `INV-027.concurrency`, `PRD-025.sync`), seven held open with specific corrections/decision requirements. See [CENTRAL_ACCEPTANCE_BATCH_03_2026-12-26.json](CENTRAL_ACCEPTANCE_BATCH_03_2026-12-26.json). Current ledger: 3,428 unique requirements; 3,012 accepted statically, 251 PARTIAL, 122 MISSING, 43 BLOCKED, 416 open (87.86%). Manager remaining: M01=103, M02=130, M03=183. All execution remains NOT_RUN. No production/test code changes, execution, merge or phase closure. M01 and M03 resume under revised exit gates, with existing workers and ownership.

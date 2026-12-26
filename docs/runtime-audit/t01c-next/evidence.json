@@ -59476,6 +59476,86 @@
       "end_line": 1409,
       "execution": "NOT_RUN",
       "witness_source_sha256": "7ddf77d2cc5e5a41115ac4f2b44f765cfb6b8f271fba6a337b9b60b5fece9c5c"
+    },
+    {
+      "manager": "M01",
+      "head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+      "requirement_id": "EXP-010.concurrency",
+      "witness_ref": "21313544cc0f33d8e784e6acb731294c3e371c88",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_statement_concurrency_test.dart",
+      "selector": "AUD-T01C-M01-W3-EXP010-CONCURRENCY: overlapping expense statements return separate PDFs without changing expense rows",
+      "reason": "Independent static review: Actual ExpensesPage statement route traverses date and account filters twice; the first dispatch is held behind a barrier until the second enters. Both PDF headers and sizes are independently checked and exact persisted expense fields remain unchanged. Scoped to two explicit print intents; not a duplicate-tap deduplication or printer hardware claim. Full-file SHA-256 matches; execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 67,
+      "end_line": 150,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "94c34c31c301c268585e6569f2e3846b04e149d4949355e15c08f4d11aed3b15"
+    },
+    {
+      "manager": "M01",
+      "head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+      "requirement_id": "EXP-011.concurrency",
+      "witness_ref": "239735ee19a8501210c531fd1b79a4ac7126323d",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_concurrency_test.dart",
+      "selector": "AUD-T01C-M01-W3-EXP011-CONCURRENCY: overlapping expense print intents preserve the persisted expense",
+      "reason": "Independent static review: Actual expense card Print action twice overlaps at the controlled layoutPdf barrier; two PDF artifacts and independent unchanged persisted expense fields are checked. Scoped to two explicit print requests, not physical printer certification. Full-file SHA-256 matches; execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 67,
+      "end_line": 150,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "ae4251407ae09e358e92ce4ea2db1298e75fc38f091de69465d94f09e00a2797"
+    },
+    {
+      "manager": "M01",
+      "head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+      "requirement_id": "SUP-005.invalid_boundary",
+      "witness_ref": "cffe9653ed2f0e2b99605499a64c545fde4b2f5f",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_ledger_empty_boundary_test.dart",
+      "selector": "AUD-T01C-M01-W3-SUP005-INVALID-BOUNDARY: supplier ledger with no activity shows an empty result and zero balance",
+      "reason": "Independent static review: Actual AccountingPage supplier ledger with an isolated supplier with no purchases or payments renders empty state; exact account identity has zero balance and independent durable purchase and payment row counts are zero. Scoped to the zero-activity boundary. Full-file SHA-256 matches; execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 24,
+      "end_line": 106,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "1dcb2a4f476012e3cdd1ce57eb465952b39483edd7fcd0f92f3f828a492ec789"
+    },
+    {
+      "manager": "M02",
+      "head": "87ba2808e0e80a6890c9498f917bc23169637134",
+      "requirement_id": "INV-027.concurrency",
+      "witness_ref": "a289b5dc54821216f35cbcf39cef8f34ea2b596c",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "Independent static review: Actual page CSV actions overlap at two held picker calls, both produce the same independently checked fixture CSV, and durable batch/balance fields and event/pending/queue counts remain unchanged. Scoped to simultaneous local exports. Full-file SHA-256 matches; execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 25,
+      "end_line": 246,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "2b40cce7b80e34f3cd25a6a1f4bee469146ec6687b1ab0e54f0a9a11aada4990"
+    },
+    {
+      "manager": "M02",
+      "head": "87ba2808e0e80a6890c9498f917bc23169637134",
+      "requirement_id": "PRD-025.sync",
+      "witness_ref": "5f7aff4ad65c6464931db26500fabe92d5113fe0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_csv_sync_test.dart",
+      "selector": "AUD-T01C-M02-W2-PRD-025-SY-01 supplier CSV import writes its exact sync payload",
+      "reason": "Independent static review: Actual supplier CSV editor import and Save, independent durable normalized price row, exact create-event identity and business payload, unsynced state and matching pending/queue cardinality satisfy the indexed local serialization/staging contract; no remote receive/ACK claim. Full-file SHA-256 matches; execution NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 62,
+      "end_line": 223,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "bb5ffbfab1828c5a26978bf8a42c73ff4888bd08d81f85b2addb0a044dceb8e1"
     }
   ],
   "architect_decisions": {
@@ -109849,6 +109929,106 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "7ddf77d2cc5e5a41115ac4f2b44f765cfb6b8f271fba6a337b9b60b5fece9c5c"
       }
+    },
+    "EXP-010.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual ExpensesPage statement route traverses date and account filters twice; the first dispatch is held behind a barrier until the second enters. Both PDF headers and sizes are independently checked and exact persisted expense fields remain unchanged. Scoped to two explicit print intents; not a duplicate-tap deduplication or printer hardware claim. Full-file SHA-256 matches; execution NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+        "requirement_id": "EXP-010.concurrency",
+        "witness_ref": "21313544cc0f33d8e784e6acb731294c3e371c88",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_statement_concurrency_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP010-CONCURRENCY: overlapping expense statements return separate PDFs without changing expense rows",
+        "reason": "Independent static review: Actual ExpensesPage statement route traverses date and account filters twice; the first dispatch is held behind a barrier until the second enters. Both PDF headers and sizes are independently checked and exact persisted expense fields remain unchanged. Scoped to two explicit print intents; not a duplicate-tap deduplication or printer hardware claim. Full-file SHA-256 matches; execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 67,
+        "end_line": 150,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "94c34c31c301c268585e6569f2e3846b04e149d4949355e15c08f4d11aed3b15"
+      }
+    },
+    "EXP-011.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual expense card Print action twice overlaps at the controlled layoutPdf barrier; two PDF artifacts and independent unchanged persisted expense fields are checked. Scoped to two explicit print requests, not physical printer certification. Full-file SHA-256 matches; execution NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+        "requirement_id": "EXP-011.concurrency",
+        "witness_ref": "239735ee19a8501210c531fd1b79a4ac7126323d",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_concurrency_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP011-CONCURRENCY: overlapping expense print intents preserve the persisted expense",
+        "reason": "Independent static review: Actual expense card Print action twice overlaps at the controlled layoutPdf barrier; two PDF artifacts and independent unchanged persisted expense fields are checked. Scoped to two explicit print requests, not physical printer certification. Full-file SHA-256 matches; execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 67,
+        "end_line": 150,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "ae4251407ae09e358e92ce4ea2db1298e75fc38f091de69465d94f09e00a2797"
+      }
+    },
+    "SUP-005.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual AccountingPage supplier ledger with an isolated supplier with no purchases or payments renders empty state; exact account identity has zero balance and independent durable purchase and payment row counts are zero. Scoped to the zero-activity boundary. Full-file SHA-256 matches; execution NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e9ca0eeb269bdc6b41efe3141c67000f83ccec01",
+        "requirement_id": "SUP-005.invalid_boundary",
+        "witness_ref": "cffe9653ed2f0e2b99605499a64c545fde4b2f5f",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_ledger_empty_boundary_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP005-INVALID-BOUNDARY: supplier ledger with no activity shows an empty result and zero balance",
+        "reason": "Independent static review: Actual AccountingPage supplier ledger with an isolated supplier with no purchases or payments renders empty state; exact account identity has zero balance and independent durable purchase and payment row counts are zero. Scoped to the zero-activity boundary. Full-file SHA-256 matches; execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 24,
+        "end_line": 106,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "1dcb2a4f476012e3cdd1ce57eb465952b39483edd7fcd0f92f3f828a492ec789"
+      }
+    },
+    "INV-027.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual page CSV actions overlap at two held picker calls, both produce the same independently checked fixture CSV, and durable batch/balance fields and event/pending/queue counts remain unchanged. Scoped to simultaneous local exports. Full-file SHA-256 matches; execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "87ba2808e0e80a6890c9498f917bc23169637134",
+        "requirement_id": "INV-027.concurrency",
+        "witness_ref": "a289b5dc54821216f35cbcf39cef8f34ea2b596c",
+        "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+        "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+        "reason": "Independent static review: Actual page CSV actions overlap at two held picker calls, both produce the same independently checked fixture CSV, and durable batch/balance fields and event/pending/queue counts remain unchanged. Scoped to simultaneous local exports. Full-file SHA-256 matches; execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 25,
+        "end_line": 246,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "2b40cce7b80e34f3cd25a6a1f4bee469146ec6687b1ab0e54f0a9a11aada4990"
+      }
+    },
+    "PRD-025.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review: Actual supplier CSV editor import and Save, independent durable normalized price row, exact create-event identity and business payload, unsynced state and matching pending/queue cardinality satisfy the indexed local serialization/staging contract; no remote receive/ACK claim. Full-file SHA-256 matches; execution NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "87ba2808e0e80a6890c9498f917bc23169637134",
+        "requirement_id": "PRD-025.sync",
+        "witness_ref": "5f7aff4ad65c6464931db26500fabe92d5113fe0",
+        "test_path": "test/runtime_audit_t01c_m02_w2_supplier_price_csv_sync_test.dart",
+        "selector": "AUD-T01C-M02-W2-PRD-025-SY-01 supplier CSV import writes its exact sync payload",
+        "reason": "Independent static review: Actual supplier CSV editor import and Save, independent durable normalized price row, exact create-event identity and business payload, unsynced state and matching pending/queue cardinality satisfy the indexed local serialization/staging contract; no remote receive/ACK claim. Full-file SHA-256 matches; execution NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 62,
+        "end_line": 223,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "bb5ffbfab1828c5a26978bf8a42c73ff4888bd08d81f85b2addb0a044dceb8e1"
+      }
     }
   },
   "reopened": {
@@ -114569,6 +114749,17 @@
         "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_02_2026-12-26.json",
         "ids": [
           "AUX-074.invalid_boundary"
+        ]
+      },
+      {
+        "baseline": "46eeb4aa84c3c2d4e806afa9fc6f23bf32cb053e",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_03_2026-12-26.json",
+        "ids": [
+          "EXP-010.concurrency",
+          "EXP-011.concurrency",
+          "SUP-005.invalid_boundary",
+          "INV-027.concurrency",
+          "PRD-025.sync"
         ]
       }
     ]
