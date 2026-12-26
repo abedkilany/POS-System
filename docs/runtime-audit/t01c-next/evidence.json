@@ -49448,6 +49448,21 @@
       "line": 14,
       "end_line": 156,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "2050dc59e939e6feffa5fbc3f5f3311dec68ac14",
+      "requirement_id": "INV-012.retry_idempotency",
+      "witness_ref": "2050dc59e939e6feffa5fbc3f5f3311dec68ac14",
+      "test_path": "test/runtime_audit_t01c_m02_w3_inventory_count_create_retry_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-012-RI-01 replaying open inventory count creation keeps one session and line",
+      "reason": "The same open-count creation intent is submitted twice for a warehouse under the supported one-open-session-per-warehouse rule. The replay is rejected; independent durable reads confirm the original session ID, version, timestamps, notes, single count line, snapshot, and sync-event cardinality are unchanged. Accepts this duplicate-create replay outcome only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 111,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85792,6 +85807,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 156,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-012.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The same open-count creation intent is submitted twice for a warehouse under the supported one-open-session-per-warehouse rule. The replay is rejected; independent durable reads confirm the original session ID, version, timestamps, notes, single count line, snapshot, and sync-event cardinality are unchanged. Accepts this duplicate-create replay outcome only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "2050dc59e939e6feffa5fbc3f5f3311dec68ac14",
+        "requirement_id": "INV-012.retry_idempotency",
+        "witness_ref": "2050dc59e939e6feffa5fbc3f5f3311dec68ac14",
+        "test_path": "test/runtime_audit_t01c_m02_w3_inventory_count_create_retry_test.dart",
+        "selector": "AUD-T01C-M02-W3-INV-012-RI-01 replaying open inventory count creation keeps one session and line",
+        "reason": "The same open-count creation intent is submitted twice for a warehouse under the supported one-open-session-per-warehouse rule. The replay is rejected; independent durable reads confirm the original session ID, version, timestamps, notes, single count line, snapshot, and sync-event cardinality are unchanged. Accepts this duplicate-create replay outcome only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 111,
         "execution": "NOT_RUN"
       }
     }

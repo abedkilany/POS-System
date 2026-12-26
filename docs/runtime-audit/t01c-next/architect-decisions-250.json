@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-012.retry_idempotency",
+      "manager": "M02",
+      "manager_head": "2050dc59e939e6feffa5fbc3f5f3311dec68ac14",
+      "witness_revision": "2050dc59e939e6feffa5fbc3f5f3311dec68ac14",
+      "test_path": "test/runtime_audit_t01c_m02_w3_inventory_count_create_retry_test.dart",
+      "line": 12,
+      "end_line": 111,
+      "selector": "AUD-T01C-M02-W3-INV-012-RI-01 replaying open inventory count creation keeps one session and line",
+      "reason": "The same open-count creation intent is submitted twice for a warehouse under the supported one-open-session-per-warehouse rule. The replay is rejected; independent durable reads confirm the original session ID, version, timestamps, notes, single count line, snapshot, and sync-event cardinality are unchanged. Accepts this duplicate-create replay outcome only. Execution remains NOT_RUN."
+    }
+  ]
+}
