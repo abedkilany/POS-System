@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-008.normal",
+      "manager": "M01",
+      "manager_head": "c4dd9529cffb60b081bd09f9a33d782810010282",
+      "witness_revision": "c4dd9529cffb60b081bd09f9a33d782810010282",
+      "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+      "line": 90,
+      "end_line": 266,
+      "selector": "AUD-T01C-M01-W3-CUS008-NORMAL",
+      "reason": "The witness seeds a customer receivable and a posted partial payment, establishes a separate settled customer fixture, and confirms both durable inputs. Through CustomersPage it denies the ledger-print actor, then grants customersLedgerView and invokes Print unpaid customer accounts. The printing observer captures exactly one completed dispatch named unpaid-customer-accounts with generated PDF bytes. This proves the indexed normal report path only; PDF contents, calculation and replay contract remain outside this decision. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
