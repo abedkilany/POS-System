@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-016.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "7c95d3c191731a1e7a6f6d5ddb01594e4a4f730a",
+      "witness_revision": "7c95d3c191731a1e7a6f6d5ddb01594e4a4f730a",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_cart_quantity_boundary_ui_test.dart",
+      "line": 16,
+      "end_line": 102,
+      "selector": "AUD-T01C-M01-W2-SAL016-BOUNDARY zero sale quantity is clamped to one in the cart",
+      "reason": "The SalesPage owner route enters zero into the visible quantity field for an indivisible product and commits the edit. After one increase action, the field reports quantity 2 and the line/cart totals are 22.00 USD, demonstrating that the zero boundary was normalized to the minimum quantity of one before increment. The draft creates no sale or stock movement. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
