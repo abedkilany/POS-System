@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-014.concurrency",
+      "manager": "M01",
+      "manager_head": "3559fa918c2552f634f14321e253627ddd0e993c",
+      "witness_revision": "3559fa918c2552f634f14321e253627ddd0e993c",
+      "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_edit_concurrency_test.dart",
+      "line": 16,
+      "end_line": 126,
+      "selector": "EXP-014.concurrency overlapping category edits preserve both catalogs",
+      "reason": "The visible category manager opens two independent rename editors for Office and Utilities before either completes. Both rename flows commit, and independent SQLite reads verify both renamed categories are durable, both original names are gone, and the Rent and Electricity type lists moved under their corresponding renamed category keys. This directly checks that overlapping edits preserve both catalog outcomes; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
