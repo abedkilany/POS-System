@@ -47,6 +47,6 @@ audit/t01c/next/m03/architect-resume,434beff5fa34114a781317a4936ceabfc4d4441e,M0
 audit/t01c/next/m03/w1-resume,d54aba65d88dc8f35f290f6dc4849467e0381bc0,M03-resumption,worker lane M03-W1,final static sweep published; no central merge; all execution NOT_RUN
 audit/t01c/next/m03/w2-resume,65e3eab3d089032548d002c752a6f4e06a3972ea,M03-resumption,worker lane M03-W2,final lane disposition published; no central merge; all execution NOT_RUN
 audit/t01c/next/m03/w3-resume,de4a325aaf0c98b538c31b0a8f4cfaf1ede3a419,M03-resumption,worker lane M03-W3,final lane disposition published; no central merge; all execution NOT_RUN
-audit/t01c/next/m03/w1-production,d55fe772c8a499e35e9c716b478a4cd918ccd1f6,M03-resumption,worker lane M03-W1,worker stopped; clean worktree; remote head verified; NOT_RUN
-audit/t01c/next/m03/w2-production,c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9,M03-resumption,worker lane M03-W2,worker stopped; clean worktree; remote head verified; NOT_RUN
-audit/t01c/next/m03/w3-production,a8746e31d2fa28d425edfec5c1519a7fe917bcef,M03-resumption,worker lane M03-W3,worker stopped; clean worktree; remote head verified; NOT_RUN
+audit/t01c/next/m03/w1-production,2267436cd00b03a4e4b81d2d9700a15ee4122e18,M03-resumption,worker lane M03-W1,active round 03; remote head verified; NOT_RUN
+audit/t01c/next/m03/w2-production,77706fff8a997e640f972edb49957336f8f110c9,M03-resumption,worker lane M03-W2,active round 03; remote head verified; NOT_RUN
+audit/t01c/next/m03/w3-production,618d68997eeceba82e2e2dd2b6a9fca137c2c210,M03-resumption,worker lane M03-W3,active round 03; remote head verified; NOT_RUN

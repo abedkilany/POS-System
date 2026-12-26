@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-082.retry_idempotency",
+      "manager": "M03",
+      "manager_head": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+      "witness_revision": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+      "line": 28,
+      "end_line": 109,
+      "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+      "reason": "The Client outbox fixture creates one durable unsynced change, removes its queue row, and drives reload reconciliation to rebuild the matching pending Host queue entry. Replaying the same reload then preserves the exact persisted outbox and queue rows, stable change ID and sequence, and one queue entry. This is scoped idempotent replay evidence for reconciliation; execution remains NOT_RUN."
+    }
+  ]
+}

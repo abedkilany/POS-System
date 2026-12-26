@@ -49868,6 +49868,66 @@
       "line": 17,
       "end_line": 114,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "192bbf73117bea389fd968afeee73cdd3192f82e",
+      "requirement_id": "AUX-069.reversal",
+      "witness_ref": "192bbf73117bea389fd968afeee73cdd3192f82e",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_provisional_rollback_test.dart",
+      "selector": "failed post-claim Direct snapshot restores provisional identity and settings",
+      "reason": "The Settings flow claims a Direct pairing code, then receives an injected failure during the Host snapshot manifest and exercises the production rollback path. The witness captures the prior runtime identity and independently persisted app_identity_v1 and DirectSyncSettings values, then checks that the exact identity/settings preimage is restored after the failed attempt. This supports the scoped reversal contract for provisional Direct pairing; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 166,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "77706fff8a997e640f972edb49957336f8f110c9",
+      "requirement_id": "AUX-002.normal",
+      "witness_ref": "77706fff8a997e640f972edb49957336f8f110c9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+      "selector": "AUX-002.normal Settings download registers the exact local installer",
+      "reason": "The real Settings → About update control drives the download through a local HTTP fixture. The witness checks the requested URL path, independently reads the downloaded bytes, confirms the download completed, and resolves the saved installer path again from a fresh AppUpdateService object after clearing transient status. The case is explicitly Windows-gated, matching the installer platform scope; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 104,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+      "requirement_id": "SYS-043.permissions",
+      "witness_ref": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_trace_permissions_test.dart",
+      "selector": "M03 sync-view actor can clear only synchronization trace lines",
+      "reason": "The actual Settings diagnostics route is opened by an actor with settingsView and syncView but without syncManage. The actor can invoke Clear synchronization trace, and the witness checks that synchronization trace lines are removed while an unrelated Direct WebRTC diagnostic line remains. This establishes the scoped allowed-access and effect behavior for the sync-view role; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 12,
+      "end_line": 70,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M03",
+      "head": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+      "requirement_id": "AUX-082.retry_idempotency",
+      "witness_ref": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+      "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+      "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+      "reason": "The Client outbox fixture creates one durable unsynced change, removes its queue row, and drives reload reconciliation to rebuild the matching pending Host queue entry. Replaying the same reload then preserves the exact persisted outbox and queue rows, stable change ID and sequence, and one queue entry. This is scoped idempotent replay evidence for reconciliation; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 28,
+      "end_line": 109,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86652,6 +86712,82 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 17,
         "end_line": 114,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-069.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Settings flow claims a Direct pairing code, then receives an injected failure during the Host snapshot manifest and exercises the production rollback path. The witness captures the prior runtime identity and independently persisted app_identity_v1 and DirectSyncSettings values, then checks that the exact identity/settings preimage is restored after the failed attempt. This supports the scoped reversal contract for provisional Direct pairing; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "192bbf73117bea389fd968afeee73cdd3192f82e",
+        "requirement_id": "AUX-069.reversal",
+        "witness_ref": "192bbf73117bea389fd968afeee73cdd3192f82e",
+        "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_provisional_rollback_test.dart",
+        "selector": "failed post-claim Direct snapshot restores provisional identity and settings",
+        "reason": "The Settings flow claims a Direct pairing code, then receives an injected failure during the Host snapshot manifest and exercises the production rollback path. The witness captures the prior runtime identity and independently persisted app_identity_v1 and DirectSyncSettings values, then checks that the exact identity/settings preimage is restored after the failed attempt. This supports the scoped reversal contract for provisional Direct pairing; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 166,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-002.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real Settings → About update control drives the download through a local HTTP fixture. The witness checks the requested URL path, independently reads the downloaded bytes, confirms the download completed, and resolves the saved installer path again from a fresh AppUpdateService object after clearing transient status. The case is explicitly Windows-gated, matching the installer platform scope; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "77706fff8a997e640f972edb49957336f8f110c9",
+        "requirement_id": "AUX-002.normal",
+        "witness_ref": "77706fff8a997e640f972edb49957336f8f110c9",
+        "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+        "selector": "AUX-002.normal Settings download registers the exact local installer",
+        "reason": "The real Settings → About update control drives the download through a local HTTP fixture. The witness checks the requested URL path, independently reads the downloaded bytes, confirms the download completed, and resolves the saved installer path again from a fresh AppUpdateService object after clearing transient status. The case is explicitly Windows-gated, matching the installer platform scope; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 104,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SYS-043.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual Settings diagnostics route is opened by an actor with settingsView and syncView but without syncManage. The actor can invoke Clear synchronization trace, and the witness checks that synchronization trace lines are removed while an unrelated Direct WebRTC diagnostic line remains. This establishes the scoped allowed-access and effect behavior for the sync-view role; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+        "requirement_id": "SYS-043.permissions",
+        "witness_ref": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_trace_permissions_test.dart",
+        "selector": "M03 sync-view actor can clear only synchronization trace lines",
+        "reason": "The actual Settings diagnostics route is opened by an actor with settingsView and syncView but without syncManage. The actor can invoke Clear synchronization trace, and the witness checks that synchronization trace lines are removed while an unrelated Direct WebRTC diagnostic line remains. This establishes the scoped allowed-access and effect behavior for the sync-view role; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 12,
+        "end_line": 70,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-082.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Client outbox fixture creates one durable unsynced change, removes its queue row, and drives reload reconciliation to rebuild the matching pending Host queue entry. Replaying the same reload then preserves the exact persisted outbox and queue rows, stable change ID and sequence, and one queue entry. This is scoped idempotent replay evidence for reconciliation; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+        "requirement_id": "AUX-082.retry_idempotency",
+        "witness_ref": "618d68997eeceba82e2e2dd2b6a9fca137c2c210",
+        "test_path": "test/runtime_audit_t01c_m03_w3_sync_outbox_reconcile_test.dart",
+        "selector": "M03 data reload reconciles an unsynced Client change missing its queue row",
+        "reason": "The Client outbox fixture creates one durable unsynced change, removes its queue row, and drives reload reconciliation to rebuild the matching pending Host queue entry. Replaying the same reload then preserves the exact persisted outbox and queue rows, stable change ID and sequence, and one queue entry. This is scoped idempotent replay evidence for reconciliation; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 28,
+        "end_line": 109,
         "execution": "NOT_RUN"
       }
     }

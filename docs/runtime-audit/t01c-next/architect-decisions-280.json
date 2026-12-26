@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-069.reversal",
+      "manager": "M03",
+      "manager_head": "192bbf73117bea389fd968afeee73cdd3192f82e",
+      "witness_revision": "192bbf73117bea389fd968afeee73cdd3192f82e",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_pairing_provisional_rollback_test.dart",
+      "line": 18,
+      "end_line": 166,
+      "selector": "failed post-claim Direct snapshot restores provisional identity and settings",
+      "reason": "The Settings flow claims a Direct pairing code, then receives an injected failure during the Host snapshot manifest and exercises the production rollback path. The witness captures the prior runtime identity and independently persisted app_identity_v1 and DirectSyncSettings values, then checks that the exact identity/settings preimage is restored after the failed attempt. This supports the scoped reversal contract for provisional Direct pairing; execution remains NOT_RUN."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-002.normal",
+      "manager": "M03",
+      "manager_head": "77706fff8a997e640f972edb49957336f8f110c9",
+      "witness_revision": "77706fff8a997e640f972edb49957336f8f110c9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_test.dart",
+      "line": 15,
+      "end_line": 104,
+      "selector": "AUX-002.normal Settings download registers the exact local installer",
+      "reason": "The real Settings → About update control drives the download through a local HTTP fixture. The witness checks the requested URL path, independently reads the downloaded bytes, confirms the download completed, and resolves the saved installer path again from a fresh AppUpdateService object after clearing transient status. The case is explicitly Windows-gated, matching the installer platform scope; execution remains NOT_RUN."
+    }
+  ]
+}

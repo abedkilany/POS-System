@@ -282,3 +282,8 @@ The 09:40 Continuation 23 figure of 2,029 did not match the published central le
 رؤوس الفروع المحلية والبعيدة متطابقة عند التحقق: المعماري `434beff5fa34114a781317a4936ceabfc4d4441e`؛ W1 `d55fe772c8a499e35e9c716b478a4cd918ccd1f6`؛ W2 `c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9`؛ W3 `a8746e31d2fa28d425edfec5c1519a7fe917bcef`. worktrees العمال نظيفة. نقطة الاستئناف الدقيقة بعد نشر هذا التسليم هي رأس فرع `audit/t01c/next/m03/architect-resume` المسجل في branch inventory، ثم استئناف مراجعة المتطلبات المفتوحة ضمن M03 فقط؛ لا تعِد فتح مفاتيح مقبولة إلا عند ظهور شاهد جديد يغير الحكم.
 
 لم تُشغّل Tests أو Analyzer أو Build أو التطبيق أو Actions. تم فقط التحقق البنيوي للدفتر وفحوص Git. لا دمج إلى main أو الفرع المركزي، ولا إغلاق لمرحلة T01c.
+## M03 architect continuation — checkpoint 2aba53d
+
+The M03 continuation accepted four independently reviewed static witnesses after the closeout checkpoint: `AUX-069.reversal`, `AUX-002.normal`, `SYS-043.permissions`, and `AUX-082.retry_idempotency`. The ledger now records 2,313 accepted pairs overall and 573 accepted in M03; 190 M03 pairs remain open (111 MISSING, 73 PARTIAL, 6 BLOCKED). Every execution value remains `NOT_RUN`.
+
+Workers continue on existing branches `audit/t01c/next/m03/w1-production`, `.../w2-production`, and `.../w3-production`; their verified heads and active state are in [branch-inventory.csv](branch-inventory.csv). New work is selected by current `tracking_lane`, with accepted keys excluded and MISSING prioritized. Requested model settings are `gpt-6-luna` / `high`; actual runtime configuration is unverified for the architect and workers. No application code, test execution, Analyzer, Build, app, or Actions were used.

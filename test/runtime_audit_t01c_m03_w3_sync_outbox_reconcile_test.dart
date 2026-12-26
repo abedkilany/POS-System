@@ -92,6 +92,19 @@ void main() {
       expect((afterQueue.single as Map<String, dynamic>)['changeId'], changeId);
       expect(after[SyncSqliteStore.syncSequenceKey],
           before[SyncSqliteStore.syncSequenceKey]);
+
+      await fixture.store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(fixture.store.sync.pendingChanges, hasLength(1));
+      expect(fixture.store.sync.pendingQueue, hasLength(1));
+      final afterReplay = await _syncRows(fixture);
+      expect(afterReplay, after);
+      final replayedQueue =
+          jsonDecode(afterReplay[SyncSqliteStore.syncQueueKey]! as String)
+              as List<dynamic>;
+      expect(replayedQueue, hasLength(1));
+      expect((replayedQueue.single as Map<String, dynamic>)['changeId'],
+          changeId);
     },
   );
 }

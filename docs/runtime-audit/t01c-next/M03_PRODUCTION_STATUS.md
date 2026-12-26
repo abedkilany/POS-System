@@ -348,3 +348,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 رؤوس الفروع المحلية والبعيدة متطابقة عند التحقق: المعماري `434beff5fa34114a781317a4936ceabfc4d4441e`؛ W1 `d55fe772c8a499e35e9c716b478a4cd918ccd1f6`؛ W2 `c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9`؛ W3 `a8746e31d2fa28d425edfec5c1519a7fe917bcef`. worktrees العمال نظيفة. نقطة الاستئناف الدقيقة بعد نشر هذا التسليم هي رأس فرع `audit/t01c/next/m03/architect-resume` المسجل في branch inventory، ثم استئناف مراجعة المتطلبات المفتوحة ضمن M03 فقط؛ لا تعِد فتح مفاتيح مقبولة إلا عند ظهور شاهد جديد يغير الحكم.
 
 لم تُشغّل Tests أو Analyzer أو Build أو التطبيق أو Actions. تم فقط التحقق البنيوي للدفتر وفحوص Git. لا دمج إلى main أو الفرع المركزي، ولا إغلاق لمرحلة T01c.
+## Active production checkpoint 38 — architect resume
+
+- Decision `280` accepts `AUX-069.reversal`: failed provisional Direct pairing restores the runtime identity and the independently read SQLite identity/settings preimages.
+- Decision `281` accepts `AUX-002.normal`: the Windows-gated Settings → About update path requests the expected URL, writes the expected installer bytes, and resolves the downloaded path from a fresh service object.
+- Decisions `282`–`283` accept `SYS-043.permissions` for scoped sync-view access to clear only sync trace lines, and `AUX-082.retry_idempotency` for repeated Client outbox reconciliation preserving one queue entry and the exact persisted preimage.
+- Current ledger: 2,313 accepted, 714 partial, 358 missing, and 43 blocked (1,115 open) globally. M03: 573 accepted and 190 open (111 MISSING, 73 PARTIAL, 6 BLOCKED). Every evidence item remains `NOT_RUN`.
+- Latest remote worker heads: W1 `2267436cd00b03a4e4b81d2d9700a15ee4122e18`, W2 `77706fff8a997e640f972edb49957336f8f110c9`, W3 `618d68997eeceba82e2e2dd2b6a9fca137c2c210`. All three are continuing with fresh MISSING-first M03 batches.
+- Requested worker and architect settings are `gpt-6-luna` / `high`; they are assigned/reported, but the active runtime settings are unverified because no reliable introspection is available. No application code changed. No tests, analyzer, build, app, or Actions ran.
