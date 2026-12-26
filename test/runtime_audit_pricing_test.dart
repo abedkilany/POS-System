@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
@@ -53,6 +54,83 @@ void main() {
     expect(history.any((h) => h.batchId == result.batchId &&
       h.oldAmount == 8 && h.newAmount == 7.2), isTrue);
   });
+
+  test(
+    'AUD-T01C-M02-W2-PRD-015-RI-01 replaying the same bulk price intent records both durable adjustments',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'w2-prd-015-replay',
+          code: 'W2-PRD-015',
+          stock: 0,
+          price: 10,
+          cost: 2,
+        ),
+      );
+      await store.catalog.setProductBasePriceForList(
+        productId: 'w2-prd-015-replay',
+        priceListId: 'retail',
+        amount: 10,
+        currencyCode: 'USD',
+      );
+
+      final first = await store.catalog.bulkAdjustProductPrices(
+        productIds: const <String>['w2-prd-015-replay'],
+        priceListId: 'retail',
+        percentage: 10,
+        increase: true,
+      );
+      final second = await store.catalog.bulkAdjustProductPrices(
+        productIds: const <String>['w2-prd-015-replay'],
+        priceListId: 'retail',
+        percentage: 10,
+        increase: true,
+      );
+      expect(first.updatedCount, 1);
+      expect(second.updatedCount, 1);
+      expect(first.batchId, isNot(second.batchId));
+
+      final db = SqliteMigrationManager.database!;
+      final durablePrice = await db.customSelect(
+        '''
+        SELECT base_amount FROM product_prices
+        WHERE product_id = ? AND price_list_id = 'retail' AND unit_id = 'base'
+        ''',
+        variables: const <Variable<Object>>[
+          Variable<String>('w2-prd-015-replay'),
+        ],
+      ).getSingle();
+      expect(durablePrice.read<double>('base_amount'), 12.1);
+
+      final durableHistory = await db.customSelect(
+        '''
+        SELECT old_amount, new_amount, source, batch_id
+        FROM product_price_history
+        WHERE product_id = ? AND source = 'bulk'
+          AND batch_id IN (?, ?)
+        ORDER BY batch_id, old_amount
+        ''',
+        variables: <Variable<Object>>[
+          const Variable<String>('w2-prd-015-replay'),
+          Variable<String>(first.batchId),
+          Variable<String>(second.batchId),
+        ],
+      ).get();
+      expect(durableHistory, hasLength(2));
+      expect(
+        durableHistory.map((row) => row.read<String>('batch_id')).toSet(),
+        <String>{first.batchId, second.batchId},
+      );
+      final oldToNew = durableHistory
+          .map((row) => (
+                (row.data['old_amount'] as num).toDouble(),
+                (row.data['new_amount'] as num).toDouble(),
+              ))
+          .toSet();
+      expect(oldToNew, <(double, double)>{(10, 11), (11, 12.1)});
+    },
+  );
 
   test('invalid bulk changes do not alter prices or history', () async {
     final store = await support.readyPhase5SqliteStore();
