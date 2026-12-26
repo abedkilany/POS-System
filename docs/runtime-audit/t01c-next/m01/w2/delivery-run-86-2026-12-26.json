@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "cfd5eec91dc6d54cb23e608d0e6cb5cba359ce2f",
+  "scope": "Sale return journal-stage failure leaves the original invoice and stock unchanged",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-007.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL007-FAILURE-ATOMICITY return journal failure preserves sale inventory and sync state",
+        "line": 13
+      },
+      "source_reference": "lib/data/app_store_sales_returns_create_return.dart:180-225, 640-660, 750-890",
+      "verification_logic": "Inject abort at the sale_return journal insert for a one-unit partial return; assert original sale status/returned amount/version, stock, original journal count, return journal absence, credit-note collection, and return sync-event count remain unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; injected return rollback remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
