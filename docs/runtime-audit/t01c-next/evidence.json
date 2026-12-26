@@ -51398,6 +51398,21 @@
       "line": 14,
       "end_line": 118,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "1a8374d98c5a0109869d34af97eceba84090884c",
+      "requirement_id": "PUR-013.physical_reads_writes",
+      "witness_ref": "1a8374d98c5a0109869d34af97eceba84090884c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_history_normal_test.dart",
+      "selector": "AUD-T01C-M01-W3-PUR013-PHYSICAL-READS-WRITES",
+      "reason": "The witness independently queries persisted purchase and line identity/values and derives a one-row subtotal of 18 from SQLite, then opens the owning PurchaseWorkstation history route and checks the visible purchase number, supplier, draft state, item count, and currency-formatted SQL-derived subtotal. This supports the indexed physical read/write trace; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 72,
+      "end_line": 131,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -90086,6 +90101,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 118,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-013.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness independently queries persisted purchase and line identity/values and derives a one-row subtotal of 18 from SQLite, then opens the owning PurchaseWorkstation history route and checks the visible purchase number, supplier, draft state, item count, and currency-formatted SQL-derived subtotal. This supports the indexed physical read/write trace; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "1a8374d98c5a0109869d34af97eceba84090884c",
+        "requirement_id": "PUR-013.physical_reads_writes",
+        "witness_ref": "1a8374d98c5a0109869d34af97eceba84090884c",
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_history_normal_test.dart",
+        "selector": "AUD-T01C-M01-W3-PUR013-PHYSICAL-READS-WRITES",
+        "reason": "The witness independently queries persisted purchase and line identity/values and derives a one-row subtotal of 18 from SQLite, then opens the owning PurchaseWorkstation history route and checks the visible purchase number, supplier, draft state, item count, and currency-formatted SQL-derived subtotal. This supports the indexed physical read/write trace; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 72,
+        "end_line": 131,
         "execution": "NOT_RUN"
       }
     }
