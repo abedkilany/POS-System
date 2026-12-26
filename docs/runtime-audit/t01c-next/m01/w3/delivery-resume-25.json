@@ -1,0 +1,35 @@
+{
+  "schema_version":1,
+  "worker":"M01-W3",
+  "base_commit":"db08aabf4f60bff152830747b1d6a2f2166afc86",
+  "scope":"SUP-002.retry_idempotency stable supplier edit and sync side effects",
+  "execution":"NOT_RUN",
+  "requirements":[
+    {
+      "requirement_id":"SUP-002.retry_idempotency",
+      "current_status":"PARTIAL",
+      "current_category":"HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+      "proposed_status":"PARTIAL",
+      "proposed_category":"IMPLEMENTATION_DEFECT",
+      "source_revision":"8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references":[
+        {"path":"lib/data/app_store_catalog_parties_expenses_catalog_parties.dart","lines":"73-124","rationale":"Each call updates the stable supplier row, records a supplier update sync change, then saves the supplier and sync queue."},
+        {"path":"lib/data/app_store_persistence_sync_core_outbox.dart","lines":"92-113","rationale":"Each sync-change call generates a fresh changeId and clientMutationId; there is no replay-key check in this creation path."},
+        {"path":"lib/features/suppliers/suppliers_page.dart","lines":"545-570","rationale":"Indexed UI edit owner flow reaches the supplier update API; no separate idempotency token is passed through this form."}
+      ],
+      "existing_test_candidate":{
+        "test_revision":"83aa34415e620312c8d381c5bcaec3c45c141998",
+        "path":"test/runtime_audit_t01c_m01_w3_supplier_edit_retry_test.dart",
+        "selector":"replaying the same supplier edit keeps one row with the requested state",
+        "lines":"12-47",
+        "sha256":"66e3b01faf2d59f0ffbe09b4bdcda351227edaeb55fdab8288119129b81b9a13",
+        "fixture_and_assertions":"The test creates one supplier, reuses the same supplier ID and same editIntent object for two update calls, then independently queries SQL to assert one supplier row with the requested fields.",
+        "coverage_limit":"It does not count durable sync events/client mutation IDs or drive the indexed SuppliersPage form. One row proves storage cardinality only; it does not prove replay side effects are deduplicated.",
+        "execution":"NOT_RUN"
+      },
+      "rationale":"The stable replay produces one supplier row but source creates a new sync envelope for each call. Treat this as an implementation-defect hypothesis for replay side effects; do not count the row-only witness as accepted.",
+      "minimal_future_fix":"Propagate a stable replay identity into supplier sync mutation recording or suppress an identical committed update before enqueueing another sync change.",
+      "execution":"NOT_RUN"
+    }
+  ]
+}
