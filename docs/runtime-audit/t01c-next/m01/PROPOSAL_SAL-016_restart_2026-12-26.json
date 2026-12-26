@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "proposal_type": "central_review_acceptance",
+  "requirement_id": "SAL-016.restart",
+  "owner": "M01",
+  "lane": "M01-W2",
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "current_status": "PARTIAL",
+  "current_category": "UNRESOLVED",
+  "proposed_status": "ACCEPTED_NOT_RUN",
+  "proposed_category": "SCOPED_DIRECT_WITNESS",
+  "execution": "NOT_RUN",
+  "source_evidence": [
+    {
+      "revision": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "path": "lib/features/sales/sales_page_shortcuts_cart.dart",
+      "lines": "126-143",
+      "rationale": "The indexed action changes the selected unposted cart line quantity in the live SalesPage session. The test drives this actual owner route."
+    },
+    {
+      "revision": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "path": "lib/features/sales/sales_page_credit_notes_returns.dart",
+      "lines": "202-213",
+      "rationale": "The quantity handler updates the in-memory draft cart. The restart obligation is that this unposted cart edit does not become a persisted sale or inventory mutation."
+    }
+  ],
+  "test_witness": {
+    "revision": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+    "path": "test/runtime_audit_w01_sales_behavior_test.dart",
+    "selector": "AUD-T01C-W01-0045 unposted cart add and quantity change do not survive restart",
+    "lines": "1897-1925",
+    "full_file_sha256": "a488ba7c2453bec31ddf6c3bb3d353f4ac73401fdb93ecf89c1fa4491c10c22d",
+    "fixture": "SQLite-backed product fixture seeds Coffee at zero stock, then receives ten units through purchase creation. The actual SalesPage route adds Coffee to the unposted cart and increases quantity from one to two.",
+    "restart_boundary": "Unmounts SalesPage, closes the store/database, reopens the validated existing SQLite file, initializes a fresh AppStore, and remounts SalesPage.",
+    "independent_expected_outcomes": "The reopened route has zero cart items and no quantity field; an independent SQLite-backed inventory query remains 10; the sales table is empty; no widget exception is observed.",
+    "accepted_case_keys_before_proposal": []
+  },
+  "rationale": "This directly exercises the indexed quantity-change action through the owning SalesPage, crosses a real store/database reopen, and checks the nonpersistent draft state plus the relevant durable sale/inventory effects. The exact restart obligation is met by the fresh instance observing no draft, no sale, and unchanged stock. The artifact proposes static acceptance only; it does not report a test execution or claim central acceptance."
+}
