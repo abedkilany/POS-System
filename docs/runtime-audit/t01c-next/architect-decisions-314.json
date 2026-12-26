@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-005.sync",
+      "manager": "M01",
+      "manager_head": "04b021461e887223283b439b66655458f63eab8c",
+      "witness_revision": "04b021461e887223283b439b66655458f63eab8c",
+      "test_path": "test/runtime_audit_t01c_m01_w3_purchase_receipt_sync_test.dart",
+      "line": 12,
+      "end_line": 68,
+      "selector": "purchase receipt persists its receive sync event with line state",
+      "reason": "After receiving a draft purchase, the witness independently reads one durable unsynced purchase/receive event with positive sequence and exact payload status, product, quantity, and unit cost, plus the matching purchase_receive stock movement. This supports the persisted sync-state axis; remote delivery is not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}
