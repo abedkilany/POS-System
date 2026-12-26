@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-014.cross_module",
+      "manager": "M01",
+      "manager_head": "eafd296feb2fb4061396baa2efb3a48cd82a3c6d",
+      "witness_revision": "e2ab74caccf0f95ad1dbb612976423721d596cfb",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_print_route_test.dart",
+      "line": 54,
+      "end_line": 137,
+      "selector": "purchase detail print action dispatches its invoice PDF",
+      "reason": "The PurchasesPage purchase-detail action reaches the PrintingPlatform consumer for a persisted purchase invoice; the observer receives the purchase-number job name and generated PDF bytes. SQLite reads confirm the purchase and line remain durable. This directly evidences the purchase-to-platform print handoff without claiming semantic PDF calculation correctness; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
