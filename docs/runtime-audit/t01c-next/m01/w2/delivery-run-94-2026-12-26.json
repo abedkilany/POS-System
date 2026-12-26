@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "b010a019263358ca605980a984fbb70d7e3aa2e8",
+  "scope": "Repeating a full createPurchaseReturn intent does not create another return or side effects",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-007.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_return_replay_test.dart",
+        "selector": "AUD-T01C-M01-W2-PUR007-RETRY-IDEMPOTENCY replaying a full purchase return creates no second return",
+        "line": 14
+      },
+      "source_reference": "lib/features/purchases/purchases_page_dialog_actions_02.dart:456-480; lib/data/app_store_purchases_return_create.dart:4-168",
+      "verification_logic": "Create the full source-line return once, then reauthorize and replay the identical line intent. Assert the second attempt rejects against remaining quantity and does not add another return, inventory movement, posted journal, supplier ledger transaction, or durable create_return event.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; full return replay behavior and durable side-effect cardinality remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
