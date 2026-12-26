@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-057.concurrency",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "95b91715485f0122c422a75432112dac7d273536",
+      "witness_revision": "95b91715485f0122c422a75432112dac7d273536",
+      "test_path": "test/runtime_audit_t01c_m03_w2_connection_indicator_refresh_concurrency_test.dart",
+      "line": 14,
+      "selector": "AUX-057 periodic indicator refresh reuses an in-flight Host check",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "PERIODIC_INDICATOR_REUSES_INFLIGHT_DIRECT_HOST_START",
+      "reason": "The unrun witness mounts the actual HostConnectionIndicator, holds its first Direct ICE-config request, advances the 10-second refresh timer, and observes no second ICE-config request while the Direct Host start is in flight. It then releases the response and observes the realtime signaling attempt. This covers the indicator/controller overlap boundary; it does not claim peer reachability or business data synchronization. Execution remains NOT_RUN.",
+      "source_sha256": "e651a62e7591b56d02e3b010c11a458ce03c691c36b3d20ede32c457b7a2e143"
+    }
+  ]
+}

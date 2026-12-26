@@ -565,3 +565,8 @@ Accepted `AUX-005.retry_idempotency` for same-exchange-ID retry targeting one pe
 ## Continuation 65 update
 
 Accepted `AUX-070.physical_reads_writes` after independent SQLite readback of the imported products_v4 row following Direct publication and store reopen. `AUX-070.restart` was re-anchored to the updated witness revision. M03 now has 613 accepted, 98 PARTIAL, 46 MISSING, and 6 BLOCKED (150 open). W1 head: `8a06c4eb87574c985d965a9b51d8bdc108fab8d1`. Execution remains `NOT_RUN`.
+
+
+## Continuation 66 update
+
+Accepted `AUX-057.concurrency` for the actual HostConnectionIndicator periodic refresh reusing an in-flight Direct listener start. The witness does not claim peer reachability or business synchronization. M03 now has 614 accepted, 98 PARTIAL, 45 MISSING, and 6 BLOCKED (149 open). W2 head: `95b91715485f0122c422a75432112dac7d273536`. Execution remains `NOT_RUN`.

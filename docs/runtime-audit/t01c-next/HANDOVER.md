@@ -488,3 +488,8 @@ W1 additionally owns `AUX-070.physical_reads_writes`, transferred from W2 for di
 ## Continuation 65 — backup-import physical readback
 
 Accepted `AUX-070.physical_reads_writes`: an independent SQLite read of products_v4 confirms the imported row after publication and same-store reopen. The related restart decision was re-anchored to the expanded witness. Global ledger: 2,353 accepted, 739 PARTIAL, 293 MISSING, and 43 BLOCKED (1,075 open); M03: 613 accepted, 98 PARTIAL, 46 MISSING, and 6 BLOCKED (150 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 66 — periodic connection indicator overlap
+
+Accepted `AUX-057.concurrency`: while the indicator’s initial ICE-config request is held, its next timer tick does not start a second Direct Host check. The subsequent realtime attempt is observed after release. Global ledger: 2,354 accepted, 739 PARTIAL, 292 MISSING, and 43 BLOCKED (1,074 open); M03: 614 accepted, 98 PARTIAL, 45 MISSING, and 6 BLOCKED (149 open). Execution remains `NOT_RUN`.

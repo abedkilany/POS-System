@@ -484,3 +484,8 @@ W1 also owns `AUX-070.physical_reads_writes`, transferred from W2 for raw SQLite
 ## Active checkpoint 72 — M03 backup-import physical readback
 
 Accepted `AUX-070.physical_reads_writes`: after the actual Settings import, successful Host relay, and same-store reopen, an independent SQLite query of products_v4 confirms the imported code, name, price, and cost. The existing `AUX-070.restart` witness was re-anchored to this same reviewed declaration revision. Global balance: 2,353 accepted, 739 PARTIAL, 293 MISSING, and 43 BLOCKED (1,075 open). M03: 613 accepted, 98 PARTIAL, 46 MISSING, and 6 BLOCKED (150 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 73 — M03 connection indicator concurrency
+
+Accepted `AUX-057.concurrency`: while the actual HostConnectionIndicator’s first Direct ICE-config request is held, the 10-second refresh tick does not issue a second Host start request; after release, the realtime signaling attempt occurs. Scope is the local overlap guard, not peer reachability or business synchronization. Global balance: 2,354 accepted, 739 PARTIAL, 292 MISSING, and 43 BLOCKED (1,074 open). M03: 614 accepted, 98 PARTIAL, 45 MISSING, and 6 BLOCKED (149 open). Execution remains `NOT_RUN`.

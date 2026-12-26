@@ -48,5 +48,5 @@ audit/t01c/next/m03/w1-resume,d54aba65d88dc8f35f290f6dc4849467e0381bc0,M03-resum
 audit/t01c/next/m03/w2-resume,65e3eab3d089032548d002c752a6f4e06a3972ea,M03-resumption,worker lane M03-W2,final lane disposition published; no central merge; all execution NOT_RUN
 audit/t01c/next/m03/w3-resume,de4a325aaf0c98b538c31b0a8f4cfaf1ede3a419,M03-resumption,worker lane M03-W3,final lane disposition published; no central merge; all execution NOT_RUN
 audit/t01c/next/m03/w1-production,8a06c4eb87574c985d965a9b51d8bdc108fab8d1,M03-resumption,worker lane M03-W1,active; reports requested config gpt-6-luna/high; runtime unverified
-audit/t01c/next/m03/w2-production,dca4fc3b83fefade1eca33067e9c753380380006,M03-resumption,worker lane M03-W2,active; reports requested config gpt-6-luna/high; runtime unverified
+audit/t01c/next/m03/w2-production,95b91715485f0122c422a75432112dac7d273536,M03-resumption,worker lane M03-W2,active; reports requested config gpt-6-luna/high; runtime unverified
 audit/t01c/next/m03/w3-production,3e5d5be49cab63ac1b5c0f28eb044bd76ba8167c,M03-resumption,worker lane M03-W3,active; reports requested config gpt-6-luna/high; runtime unverified
