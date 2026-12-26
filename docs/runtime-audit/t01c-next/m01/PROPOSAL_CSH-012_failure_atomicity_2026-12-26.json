@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "proposal_type": "central_review_acceptance",
+  "requirement_id": "CSH-012.failure_atomicity",
+  "owner": "M01",
+  "lane": "M01-W3",
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "current_status": "PARTIAL",
+  "current_category": "UNRESOLVED",
+  "proposed_status": "ACCEPTED_NOT_RUN",
+  "proposed_category": "SCOPED_DIRECT_WITNESS",
+  "execution": "NOT_RUN",
+  "source_evidence": [
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/features/accounts/account_ledger_widgets.dart",
+      "lines": "263-293",
+      "rationale": "The actual CustomersPage account-ledger receipt button invokes _printReceipt, resolves the printable receipt, and calls CashReceiptPdfService.printReceipt. This is the exact owner route used by the witness."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/cash_receipt_pdf_service.dart",
+      "lines": "84-121",
+      "rationale": "The print service builds receipt bytes and dispatches them. This route does not call a receipt, cash-ledger, accounting, or sync mutation API."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/print_service.dart",
+      "lines": "61-118",
+      "rationale": "Dispatch to the printing platform is the failing boundary; the inspected path contains no business-ledger write."
+    }
+  ],
+  "test_witness": {
+    "revision": "638b43977f8590995037eab63a77572c75a4d18d",
+    "path": "test/runtime_audit_t01c_m01_w3_cash_receipt_failure_atomicity_test.dart",
+    "selector": "rejected cash receipt print leaves its persisted voucher and ledger unchanged",
+    "lines": "91-233",
+    "full_file_sha256": "9cdf565260c7898e9ceac473a328947a6ad8ed62a3147bd417e0718c33842341",
+    "fixture": "Isolated phase-5 SQLite store; one customer, one credit sale, one cash drawer, and one posted cash receipt with amount 7.50. The test mounts CustomersPage, opens the customer account ledger, and taps the selected receipt's Print receipt button. A custom PrintingPlatform throws during layoutPdf.",
+    "independent_expected_outcomes": "Before and after the rejected print, independent SQL queries return exactly one ordered cash_ledger_transactions receipt row and one posted receipt_vouchers row, both amount 7.50, with identical IDs, values, and references. The printing observer sees one dispatch and the widget tree has no uncaught exception.",
+    "accepted_case_keys_before_proposal": []
+  },
+  "rationale": "The witness reaches the actual customer-ledger owner route and injects failure at the external printing boundary. It independently compares the durable voucher and cash-ledger state before and after that failure, which covers the relevant no-partial-mutation invariant for this print operation. No execution is claimed. The worker's earlier resume artifact cited the separate CashHistoryPanel route; this proposal corrects the owner-route locator to account_ledger_widgets.dart, which the test actually drives.",
+  "scope_limit": "The durable witness is from the customer account-ledger receipt action. The captured service and failure boundary are the shared cash-receipt print path; this proposal does not claim broader receipt formats or other cash transaction operations."
+}
