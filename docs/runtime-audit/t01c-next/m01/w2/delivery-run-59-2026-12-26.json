@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "4a45f69241ed1959ba63302d5c1eb9d61328288d",
+  "scope": "PurchasesPage purchase invoice action reaches platform PDF consumer",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-014.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_print_route_test.dart",
+        "selector": "purchase detail print action dispatches its invoice PDF",
+        "line": 52
+      },
+      "source_reference": "lib/features/purchases/purchases_page_methods_02.dart; lib/core/services/purchase_invoice_pdf_service.dart; PrintingPlatform.layoutPdf",
+      "verification_logic": "The PurchasesPage detail action is driven for a persisted received purchase. A platform print observer captures the purchase-number job and resulting PDF bytes; independent SQLite reads confirm the purchase line remains present after dispatch.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; purchase UI to platform PDF handoff remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
