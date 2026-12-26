@@ -805,3 +805,10 @@ W1's latest verified ref is `2884b370a8c0a357a738e702dfc2cdb382aacf04`. W2/W3 co
 Decision 239 accepted `PRD-012.retry_idempotency`: repeating product deletion by the stable ID preserves one durable tombstone and creates only one delete event, with stable timestamp and version. Current M02 count is 485 accepted and 159 open (113 PARTIAL, 28 MISSING, 18 BLOCKED). The inventory reflects the ledger; all tests remain `NOT_RUN`.
 
 W3's latest verified head is `18e654616365b0205a94108f721ab8a83f66de91`. W2 is strengthening its weighted-average calculation candidate before review. W1's active session ended after producing its latest batch; a new production batch will be assigned on its approved ref. Requested worker configuration is `gpt-6-luna` / `high` without independent runtime receipts; architect configuration remains unverified. No app code or runtime commands were used.
+
+
+## M02 continuation — 2026-12-26 01:32 UTC
+
+Decision 240 accepted `INV-003.calculation`. Fixture-derived weighted-average cost from two receipts now agrees with the method-selected sale cost and independently persisted sale-item quantity, unit cost, method, and line cost. Current M02 count is 486 accepted and 158 open; evidence remains `NOT_RUN`.
+
+W2's latest verified head is `874126bdde840a089a938be87abf42a802ce61e3`. W1 has resumed production on its approved ref; W3 continues production. Requested worker model/effort remains `gpt-6-luna` / `high` without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.

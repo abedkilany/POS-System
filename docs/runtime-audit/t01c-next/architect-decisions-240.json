@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-003.calculation",
+      "manager": "M02",
+      "manager_head": "874126bdde840a089a938be87abf42a802ce61e3",
+      "witness_revision": "874126bdde840a089a938be87abf42a802ce61e3",
+      "test_path": "test/runtime_audit_stock_settings_test.dart",
+      "line": 141,
+      "end_line": 246,
+      "selector": "AUD-T01C-M02-W2-INV-003-CALC-01 selected weighted average drives sale cost",
+      "reason": "Two durable purchase receipts with quantities 2 and 4 at unit costs 3 and 7 produce the fixture-derived weighted average (2×3 + 4×7)/6. The selected weighted-average method drives the sale item's cost; independent SQLite reads verify stored method, quantity, unit cost, and line cost against the fixture calculation. Accepts this weighted-average sale valuation only. Execution remains NOT_RUN."
+    }
+  ]
+}
