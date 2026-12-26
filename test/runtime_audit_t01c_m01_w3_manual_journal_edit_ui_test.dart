@@ -87,7 +87,35 @@ void main() {
       ).get();
 
       expect(originalState.read<String>('status'), 'reversed');
-      expect(originalState.read<String>('reversed_by_entry_id'), replacementId);
+
+      // AUD-T01C-M01-W3-ACC007-REVERSAL
+      final reversal = await database.customSelect(
+        '''
+        SELECT id, reference_type, status
+        FROM journal_entries
+        WHERE reversed_entry_id = ? AND status = 'posted' AND deleted_at = ''
+        ''',
+        variables: <Variable<Object>>[Variable<String>(originalId)],
+      ).getSingle();
+      final reversalId = reversal.read<String>('id');
+      final reversalLines = await database.customSelect(
+        '''
+        SELECT account_id, debit, credit
+        FROM journal_lines WHERE entry_id = ? ORDER BY line_no
+        ''',
+        variables: <Variable<Object>>[Variable<String>(reversalId)],
+      ).get();
+      expect(reversal.read<String>('reference_type'), 'manual_journal_reversal');
+      expect(reversal.read<String>('status'), 'posted');
+      expect(reversalId, originalState.read<String>('reversed_by_entry_id'));
+      expect(reversalLines, hasLength(2));
+      expect(reversalLines[0].read<String>('account_id'), 'acc_rent_expense');
+      expect(reversalLines[0].read<double>('debit'), 0);
+      expect(reversalLines[0].read<double>('credit'), 31);
+      expect(reversalLines[1].read<String>('account_id'), 'acc_cash');
+      expect(reversalLines[1].read<double>('debit'), 31);
+      expect(reversalLines[1].read<double>('credit'), 0);
+
       expect(replacementId, isNot(originalId));
       expect(replacement.read<String>('status'), 'posted');
       expect(replacement.read<String>('reference_type'), 'manual_journal');
