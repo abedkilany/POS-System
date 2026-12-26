@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "3c9522e39410b5ab68bafb99f942c494f92d6326",
+  "scope": "Customer receipt journal consumes the configured receivables account role",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "ACC-005.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_account_role_consumer_cross_module_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC005-CROSS-MODULE receipt posting consumes configured receivables role",
+        "line": 15
+      },
+      "source_reference": "lib/core/services/accounting_service_accounts_settings.dart:475-515; lib/core/services/accounting_service_voucher_posting.dart:115-135",
+      "verification_logic": "Configure accounts_receivable to a newly created postable asset account, create a credit sale, then post a 23.45 cash receipt. Independently read the posted receipt journal and assert a 23.45 debit to the cash role account, 23.45 credit to the configured receivable account, and balanced totals.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; configured-role propagation into voucher journal remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
