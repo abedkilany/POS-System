@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "198a0362698cfc4c59fc3769bdd4e2c8f29e6032",
+  "scope": "Draft purchase cancellation is rejected before any financial, stock, or sync effects",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-010.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_draft_cancel_boundary_test.dart",
+        "selector": "AUD-T01C-M01-W2-PUR010-INVALID-BOUNDARY draft purchase cancellation is rejected without writes",
+        "line": 12
+      },
+      "source_reference": "lib/data/app_store_purchases_reversal.dart:370-397",
+      "verification_logic": "A received=false draft with two units at $7 rejects cancelPurchase with StateError; assert draft status, total $14, zero supplier transaction/journal/cancel sync rows, and zero stock remain unchanged.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; draft-state rejection remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
