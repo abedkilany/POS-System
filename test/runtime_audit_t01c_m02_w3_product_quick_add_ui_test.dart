@@ -72,6 +72,17 @@ void main() {
       await tester.enterText(nameField, editedProductName);
 
       // AUD-T01C-M02-W3-PRD-002-X-01
+      final pricingTitle = find.text(tr.text('pricing')).last;
+      await tester.ensureVisible(pricingTitle);
+      await tester.tap(pricingTitle);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final retailPriceField = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextFormField &&
+            widget.decoration.labelText == tr.text('retail_price'),
+      );
+      await tester.ensureVisible(retailPriceField);
+      await tester.enterText(retailPriceField, '12');
       final supplierPricesTitle = find.text(tr.text('supplier_prices')).last;
       await tester.ensureVisible(supplierPricesTitle);
       await tester.tap(supplierPricesTitle);
@@ -115,6 +126,16 @@ void main() {
       expect(productRow.read<String>('id'), productId);
       expect(productRow.read<String>('name'), editedProductName);
       expect(productRow.read<String>('barcode'), 'M02-W3-QUICK-ADD-BARCODE');
+      final retailPriceRows = await db.customSelect(
+        'SELECT price_list_id, base_amount FROM product_prices '
+        'WHERE product_id = ? AND price_list_id = ?',
+        variables: const <Variable<Object>>[
+          Variable<String>(productId),
+          Variable<String>('retail'),
+        ],
+      ).get();
+      expect(retailPriceRows, hasLength(1));
+      expect(retailPriceRows.single.read<double>('base_amount'), 12);
 
       final supplierPriceRows = await db.customSelect(
         'SELECT product_id, supplier_id, cost, currency, supplier_sku '
