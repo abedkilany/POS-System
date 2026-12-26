@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "7d0f8c9a471effc0481e0395c5b36749ff172037",
+  "source_ledger_head": "09b7af9e22f072d0ce7d66f702a1edb2badfee12",
+  "scope": "SAL-015.permissions quick-product add denial for sales.view-only actor",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-015.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_add_product_permission_test.dart",
+        "selector": "SAL-015.permissions view-only actor cannot add a quick product",
+        "line": 26
+      },
+      "verification_logic": "Seeds a product, applies a sales.view-only actor without sales.create, opens SalesPage, and taps the product. The cart remains at zero items, the owner route displays the denied-to-sell message, and no sale is present.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static restricted-actor owner-route candidate only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
