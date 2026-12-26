@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "229511c3a0544c21a7d2bee95db07a6d9a7439af",
+  "scope": "ACC-012 cheque settlement reversal and sync gaps",
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "ACC-012.reversal",
+      "owner": "M01-W3",
+      "old_status": "MISSING",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "MISSING",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/accounting/accounting_page_advanced_operations.dart",
+          "lines": "188-209",
+          "rationale": "The Accounting action exposes settle/clear and bounce operations for a cheque; no reverse-clearing action is present in this bounded handler."
+        },
+        {
+          "path": "lib/core/services/accounting_service_cash_transfers.dart",
+          "lines": "497-551",
+          "rationale": "settleCheque and bounceCheque select only pending cheques and change the durable status to cleared or bounced. The inspected cheque service contains no operation that compensates a completed clear or bounce while preserving the original history."
+        },
+        {
+          "path": "docs/runtime-audit/DECISIONS.md",
+          "lines": "70-73",
+          "rationale": "The owner-approved OD-007 reversal/recovery policy requires safe compensation or reversal for durable business state effects and says missing implementations remain gaps, never N/A."
+        }
+      ],
+      "existing_test_context": {
+        "test_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+        "path": "test/runtime_audit_w04_cash_cheque_behavior_test.dart",
+        "selector": "settled or bounced cheques cannot transition twice",
+        "lines": "1068-1100",
+        "sha256": "fa5262af5fc1090f7454e9d09b8c8fb12b2a0bcd0eb3260d8ee5d209999899fe",
+        "scope_limit": "The unrun test covers repeat settle/bounce and rejects a bounce after clear or clear after bounce. It does not implement or assert a compensating reversal action, and its direct service calls do not exercise the Accounting owner route."
+      },
+      "rationale": "The obligation ledger marks reversal REQUIRED under OD-007. The service only transitions pending to a terminal cleared/bounced state, with no recovery route. This remains MISSING/open; this proposal does not claim that existing repeat-transition coverage is reversal coverage.",
+      "expected_invariant": "A permitted reversal of a cleared cheque preserves the original clear history, records an auditable compensating operation, and restores only the explicitly approved state/effects; unauthorized or invalid reversal leaves all state unchanged.",
+      "minimal_proposed_fix": "Add a separately authorized audited recovery operation with an expected-version/state guard and a link to the original cheque transition; preserve the original event instead of silently rewriting it.",
+      "future_focused_test": "After implementation authorization, drive the Accounting owner route, reverse one cleared cheque, and independently query cheque status, original/compensating audit rows, and any financial rows; assert denied and repeated requests leave these unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-012.sync",
+      "owner": "M01-W3",
+      "old_status": "MISSING",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "MISSING",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/core/services/accounting_service_cash_transfers.dart",
+          "lines": "497-523",
+          "rationale": "settleCheque updates the cheques table and audit log but has no explicit sync enqueue or sync delivery call."
+        },
+        {
+          "path": "lib/core/snapshot/unified_snapshot.dart",
+          "lines": "140-161",
+          "rationale": "The cash/accounting unified snapshot section omits the cheques collection."
+        },
+        {
+          "path": "docs/runtime-audit/DECISIONS.md",
+          "lines": "71-73",
+          "rationale": "OD-021 requires cheques and related accounting data to synchronize among authorized devices in the same company."
+        },
+        {
+          "path": "docs/runtime-audit/ACC_SOURCE_REVIEW.md",
+          "lines": "40, 46-48",
+          "rationale": "The existing source review records that cheque tables are absent from the inspected snapshot/table map and that no alternate registered sync mapping was found."
+        }
+      ],
+      "rationale": "The source gap applies to both cheque creation and the clear-status update. Earlier W3 evidence records the shared missing cheque sync family; this row remains a distinct status-change requirement and no successful receiving-device state is evidenced.",
+      "expected_invariant": "A settled cheque status and its attribution reach an authorized same-company receiver with exact state and company isolation; the sender records a delivery/ACK or an explicit recoverable error.",
+      "minimal_proposed_fix": "Under separately authorized production scope, register cheque state and status transitions in the accounting sync/export/import contract with company isolation, conflict ordering, and explicit delivery/ACK behavior.",
+      "future_focused_test": "On isolated source and receiver stores, create a cheque, synchronize it, settle it, synchronize again, and independently assert exact receiver status/audit attribution plus no cross-company disclosure.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
