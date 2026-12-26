@@ -285,3 +285,12 @@ Owner authorized static acceptance: `SET-022.invalid_boundary`, `SET-015.invalid
 ## Central acceptance batch 05 — 2026-12-27
 
 Owner authorized review of the eleven held architect proposals. Eight accepted as scoped static witnesses (NOT_RUN) after independent source/selector and full-file SHA-256 review: `SAL-004.physical_reads_writes`, `CSH-012.failure_atomicity`, `DLV-004.concurrency`, `INV-009.failure_atomicity`, `INV-030.restart`, `AUX-031.normal`, `AUX-031.invalid_boundary`, `AUX-033.invalid_boundary`. Two witnesses received test-only event-loop/fixture cleanup corrections at 6aa85ec5f571c6071fb00f1bdab0b0b4ec9e00ed. See [CENTRAL_ACCEPTANCE_BATCH_05_2026-12-27.json](CENTRAL_ACCEPTANCE_BATCH_05_2026-12-27.json). Current ledger: 3,428 mandatory keys, 3,022 ACCEPTED_NOT_RUN (88.16%), 242 PARTIAL, 121 MISSING, 43 BLOCKED, 406 open. M01=100, M02=126, M03=180. Three Direct obligations remain held, not accepted: AUX-069.retry_idempotency, AUX-078.normal, AUX-078.physical_reads_writes. No manager/worker resumption, no production branch merge, no tests/analyzer/build/Actions. Phase OPEN.
+
+## 2026-12-27 — Central acceptance batch 06
+
+- Previous central head: a03fe55a42a6f00d08a932185da772f77284e3f8; source/witness revision: 653933ee4eca898751d62f4f1a7e0b970c77872e.
+- Accepted statically: AUX-069.retry_idempotency, AUX-078.normal, AUX-078.physical_reads_writes. All 11 previously targeted obligations now ACCEPTED_NOT_RUN; zero held in that batch.
+- The Direct entitlement endpoint is supported and uses a separate HTTP client; corrected earlier retired-transport assumption. Scoped fix ensures a thrown session refresh does not suppress fallback. Two controlled HTTP widget regression witnesses; no live server certification.
+- Canonical scope: 3025/3428 accepted (88.24%); 403 open (240 PARTIAL, 120 MISSING, 43 BLOCKED). M01 100, M02 126, M03 177. Historical planning remains separately tracked. T01c OPEN; all execution NOT_RUN.
+- Next: three separately scoped architects from the central checkpoint, one per tracking_manager, isolated branches; produce reviewed witness proposals and blocker evidence without overwriting the central ledger. Do not resume previous managers or workers. No tests, analyzer, build, app, Actions or main merge.
+- Decision artifact: CENTRAL_ACCEPTANCE_BATCH_06_2026-12-27.json.

@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3022,
+    "ACCEPTED_NOT_RUN": 3025,
     "BLOCKED": 43,
-    "PARTIAL": 242,
-    "MISSING": 121
+    "PARTIAL": 240,
+    "MISSING": 120
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 88.1564,
-  "newly_accepted": 1703,
+  "accepted_percent_after": 88.2439,
+  "newly_accepted": 1706,
   "reopened_or_unanchored": 4,
-  "net_change": 1699,
-  "open_mandatory": 406,
+  "net_change": 1702,
+  "open_mandatory": 403,
   "open_historical_planning": 69,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "PENDING_INDEPENDENT_REVIEW": 393,
-    "ACCEPTED_NOT_RUN": 1055,
+    "ACCEPTED_NOT_RUN": 1058,
     "MISSING": 4,
     "REOPENED": 1,
     "PARTIAL": 4,
@@ -40,14 +40,14 @@
   "manager_or_architect_newly_accepted": {
     "M01": 799,
     "M02": 448,
-    "M03": 456
+    "M03": 459
   },
   "remaining_by_responsibility": {
     "M01": 100,
     "M02": 126,
-    "M03": 180
+    "M03": 177
   },
-  "accepted_distinct_witnesses_now": 1898,
+  "accepted_distinct_witnesses_now": 1900,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {
     "W14-PROFILE-REPLAY-CONTRACT": 10,
@@ -95,11 +95,11 @@
     "m03": {
       "source_snapshot": "21992f8889976dc2c9a5988d39f2944eca8e1af2",
       "total": 636,
-      "ACCEPTED_NOT_RUN": 456,
-      "PARTIAL": 125,
-      "MISSING": 45,
+      "ACCEPTED_NOT_RUN": 459,
+      "PARTIAL": 123,
+      "MISSING": 44,
       "BLOCKED": 10,
-      "open": 180,
+      "open": 177,
       "state": "PAUSED_REMOTE_HANDOVER_VERIFIED",
       "actual_model_settings": "UNVERIFIED"
     }
@@ -107,8 +107,8 @@
   "workers_active_at_final_checkpoint": 0,
   "active_workers_now": null,
   "activity_verification": "Manager handovers verified against remote branch heads; local worker processes not independently verified. No manager resumption authorized.",
-  "round_status": "OPEN / PAUSED; 8 of 11 targeted corrections accepted statically; 3 held; all execution NOT_RUN",
-  "final_checkpoint": "Central independent acceptance batch 05: eight corrected architect witnesses accepted; three Direct transport obligations still held",
+  "round_status": "OPEN / PAUSED; all 11 targeted corrections statically accepted; all execution NOT_RUN",
+  "final_checkpoint": "Central acceptance batch 06: two Direct witnesses cover three remaining targeted obligations; scoped fallback correction; three architects can resume remaining 403 gaps.",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -125,14 +125,6 @@
         "BLOCKED": 18,
         "open": 126
       },
-      "CENTRAL_UNASSIGNED": {
-        "total": 1249,
-        "ACCEPTED_NOT_RUN": 1249,
-        "PARTIAL": 0,
-        "MISSING": 0,
-        "BLOCKED": 0,
-        "open": 0
-      },
       "M01": {
         "total": 899,
         "ACCEPTED_NOT_RUN": 799,
@@ -143,11 +135,19 @@
       },
       "M03": {
         "total": 636,
-        "ACCEPTED_NOT_RUN": 456,
-        "PARTIAL": 125,
-        "MISSING": 45,
+        "ACCEPTED_NOT_RUN": 459,
+        "PARTIAL": 123,
+        "MISSING": 44,
         "BLOCKED": 10,
-        "open": 180
+        "open": 177
+      },
+      "CENTRAL_UNASSIGNED": {
+        "total": 1249,
+        "ACCEPTED_NOT_RUN": 1249,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BLOCKED": 0,
+        "open": 0
       }
     },
     "net_additional_accepted_vs_central": 928,
@@ -200,9 +200,9 @@
     ],
     "triage_counts": {
       "FUNCTIONAL_DECISION": 32,
-      "UNRESOLVED": 271,
+      "UNRESOLVED": 270,
       "IMPLEMENTATION_DEFECT": 69,
-      "TEST_ONLY": 23,
+      "TEST_ONLY": 21,
       "ENVIRONMENT": 11
     },
     "triage_is_provisional": true,
@@ -213,6 +213,6 @@
       "M03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
     },
     "distinct_witness_definition": "Unique revision + path + selector; not test execution count.",
-    "follow_on_acceptances": 18
+    "follow_on_acceptances": 21
   }
 }

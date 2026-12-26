@@ -59716,6 +59716,54 @@
       "end_line": 162,
       "execution": "NOT_RUN",
       "witness_source_sha256": "da812abeee0393e606bcf88d36e7db27c1f58dc3e592195c176b6b0a32fc16ae"
+    },
+    {
+      "manager": "M03",
+      "head": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+      "requirement_id": "AUX-069.retry_idempotency",
+      "witness_ref": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+      "test_path": "test/runtime_audit_architect_aux069_direct_retry_test.dart",
+      "selector": "AUD-T01C-ARCH-AUX069 failed Direct bootstrap rolls back and rejects replay without duplicate durable state",
+      "reason": "Static review: actual Setup page and Direct transport use controlled successful claim then ICE failure before snapshot import, exercise bootstrap retry and rollback; replay of same single-use code rejects with 409; fresh code for same stable device repeats rollback. Exact persistent identity/settings/device state and business tables are checked for duplicate side effects. Server responses are simulated, not live-certified. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Scoped static review; controlled coordination responses; no test execution or live server validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 70,
+      "end_line": 255,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "e991440b7fa4c1a2849ea7e336174f26bb26bc68a1021f66ef8a582dbdfc41fb"
+    },
+    {
+      "manager": "M03",
+      "head": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+      "requirement_id": "AUX-078.normal",
+      "witness_ref": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+      "test_path": "test/runtime_audit_architect_aux078_entitlement_entry_test.dart",
+      "selector": "AUD-T01C-ARCH-AUX078 Settings refresh and fallback preserve exact entitlement cache and secure tokens",
+      "reason": "Static review: actual Settings sync-tab entry calls account session refresh, caches successful entitlement, falls back on transport failure or rejected session using the supported independent entitlement endpoint; verifies enabled and denied toggle states without enabling sync. Scoped production fix allows fallback after thrown session refresh. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Scoped static review; controlled coordination responses; no test execution or live server validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 49,
+      "end_line": 214,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "e2c6e93e8ca5441470ccba0714533c8606db4afc5187e042d5ffe60006ed690d"
+    },
+    {
+      "manager": "M03",
+      "head": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+      "requirement_id": "AUX-078.physical_reads_writes",
+      "witness_ref": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+      "test_path": "test/runtime_audit_architect_aux078_entitlement_entry_test.dart",
+      "selector": "AUD-T01C-ARCH-AUX078 Settings refresh and fallback preserve exact entitlement cache and secure tokens",
+      "reason": "Static review: actual Settings entry asserts exact SQLite account-cache row, secure account/refresh/admin token values, absence of tokens in JSON, and unchanged persistent cache on fallback allow/deny; validates controlled entitlement request identity. Scoped production fix enables fallback on thrown refresh. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Scoped static review; controlled coordination responses; no test execution or live server validation.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 49,
+      "end_line": 214,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "e2c6e93e8ca5441470ccba0714533c8606db4afc5187e042d5ffe60006ed690d"
     }
   ],
   "architect_decisions": {
@@ -110370,6 +110418,66 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "da812abeee0393e606bcf88d36e7db27c1f58dc3e592195c176b6b0a32fc16ae"
       }
+    },
+    "AUX-069.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static review: actual Setup page and Direct transport use controlled successful claim then ICE failure before snapshot import, exercise bootstrap retry and rollback; replay of same single-use code rejects with 409; fresh code for same stable device repeats rollback. Exact persistent identity/settings/device state and business tables are checked for duplicate side effects. Server responses are simulated, not live-certified. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+        "requirement_id": "AUX-069.retry_idempotency",
+        "witness_ref": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+        "test_path": "test/runtime_audit_architect_aux069_direct_retry_test.dart",
+        "selector": "AUD-T01C-ARCH-AUX069 failed Direct bootstrap rolls back and rejects replay without duplicate durable state",
+        "reason": "Static review: actual Setup page and Direct transport use controlled successful claim then ICE failure before snapshot import, exercise bootstrap retry and rollback; replay of same single-use code rejects with 409; fresh code for same stable device repeats rollback. Exact persistent identity/settings/device state and business tables are checked for duplicate side effects. Server responses are simulated, not live-certified. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Scoped static review; controlled coordination responses; no test execution or live server validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 70,
+        "end_line": 255,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "e991440b7fa4c1a2849ea7e336174f26bb26bc68a1021f66ef8a582dbdfc41fb"
+      }
+    },
+    "AUX-078.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static review: actual Settings sync-tab entry calls account session refresh, caches successful entitlement, falls back on transport failure or rejected session using the supported independent entitlement endpoint; verifies enabled and denied toggle states without enabling sync. Scoped production fix allows fallback after thrown session refresh. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+        "requirement_id": "AUX-078.normal",
+        "witness_ref": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+        "test_path": "test/runtime_audit_architect_aux078_entitlement_entry_test.dart",
+        "selector": "AUD-T01C-ARCH-AUX078 Settings refresh and fallback preserve exact entitlement cache and secure tokens",
+        "reason": "Static review: actual Settings sync-tab entry calls account session refresh, caches successful entitlement, falls back on transport failure or rejected session using the supported independent entitlement endpoint; verifies enabled and denied toggle states without enabling sync. Scoped production fix allows fallback after thrown session refresh. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Scoped static review; controlled coordination responses; no test execution or live server validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 49,
+        "end_line": 214,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "e2c6e93e8ca5441470ccba0714533c8606db4afc5187e042d5ffe60006ed690d"
+      }
+    },
+    "AUX-078.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Static review: actual Settings entry asserts exact SQLite account-cache row, secure account/refresh/admin token values, absence of tokens in JSON, and unchanged persistent cache on fallback allow/deny; validates controlled entitlement request identity. Scoped production fix enables fallback on thrown refresh. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+        "requirement_id": "AUX-078.physical_reads_writes",
+        "witness_ref": "653933ee4eca898751d62f4f1a7e0b970c77872e",
+        "test_path": "test/runtime_audit_architect_aux078_entitlement_entry_test.dart",
+        "selector": "AUD-T01C-ARCH-AUX078 Settings refresh and fallback preserve exact entitlement cache and secure tokens",
+        "reason": "Static review: actual Settings entry asserts exact SQLite account-cache row, secure account/refresh/admin token values, absence of tokens in JSON, and unchanged persistent cache on fallback allow/deny; validates controlled entitlement request identity. Scoped production fix enables fallback on thrown refresh. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Scoped static review; controlled coordination responses; no test execution or live server validation.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 49,
+        "end_line": 214,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "e2c6e93e8ca5441470ccba0714533c8606db4afc5187e042d5ffe60006ed690d"
+      }
     }
   },
   "reopened": {
@@ -115128,6 +115236,15 @@
           "AUX-031.normal",
           "AUX-031.invalid_boundary",
           "AUX-033.invalid_boundary"
+        ]
+      },
+      {
+        "baseline": "a03fe55a42a6f00d08a932185da772f77284e3f8",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_06_2026-12-27.json",
+        "ids": [
+          "AUX-069.retry_idempotency",
+          "AUX-078.normal",
+          "AUX-078.physical_reads_writes"
         ]
       }
     ]
