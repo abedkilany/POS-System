@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "DLV-003.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "2857f713eb6b5be77ba4f7249b06e102fca103df",
+      "witness_revision": "2857f713eb6b5be77ba4f7249b06e102fca103df",
+      "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_delete_physical_test.dart",
+      "line": 18,
+      "end_line": 104,
+      "selector": "AUD-T01C-M01-W3-DLV003-PHYSICAL-READS-WRITES",
+      "reason": "The owner page confirms deletion of a delivery note. The witness independently reads its persisted row before and after, confirming the sale link is unchanged and deleted_at becomes nonempty while the row remains queryable. Static review supports the durable soft-delete effect; execution remains NOT_RUN."
+    }
+  ]
+}

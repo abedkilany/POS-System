@@ -50798,6 +50798,21 @@
       "line": 20,
       "end_line": 139,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "2857f713eb6b5be77ba4f7249b06e102fca103df",
+      "requirement_id": "DLV-003.physical_reads_writes",
+      "witness_ref": "2857f713eb6b5be77ba4f7249b06e102fca103df",
+      "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_delete_physical_test.dart",
+      "selector": "AUD-T01C-M01-W3-DLV003-PHYSICAL-READS-WRITES",
+      "reason": "The owner page confirms deletion of a delivery note. The witness independently reads its persisted row before and after, confirming the sale link is unchanged and deleted_at becomes nonempty while the row remains queryable. Static review supports the durable soft-delete effect; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 104,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88726,6 +88741,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 20,
         "end_line": 139,
+        "execution": "NOT_RUN"
+      }
+    },
+    "DLV-003.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner page confirms deletion of a delivery note. The witness independently reads its persisted row before and after, confirming the sale link is unchanged and deleted_at becomes nonempty while the row remains queryable. Static review supports the durable soft-delete effect; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "2857f713eb6b5be77ba4f7249b06e102fca103df",
+        "requirement_id": "DLV-003.physical_reads_writes",
+        "witness_ref": "2857f713eb6b5be77ba4f7249b06e102fca103df",
+        "test_path": "test/runtime_audit_t01c_m01_w3_delivery_note_delete_physical_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV003-PHYSICAL-READS-WRITES",
+        "reason": "The owner page confirms deletion of a delivery note. The witness independently reads its persisted row before and after, confirming the sale link is unchanged and deleted_at becomes nonempty while the row remains queryable. Static review supports the durable soft-delete effect; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 104,
         "execution": "NOT_RUN"
       }
     }
