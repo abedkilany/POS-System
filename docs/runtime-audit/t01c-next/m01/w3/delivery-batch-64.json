@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "25ae701",
+  "scope": "ACC-011 cheque sync implementation gap observation",
+  "bundle_summary": {
+    "keys": 0,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "ACC-011.sync",
+      "axis": "sync",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cheque_sync_gap_test.dart",
+        "selector": "AUD-T01C-M01-W3-ACC011-SYNC-GAP",
+        "line": 1
+      },
+      "verification_logic": "Create a real pending issued cheque, assert it is persisted locally, and trigger the accounting sync consumer. Inspect both in-memory and serialized cash_accounting_delta payload collections and observe that neither includes the cheque family. This is a negative gap witness only; it does not claim the owner-authorized sync contract is satisfied.",
+      "proposed_status": "BLOCKED_TECHNICAL",
+      "blocker": "The accounting snapshot collection map omits cheques, so local cheque state cannot be observed in the current accounting delta payload. A supported sync implementation or an owner-approved scope decision is required; application code changes are outside this worker task.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
