@@ -73,3 +73,7 @@ audit/t01c/next/m01/architect-resume,d9d60a2494fa15b2955b8cd52e5b1ff229b1f41d,cu
 audit/t01c/next/m01/w1-run-2026-12-25,64be6263cda7939b7e665f3cbe4fc45425634394,current-next,M01-W1 worker,AUX-074 physical witness published and accepted in batch 30; execution NOT_RUN
 audit/t01c/next/m01/w2-run-2026-12-25,073ac67065a8d6ee8077a1f2e19ac5c278d6ea89,current-next,M01-W2 worker,ACC-020 owner period-close consumer witness published and accepted in batch 30; execution NOT_RUN
 audit/t01c/next/m01/w3-run-2026-12-25,cc472c3c1d02d2ad68f1dbefca620e58ed1f67b6,current-next,M01-W3 worker,CSH-006 cross-module selector published; batch 29 accepted; execution NOT_RUN
+audit/t01c/next/m01/architect-resume,dd33e23ba7ed14f9db719e36615cd646346cdbd6,current-next,M01 architect,pre-batch-31 verified head; batch 30 published; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,64be6263cda7939b7e665f3cbe4fc45425634394,current-next,M01-W1 worker,CSH-006 invalid-boundary next; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,1315a6c8a1055420ea999e0f91e42f5a13949322,current-next,M01-W2 worker,CSH-011 calc candidate pending strict output review; AUX-083 selectors assigned; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,6d43c04c96362df52a579af82ba2fc8405aa1247,current-next,M01-W3 worker,PUR-015 reversal accepted in batch 31; PUR-020 sync next; execution NOT_RUN
