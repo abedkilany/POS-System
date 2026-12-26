@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "1a8374d9daac0cbe4b45f2857034c0c28edb25a7",
+  "scope": "PUR-015 purchase workstation draft-line permission gate",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-015.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_add_line_permission_test.dart",
+        "selector": "AUD-T01C-M01-W3-PUR015-PERMISSIONS",
+        "line": 15
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_purchase_add_line_permission_test.dart#L15",
+      "verification_logic": "Mount the purchase workstation as an actor with purchases.view but no purchases.manage and assert the exact no-access state and absence of the seeded product action. Change to an actor granted purchases.view and purchases.manage, open the product's quantity/cost dialog, add a two-unit line, and assert the line appears in the transient cart while an independent SQLite query confirms zero persisted purchase rows. This proves denied and authorized access for the indexed draft-line action without claiming a saved purchase; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
