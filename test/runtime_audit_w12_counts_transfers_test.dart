@@ -348,6 +348,114 @@ void main() {
     restarted.dispose();
   });
 
+  test(
+    'AUD-T01C-M02-W2-INV-014-FA-01 failed count-line persistence splits cache from durable row',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      const productId = 'w2-inv-014-failure-product';
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(id: productId, code: 'W2-INV-014', stock: 0),
+      );
+      final warehouse = await store.inventory.createWarehouse(
+        name: 'W2 count failure warehouse',
+        code: 'W2-INV-014',
+      );
+      await store.inventory.adjustStock(
+        productId: productId,
+        warehouseId: warehouse.id,
+        quantityDelta: 8,
+        reason: 'seed count line failure witness',
+      );
+      final session = await store.inventory.createInventoryCountSession();
+      await store.inventory.countInventoryLine(
+        sessionId: session.id,
+        productId: productId,
+        countedQty: 5,
+        note: 'durable preimage',
+      );
+      final db = SqliteMigrationManager.database!;
+      final syncEventsBefore = await _countRows(
+        'sync_events',
+        '1 = 1',
+        <Variable<Object>>[],
+      );
+      final pendingChangesBefore = await _countRows(
+        'pending_sync_changes',
+        '1 = 1',
+        <Variable<Object>>[],
+      );
+      await db.customStatement('''
+        CREATE TRIGGER w2_fail_inventory_count_line_insert
+        BEFORE INSERT ON inventory_count_lines
+        WHEN NEW.inventory_count_id = '${session.id}'
+         AND NEW.product_id = '$productId'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected inventory count line persistence failure');
+        END
+      ''');
+      await db.customStatement('''
+        CREATE TRIGGER w2_fail_inventory_count_line_update
+        BEFORE UPDATE ON inventory_count_lines
+        WHEN NEW.inventory_count_id = '${session.id}'
+         AND NEW.product_id = '$productId'
+        BEGIN
+          SELECT RAISE(ABORT, 'injected inventory count line persistence failure');
+        END
+      ''');
+
+      try {
+        await expectLater(
+          store.inventory.resetInventoryCountLine(
+            sessionId: session.id,
+            productId: productId,
+          ),
+          throwsA(anything),
+        );
+
+        final cachedLine = store.inventory.inventoryCountSessions
+            .singleWhere((item) => item.id == session.id)
+            .lines
+            .singleWhere((item) => item.productId == productId);
+        expect(cachedLine.isCounted, isFalse);
+        expect(cachedLine.countedQty, isNull);
+        final durableCount = (await BusinessSqliteStore.readInventoryCounts(db))
+            .singleWhere((item) => item.id == session.id);
+        final durableLine =
+            durableCount.lines.singleWhere((item) => item.productId == productId);
+        expect(durableLine.isCounted, isTrue);
+        expect(durableLine.countedQty, 5);
+        final physicalLine = await db.customSelect(
+          'SELECT counted_qty FROM inventory_count_lines '
+          'WHERE inventory_count_id = ? AND product_id = ?',
+          variables: <Variable<Object>>[
+            Variable<String>(session.id),
+            const Variable<String>(productId),
+          ],
+        ).getSingle();
+        expect(physicalLine.read<double>('counted_qty'), 5);
+        expect(
+          await _countRows('sync_events', '1 = 1', <Variable<Object>>[]),
+          syncEventsBefore,
+        );
+        expect(
+          await _countRows(
+            'pending_sync_changes',
+            '1 = 1',
+            <Variable<Object>>[],
+          ),
+          pendingChangesBefore,
+        );
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS w2_fail_inventory_count_line_insert',
+        );
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS w2_fail_inventory_count_line_update',
+        );
+      }
+    },
+  );
+
   test('AUD-T01C-W12-004 approval posts counted stock and accounting once',
       () async {
     // AUD-T01C-W12-INV015-RESTART
