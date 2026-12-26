@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-003.normal",
+      "manager": "M01",
+      "manager_head": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+      "witness_revision": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+      "line": 17,
+      "end_line": 117,
+      "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+      "reason": "The SalesPage flow adds a catalog item, saves a named held cart, restores it through the held-cart UI and opens that same cart. The restored quantity is visible, and the persisted held-cart settings contain the product ID and held-cart name. This directly witnesses successful held-cart restoration; static review only and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SAL-003.calculation",
+      "manager": "M01",
+      "manager_head": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+      "witness_revision": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+      "line": 17,
+      "end_line": 117,
+      "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+      "reason": "The restored held line uses a fixture catalog unit price of 12.00 and quantity 1; the UI exposes the expected 12.00 line and cart totals after restoration. The persisted held-cart JSON is also tied to the same product ID. This directly covers the restoration calculation for the fixture; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
