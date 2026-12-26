@@ -412,6 +412,7 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final reopenedTr =
           AppLocalizations.of(tester.element(find.byType(QuotationsPage)));
+      expect(find.text(reopenedTr.text('no_quotations')), findsOneWidget);
       await tester.tap(find.byTooltip(reopenedTr.text('new_quotation')).first);
       await tester.pumpAndSettle();
       expect(find.text('M01 W2 quotation remove restart item'), findsNothing);

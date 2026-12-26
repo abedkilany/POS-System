@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "3fa838fe84e0af48290198e40b2f5515c8792a79",
+  "scope": "Removed unsaved quotation draft remains absent in the reopened UI",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "QUO-006.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-QUO006-RESTART removing an unsaved line leaves no draft after SQLite reopen",
+        "line": 325
+      },
+      "source_reference": "lib/features/sales/quotations_page.dart:175-220; lib/core/storage/sqlite/business_sqlite_store_sales_reads.dart:445-480",
+      "verification_logic": "After removing the only line from an unsaved quotation, the test closes SQLite and initializes a fresh AppStore. It checks zero in-memory and SQLite quotation rows, then renders the owning QuotationsPage and asserts its visible no-quotations state before opening a new empty draft.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; post-reopen empty state remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
