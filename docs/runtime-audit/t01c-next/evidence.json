@@ -92018,6 +92018,67 @@
         ],
         "declaration_sha256": "5798833366a5458b06884493100967a9df33c10f9ac57a5050a600e4053e4482"
       }
+    },
+    "SAL-014.restart": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner UI saves a quick-product grid page and held carts, closes the active SalesPage/store, reopens the persisted SQLite store into a fresh AppStore and page, then verifies the grid/tile and held-cart entries reload. The restored tile is usable and the held-cart restore/delete actions persist across another close/reopen. This establishes the indexed configuration restart state through fresh instances; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+        "requirement_id": "SAL-014.restart",
+        "witness_ref": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+        "test_path": "test/runtime_audit_w01_sales_behavior_test.dart",
+        "selector": "AUD-T01C-W01-0031 held cart and quick grid survive SQLite restart",
+        "reason": "The owner UI saves a quick-product grid page and held carts, closes the active SalesPage/store, reopens the persisted SQLite store into a fresh AppStore and page, then verifies the grid/tile and held-cart entries reload. The restored tile is usable and the held-cart restore/delete actions persist across another close/reopen. This establishes the indexed configuration restart state through fresh instances; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1288,
+        "end_line": 1386,
+        "assertions": [
+          {
+            "line": 1331,
+            "expression": "expect(find.text('W01 Durable'), findsOneWidget);"
+          },
+          {
+            "line": 1332,
+            "expression": "expect(find.text('W01 durable held'), findsOneWidget);"
+          },
+          {
+            "line": 1333,
+            "expression": "expect(find.text('W01 delete after restart'), findsOneWidget);"
+          },
+          {
+            "line": 1334,
+            "expression": "expect(find.textContaining('Restore (2)'), findsOneWidget);"
+          },
+          {
+            "line": 1341,
+            "expression": "expect(find.textContaining('W01-COFFEE'), findsOneWidget);"
+          },
+          {
+            "line": 1352,
+            "expression": "expect(find.text('W01 delete after restart'), findsNothing);"
+          },
+          {
+            "line": 1355,
+            "expression": "expect(find.textContaining('W01-COFFEE'), findsOneWidget);"
+          },
+          {
+            "line": 1356,
+            "expression": "expect(find.textContaining('Restore (1)'), findsOneWidget);"
+          },
+          {
+            "line": 1359,
+            "expression": "expect(find.textContaining('items: 0'), findsOneWidget);"
+          },
+          {
+            "line": 1369,
+            "expression": "expect(find.text('W01 delete after restart'), findsNothing);"
+          }
+        ],
+        "declaration_sha256": "a488ba7c2453bec31ddf6c3bb3d353f4ac73401fdb93ecf89c1fa4491c10c22d"
+      }
     }
   },
   "reopened": {

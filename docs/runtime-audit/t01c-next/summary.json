@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 421,
-    "ACCEPTED_NOT_RUN": 2453,
+    "PARTIAL": 420,
+    "ACCEPTED_NOT_RUN": 2454,
     "BLOCKED": 45,
     "MISSING": 509
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 71.5578,
-  "newly_accepted": 1141,
+  "accepted_percent_after": 71.5869,
+  "newly_accepted": 1142,
   "reopened_or_unanchored": 11,
-  "net_change": 1130,
-  "open_mandatory": 975,
+  "net_change": 1131,
+  "open_mandatory": 974,
   "open_historical_planning": 247,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 747,
+    "M01": 748,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 148,
+    "M01": 147,
     "M02": 363,
     "M03": 464
   },
@@ -94,7 +94,7 @@
       "accepted_authored_declarations": 8,
       "independently_new_accepted": 213,
       "newly_opened_again": 1,
-      "remaining": 148,
+      "remaining": 147,
       "lanes": {
         "M01-W1": {
           "assigned": 308,
@@ -114,11 +114,11 @@
         },
         "M01-W3": {
           "assigned": 300,
-          "ACCEPTED_NOT_RUN": 222,
-          "PARTIAL": 49,
+          "ACCEPTED_NOT_RUN": 223,
+          "PARTIAL": 48,
           "MISSING": 27,
           "BLOCKED": 2,
-          "still_open": 78
+          "still_open": 77
         }
       }
     },
@@ -274,7 +274,7 @@
       "branch": "audit/t01c/next/m01/w1-run-2026-12-25",
       "head": "ccbda021af65917a542c79c663d6b4ad1b2b01ef",
       "assigned_keys": 299,
-      "state": "CONTINUATION_ACTIVE; architect review batch 351 recorded; execution NOT_RUN",
+      "state": "CONTINUATION_ACTIVE; architect review batch 352 recorded; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
@@ -324,7 +324,7 @@
       "branch": "audit/t01c/next/m01/w2-run-2026-12-25",
       "head": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
       "assigned_keys": 299,
-      "state": "CONTINUATION_ACTIVE; architect review batch 351 recorded; execution NOT_RUN",
+      "state": "CONTINUATION_ACTIVE; architect review batch 352 recorded; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
         "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
@@ -366,7 +366,7 @@
       "branch": "audit/t01c/next/m01/w3-run-2026-12-25",
       "head": "fca0536e77f4817914546a0349dd567a5e41c80b",
       "assigned_keys": 300,
-      "state": "CONTINUATION_ACTIVE; architect review batch 351 recorded; execution NOT_RUN",
+      "state": "CONTINUATION_ACTIVE; architect review batch 352 recorded; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
         "test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart",
@@ -397,7 +397,7 @@
         "REJECTED": 1
       },
       "closed_in_ledger": 27,
-      "open_lane_keys": 78,
+      "open_lane_keys": 77,
       "authored_declarations": 14,
       "accepted_authored_declarations": 12,
       "execution": "NOT_RUN",
@@ -663,31 +663,31 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 15:00 UTC",
+    "timestamp_utc": "2026-12-26 15:30 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "845bcc2",
+    "architect_head_before_batch": "c7c3243",
     "worker_heads": {
       "M01-W1": "ccbda021af65917a542c79c663d6b4ad1b2b01ef",
       "M01-W2": "a1bbf4b2fb58801bb40e3649fc8f11cee54f2ada",
       "M01-W3": "fca0536e77f4817914546a0349dd567a5e41c80b"
     },
-    "worker_state": "Three workers active on disjoint follow-up keys; batch 351 accepted two distinct evidence claims.",
+    "worker_state": "Three workers active on disjoint M01 follow-up keys; batch 352 accepted a previously indexed restart witness.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 751,
-      "PARTIAL": 81,
+      "ACCEPTED_NOT_RUN": 752,
+      "PARTIAL": 80,
       "MISSING": 52,
       "BLOCKED": 15,
-      "open": 148,
+      "open": 147,
       "lane_open": {
         "M01-W1": 24,
         "M01-W2": 45,
-        "M01-W3": 78,
+        "M01-W3": 77,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "351 (2 accepted mandatory pairs: ACC-016.cross_module, ACC-010.concurrency)",
+    "accepted_decisions": "352 (1 accepted mandatory pair: SAL-014.restart)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
