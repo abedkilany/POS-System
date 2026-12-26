@@ -472,3 +472,8 @@ Accepted `AUX-046.failure_atomicity`: a failed pending-to-interrupted SQLite upd
 ## Active checkpoint 70 — M03 local-only import guard
 
 Accepted `AUX-070.invalid_boundary`: the actual Settings import succeeds with Host local-only mode while Direct settings/account credentials are present, persists the imported product, and sends zero requests to the configured Direct endpoint. This is scoped to the local-mode publication guard. Global balance: 2,351 accepted, 739 PARTIAL, 295 MISSING, and 43 BLOCKED (1,077 open). M03: 611 accepted, 98 PARTIAL, 48 MISSING, and 6 BLOCKED (152 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 71 — M03 assistant retry identity
+
+Accepted `AUX-005.retry_idempotency` using the existing direct SQLite retry witness: concurrent retries with the same failed exchange ID target one persisted row and preserve the original question. Scope is local retry identity; page-level provider transport and a second provider response remain uncovered. Global balance: 2,352 accepted, 739 PARTIAL, 294 MISSING, and 43 BLOCKED (1,076 open). M03: 612 accepted, 98 PARTIAL, 47 MISSING, and 6 BLOCKED (151 open). Execution remains `NOT_RUN`.

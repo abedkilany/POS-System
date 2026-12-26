@@ -475,3 +475,8 @@ Accepted `AUX-046.failure_atomicity`: an injected abort during saved-conversatio
 ## Continuation 62 — local-only backup import guard
 
 Accepted `AUX-070.invalid_boundary`: a local-only Host backup import persists locally and sends no request to its configured Direct endpoint despite available account credentials. Global ledger: 2,351 accepted, 739 PARTIAL, 295 MISSING, and 43 BLOCKED (1,077 open); M03: 611 accepted, 98 PARTIAL, 48 MISSING, and 6 BLOCKED (152 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 63 — assistant retry identity
+
+Accepted `AUX-005.retry_idempotency`: concurrent retries sharing one failed exchange ID target one durable SQLite row and preserve the original user question. This certifies local retry identity, not page-level provider transport. Global ledger: 2,352 accepted, 739 PARTIAL, 294 MISSING, and 43 BLOCKED (1,076 open); M03: 612 accepted, 98 PARTIAL, 47 MISSING, and 6 BLOCKED (151 open). Execution remains `NOT_RUN`.

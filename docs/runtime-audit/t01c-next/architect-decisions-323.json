@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-005.retry_idempotency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "3e5d5be49cab63ac1b5c0f28eb044bd76ba8167c",
+      "witness_revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w21_assistant_history_behavior_test.dart",
+      "line": 310,
+      "selector": "concurrent retries target the same persisted exchange row",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "ASSISTANT_RETRY_REUSES_STABLE_EXCHANGE_ID_AND_ONE_ROW",
+      "reason": "The unrun existing SQLite witness retries the same failed exchange ID concurrently, asserts both results target that same ID, and independently reads one persisted turn with the original user question and pending status. This covers local persisted retry idempotency for the stable exchange identity. It does not cover page-level provider transport or a second provider response. Execution remains NOT_RUN.",
+      "source_sha256": "25b1998e4207463b2179f8124faa1ec138799f9a2bf9e0ae7b6be4b3da72fe10"
+    }
+  ]
+}

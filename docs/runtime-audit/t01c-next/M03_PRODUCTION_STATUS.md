@@ -552,3 +552,8 @@ Accepted `AUX-046.failure_atomicity` for the pending assistant turn preimage aft
 ## Continuation 62 update
 
 Accepted `AUX-070.invalid_boundary` for the actual local-only backup-import guard with Direct credentials configured: imported state persists, Direct remains inactive, and the configured endpoint receives no request. M03 now has 611 accepted, 98 PARTIAL, 48 MISSING, and 6 BLOCKED (152 open). W1 head: `afb500e6e185c666cef788c1ec6371477b406f24`. Execution remains `NOT_RUN`.
+
+
+## Continuation 63 update
+
+Accepted `AUX-005.retry_idempotency` for same-exchange-ID retry targeting one persisted SQLite turn. The witness is scoped to local retry identity and does not cover page-level provider transport. M03 now has 612 accepted, 98 PARTIAL, 47 MISSING, and 6 BLOCKED (151 open). W3 head: `3e5d5be49cab63ac1b5c0f28eb044bd76ba8167c`. Execution remains `NOT_RUN`.

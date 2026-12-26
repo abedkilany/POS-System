@@ -194,3 +194,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 - `AUX-075.cross_module` remains open: the repo has the `/api/sync/devices/repair-host-links` request builder but no matching server receiver/persistence route, and the actual Settings service defaults to a retired HTTP client. A mocked response would prove only request serialization/fabricated response, not remote state.
 - W2 reports no remaining distinct safe MISSING witness in its current route set after the transfers; remaining keys require a receiver/seam, compensation, an external installer, or duplicate existing evidence.
+
+
+- `AUX-005.retry_idempotency` is now accepted for local SQLite retry identity using an existing same-exchange-ID concurrent retry witness. The page-level provider transport remains outside the accepted scope.
