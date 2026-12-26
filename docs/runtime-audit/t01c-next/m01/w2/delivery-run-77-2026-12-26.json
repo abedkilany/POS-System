@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "d2f8f18f877e05adc4310202f2a97db2b2f822d2",
+  "scope": "Cash deposit reversal preserves original movement and posts one linked compensation",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-003.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH003-REVERSAL deposit reversal compensates the drawer and preserves linked history",
+        "line": 14
+      },
+      "source_reference": "lib/core/services/cash_reversal_service.dart:40-145; lib/core/services/cash_ledger_service.dart:193-250",
+      "verification_logic": "Post a $25 cash deposit, reverse its exact reference, and assert one opposite $25 ledger row linked to the original, drawer balance and expected cash return from $125 to $100, operation status/reason, paired journal reversal, and idempotent retry cardinality.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; compensating values and links remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
