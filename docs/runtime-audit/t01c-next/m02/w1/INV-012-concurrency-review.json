@@ -3,14 +3,19 @@
   "owner_lane": "M02-W1",
   "requirement": "INV-012.concurrency",
   "current_status": "PARTIAL",
+  "category": "UNRESOLVED",
+  "reason_code": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
   "execution": "NOT_RUN",
   "source_refs": [
     "lib/data/app_store_inventory.dart:22-63",
     "lib/data/app_store_core_loading.dart:494-505",
-    "test/runtime_audit_t01c_m02_w1_inventory_count_concurrent_create_test.dart:12-49"
+    "lib/core/storage/sqlite/ventio_drift_database_methods_02.dart:405-429",
+    "test/runtime_audit_t01c_m02_w1_inventory_count_single_open_test.dart:30-66",
+    "test/runtime_audit_t01c_m02_w1_inventory_count_concurrent_create_test.dart:12-132"
   ],
   "source_observation": "createInventoryCountSession checks `_activeInventoryCountSession` before awaiting a per-product warehouse-stock read loop. It appends the session to `_inventoryCounts` only after that loop and has no reservation spanning the check and append. The exposed AppStore method therefore allows overlapping calls to pass the initial open-session check before either creates a session.",
-  "candidate_review": "The unexecuted candidate invokes two createInventoryCountSession calls in Future.wait and compares returned IDs, open in-memory session IDs, and durable open inventory_counts IDs. Its assertions directly observe the cardinality outcome at both memory and SQLite layers if the overlap is established by execution.",
-  "review_disposition": "Keep PARTIAL/NOT_RUN pending execution and architect review of the observed interleaving. This exercises the owning AppStore API, not the UI submit route; no claim is made about user-interface serialization or a reserved single-open-session contract being satisfied.",
+  "candidate_review": "The strengthened unexecuted candidate starts two createInventoryCountSession calls in Future.wait. It compares returned IDs, open in-memory session IDs, and durable open inventory_counts IDs; it then reads every durable inventory_count_lines row for both sessions and compares each snapshot_stock with a direct aggregate from warehouse_inventory. It also compares pending_sync_changes and sync_events counts before and after the two calls. The test comment ties the overlap to source order: both calls pass the active-session guard before either awaited SQLite snapshot resumes and publishes a session.",
+  "adjacent_route_evidence": "The existing sequential companion test at test/runtime_audit_t01c_m02_w1_inventory_count_single_open_test.dart:30-66 expects a second create to throw and leave one open session. The UI action at lib/features/inventory/inventory_page_split_05.dart:703 calls the same owner method and has no active-create reservation; concurrent calls reach the owner guard.",
+  "review_disposition": "Keep PARTIAL/NOT_RUN. The strengthened witness now checks durable child snapshots and outbox/event side effects in addition to session cardinality, but the candidate describes two open sessions, which conflicts with the sequential single-open behavior; it is not evidence that concurrency safety passes. The owner route needs an atomic reservation or equivalent serialization before a safe concurrency result can be proposed. No runtime outcome is claimed.",
   "scope": "Independent source/candidate review only; no test or application code changed."
 }
