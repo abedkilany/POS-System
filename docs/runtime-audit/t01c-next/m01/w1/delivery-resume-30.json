@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "62be2066166d941d9bd2f5e31189332e547e94c1",
+  "scope": "AUX-068 independently concurrent snapshot backfill loads",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-068.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_snapshot_concurrent_duplicate_loads_test.dart",
+        "selector": "AUX-068.concurrency independent stores backfill each posted document once",
+        "line": 17
+      },
+      "verification_logic": "Two distinct AppStore instances concurrently load the same posted sale and purchase after their persisted snapshot columns are cleared. The witness independently reads both SQLite rows and checks each remains a single row with the expected document/party/total payload, while each store's loaded models contain matching snapshots.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The authored test was not executed. No application code was changed; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
