@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
+import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/sales/sales_page.dart';
 import 'package:ventio/models/app_user.dart';
 import 'package:ventio/models/user_role.dart';
@@ -99,6 +101,48 @@ void main() {
       ).getSingle();
       expect(heldSnapshot.read<String>('value'), contains(productId));
       expect(heldSnapshot.read<String>('value'), contains('M01 W2 Restore Witness'));
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await support.shutdownPhase5SqliteStoreForTesting();
+      final foundation =
+          await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+      expect(foundation.sqliteFoundationReady, isTrue);
+      await LocalDatabaseService.useSqliteDatabaseForTesting(
+        SqliteMigrationManager.database!,
+      );
+      await LocalDatabaseService.initialize();
+      final reopened = AppStore();
+      addTearDown(() async {
+        await reopened.runtime.prepareForShutdown();
+        reopened.dispose();
+      });
+      await reopened.runtime.initialize();
+      await reopened.runtime.ensureHeavyDataLoaded(failOnError: true);
+      await reopened.security.applySessionUser(
+        activeUser: const AppUser(
+          id: actorId,
+          fullName: 'M01 W2 held cart seller',
+          username: actorId,
+          roleId: 'm01-w2-held-cart-seller-role',
+          passwordHash: '',
+        ),
+        currentRole: 'M01 W2 held cart seller',
+        permissions: const <AppPermission>{AppPermission.salesView, AppPermission.salesCreate},
+        rememberLogin: false,
+      );
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: SalesPage(store: reopened),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final restoreButton = find.text('${tr.text('restore')} (1)');
       expect(restoreButton, findsOneWidget);
       await tester.tap(restoreButton);
