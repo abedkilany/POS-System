@@ -19,7 +19,7 @@
       "current_status": "MISSING",
       "tracking_lane": "M01-W1",
       "witness": {
-        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_concurrency_test.dart",
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_category_overlap_idempotency_test.dart",
         "selector": "EXP-013.concurrency overlapping category editors persist one category",
         "line": 17
       },
