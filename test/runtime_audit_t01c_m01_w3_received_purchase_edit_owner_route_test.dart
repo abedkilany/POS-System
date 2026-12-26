@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -7,6 +9,7 @@ import 'package:ventio/core/snapshot/unified_snapshot.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/purchases/purchases_page.dart';
+import 'package:ventio/models/app_identity.dart';
 import 'package:ventio/models/purchase_item.dart';
 import 'package:ventio/models/supplier.dart';
 
@@ -17,7 +20,8 @@ const _supplierId = 'audit-w3-pur020-owner-supplier';
 
 Future<Map<String, Object?>> _purchaseHeader(String id) async {
   final row = await SqliteMigrationManager.database!.customSelect(
-    'SELECT id, status, version, payment_status, paid_amount, supplier_id '
+    'SELECT id, status, version, payment_status, paid_amount, supplier_id, '
+    'sync_status '
     'FROM purchases WHERE id = ?',
     variables: <Variable<Object>>[Variable<String>(id)],
   ).getSingle();
@@ -28,6 +32,7 @@ Future<Map<String, Object?>> _purchaseHeader(String id) async {
     'payment_status': row.read<String>('payment_status'),
     'paid_amount': row.read<double>('paid_amount'),
     'supplier_id': row.read<String>('supplier_id'),
+    'sync_status': row.read<String>('sync_status'),
   };
 }
 
@@ -112,6 +117,15 @@ void main() {
       ).getSingle();
       expect(originalJournal.read<String>('status'), 'posted');
 
+      // Use a direct host transport so this mutation retains a durable pending
+      // outbox row instead of the local-only test default completing it.
+      await store.runtime.updateIdentity(
+        store.runtime.identity.copyWith(
+          syncMode: SyncMode.directConnected,
+          activeSyncTransport: 'direct',
+        ),
+      );
+
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       final tr = AppLocalizations.of(tester.element(find.byType(PurchasesPage)));
@@ -139,6 +153,7 @@ void main() {
       final updatedLine = await _purchaseLine(purchase.id);
       expect(updatedHeader['status'], 'Received');
       expect(updatedHeader['version'], greaterThan(originalHeader['version'] as int));
+      expect(updatedHeader['sync_status'], 'pending');
       expect(updatedHeader['payment_status'], originalHeader['payment_status']);
       expect(updatedHeader['paid_amount'], originalHeader['paid_amount']);
       expect(updatedHeader['supplier_id'], _supplierId);
@@ -186,6 +201,58 @@ void main() {
         ],
       ).get();
       expect(replacement, hasLength(1));
+
+      final purchaseEvents = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id, operation, store_id, branch_id, payload_json, is_synced "
+        "FROM sync_events WHERE entity_type = 'purchase' AND entity_id = ? "
+        "AND operation = 'edit_repost'",
+        variables: <Variable<Object>>[Variable<String>(purchase.id)],
+      ).get();
+      expect(purchaseEvents, hasLength(1));
+      final editEvent = purchaseEvents.single;
+      expect(editEvent.read<int>('is_synced'), 0);
+      expect(editEvent.read<String>('store_id'), store.runtime.identity.storeId);
+      expect(editEvent.read<String>('branch_id'), store.runtime.identity.branchId);
+      final eventPayload = jsonDecode(editEvent.read<String>('payload_json'))
+          as Map<String, dynamic>;
+      expect(eventPayload['id'], purchase.id);
+      expect(eventPayload['syncStatus'], 'pending');
+      expect(eventPayload['storeId'], store.runtime.identity.storeId);
+      expect(eventPayload['branchId'], store.runtime.identity.branchId);
+      final eventItems = (eventPayload['items'] as List<dynamic>)
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .toList(growable: false);
+      expect(eventItems.single['productId'], _productId);
+      expect(eventItems.single['quantity'], 3);
+
+      final pendingChange = await SqliteMigrationManager.database!.customSelect(
+        'SELECT entity_type, entity_id, operation, store_id, branch_id '
+        'FROM pending_sync_changes WHERE event_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(editEvent.read<String>('id')),
+        ],
+      ).get();
+      expect(pendingChange, hasLength(1));
+      expect(pendingChange.single.read<String>('entity_type'), 'purchase');
+      expect(pendingChange.single.read<String>('entity_id'), purchase.id);
+      expect(pendingChange.single.read<String>('operation'), 'edit_repost');
+      expect(
+        pendingChange.single.read<String>('store_id'),
+        store.runtime.identity.storeId,
+      );
+      expect(
+        pendingChange.single.read<String>('branch_id'),
+        store.runtime.identity.branchId,
+      );
+
+      final queuedChange = await SqliteMigrationManager.database!.customSelect(
+        'SELECT target, status FROM sync_queue WHERE change_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(editEvent.read<String>('id')),
+        ],
+      ).getSingle();
+      expect(queuedChange.read<String>('target'), 'host');
+      expect(queuedChange.read<String>('status'), 'pending');
 
       final snapshotChunks = await store.sync.exportSnapshotChunks(
         kind: 'full_store',
