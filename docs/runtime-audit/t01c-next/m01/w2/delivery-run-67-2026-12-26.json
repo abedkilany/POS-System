@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "50350343b542f6b45b64e13016cf5191f93f6dca",
+  "scope": "CashPage settles a posted credit expense for the exact outstanding fixture amount",
+  "bundle_summary": {"keys": 2, "review_candidates": 2, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-008.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008-NORMAL cash owner action settles approved credit expense",
+        "line": 19
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:292-503; CashOperationService.withdrawal",
+      "verification_logic": "The owner route opens a cash shift, creates and posts a credit expense, then uses CashPage's Expenses disbursement flow. Independent SQLite reads verify a posted cash operation, linked outgoing ledger row and decreased drawer balance.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; expense settlement owner route remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-008.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008-NORMAL cash owner action settles approved credit expense",
+        "line": 19
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_02.dart:356-451; cash_operations and cash_ledger_transactions",
+      "verification_logic": "The posted credit expense has a fixture-derived payable of 45.00; the dialog defaults to 45.00 and the accepted payment amount is asserted as 45.00 in both the cash operation and linked outgoing ledger row. The drawer falls from 100.00 to 55.00.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; settlement amount calculation remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
