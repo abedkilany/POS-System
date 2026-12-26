@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "bc58610ca93d02feaf5e7526a251492d0af38fb7",
+  "scope": "EXP-018 expense type deletion preference failure and memory divergence",
+  "bundle_summary": {
+    "keys": 0,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "EXP-018.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_type_archive_atomicity_gap_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP018-FAILURE-ATOMICITY-GAP",
+        "line": 1
+      },
+      "verification_logic": "Seed a persisted expense/type catalog, inject failure at the type settings write, and invoke the type deletion action. Verify durable type JSON remains unchanged and still contains Gas while reopening the type manager shows Gas absent from the mutated in-memory list. The categories key also remains unchanged. This exposes application-visible/durable divergence after failure and does not claim atomicity.",
+      "proposed_status": "BLOCKED_TECHNICAL",
+      "blocker": "The type manager mutates its in-memory collection before `_saveCatalog`, then persists settings in separate writes. On the injected type write failure the in-memory type is removed while durable type JSON remains unchanged. No rollback is implemented; app code changes are outside this workstream.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
