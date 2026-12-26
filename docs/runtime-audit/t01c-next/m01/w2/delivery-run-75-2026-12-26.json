@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "a95e322ec36b60d9889ea0c70c2b29a73e192b5b",
+  "scope": "Posted sale edit journal-stage failure rolls back all observed business and sync state",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-005.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_edit_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL005-FAILURE-ATOMICITY journal abort rolls posted sale edit back",
+        "line": 14
+      },
+      "source_reference": "lib/data/app_store_sales_returns_edit_sale.dart:280-325, 600-745",
+      "verification_logic": "Inject an abort on the versioned sale edit repost journal insert, assert the edit throws, and compare the durable sale row, product stocks, linked journal history, and persisted edit_repost sync-event count against pre-edit values.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; injected rollback behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
