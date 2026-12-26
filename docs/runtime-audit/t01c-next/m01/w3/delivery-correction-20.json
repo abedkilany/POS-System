@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "scope": "Add independent persisted unit conversion oracle to SAL-015 calculation",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "SAL-015.calculation",
+      "source_batch": "delivery-batch-96.json",
+      "action": "ADD_PERSISTED_CONVERSION_ARITHMETIC",
+      "reason": "The witness now independently reads product_sale_units conversion_to_base/price and product stock, computes quantity × conversion, and checks the route's visible warning when six base units exceed stock five."
+    }
+  ],
+  "remaining_candidate_keys": ["SAL-015.calculation"]
+}

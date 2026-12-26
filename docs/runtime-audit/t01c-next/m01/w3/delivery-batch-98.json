@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "9cd6d26aa48f29bef260e5ccd8568a14cc1c1410",
+  "scope": "SAL-015 persisted sale-unit conversion arithmetic and stock correction warning",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-015.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_unit_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL015-CALCULATION",
+        "line": 13
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_sale_unit_calculation_test.dart#L13",
+      "verification_logic": "Independently query persisted product stock and product_sale_units rows. Assert stock 5, Box conversion_to_base 6, and configured Box price 50; derive that one Box represents six base units and exceeds stock without calling the form conversion helper. Then enter the Box barcode and assert the visible cart line retains quantity one and the configured 50.00 price and displays the route's correction warning. This does not claim that the route auto-rewrites quantity or price; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN. The asserted arithmetic and warning do not establish automatic quantity correction.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
