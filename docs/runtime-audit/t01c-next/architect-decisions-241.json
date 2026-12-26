@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-016.normal",
+      "manager": "M01",
+      "manager_head": "bc655c07fc438c1370044fc30cfbaddcda7c7cfe",
+      "witness_revision": "bc655c07fc438c1370044fc30cfbaddcda7c7cfe",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_cart_quantity_ui_test.dart",
+      "line": 14,
+      "end_line": 87,
+      "selector": "AUD-T01C-M01-W2-SAL016-NORMAL sale cart quantity action updates the visible line total",
+      "reason": "The SalesPage owner route adds the fixture product twice through the visible product-search sheet, then invokes the indexed increase-quantity action. It asserts the cart line reaches quantity 3, both visible line and sale totals are 33.00 for the 11.00 USD fixture, and no sale or stock movement is posted by the draft edit. This supplies direct normal-path evidence for the historical partial; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
