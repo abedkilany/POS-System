@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-007.normal",
+      "manager": "M01",
+      "manager_head": "1d4dd3a57e418f45cb1c8e99358850294867a219",
+      "witness_revision": "1d4dd3a57e418f45cb1c8e99358850294867a219",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+      "line": 18,
+      "end_line": 119,
+      "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+      "reason": "The ExpensesPage action opens the posted expense cancellation dialog, accepts a reason and confirms. Independent SQLite reads show the same expense ID now has Cancelled status and the exact reason, with a linked posted reversal journal. This directly witnesses the successful owner route; static review only and execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-007.calculation",
+      "manager": "M01",
+      "manager_head": "1d4dd3a57e418f45cb1c8e99358850294867a219",
+      "witness_revision": "1d4dd3a57e418f45cb1c8e99358850294867a219",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+      "line": 18,
+      "end_line": 119,
+      "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+      "reason": "For a posted 27.00 expense, the independent journal query matches reversal lines to the original account IDs and checks that reversal debits equal original credits and reversal credits equal original debits. The original debit-plus-credit total equals the fixture amount. This directly verifies the cancellation reversal arithmetic; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
