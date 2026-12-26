@@ -51488,6 +51488,21 @@
       "line": 20,
       "end_line": 115,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "931a1dc3b18afd981d49a9090029a0728b11f323",
+      "requirement_id": "EXP-010.invalid_boundary",
+      "witness_ref": "931a1dc3b18afd981d49a9090029a0728b11f323",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+      "selector": "AUD-T01C-M01-W3-EXP010-INVALID-BOUNDARY-EMPTY-RANGE",
+      "reason": "The witness seeds a durable expense outside the current statement range, drives the owner print flow with no matching rows, observes one platform dispatch and no UI exception, and independently confirms the excluded source row and amount are unchanged. It proves safe handling and source preservation for the indexed empty-range boundary without claiming PDF semantics; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 319,
+      "end_line": 387,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -90290,6 +90305,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 20,
         "end_line": 115,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-010.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness seeds a durable expense outside the current statement range, drives the owner print flow with no matching rows, observes one platform dispatch and no UI exception, and independently confirms the excluded source row and amount are unchanged. It proves safe handling and source preservation for the indexed empty-range boundary without claiming PDF semantics; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "931a1dc3b18afd981d49a9090029a0728b11f323",
+        "requirement_id": "EXP-010.invalid_boundary",
+        "witness_ref": "931a1dc3b18afd981d49a9090029a0728b11f323",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP010-INVALID-BOUNDARY-EMPTY-RANGE",
+        "reason": "The witness seeds a durable expense outside the current statement range, drives the owner print flow with no matching rows, observes one platform dispatch and no UI exception, and independently confirms the excluded source row and amount are unchanged. It proves safe handling and source preservation for the indexed empty-range boundary without claiming PDF semantics; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 319,
+        "end_line": 387,
         "execution": "NOT_RUN"
       }
     }

@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-010.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "931a1dc3b18afd981d49a9090029a0728b11f323",
+      "witness_revision": "931a1dc3b18afd981d49a9090029a0728b11f323",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+      "line": 319,
+      "end_line": 387,
+      "selector": "AUD-T01C-M01-W3-EXP010-INVALID-BOUNDARY-EMPTY-RANGE",
+      "reason": "The witness seeds a durable expense outside the current statement range, drives the owner print flow with no matching rows, observes one platform dispatch and no UI exception, and independently confirms the excluded source row and amount are unchanged. It proves safe handling and source preservation for the indexed empty-range boundary without claiming PDF semantics; execution remains NOT_RUN."
+    }
+  ]
+}
