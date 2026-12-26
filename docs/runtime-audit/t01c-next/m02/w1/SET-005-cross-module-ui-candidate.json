@@ -1,0 +1,16 @@
+{
+  "worker": "M02-W1",
+  "requirement": "SET-005.cross_module",
+  "candidate_status": "ACCEPTANCE_READY_PENDING_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-SET-005-X-01 branding editor footer is frozen into posted sale snapshot",
+  "test_path": "test/runtime_audit_t01c_m02_w1_branding_sale_snapshot_test.dart",
+  "source_refs": [
+    "lib/features/settings/settings_page_organization_actions.dart:287-450",
+    "lib/data/app_store_sales_returns_create_sale.dart:210-310",
+    "lib/models/posted_document_snapshot.dart:1-58",
+    "lib/core/storage/sqlite/business_sqlite_store_sales_reads.dart:1-123"
+  ],
+  "candidate_behavior": "A settings.manage actor edits the invoice footer through General > Organization branding. The test directly reads the stored profile value, posts a sale as a sales.create actor, and checks that the sale carries the configured footer in its frozen store profile both in the returned model and after an independent SQLite sales read.",
+  "scope_limit": "Covers one footer update and one local posted sale snapshot. It does not claim logo image selection, PDF rendering, later profile edits, or remote delivery. The test is authored but unexecuted; architect review determines central disposition."
+}
