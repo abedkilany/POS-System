@@ -1,0 +1,14 @@
+{
+  "worker_lane": "M02-W2",
+  "requirement": "MFG-012.normal",
+  "status_effect": "none; remains PARTIAL / NOT_RUN pending architect review",
+  "source_refs": [
+    "lib/features/inventory/manufacturing_page_methods_01.dart:352-430",
+    "lib/core/services/manufacturing_pdf_service.dart:295-320",
+    "lib/core/services/print_service.dart:70-115"
+  ],
+  "source_observation": "The selected-order print route reaches the static Printing plugin through PrintService. The app has no injectable transport or observable platform completion receipt at this boundary. Calling the PDF byte builder directly does not drive the indexed route.",
+  "blocker": "A successful platform output witness cannot be observed through the current API without adding an adapter or changing application code, outside this worker task.",
+  "execution": "NOT_RUN",
+  "scope": "Source inspection only; no test, analyzer, build, application, or Actions execution."
+}
