@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-014.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "b75cc790a41b01de9c381d085be1e39a7353b25e",
+      "witness_revision": "b75cc790a41b01de9c381d085be1e39a7353b25e",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quick_grid_corrupt_boundary_test.dart",
+      "line": 31,
+      "end_line": 73,
+      "selector": "SAL-014.invalid_boundary cancel restores quick-grid page snapshot",
+      "reason": "Through the SalesPage owner route, the witness starts quick-grid editing, adds a page, then cancels. The extra page disappears and the saved page list remains the original single Favorites page with 12 slots. This directly exercises the documented cancel transition and its no-save invariant; malformed-storage behavior is supporting evidence only. Static review; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SAL-007.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "90c268dbe19857324b212945410f34f82e462d03",
+      "witness_revision": "90c268dbe19857324b212945410f34f82e462d03",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_boundary_owner_route_test.dart",
+      "line": 20,
+      "end_line": 139,
+      "selector": "AUD-T01C-M01-W2-SAL007-INVALID-BOUNDARY owner rejects return quantity above remaining sold quantity",
+      "reason": "The SalesPage return dialog submits quantity 3 against 2 sold and visibly reports the defined selection error. Static review of the handler confirms it returns before the owner route invokes returnSale; the witness checks no persisted credit note or return journal and unchanged stock. This supports the invalid-quantity boundary; execution remains NOT_RUN."
+    }
+  ]
+}
