@@ -49403,6 +49403,21 @@
       "line": 387,
       "end_line": 584,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "880b663b8510fb31f3a869d67ead44fb44786133",
+      "requirement_id": "INV-003.normal",
+      "witness_ref": "880b663b8510fb31f3a869d67ead44fb44786133",
+      "test_path": "test/runtime_audit_t01c_m02_w3_costing_method_normal_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-003-N-01 costing method transition stores the active method and FIFO opening layer",
+      "reason": "A public costing-method transition to FIFO is verified through the active setting and open history row. Independent SQLite reads confirm the FIFO opening layer contains the product, quantity 2, unit cost 3, and source history ID; a full-store snapshot contains the same history and layer. Accepts this method transition and opening-layer path only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 11,
+      "end_line": 92,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85690,6 +85705,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 387,
         "end_line": 584,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-003.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A public costing-method transition to FIFO is verified through the active setting and open history row. Independent SQLite reads confirm the FIFO opening layer contains the product, quantity 2, unit cost 3, and source history ID; a full-store snapshot contains the same history and layer. Accepts this method transition and opening-layer path only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "880b663b8510fb31f3a869d67ead44fb44786133",
+        "requirement_id": "INV-003.normal",
+        "witness_ref": "880b663b8510fb31f3a869d67ead44fb44786133",
+        "test_path": "test/runtime_audit_t01c_m02_w3_costing_method_normal_test.dart",
+        "selector": "AUD-T01C-M02-W3-INV-003-N-01 costing method transition stores the active method and FIFO opening layer",
+        "reason": "A public costing-method transition to FIFO is verified through the active setting and open history row. Independent SQLite reads confirm the FIFO opening layer contains the product, quantity 2, unit cost 3, and source history ID; a full-store snapshot contains the same history and layer. Accepts this method transition and opening-layer path only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 11,
+        "end_line": 92,
         "execution": "NOT_RUN"
       }
     }

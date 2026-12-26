@@ -854,3 +854,10 @@ W2's latest verified branch head is `f01716411e1aea4352c61ed8570b00e509c3b79b`; 
 Decision 246 accepted `MFG-012.physical_reads_writes` and `INV-010.physical_reads_writes`, based on worker-local commits `76d3593e92ccefa0dc5423e5b95a593bc2061da7` and `78e2db27614a76fe941226510c011d420e90993c`. Their exact tree contents were also published through the authenticated GitHub API to the existing refs: W1 mirror `249f7f47594dfc79806f3f254ffe70e0d729205f`, W2 mirror `d038758bcd1daf9e7c9cef530be1dddff3bf6df2`. The worker witness SHAs are retained in the ledger because the local verification script resolves local Git objects; the mirrored GitHub tree contents are identical. W3 local commit `880b663b8510fb31f3a869d67ead44fb44786133` was mirrored to `8dfca0abda08ca92c58b83a1f65d93650bdc7596`.
 
 Current M02 count is 494 accepted and 150 open (104 PARTIAL, 28 MISSING, 18 BLOCKED). All evidence remains `NOT_RUN`. Workers have been notified; future candidate snapshots will be mirrored onto the existing refs if HTTPS credentials remain unavailable. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:39 UTC
+
+Decision 247 accepted `INV-003.normal` for the public FIFO method transition, its durable active history and opening layer, and matching full-store snapshot sections. Current M02 count is 495 accepted and 149 open; all remain `NOT_RUN`. The local witness commit `880b663b8510fb31f3a869d67ead44fb44786133` is mirrored on the approved W3 GitHub ref at `8dfca0abda08ca92c58b83a1f65d93650bdc7596`.
+
+W1/W2/W3 continue productive work; HTTPS git auth is still unavailable, so new local commits will be mirrored to the same refs through the connected GitHub API. Requested worker config remains `gpt-6-luna` / `high` without separate receipts; architect runtime config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
