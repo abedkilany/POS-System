@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "5d7fa04adcbd85230c5d76f063de81a34f4eb702",
+  "scope": "Reject zero-value cash deposits without persisted financial effects",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CSH-003.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH003-INVALID zero cash deposit is rejected without durable effects",
+        "line": 184
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_03.dart:176-202",
+      "verification_logic": "The owner-route test submits an exact zero amount through the Cash deposit dialog, asserts the user-visible validation message, and independently queries SQLite to verify no cash operation, no cash ledger transaction, no journal entry and an unchanged drawer balance.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; invalid-input behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
