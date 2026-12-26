@@ -1,6 +1,6 @@
 # M02-W3 unresolved-key static triage — 2026-12-26
 
-This is a static re-review of the 24 rows currently classified `UNRESOLVED` in central reconciliation `78c54d9de4556c1e0d3ec93216329c5f79d5f00e`. Production source was inspected at `02b8cef554d2caf26b485b6813e366963d97ee49`. No test, analyzer, build, app, or Actions execution was performed. Each row retains its central `after_status` and provisional category; no acceptance or status change is proposed here.
+This is a static re-review of the 24 rows still classified `UNRESOLVED` in current central reconciliation `bdc5016d2a7b0d2ca4bc3f6ee958440aebfc8bf1`. Production source was inspected at `02b8cef554d2caf26b485b6813e366963d97ee49`. No test, analyzer, build, app, or Actions execution was performed. Each row retains its central `after_status`; the Priority A proposal links identify scoped witness candidates for manager review and do not change central status.
 
 | Requirement | Central after status | Source / existing evidence | Static disposition and next independent action |
 |---|---|---|---|
@@ -31,4 +31,4 @@ This is a static re-review of the 24 rows currently classified `UNRESOLVED` in c
 
 ## Summary
 
-All 24 unresolved keys now have a scoped route/evidence note and next action. Existing accepted rows were not recounted. No central statuses, categories, or ledgers were edited. Ambiguous contracts remain visibly open; environment/dependency questions are captured separately in the W3 `SEC-012.concurrency` candidate and `SEC-014` blocker reviews.
+All 24 unresolved keys have a scoped route/evidence note and next action or dependency. The PRD-001, SET-008, INV-002, INV-009, INV-030, and PRD-021 rows also link to current static witness proposals or candidates. Existing accepted rows were not recounted. No central statuses, categories, or ledgers were edited. Ambiguous contracts remain visibly open; environment/dependency questions are captured separately in the W3 `SEC-012.concurrency` candidate and `SEC-014` blocker reviews.
