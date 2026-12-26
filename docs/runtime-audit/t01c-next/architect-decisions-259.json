@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-016.cross_module",
+      "manager": "M01",
+      "manager_head": "6f0554864c2287f5891f0b72b7108c90a1ca3f91",
+      "witness_revision": "6f0554864c2287f5891f0b72b7108c90a1ca3f91",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_cart_quantity_ui_test.dart",
+      "line": 15,
+      "end_line": 115,
+      "selector": "AUD-T01C-M01-W2-SAL016-NORMAL sale cart quantity action updates the visible line total",
+      "reason": "The test selects the exact product from the SalesPage catalog search into the sale cart, changes its quantity, and confirms the visible line total. An independent SQLite read verifies the same product ID, name and fixture price in the catalog. No sale or stock movement is posted. This directly evidences catalog-to-sales-cart handoff; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
