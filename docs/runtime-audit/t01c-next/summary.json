@@ -11,23 +11,23 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 450,
-    "ACCEPTED_NOT_RUN": 2423,
+    "PARTIAL": 447,
+    "ACCEPTED_NOT_RUN": 2426,
     "BLOCKED": 45,
     "MISSING": 510
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 70.6826,
-  "newly_accepted": 1111,
+  "accepted_percent_after": 70.7701,
+  "newly_accepted": 1114,
   "reopened_or_unanchored": 11,
-  "net_change": 1100,
-  "open_mandatory": 1005,
+  "net_change": 1103,
+  "open_mandatory": 1002,
   "open_historical_planning": 258,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 525,
+    "ACCEPTED_NOT_RUN": 528,
     "PARTIAL": 14,
     "DUPLICATE": 4,
     "PENDING": 1,
@@ -36,22 +36,22 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 724,
+    "M01": 727,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 178,
+    "M01": 175,
     "M02": 363,
     "M03": 464
   },
-  "accepted_distinct_witnesses_now": 966,
+  "accepted_distinct_witnesses_now": 969,
   "accepted_distinct_witnesses_before": 625,
-  "new_distinct_accepted_witnesses": 547,
+  "new_distinct_accepted_witnesses": 550,
   "manager_authored_distinct_declarations": 43,
   "manager_authored_distinct_accepted": 40,
-  "worker_authored_distinct_declarations": 194,
-  "worker_authored_distinct_accepted": 182,
+  "worker_authored_distinct_declarations": 197,
+  "worker_authored_distinct_accepted": 185,
   "managers": {
     "m01": {
       "branch": "audit/t01c/next/m01/integration",
@@ -92,9 +92,9 @@
       "launch_reported": "b621e7efb353d42f00a1fa99c1ae7e238adb425b",
       "authored_declarations": 8,
       "accepted_authored_declarations": 8,
-      "independently_new_accepted": 196,
+      "independently_new_accepted": 199,
       "newly_opened_again": 1,
-      "remaining": 178,
+      "remaining": 175,
       "lanes": {
         "M01-W1": {
           "assigned": 308,
@@ -106,11 +106,11 @@
         },
         "M01-W2": {
           "assigned": 290,
-          "ACCEPTED_NOT_RUN": 225,
-          "PARTIAL": 46,
+          "ACCEPTED_NOT_RUN": 228,
+          "PARTIAL": 43,
           "MISSING": 13,
           "BLOCKED": 6,
-          "still_open": 65
+          "still_open": 62
         },
         "M01-W3": {
           "assigned": 300,
@@ -272,9 +272,9 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w1-run-2026-12-25",
-      "head": "11c675713da9940e932500fb907d10f2d300c2c7",
+      "head": "2aaf59c487f577a2607afa0db6b6281f5c2dacce",
       "assigned_keys": 299,
-      "state": "STOPPED_FOR_HANDOVER",
+      "state": "CONTINUATION_BATCH_14_COMPLETE; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
@@ -289,18 +289,19 @@
         "test/runtime_audit_t01c_m01_w1_supplier_create_test.dart",
         "test/runtime_audit_t01c_m01_w1_supplier_purchase_link_test.dart",
         "test/runtime_audit_t01c_m01_w1_supplier_replay_test.dart",
-        "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart"
+        "test/runtime_audit_t01c_m01_w1_tax_report_permissions_test.dart",
+        "test/runtime_audit_t01c_m01_acc005_concurrency_barrier_test.dart"
       ],
       "shared_support_paths": [],
-      "claimed": 30,
+      "claimed": 31,
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
-        "ACCEPTED_NOT_RUN": 28,
+        "ACCEPTED_NOT_RUN": 29,
         "PENDING": 1,
         "PARTIAL": 1
       },
-      "closed_in_ledger": 28,
+      "closed_in_ledger": 29,
       "open_lane_keys": 24,
       "authored_declarations": 30,
       "accepted_authored_declarations": 27,
@@ -313,27 +314,28 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w2-run-2026-12-25",
-      "head": "701faa5fe122cc45f1ab7b36f353446382bc331f",
+      "head": "e3f22025829c0a4acbb204ecaab038e904b19e24",
       "assigned_keys": 299,
-      "state": "STOPPED_FOR_HANDOVER",
+      "state": "CONTINUATION_BATCH_14_COMPLETE; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
         "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
         "test/runtime_audit_t01c_m01_w2_account_role_retry_test.dart",
         "test/runtime_audit_t01c_m01_w2_supplier_aging_fifo_test.dart",
-        "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart"
+        "test/runtime_audit_t01c_m01_w2_supplier_aging_owner_path_test.dart",
+        "test/runtime_audit_t01c_m01_w2_account_role_failure_atomicity_test.dart"
       ],
       "shared_support_paths": [],
-      "claimed": 15,
+      "claimed": 16,
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
-        "ACCEPTED_NOT_RUN": 9,
+        "ACCEPTED_NOT_RUN": 10,
         "PARTIAL": 3,
         "REJECTED": 3
       },
-      "closed_in_ledger": 9,
-      "open_lane_keys": 65,
+      "closed_in_ledger": 10,
+      "open_lane_keys": 62,
       "authored_declarations": 5,
       "accepted_authored_declarations": 4,
       "execution": "NOT_RUN",
@@ -345,9 +347,9 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w3-run-2026-12-25",
-      "head": "533c0b1c8494afa15351f7f42eb951a1cc38eb7e",
+      "head": "3b9317cfc65ba8754afd90d665d7b6cf6c7aa4b6",
       "assigned_keys": 300,
-      "state": "STOPPED_FOR_HANDOVER",
+      "state": "CONTINUATION_BATCH_14_COMPLETE; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
         "test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart",
@@ -358,18 +360,19 @@
         "test/runtime_audit_t01c_m01_w3_quick_customer_storage_test.dart",
         "test/runtime_audit_t01c_m01_w3_supplier_account_payment_test.dart",
         "test/runtime_audit_t01c_m01_w3_supplier_payment_reversal_test.dart",
-        "test/runtime_audit_t01c_m01_w3_supplier_payment_sync_test.dart"
+        "test/runtime_audit_t01c_m01_w3_supplier_payment_sync_test.dart",
+        "test/runtime_audit_t01c_m01_w3_manual_journal_edit_ui_test.dart"
       ],
       "shared_support_paths": [],
-      "claimed": 29,
+      "claimed": 30,
       "out_of_assignment": [],
       "repeated_keys": [],
       "candidate_review": {
-        "ACCEPTED_NOT_RUN": 26,
+        "ACCEPTED_NOT_RUN": 27,
         "PARTIAL": 2,
         "REJECTED": 1
       },
-      "closed_in_ledger": 26,
+      "closed_in_ledger": 27,
       "open_lane_keys": 88,
       "authored_declarations": 14,
       "accepted_authored_declarations": 12,
@@ -627,8 +630,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 session handover — 2026-12-26 08:32 UTC; T01c remains open.",
-  "round_status": "M01 continuation session stopped after handover; T01c remains open; all execution NOT_RUN.",
+  "final_checkpoint": "M01 continuation batch 14 — 2026-12-26 09:26 UTC; T01c remains open.",
+  "round_status": "M01 continuation batch 14 recorded three static acceptances; all execution remains NOT_RUN; T01c remains open.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -636,48 +639,37 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 08:32 UTC",
+    "timestamp_utc": "2026-12-26 09:26 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_final_docs": "5c9d56b76f8ec129cef04f13b013a2e5b5fd06ea",
+    "architect_head_before_batch": "b5ba6a0318ae213df948555447b7443dc0ef0147",
     "worker_heads": {
-      "M01-W1": "11c675713da9940e932500fb907d10f2d300c2c7",
-      "M01-W2": "701faa5fe122cc45f1ab7b36f353446382bc331f",
-      "M01-W3": "533c0b1c8494afa15351f7f42eb951a1cc38eb7e"
+      "M01-W1": "2aaf59c487f577a2607afa0db6b6281f5c2dacce",
+      "M01-W2": "e3f22025829c0a4acbb204ecaab038e904b19e24",
+      "M01-W3": "3b9317cfc65ba8754afd90d665d7b6cf6c7aa4b6"
     },
-    "worker_state": "STOPPED; no active worker sessions",
-    "worktrees_clean": true,
+    "worker_state": "Three workers completed a disjoint continuation batch; worktree tests are published to the existing worker refs.",
     "execution": "NOT_RUN",
-    "session_accepted_decisions": "322–342 (21 accepted mandatory pairs)",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 721,
-      "PARTIAL": 110,
+      "ACCEPTED_NOT_RUN": 724,
+      "PARTIAL": 107,
       "MISSING": 53,
       "BLOCKED": 15,
-      "open": 178,
+      "open": 175,
       "lane_open": {
         "M01-W1": 24,
-        "M01-W2": 65,
-        "M01-W3": 88
+        "M01-W2": 62,
+        "M01-W3": 88,
+        "outside_lanes": 1
       }
     },
-    "final_scope_reopened": [
-      "ACC-019.sync",
-      "DLV-004.concurrency",
-      "CSH-012.concurrency",
-      "RPT-019.invalid_boundary"
-    ],
-    "reopen_disposition": {
-      "ACC-019.sync": "OPEN: fixed_asset_depreciation schedule row has no mapped snapshot/outbox payload.",
-      "DLV-004.concurrency": "OPEN: duplicate print dispatch observed without an owner-approved concurrency contract.",
-      "CSH-012.concurrency": "OPEN: overlapping print dispatches observed without an owner-approved concurrency contract.",
-      "RPT-019.invalid_boundary": "ACCEPTED_NOT_RUN after the later owner-route witness entered an out-of-range date and asserted visible rejection."
-    },
+    "accepted_decisions": "343 (3 accepted mandatory pairs: ACC-005.failure_atomicity, ACC-005.concurrency, ACC-007.normal)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
     },
     "actual_model_settings": "unverified; runtime metadata is unavailable",
-    "t01c_status": "OPEN; this handover closes only the current M01 session"
-  }
+    "t01c_status": "OPEN; this batch does not close T01c"
+  },
+  "continuation_14_newly_accepted": 3
 }

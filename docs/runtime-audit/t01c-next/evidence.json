@@ -90496,6 +90496,149 @@
         "end_line": 296,
         "execution": "NOT_RUN"
       }
+    },
+    "ACC-005.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A SQLite trigger rejects the legacy-setting update after the semantic role update has begun inside updateAccountRole’s transaction. Independent SQL reads confirm both durable values rolled back to the original account; primed service caches remain coherent, no mutation callback fires, and the audit count does not change. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e3f22025829c0a4acbb204ecaab038e904b19e24",
+        "requirement_id": "ACC-005.failure_atomicity",
+        "witness_ref": "e3f22025829c0a4acbb204ecaab038e904b19e24",
+        "test_path": "test/runtime_audit_t01c_m01_w2_account_role_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC005-FAILURE_ATOMICITY",
+        "reason": "A SQLite trigger rejects the legacy-setting update after the semantic role update has begun inside updateAccountRole’s transaction. Independent SQL reads confirm both durable values rolled back to the original account; primed service caches remain coherent, no mutation callback fires, and the audit count does not change. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 29,
+        "end_line": 109,
+        "assertions": [
+          {
+            "line": 78,
+            "expression": "expectLater(AccountingService.updateAccountRole(...), throwsA(isA<Exception>()))"
+          },
+          {
+            "line": 91,
+            "expression": "expect(persistedPair, hasLength(2))"
+          },
+          {
+            "line": 93,
+            "expression": "expect(persistedPair.map((row) => row.read<String>('account_id')).toSet(), <String>{original.id})"
+          },
+          {
+            "line": 96,
+            "expression": "expect(await AccountingService.resolveAccountRole('sales_revenue'), original.id)"
+          },
+          {
+            "line": 101,
+            "expression": "expect(mutations, 0)"
+          },
+          {
+            "line": 107,
+            "expression": "expect(auditAfter.read<int>('n'), auditBefore.read<int>('n'))"
+          }
+        ],
+        "declaration_sha256": "c61fd911a28471071de06d8114400d32f77be687ea9234474af3a72897e598dc"
+      }
+    },
+    "ACC-005.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The shared-start barrier releases updateAccountRole and updateDefaultAccount together against different valid accounts. Direct SQLite reads after both complete show exactly one row for each paired setting and the same final account ID in both. This witnesses the persisted invariant under overlapping public operations; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "2aaf59c487f577a2607afa0db6b6281f5c2dacce",
+        "requirement_id": "ACC-005.concurrency",
+        "witness_ref": "2aaf59c487f577a2607afa0db6b6281f5c2dacce",
+        "test_path": "test/runtime_audit_t01c_m01_acc005_concurrency_barrier_test.dart",
+        "selector": "AUD-T01C-M01-ACC005-CONCURRENCY concurrent role and legacy updates keep one coherent mapping",
+        "reason": "The shared-start barrier releases updateAccountRole and updateDefaultAccount together against different valid accounts. Direct SQLite reads after both complete show exactly one row for each paired setting and the same final account ID in both. This witnesses the persisted invariant under overlapping public operations; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 24,
+        "end_line": 85,
+        "assertions": [
+          {
+            "line": 40,
+            "expression": "Two independent API operations wait on a shared Completer and are released together."
+          },
+          {
+            "line": 55,
+            "expression": "await Future.wait<void>(<Future<void>>[roleUpdate, legacyUpdate])"
+          },
+          {
+            "line": 69,
+            "expression": "expect(byKey[roleKey], byKey[legacyKey])"
+          },
+          {
+            "line": 71,
+            "expression": "expect(byKey[roleKey], anyOf(roleAccount.id, legacyAccount.id))"
+          },
+          {
+            "line": 82,
+            "expression": "expect(role row count, 1)"
+          },
+          {
+            "line": 83,
+            "expression": "expect(legacy row count, 1)"
+          }
+        ],
+        "declaration_sha256": "26875dc97333d0b9f9c13e83552246b6fd8ced0edd723e4d8cc47401ebb6ba74"
+      }
+    },
+    "ACC-007.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness enters the actual AccountingPage journal-entry route, invokes the edit control, changes the description and amount, and saves. Direct SQLite inspection confirms the original is reversed and linked to a distinct posted replacement with the same accounts and balanced 47 debit/credit lines; the replacement is visible in the page. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "3b9317cfc65ba8754afd90d665d7b6cf6c7aa4b6",
+        "requirement_id": "ACC-007.normal",
+        "witness_ref": "3b9317cfc65ba8754afd90d665d7b6cf6c7aa4b6",
+        "test_path": "test/runtime_audit_t01c_m01_w3_manual_journal_edit_ui_test.dart",
+        "selector": "AUD-T01C-M01-W3-ACC007-NORMAL: journal edit from the entries page posts a linked replacement",
+        "reason": "The witness enters the actual AccountingPage journal-entry route, invokes the edit control, changes the description and amount, and saves. Direct SQLite inspection confirms the original is reversed and linked to a distinct posted replacement with the same accounts and balanced 47 debit/credit lines; the replacement is visible in the page. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 104,
+        "assertions": [
+          {
+            "line": 62,
+            "expression": "expect(find.byTooltip('Edit manual journal'), findsOneWidget)"
+          },
+          {
+            "line": 68,
+            "expression": "Enter replacement description and amount through the edit dialog."
+          },
+          {
+            "line": 70,
+            "expression": "Tap Save on the owner page dialog."
+          },
+          {
+            "line": 89,
+            "expression": "expect(originalState.read<String>('status'), 'reversed')"
+          },
+          {
+            "line": 90,
+            "expression": "expect(originalState.read<String>('reversed_by_entry_id'), replacementId)"
+          },
+          {
+            "line": 92,
+            "expression": "expect(replacement.read<String>('status'), 'posted')"
+          },
+          {
+            "line": 96,
+            "expression": "expect(replacementLines[0].read<double>('debit'), 47)"
+          },
+          {
+            "line": 100,
+            "expression": "expect(replacementLines[1].read<double>('credit'), 47)"
+          }
+        ],
+        "declaration_sha256": "bac287b55c25e25243c88d716011f42215497f42b411be6f113740e691c74449"
+      }
     }
   },
   "reopened": {

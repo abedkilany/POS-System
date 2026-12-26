@@ -539,3 +539,12 @@ Continue active production and parallel review. Always use the central ledger fo
 تظل المحاور المعاد فتحها `ACC-019.sync`, `DLV-004.concurrency`, و`CSH-012.concurrency` مفتوحة بسبب غياب payload لصف الإهلاك أو غياب عقد معتمد للتداخل في الطباعة. `RPT-019.invalid_boundary` أُعيد قبوله بعد شاهد جديد يدخل تاريخاً خارج النطاق ويرصد رفضاً مرئياً؛ لم يُعتمد على شاهد اختيار الحد الصحيح فقط. تبقى أيضاً فجوات تجاوز الصلاحية `SAL-003`, `SAL-016`, `SAL-017`، وتباعد الحالة عند فشل كتابة settings/snapshot/outbox، وغياب مسارات تعويض للشيكات/الإهلاك/إغلاق الدرج، وعدم وجود مخرجات structured تسمح بفحص حساب كشف المورد PDF. التفاصيل ومراجع المصدر في `BLOCKERS.md` و`gaps.csv`. لا تُقبل شواهد gap characterization كنجاح.
 
 الإعداد المطلوب للمعماري والعمال كان `gpt-6-luna / high`. لا توجد metadata مستقلة تثبت الإعداد الفعلي؛ لذلك هو غير متحقق. لم يُعدّل كود التطبيق، ولم تُشغّل Tests أو Analyzer أو Build أو التطبيق أو Actions؛ لم يحدث دمج أو حذف لأي فرع. لاستئناف T01c لاحقاً، ابدأ من رأس `audit/t01c/next/m01/architect-resume` بعد التحقق من النشر، ثم اقرأ هذا القسم و`CHECKPOINT.md` و`BLOCKERS.md` قبل اختيار مفاتيح مفتوحة من السجل.
+
+
+## M01 continuation batch 14 — 2026-12-26 09:26 UTC
+
+تمت مراجعة ثلاثة اختبارات سلوكية جديدة وقبولها ساكناً فقط بالقرار 343: `ACC-005.failure_atomicity` يثبت rollback لزوج دور/legacy بعد فشل الكتابة الثانية داخل transaction، و`ACC-005.concurrency` يثبت invariant الزوج تحت بدء متزامن لمساري تحديث مختلفين، و`ACC-007.normal` يثبت تعديل القيد من صفحة Journal entries مع عكس الأصل وربط replacement متوازن. الاختبارات الثلاثة `NOT_RUN`، ولم يُشغّل اختبار أو Analyzer أو Build أو التطبيق أو Actions.
+
+الحالة الآن: 3,428 إلزامياً؛ 2,426 `ACCEPTED_NOT_RUN`, 447 `PARTIAL`, 510 `MISSING`, 45 `BLOCKED`; المفتوح 1,002. ضمن M01: 899 إجمالاً، 724 مقبولاً ساكناً، 107 جزئياً، 53 مفقوداً، 15 محجوباً، و175 مفتوحاً. مسارات ledger: W1=24، W2=62، W3=88، ومحور `ACC-020.failure_atomicity` المحجوب خارج المسارات.
+
+الرؤوس المنشورة المتحققة للعمال: W1 `2aaf59c487f577a2607afa0db6b6281f5c2dacce`, W2 `e3f22025829c0a4acbb204ecaab038e904b19e24`, W3 `3b9317cfc65ba8754afd90d665d7b6cf6c7aa4b6`. إعداد العمال المطلوب `gpt-6-luna / high`؛ بيانات runtime الفعلية غير متاحة للتحقق. لم يتغير التطبيق. لا تُعد هذه الدفعة إغلاقاً لـT01c.
