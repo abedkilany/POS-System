@@ -175,6 +175,12 @@
       "reason": "Reads the expiry report rows from SQLite before export and asserts the persisted product name, supplier batch number, quantity and warehouse ID; then taps the UI Export CSV action and verifies the resulting artifact contains the supplier batch number and quantity. Candidate execution remains NOT_RUN."
     },
     {
+      "requirement_id": "INV-027.concurrency",
+      "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
+      "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",
+      "reason": "Two actual Inventory page Export CSV actions are held concurrently at the existing file-picker boundary until both have entered. The test checks that each selected output file exists and exactly matches the fixture-derived CSV, then independently compares the durable batch and balance rows and sync event, pending change, and queue counts with their pre-overlap values. Candidate execution remains NOT_RUN."
+    },
+    {
       "requirement_id": "INV-027.permissions",
       "test_path": "test/runtime_audit_w12_expiry_export_test.dart",
       "selector": "AUD-T01C-W12-026 expiry export checks access and writes restart-safe CSV rows",

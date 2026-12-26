@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull;
@@ -66,6 +67,32 @@ void main() {
     expect(reportRows.single['supplierBatchNumber'], 'LOT-EXPORT-W12');
     expect((reportRows.single['quantity'] as num).toDouble(), 4);
     expect(reportRows.single['warehouseId'], warehouse.id);
+    final durableBatchBeforeExport = Map<String, Object?>.from(
+      (await db.customSelect(
+        'SELECT id, product_id, supplier_batch_number, initial_quantity, '
+        'version, sync_status FROM inventory_batches WHERE id = ?',
+        variables: <Variable<Object>>[Variable<String>('w12-export-lot')],
+      ).getSingle()).data,
+    );
+    final durableBalanceBeforeExport = Map<String, Object?>.from(
+      (await db.customSelect(
+        'SELECT id, batch_id, product_id, warehouse_id, quantity, '
+        'reserved_quantity, version, sync_status '
+        'FROM inventory_batch_balances WHERE batch_id = ?',
+        variables: <Variable<Object>>[Variable<String>('w12-export-lot')],
+      ).getSingle()).data,
+    );
+    Future<List<int>> syncSideEffectCounts() async => <int>[
+          (await db.customSelect(
+            'SELECT COUNT(*) AS n FROM sync_events',
+          ).getSingle()).read<int>('n'),
+          (await db.customSelect(
+            'SELECT COUNT(*) AS n FROM pending_sync_changes',
+          ).getSingle()).read<int>('n'),
+          (await db.customSelect(
+            'SELECT COUNT(*) AS n FROM sync_queue',
+          ).getSingle()).read<int>('n'),
+        ];
     await expectLater(
       SqlResultExportService.exportRows(
         rows: const <Map<String, Object?>>[],
@@ -121,17 +148,32 @@ void main() {
       File('${directory.path}/expiry-overlap-b.csv'),
     ];
     var nextOutput = 0;
+    var overlappingPickerCalls = 0;
+    final bothOverlappingPickersEntered = Completer<void>();
+    final releaseOverlappingPickers = Completer<void>();
     const picker = MethodChannel('miguelruivo.flutter.plugins.filepicker');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(picker, (call) async {
       if (call.method != 'saveFile') {
         throw PlatformException(code: 'unexpected-method', message: call.method);
       }
-      return outputs[nextOutput++].path;
+      final outputIndex = nextOutput++;
+      if (outputIndex >= 2) {
+        overlappingPickerCalls += 1;
+        if (overlappingPickerCalls == 2 &&
+            !bothOverlappingPickersEntered.isCompleted) {
+          bothOverlappingPickersEntered.complete();
+        }
+        await releaseOverlappingPickers.future;
+      }
+      return outputs[outputIndex].path;
     });
     addTearDown(() {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(picker, null);
+      if (!releaseOverlappingPickers.isCompleted) {
+        releaseOverlappingPickers.complete();
+      }
     });
 
     await tester.tap(find.byTooltip('Export CSV'));
@@ -163,24 +205,45 @@ void main() {
       baseFileName: 'w12-expiry-report-retry',
     );
     expect(await outputs[1].readAsString(), firstCsv);
-    // AUD-T01C-W12-INV027-CONCURRENCY: overlapping exports each create the
-    // complete same artifact through the existing file-picker seam.
-    await Future.wait<void>(<Future<void>>[
-      SqlResultExportService.exportRows(
-        rows: reportRows,
-        format: 'csv',
-        baseFileName: 'w12-expiry-report-overlap-a',
-      ),
-      SqlResultExportService.exportRows(
-        rows: reportRows,
-        format: 'csv',
-        baseFileName: 'w12-expiry-report-overlap-b',
-      ),
-    ]);
+    // AUD-T01C-W12-INV027-CONCURRENCY: hold both actual page actions at the
+    // file-picker boundary until each export has reached that boundary.
+    final syncCountsBeforeOverlap = await syncSideEffectCounts();
+    await tester.tap(find.byTooltip('Export CSV'));
+    await tester.pump();
+    await tester.tap(find.byTooltip('Export CSV'));
+    await tester.pump();
+    await bothOverlappingPickersEntered.future.timeout(
+      const Duration(seconds: 2),
+    );
+    expect(overlappingPickerCalls, 2);
+    releaseOverlappingPickers.complete();
+    await tester.pumpAndSettle();
     expect(await outputs[2].exists(), isTrue);
     expect(await outputs[3].exists(), isTrue);
     expect(await outputs[2].readAsString(), firstCsv);
     expect(await outputs[3].readAsString(), firstCsv);
+    expect(
+      Map<String, Object?>.from(
+        (await db.customSelect(
+          'SELECT id, product_id, supplier_batch_number, initial_quantity, '
+          'version, sync_status FROM inventory_batches WHERE id = ?',
+          variables: <Variable<Object>>[Variable<String>('w12-export-lot')],
+        ).getSingle()).data,
+      ),
+      durableBatchBeforeExport,
+    );
+    expect(
+      Map<String, Object?>.from(
+        (await db.customSelect(
+          'SELECT id, batch_id, product_id, warehouse_id, quantity, '
+          'reserved_quantity, version, sync_status '
+          'FROM inventory_batch_balances WHERE batch_id = ?',
+          variables: <Variable<Object>>[Variable<String>('w12-export-lot')],
+        ).getSingle()).data,
+      ),
+      durableBalanceBeforeExport,
+    );
+    expect(await syncSideEffectCounts(), syncCountsBeforeOverlap);
 
     await store.runtime.prepareForShutdown();
     store.dispose();
