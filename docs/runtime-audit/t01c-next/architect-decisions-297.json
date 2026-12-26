@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SYS-039.concurrency",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "a327411d7abc76fa716dec05c4aaa8d8267863e3",
+      "witness_revision": "a327411d7abc76fa716dec05c4aaa8d8267863e3",
+      "test_path": "test/runtime_audit_t01c_m03_w3_database_same_key_delete_concurrency_test.dart",
+      "line": 59,
+      "selector": "M03 overlapping confirmations delete one key and record both audit attempts",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "OVERLAPPING_DATABASE_DELETE_PERSISTS_SINGLE_ABSENT_KEY",
+      "reason": "The unrun UI witness opens two Database pages, confirms concurrent deletion of the same key through both actual dialogs, then independently queries SQLite to verify the key is absent and both confirmed attempts have audit rows. This covers the selected-key persistence and audit outcomes under overlap. Execution remains NOT_RUN.",
+      "source_sha256": "68f7654789445da7d904ceb5a0a265462e3cb163efb08e0f248f23cc65cf4dbd"
+    }
+  ]
+}

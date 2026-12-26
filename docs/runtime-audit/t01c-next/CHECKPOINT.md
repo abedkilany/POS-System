@@ -319,3 +319,13 @@ Worker heads are W1 `bfa68551af00270dc3eb636dc1ab972409597693`, W2 `3b8ad8956694
 Verified ledger: 3,428 mandatory pairs, 2,325 accepted, 730 PARTIAL, 330 MISSING, and 43 BLOCKED; 1,103 open. M03: 585 accepted, 89 PARTIAL, 83 MISSING, and 6 BLOCKED (178 open). Three witnesses were accepted and six MISSING keys moved to PARTIAL since checkpoint 45. Every execution remains `NOT_RUN`.
 
 Worker heads: W1 `a99fd3dad5f87270bd33970aaa0a9734062ee2b6`; W2 `ef9a9613e90503a42323ec26a110add3fd548819`; W3 `42f8d320d50f4de1b85ff98333ea120fc21d71c8`. W2 now works on reassigned M03 keys `AUX-022.restart` and `AUX-082.failure_atomicity`; W1 and W3 continue their current scopes. Requested config is `gpt-6-luna / high`; runtime remains unverified.
+
+
+W2 now has a third M03 reassignment, `AUX-011.invalid_boundary`, focused on blank-host LAN auto-sync suppression. It is still an active assignment with no candidate disposition.
+
+
+## Active checkpoint 47 — M03 lanes continue
+
+The ledger verifies at 3,428 mandatory pairs: 2,327 accepted, 730 PARTIAL, 328 MISSING, 43 BLOCKED; 1,101 open. M03 has 587 accepted, 89 PARTIAL, 81 MISSING, and 6 BLOCKED (176 open). Accepted since checkpoint 46: `AUX-011.invalid_boundary` and `SYS-039.concurrency`. All runtime execution remains `NOT_RUN`.
+
+Worker heads: W1 `a99fd3dad5f87270bd33970aaa0a9734062ee2b6`, W2 `a0b60d748b7d02c1bf2c2dfd9fefd1a37f7ef1e8`, W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested config remains `gpt-6-luna / high`, runtime unverified.

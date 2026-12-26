@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-011.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "a0b60d748b7d02c1bf2c2dfd9fefd1a37f7ef1e8",
+      "witness_revision": "a0b60d748b7d02c1bf2c2dfd9fefd1a37f7ef1e8",
+      "test_path": "test/runtime_audit_t01c_m03_w2_auto_lan_blank_host_boundary_test.dart",
+      "line": 21,
+      "selector": "M03 auto LAN sync skips blank-host work without changing its queue",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "AUTO_LAN_BLANK_HOST_SKIPS_WITHOUT_QUEUE_MUTATION",
+      "reason": "The unrun witness starts a Client with whitespace-only LAN host settings, records requests at a loopback server, and observes none. It compares in-memory and serialized durable pending-queue state before and after controller startup. This is a direct invalid-host boundary for automatic LAN sync with an explicit no-request and no-mutation outcome. Execution remains NOT_RUN.",
+      "source_sha256": "0882de4c5788feeaae7b002094c1e6d53ff0223d482d9fcae30a26275e867484"
+    }
+  ]
+}

@@ -401,3 +401,11 @@ At dispatch, the remaining reasons in `gaps.csv` are: `NO_WORKER_CLAIM` 337; `HI
 ## Continuation 37 update
 
 The M03 open balance is now 178: 585 `ACCEPTED_NOT_RUN`, 89 `PARTIAL`, 83 `MISSING`, and 6 `BLOCKED`. Accepted this interval: `AUX-026.physical_reads_writes`, `AUX-026.restart`, and `AUX-069.physical_reads_writes`. Partial transitions: `AUX-022.restart`, `AUX-022.physical_reads_writes`, `AUX-026.failure_atomicity`, `AUX-026.concurrency`, `AUX-027.retry_idempotency`, and `AUX-082.failure_atomicity`. W2 is producing on the two reassigned keys after its previous lane was exhausted. No application code changed and all execution remains `NOT_RUN`.
+
+
+W2 is producing `AUX-011.invalid_boundary` next: the planned witness checks that a whitespace-only LAN host causes no automatic sync request and leaves the pending queue unchanged. It is a new assignment, not an accepted result.
+
+
+## Continuation 38 update
+
+M03 is at 587 `ACCEPTED_NOT_RUN`, 89 `PARTIAL`, 81 `MISSING`, and 6 `BLOCKED` (176 open). The architect accepted `AUX-011.invalid_boundary` on W2 and `SYS-039.concurrency` on W3. W2 continues with reassigned keys `AUX-022.restart` and `AUX-082.failure_atomicity`; their current status is PARTIAL/open. No app code changed and all execution remains `NOT_RUN`.

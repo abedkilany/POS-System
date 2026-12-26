@@ -324,3 +324,11 @@ Workers continue on the same three production branches, with remote heads in [br
 Three additional scoped witnesses were accepted: `AUX-026.physical_reads_writes`, `AUX-026.restart`, and `AUX-069.physical_reads_writes`. Six additional MISSING keys moved to PARTIAL: `AUX-022.restart`, `AUX-022.physical_reads_writes`, `AUX-026.failure_atomicity`, `AUX-026.concurrency`, `AUX-027.retry_idempotency`, and `AUX-082.failure_atomicity`. Current ledger: 2,325 accepted, 730 partial, 330 missing, 43 blocked (1,103 open); M03: 585 accepted, 89 partial, 83 missing, 6 blocked (178 open).
 
 W2 was reassigned `AUX-022.restart` and `AUX-082.failure_atomicity` from M03-W3 after its original lane's workable MISSING items were exhausted. Current worker heads: W1 `a99fd3dad5f87270bd33970aaa0a9734062ee2b6`, W2 `ef9a9613e90503a42323ec26a110add3fd548819`, W3 `42f8d320d50f4de1b85ff98333ea120fc21d71c8`. All execution remains `NOT_RUN`; requested model/effort is `gpt-6-luna / high`, runtime unverified.
+
+
+W2 has also been reassigned `AUX-011.invalid_boundary` from M03-W3 after its route review found a concrete blank-host automatic sync boundary not covered by existing declarations. This is an active assignment; no witness has been accepted yet.
+
+
+## Continuation 38 — M03 reassigned lanes producing
+
+The architect accepted `AUX-011.invalid_boundary` and `SYS-039.concurrency`. Global ledger: 2,327 accepted, 730 partial, 328 missing, 43 blocked (1,101 open). M03: 587 accepted, 89 partial, 81 missing, 6 blocked (176 open). W2 is now active on reassigned `AUX-022.restart`, `AUX-082.failure_atomicity`, and `AUX-011.invalid_boundary`; the first two are PARTIAL, the last is accepted. W3 continues on its remaining M03 keys. All execution remains `NOT_RUN`.

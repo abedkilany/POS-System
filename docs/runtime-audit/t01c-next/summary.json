@@ -12,16 +12,16 @@
   },
   "after": {
     "PARTIAL": 730,
-    "ACCEPTED_NOT_RUN": 2325,
+    "ACCEPTED_NOT_RUN": 2327,
     "BLOCKED": 43,
-    "MISSING": 330
+    "MISSING": 328
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 67.8238,
-  "newly_accepted": 1013,
+  "accepted_percent_after": 67.8821,
+  "newly_accepted": 1015,
   "reopened_or_unanchored": 11,
-  "net_change": 1002,
-  "open_mandatory": 1103,
+  "net_change": 1004,
+  "open_mandatory": 1101,
   "open_historical_planning": 383,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -38,12 +38,12 @@
   "manager_or_architect_newly_accepted": {
     "M01": 153,
     "M02": 61,
-    "M03": 354
+    "M03": 356
   },
   "remaining_by_responsibility": {
     "M01": 325,
     "M02": 217,
-    "M03": 178
+    "M03": 176
   },
   "accepted_distinct_witnesses_now": 966,
   "accepted_distinct_witnesses_before": 625,
@@ -238,17 +238,17 @@
       "accepted_authored_declarations": 14,
       "independently_new_accepted": 87,
       "newly_opened_again": 0,
-      "remaining": 178,
+      "remaining": 176,
       "lanes": {
         "M03-W2": {
           "newly_accepted": 34,
           "assigned": 212,
-          "ACCEPTED_NOT_RUN": 141,
+          "ACCEPTED_NOT_RUN": 142,
           "still_open": 73,
           "BLOCKED": 2,
           "MISSING": 33,
           "PARTIAL": 38,
-          "head": "ef9a9613e90503a42323ec26a110add3fd548819"
+          "head": "a0b60d748b7d02c1bf2c2dfd9fefd1a37f7ef1e8"
         },
         "M03-W1": {
           "newly_accepted": 17,
@@ -263,12 +263,12 @@
         "M03-W3": {
           "newly_accepted": 39,
           "assigned": 212,
-          "ACCEPTED_NOT_RUN": 137,
-          "still_open": 73,
+          "ACCEPTED_NOT_RUN": 138,
+          "still_open": 71,
           "PARTIAL": 43,
-          "MISSING": 26,
+          "MISSING": 24,
           "BLOCKED": 4,
-          "head": "42f8d320d50f4de1b85ff98333ea120fc21d71c8"
+          "head": "a327411d7abc76fa716dec05c4aaa8d8267863e3"
         }
       }
     }
@@ -712,5 +712,7 @@
     "architect_pre_handoff_head": "434beff5fa34114a781317a4936ceabfc4d4441e"
   },
   "continuation_36_newly_accepted": 7,
-  "continuation_36_partial_status_updates": 10
+  "continuation_36_partial_status_updates": 10,
+  "continuation_37_reassigned_keys": 2,
+  "continuation_38_newly_accepted": 2
 }

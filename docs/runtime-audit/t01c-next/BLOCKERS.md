@@ -147,3 +147,9 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 - `AUX-026.failure_atomicity`, `.concurrency`, `AUX-027.cross_module`, `.restart`, and `.retry_idempotency` remain PARTIAL where witnesses reach only early failure or downstream worker paths without the automatic due gate. `AUX-022.restart` is PARTIAL because the fresh page mount re-reads a mock server state but is not a process restart. `AUX-022.physical_reads_writes` is PARTIAL because SQLite readback proves the local auth cache is unchanged while receiver storage remains mocked. `AUX-082.failure_atomicity` is PARTIAL because a queue-write abort leaves the in-memory repair present and the durable queue absent.
 - The W1 local backup restart and Direct rollback physical readback are now accepted; both independently inspect state after a fresh file-backed fixture. W2 continues on reassignments `AUX-022.restart` and `AUX-082.failure_atomicity`.
+
+
+- W2 additionally owns `AUX-011.invalid_boundary` for a distinct blank-host automatic LAN sync boundary. This was transferred from M03-W3 after static review found no existing test of the request/no-request outcome.
+
+
+- `AUX-022.restart` and `AUX-082.failure_atomicity` were reassigned to W2 and now have PARTIAL witnesses: a page remount is short of process restart; an injected queue-write abort exposes a memory/durable split. W2 also closed `AUX-011.invalid_boundary` with an accepted blank-host no-request/no-queue-mutation witness.
