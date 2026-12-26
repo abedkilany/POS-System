@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "BAR-002.cross_module",
+      "manager": "M02",
+      "manager_head": "a8233f124df9205d5612d2debf84d081bdc5cf9a",
+      "witness_revision": "a8233f124df9205d5612d2debf84d081bdc5cf9a",
+      "test_path": "test/runtime_audit_t01c_m02_w3_barcode_price_pdf_behavior_test.dart",
+      "line": 66,
+      "end_line": 133,
+      "selector": "AUD-T01C-M02-W3-BAR-002-X-02 selected catalog label persists show-price and sends that output to printing",
+      "reason": "The BarcodeLabelsPage selects a catalog product, opens print options, enables show-price, and invokes the printing layout callback. The test verifies the persisted SharedPreferences option, captured document name, and nonempty emitted PDF bytes; the captured artifact differs from the same selected product rendered without price. Accepts this selected-product/options-to-print-artifact handoff only. Execution remains NOT_RUN."
+    }
+  ]
+}

@@ -880,3 +880,10 @@ Decision 249 is applied after correcting its witness SHA; the FIFO sale-to-accou
 Decision 250 accepted `INV-012.retry_idempotency` for the supported duplicate-open-count guard: repeating the same warehouse/notes creation request rejects without changing the original session, line snapshot, timestamps, or sync cardinality. Current M02 count is 498 accepted and 146 open (100 PARTIAL, 28 MISSING, 18 BLOCKED). The candidate is pushed to the approved W3 ref and remains `NOT_RUN`.
 
 W3 latest verified head is `2050dc59e939e6feffa5fbc3f5f3311dec68ac14`. W1/W2 continue production on existing approved refs. Requested worker model/effort remains `gpt-6-luna` / `high` without independent runtime receipts; architect runtime config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:43 UTC
+
+Decision 251 accepted `BAR-002.cross_module`. The actual BarcodeLabelsPage product-selection and print-options route persists show-price and sends a different PDF through the captured printing layout callback. Current M02 count is 499 accepted and 145 open; evidence remains `NOT_RUN`.
+
+W3's latest verified worker head is `a8233f124df9205d5612d2debf84d081bdc5cf9a`. W1/W2 continue producing on approved refs; failure-split witnesses remain open. Requested worker model/effort remains `gpt-6-luna` / `high` without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
