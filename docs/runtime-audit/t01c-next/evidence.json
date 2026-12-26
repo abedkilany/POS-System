@@ -50558,6 +50558,21 @@
       "line": 54,
       "end_line": 137,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "2bb21b10450c9251b55ac259a26020860c276fc5",
+      "requirement_id": "SAL-003.invalid_boundary",
+      "witness_ref": "2bb21b10450c9251b55ac259a26020860c276fc5",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_missing_product_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL003-INVALID missing held-cart product is rejected and retained",
+      "reason": "The SalesPage restore route is given a persisted held cart whose product ID is absent from the catalog. It shows the user-visible missing-products message, keeps the restore entry available, and an independent SQLite read confirms the missing product ID remains in the held-cart JSON. This directly witnesses the unavailable-product boundary; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 21,
+      "end_line": 101,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88182,6 +88197,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 54,
         "end_line": 137,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-003.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The SalesPage restore route is given a persisted held cart whose product ID is absent from the catalog. It shows the user-visible missing-products message, keeps the restore entry available, and an independent SQLite read confirms the missing product ID remains in the held-cart JSON. This directly witnesses the unavailable-product boundary; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "2bb21b10450c9251b55ac259a26020860c276fc5",
+        "requirement_id": "SAL-003.invalid_boundary",
+        "witness_ref": "2bb21b10450c9251b55ac259a26020860c276fc5",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_missing_product_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003-INVALID missing held-cart product is rejected and retained",
+        "reason": "The SalesPage restore route is given a persisted held cart whose product ID is absent from the catalog. It shows the user-visible missing-products message, keeps the restore entry available, and an independent SQLite read confirms the missing product ID remains in the held-cart JSON. This directly witnesses the unavailable-product boundary; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 21,
+        "end_line": 101,
         "execution": "NOT_RUN"
       }
     }
