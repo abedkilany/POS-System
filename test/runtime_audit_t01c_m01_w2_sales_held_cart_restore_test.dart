@@ -48,6 +48,13 @@ void main() {
           cost: 4,
         ),
       );
+      final catalogRow = await SqliteMigrationManager.database!.customSelect(
+        'SELECT id, name, price FROM products WHERE id = ?',
+        variables: const [Variable<String>(productId)],
+      ).getSingle();
+      expect(catalogRow.read<String>('id'), productId);
+      expect(catalogRow.read<String>('name'), productName);
+      expect((catalogRow.read<num>('price')).toDouble(), unitPrice);
 
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('en'),

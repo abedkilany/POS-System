@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+  "scope": "Held-cart restore resolves its product from the persisted catalog",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-003.cross_module",
+      "axis": "cross_module",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+        "line": 19
+      },
+      "source_reference": "lib/features/sales/sales_page_held_carts_scanner.dart:166-179; lib/core/services/local_database_service.dart",
+      "verification_logic": "The owner-route workflow selects and holds a product-backed cart, independently reads the persisted product ID/name/price from SQLite, then restores the held line through SalesPage and verifies the same catalog product's visible quantity and total.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; catalog-to-cart restoration remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
