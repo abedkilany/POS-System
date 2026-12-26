@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-001.normal",
+      "manager": "M01",
+      "manager_head": "65cf123905b4575f1790dc7e3d1287b53fe62bcc",
+      "witness_revision": "65cf123905b4575f1790dc7e3d1287b53fe62bcc",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_draft_normal_test.dart",
+      "line": 13,
+      "end_line": 77,
+      "selector": "AUD-T01C-M01-W3-EXP001-NORMAL",
+      "reason": "The ExpensesPage owner form saves a Utilities/Electricity expense with the 42.50 fixture. Static review confirms the persisted row stores the expected title, category, amount, and Draft state, and the owner route reports it saved as a draft. This supports the normal draft-creation path; execution remains NOT_RUN."
+    }
+  ]
+}
