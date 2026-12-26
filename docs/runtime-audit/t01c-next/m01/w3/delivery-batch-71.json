@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "a64ca54cc19d30b8b76b95128812ae4a43c0367b",
+  "scope": "CSH-012 receipt print replay output behavior",
+  "bundle_summary": {
+    "keys": 0,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "CSH-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_cash_receipt_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-CSH012-RETRY_IDEMPOTENCY",
+        "line": 115
+      },
+      "verification_logic": "The receipt print witness replays the selected voucher after completion and observes a second external PDF call. It then overlaps two more calls and observes two more outputs, while querying the same single persisted receipt and unchanged 7.50 amount afterward. This records output replay behavior only and does not claim idempotency or a concurrency contract.",
+      "proposed_status": "BLOCKED_OWNER_CONTRACT",
+      "blocker": "The receipt print route has no stable operation identity or durable output deduplication. A completed replay launches another print, while persisted receipt state remains unchanged. Owner policy must define whether repeated external output is expected before this axis can close.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
