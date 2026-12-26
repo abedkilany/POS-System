@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CSH-003.cross_module",
+      "manager": "M01",
+      "manager_head": "5d7fa04adcbd85230c5d76f063de81a34f4eb702",
+      "witness_revision": "0fa00b21ced6ef1eaed09dd7a328b1f959358f1f",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+      "line": 18,
+      "end_line": 179,
+      "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
+      "reason": "The test drives the CashPage deposit route, then independently reads the linked posted cash operation, Cash Ledger transaction and Accounting journal entry. Both consumer records reference the same operation ID, and the ledger amount matches the fixture deposit. Static review of the route and CashOperationService confirms the module path; execution remains NOT_RUN."
+    }
+  ]
+}
