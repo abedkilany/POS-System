@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "dbe9b6421c6194c1725568c477b4ec1d81e151c2",
+  "scope": "Out-of-range accounting report date input",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "RPT-019.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_report_invalid_date_test.dart",
+        "selector": "AUD-T01C-M01-W2-RPT019-INVALID accounting report rejects a date before its supported range",
+        "line": 12
+      },
+      "source_reference": "lib/features/accounting/accounting_page_report_navigation.dart:173-181",
+      "verification_logic": "The selected accounting report route opens its custom range picker. The test switches to the user input mode, enters 12/31/1999 while the route's supported lower bound is 1/1/2000, submits, and asserts the dialog remains open with the visible before-range validation message.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; exact Flutter date-input message and interaction remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
