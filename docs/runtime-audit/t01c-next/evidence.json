@@ -49433,6 +49433,21 @@
       "line": 28,
       "end_line": 118,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "c4a887318e96a08253990a477b0219085ee27a40",
+      "requirement_id": "INV-003.cross_module",
+      "witness_ref": "c4a887318e96a08253990a477b0219085ee27a40",
+      "test_path": "test/runtime_audit_t01c_m02_w3_costing_sale_accounting_test.dart",
+      "selector": "AUD-T01C-M02-W3-INV-003-X-01 costing method setting reaches sale COGS and inventory journal",
+      "reason": "With FIFO selected, purchase layers at costs 2 and 6 are created; a one-unit sale consumes the first cost-2 layer. Durable sale_items and layer-consumption reads verify FIFO and unit cost 2. The posted sale journal independently shows COGS debit 2 and inventory asset credit 2, with the FIFO setting persisted. Accepts this costing-method-to-sale/accounting receiver handoff only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 156,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -85758,6 +85773,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 28,
         "end_line": 118,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-003.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "With FIFO selected, purchase layers at costs 2 and 6 are created; a one-unit sale consumes the first cost-2 layer. Durable sale_items and layer-consumption reads verify FIFO and unit cost 2. The posted sale journal independently shows COGS debit 2 and inventory asset credit 2, with the FIFO setting persisted. Accepts this costing-method-to-sale/accounting receiver handoff only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "c4a887318e96a08253990a477b0219085ee27a40",
+        "requirement_id": "INV-003.cross_module",
+        "witness_ref": "c4a887318e96a08253990a477b0219085ee27a40",
+        "test_path": "test/runtime_audit_t01c_m02_w3_costing_sale_accounting_test.dart",
+        "selector": "AUD-T01C-M02-W3-INV-003-X-01 costing method setting reaches sale COGS and inventory journal",
+        "reason": "With FIFO selected, purchase layers at costs 2 and 6 are created; a one-unit sale consumes the first cost-2 layer. Durable sale_items and layer-consumption reads verify FIFO and unit cost 2. The posted sale journal independently shows COGS debit 2 and inventory asset credit 2, with the FIFO setting persisted. Accepts this costing-method-to-sale/accounting receiver handoff only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 156,
         "execution": "NOT_RUN"
       }
     }

@@ -519,3 +519,8 @@ W1/W2/W3 continue productive work; HTTPS git auth is still unavailable, so new l
 Decision 248 accepted `PRD-023.restart` for quick-grid product creation surviving a real SQLite reopen and fresh AppStore hydration. The settings row, compatibility mirror, product ID, and quick slot were verified after reopen. Current M02 count is 496 accepted and 148 open; evidence remains `NOT_RUN`. The worker-local commit `248811014fb5a2ea8c2d7d02e3feae3be0295d70` is mirrored on W2's approved GitHub ref at `f440c191f92be95f2cdafc23252db5c7d45b4318`, whose tree matches the worker's local tree exactly.
 
 Workers continue production on the three approved refs. Requested worker model/effort remains `gpt-6-luna` / `high` without independent runtime receipts; architect runtime config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:41 UTC (ledger correction)
+
+Decision 249 is applied after correcting its witness SHA; the FIFO sale-to-accounting handoff is accepted and remains `NOT_RUN`. Current M02 count is 497 accepted and 147 open. W2's API-published branch was repaired after a truncated long-file transfer: `f440c191f92be95f2cdafc23252db5c7d45b4318` now has a tree exactly matching worker-local commit `248811014fb5a2ea8c2d7d02e3feae3be0295d70`, including the complete stock-expiry test and the quick-grid restart test. No test execution occurred.
