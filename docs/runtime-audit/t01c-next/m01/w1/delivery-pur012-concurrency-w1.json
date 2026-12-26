@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "368f0b792c911eb153e0c61099bc3a3d2fc256dd",
+  "source_ledger_head": "7e5fbf87ac6da8854785f3aeae1a4ac60edf3220",
+  "scope": "PUR-012.concurrency existing overlapping-refund witness gap",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-012.concurrency",
+      "axis": "concurrency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_purchase_return_refund_race_test.dart",
+        "selector": "concurrent purchase-return refunds cannot spend the same entitlement twice",
+        "line": 700
+      },
+      "verification_logic": "Static review finds two Future.wait requests with different keys and post-run assertions for aggregate refund amount, one cash-ledger row, one refund journal, and debit/credit totals. The test does not establish a deterministic overlap barrier, requires only a nonempty positive result rather than exactly one successful operation, and does not assert synchronization-event cardinality. The service computes refundable entitlement before entering the transaction and does not recheck it inside.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The existing candidate cannot establish the indexed concurrency boundary or prove all operation outcomes under a forced overlap. Runtime remains NOT_RUN; code inspection identifies the missing in-transaction entitlement check. Keep open pending a deterministic overlap witness and implementation/owner resolution.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

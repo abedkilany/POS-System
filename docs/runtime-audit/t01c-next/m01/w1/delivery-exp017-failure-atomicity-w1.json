@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "368f0b792c911eb153e0c61099bc3a3d2fc256dd",
+  "source_ledger_head": "7e5fbf87ac6da8854785f3aeae1a4ac60edf3220",
+  "scope": "EXP-017.failure_atomicity expense type rename save failure divergence",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-017.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_type_edit_failure_gap_test.dart",
+        "selector": "EXP-017.failure_atomicity failed type rename leaves UI ahead of SQLite",
+        "line": 17
+      },
+      "verification_logic": "Renames the default Office/Stationery expense type through ExpensesPage while SQLite triggers reject insert/update of the type settings row. The candidate reads durable type JSON before/after and checks the renamed type remains visible after the failed write. This is negative failure-state divergence evidence only; no rollback or atomic outcome is claimed.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The shared type catalog changes before sequential settings persistence. The candidate is NOT_RUN and does not establish failure atomicity pending rollback/compensation or an owner-defined failure policy.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
