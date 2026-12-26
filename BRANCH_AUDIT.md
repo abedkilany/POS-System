@@ -24,7 +24,7 @@ Initial remote branch count: **69**. The user-provided estimate of 69 is confirm
 | `DELETE_CANDIDATE` | 0 |
 | `BLOCKED` | 0 |
 
-No branch is classified `DELETE_CANDIDATE`: the unique branches have distinct reachable history and the existence of tags alone does not establish that source branches can be removed without disrupting work. No branch will be deleted in this audit.
+Dependency review now recommends 53 conditional delete candidates after owner approval. All 53 annotated tags preserve the original heads, and `DEPENDENCY_AUDIT.csv` maps every retained-document branch-name reference to its tag and SHA. No branch will be deleted in this audit.
 
 ## PR and resume linkage
 
@@ -37,3 +37,7 @@ A filename scan across the original 69 branch trees found `docs/runtime-audit` h
 ## Limitations
 
 The repository contains many historical commits. This audit establishes ref names, heads, ancestry coverage against the approved 16, and immutable commit objects; it does not certify semantic equivalence of every cherry-pick or reimplementation. Therefore every unapproved head is retained, and deletion count is zero. `ARCHIVE_MANIFEST.csv` status is verified: 53 annotated tags are present on GitHub and each peeled target matches the original branch head SHA.
+
+## M04 dependency review
+
+The retained M01/M02/M03 and audit documents were scanned for exact archived branch names. All 53 names are accounted for in audit documentation; no such branch name was found outside `docs/runtime-audit` in the retained refs. The per-name reference locations and archive replacements are in `DEPENDENCY_AUDIT.csv`. M01/M02/M03 resume branches and the nine exact worker delivery refs remain in the proposed keep set. The branch name lookups can use an archive tag/full SHA or be restored as writable branches from the tag. The M01 `manager_head` value noted in `BLOCKERS.md` is not an available Git commit object and remains an independent metadata ambiguity.

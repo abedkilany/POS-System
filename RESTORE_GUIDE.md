@@ -72,3 +72,7 @@ Do not move or overwrite archive tags. Verify a tag by comparing `git rev-parse 
 | `audit/t01c/next/m03/w3` | `archive/t01c/audit--t01c--next--m03--w3-7f4858c9abb7` | `7f4858c9abb700facff3d6f7963683b3608800d1` |
 | `audit/t01c/next/m03/w3-resume` | `archive/t01c/audit--t01c--next--m03--w3-resume-de4a325aaf0c` | `de4a325aaf0c98b538c31b0a8f4cfaf1ede3a419` |
 | `audit/t01c/preparation` | `archive/t01c/audit--t01c--preparation-d0d097c474d1` | `d0d097c474d1e33cbb9852edf1facc1bd6d52eb3` |
+
+## Resolve legacy branch-name references
+
+Before removing an archived source ref, use `DEPENDENCY_AUDIT.csv` to map the historical name to its immutable archive tag and full target SHA. For a read-only checkout use the SHA or tag directly. If the continuation needs a writable branch, create it locally from the tag with the restore command above. This preserves the original commit and avoids depending on the removed branch ref.

@@ -1,25 +1,33 @@
-# M04 Final Report — Branch Audit & Archiving
+# M04 Final Dependency Audit Report
 
 Repository: `abedkilany/POS-System`  
 Audit branch: `audit/t01c/m04/branch-audit`  
-Snapshot: 2026-12-26 UTC  
-Audited original branch count: **69**; current GitHub branch count after publishing M04: **70** (includes this audit branch)
+Current branch count: **70** (69 original refs plus M04)
 
-## Classification
+## Final recommendation
 
-- `KEEP_ACTIVE`: **7** in the original 69-ref inventory; the M04 audit branch is an additional active branch
-- `KEEP_DEPENDENCY`: **9**
-- `ARCHIVE_MERGED`: **9**
-- `ARCHIVE_UNIQUE`: **44**
-- `DELETE_CANDIDATE`: **0**
-- `BLOCKED`: **0**
+Recommend deleting the **53 archived refs** listed in `DELETE_CANDIDATES.md` after owner approval and a just-in-time per-branch SHA comparison. A recheck at 2026-12-26 01:27 UTC found all 53 branch heads unchanged from the archive manifest. Each head is preserved by its independently verified annotated tag and full SHA. `DEPENDENCY_AUDIT.csv` provides the evidence and tag/SHA replacement for every candidate. No branch or tag was deleted.
 
-Archive candidates: **53**. Annotated tags remotely verified: **53 / 53**. Proposed deletions: **0**. Expected branch count after currently proposed deletions: **70** (zero deletion proposals).
+| Current disposition | Count |
+|---|---:|
+| `KEEP_ACTIVE` (includes M04 audit branch) | 8 |
+| `KEEP_DEPENDENCY` | 9 |
+| Archived, deletion candidate after remap | 53 (9 ancestry-covered, 44 unique-history) |
+| `BLOCKED` for branch deletion | 0 |
+| Expected branches after approved candidate deletions | **17** |
 
-The seven active/architect branches and nine exact worker handoff branches remain. The 9 worker short IDs all match these full GitHub heads: `62be2066166d941d9bd2f5e31189332e547e94c1, dbe9b6421c6194c1725568c477b4ec1d81e151c2, 70f8ce8d0281ac4482ac99ec5e6c552ac4bbe296, dd902765492f38dafac8285505945f5cb049d73d, 8c4d743d6b3b399356392be312260ece35b2617e, 5a64c09d5f0624c1c2ee8e10b637d0095546a315, d55fe772c8a499e35e9c716b478a4cd918ccd1f6, c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9, a8746e31d2fa28d425edfec5c1519a7fe917bcef`. `BRANCH_INVENTORY.csv` records each branch's reason, head, commit date, protection state, and commit coverage. `ARCHIVE_MANIFEST.csv` maps every historical ref to its tag; all 53 remote peeled SHAs match the original heads.
+## Dependency and resume findings
 
-Unique history is present outside the approved set. No deletion is justified. Archive tags preserve the heads, but do not replace the original branches or authorize their removal. PR #1 is unrelated (`codex/p0-ci-auth` → `main`); branch-level PR evidence was not found in the currently listed PRs. A filename scan found HANDOVER in 18, CHECKPOINT in 67, EVIDENCE in 38, DECISION in 67, and source review artifacts in 67 original branch trees. Their individual contents and semantic equivalence were not manually reviewed; all heads are kept or tag-preserved. See `BLOCKERS.md` for limits. Model and reasoning telemetry are unavailable: `gpt-6-luna` / `high` are requested brief metadata only.
+18 archived names appear in retained HANDOVER/CHECKPOINT text, 40 in evidence/decision/manifest material, and all 53 in branch-inventory snapshots. No exact archived branch-name reference was found outside `docs/runtime-audit` in retained refs. `DEPENDENCY_AUDIT.csv` lists the source file/line and replacement tag/SHA for every name. The M01 architect resume and exact worker run refs, M02 architect/current worker refs, and M03 architect/production refs are in the 17-ref keep set. Since the initial inventory, 12 of the 16 keep refs advanced fast-forward and 4 remained unchanged; current heads and ancestry results are in `KEEP_REFS_CURRENT.csv`. Historical continuation refs can be restored from tags using `RESTORE_GUIDE.md`. Architect branches were not changed.
 
-## No-delete commands
+The M01 records also contain `manager_head=d062b1e7869d9200a2208f4c8b69fdd43aaa6ecf`, which is not a Git commit object in the fetched refs/tags. It may be an opaque manager identifier; owner clarification is needed if intended as a Git SHA. It is not a branch head among the 53 candidates; the requested M01 resume refs remain retained.
 
-No deletion commands are proposed. The M04 audit branch itself was created after the 69-branch inventory snapshot; classification totals in that inventory sum to 69. Including M04, current totals are 8 `KEEP_ACTIVE`, 9 `KEEP_DEPENDENCY`, 9 `ARCHIVE_MERGED`, 44 `ARCHIVE_UNIQUE`, 0 `DELETE_CANDIDATE`, and 0 `BLOCKED`.
+## Final SHA check
+
+Before deleting any candidate, verify its live head still equals `original_head_sha` in `ARCHIVE_MANIFEST.csv`. Stop if any ref moved. The pre-publication live-head check is recorded in `DEPENDENCY_AUDIT.csv` (53/53 matched, 0 moved). No deletion command was executed.
+
+See [BRANCH_INVENTORY.csv](BRANCH_INVENTORY.csv), [ARCHIVE_MANIFEST.csv](ARCHIVE_MANIFEST.csv), [DEPENDENCY_AUDIT.csv](DEPENDENCY_AUDIT.csv), [DELETE_CANDIDATES.md](DELETE_CANDIDATES.md), and [BLOCKERS.md](BLOCKERS.md).
+
+## Kept branch heads
+
+The 17-branch target set consists of `main`, `android-apk-build`, `audit/test-registry-v1`, `audit/t01c/next/architect-delivery`, `audit/t01c/next/m01/architect-resume`, `audit/t01c/next/architect-m02`, `audit/t01c/next/m03/architect-resume`, the nine worker delivery refs listed in `KEEP_REFS_CURRENT.csv`, and this M04 audit branch.
