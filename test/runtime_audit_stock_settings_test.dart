@@ -182,10 +182,11 @@ void main() {
         ],
       );
       await store.catalog.ensureProductCostsLoaded();
+      const fixtureExpectedAverage = (2 * 3 + 4 * 7) / 6;
       final weightedAverage = store.catalog.productCosts
           .singleWhere((cost) => cost.productId == 'w2-inv-003-costing')
           .averageCost;
-      expect(weightedAverage, greaterThan(0));
+      expect(weightedAverage, closeTo(fixtureExpectedAverage, 0.000001));
 
       await store.inventory.setInventoryCostingMethod(
         InventoryCostingMethod.weightedAverage,
@@ -212,7 +213,36 @@ void main() {
           InventoryCostingMethod.weightedAverage);
       expect(
         sale.items.single.lineCost,
-        closeTo(weightedAverage * 3, 0.000001),
+        closeTo(fixtureExpectedAverage * 3, 0.000001),
+      );
+      final durableSaleItem = await SqliteMigrationManager.database!
+          .customSelect(
+        '''
+        SELECT quantity, unit_cost, costing_method_at_sale
+        FROM sale_items WHERE sale_id = ? AND product_id = ?
+        ''',
+        variables: <Variable<Object>>[
+          Variable<String>(sale.id),
+          Variable<String>('w2-inv-003-costing'),
+        ],
+      ).getSingleOrNull();
+      expect(durableSaleItem, isNotNull);
+      expect(
+        durableSaleItem!.read<double>('quantity'),
+        3,
+      );
+      expect(
+        durableSaleItem.read<String>('costing_method_at_sale'),
+        InventoryCostingMethod.weightedAverage.code,
+      );
+      expect(
+        durableSaleItem.read<double>('unit_cost'),
+        closeTo(fixtureExpectedAverage, 0.000001),
+      );
+      expect(
+        durableSaleItem.read<double>('unit_cost') *
+            durableSaleItem.read<double>('quantity'),
+        closeTo(fixtureExpectedAverage * 3, 0.000001),
       );
     },
   );
