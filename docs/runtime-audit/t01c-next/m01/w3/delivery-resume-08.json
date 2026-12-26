@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "b05b94223a7dbea1dcd15dac9a2a3ec170b56cf1",
+  "scope": "ACC-017 fixed asset reversal and synchronization gaps",
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "ACC-017.reversal",
+      "owner": "M01-W3",
+      "old_status": "MISSING",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "MISSING",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/accounting/accounting_page_advanced_assets.dart",
+          "lines": "280-315",
+          "rationale": "The owner route submits fixed-asset creation with acquisition value, accounts, payment mode, and attribution; no compensating action appears in this create handler."
+        },
+        {
+          "path": "lib/core/services/accounting_service_fixed_assets.dart",
+          "lines": "3-20, 94-147, 152-255",
+          "rationale": "createFixedAsset writes the asset and posts an acquisition journal in one transaction; cash purchases additionally write cash operation, ledger, balance, and drawer state, then audit. The inspected fixed-asset service has no disposal or reverse-creation method."
+        },
+        {
+          "path": "docs/runtime-audit/DECISIONS.md",
+          "lines": "70-73",
+          "rationale": "The owner-approved OD-007 policy requires safe compensation/reversal for posted financial/inventory operations and says missing implementations are gaps, never N/A."
+        }
+      ],
+      "rationale": "Fixed-asset creation is a posted financial operation with a durable asset and acquisition journal; cash mode adds cash state. The inspected owner/service route has no reversal or disposal operation that compensates these linked effects. The key remains MISSING/open; no runtime defect or execution is claimed.",
+      "expected_invariant": "A permitted fixed-asset reversal preserves the original asset/acquisition history and records linked compensating journal/cash effects; an invalid or denied reversal leaves all related rows and balances unchanged.",
+      "minimal_proposed_fix": "Under separately authorized production scope, add a linked disposal/reversal workflow that guards asset status/version, posts balanced compensation, adjusts cash only when the original transaction requires it, and retains original records.",
+      "future_focused_test": "Drive the Accounting fixed-asset owner route, reverse a non-cash acquisition and a cash-drawer acquisition, and independently assert asset status, original/reversal journals, cash ledger, drawer balance, audit linkage, and denied/repeat behavior.",
+      "test_status": "No assigned reversal witness is linked in the current central row; no test added because implementation is absent and execution is not authorized.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-017.sync",
+      "owner": "M01-W3",
+      "old_status": "MISSING",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "MISSING",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/core/services/accounting_service_fixed_assets.dart",
+          "lines": "94-147, 152-255",
+          "rationale": "The fixed-asset owner operation writes fixed_assets and its acquisition journal, and may also write cash operations and ledger state. The inspected method has no explicit sync enqueue or delivery call."
+        },
+        {
+          "path": "lib/core/snapshot/unified_snapshot.dart",
+          "lines": "128-161",
+          "rationale": "The registered accounting/cash snapshot collection lists contain no fixed_assets or depreciation records."
+        },
+        {
+          "path": "docs/runtime-audit/DECISIONS.md",
+          "lines": "71-73",
+          "rationale": "OD-021 explicitly requires fixed assets and related accounting data to sync among authorized devices inside the same company."
+        },
+        {
+          "path": "docs/runtime-audit/ACC_SOURCE_REVIEW.md",
+          "lines": "48",
+          "rationale": "The existing source review records that fixed-asset/depreciation tables are absent from inspected snapshot/table mapping and no alternate registered sync mapping was found."
+        }
+      ],
+      "rationale": "The current source supports the recorded gap: the local fixed-asset/journal write is not represented in the inspected snapshot or alternate sync registry. No authorized receiver state or delivery/ACK evidence exists in this scope.",
+      "expected_invariant": "An authorized same-company receiver obtains the exact fixed-asset and acquisition state, including required cash-linked effects, with company isolation and an explicit delivery/ACK or recoverable error.",
+      "minimal_proposed_fix": "Under separately authorized production scope, register fixed-asset and depreciation state in an authorized sync/export/import contract with company isolation, conflict ordering, and delivery/ACK behavior.",
+      "future_focused_test": "On isolated source/receiver stores, create a fixed asset in both payment modes, synchronize, independently query asset/journal/cash state at the receiver, and assert no cross-company disclosure.",
+      "test_status": "No successful sync witness is linked in the current central row; no test added because the supported delivery contract is absent.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
