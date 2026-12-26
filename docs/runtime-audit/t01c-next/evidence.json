@@ -49973,6 +49973,21 @@
       "line": 14,
       "end_line": 93,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "814761a4405e63bec34f0018bdf801c27373229b",
+      "requirement_id": "SAL-016.physical_reads_writes",
+      "witness_ref": "814761a4405e63bec34f0018bdf801c27373229b",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_cart_quantity_ui_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL016-NORMAL sale cart quantity action updates the visible line total",
+      "reason": "The witness drives the SalesPage draft quantity control, then independently queries SQLite sales-row counts before and after the edit and the product's stock-movement count. Both durable counts remain unchanged, matching the draft-only operation; the store sales projection is also empty. This directly checks the relevant no-posting physical state without claiming a durable cart write. Static review only; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 102,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86894,6 +86909,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 93,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-016.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness drives the SalesPage draft quantity control, then independently queries SQLite sales-row counts before and after the edit and the product's stock-movement count. Both durable counts remain unchanged, matching the draft-only operation; the store sales projection is also empty. This directly checks the relevant no-posting physical state without claiming a durable cart write. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "814761a4405e63bec34f0018bdf801c27373229b",
+        "requirement_id": "SAL-016.physical_reads_writes",
+        "witness_ref": "814761a4405e63bec34f0018bdf801c27373229b",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_cart_quantity_ui_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL016-NORMAL sale cart quantity action updates the visible line total",
+        "reason": "The witness drives the SalesPage draft quantity control, then independently queries SQLite sales-row counts before and after the edit and the product's stock-movement count. Both durable counts remain unchanged, matching the draft-only operation; the store sales projection is also empty. This directly checks the relevant no-posting physical state without claiming a durable cart write. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 102,
         "execution": "NOT_RUN"
       }
     }
