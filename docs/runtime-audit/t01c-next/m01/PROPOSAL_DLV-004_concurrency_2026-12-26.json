@@ -35,6 +35,6 @@
     "independent_expected_outcomes": "The observer sees four calls and four PDF outputs, including the two overlapping calls. Independent SQL reads before and after dispatch return identical delivery_notes sale_id, status, and deleted_at fields. No widget exception is observed.",
     "accepted_case_keys_before_proposal": []
   },
-  "same_blob_overlap_review": "The pinned test file is also cited for other DLV-004 axes. This concurrency proposal relies on its separate barrier window and assertions at lines 201-217; it does not reuse those axes' assertions. The central DLV-004.concurrency row has no accepted case key.",
+  "same_blob_overlap_review": "The pinned accepted DLV-004 normal, permissions, and physical-read witnesses use revision 64f6cd254729018016caa65eeab3e493fffe0225 and full-file SHA-256 a9f4d347f5e8faf3fc3e127db6487f73cf97f3ec9daa80ef541dc23fbfb89684. This concurrency candidate uses revision d92ecff7fa16b541526761849112eba84b6e7505 and full-file SHA-256 a02ccbf15be29a57e6db7a91e91b38d8501f5ec9a468fc13da02ebb983035b50, so it is a different blob and adds a separate barrier window at lines 201-217. The central DLV-004.concurrency row has no accepted case key.",
   "rationale": "Two owner-route print operations overlap while external output is held behind a barrier. Each explicit intent produces one PDF, and durable delivery-note state remains identical before and after the overlapping dispatches. This is a static acceptance proposal only; no execution or central acceptance is claimed."
 }
