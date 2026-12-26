@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "proposal_type": "central_review_acceptance",
+  "requirement_id": "EXP-010.concurrency",
+  "owner": "M01",
+  "lane": "M01-W3",
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "current_status": "PARTIAL",
+  "current_category": "UNRESOLVED",
+  "proposed_status": "ACCEPTED_NOT_RUN",
+  "proposed_category": "SCOPED_DIRECT_WITNESS",
+  "execution": "NOT_RUN",
+  "source_evidence": [
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/features/expenses/expenses_page_split_01.dart",
+      "lines": "282-289",
+      "rationale": "The ExpensesPage statement owner action invokes printExpenseStatementForPeriod from the statement button."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/account_statement_pdf_service.dart",
+      "lines": "87-141",
+      "rationale": "The expense statement path renders the supplied list and dispatches through PrintService without a business-state mutation call."
+    }
+  ],
+  "test_witness": {
+    "revision": "21313544cc0f33d8e784e6acb731294c3e371c88",
+    "path": "test/runtime_audit_t01c_m01_w3_expense_statement_concurrency_test.dart",
+    "selector": "AUD-T01C-M01-W3-EXP010-CONCURRENCY: overlapping expense statements return separate PDFs without changing expense rows",
+    "lines": "67-150",
+    "full_file_sha256": "94c34c31c301c268585e6569f2e3846b04e149d4949355e15c08f4d11aed3b15",
+    "fixture": "Isolated phase-5 SQLite store with one dated expense for 18.25. The actual ExpensesPage statement route is driven through its date and account filter dialogs. A custom PrintingPlatform holds the first layoutPdf callback behind a Completer barrier.",
+    "independent_expected_outcomes": "While the first statement dispatch is held, a second owner-route request traverses the same filters. The observer sees two calls and two valid PDF outputs after release. Independent SQL reads before and after match the expense title, category, amount, and status exactly; no widget exception is observed.",
+    "accepted_case_keys_before_proposal": []
+  },
+  "rationale": "The controlled barrier proves two overlapping statement intents reach external dispatch; direct durable-state reads verify the expense remains unchanged. The central row has no accepted case key, and this uniquely scoped test is separate from the older W05 witness. No test was run and no central acceptance is claimed."
+}
