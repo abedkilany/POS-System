@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-008.reversal",
+      "manager": "M01",
+      "manager_head": "894ff200291aebbdcbac2a40e80b894f264af2ae",
+      "witness_revision": "894ff200291aebbdcbac2a40e80b894f264af2ae",
+      "test_path": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart",
+      "line": 14,
+      "end_line": 131,
+      "selector": "AUD-T01C-M01-W3-SAL008-REVERSAL",
+      "reason": "The witness creates a full sale return then edits it to one returned unit. It checks the durable credit-note version and source-sale identity, original return journal reversal and exactly one linked reversal journal, source-sale status becoming Partially Returned, and warehouse stock changing from five to four. This supports compensation and attribution for sale-return editing; execution remains NOT_RUN."
+    }
+  ]
+}
