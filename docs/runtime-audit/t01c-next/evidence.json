@@ -92128,6 +92128,67 @@
         ],
         "declaration_sha256": "e15a52c063fa9471444e8187d7b0c5c7cd239596ae3364b23c9a783ea051943d"
       }
+    },
+    "PUR-020.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The PurchasesPage owner route edits a received purchase and the resulting persisted quantity change is followed across modules. Direct SQLite reads verify receipt/reversal/repost stock movements net to the edited quantity and the original posted purchase journal is reversed and linked to the single replacement journal for the edited version. This closes cross-module propagation without reopening the already accepted normal or permission axes; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "98024e727219d0389707c809842eebc063b13b09",
+        "requirement_id": "PUR-020.cross_module",
+        "witness_ref": "98024e727219d0389707c809842eebc063b13b09",
+        "test_path": "test/runtime_audit_t01c_m01_w3_received_purchase_edit_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W3-PUR020-NORMAL-OWNER-ROUTE",
+        "reason": "The PurchasesPage owner route edits a received purchase and the resulting persisted quantity change is followed across modules. Direct SQLite reads verify receipt/reversal/repost stock movements net to the edited quantity and the original posted purchase journal is reversed and linked to the single replacement journal for the edited version. This closes cross-module propagation without reopening the already accepted normal or permission axes; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 53,
+        "end_line": 211,
+        "assertions": [
+          {
+            "line": 103,
+            "expression": "expect(purchase.isReceived, isTrue);"
+          },
+          {
+            "line": 106,
+            "expression": "final originalJournal = await SqliteMigrationManager.database!.customSelect("
+          },
+          {
+            "line": 111,
+            "expression": "expect(originalJournal.read<String>('status'), 'posted');"
+          },
+          {
+            "line": 138,
+            "expression": "expect(updatedHeader['status'], 'Received');"
+          },
+          {
+            "line": 139,
+            "expression": "expect(updatedHeader['version'], greaterThan(originalHeader['version'] as int));"
+          },
+          {
+            "line": 140,
+            "expression": "expect(updatedHeader['payment_status'], originalHeader['payment_status']);"
+          },
+          {
+            "line": 141,
+            "expression": "expect(updatedHeader['paid_amount'], originalHeader['paid_amount']);"
+          },
+          {
+            "line": 142,
+            "expression": "expect(updatedHeader['supplier_id'], _supplierId);"
+          },
+          {
+            "line": 143,
+            "expression": "expect(updatedLine['product_id'], _productId);"
+          },
+          {
+            "line": 144,
+            "expression": "expect(updatedLine['quantity'], 3);"
+          }
+        ],
+        "declaration_sha256": "00a8f9258979478d37bdda02f641be2e3a6111091d54180f7a78df72bf3a1290"
+      }
     }
   },
   "reopened": {

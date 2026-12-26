@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-020.cross_module",
+      "manager": "M01",
+      "manager_head": "98024e727219d0389707c809842eebc063b13b09",
+      "witness_revision": "98024e727219d0389707c809842eebc063b13b09",
+      "test_path": "test/runtime_audit_t01c_m01_w3_received_purchase_edit_owner_route_test.dart",
+      "line": 53,
+      "end_line": 211,
+      "selector": "AUD-T01C-M01-W3-PUR020-NORMAL-OWNER-ROUTE",
+      "reason": "The PurchasesPage owner route edits a received purchase and the resulting persisted quantity change is followed across modules. Direct SQLite reads verify receipt/reversal/repost stock movements net to the edited quantity and the original posted purchase journal is reversed and linked to the single replacement journal for the edited version. This closes cross-module propagation without reopening the already accepted normal or permission axes; execution remains NOT_RUN."
+    }
+  ]
+}

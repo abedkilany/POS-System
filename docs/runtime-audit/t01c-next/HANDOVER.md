@@ -609,3 +609,8 @@ Continue active production and parallel review. Always use the central ledger fo
 ## M01 continuation batch 24 — 2026-12-26 16:00 UTC
 
 قُبل ساكناً `ACC-005.sync`: الحدث المحفوظ في `sync_changes_v1` يضم صف ربط الدور والصف القديم معاً تحت `cash_accounting_delta`، وتطابقهما مع durable settings rows مثبت مباشرة من SQLite. لم يُدّعِ وصول خارجي أو ACK. التنفيذ `NOT_RUN`. الحالة: 2455 مقبول ساكناً، 419 جزئياً، 509 مفقوداً، 45 محجوباً؛ المفتوح 973. ضمن M01: 753 مقبول، 79 جزئي، 52 مفقود، 15 محجوب، و146 مفتوح (W1=24, W2=44, W3=77).
+
+
+## M01 continuation batch 25 — 2026-12-26 16:30 UTC
+
+قُبل ساكناً `PUR-020.cross_module`: تعديل شراء مستلم من واجهة Purchases يغيّر حركات المخزون، ويعكس القيد الأصلي ويرحل قيداً بديلاً مرتبطاً. هذا يدعم تكامل Purchases مع Inventory وAccounting؛ لم يُحتسب كمحور normal أو permissions. التنفيذ `NOT_RUN`. الحالة: 2456 مقبول ساكناً، 418 جزئياً، 509 مفقوداً، 45 محجوباً؛ المفتوح 972. ضمن M01: 754 مقبول، 78 جزئي، 52 مفقود، 15 محجوب، و145 مفتوح (W1=24, W2=44, W3=76).

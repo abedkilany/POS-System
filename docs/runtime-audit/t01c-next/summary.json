@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 419,
-    "ACCEPTED_NOT_RUN": 2455,
+    "PARTIAL": 418,
+    "ACCEPTED_NOT_RUN": 2456,
     "BLOCKED": 45,
     "MISSING": 509
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 71.6161,
-  "newly_accepted": 1143,
+  "accepted_percent_after": 71.6453,
+  "newly_accepted": 1144,
   "reopened_or_unanchored": 11,
-  "net_change": 1132,
-  "open_mandatory": 973,
-  "open_historical_planning": 246,
+  "net_change": 1133,
+  "open_mandatory": 972,
+  "open_historical_planning": 245,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 749,
+    "M01": 750,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 146,
+    "M01": 145,
     "M02": 363,
     "M03": 464
   },
@@ -94,7 +94,7 @@
       "accepted_authored_declarations": 8,
       "independently_new_accepted": 213,
       "newly_opened_again": 1,
-      "remaining": 146,
+      "remaining": 145,
       "lanes": {
         "M01-W1": {
           "assigned": 308,
@@ -114,11 +114,11 @@
         },
         "M01-W3": {
           "assigned": 300,
-          "ACCEPTED_NOT_RUN": 223,
-          "PARTIAL": 48,
+          "ACCEPTED_NOT_RUN": 224,
+          "PARTIAL": 47,
           "MISSING": 27,
           "BLOCKED": 2,
-          "still_open": 77
+          "still_open": 76
         }
       }
     },
@@ -274,7 +274,7 @@
       "branch": "audit/t01c/next/m01/w1-run-2026-12-25",
       "head": "ccbda021af65917a542c79c663d6b4ad1b2b01ef",
       "assigned_keys": 299,
-      "state": "CONTINUATION_ACTIVE; architect review batch 353 recorded; execution NOT_RUN",
+      "state": "CONTINUATION_ACTIVE; architect review batch 354 recorded; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w1_customer_aging_test.dart",
         "test/runtime_audit_t01c_m01_w1_customer_delete_path_test.dart",
@@ -324,7 +324,7 @@
       "branch": "audit/t01c/next/m01/w2-run-2026-12-25",
       "head": "c70a193bbdca1ef7712178776bcb42dbe624c73c",
       "assigned_keys": 299,
-      "state": "CONTINUATION_ACTIVE; architect review batch 353 recorded; execution NOT_RUN",
+      "state": "CONTINUATION_ACTIVE; architect review batch 354 recorded; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w2_account_role_boundary_test.dart",
         "test/runtime_audit_t01c_m01_w2_account_role_consumer_test.dart",
@@ -365,9 +365,9 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m01/w3-run-2026-12-25",
-      "head": "fca0536e77f4817914546a0349dd567a5e41c80b",
+      "head": "98024e727219d0389707c809842eebc063b13b09",
       "assigned_keys": 300,
-      "state": "CONTINUATION_ACTIVE; architect review batch 353 recorded; execution NOT_RUN",
+      "state": "CONTINUATION_ACTIVE; architect review batch 354 recorded; execution NOT_RUN",
       "authored_paths": [
         "test/runtime_audit_t01c_m01_w3_accounting_mutation_sync_test.dart",
         "test/runtime_audit_t01c_m01_w3_accounting_sync_idempotency_test.dart",
@@ -386,7 +386,8 @@
         "test/runtime_audit_t01c_m01_w3_received_purchase_edit_permission_test.dart",
         "test/runtime_audit_t01c_m01_w3_cash_flow_statement_permission_test.dart",
         "test/runtime_audit_t01c_m01_w3_manufacturing_cost_report_physical_reads_test.dart",
-        "test/runtime_audit_t01c_m01_w3_manufacturing_cost_report_status_boundary_test.dart"
+        "test/runtime_audit_t01c_m01_w3_manufacturing_cost_report_status_boundary_test.dart",
+        "test/runtime_audit_t01c_m01_w3_received_purchase_edit_owner_route_test.dart"
       ],
       "shared_support_paths": [],
       "claimed": 30,
@@ -398,7 +399,7 @@
         "REJECTED": 1
       },
       "closed_in_ledger": 27,
-      "open_lane_keys": 77,
+      "open_lane_keys": 76,
       "authored_declarations": 14,
       "accepted_authored_declarations": 12,
       "execution": "NOT_RUN",
@@ -664,31 +665,31 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 16:00 UTC",
+    "timestamp_utc": "2026-12-26 16:30 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "c15cc97",
+    "architect_head_before_batch": "21ad168",
     "worker_heads": {
       "M01-W1": "ccbda021af65917a542c79c663d6b4ad1b2b01ef",
       "M01-W2": "c70a193bbdca1ef7712178776bcb42dbe624c73c",
-      "M01-W3": "fca0536e77f4817914546a0349dd567a5e41c80b"
+      "M01-W3": "98024e727219d0389707c809842eebc063b13b09"
     },
-    "worker_state": "Three workers active on disjoint M01 follow-up keys; batch 353 accepted exact sync payload evidence.",
+    "worker_state": "Three workers active on disjoint M01 follow-up keys; batch 354 accepted owner purchase cross-module state evidence.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 753,
-      "PARTIAL": 79,
+      "ACCEPTED_NOT_RUN": 754,
+      "PARTIAL": 78,
       "MISSING": 52,
       "BLOCKED": 15,
-      "open": 146,
+      "open": 145,
       "lane_open": {
         "M01-W1": 24,
         "M01-W2": 44,
-        "M01-W3": 77,
+        "M01-W3": 76,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "353 (1 accepted mandatory pair: ACC-005.sync)",
+    "accepted_decisions": "354 (1 accepted mandatory pair: PUR-020.cross_module)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
