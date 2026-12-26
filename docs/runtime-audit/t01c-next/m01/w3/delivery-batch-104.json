@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "7301bc7154af6fc0199f8d69de99ffa0b9e62caa",
+  "scope": "EXP-010 no-source-row date range boundary",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-010.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP010-INVALID-BOUNDARY-EMPTY-RANGE",
+        "line": 319
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_print_test.dart#L319",
+      "verification_logic": "Seed one durable expense dated 2001, accept the current-date default statement range, and drive the print owner route. Independently assert that the excluded source row remains unchanged, while the platform observer receives one PDF dispatch and no UI exception occurs for the range with no matching source rows. PDF contents are not decoded; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN. The test observes dispatch and source preservation, not semantic PDF contents.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}

@@ -315,4 +315,73 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  // AUD-T01C-M01-W3-EXP010-INVALID-BOUNDARY-EMPTY-RANGE
+  testWidgets(
+    'expense statement dispatch tolerates a date range with no source rows',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateExpense(Expense(
+          id: 'm01-w3-exp010-empty-range-expense',
+          title: 'W3 Excluded Statement Fixture',
+          category: 'Office',
+          amount: 15,
+          originalAmount: 1500,
+          originalCurrency: 'USD',
+          date: DateTime(2001, 1, 1),
+          notes: 'outside current default statement range',
+          status: 'Posted',
+        ));
+        await _setExpenseViewer(ready);
+        return ready;
+      }))!;
+      final observer = _ExpensePrintObserver();
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final before = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT COUNT(*) AS row_count, amount FROM expenses '
+            'WHERE id = ?',
+            variables: const <Variable<Object>>[
+              Variable<String>('m01-w3-exp010-empty-range-expense'),
+            ],
+          ).getSingle());
+      expect(before!.read<int>('row_count'), 1);
+      expect(before.read<double>('amount'), 15);
+
+      await tester.tap(find.text(tr.text('print_expense_statement')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      await tester.tap(find.text(tr.text('save')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      if (find.text('Expense account filter').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      }
+
+      expect(observer.calls, 1);
+      expect(observer.outputs, hasLength(1));
+      expect(String.fromCharCodes(observer.outputs.single), startsWith('%PDF-'));
+      final after = await tester.runAsync(() async =>
+          SqliteMigrationManager.database!.customSelect(
+            'SELECT COUNT(*) AS row_count, amount FROM expenses '
+            'WHERE id = ?',
+            variables: const <Variable<Object>>[
+              Variable<String>('m01-w3-exp010-empty-range-expense'),
+            ],
+          ).getSingle());
+      expect(after!.data, before.data);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
