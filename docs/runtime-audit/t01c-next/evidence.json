@@ -91802,6 +91802,108 @@
         ],
         "declaration_sha256": "5d81cc958cd28b2a9cee8cff87e444333b8080294c2de163da5bd9bfef997b3a"
       }
+    },
+    "ACC-016.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner tax configuration changes are followed by two persisted purchases using the default standard and zero-rated profiles. Fixture-derived 113.50 gross cost is independently read with purchase_items and posted journal_lines; account IDs, debit/credit signs and exact net/VAT values match 100 + 13.50 for standard and 113.50 + 0 for zero-rated. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "1d797ddd61cd751dbdc3a7e3e0d061f6d117c722",
+        "requirement_id": "ACC-016.calculation",
+        "witness_ref": "1d797ddd61cd751dbdc3a7e3e0d061f6d117c722",
+        "test_path": "test/runtime_audit_t01c_m01_w2_tax_configuration_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC016-CALC default VAT rate and profile drive persisted purchase journal amounts",
+        "reason": "The owner tax configuration changes are followed by two persisted purchases using the default standard and zero-rated profiles. Fixture-derived 113.50 gross cost is independently read with purchase_items and posted journal_lines; account IDs, debit/credit signs and exact net/VAT values match 100 + 13.50 for standard and 113.50 + 0 for zero-rated. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 146,
+        "assertions": [
+          {
+            "line": 53,
+            "expression": "'SELECT tax_profile_id FROM products WHERE id = ?',"
+          },
+          {
+            "line": 58,
+            "expression": "expect(productRow.read<String>('tax_profile_id'), isEmpty);"
+          },
+          {
+            "line": 61,
+            "expression": "expect(store.runtime.profile.defaultTaxProfileId, TaxProfile.standardId);"
+          },
+          {
+            "line": 104,
+            "expression": "expect(<String>{inventory, inputVat, payables}, hasLength(3));"
+          },
+          {
+            "line": 107,
+            "expression": "'SELECT purchase_id, quantity, unit_cost FROM purchase_items '"
+          },
+          {
+            "line": 114,
+            "expression": "expect(persistedItems, hasLength(2));"
+          },
+          {
+            "line": 116,
+            "expression": "expect(item.read<double>('quantity'), quantity);"
+          },
+          {
+            "line": 117,
+            "expression": "expect(item.read<double>('unit_cost'), grossUnitCost);"
+          },
+          {
+            "line": 120,
+            "expression": "expect(await _postedAmounts(taxablePurchase.id), <String, (double, double)>{"
+          },
+          {
+            "line": 125,
+            "expression": "expect(await _postedAmounts(zeroRatedPurchase.id), <String, (double, double)>{"
+          }
+        ],
+        "declaration_sha256": "ce6656565af6008a5f9072e3796be84dd36a9cd032bc80351f63f3ac6b68b35c"
+      }
+    },
+    "SAL-013.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The print operation is observed at the platform method channel: the test drives onLayout/onCompleted, captures the actual PDF bytes, verifies the invoice-number job name and PDF signature, and directly compares a SQLite snapshot covering sales, sale_items, inventory, journal, payment, account and sync tables before and after. This closes physical artifact/read-no-write behavior without claiming semantic PDF body calculations. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+        "requirement_id": "SAL-013.physical_reads_writes",
+        "witness_ref": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+        "test_path": "test/runtime_audit_w01_sales_behavior_test.dart",
+        "selector": "AUD-T01C-W01-0040 printing a sale invoice delivers the invoice PDF",
+        "reason": "The print operation is observed at the platform method channel: the test drives onLayout/onCompleted, captures the actual PDF bytes, verifies the invoice-number job name and PDF signature, and directly compares a SQLite snapshot covering sales, sale_items, inventory, journal, payment, account and sync tables before and after. This closes physical artifact/read-no-write behavior without claiming semantic PDF body calculations. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1691,
+        "end_line": 1748,
+        "assertions": [
+          {
+            "line": 1743,
+            "expression": "expect(printed, hasLength(1));"
+          },
+          {
+            "line": 1744,
+            "expression": "expect(printed.single['name'], sale.invoiceNo);"
+          },
+          {
+            "line": 1745,
+            "expression": "expect(documents, hasLength(1));"
+          },
+          {
+            "line": 1746,
+            "expression": "expect(String.fromCharCodes(documents.single.take(5)), '%PDF-');"
+          },
+          {
+            "line": 1747,
+            "expression": "expect(await _businessSnapshot(), before);"
+          }
+        ],
+        "declaration_sha256": "a488ba7c2453bec31ddf6c3bb3d353f4ac73401fdb93ecf89c1fa4491c10c22d"
+      }
     }
   },
   "reopened": {

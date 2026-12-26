@@ -50,6 +50,6 @@ audit/t01c/next/m01/w3-resume-2026-12-25,a1017d64d641e79805305cb3d76a121fc625559
 audit/t01c/next/m01/w1-active-2026-12-25,666af6e2df9f848f7629962440a81619f603c67f,current-next,M01-W1 worker,worker stopped; head/remote match; last commit preserves duplicate ACC-018 permission candidate; GPT-6 Luna High assigned
 audit/t01c/next/m01/w2-active-2026-12-25,bc97c1272f4f522b4a6f07fefb2e8028a3492407,current-next,M01-W2 worker,worker stopped; head/remote match; last commit preserves unreviewed credit-expense settlement candidate; GPT-6 Luna High assigned
 audit/t01c/next/m01/w3-active-2026-12-25,c81e98754d2c2de53994746c813b7f02a06514b2,current-next,M01-W3 worker,worker stopped; head/remote match; no uncommitted files; GPT-6 Luna High assigned
-audit/t01c/next/m01/w1-run-2026-12-25,7509f21cca8c7489398fd350456a0d4a4020697a,current-next,M01-W1 worker,active M01 continuation; architect review batch 349 recorded; execution NOT_RUN
-audit/t01c/next/m01/w2-run-2026-12-25,7f7817fe21690ab4a31c03e89325c9bceb30e440,current-next,M01-W2 worker,active M01 continuation; architect review batch 349 recorded; execution NOT_RUN
-audit/t01c/next/m01/w3-run-2026-12-25,fca0536e77f4817914546a0349dd567a5e41c80b,current-next,M01-W3 worker,active M01 continuation; architect review batch 349 recorded; execution NOT_RUN
+audit/t01c/next/m01/w1-run-2026-12-25,7509f21cca8c7489398fd350456a0d4a4020697a,current-next,M01-W1 worker,active M01 continuation; architect review batch 350 recorded; execution NOT_RUN
+audit/t01c/next/m01/w2-run-2026-12-25,1d797ddd61cd751dbdc3a7e3e0d061f6d117c722,current-next,M01-W2 worker,active M01 continuation; architect review batch 350 recorded; execution NOT_RUN
+audit/t01c/next/m01/w3-run-2026-12-25,fca0536e77f4817914546a0349dd567a5e41c80b,current-next,M01-W3 worker,active M01 continuation; architect review batch 350 recorded; execution NOT_RUN

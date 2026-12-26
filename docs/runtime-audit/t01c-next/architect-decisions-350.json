@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-016.calculation",
+      "manager": "M01",
+      "manager_head": "1d797ddd61cd751dbdc3a7e3e0d061f6d117c722",
+      "witness_revision": "1d797ddd61cd751dbdc3a7e3e0d061f6d117c722",
+      "test_path": "test/runtime_audit_t01c_m01_w2_tax_configuration_calculation_test.dart",
+      "line": 36,
+      "end_line": 146,
+      "selector": "AUD-T01C-M01-W2-ACC016-CALC default VAT rate and profile drive persisted purchase journal amounts",
+      "reason": "The owner tax configuration changes are followed by two persisted purchases using the default standard and zero-rated profiles. Fixture-derived 113.50 gross cost is independently read with purchase_items and posted journal_lines; account IDs, debit/credit signs and exact net/VAT values match 100 + 13.50 for standard and 113.50 + 0 for zero-rated. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SAL-013.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+      "witness_revision": "9f65f04fa7fedc9dc74be5c22ad8310a8d0fd8b9",
+      "test_path": "test/runtime_audit_w01_sales_behavior_test.dart",
+      "line": 1691,
+      "end_line": 1748,
+      "selector": "AUD-T01C-W01-0040 printing a sale invoice delivers the invoice PDF",
+      "reason": "The print operation is observed at the platform method channel: the test drives onLayout/onCompleted, captures the actual PDF bytes, verifies the invoice-number job name and PDF signature, and directly compares a SQLite snapshot covering sales, sale_items, inventory, journal, payment, account and sync tables before and after. This closes physical artifact/read-no-write behavior without claiming semantic PDF body calculations. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
