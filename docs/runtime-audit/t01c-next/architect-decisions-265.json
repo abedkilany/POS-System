@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-016.normal",
+      "manager": "M01",
+      "manager_head": "8296f754a435f385d80f0aba4e2db0b3a7560815",
+      "witness_revision": "8296f754a435f385d80f0aba4e2db0b3a7560815",
+      "test_path": "test/runtime_audit_t01c_m01_w1_inventory_variance_report_ui_test.dart",
+      "line": 13,
+      "end_line": 101,
+      "selector": "RPT-016.normal owner route shows the approved inventory count variance row",
+      "reason": "The test creates and approves an inventory count with five system units and six counted units, opens Accounting > Financial reports > Inventory > Inventory count variances, and asserts the visible table row for the exact count and product. It displays system 5.000, counted 6.000 and difference 1.000. This is a direct visible owner-route report result, with no PDF calculation claim; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
