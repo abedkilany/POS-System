@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "d9d84768383ad461496f5a32a79aa4c6876f141e",
+  "scope": "EXP-012 second preference write failure and partial durable catalog state",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "EXP-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_catalog_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP012-FAILURE-ATOMICITY",
+        "line": 1
+      },
+      "verification_logic": "Inject an SQLite abort on the second expense catalog settings write after the category preference write has persisted. The witness expects an observable failure and compares both settings keys, showing the category key changed while the type key stayed at its prior value. This documents a non-atomic persistence boundary and does not propose closure.",
+      "proposed_status": "BLOCKED_TECHNICAL",
+      "blocker": "Catalog category and type preferences are persisted by sequential independent writes; the app has no transaction spanning both keys. Under the injected second-write failure the durable catalog is partially updated. App code changes are outside this workstream, so the requirement remains open.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
