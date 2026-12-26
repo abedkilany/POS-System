@@ -1,0 +1,16 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-009.cross_module",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "manager_head": "66ad262bc25c3d8ca1dfe8f9f6cccaefcedff19e",
+      "witness_revision": "66ad262bc25c3d8ca1dfe8f9f6cccaefcedff19e",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscriber_cross_module_readback_test.mjs",
+      "line": 45,
+      "end_line": 185,
+      "selector": "subscriber PATCH persists account, store, and subscription values read by a later GET",
+      "reason": "The unrun witness drives the actual platform-admin subscriber handler through PATCH, with a controlled PostgreSQL query adapter that records the account, store, and subscription updates, then invokes the handler's separate GET route and checks all edited fields in its consumer response. This establishes cross-module field propagation from the actual PATCH handler into its subscriber-list consumer. The controlled adapter is in-memory, so this acceptance does not claim PostgreSQL durability or transaction atomicity. Execution remains NOT_RUN."
+    }
+  ]
+}

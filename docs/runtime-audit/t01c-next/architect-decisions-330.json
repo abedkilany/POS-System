@@ -1,0 +1,28 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-009.sync",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "manager_head": "d6a2d9985ccba8f350bff3b7114de448a6e86c50",
+      "witness_revision": "d6a2d9985ccba8f350bff3b7114de448a6e86c50",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscribers_sync_test.dart",
+      "line": 23,
+      "end_line": 86,
+      "selector": "M03 subscriber refresh syncs the latest receiver row into the admin page",
+      "reason": "The unrun witness enters the actual AdminSubscribersPage with a persisted admin bearer token and controlled AccountAuthService receiver. It checks the initial subscriber row, changes the controlled receiver response, uses the actual Refresh action, and verifies the page replaces the old row with the updated row. It also asserts both GET requests and their Bearer token. This covers subscriber-list refresh and visible consumption of the latest receiver response; it makes no claim about remote write persistence. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-009.restart",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "manager_head": "2dc08266516b26cab51f536ef83eefff6235cba1",
+      "witness_revision": "2dc08266516b26cab51f536ef83eefff6235cba1",
+      "test_path": "test/runtime_audit_t01c_m03_w3_admin_subscribers_restart_test.dart",
+      "line": 13,
+      "end_line": 103,
+      "selector": "M03 subscriber management resumes from the durable admin cache after reopen",
+      "reason": "The unrun file-backed witness stores the admin auth cache, closes and reopens the same SQLite fixture, independently reads the raw local_key_values cache row, then opens the real subscriber page with the restored admin bearer token. It verifies the controlled subscriber row is requested and displayed after reopen. This covers durable local admin identity and resumed subscriber-list access; it makes no claim about remote persistence. Execution remains NOT_RUN."
+    }
+  ]
+}

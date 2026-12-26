@@ -203,3 +203,11 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - `AUX-070.cross_module` remains open: the accepted local Host relay witnesses observe only outbound host_publish; no remote receiving consumer or persisted receiver state exists in the repository. A loopback server response cannot establish that external state.
+
+
+- Reopened `AUX-070.sync/normal/failure_atomicity/restart/physical_reads_writes`, `AUX-075.sync/restart`, and `AUX-077.sync`: the actual Settings paths instantiate `DirectControlPlaneService(store)` with `_RetiredDirectSyncHttpClient` as the default; its `send` throws and zone-level `http.runWithClient` cannot override this explicitly supplied instance. The asserted loopback server requests are therefore unreachable in those witnesses. These are static source findings only, and execution stays `NOT_RUN`. `AUX-070.invalid_boundary` remains accepted because the local-only guard returns before Direct HTTP.
+
+
+## Session-close blocker summary
+
+At the final M03 continuation checkpoint, 149 M03 pairs remain open (98 PARTIAL, 45 MISSING, 6 BLOCKED). No new assignment was made during closeout. Open routes cluster around absent/retired Direct HTTP receivers, undefined idempotency or compensation contracts, external installer effects, platform-gated updater behavior, and permissions without an owner-defined automatic-sync policy. W2 Round 33 and W3 Round 17 are preserved on their existing worker branches and cited in HANDOVER. Every remaining execution state is `NOT_RUN`.

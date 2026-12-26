@@ -509,3 +509,29 @@ Accepted `AUX-031.restart`: after file-backed store reopen, one update manifest 
 ## Active checkpoint 77 — M03 update-check physical readback
 
 Accepted `AUX-031.physical_reads_writes`: after reopening the store and checking for updates, an independent raw SQLite query verifies the persisted installer record and the artifact bytes. The related `AUX-031.restart` witness was re-anchored to the expanded declaration. Global balance: 2,358 accepted, 739 PARTIAL, 288 MISSING, and 43 BLOCKED (1,070 open). M03: 618 accepted, 98 PARTIAL, 41 MISSING, and 6 BLOCKED (145 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 78 — مراجعة عوائق عميل Direct وإغلاق دفعة جديدة
+
+أعيد فتح ثمانية مفاتيح Settings المقبولة سابقاً: `AUX-070.sync`, `.normal`, `.failure_atomicity`, `.restart`, `.physical_reads_writes`, و`AUX-075.sync`, `.restart`, و`AUX-077.sync`. المراجعة الساكنة وجدت أن مسارات Settings المعنية تنشئ `DirectControlPlaneService(store)` دون عميل، بينما العميل الافتراضي `_RetiredDirectSyncHttpClient` يرمي عند `send`; اعتراض `http.runWithClient` لا يستبدل العميل الذي مُرر صراحةً. لذلك لا يستطيع الخادم المحلي الوهمي في الشواهد استقبال الطلبات التي تعتمد عليها ادعاءات القبول. هذا استنتاج قابلية وصول ساكن فقط، وجميع الحالات `NOT_RUN`. احتُفظ بـ`AUX-070.invalid_boundary` لأن الحارس المحلي يرجع قبل طلب Direct.
+
+قُبلت بعد مراجعة مستقلة `AUX-045.concurrency` من W1؛ يثبت الشاهد المحجوز على HTTP أن زر محادثة جديدة معطل أثناء إرسال التبادل وأن الحالة المعلقة تبقى ضمن المحادثة الأصلية. كما قُبل `AUX-009.restart` و`AUX-009.sync` من W3 لمسار إدارة المشتركين: إعادة فتح تخزين admin المحلي وقراءة قائمة المستلمين بعد Refresh. الرؤوس المستخدمة: W1 `74d7cc02724d523b0c75395dc37005507ca40e6e`, W2 `b32bd9b138fb8ac904ff37c123bbe6d8dfde09e2`, W3 `d6a2d9985ccba8f350bff3b7114de448a6e86c50`. المطلوب من العمال `gpt-6-luna / high`؛ الإعداد الفعلي غير قابل للتحقق.
+
+الحالة الحالية بعد المراجعة: الإجمالي 2,353 مقبولاً، 739 جزئياً، 293 مفقوداً، 43 محجوباً، و1,075 مفتوحاً. نطاق M03: 613 مقبولاً، 98 جزئياً، 46 مفقوداً، 6 محجوبة، و150 مفتوحاً. لم يتغير كود التطبيق ولم تُشغّل الاختبارات أو Analyzer أو Build أو التطبيق أو Actions. كل التنفيذ `NOT_RUN`.
+
+
+## Session close — final checkpoint for the next architect
+
+This closes the current M03 continuation session only. It does not declare T01c complete.
+
+- Global ledger: 3,428 mandatory pairs; 2,354 accepted statically, 739 PARTIAL, 292 MISSING, and 43 BLOCKED; 1,074 open. Acceptance is 68.6698%. Since the starting M03 checkpoint, this session recorded 1,042 newly accepted pairs and 11 reopened/unanchored pairs (net +1,031). Every execution state remains `NOT_RUN`.
+- M03: 614 accepted, 98 PARTIAL, 45 MISSING, and 6 BLOCKED; 149 open. This is the next architect's exact scope checkpoint.
+- Last reviewed worker heads: W1 `74d7cc02724d523b0c75395dc37005507ca40e6e`; W2 `d9f17bdcc4934213ecb79b3b1370dae76af5464c`; W3 `66ad262bc25c3d8ca1dfe8f9f6cccaefcedff19e`. Requested configuration was `gpt-6-luna / high`; the workers' actual runtime configuration was not introspectable and remains unverified. No worker is active at session close.
+- Architect resume branch: `audit/t01c/next/m03/architect-resume`, at the final handover commit recorded in this file's publishing commit. The parent checkpoint before this final documentation commit is `79089969635b9ad6983a1af9ac9d638f124d6762`.
+- The final W2 review (`m03/w2/production-round-33.md`) found no distinct feasible unaccepted W2 route: remaining candidates are duplicates, lack a replay/compensation contract or observable receiver, or require external installer effects. W3 Round 17 is accepted only for handler-to-subscriber-list field propagation through its controlled in-memory adapter; it does not establish PostgreSQL durability.
+
+### Remaining blockers
+
+The Settings Direct witnesses reopened in status decision 088 cannot reach their local HTTP servers: Settings constructs `DirectControlPlaneService(store)` with the retired default client, whose `send` throws, and `http.runWithClient` cannot replace it. `AUX-070.invalid_boundary` remains accepted because its local-only guard returns before this client is used. `AUX-070.retry_idempotency` still lacks a stable intent ID. `AUX-070.cross_module` and `AUX-075.cross_module` lack a repository-side persisted receiving consumer. Updater launch/reversal routes need external installer behavior or a compensation contract; diagnostics cleanup has no restore identity; automatic sync permissions need a defined policy; platform-gated updater routes cannot be executed under the session constraints. These blockers are documented in worker rounds and `BLOCKERS.md`.
+
+No application code changed. No tests, Analyzer, Build, application, or Actions were run. No branches were merged, deleted, or created. Existing branch heads were published and checked against GitHub before handoff.
