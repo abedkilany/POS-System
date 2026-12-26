@@ -595,6 +595,15 @@ void main() {
         expect(saved.defaultSaleInvoiceCurrency,
             initial.defaultSaleInvoiceCurrency);
       }
+      final durableProfileRow = await SqliteMigrationManager.database!
+          .customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final durableProfile = StoreProfile.fromJson(
+        jsonDecode(durableProfileRow.read<String>('value'))
+            as Map<String, dynamic>,
+      );
+      expect(durableProfile.toJson(), saved.toJson());
     },
   );
 
@@ -645,6 +654,43 @@ void main() {
       expect(profile.documentNumbering.invoicePrefix, 'INV-');
       expect(profile.branches, hasLength(1));
       expect(profile.branches.single.id, 'valid-branch');
+    },
+  );
+
+  test(
+    'AUD-T01C-W14-SET-022-I-02 invalid persisted financial defaults normalize through AppStore reload',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final malformed = store.runtime.profile.toJson();
+      malformed['baseCurrency'] = 'NO-SUCH-CURRENCY';
+      malformed['defaultProductCurrency'] = 'NO-SUCH-CURRENCY';
+      malformed['defaultSaleInvoiceCurrency'] = 'NO-SUCH-CURRENCY';
+      malformed['defaultSalePaymentCurrency'] = 'NO-SUCH-CURRENCY';
+      final raw = jsonEncode(malformed);
+      final db = SqliteMigrationManager.database!;
+      await db.customStatement(
+        "UPDATE settings SET value = ? WHERE key = 'store_profile_v5'",
+        <Object?>[raw],
+      );
+      await db.customStatement(
+        "UPDATE local_key_values SET value = ? WHERE key = 'store_profile_v5'",
+        <Object?>[raw],
+      );
+
+      await store.runtime.reloadAllAfterDatabaseChange();
+
+      expect(store.runtime.profile.baseCurrency, 'USD');
+      expect(store.runtime.profile.defaultProductCurrency, 'USD');
+      expect(store.runtime.profile.defaultSaleInvoiceCurrency, 'USD');
+      expect(store.runtime.profile.defaultSalePaymentCurrency, 'USD');
+      final persisted = await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      final compatibilityMirror = await db.customSelect(
+        "SELECT value FROM local_key_values WHERE key = 'store_profile_v5'",
+      ).getSingle();
+      expect(persisted.read<String>('value'), raw);
+      expect(compatibilityMirror.read<String>('value'), raw);
     },
   );
 

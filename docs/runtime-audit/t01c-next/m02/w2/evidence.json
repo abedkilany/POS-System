@@ -631,6 +631,12 @@
       "reason": "The overlap test uses distinct exchange rates and invoice currencies, and compares the final profile cache with a direct SQLite profile read, requiring one complete A or B snapshot. Status remains PARTIAL/NOT_RUN pending independent review."
     },
     {
+      "requirement_id": "SET-004.concurrency",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "reason": "Overlaps organization/legal-detail and financial profile snapshots, reloads through AppStore, and now directly reads settings.store_profile_v5 to compare its complete normalized postimage with the reloaded profile. No deterministic interleaving barrier or claimed linearization exists; remains PARTIAL/NOT_RUN."
+    },
+    {
       "requirement_id": "SET-004.cross_module",
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "AUD-T01C-W14-SET-003-X-01 AUD-T01C-W14-SET-004-X-01 AUD-T01C-W14-SET-005-X-01 AUD-T01C-W14-SET-008-X-01 AUD-T01C-W14-SET-020-X-01 posted sales freeze store configuration used at posting",
@@ -647,6 +653,42 @@
       "test_path": "test/runtime_audit_w14_store_currency_test.dart",
       "selector": "injected store-profile persistence failure leaves cache ahead of durable profile",
       "reason": "The corrected failure witness checks attempted defaultSaleInvoiceCurrency=LBP in cache/event/pending payloads while durable profile rows remain at preimages and reload returns to the old profile. Split-failure evidence only; status remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-022.concurrency",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-003-C-01 AUD-T01C-W14-SET-004-C-01 AUD-T01C-W14-SET-005-C-01 AUD-T01C-W14-SET-007-C-01 AUD-T01C-W14-SET-008-C-01 AUD-T01C-W14-SET-020-C-01 AUD-T01C-W14-SET-022-C-01 concurrent edits preserve one complete profile snapshot",
+      "reason": "The concurrent writers differ in legal settings and financial defaults. The candidate reloads the owner projection and now compares a direct durable settings profile postimage with that projection. No controlled interleaving barrier or linearization policy is established; remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "SET-022.invalid_boundary",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-W14-SET-022-I-02 invalid persisted financial defaults normalize through AppStore reload",
+      "reason": "Seeds malformed persisted base/product/invoice/payment currency defaults in the authoritative settings row and compatibility mirror, reloads through AppStore, checks all four runtime defaults normalize to USD, and verifies the malformed durable preimage remains. This covers persisted-boundary normalization through the runtime owner but not UI entry or repaired persistence; remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "BAR-002.physical_reads_writes",
+      "test_path": "test/runtime_audit_t01c_m02_w2_barcode_print_replay_test.dart",
+      "selector": "AUD-T01C-M02-W2-BAR-002-RI-01 retry after rejected barcode print dispatches again",
+      "reason": "The indexed BarcodeLabelsPage print route uses a selected owner product row; the candidate now reads exact durable id/name/code/barcode before dispatch, after a rejected platform result, and after a subsequent accepted dispatch. It confirms platform layout was invoked twice but checks only PDF headers, not semantic label contents; remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "BAR-002.failure_atomicity",
+      "test_path": "test/runtime_audit_t01c_m02_w2_barcode_print_replay_test.dart",
+      "selector": "AUD-T01C-M02-W2-BAR-002-RI-01 retry after rejected barcode print dispatches again",
+      "reason": "The controlled platform returns false for the first layout request. The candidate observes persisted print options after that rejection and confirms the product source row remains unchanged; the route writes preferences/logo state before dispatch and has no compensating transaction or checked print receipt, so failure atomicity remains PARTIAL/NOT_RUN pending an approved failure contract."
+    },
+    {
+      "requirement_id": "BAR-002.restart",
+      "test_path": "test/runtime_audit_t01c_m02_w2_barcode_print_replay_test.dart",
+      "selector": "AUD-T01C-M02-W2-BAR-002-RI-01 retry after rejected barcode print dispatches again",
+      "reason": "After the rejected dispatch the test unmounts BarcodeLabelsPage, creates a fresh widget state, and checks that the saved production date is reloaded into the second print dialog. This verifies preference-backed page reconstruction, but not full process restart or logo-file restoration; remains PARTIAL/NOT_RUN."
+    },
+    {
+      "requirement_id": "BAR-002.concurrency",
+      "test_path": "test/runtime_audit_t01c_m02_w2_barcode_print_replay_test.dart",
+      "selector": "AUD-T01C-M02-W2-BAR-002-C-01 separate label pages overlap platform jobs",
+      "reason": "Two separately rendered BarcodeLabelsPage instances submit the same product label through the platform seam while both layout futures are held open; the candidate confirms maximum active job count two and unchanged durable product source fields. It does not inspect semantic PDF contents or define a required print ordering/duplicate-job policy; remains PARTIAL/NOT_RUN."
     },
     {
       "requirement_id": "SEC-001.concurrency",
