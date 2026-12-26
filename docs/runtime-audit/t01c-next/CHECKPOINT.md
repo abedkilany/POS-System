@@ -770,3 +770,10 @@ Latest remote W2/W3 refs verified at review were `da7bed12459cbe53d8be8dbe469b0b
 Decision 234 accepted three additional pairs: `INV-014.normal`, `PRD-002.physical_reads_writes`, and `AUX-063.calculation`. Current M02 count is 480 accepted and 164 open (117 PARTIAL, 29 MISSING, 18 BLOCKED). The inventory reflects the current ledger; evidence remains `NOT_RUN`. No partial-only improvements were counted.
 
 Latest reviewed worker heads are W1 `375be6ad9f5ba418ea23846f72fbeb22af8a91d9`, W2 `a5666f3585af83ddc4378afc11d6b93041f7ca96`, and W3 `a1daf616aa88efd50bb0c3c08f87ccac8f81e6ff`. Workers continue production on existing approved refs. Requested worker model/effort is `gpt-6-luna` / `high`, without independent runtime receipts; architect runtime model/effort remains unverified. No application code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:27 UTC
+
+Decision 235 accepted `SEC-001.normal`: one successful initial setup creates a durable owner, non-plaintext password hash, active session, and persisted Host identity. Current M02 count is 481 accepted and 163 open (116 PARTIAL, 29 MISSING, 18 BLOCKED). W1's latest `INV-031.reversal` draft-add/remove candidate was reviewed and left open because it does not establish reversal of a posted transfer. All evidence remains `NOT_RUN`; no partial change counted as acceptance.
+
+W2's current remote head is `c3e594ec8a5c3d883cfc508a87a08ab1fee93d4d`; W1/W3 continue production on their approved refs. Requested worker overrides are `gpt-6-luna` / `high`, with no independent runtime receipts; architect model/effort remains unverified. No application code changed and no Tests, Analyzer, Build, app, or Actions were run.

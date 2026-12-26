@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SEC-001.normal",
+      "manager": "M02",
+      "manager_head": "c3e594ec8a5c3d883cfc508a87a08ab1fee93d4d",
+      "witness_revision": "c3e594ec8a5c3d883cfc508a87a08ab1fee93d4d",
+      "test_path": "test/runtime_audit_t01c_m02_w2_initial_bootstrap_concurrency_test.dart",
+      "line": 13,
+      "end_line": 45,
+      "selector": "AUD-T01C-M02-W2-SEC-001-N-01 initial setup creates the durable Host owner",
+      "reason": "A successful first-admin setup from an empty user store creates one independently read durable owner with a non-plaintext password hash, makes that owner the active user, and persists Host device identity. Accepts this successful initial bootstrap path only. Execution remains NOT_RUN."
+    }
+  ]
+}
