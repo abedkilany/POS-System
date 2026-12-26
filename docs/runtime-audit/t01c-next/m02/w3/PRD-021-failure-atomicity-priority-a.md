@@ -16,11 +16,11 @@ At production revision `02b8cef554d2caf26b485b6813e366963d97ee49`, `deleteSuppli
 - **Test revision:** `479c2d6b9b5c15ebced251b962db017e90cd3960`
 - **File:** `test/runtime_audit_t01c_m02_w3_supplier_price_delete_failure_test.dart`
 - **Selector:** `AUD-T01C-M02-W3-PRD-021-FA-01 failed supplier price delete exposes split state`
-- **Relevant lines:** `14-99`
-- **Full-file SHA-256:** `d591dee390bdf8b4f45332acfe69608a516218b2306b84dc01b1767269ae7f67`
+- **Relevant lines:** `14-130`
+- **Full-file SHA-256:** `ae08063863f594f43049421d3f703a888d07b677b52777a0ccb4e3cdf24e3259`
 - **Fixture:** one unique product, supplier, and persisted supplier-price row in the isolated Phase 5 SQLite fixture, with supplier-management permission.
 - **Failure seam:** temporary SQLite trigger aborting the exact supplier-price tombstone update.
-- **Independent checks:** after the route reports the injected write failure, direct SQLite still shows an active supplier-price row while the AppStore supplier-price projection no longer returns that row.
+- **Independent checks:** compare before/after counts for matching `pending_sync_changes` and `sync_events`; after the route reports the injected write failure, direct SQLite still shows an active supplier-price row while the AppStore supplier-price projection no longer returns that row. The matching in-memory `store.sync.changes` delete entry is also counted before and after.
 
 ## Scope and limit
 
