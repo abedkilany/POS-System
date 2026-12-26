@@ -49988,6 +49988,21 @@
       "line": 14,
       "end_line": 102,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "023a1cec9aef95ecaf94ca37cf169814bcfad3df",
+      "requirement_id": "SUP-002.cross_module",
+      "witness_ref": "023a1cec9aef95ecaf94ca37cf169814bcfad3df",
+      "test_path": "test/runtime_audit_t01c_m01_w3_supplier_edit_purchase_handoff_test.dart",
+      "selector": "AUD-T01C-M01-W3-SUP002-CROSS_MODULE",
+      "reason": "The witness persists a supplier, edits the same supplier identity through the commerce operation, confirms the updated name and address in the store projection, then creates a purchase using that edited supplier. An independent SQLite read of the receiving purchase row verifies the same supplier ID and edited name were persisted. This establishes the supplier-to-purchase consumer handoff for the cross-module axis; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 76,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86928,6 +86943,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 102,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SUP-002.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness persists a supplier, edits the same supplier identity through the commerce operation, confirms the updated name and address in the store projection, then creates a purchase using that edited supplier. An independent SQLite read of the receiving purchase row verifies the same supplier ID and edited name were persisted. This establishes the supplier-to-purchase consumer handoff for the cross-module axis; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "023a1cec9aef95ecaf94ca37cf169814bcfad3df",
+        "requirement_id": "SUP-002.cross_module",
+        "witness_ref": "023a1cec9aef95ecaf94ca37cf169814bcfad3df",
+        "test_path": "test/runtime_audit_t01c_m01_w3_supplier_edit_purchase_handoff_test.dart",
+        "selector": "AUD-T01C-M01-W3-SUP002-CROSS_MODULE",
+        "reason": "The witness persists a supplier, edits the same supplier identity through the commerce operation, confirms the updated name and address in the store projection, then creates a purchase using that edited supplier. An independent SQLite read of the receiving purchase row verifies the same supplier ID and edited name were persisted. This establishes the supplier-to-purchase consumer handoff for the cross-module axis; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 76,
         "execution": "NOT_RUN"
       }
     }
