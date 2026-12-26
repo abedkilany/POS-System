@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-002.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "aa20dc2871c7c340a8bea17e310e6453ef3fd6b9",
+      "witness_revision": "aa20dc2871c7c340a8bea17e310e6453ef3fd6b9",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_invalid_digest_test.dart",
+      "line": 11,
+      "selector": "M03 invalid installer digest leaves no downloaded artifact or record",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "MISMATCHED_INSTALLER_DIGEST_REJECTS_AND_CLEANS_ARTIFACT",
+      "reason": "The unrun Windows-gated witness serves controlled installer bytes with a deliberately mismatched configured SHA-256 digest. It asserts the download fails after one request, no artifact or persisted installer path remains, and the service returns to non-downloading state. This covers the selected artifact integrity boundary, not manifest parsing. Execution remains NOT_RUN.",
+      "source_sha256": "3cc2266cc6e4d63ea36d24480b1614d135cf59ff6f402b23eb4a273ae67aa519"
+    }
+  ]
+}

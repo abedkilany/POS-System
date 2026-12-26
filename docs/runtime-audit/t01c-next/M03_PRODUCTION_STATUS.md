@@ -461,3 +461,8 @@ Accepted `AUX-070.sync` after static review of the Settings import-to-Direct Hos
 
 
 `AUX-075.sync` was reassigned from W3 to W1 for the Settings advanced-sync monitoring repair-host-links request and refreshed device-list boundary. It remains MISSING pending review.
+
+
+## Continuation 48 update
+
+Accepted `AUX-002.invalid_boundary` for mismatched installer digest rejection and cleanup. The Windows-gated witness does not cover manifest parsing. M03 now has 600 accepted, 96 PARTIAL, 61 MISSING, and 6 BLOCKED (163 open). W2 head: `aa20dc2871c7c340a8bea17e310e6453ef3fd6b9`. Execution remains `NOT_RUN`.

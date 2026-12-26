@@ -384,3 +384,8 @@ Accepted `AUX-070.sync`: the real Settings import action on a Direct Host publis
 
 
 W1 now owns `AUX-075.sync`, reassigned from W3 to cover the Settings advanced-sync monitor repair-host-links request and subsequent refreshed device list. It remains MISSING until an unrun witness is reviewed.
+
+
+## Continuation 48 — installer digest validation
+
+Accepted `AUX-002.invalid_boundary`: a mismatched SHA-256 digest rejects the Windows update artifact and leaves no retained file or registered installer path. The ledger is 2,340 accepted, 737 PARTIAL, 308 MISSING, and 43 BLOCKED (1,088 open); M03 is 600 accepted, 96 PARTIAL, 61 MISSING, and 6 BLOCKED (163 open). Execution remains `NOT_RUN`.

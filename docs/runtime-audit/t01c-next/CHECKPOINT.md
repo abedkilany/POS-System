@@ -388,3 +388,8 @@ Accepted `AUX-002.concurrency`: the Windows-gated Settings witness holds the fir
 Accepted `AUX-070.sync`: the Settings backup-import action on a Direct Host emits the host_publish relay with matching store/branch identity and current sequence; the imported product is visible and the Host queue is drained. Global balance is 2,339 accepted, 737 PARTIAL, 309 MISSING, 43 BLOCKED (1,089 open). M03: 599 accepted, 96 PARTIAL, 62 MISSING, 6 BLOCKED (164 open). All execution remains `NOT_RUN`.
 
 W1 now owns `AUX-075.sync`, reassigned from W3 for the actual Settings advanced-sync monitor repair-host-links request and refreshed device-list boundary. Status remains MISSING pending a reviewed witness.
+
+
+## Active checkpoint 57 — M03 installer integrity boundary
+
+Accepted `AUX-002.invalid_boundary`: the Windows-gated updater rejects controlled bytes with a mismatched SHA-256 digest and leaves no artifact or persisted installer path. Global balance is 2,340 accepted, 737 PARTIAL, 308 MISSING, 43 BLOCKED (1,088 open). M03: 600 accepted, 96 PARTIAL, 61 MISSING, and 6 BLOCKED (163 open). All execution remains `NOT_RUN`.
