@@ -551,3 +551,12 @@ Continue active production and parallel review. Always use the central ledger fo
 
 
 دفعت قرارات الدفعة 343 على فرع المعماري عند `5d575cb59481e1b8fc841256e7bedea714d88d62`. يتبع هذا الرأس commit توثيق صغير يحدّث `branch-inventory.csv`؛ بقي التنفيذ `NOT_RUN`.
+
+
+## M01 continuation batch 15 — 2026-12-26 12:08 UTC
+
+تمت مراجعة 13 اختباراً سلوكياً وقبولها ساكناً بالقرار 344: `ACC-007.permissions`, `ACC-008.failure_atomicity`, `ACC-010.failure_atomicity`, `CSH-008.failure_atomicity`, `ACC-007.failure_atomicity`, `ACC-007.reversal`, `ACC-016.failure_atomicity`, `SAL-020.calculation`, `EXP-009.calculation`, `EXP-009.cross_module`, `AUX-083.cross_module`, `SAL-015.calculation`, و`EXP-010.cross_module`. محور EXP-010 يثبت dispatch إلى مستهلك الطباعة وPDF صالحاً، ولا يدّعي إثبات محتوى PDF الحسابي. كل التنفيذ `NOT_RUN` ولم تُشغّل اختبارات أو Analyzer أو Build أو التطبيق.
+
+الحالة الآن: 3,428 إلزامياً؛ 2439 `ACCEPTED_NOT_RUN`, 435 `PARTIAL`, 509 `MISSING`, 45 `BLOCKED`; المفتوح 989. ضمن M01: 899 إجمالاً، 740 مقبولاً ساكناً، 94 جزئياً، 49 مفقوداً، 15 محجوباً، و162 مفتوحاً. المسارات: W1=24، W2=52، W3=85، ومحور واحد خارجها.
+
+الرؤوس البعيدة المتحققة: W1 `09b949d288789f5513fed921144041fec09bc8ee`, W2 `af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055`, W3 `23980c3a7bdbb429aad377cac9f568d4b105e328`. إعداد النموذج المطلوب للمعماري والعمال `gpt-6-luna / high`؛ بيانات runtime الفعلية غير متاحة للتحقق. تبقى مفاتيح الحسابات التي تعتمد على PDF معتم opaque مفتوحة حيث لا يمكن مطابقة محتوى المخرجات دلالياً. هذه دفعة تقدم وليست تسليماً نهائياً؛ تستمر دورة العمل.

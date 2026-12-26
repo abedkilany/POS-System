@@ -90639,6 +90639,639 @@
         ],
         "declaration_sha256": "bac287b55c25e25243c88d716011f42215497f42b411be6f113740e691c74449"
       }
+    },
+    "ACC-007.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The AccountingPage is driven with an actor limited to accountingView; the manual-journal edit control is absent and a direct SQLite snapshot of the journal and its lines is unchanged. Reapplying accountingManage makes the owner action visible while the source remains unchanged. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "09b949d288789f5513fed921144041fec09bc8ee",
+        "requirement_id": "ACC-007.permissions",
+        "witness_ref": "09b949d288789f5513fed921144041fec09bc8ee",
+        "test_path": "test/runtime_audit_t01c_m01_acc007_permissions_test.dart",
+        "selector": "AUD-T01C-M01-ACC007-PERMISSIONS only accounting managers see manual journal edit and source stays unchanged",
+        "reason": "The AccountingPage is driven with an actor limited to accountingView; the manual-journal edit control is absent and a direct SQLite snapshot of the journal and its lines is unchanged. Reapplying accountingManage makes the owner action visible while the source remains unchanged. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 49,
+        "end_line": 117,
+        "assertions": [
+          {
+            "line": 92,
+            "expression": "expect(find.byTooltip('Edit manual journal'), findsNothing);"
+          },
+          {
+            "line": 93,
+            "expression": "expect(await _journalSnapshot(journalId), before);"
+          },
+          {
+            "line": 112,
+            "expression": "expect(find.byTooltip('Edit manual journal'), findsOneWidget);"
+          },
+          {
+            "line": 113,
+            "expression": "expect(await _journalSnapshot(journalId), before);"
+          },
+          {
+            "line": 114,
+            "expression": "expect(tester.takeException(), isNull);"
+          }
+        ],
+        "declaration_sha256": "c1668bd0bab48a487428fdb0afeaa680a9de2206ccc183a47afb50b1ea83cd23"
+      }
+    },
+    "ACC-008.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A SQLite trigger rejects insertion of a new default cash location after the old default reset starts. Direct SQL verifies the prior location remains the sole default and the rejected row/audit do not persist; the mutation callback count stays zero. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "09b949d288789f5513fed921144041fec09bc8ee",
+        "requirement_id": "ACC-008.failure_atomicity",
+        "witness_ref": "09b949d288789f5513fed921144041fec09bc8ee",
+        "test_path": "test/runtime_audit_t01c_m01_acc008_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-ACC008-FAILURE_ATOMICITY failed default-location insert rolls back prior default reset",
+        "reason": "A SQLite trigger rejects insertion of a new default cash location after the old default reset starts. Direct SQL verifies the prior location remains the sole default and the rejected row/audit do not persist; the mutation callback count stays zero. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 25,
+        "end_line": 97,
+        "assertions": [
+          {
+            "line": 43,
+            "expression": "expect((auditBefore.data['n'] as num).toInt(), 0);"
+          },
+          {
+            "line": 87,
+            "expression": "expect((priorAfter.data['is_default'] as num).toInt(), 1);"
+          },
+          {
+            "line": 88,
+            "expression": "expect("
+          },
+          {
+            "line": 92,
+            "expression": "expect((rejectedRows.data['n'] as num).toInt(), 0);"
+          },
+          {
+            "line": 93,
+            "expression": "expect((auditAfter.data['n'] as num).toInt(), 0);"
+          },
+          {
+            "line": 94,
+            "expression": "expect(mutationCallbacks, 0);"
+          }
+        ],
+        "declaration_sha256": "0b534d8648e1f23c04c081e336bd7b9c45d822d83f0b59459096db6fc65d8312"
+      }
+    },
+    "ACC-010.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A trigger rejects the new default payment-account insert after reset of the old default. Independent SQL verifies the old account remains the sole default, no rejected row/audit exists, and no mutation callback fired. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "09b949d288789f5513fed921144041fec09bc8ee",
+        "requirement_id": "ACC-010.failure_atomicity",
+        "witness_ref": "09b949d288789f5513fed921144041fec09bc8ee",
+        "test_path": "test/runtime_audit_t01c_m01_acc010_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-ACC010-FAILURE_ATOMICITY failed default payment-account insert rolls back prior default reset",
+        "reason": "A trigger rejects the new default payment-account insert after reset of the old default. Independent SQL verifies the old account remains the sole default, no rejected row/audit exists, and no mutation callback fired. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 25,
+        "end_line": 82,
+        "assertions": [
+          {
+            "line": 73,
+            "expression": "expect("
+          },
+          {
+            "line": 77,
+            "expression": "expect((rejectedRows.data['n'] as num).toInt(), 0);"
+          },
+          {
+            "line": 78,
+            "expression": "expect((auditRows.data['n'] as num).toInt(), 0);"
+          },
+          {
+            "line": 79,
+            "expression": "expect(mutationCallbacks, 0);"
+          }
+        ],
+        "declaration_sha256": "6fd0e222be743637b8d08c45cfcd873fc82cb86c6ee6af7a3fc53fec65e83b75"
+      }
+    },
+    "CSH-008.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A trigger rejects a later legacy cash-ledger insertion after an earlier receipt backfill insert in the same transaction. Direct SQL verifies both ledger rows rolled back, the source movement stayed synced at its original version/value, drawer balance is unchanged, and the owner list contains no receipt. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "09b949d288789f5513fed921144041fec09bc8ee",
+        "requirement_id": "CSH-008.failure_atomicity",
+        "witness_ref": "09b949d288789f5513fed921144041fec09bc8ee",
+        "test_path": "test/runtime_audit_t01c_m01_csh008_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-CSH008-FAILURE_ATOMICITY later legacy insert failure rolls back earlier cash-history backfill",
+        "reason": "A trigger rejects a later legacy cash-ledger insertion after an earlier receipt backfill insert in the same transaction. Direct SQL verifies both ledger rows rolled back, the source movement stayed synced at its original version/value, drawer balance is unchanged, and the owner list contains no receipt. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 26,
+        "end_line": 108,
+        "assertions": [
+          {
+            "line": 99,
+            "expression": "expect((priorVoucherLedger.data['n'] as num).toInt(), 0);"
+          },
+          {
+            "line": 100,
+            "expression": "expect((laterLegacyLedger.data['n'] as num).toInt(), 0);"
+          },
+          {
+            "line": 101,
+            "expression": "expect((sourceMovement.data['credit'] as num).toDouble(), 8.50);"
+          },
+          {
+            "line": 102,
+            "expression": "expect(sourceMovement.data['sync_status'], 'synced');"
+          },
+          {
+            "line": 103,
+            "expression": "expect((sourceMovement.data['version'] as num).toInt(), 1);"
+          },
+          {
+            "line": 104,
+            "expression": "expect((drawerBalance.data['current_balance'] as num).toDouble(), 123.45);"
+          },
+          {
+            "line": 105,
+            "expression": "expect(await CashLedgerService(database).list(search: 'T01C-RC-008'), isEmpty);"
+          }
+        ],
+        "declaration_sha256": "2f3751b1e0ebd60d7cc267e618ffa64eed25a9c99fc4cd089e704246dffae1d8"
+      }
+    },
+    "ACC-007.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A trigger aborts replacement-journal insertion after manual-journal reversal begins inside the edit transaction. Direct SQL verifies the original remains posted with original lines and no reversal/replacement family or audit row survives; the mutation callback does not fire. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "requirement_id": "ACC-007.failure_atomicity",
+        "witness_ref": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "test_path": "test/runtime_audit_t01c_m01_w2_manual_journal_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC007-FAILURE_ATOMICITY",
+        "reason": "A trigger aborts replacement-journal insertion after manual-journal reversal begins inside the edit transaction. Direct SQL verifies the original remains posted with original lines and no reversal/replacement family or audit row survives; the mutation callback does not fire. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 25,
+        "end_line": 134,
+        "assertions": [
+          {
+            "line": 90,
+            "expression": "expect(sourceAfter.read<String>('status'), 'posted');"
+          },
+          {
+            "line": 91,
+            "expression": "expect(sourceAfter.read<String>('reversed_by_entry_id'), '');"
+          },
+          {
+            "line": 97,
+            "expression": "expect(originalLinesAfter, hasLength(originalLines.length));"
+          },
+          {
+            "line": 99,
+            "expression": "expect("
+          },
+          {
+            "line": 103,
+            "expression": "expect("
+          },
+          {
+            "line": 107,
+            "expression": "expect("
+          },
+          {
+            "line": 126,
+            "expression": "expect(familyRows, isEmpty);"
+          },
+          {
+            "line": 130,
+            "expression": "expect(auditAfter.read<int>('n'), auditBefore.read<int>('n'));"
+          }
+        ],
+        "declaration_sha256": "4ee412db1a766c619f7d88b5130b292f3d4a24b82991a061acdc15b325c2592a"
+      }
+    },
+    "ACC-007.reversal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the owner edit route, the test independently reads the posted reversal row by reversed_entry_id, checks manual_journal_reversal reference, verifies exact opposite debit/credit values on the same accounts, and matches the reversal ID to the original reversed_by_entry_id. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+        "requirement_id": "ACC-007.reversal",
+        "witness_ref": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+        "test_path": "test/runtime_audit_t01c_m01_w3_manual_journal_edit_ui_test.dart",
+        "selector": "AUD-T01C-M01-W3-ACC007-REVERSAL",
+        "reason": "After the owner edit route, the test independently reads the posted reversal row by reversed_entry_id, checks manual_journal_reversal reference, verifies exact opposite debit/credit values on the same accounts, and matches the reversal ID to the original reversed_by_entry_id. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 91,
+        "end_line": 119,
+        "assertions": [
+          {
+            "line": 108,
+            "expression": "expect(reversal.read<String>('reference_type'), 'manual_journal_reversal');"
+          },
+          {
+            "line": 109,
+            "expression": "expect(reversal.read<String>('status'), 'posted');"
+          },
+          {
+            "line": 110,
+            "expression": "expect(reversalId, originalState.read<String>('reversed_by_entry_id'));"
+          },
+          {
+            "line": 111,
+            "expression": "expect(reversalLines, hasLength(2));"
+          },
+          {
+            "line": 112,
+            "expression": "expect(reversalLines[0].read<String>('account_id'), 'acc_rent_expense');"
+          },
+          {
+            "line": 113,
+            "expression": "expect(reversalLines[0].read<double>('debit'), 0);"
+          },
+          {
+            "line": 114,
+            "expression": "expect(reversalLines[0].read<double>('credit'), 31);"
+          },
+          {
+            "line": 115,
+            "expression": "expect(reversalLines[1].read<String>('account_id'), 'acc_cash');"
+          }
+        ],
+        "declaration_sha256": "174787566287fae23e98aa75dfbff05d2a6ecc985963b5fffd36a063a15e3e61"
+      }
+    },
+    "ACC-016.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A SQLite trigger rejects the default VAT setting upsert. Independent persisted and service-cache reads retain the prior value, no mutation callback fires, and no audit row is added. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "requirement_id": "ACC-016.failure_atomicity",
+        "witness_ref": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "test_path": "test/runtime_audit_t01c_m01_w2_vat_setting_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC016-FAILURE_ATOMICITY",
+        "reason": "A SQLite trigger rejects the default VAT setting upsert. Independent persisted and service-cache reads retain the prior value, no mutation callback fires, and no audit row is added. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 26,
+        "end_line": 86,
+        "assertions": [
+          {
+            "line": 36,
+            "expression": "expect(cachedBefore, 8.25);"
+          },
+          {
+            "line": 74,
+            "expression": "expect(double.parse(persisted.read<String>('value')), 8.25);"
+          },
+          {
+            "line": 75,
+            "expression": "expect(await AccountingService.readDefaultVatRatePercent(), 8.25);"
+          },
+          {
+            "line": 76,
+            "expression": "expect(mutationNotifications, 0);"
+          },
+          {
+            "line": 83,
+            "expression": "expect(auditAfter.read<int>('n'), auditBefore.read<int>('n'));"
+          }
+        ],
+        "declaration_sha256": "7ce9e07e029fb07f4da04b65bd60b9f2184cde9961b6873a645557aaab5a3ef3"
+      }
+    },
+    "SAL-020.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner sale-return operation is seeded from a persisted sale/line and its saved CreditNote JSON is decoded independently. Persisted note item quantity, unit price, and amount match the fixture-derived return calculation. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "requirement_id": "SAL-020.calculation",
+        "witness_ref": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_print_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL020-CALC-SOURCE",
+        "reason": "The owner sale-return operation is seeded from a persisted sale/line and its saved CreditNote JSON is decoded independently. Persisted note item quantity, unit price, and amount match the fixture-derived return calculation. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 127,
+        "assertions": [
+          {
+            "line": 77,
+            "expression": "expect(persistedSale.read<num>('total').toDouble(), 21);"
+          },
+          {
+            "line": 78,
+            "expression": "expect(persistedQuantity, 3);"
+          },
+          {
+            "line": 79,
+            "expression": "expect(persistedUnitPrice, 7);"
+          },
+          {
+            "line": 104,
+            "expression": "expect(note.items, hasLength(1));"
+          },
+          {
+            "line": 105,
+            "expression": "expect(note.items.single.productId, productId);"
+          },
+          {
+            "line": 106,
+            "expression": "expect(note.items.single.quantity, returnedQuantity);"
+          },
+          {
+            "line": 107,
+            "expression": "expect(note.items.single.unitPrice, persistedUnitPrice);"
+          },
+          {
+            "line": 108,
+            "expression": "expect(note.items.single.lineTotal, expectedReturnedAmount);"
+          }
+        ],
+        "declaration_sha256": "77d2ebbaba045b06bb5398a01a6d4c102f00187a2866c7b5395666e71b562709"
+      }
+    },
+    "EXP-009.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner refund operation is driven from a posted persisted expense plus a distinct cash-paid movement. Direct SQL reads the source amounts and verifies the capped refund amount, one inbound refund ledger row, and resulting cash-location balance. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "requirement_id": "EXP-009.calculation",
+        "witness_ref": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_refund_owner_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP009-CALC-OWNER",
+        "reason": "The owner refund operation is driven from a posted persisted expense plus a distinct cash-paid movement. Direct SQL reads the source amounts and verifies the capped refund amount, one inbound refund ledger row, and resulting cash-location balance. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 141,
+        "assertions": [
+          {
+            "line": 110,
+            "expression": "expect(persistedInputs.read<double>('expense_amount'), 80);"
+          },
+          {
+            "line": 111,
+            "expression": "expect(persistedInputs.read<double>('paid_cash'), 100);"
+          },
+          {
+            "line": 118,
+            "expression": "expect(refunded, 20);"
+          },
+          {
+            "line": 130,
+            "expression": "expect(refundRows, hasLength(1));"
+          },
+          {
+            "line": 131,
+            "expression": "expect(refundRows.single.read<double>('amount'), 20);"
+          },
+          {
+            "line": 132,
+            "expression": "expect(refundRows.single.read<String>('direction'), 'in');"
+          },
+          {
+            "line": 133,
+            "expression": "expect(refundRows.single.read<String>('cash_location_id'), cashLocationId);"
+          },
+          {
+            "line": 138,
+            "expression": "expect(cashBalance.read<double>('current_balance'), 20);"
+          }
+        ],
+        "declaration_sha256": "a6ba57779982d07630fd5bcf9e45ac9a96d5a199f0d61dbe2b2f1468c5a9466e"
+      }
+    },
+    "EXP-009.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A posted expense refund initiated through the owner service is followed through its cash-ledger row and linked refund journal. Independent SQL checks matching reference IDs and equal debit to cash / credit to original expense account. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "requirement_id": "EXP-009.cross_module",
+        "witness_ref": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_refund_owner_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP009-CROSS-OWNER",
+        "reason": "A posted expense refund initiated through the owner service is followed through its cash-ledger row and linked refund journal. Independent SQL checks matching reference IDs and equal debit to cash / credit to original expense account. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 142,
+        "end_line": 289,
+        "assertions": [
+          {
+            "line": 251,
+            "expression": "expect(refundLedgerRows, hasLength(1));"
+          },
+          {
+            "line": 254,
+            "expression": "expect(refundLedger.read<double>('amount'), 20);"
+          },
+          {
+            "line": 255,
+            "expression": "expect(refundLedger.read<String>('direction'), 'in');"
+          },
+          {
+            "line": 256,
+            "expression": "expect(refundLedger.read<String>('cash_location_id'), cashLocationId);"
+          },
+          {
+            "line": 270,
+            "expression": "expect(refundJournal, hasLength(2));"
+          },
+          {
+            "line": 271,
+            "expression": "expect("
+          },
+          {
+            "line": 283,
+            "expression": "expect(cashDebit.read<double>('debit'), 20);"
+          },
+          {
+            "line": 284,
+            "expression": "expect(cashDebit.read<double>('credit'), 0);"
+          }
+        ],
+        "declaration_sha256": "a6ba57779982d07630fd5bcf9e45ac9a96d5a199f0d61dbe2b2f1468c5a9466e"
+      }
+    },
+    "AUX-083.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The reports owner workflow forces a cold daily-metrics rebuild. Independently read persisted sale/purchase rows produce expected totals, which match ReportsSnapshotService summary fields and the rebuilt daily_metrics row. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+        "requirement_id": "AUX-083.cross_module",
+        "witness_ref": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+        "test_path": "test/runtime_audit_t01c_m01_w3_reports_summary_cross_module_test.dart",
+        "selector": "AUD-T01C-M01-W3-AUX083-CROSS: reports workflow rebuilds totals from persisted sales and purchases",
+        "reason": "The reports owner workflow forces a cold daily-metrics rebuild. Independently read persisted sale/purchase rows produce expected totals, which match ReportsSnapshotService summary fields and the rebuilt daily_metrics row. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 138,
+        "assertions": [
+          {
+            "line": 123,
+            "expression": "expect(expectedSales, 26);"
+          },
+          {
+            "line": 124,
+            "expression": "expect(expectedPurchases, 21);"
+          },
+          {
+            "line": 125,
+            "expression": "expect(summary['todaySales'], expectedSales);"
+          },
+          {
+            "line": 126,
+            "expression": "expect(summary['monthPurchases'], expectedPurchases);"
+          },
+          {
+            "line": 127,
+            "expression": "expect("
+          },
+          {
+            "line": 131,
+            "expression": "expect("
+          },
+          {
+            "line": 135,
+            "expression": "expect(dailyMetrics.read<int>('sales_count'), 1);"
+          }
+        ],
+        "declaration_sha256": "9f5aed1a5a4b004a8440794b6bff30b569bf7c78e8e92d8ae284205cef57243e"
+      }
+    },
+    "SAL-015.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The sales UI selects the wholesale price, adds the item twice, and posts the sale. Direct SQLite reads verify persisted quantity, selected unit price, and line/sale total against fixture-derived values. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+        "requirement_id": "SAL-015.calculation",
+        "witness_ref": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_unit_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL015-CALCULATION",
+        "reason": "The sales UI selects the wholesale price, adds the item twice, and posts the sale. Direct SQLite reads verify persisted quantity, selected unit price, and line/sale total against fixture-derived values. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 98,
+        "assertions": [
+          {
+            "line": 63,
+            "expression": "expect(persistedProduct.read<double>('stock'), 5);"
+          },
+          {
+            "line": 64,
+            "expression": "expect(persistedSaleUnit.read<String>('unit_id'), 'box');"
+          },
+          {
+            "line": 65,
+            "expression": "expect(persistedSaleUnit.read<String>('name'), 'Box');"
+          },
+          {
+            "line": 66,
+            "expression": "expect(persistedSaleUnit.read<double>('conversion_to_base'), 6);"
+          },
+          {
+            "line": 67,
+            "expression": "expect(persistedSaleUnit.read<double>('price'), 50);"
+          },
+          {
+            "line": 68,
+            "expression": "expect(1 * persistedSaleUnit.read<double>('conversion_to_base'),"
+          },
+          {
+            "line": 93,
+            "expression": "expect(find.textContaining('M01-W3-SAL015-CALC • $amount • 1 Box'),"
+          },
+          {
+            "line": 95,
+            "expression": "expect(find.byIcon(Icons.warning_amber_rounded), findsOneWidget);"
+          }
+        ],
+        "declaration_sha256": "1ab7b87a082f778875c20ca34deb715c357562f260a3523d15ec18fe34c46eba"
+      }
+    },
+    "EXP-010.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner workflow posts a persisted expense, selects a date range/account, and invokes the expense statement consumer. A print observer captures exactly one named expense-statement PDF dispatch with valid PDF bytes; this establishes the cross-module consumer path, not semantic PDF calculation. Static review only; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+        "requirement_id": "EXP-010.cross_module",
+        "witness_ref": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_statement_dispatch_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP010-CROSS: expense statement routes persisted expenses to the print consumer",
+        "reason": "The owner workflow posts a persisted expense, selects a date range/account, and invokes the expense statement consumer. A print observer captures exactly one named expense-statement PDF dispatch with valid PDF bytes; this establishes the cross-module consumer path, not semantic PDF calculation. Static review only; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Architect static review; no test, analyzer, build, or app was run. Execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 62,
+        "end_line": 127,
+        "assertions": [
+          {
+            "line": 95,
+            "expression": "expect(persistedExpense!.read<double>('amount'), 18.25);"
+          },
+          {
+            "line": 96,
+            "expression": "expect(persistedExpense.read<String>('status'), 'Posted');"
+          },
+          {
+            "line": 109,
+            "expression": "expect(datePicker, findsOneWidget);"
+          },
+          {
+            "line": 116,
+            "expression": "expect(find.text('Expense account filter'), findsOneWidget);"
+          },
+          {
+            "line": 120,
+            "expression": "expect(observer.names, <String>['expense-statement']);"
+          },
+          {
+            "line": 121,
+            "expression": "expect(observer.outputs, hasLength(1));"
+          },
+          {
+            "line": 122,
+            "expression": "expect(String.fromCharCodes(observer.outputs.single), startsWith('%PDF-'));"
+          },
+          {
+            "line": 123,
+            "expression": "expect(observer.outputs.single.length, greaterThan(400));"
+          }
+        ],
+        "declaration_sha256": "8dc86bb678a27c17beff48ababd8be430181c74a91130a481d46166270c7a610"
+      }
     }
   },
   "reopened": {

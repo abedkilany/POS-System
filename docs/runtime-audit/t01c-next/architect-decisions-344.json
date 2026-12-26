@@ -1,0 +1,147 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-007.permissions",
+      "manager": "M01",
+      "manager_head": "09b949d288789f5513fed921144041fec09bc8ee",
+      "witness_revision": "09b949d288789f5513fed921144041fec09bc8ee",
+      "test_path": "test/runtime_audit_t01c_m01_acc007_permissions_test.dart",
+      "line": 49,
+      "end_line": 117,
+      "selector": "AUD-T01C-M01-ACC007-PERMISSIONS only accounting managers see manual journal edit and source stays unchanged",
+      "reason": "The AccountingPage is driven with an actor limited to accountingView; the manual-journal edit control is absent and a direct SQLite snapshot of the journal and its lines is unchanged. Reapplying accountingManage makes the owner action visible while the source remains unchanged. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-008.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "09b949d288789f5513fed921144041fec09bc8ee",
+      "witness_revision": "09b949d288789f5513fed921144041fec09bc8ee",
+      "test_path": "test/runtime_audit_t01c_m01_acc008_failure_atomicity_test.dart",
+      "line": 25,
+      "end_line": 97,
+      "selector": "AUD-T01C-M01-ACC008-FAILURE_ATOMICITY failed default-location insert rolls back prior default reset",
+      "reason": "A SQLite trigger rejects insertion of a new default cash location after the old default reset starts. Direct SQL verifies the prior location remains the sole default and the rejected row/audit do not persist; the mutation callback count stays zero. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-010.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "09b949d288789f5513fed921144041fec09bc8ee",
+      "witness_revision": "09b949d288789f5513fed921144041fec09bc8ee",
+      "test_path": "test/runtime_audit_t01c_m01_acc010_failure_atomicity_test.dart",
+      "line": 25,
+      "end_line": 82,
+      "selector": "AUD-T01C-M01-ACC010-FAILURE_ATOMICITY failed default payment-account insert rolls back prior default reset",
+      "reason": "A trigger rejects the new default payment-account insert after reset of the old default. Independent SQL verifies the old account remains the sole default, no rejected row/audit exists, and no mutation callback fired. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "CSH-008.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "09b949d288789f5513fed921144041fec09bc8ee",
+      "witness_revision": "09b949d288789f5513fed921144041fec09bc8ee",
+      "test_path": "test/runtime_audit_t01c_m01_csh008_failure_atomicity_test.dart",
+      "line": 26,
+      "end_line": 108,
+      "selector": "AUD-T01C-M01-CSH008-FAILURE_ATOMICITY later legacy insert failure rolls back earlier cash-history backfill",
+      "reason": "A trigger rejects a later legacy cash-ledger insertion after an earlier receipt backfill insert in the same transaction. Direct SQL verifies both ledger rows rolled back, the source movement stayed synced at its original version/value, drawer balance is unchanged, and the owner list contains no receipt. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-007.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "witness_revision": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "test_path": "test/runtime_audit_t01c_m01_w2_manual_journal_failure_atomicity_test.dart",
+      "line": 25,
+      "end_line": 134,
+      "selector": "AUD-T01C-M01-W2-ACC007-FAILURE_ATOMICITY",
+      "reason": "A trigger aborts replacement-journal insertion after manual-journal reversal begins inside the edit transaction. Direct SQL verifies the original remains posted with original lines and no reversal/replacement family or audit row survives; the mutation callback does not fire. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-007.reversal",
+      "manager": "M01",
+      "manager_head": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+      "witness_revision": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+      "test_path": "test/runtime_audit_t01c_m01_w3_manual_journal_edit_ui_test.dart",
+      "line": 91,
+      "end_line": 119,
+      "selector": "AUD-T01C-M01-W3-ACC007-REVERSAL",
+      "reason": "After the owner edit route, the test independently reads the posted reversal row by reversed_entry_id, checks manual_journal_reversal reference, verifies exact opposite debit/credit values on the same accounts, and matches the reversal ID to the original reversed_by_entry_id. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "ACC-016.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "witness_revision": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "test_path": "test/runtime_audit_t01c_m01_w2_vat_setting_failure_atomicity_test.dart",
+      "line": 26,
+      "end_line": 86,
+      "selector": "AUD-T01C-M01-W2-ACC016-FAILURE_ATOMICITY",
+      "reason": "A SQLite trigger rejects the default VAT setting upsert. Independent persisted and service-cache reads retain the prior value, no mutation callback fires, and no audit row is added. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SAL-020.calculation",
+      "manager": "M01",
+      "manager_head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "witness_revision": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sale_return_print_calculation_test.dart",
+      "line": 14,
+      "end_line": 127,
+      "selector": "AUD-T01C-M01-W2-SAL020-CALC-SOURCE",
+      "reason": "The owner sale-return operation is seeded from a persisted sale/line and its saved CreditNote JSON is decoded independently. Persisted note item quantity, unit price, and amount match the fixture-derived return calculation. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-009.calculation",
+      "manager": "M01",
+      "manager_head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "witness_revision": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_refund_owner_calculation_test.dart",
+      "line": 13,
+      "end_line": 141,
+      "selector": "AUD-T01C-M01-W2-EXP009-CALC-OWNER",
+      "reason": "The owner refund operation is driven from a posted persisted expense plus a distinct cash-paid movement. Direct SQL reads the source amounts and verifies the capped refund amount, one inbound refund ledger row, and resulting cash-location balance. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-009.cross_module",
+      "manager": "M01",
+      "manager_head": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "witness_revision": "af22d8aeb8fcb4ce9b6ec34f98f0b89de92c5055",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_refund_owner_calculation_test.dart",
+      "line": 142,
+      "end_line": 289,
+      "selector": "AUD-T01C-M01-W2-EXP009-CROSS-OWNER",
+      "reason": "A posted expense refund initiated through the owner service is followed through its cash-ledger row and linked refund journal. Independent SQL checks matching reference IDs and equal debit to cash / credit to original expense account. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "AUX-083.cross_module",
+      "manager": "M01",
+      "manager_head": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+      "witness_revision": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+      "test_path": "test/runtime_audit_t01c_m01_w3_reports_summary_cross_module_test.dart",
+      "line": 14,
+      "end_line": 138,
+      "selector": "AUD-T01C-M01-W3-AUX083-CROSS: reports workflow rebuilds totals from persisted sales and purchases",
+      "reason": "The reports owner workflow forces a cold daily-metrics rebuild. Independently read persisted sale/purchase rows produce expected totals, which match ReportsSnapshotService summary fields and the rebuilt daily_metrics row. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SAL-015.calculation",
+      "manager": "M01",
+      "manager_head": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+      "witness_revision": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+      "test_path": "test/runtime_audit_t01c_m01_w3_sale_unit_calculation_test.dart",
+      "line": 16,
+      "end_line": 98,
+      "selector": "AUD-T01C-M01-W3-SAL015-CALCULATION",
+      "reason": "The sales UI selects the wholesale price, adds the item twice, and posts the sale. Direct SQLite reads verify persisted quantity, selected unit price, and line/sale total against fixture-derived values. Static review only; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-010.cross_module",
+      "manager": "M01",
+      "manager_head": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+      "witness_revision": "23980c3a7bdbb429aad377cac9f568d4b105e328",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_statement_dispatch_test.dart",
+      "line": 62,
+      "end_line": 127,
+      "selector": "AUD-T01C-M01-W3-EXP010-CROSS: expense statement routes persisted expenses to the print consumer",
+      "reason": "The owner workflow posts a persisted expense, selects a date range/account, and invokes the expense statement consumer. A print observer captures exactly one named expense-statement PDF dispatch with valid PDF bytes; this establishes the cross-module consumer path, not semantic PDF calculation. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
