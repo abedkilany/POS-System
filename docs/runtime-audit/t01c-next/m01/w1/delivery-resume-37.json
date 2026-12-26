@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "a62918c9f48dd0d6da394dd30e2f740eb026b903",
+  "central_ledger_revision": "121b2bdd0bfba61193dababda0378ed0367c3caa",
+  "scope": "AUX-029 startup accounting sync recovery split-failure characterization",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "AUX-029.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "tracking_lane": "M01-W1",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_accounting_sync_recovery_atomicity_test.dart",
+        "selector": "AUX-029.failure_atomicity cursor failure persists delta then retry duplicates it",
+        "line": 14
+      },
+      "verification_logic": "The test injects a failure at the durable sync cursor write after accounting delta persistence. Independent checks observe the persisted delta and pending queue row, the unchanged cursor, then a retry that emits a second delta for the same affected state.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The recovery path commits the delta before the cursor checkpoint; a cursor failure followed by retry duplicates the delta. The witness does not establish failure atomicity and makes no acceptance claim. Execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
