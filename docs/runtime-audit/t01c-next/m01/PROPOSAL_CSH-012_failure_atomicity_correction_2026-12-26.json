@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "proposal_type": "central_review_acceptance",
+  "requirement_id": "CSH-012.failure_atomicity",
+  "owner": "M01",
+  "lane": "M01-W3",
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "supersedes_proposal": "PROPOSAL_CSH-012_failure_atomicity_2026-12-26.json (central correction requested in issue comment 8097609722)",
+  "current_status": "PARTIAL",
+  "current_category": "HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF",
+  "proposed_status": "ACCEPTED_NOT_RUN",
+  "proposed_category": "TEST_ONLY",
+  "execution": "NOT_RUN",
+  "source_evidence": [
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/data/app_store_warehouse_cash_settlement.dart",
+      "lines": "68-133",
+      "rationale": "The customer account settlement delegates a cash receipt to PaymentVoucherService.createReceipt with the fixture customer and cash context."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/payment_voucher_service_methods_01.dart",
+      "lines": "18-145",
+      "rationale": "The modern createReceipt flow posts the voucher and creates the linked cash movement in the transaction; the witness verifies those exact rows before dispatch."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/payment_voucher_service_methods_05.dart",
+      "lines": "5-38,115-137",
+      "rationale": "The compatibility customer account movement ID carries the voucher ID with the -customer-account-payment suffix and stores that voucher ID as reference_id."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/payment_voucher_service_methods_07.dart",
+      "lines": "587-638",
+      "rationale": "The modern cash receipt movement is reference_type receipt_voucher with reference_id equal to the voucher ID."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/features/accounts/account_ledger_widgets.dart",
+      "lines": "279-305,307-374",
+      "rationale": "The customer ledger receipt action resolves the printable row before dispatch, uses exact receipt-voucher then legacy-account lookup, invokes backfill only after both miss, and renders dispatch failures in a snackbar."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/cash_receipt_pdf_service.dart",
+      "lines": "84-121",
+      "rationale": "The resolved receipt is passed to the PDF service and dispatch name is the selected receipt reference number (or selected row ID if blank)."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/core/services/payment_voucher_service_methods_06.dart",
+      "lines": "5-64,66-210",
+      "rationale": "The fallback may repair/soft-delete rows, change version/sync status, or insert legacy rows; the exact first lookup proof keeps this mutation-bearing branch out of the claimed fixture route."
+    }
+  ],
+  "test_witness": {
+    "revision": "058cc07bb0d10aeafa8e2b60ec6818e51e32fb25",
+    "path": "test/runtime_audit_t01c_m01_w3_cash_receipt_failure_atomicity_test.dart",
+    "selector": "rejected cash receipt print leaves its persisted voucher and ledger unchanged",
+    "lines": "26-45,74-104,106-310",
+    "case_key": "AUD-T01C-M01-W3-CSH012-FAILURE-ATOMICITY",
+    "full_file_sha256": "8e171995688d799c92ff509c8a5b0d6de1ad6068eea6cdd34518e0440763e141",
+    "fixture": "Isolated phase-5 SQLite store with one customer credit sale, a specifically opened cash drawer, and one 7.50 cash receipt created without allocations through the customer account settlement service. The actual CustomersPage account ledger opens and prints the selected posted receipt.",
+    "independent_expected_outcomes": "Before dispatch, direct SQL requires exactly one live customer paymentReceived account transaction with the -customer-account-payment suffix, derives its voucher ID, then independently requires exactly one posted 7.50 receipt voucher and one 7.50 receipt/in cash-ledger row with reference_type receipt_voucher and the same reference_id; the account transaction reference_id must match. This proves the resolver first exact receipt-voucher lookup has a result, so it does not enter backfill. Full before/after row snapshots compare all columns for the customer account_transactions, cash_ledger_transactions, receipt_vouchers, and fixture cash_locations row, plus all rows/columns of sync_events, pending_sync_changes, and sync_queue. The in-memory customer balance and selected receipt reference remain unchanged/visible. The platform receives exactly one layoutPdf dispatch with the selected receipt reference number, the injected rejection snackbar is visible, and no uncaught exception occurs.",
+    "accepted_case_keys_before_proposal": []
+  },
+  "rationale": "This corrected candidate addresses the architect\u2019s specific review: it pins the actual owner-route receipt identity and exact posted row before printing; the source resolver therefore takes the first exact lookup, making the mutating legacy backfill branch inapplicable to this fixture. It compares full relevant persisted rows and sync/outbox/queue state, separately checks the application-visible customer balance and selected ledger item, and asserts deterministic dispatch plus the visible injected failure. Scope is only the bounded modern posted cash-receipt route; malformed or missing legacy receipt references remain open. Static review only; no test was run and central acceptance remains pending."
+}
