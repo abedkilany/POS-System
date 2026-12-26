@@ -59460,6 +59460,22 @@
       "end_line": 106,
       "execution": "NOT_RUN",
       "witness_source_sha256": "010076e0e4da1bb73636cfaa186d182e9c40c9e23cb2e35a3f13dd018d4a4787"
+    },
+    {
+      "manager": "M01",
+      "head": "d12ef6cad5a83076a45547dd166a4fe2b6b398bb",
+      "requirement_id": "AUX-074.invalid_boundary",
+      "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+      "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+      "selector": "foundation migration restores designated Arabic labels on legacy accounting defaults",
+      "reason": "Independent static review verifies the exact initializeFoundation route on an initialized SQLite database with deliberately altered legacy default accounting labels. The witness independently queries canonical names and descriptions/notes for acc_cash, pa_cash, cc_main and br_main after reinitialization. Scoped to the invalid legacy-value migration boundary; no claim for reversal or atomicity. Exact selector and full-file SHA-256 match. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 1371,
+      "end_line": 1409,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7ddf77d2cc5e5a41115ac4f2b44f765cfb6b8f271fba6a337b9b60b5fece9c5c"
     }
   ],
   "architect_decisions": {
@@ -109813,6 +109829,26 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "010076e0e4da1bb73636cfaa186d182e9c40c9e23cb2e35a3f13dd018d4a4787"
       }
+    },
+    "AUX-074.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent static review verifies the exact initializeFoundation route on an initialized SQLite database with deliberately altered legacy default accounting labels. The witness independently queries canonical names and descriptions/notes for acc_cash, pa_cash, cc_main and br_main after reinitialization. Scoped to the invalid legacy-value migration boundary; no claim for reversal or atomicity. Exact selector and full-file SHA-256 match. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "d12ef6cad5a83076a45547dd166a4fe2b6b398bb",
+        "requirement_id": "AUX-074.invalid_boundary",
+        "witness_ref": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+        "test_path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+        "selector": "foundation migration restores designated Arabic labels on legacy accounting defaults",
+        "reason": "Independent static review verifies the exact initializeFoundation route on an initialized SQLite database with deliberately altered legacy default accounting labels. The witness independently queries canonical names and descriptions/notes for acc_cash, pa_cash, cc_main and br_main after reinitialization. Scoped to the invalid legacy-value migration boundary; no claim for reversal or atomicity. Exact selector and full-file SHA-256 match. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Independently reviewed and owner authorized central static acceptance; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 1371,
+        "end_line": 1409,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7ddf77d2cc5e5a41115ac4f2b44f765cfb6b8f271fba6a337b9b60b5fece9c5c"
+      }
     }
   },
   "reopened": {
@@ -114526,6 +114562,13 @@
         "ids": [
           "SAL-016.restart",
           "SYS-017.invalid_boundary"
+        ]
+      },
+      {
+        "baseline": "bdc5016d2a7b0d2ca4bc3f6ee958440aebfc8bf1",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_02_2026-12-26.json",
+        "ids": [
+          "AUX-074.invalid_boundary"
         ]
       }
     ]

@@ -11,24 +11,24 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 3006,
+    "ACCEPTED_NOT_RUN": 3007,
     "BLOCKED": 43,
-    "PARTIAL": 257,
+    "PARTIAL": 256,
     "MISSING": 122
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 87.6896,
-  "newly_accepted": 1687,
+  "accepted_percent_after": 87.7188,
+  "newly_accepted": 1688,
   "reopened_or_unanchored": 4,
-  "net_change": 1683,
-  "open_mandatory": 422,
+  "net_change": 1684,
+  "open_mandatory": 421,
   "open_historical_planning": 73,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
     "PENDING_INDEPENDENT_REVIEW": 393,
-    "ACCEPTED_NOT_RUN": 1039,
+    "ACCEPTED_NOT_RUN": 1040,
     "MISSING": 4,
     "REOPENED": 1,
     "PARTIAL": 4,
@@ -38,16 +38,16 @@
   "reanchored_baseline_keys": 389,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 792,
+    "M01": 793,
     "M02": 442,
     "M03": 453
   },
   "remaining_by_responsibility": {
-    "M01": 107,
+    "M01": 106,
     "M02": 132,
     "M03": 183
   },
-  "accepted_distinct_witnesses_now": 1883,
+  "accepted_distinct_witnesses_now": 1884,
   "accepted_distinct_witnesses_before": 625,
   "blocked_reason_counts": {
     "W14-PROFILE-REPLAY-CONTRACT": 10,
@@ -73,11 +73,11 @@
     "m01": {
       "source_snapshot": "f70b49f1e52d7165e42d352fc64e47aff15f1285",
       "total": 899,
-      "ACCEPTED_NOT_RUN": 792,
-      "PARTIAL": 41,
+      "ACCEPTED_NOT_RUN": 793,
+      "PARTIAL": 40,
       "MISSING": 51,
       "BLOCKED": 15,
-      "open": 107,
+      "open": 106,
       "state": "RESUMED_REMOTE_PUBLICATIONS_OBSERVED",
       "actual_model_settings": "UNVERIFIED"
     },
@@ -108,7 +108,7 @@
   "active_workers_now": null,
   "activity_verification": "Owner authorized resumption; manager and worker GitHub publications observed. Actual live processes/model settings are not independently verified.",
   "round_status": "OPEN / RESUMED; static closure-first review, no runtime execution authorized",
-  "final_checkpoint": "Central independent acceptance batch 01: SAL-016.restart and SYS-017.invalid_boundary",
+  "final_checkpoint": "Central independent acceptance batch 02: AUX-074.invalid_boundary",
   "reconciliation": {
     "source_snapshots": {
       "central": "d837cbde97f5a559f6029b949c98a66b1135ea1d",
@@ -135,11 +135,11 @@
       },
       "M01": {
         "total": 899,
-        "ACCEPTED_NOT_RUN": 792,
-        "PARTIAL": 41,
+        "ACCEPTED_NOT_RUN": 793,
+        "PARTIAL": 40,
         "MISSING": 51,
         "BLOCKED": 15,
-        "open": 107
+        "open": 106
       },
       "M03": {
         "total": 636,
@@ -200,7 +200,7 @@
     ],
     "triage_counts": {
       "FUNCTIONAL_DECISION": 32,
-      "UNRESOLVED": 284,
+      "UNRESOLVED": 283,
       "IMPLEMENTATION_DEFECT": 69,
       "TEST_ONLY": 26,
       "ENVIRONMENT": 11
@@ -213,6 +213,6 @@
       "M03": "21992f8889976dc2c9a5988d39f2944eca8e1af2"
     },
     "distinct_witness_definition": "Unique revision + path + selector; not test execution count.",
-    "follow_on_acceptances": 2
+    "follow_on_acceptances": 3
   }
 }
