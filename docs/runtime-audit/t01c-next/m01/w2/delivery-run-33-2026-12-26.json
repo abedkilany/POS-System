@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "9d7b8a56a6eb7d8508be811985fb8f0b10d8b721",
+  "scope": "Persisted quotation total remains visible after SQLite reopen",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "QUO-005.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W2-QUO005-RESTART repeated quotation line survives SQLite reopen",
+        "line": 217
+      },
+      "source_reference": "lib/features/sales/quotations_page.dart:160-220; lib/core/storage/sqlite/business_sqlite_store_sales_reads.dart:445-480",
+      "verification_logic": "After closing SQLite and creating a fresh AppStore, the witness checks the restored quotation identity, product, quantity, line total and persisted quantity/unit price, then opens the owning QuotationsPage and asserts its visible card reports one item and a total of 22.00 USD.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; durable restoration and the user-visible card remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

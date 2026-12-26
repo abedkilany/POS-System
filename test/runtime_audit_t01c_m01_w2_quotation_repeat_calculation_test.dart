@@ -298,6 +298,25 @@ void main() {
       ).getSingle();
       expect((persistedLine.read<num>('quantity')).toDouble(), 2);
       expect((persistedLine.read<num>('unit_price')).toDouble(), 11);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: QuotationsPage(store: reopened),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final reopenedTr =
+          AppLocalizations.of(tester.element(find.byType(QuotationsPage)));
+      expect(
+        find.textContaining('1 ${reopenedTr.text('items')} • 22.00 USD'),
+        findsOneWidget,
+      );
     },
   );
 
