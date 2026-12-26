@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "c4dd9529cffb60b081bd09f9a33d782810010282",
+  "scope": "M01-W3 expense category create through the visible expense workflow",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-012.normal",
+      "axis": "normal",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP012-NORMAL-CREATE",
+        "line": 29
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart#L29",
+      "verification_logic": "Open Expenses as a manager, use Add Expense then the visible category manager, create a bilingual category, assert it is displayed, close the dialog, and independently read the expense_categories_master_v1 preference to confirm that the new active category is stored. This candidate is limited to the successful category-create path.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": [
+    {
+      "requirement_id": "EXP-012.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "reason": "Required-field form validation is exercised, but this candidate claims only a successful create route."
+    },
+    {
+      "requirement_id": "EXP-012.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "reason": "This candidate does not assert the category-manager action gate for a restricted actor."
+    },
+    {
+      "requirement_id": "EXP-012.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "MISSING",
+      "reason": "The master category setting is read back, but exact backing-store acceptance for this axis is not claimed here."
+    },
+    {
+      "requirement_id": "EXP-012.cross_module",
+      "axis": "cross_module",
+      "current_status": "MISSING",
+      "reason": "No downstream expense consumer behavior is asserted."
+    },
+    {
+      "requirement_id": "EXP-012.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "reason": "This candidate does not establish a category-create replay contract."
+    },
+    {
+      "requirement_id": "EXP-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "reason": "No injected persistence failure is covered."
+    },
+    {
+      "requirement_id": "EXP-012.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "reason": "No process or store restart is used for this normal-path candidate."
+    }
+  ]
+}
