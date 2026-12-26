@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "c9226dd0e30b40da5c00ed53f623a179ed6aad21",
+  "scope": "PUR-005 persisted purchase receive and stock movement sync evidence",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-005.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_receipt_sync_test.dart",
+        "selector": "purchase receipt persists its receive sync event with line state",
+        "line": 12
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_purchase_receipt_sync_test.dart#L12",
+      "verification_logic": "Create a draft purchase and receive it. Independently query the persisted receive sync event and assert its entity identity, operation, unsynced state, sequence, and payload status/line product/quantity/unit cost; independently query the durable purchase_receive stock movement for the same line values. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
