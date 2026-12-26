@@ -1,0 +1,15 @@
+{
+  "worker": "M02-W1",
+  "requirement": "SET-016.cross_module",
+  "candidate_status": "ACCEPTANCE_READY_PENDING_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-SET-016-X-01 Settings device drawer link is visible to cash drawer lookup",
+  "test_path": "test/runtime_audit_t01c_m02_w1_cash_drawer_device_link_test.dart",
+  "source_refs": [
+    "lib/features/settings/settings_page_cash_widgets.dart:101-205",
+    "lib/core/services/accounting_service_cash_drawers.dart:93-132",
+    "lib/core/services/accounting_service_cash_operations.dart:38-90"
+  ],
+  "candidate_behavior": "A cashBoxManage actor selects a cash drawer in Settings > Devices and saves. The test reads the cash_locations.device_id value and calls the accounting consumer currentCashDrawerForDevice, which returns the same drawer ID and device reference.",
+  "scope_limit": "Covers one current-device assignment through Settings and its AccountingService lookup. It does not claim drawer session opening, concurrent reassignment, unlink behavior, or downstream cash posting. The test is authored but unexecuted; architect review determines central disposition."
+}
