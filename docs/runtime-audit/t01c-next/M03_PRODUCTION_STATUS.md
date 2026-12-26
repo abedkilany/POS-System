@@ -542,3 +542,8 @@ W2’s `AUX-075.cross_module` review found no matching receiver/persistence impl
 ## Continuation 59 update
 
 Accepted `AUX-070.restart` for local product/queue postimage after a successful Direct Host publication and same-file store reopen. The witness does not claim remote persistence. M03 now has 609 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). W1 head: `39f56868a5391ccec2e2412044693511a5c5744c`. Execution remains `NOT_RUN`.
+
+
+## Continuation 61 update
+
+Accepted `AUX-046.failure_atomicity` for the pending assistant turn preimage after an injected reopen-status write failure. `AUX-070.invalid_boundary` was transferred to W1 for the local-only import guard. M03 now has 610 accepted, 98 PARTIAL, 49 MISSING, and 6 BLOCKED (153 open). W3 head: `103f120a29fbb6bb3434afcf0eb42993e870f67d`. Execution remains `NOT_RUN`.

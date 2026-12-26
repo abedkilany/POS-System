@@ -465,3 +465,8 @@ W2 now owns `AUX-057.concurrency`, transferred from W3 to inspect periodic conne
 ## Continuation 59 — backup import across store reopen
 
 Accepted `AUX-070.restart`: the actual import and successful Host relay leave the local product and queue state durable across reopening the same store. No remote persistence claim is made. Global ledger: 2,349 accepted, 739 PARTIAL, 297 MISSING, and 43 BLOCKED (1,079 open); M03: 609 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). All execution remains `NOT_RUN`.
+
+
+## Continuation 61 — conversation reopen failure
+
+Accepted `AUX-046.failure_atomicity`: an injected abort during saved-conversation reopen leaves the single pending turn and user content unchanged in SQLite. `AUX-070.invalid_boundary` moved to W1 for the local-only backup-import guard. Global ledger: 2,350 accepted, 739 PARTIAL, 296 MISSING, and 43 BLOCKED (1,078 open); M03: 610 accepted, 98 PARTIAL, 49 MISSING, and 6 BLOCKED (153 open). Execution remains `NOT_RUN`.

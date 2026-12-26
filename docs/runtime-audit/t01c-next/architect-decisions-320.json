@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-046.failure_atomicity",
+      "manager": "M03",
+      "lane": "M03-W3",
+      "worker_head": "103f120a29fbb6bb3434afcf0eb42993e870f67d",
+      "witness_revision": "103f120a29fbb6bb3434afcf0eb42993e870f67d",
+      "test_path": "test/runtime_audit_t01c_m03_w3_assistant_history_reopen_failure_atomicity_test.dart",
+      "line": 11,
+      "selector": "M03 failed saved-conversation reopen leaves its pending exchange unchanged",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "FAILED_CONVERSATION_REOPEN_PRESERVES_PENDING_TURN_PREIMAGE",
+      "reason": "The unrun witness creates one pending assistant exchange, injects a SQLite abort at the pending-to-interrupted update during loadConversation, and independently queries SQLite to confirm the user content, pending status, and one-turn cardinality remain unchanged. This covers the saved-conversation reopen failure preimage. Execution remains NOT_RUN.",
+      "source_sha256": "32ec5ad02e754a5e62d9d4e7f3b7bfa801567012d5ddbe25917234e94efecfb8"
+    }
+  ]
+}

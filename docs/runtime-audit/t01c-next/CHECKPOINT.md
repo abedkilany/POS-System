@@ -462,3 +462,8 @@ W2 additionally documented the `AUX-075.cross_module` receiver limitation and id
 ## Active checkpoint 68 — M03 import relay and local restart
 
 Accepted `AUX-070.restart`: actual Settings backup import on a Direct Host publishes successfully, settles the Host queue, and preserves the imported product, queue state, and Direct mode after same-store reopen. The witness does not claim remote persistence. Global balance: 2,349 accepted, 739 PARTIAL, 297 MISSING, and 43 BLOCKED (1,079 open). M03: 609 accepted, 98 PARTIAL, 50 MISSING, and 6 BLOCKED (154 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 69 — M03 conversation reopen and import guard
+
+Accepted `AUX-046.failure_atomicity`: a failed pending-to-interrupted SQLite update during saved conversation reopen preserves the pending turn content and one-row preimage. `AUX-070.invalid_boundary` moved from W2 to W1 for the actual local-only backup-import Direct guard. Global balance: 2,350 accepted, 739 PARTIAL, 296 MISSING, and 43 BLOCKED (1,078 open). M03: 610 accepted, 98 PARTIAL, 49 MISSING, and 6 BLOCKED (153 open). All execution remains `NOT_RUN`.
