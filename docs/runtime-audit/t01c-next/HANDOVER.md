@@ -433,3 +433,13 @@ Accepted `AUX-075.restart`: the monitoring repair route’s local Host link/name
 
 
 W1 now owns `AUX-043.invalid_boundary`, transferred from W2 to cover failed startup-timing details copied through the actual DiagnosticsPage action. It remains MISSING pending a scoped witness.
+
+
+## Continuation 56 — failed startup timing report
+
+Accepted `AUX-043.invalid_boundary`: the DiagnosticsPage Copy action preserves a failed startup measurement label, status, and error detail in clipboard output. Global ledger: 2,347 accepted, 739 PARTIAL, 299 MISSING, and 43 BLOCKED (1,081 open); M03: 607 accepted, 98 PARTIAL, 52 MISSING, and 6 BLOCKED (156 open). All evidence remains `NOT_RUN`.
+
+
+## Continuation 57 — diagnostics and protocol review
+
+Accepted `AUX-043.invalid_boundary` for failed timing status/detail preserved through DiagnosticsPage Copy. `AUX-067.sync` remains MISSING after static protocol review found no business event or ACK on listener-only restart without an authenticated peer; existing reconnect evidence already covers the observable route. `AUX-075.cross_module` was reassigned to W2 to review a distinct remote receiver-state contract. Global ledger: 2,347 accepted, 739 PARTIAL, 299 MISSING, and 43 BLOCKED (1,081 open); M03: 608 accepted, 98 PARTIAL, 51 MISSING, and 6 BLOCKED (155 open). Execution remains `NOT_RUN`.

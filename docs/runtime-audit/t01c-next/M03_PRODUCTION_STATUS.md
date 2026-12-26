@@ -510,3 +510,13 @@ Accepted `AUX-075.restart` for durable local registry state after the real monit
 
 
 `AUX-043.invalid_boundary` was reassigned from W2 to W1 for the real DiagnosticsPage clipboard output of a failed startup timing measurement. It remains MISSING pending review.
+
+
+## Continuation 56 update
+
+Accepted `AUX-043.invalid_boundary` for failed StartupTimingService measurement formatting through the actual DiagnosticsPage copy action. The clipboard preserves the label, failure status, and error detail. M03 now has 607 accepted, 98 PARTIAL, 52 MISSING, and 6 BLOCKED (156 open). W1 head: `903b225717e4731d1e8516d1b36649080eebdd10`. Execution remains `NOT_RUN`.
+
+
+## Continuation 57 update
+
+Accepted `AUX-043.invalid_boundary` for the actual DiagnosticsPage failed-measurement copy route. `AUX-067.sync` remains MISSING because listener-only restart emits no business event/ACK without an authenticated peer and the reconnect witness already covers the observed no-replay behavior. `AUX-075.cross_module` moved to W2 for remote receiver-state review. M03 now has 607 accepted, 98 PARTIAL, 52 MISSING, and 6 BLOCKED (156 open).

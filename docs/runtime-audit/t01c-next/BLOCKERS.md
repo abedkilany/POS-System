@@ -186,3 +186,7 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - `AUX-002.failure_atomicity` is PARTIAL: the prior installer bytes and record survive an HTTP 503 for a newer release, but the service opens the new target before receiving the response and the witness does not check the failed target’s cleanup.
+
+
+- `AUX-067.sync` remains MISSING: a listener-only Direct restart without an authenticated peer emits no business sync event or ACK. The accepted reconnect witness already asserts signaling reconnect and unchanged queues, so repeating it would not establish the indexed sync contract.
+- `AUX-075.cross_module` moved to W2 to inspect whether the monitoring repair request reaches a distinct durable remote receiver state beyond W1’s accepted local adoption witnesses.

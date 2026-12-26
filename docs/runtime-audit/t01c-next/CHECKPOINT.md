@@ -434,3 +434,13 @@ Accepted `AUX-077.sync`: the actual Settings pairing-status timer sends the exac
 Accepted `AUX-075.restart`: the file-backed Direct monitoring repair/re-list path populates the local Host registry, and the repaired Host link, refreshed name, and Client token survive reopening the same store. Global balance: 2,346 accepted, 739 PARTIAL, 300 MISSING, and 43 BLOCKED (1,082 open). M03: 606 accepted, 98 PARTIAL, 53 MISSING, and 6 BLOCKED (157 open). All execution remains `NOT_RUN`.
 
 W1 also owns `AUX-043.invalid_boundary`, reassigned from W2 for a failed startup-timing measurement preserved by the actual DiagnosticsPage clipboard action. Status remains MISSING pending review.
+
+
+## Active checkpoint 65 — M03 failed diagnostics report copy
+
+Accepted `AUX-043.invalid_boundary`: the actual DiagnosticsPage Copy action preserves a uniquely labeled failed startup measurement, failed status, and error detail in the clipboard. Global balance: 2,347 accepted, 739 PARTIAL, 299 MISSING, and 43 BLOCKED (1,081 open). M03: 607 accepted, 98 PARTIAL, 52 MISSING, and 6 BLOCKED (156 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 66 — M03 diagnostics failure copy and protocol blocker
+
+Accepted `AUX-043.invalid_boundary`: the DiagnosticsPage copy action preserves a failed startup measurement label, failure status, and error detail. W2 documented that `AUX-067.sync` has no serialized business event or ACK on listener-only restart without an authenticated peer; the existing reconnect witness already covers that route, so no duplicate declaration was added and the key remains MISSING. `AUX-075.cross_module` moved from W3 to W2 for a distinct remote receiver-state review. Global balance: 2,347 accepted, 739 PARTIAL, 299 MISSING, 43 BLOCKED (1,081 open). M03: 607 accepted, 98 PARTIAL, 52 MISSING, 6 BLOCKED (156 open).
