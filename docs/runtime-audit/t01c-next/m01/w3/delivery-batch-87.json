@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "8ace68433015b506c92cf9b53a17555e67e9c564",
+  "scope": "PUR-005 receipt planned payment and inventory line calculations",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-005.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_purchase_receipt_calculation_test.dart",
+        "selector": "receiving draft applies planned partial payment and line cost",
+        "line": 9
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_purchase_receipt_calculation_test.dart#L9",
+      "verification_logic": "Receive a draft with one 2 × 6 line, subtotal 12, and planned initial payment 5. Independently verify the persisted purchase totals/status, line quantity and unit cost, physical stock quantity and purchase_receive movement, plus the 5 debit from the associated payment transaction. This tests the receipt's initial-payment and inventory amount calculations; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
