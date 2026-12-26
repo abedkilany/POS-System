@@ -27,7 +27,7 @@ Future<int> _rows(String table) async {
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
-  testWidgets('AUD-T01C-W12-024 warehouse inventory report builds without changing stock',
+  testWidgets('AUD-T01C-W12-024 AUD-T01C-M02-W2-INV-025-I-01 empty warehouse report is a valid boundary artifact',
       (tester) async {
     // AUD-T01C-W12-INV025-INVALID_BOUNDARY
     // AUD-T01C-W12-INV025-PERMISSIONS
@@ -132,6 +132,16 @@ void main() {
       rows: const <WarehouseInventoryPdfRow>[],
       profile: store.runtime.profile,
     );
+    final emptyPhysicalRows = await SqliteMigrationManager.database!
+        .customSelect(
+      'SELECT COUNT(*) AS n FROM warehouse_inventory '
+      'WHERE store_id = ? AND warehouse_id = ?',
+      variables: <Variable<Object>>[
+        Variable<String>(store.runtime.identity.storeId),
+        Variable<String>(emptyWarehouse.id),
+      ],
+    ).getSingle();
+    expect(emptyPhysicalRows.read<int>('n'), 0);
     expect(_hasPdfHeader(emptyReport), isTrue);
     expect(await _rows('stock_movements'), beforeMovements);
     // AUD-T01C-W12-INV025-PHYSICAL_READS_WRITES: build from an independent
