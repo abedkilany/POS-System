@@ -50813,6 +50813,21 @@
       "line": 18,
       "end_line": 104,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "872947e028f7a4b344f3da67814a408318feee58",
+      "requirement_id": "SAL-004.normal",
+      "witness_ref": "872947e028f7a4b344f3da67814a408318feee58",
+      "test_path": "test/runtime_audit_t01c_m01_w3_clear_cart_normal_test.dart",
+      "selector": "AUD-T01C-M01-W3-SAL004-NORMAL",
+      "reason": "The SalesPage owner route adds a catalog product to the transient cart, confirms the clear-cart action, then checks the visible cart count returns to zero and no sale row was posted. This supports the successful clear-cart operation; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 16,
+      "end_line": 72,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88760,6 +88775,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 18,
         "end_line": 104,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-004.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The SalesPage owner route adds a catalog product to the transient cart, confirms the clear-cart action, then checks the visible cart count returns to zero and no sale row was posted. This supports the successful clear-cart operation; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "872947e028f7a4b344f3da67814a408318feee58",
+        "requirement_id": "SAL-004.normal",
+        "witness_ref": "872947e028f7a4b344f3da67814a408318feee58",
+        "test_path": "test/runtime_audit_t01c_m01_w3_clear_cart_normal_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL004-NORMAL",
+        "reason": "The SalesPage owner route adds a catalog product to the transient cart, confirms the clear-cart action, then checks the visible cart count returns to zero and no sale row was posted. This supports the successful clear-cart operation; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 16,
+        "end_line": 72,
         "execution": "NOT_RUN"
       }
     }
