@@ -51188,6 +51188,21 @@
       "line": 15,
       "end_line": 174,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "e78510818e0442e5e77822b49d32692800353cff",
+      "requirement_id": "SAL-014.physical_reads_writes",
+      "witness_ref": "e78510818e0442e5e77822b49d32692800353cff",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quick_grid_persisted_save_test.dart",
+      "selector": "SAL-014.physical_reads_writes saved layout is present in SQLite",
+      "reason": "Through the SalesPage owner route, the witness adds and saves a second quick-grid page, flushes pending writes, and independently reads the exact preference value from SQLite. It checks both 12-slot pages and the second page name against the visible UI. This supports the physical write/read axis; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 31,
+      "end_line": 76,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -89610,6 +89625,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 15,
         "end_line": 174,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-014.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Through the SalesPage owner route, the witness adds and saves a second quick-grid page, flushes pending writes, and independently reads the exact preference value from SQLite. It checks both 12-slot pages and the second page name against the visible UI. This supports the physical write/read axis; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e78510818e0442e5e77822b49d32692800353cff",
+        "requirement_id": "SAL-014.physical_reads_writes",
+        "witness_ref": "e78510818e0442e5e77822b49d32692800353cff",
+        "test_path": "test/runtime_audit_t01c_m01_w1_quick_grid_persisted_save_test.dart",
+        "selector": "SAL-014.physical_reads_writes saved layout is present in SQLite",
+        "reason": "Through the SalesPage owner route, the witness adds and saves a second quick-grid page, flushes pending writes, and independently reads the exact preference value from SQLite. It checks both 12-slot pages and the second page name against the visible UI. This supports the physical write/read axis; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 31,
+        "end_line": 76,
         "execution": "NOT_RUN"
       }
     }
