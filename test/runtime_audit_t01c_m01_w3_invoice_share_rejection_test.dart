@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' show Rect;
 
@@ -43,6 +44,33 @@ class _RejectedInvoiceSharePlatform extends PrintingPlatform {
   @override
   dynamic noSuchMethod(Invocation invocation) =>
       throw UnsupportedError('Only PDF share rejection is observed.');
+}
+
+class _GatedInvoiceSharePlatform extends PrintingPlatform {
+  _GatedInvoiceSharePlatform(this.release);
+
+  final Completer<void> release;
+  final filenames = <String>[];
+  int calls = 0;
+
+  @override
+  Future<bool> sharePdf(
+    Uint8List pdfBytes,
+    String pdfFilename,
+    Rect bounds,
+    String? subject,
+    String? body,
+    List<String>? emails,
+  ) async {
+    calls += 1;
+    filenames.add(pdfFilename);
+    await release.future;
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Only gated PDF share dispatches are observed.');
 }
 
 Widget _salesPage(AppStore store) => MaterialApp(
@@ -197,6 +225,92 @@ void main() {
       expect(find.textContaining('simulated platform share rejection'), findsOneWidget);
       expect(await _saleSnapshot(database, sale.id), before);
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'AUD-T01C-M01-W3-SAL019-CONCURRENCY: overlapping invoice shares reach the platform as two independent requests',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      const productId = 'm01-w3-sal019-share-concurrent-product';
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: productId,
+          code: 'M01-W3-SAL019-SHARE-CONCURRENT',
+          name: 'M01 W3 concurrent share item',
+          stock: 8,
+          price: 19,
+          cost: 7,
+        ),
+      );
+      final sale = await store.commerce.createSale(
+        customerName: 'M01 W3 concurrent share customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: productId,
+            productName: 'M01 W3 concurrent share item',
+            unitPrice: 19,
+            quantity: 2,
+          ),
+        ],
+      );
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: 'm01-w3-sal019-concurrent-exporter',
+          fullName: 'M01 W3 Concurrent Exporter',
+          username: 'm01-w3-sal019-concurrent-exporter',
+          roleId: 'm01-w3-sal019-concurrent-export-role',
+          passwordHash: '',
+        ),
+        currentRole: 'M01 W3 Concurrent Exporter',
+        permissions: const <AppPermission>{
+          AppPermission.salesView,
+          AppPermission.salesExport,
+        },
+        rememberLogin: false,
+      );
+
+      final database = SqliteMigrationManager.database!;
+      final before = await _saleSnapshot(database, sale.id);
+      final release = Completer<void>();
+      final observer = _GatedInvoiceSharePlatform(release);
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      await tester.pumpWidget(_salesPage(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final invoice = find.text(sale.invoiceNo);
+      expect(invoice, findsOneWidget);
+      await tester.tap(invoice);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final shareButton = find.text(tr.text('share_pdf'));
+      expect(shareButton, findsOneWidget);
+
+      await tester.tap(shareButton);
+      await tester.tap(shareButton);
+      for (var attempt = 0; attempt < 40 && observer.calls < 2; attempt += 1) {
+        await tester.pump(const Duration(milliseconds: 25));
+      }
+      expect(observer.calls, 2);
+      expect(observer.filenames, <String>[
+        '${sale.invoiceNo}.pdf',
+        '${sale.invoiceNo}.pdf',
+      ]);
+      expect(await _saleSnapshot(database, sale.id), before);
+
+      release.complete();
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(tester.takeException(), isNull);
+      expect(await _saleSnapshot(database, sale.id), before);
     },
   );
 }
