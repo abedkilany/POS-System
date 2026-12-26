@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 405,
-    "ACCEPTED_NOT_RUN": 2469,
+    "PARTIAL": 404,
+    "ACCEPTED_NOT_RUN": 2470,
     "BLOCKED": 45,
     "MISSING": 509
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 72.0245,
-  "newly_accepted": 1157,
+  "accepted_percent_after": 72.0537,
+  "newly_accepted": 1158,
   "reopened_or_unanchored": 11,
-  "net_change": 1146,
-  "open_mandatory": 959,
-  "open_historical_planning": 235,
+  "net_change": 1147,
+  "open_mandatory": 958,
+  "open_historical_planning": 234,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 763,
+    "M01": 764,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 132,
+    "M01": 131,
     "M02": 363,
     "M03": 464
   },
@@ -656,8 +656,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M01 continuation batch 34 — PUR-020.sync accepted statically; T01c remains open.",
-  "round_status": "M01 continuation continues; batch 34 accepted the received-purchase pending sync outbox witness; execution remains NOT_RUN.",
+  "final_checkpoint": "M01 continuation batch 35 — ACC-021.cross_module accepted statically; T01c remains open.",
+  "round_status": "M01 continuation continues; batch 35 accepted the cost-center General Ledger consumer witness; execution remains NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,31 +665,31 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 13:42 UTC",
+    "timestamp_utc": "2026-12-26 13:50 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "99a22341c4bf074d7ed00bf9f0a4cf2ab14a5e4b",
+    "architect_head_before_batch": "55332332063b34f344757317715581fbc0620743",
     "worker_heads": {
       "M01-W1": "415810d18084174aedda4c57a98cb6e58fa21a06",
-      "M01-W2": "94032b2ac190c29f1a848fdbebb18490ea195028",
+      "M01-W2": "a2bfa65cc41fd2eb1dc8997a59ef572d99a22719",
       "M01-W3": "3b5c84f3aa3a234e7767052bf1885dbcc13aefd7"
     },
-    "worker_state": "Three workers active on disjoint M01 keys: W1 RPT-011.cross_module, W2 ACC-021.cross_module, W3 next independent W3 key after PUR-020.sync acceptance.",
+    "worker_state": "Three workers active on disjoint M01 tasks: W1 RPT-011.cross_module; W2 next open cost-center/alternate key after ACC-021 acceptance; W3 CSH-012.failure_atomicity.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 767,
-      "PARTIAL": 65,
+      "ACCEPTED_NOT_RUN": 768,
+      "PARTIAL": 64,
       "MISSING": 52,
       "BLOCKED": 15,
-      "open": 132,
+      "open": 131,
       "lane_open": {
         "M01-W1": 23,
-        "M01-W2": 40,
+        "M01-W2": 39,
         "M01-W3": 68,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "366 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync)",
+    "accepted_decisions": "367 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module)",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
@@ -707,5 +707,6 @@
   "continuation_20_newly_accepted": 1,
   "continuation_21_newly_accepted": 3,
   "continuation_22_newly_accepted": 1,
-  "continuation_23_newly_accepted": 1
+  "continuation_23_newly_accepted": 1,
+  "continuation_24_newly_accepted": 1
 }

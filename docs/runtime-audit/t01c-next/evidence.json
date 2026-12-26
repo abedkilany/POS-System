@@ -51773,6 +51773,21 @@
       "line": 62,
       "end_line": 319,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "a2bfa65cc41fd2eb1dc8997a59ef572d99a22719",
+      "requirement_id": "ACC-021.cross_module",
+      "witness_ref": "a2bfa65cc41fd2eb1dc8997a59ef572d99a22719",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cost_center_general_ledger_cross_module_test.dart",
+      "selector": "AUD-T01C-M01-W2-ACC021-CROSS owner-created cost center scopes general ledger entries",
+      "reason": "The AccountingPage owner flow creates a cost center, and an independently persisted journal line carries that exact cost_center_id. GeneralLedgerReport filtered by the created ID returns only the tagged debit line and matching reference while excluding the untagged credit line. This proves the created master-data record is consumed by an accounting report; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 14,
+      "end_line": 113,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -92629,6 +92644,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 62,
         "end_line": 319,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-021.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The AccountingPage owner flow creates a cost center, and an independently persisted journal line carries that exact cost_center_id. GeneralLedgerReport filtered by the created ID returns only the tagged debit line and matching reference while excluding the untagged credit line. This proves the created master-data record is consumed by an accounting report; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a2bfa65cc41fd2eb1dc8997a59ef572d99a22719",
+        "requirement_id": "ACC-021.cross_module",
+        "witness_ref": "a2bfa65cc41fd2eb1dc8997a59ef572d99a22719",
+        "test_path": "test/runtime_audit_t01c_m01_w2_cost_center_general_ledger_cross_module_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC021-CROSS owner-created cost center scopes general ledger entries",
+        "reason": "The AccountingPage owner flow creates a cost center, and an independently persisted journal line carries that exact cost_center_id. GeneralLedgerReport filtered by the created ID returns only the tagged debit line and matching reference while excluding the untagged credit line. This proves the created master-data record is consumed by an accounting report; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 14,
+        "end_line": 113,
         "execution": "NOT_RUN"
       }
     }
