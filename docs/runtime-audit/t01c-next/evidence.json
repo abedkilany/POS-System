@@ -50033,6 +50033,21 @@
       "line": 14,
       "end_line": 88,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "fc298f00388bffdd138e0a5a02a0dc2e71bfc6da",
+      "requirement_id": "CSH-003.normal",
+      "witness_ref": "fc298f00388bffdd138e0a5a02a0dc2e71bfc6da",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+      "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
+      "reason": "The CashPage owner route opens More cash operations → Cash deposit, posts a positive amount against a selected chart counterpart account, and independently queries SQLite to confirm the posted operation, drawer balance increase, incoming ledger row tied to the operation, and linked journal entry. This is direct successful behavior for CSH-003.normal; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 179,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -87030,6 +87045,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 14,
         "end_line": 88,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-003.normal": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The CashPage owner route opens More cash operations → Cash deposit, posts a positive amount against a selected chart counterpart account, and independently queries SQLite to confirm the posted operation, drawer balance increase, incoming ledger row tied to the operation, and linked journal entry. This is direct successful behavior for CSH-003.normal; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "fc298f00388bffdd138e0a5a02a0dc2e71bfc6da",
+        "requirement_id": "CSH-003.normal",
+        "witness_ref": "fc298f00388bffdd138e0a5a02a0dc2e71bfc6da",
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_deposit_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH003-NORMAL cash deposit owner action posts balance ledger and journal",
+        "reason": "The CashPage owner route opens More cash operations → Cash deposit, posts a positive amount against a selected chart counterpart account, and independently queries SQLite to confirm the posted operation, drawer balance increase, incoming ledger row tied to the operation, and linked journal entry. This is direct successful behavior for CSH-003.normal; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 18,
+        "end_line": 179,
         "execution": "NOT_RUN"
       }
     }
