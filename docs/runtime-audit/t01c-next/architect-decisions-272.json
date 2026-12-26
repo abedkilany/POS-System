@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "RPT-017.normal",
+      "manager": "M01",
+      "manager_head": "833615d1207794258ae6adbdb488ec627d3da860",
+      "witness_revision": "833615d1207794258ae6adbdb488ec627d3da860",
+      "test_path": "test/runtime_audit_t01c_m01_w1_operational_summary_ui_test.dart",
+      "line": 19,
+      "end_line": 164,
+      "selector": "RPT-017.normal reports page renders seeded operational totals and product row",
+      "reason": "The ReportsPage owner route renders fixture-backed daily sales, monthly purchases, posted expenses and cash in/out in visible ReportCard values, plus the top-selling product and its two units. Expected figures match the seeded 20.00 sale, 20.00 purchase, 3.00 expense, 20.00 cash-in and 3.00 cash-out. No PDF is involved; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
