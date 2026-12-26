@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/services/batch_inventory_service.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/inventory/inventory_page.dart';
@@ -582,10 +583,22 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
-    await store.runtime.prepareForShutdown();
-    store.dispose();
+    await support.shutdownPhase5SqliteStoreForTesting();
+    final reopenResult =
+        await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+    final reopenedDatabase = SqliteMigrationManager.database;
+    if (!reopenResult.sqliteFoundationReady || reopenedDatabase == null) {
+      throw StateError('The W12 transfer draft SQLite file did not reopen.');
+    }
+    await LocalDatabaseService.useSqliteDatabaseForTesting(reopenedDatabase);
+    await LocalDatabaseService.initialize();
     final restarted = AppStore();
-    await restarted.runtime.initialize();
+    addTearDown(() async {
+      await restarted.runtime.prepareForShutdown();
+      restarted.dispose();
+      await LocalDatabaseService.resetForTesting();
+    });
+    await restarted.runtime.initialize(hydrateHeavyData: false);
     await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
     await restarted.security.applySessionUser(
       activeUser: const AppUser(
