@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "proposal_type": "central_review_acceptance",
+  "requirement_id": "SAL-004.physical_reads_writes",
+  "owner": "M01",
+  "lane": "M01-W3",
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "current_status": "PARTIAL",
+  "current_category": "UNRESOLVED",
+  "proposed_status": "ACCEPTED_NOT_RUN",
+  "proposed_category": "SCOPED_DIRECT_WITNESS",
+  "execution": "NOT_RUN",
+  "source_evidence": [
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/features/sales/sales_page_cart_panel.dart",
+      "lines": "237-242",
+      "rationale": "The actual SalesPage owner route shows Clear cart for a nonempty cart to an authorized sales actor."
+    },
+    {
+      "revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "path": "lib/features/sales/sales_page_shortcuts_cart.dart",
+      "lines": "298-322",
+      "rationale": "After confirmation, the handler clears transient in-memory cart and selection state and returns to scanner mode; it contains no persistence call."
+    }
+  ],
+  "test_witness": {
+    "revision": "b74c881331d2fd7b8e9138aceb7e40ca3985058d56ee3cbb3b4d330f9899cf42",
+    "path": "test/runtime_audit_t01c_m01_w3_clear_cart_physical_test.dart",
+    "selector": "clear cart changes no durable sale or ledger rows",
+    "lines": "16-90",
+    "case_key": "AUD-T01C-M01-W3-SAL004-PHYSICAL-READS-WRITES",
+    "full_file_sha256": "b74c881331d2fd7b8e9138aceb7e40ca3985058d56ee3cbb3b4d330f9899cf42",
+    "fixture": "Isolated phase-5 SQLite store with a persisted catalog product added to the transient cart under a salesCreate session. The owner-route test confirms one rendered cart item, invokes Clear cart, and observes the cart become empty.",
+    "independent_expected_outcomes": "Before and after the action, independent SQL snapshots count sales, sale_items, account_transactions and sale sync_events; all counts remain equal. The visible cart changes from one item to zero, and no widget exception is observed.",
+    "accepted_case_keys_before_proposal": []
+  },
+  "rationale": "This directly observes the relevant persisted business and sync state before and after the authorized owner action. The handler is transient-only, and the independent database/sync snapshots establish that clearing the cart does not write a sale, sale item, account transaction, or sale sync event. The same file supports other SAL-004 axes, but this selector has an independently scoped physical-state assertion. No test was run and central acceptance is pending."
+}
