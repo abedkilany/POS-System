@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-008.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "8275812e588532714feff56a4f26eb68af532633",
+      "witness_revision": "8275812e588532714feff56a4f26eb68af532633",
+      "test_path": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart",
+      "line": 75,
+      "end_line": 145,
+      "selector": "AUD-T01C-M01-W3-SAL008-PHYSICAL-READS-WRITES",
+      "reason": "The witness independently reads the serialized credit note, source-sale row, original and reversal journals, customer transaction aggregate, and warehouse quantity after a return edit, then checks the exact one-unit replacement state and attribution. This supports the physical reads/writes trace across the return's durable stores; execution remains NOT_RUN."
+    }
+  ]
+}
