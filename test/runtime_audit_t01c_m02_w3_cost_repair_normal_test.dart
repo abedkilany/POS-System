@@ -7,6 +7,7 @@ import 'package:ventio/core/storage/sqlite/business_sqlite_store.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
 import 'package:ventio/features/maintenance/maintenance_page.dart';
+import 'package:ventio/features/maintenance/phase10_health_service.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -82,6 +83,19 @@ void main() {
           .singleWhere((item) => item.id == productId);
       expect(persisted.cost, 5);
       expect(persisted.usdCost, 5);
+
+      // AUD-T01C-M02-W3-INV-024-X-01
+      final healthReport = await Phase10HealthService(store).run();
+      final inventoryTraceabilityCheck = healthReport.checks.singleWhere(
+        (check) => check.id == 'phase10_inventory_traceability',
+      );
+      expect(inventoryTraceabilityCheck.level, Phase10HealthLevel.healthy);
+      expect(inventoryTraceabilityCheck.details['healthy'], isTrue);
+      expect(
+        (inventoryTraceabilityCheck.details['batchCount'] as num).toInt(),
+        greaterThan(0),
+      );
+      expect(inventoryTraceabilityCheck.details['issueCount'], 0);
     },
   );
 }
