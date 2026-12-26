@@ -35,6 +35,11 @@ void main() {
           cost: 4,
         ),
       );
+      final salesCountBefore =
+          (await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS count FROM sales',
+      ).getSingle())
+              .read<int>('count');
       await tester.pumpWidget(MaterialApp(
         locale: const Locale('en'),
         localizationsDelegates: const [
@@ -87,6 +92,12 @@ void main() {
         findsNWidgets(2),
       );
       expect(store.commerce.sales, isEmpty);
+      final salesCountAfter =
+          (await SqliteMigrationManager.database!.customSelect(
+        'SELECT COUNT(*) AS count FROM sales',
+      ).getSingle())
+              .read<int>('count');
+      expect(salesCountAfter, salesCountBefore);
       final movementCount = await SqliteMigrationManager.database!.customSelect(
         'SELECT COUNT(*) AS count FROM stock_movements WHERE product_id = ?',
         variables: const [Variable<String>(productId)],
