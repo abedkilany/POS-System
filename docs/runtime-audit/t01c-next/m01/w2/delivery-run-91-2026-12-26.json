@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "fb35944411fbd4f97aac6e6da71b08fbc1c9d2ef",
+  "scope": "Owner Delivery Notes page creates a draft delivery note that survives SQLite reopen",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "DLV-001.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_delivery_note_owner_restart_test.dart",
+        "selector": "AUD-T01C-M01-W2-DLV001-RESTART owner creates a draft delivery note that survives SQLite reopen",
+        "line": 36
+      },
+      "source_reference": "lib/features/sales/delivery_notes_page.dart:62-120; lib/data/app_store_sales_returns.dart:143-190",
+      "verification_logic": "Create the note through the owner DeliveryNotesPage flow, independently query persisted note-line values, close the original store and reopen the SQLite file into a fresh AppStore, then assert the same draft id, source invoice, line and unchanged stock.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; UI creation and persistence across reopen remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
