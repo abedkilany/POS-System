@@ -477,3 +477,5 @@ Accepted `AUX-070.invalid_boundary`: the actual Settings import succeeds with Ho
 ## Active checkpoint 71 — M03 assistant retry identity
 
 Accepted `AUX-005.retry_idempotency` using the existing direct SQLite retry witness: concurrent retries with the same failed exchange ID target one persisted row and preserve the original question. Scope is local retry identity; page-level provider transport and a second provider response remain uncovered. Global balance: 2,352 accepted, 739 PARTIAL, 294 MISSING, and 43 BLOCKED (1,076 open). M03: 612 accepted, 98 PARTIAL, 47 MISSING, and 6 BLOCKED (151 open). Execution remains `NOT_RUN`.
+
+W1 also owns `AUX-070.physical_reads_writes`, transferred from W2 for raw SQLite readback of the imported product after Direct publication and store reopen. Status remains MISSING.

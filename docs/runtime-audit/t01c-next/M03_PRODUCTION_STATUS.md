@@ -557,3 +557,6 @@ Accepted `AUX-070.invalid_boundary` for the actual local-only backup-import guar
 ## Continuation 63 update
 
 Accepted `AUX-005.retry_idempotency` for same-exchange-ID retry targeting one persisted SQLite turn. The witness is scoped to local retry identity and does not cover page-level provider transport. M03 now has 612 accepted, 98 PARTIAL, 47 MISSING, and 6 BLOCKED (151 open). W3 head: `3e5d5be49cab63ac1b5c0f28eb044bd76ba8167c`. Execution remains `NOT_RUN`.
+
+
+`AUX-070.physical_reads_writes` moved from W2 to W1 for an independent raw SQLite `products_v4` readback after import and reopen. It remains MISSING pending evidence.

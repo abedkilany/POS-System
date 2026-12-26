@@ -480,3 +480,6 @@ Accepted `AUX-070.invalid_boundary`: a local-only Host backup import persists lo
 ## Continuation 63 — assistant retry identity
 
 Accepted `AUX-005.retry_idempotency`: concurrent retries sharing one failed exchange ID target one durable SQLite row and preserve the original user question. This certifies local retry identity, not page-level provider transport. Global ledger: 2,352 accepted, 739 PARTIAL, 294 MISSING, and 43 BLOCKED (1,076 open); M03: 612 accepted, 98 PARTIAL, 47 MISSING, and 6 BLOCKED (151 open). Execution remains `NOT_RUN`.
+
+
+W1 additionally owns `AUX-070.physical_reads_writes`, transferred from W2 for direct SQLite readback of the imported product after publication and reopen. It remains MISSING pending review.
