@@ -51908,6 +51908,21 @@
       "line": 15,
       "end_line": 145,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "3bc1a32c27fd8cee8473ca98b05da82e5596bb9e",
+      "requirement_id": "ACC-021.invalid_boundary",
+      "witness_ref": "3bc1a32c27fd8cee8473ca98b05da82e5596bb9e",
+      "test_path": "test/runtime_audit_t01c_m01_w2_accounting_masterdata_boundary_test.dart",
+      "selector": "AUD-T01C-M01-W2-ACC021-INVALID unsupported master-data table and quoted payload stay bounded",
+      "reason": "The test drives createSimpleMasterData with an unsupported table identifier containing SQL syntax and verifies the defined ArgumentError. Full independent snapshots of cost_centers, accounting_branches, and accounting_audit_log remain unchanged. It then drives the allowed cost_centers path with quoted/semicolon code and name values and verifies the literal data is stored with the service's documented trim/uppercase behavior while accounting_branches remain unchanged. This covers the owner boundary and parameterized payload handling; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 20,
+      "end_line": 100,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -92935,6 +92950,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 15,
         "end_line": 145,
+        "execution": "NOT_RUN"
+      }
+    },
+    "ACC-021.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The test drives createSimpleMasterData with an unsupported table identifier containing SQL syntax and verifies the defined ArgumentError. Full independent snapshots of cost_centers, accounting_branches, and accounting_audit_log remain unchanged. It then drives the allowed cost_centers path with quoted/semicolon code and name values and verifies the literal data is stored with the service's documented trim/uppercase behavior while accounting_branches remain unchanged. This covers the owner boundary and parameterized payload handling; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "3bc1a32c27fd8cee8473ca98b05da82e5596bb9e",
+        "requirement_id": "ACC-021.invalid_boundary",
+        "witness_ref": "3bc1a32c27fd8cee8473ca98b05da82e5596bb9e",
+        "test_path": "test/runtime_audit_t01c_m01_w2_accounting_masterdata_boundary_test.dart",
+        "selector": "AUD-T01C-M01-W2-ACC021-INVALID unsupported master-data table and quoted payload stay bounded",
+        "reason": "The test drives createSimpleMasterData with an unsupported table identifier containing SQL syntax and verifies the defined ArgumentError. Full independent snapshots of cost_centers, accounting_branches, and accounting_audit_log remain unchanged. It then drives the allowed cost_centers path with quoted/semicolon code and name values and verifies the literal data is stored with the service's documented trim/uppercase behavior while accounting_branches remain unchanged. This covers the owner boundary and parameterized payload handling; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 20,
+        "end_line": 100,
         "execution": "NOT_RUN"
       }
     }

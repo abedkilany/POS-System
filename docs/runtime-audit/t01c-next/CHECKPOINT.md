@@ -686,3 +686,13 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 ## M01 continuation batch 41 — 2026-12-26 UTC
 
 قُبل `AUX-074.cross_module` بعد مراجعة witness W2 `eda407541f7dbd42c93a2b74e0ff7952eb117b2b`: foundation defaults (bank and receivables accounts) are consumed by posted bank receipt voucher; SQLite independently confirms IDs, account codes/names, and balanced debit/credit. `AUX-060.invalid_boundary` was not accepted because it exercises incoming delta application rather than the local accounting mutation capture listener specified by the pair. `RPT-017.invalid_boundary` remains open because no user boundary input or defined rejection policy exists. Totals: 2,477 accepted; 398 partial; 508 missing; 45 blocked; 951 open. M01: 775 accepted; 58 partial; 51 missing; 15 blocked; 124 open (W1=23, W2=37, W3=63, outside lanes=1). Execution remains `NOT_RUN`; workers continue on disjoint keys.
+
+
+## M01 continuation batch 42 — 2026-12-26 UTC
+
+قُبل `ACC-007.retry_idempotency`: نفس active journal edit token بعد التعديل الأول يرفض بـ`StateError` محدد؛ قراءات SQLite تثبت ثبات journal entries/lines/audit وسجل replacement/reversal بعد replay. الإجمالي: 2,478 accepted، 397 partial، 508 missing، 45 blocked، 950 open. ضمن M01: 776 accepted، 57 partial، 51 missing، 15 blocked، 123 open. `NOT_RUN`.
+
+
+## M01 continuation batch 43 — 2026-12-26 UTC
+
+قُبل `ACC-021.invalid_boundary` بعد مراجعة witness W2 `3bc1a32c27fd8cee8473ca98b05da82e5596bb9e`: اسم جدول غير مسموح يُرفض قبل SQL؛ snapshots كاملة لمراكز التكلفة والفروع والتدقيق ثابتة. مسار cost center المسموح يخزن code/name مقتبسين حرفياً بعد التطبيع المحدد، دون تغيير الفروع. الحالة: 2,479 accepted؛ 396 partial؛ 508 missing؛ 45 blocked؛ 949 open. M01: 777 accepted؛ 56 partial؛ 51 missing؛ 15 blocked؛ 122 open (W1=23، W2=35، W3=63، خارج lanes=1). التنفيذ `NOT_RUN`؛ الإنتاج مستمر.

@@ -11,18 +11,18 @@
     "MISSING": 844
   },
   "after": {
-    "PARTIAL": 397,
-    "ACCEPTED_NOT_RUN": 2478,
+    "PARTIAL": 396,
+    "ACCEPTED_NOT_RUN": 2479,
     "BLOCKED": 45,
     "MISSING": 508
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 72.287,
-  "newly_accepted": 1166,
+  "accepted_percent_after": 72.3162,
+  "newly_accepted": 1167,
   "reopened_or_unanchored": 11,
-  "net_change": 1155,
-  "open_mandatory": 950,
-  "open_historical_planning": 229,
+  "net_change": 1156,
+  "open_mandatory": 949,
+  "open_historical_planning": 228,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
@@ -36,12 +36,12 @@
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 772,
+    "M01": 773,
     "M02": 218,
     "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 123,
+    "M01": 122,
     "M02": 363,
     "M03": 464
   },
@@ -656,8 +656,8 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 3,
-  "final_checkpoint": "M01 continuation batch 42 — ACC-007.retry_idempotency accepted statically; T01c remains open and production continues.",
-  "round_status": "M01 continuation continues; batch 42 accepted the manual journal retry rejection witness; execution remains NOT_RUN.",
+  "final_checkpoint": "M01 continuation batch 43 — ACC-021.invalid_boundary accepted statically; T01c remains open and production continues.",
+  "round_status": "M01 continuation continues; batch 43 accepted accounting master-data boundary coverage; execution remains NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
@@ -665,31 +665,31 @@
   "round_current_net_accepted": 11,
   "round_elapsed_minutes": 33,
   "session_handover": {
-    "timestamp_utc": "2026-12-26 16:00 UTC",
+    "timestamp_utc": "2026-12-26 16:10 UTC",
     "architect_branch": "audit/t01c/next/m01/architect-resume",
-    "architect_head_before_batch": "3eea129",
+    "architect_head_before_batch": "c84fd02",
     "worker_heads": {
       "M01-W1": "90239bf4fec22ba873815c24f1d621702fded2ec",
-      "M01-W2": "2f95e6d00d21f8688eab38351faccd24fa579942",
+      "M01-W2": "3bc1a32c27fd8cee8473ca98b05da82e5596bb9e",
       "M01-W3": "b6f87899defff53d335fe17923b2bc00be9f8f46"
     },
-    "worker_state": "Three workers active on disjoint M01 keys: W1 ACC-010.retry_idempotency after PUR-001 had no shared stable replay identity; W2 ACC-021.invalid_boundary; W3 ACC-002.retry_idempotency after EXP-001 had no same-ID replay contract. AUX-068.reversal and EXP-001.retry_idempotency remain open after review.",
+    "worker_state": "Three workers active on disjoint M01 keys: W1 CUS-001.retry_idempotency; W2 ACC-022.invalid_boundary; W3 SAL-020.physical_reads_writes. Prior PUR-001/ACC-010/ACC-002 retry candidates remain open because no stable replay identity or no-op contract was present.",
     "execution": "NOT_RUN",
     "m01": {
       "total": 899,
-      "ACCEPTED_NOT_RUN": 776,
-      "PARTIAL": 57,
+      "ACCEPTED_NOT_RUN": 777,
+      "PARTIAL": 56,
       "MISSING": 51,
       "BLOCKED": 15,
-      "open": 123,
+      "open": 122,
       "lane_open": {
         "M01-W1": 23,
-        "M01-W2": 36,
+        "M01-W2": 35,
         "M01-W3": 63,
         "outside_lanes": 1
       }
     },
-    "accepted_decisions": "373 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module; 36 RPT-011.cross_module; 37 EXP-001.cross_module; 38 ACC-002.cross_module; 39 AUX-079.permissions; 40 ACC-022.cross_module and RPT-017.concurrency); 41 AUX-074.cross_module; 42 ACC-007.retry_idempotency",
+    "accepted_decisions": "373 (batch 26 CSH-005.reversal; 27 CSH-006.normal; 28 CSH-006.calculation/physical; 29 CSH-006.cross_module; 30 AUX-074.physical/ACC-020.cross_module; 31 PUR-015.reversal; 32 CSH-006.invalid/AUX-083.normal+physical; 33 AUX-083.invalid; 34 PUR-020.sync; 35 ACC-021.cross_module; 36 RPT-011.cross_module; 37 EXP-001.cross_module; 38 ACC-002.cross_module; 39 AUX-079.permissions; 40 ACC-022.cross_module and RPT-017.concurrency); 41 AUX-074.cross_module; 42 ACC-007.retry_idempotency; 43 ACC-021.invalid_boundary",
     "required_model_settings": {
       "model": "gpt-6-luna",
       "reasoning": "high"
@@ -715,5 +715,6 @@
   "continuation_28_newly_accepted": 1,
   "continuation_29_newly_accepted": 2,
   "continuation_30_newly_accepted": 1,
-  "continuation_31_newly_accepted": 1
+  "continuation_31_newly_accepted": 1,
+  "continuation_32_newly_accepted": 1
 }
