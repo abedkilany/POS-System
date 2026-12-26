@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-016.calculation",
+      "manager": "M01",
+      "manager_head": "ed3ddfad6905388c3b297e7df130582369d18241",
+      "witness_revision": "ed3ddfad6905388c3b297e7df130582369d18241",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_cart_quantity_ui_test.dart",
+      "line": 14,
+      "end_line": 93,
+      "selector": "AUD-T01C-M01-W2-SAL016-NORMAL sale cart quantity action updates the visible line total",
+      "reason": "The visible SalesPage quantity action moves the fixture cart line to quantity 3 at a unit price of 11.00. The test derives the expected line amount as 33.00 and checks both visible line and cart totals against it, then verifies the draft has not created a sale or stock movement. This closes the calculation axis for the indexed cart edit; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
