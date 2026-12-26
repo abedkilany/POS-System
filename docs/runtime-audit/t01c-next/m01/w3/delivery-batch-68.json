@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "f484b20ca582b6242204ab51d9829200ce4138cd",
+  "scope": "CUS-008 repeated report print dispatch behavior",
+  "bundle_summary": {
+    "keys": 0,
+    "review_candidates": 0,
+    "open_no_exact_witness": 1,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [],
+  "open_requirements": [
+    {
+      "requirement_id": "CUS-008.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-CUS008-RETRY_IDEMPOTENCY",
+        "line": 99
+      },
+      "verification_logic": "The existing UI witness holds the first print callback, taps the same report while dispatch is active, and observes no second callback. After release/completion, the same report action is invoked again and a second external PDF dispatch occurs. The persisted receivable balance remains unchanged. This documents in-flight suppression and completed replay behavior; it does not claim idempotent output.",
+      "proposed_status": "BLOCKED_OWNER_CONTRACT",
+      "blocker": "The print action has no stable operation identity or durable output deduplication contract. It suppresses overlap while active but permits a completed replay to print again. The intended owner policy for repeated external output must be defined before this can be accepted as retry idempotency.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
