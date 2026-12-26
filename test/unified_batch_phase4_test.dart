@@ -69,6 +69,24 @@ void main() {
     final product = _product(id: 'phase4-plain', expiry: false);
     await _persistProduct(db, product);
     await _warehouseQty(db, product, 7);
+    // AUD-T01C-M02-W2-AUX-063-CALC-01: the cutover must derive opening
+    // valuation from the matching durable movement quantity and carrying value.
+    await db.customStatement(
+      '''
+      INSERT INTO stock_movements
+        (id, entity_type, created_at, updated_at, deleted_at, device_id,
+         sync_status, store_id, branch_id, version, sort_index, product_id,
+         product_name, movement_type, quantity, movement_date, reference_id,
+         reference_no, reason, adjustment_category, notes, evidence_ref,
+         warehouse_id, warehouse_name, unit_cost, last_modified_by_device_id)
+      VALUES ('phase4-opening-move', 'stock_movement',
+              '2026-08-29T00:00:00.000Z', '2026-08-29T00:00:00.000Z', '',
+              'device-1', 'pending', 'store-1', 'main', 1, 0,
+              'phase4-plain', 'phase4-plain', 'purchase', 7,
+              '2026-08-29T00:00:00.000Z', '', '', '', '', '', '',
+              'main', 'Main warehouse', 3.25, 'device-1')
+      ''',
+    );
 
     final service = UnifiedBatchPhase4ClosureService(db);
     final first = await service.close(
@@ -92,6 +110,18 @@ void main() {
         )
         .getSingle();
     expect((qty.data['qty'] as num).toDouble(), 7);
+    final calculatedOpeningCost = await db.customSelect(
+      '''
+      SELECT b.unit_cost
+      FROM inventory_batch_balances bb
+      INNER JOIN inventory_batches b ON b.id = bb.batch_id
+      WHERE bb.store_id = 'store-1'
+        AND bb.warehouse_id = 'main'
+        AND bb.product_id = 'phase4-plain'
+        AND bb.quantity > 0
+      ''',
+    ).getSingle();
+    expect((calculatedOpeningCost.data['unit_cost'] as num).toDouble(), 3.25);
     final method = await db
         .customSelect(
           "SELECT value FROM settings WHERE key = 'inventory_costing_method_v1'",
