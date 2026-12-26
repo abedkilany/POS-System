@@ -167,3 +167,6 @@ All related evidence remains `NOT_RUN`; no application code was changed.
 
 
 - W1’s previous lane is exhausted for directly testable MISSING keys. `AUX-024.concurrency` is reassigned from W3 to W1 for a new LAN auto-controller overlap case; it remains MISSING until a static witness is reviewed.
+
+
+- `AUX-067.cross_module` is now accepted for the listener-recovery no-replay boundary: only ICE/realtime reconnect requests recur, and the in-memory and durable pending Host outbox remains unchanged.

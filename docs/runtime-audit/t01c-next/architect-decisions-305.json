@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-067.cross_module",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "cba269c49a7fdeaa5c1cf349c5d9e876700288c4",
+      "witness_revision": "cba269c49a7fdeaa5c1cf349c5d9e876700288c4",
+      "test_path": "test/runtime_audit_t01c_m03_w2_direct_listener_restart_preserves_outbox_test.dart",
+      "line": 18,
+      "selector": "M03 automatic Direct listener restart leaves pending Host outbox unchanged",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DIRECT_LISTENER_RECONNECT_DOES_NOT_REPLAY_HOST_OUTBOX",
+      "reason": "The unrun Host adapter witness starts the real Direct listener, closes its signaling WebSocket, and observes automatic reconnect through ICE/realtime requests only. It independently compares in-memory and durable Host change/queue state before and after, confirming listener recovery does not replay or consume pending business work. This covers the indexed cross-module no-replay boundary. Execution remains NOT_RUN.",
+      "source_sha256": "87300bc106687175a876e71d2ac1078950b5f2917fee565ea0082eb66d9fe088"
+    }
+  ]
+}

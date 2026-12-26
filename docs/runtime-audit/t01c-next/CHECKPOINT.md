@@ -353,3 +353,10 @@ Worker heads: W1 `ded01a071d58c6008b3de1bb83a7c6a78d32ce05`; W2 `171e9ded61ff06e
 
 
 W1 now owns reassigned `AUX-024.concurrency` from M03-W3 after reporting its prior remaining missing set was blocked or duplicated. This assignment has no candidate disposition yet.
+
+
+## Active checkpoint 51 — M03 Direct listener
+
+Verified ledger: 2,335 accepted, 735 PARTIAL, 315 MISSING, and 43 BLOCKED (1,093 open); M03: 595 accepted, 94 PARTIAL, 68 MISSING, and 6 BLOCKED (168 open). `AUX-067.cross_module` was accepted after a static listener-reconnect witness compared pending Host outbox state before and after. Execution remains `NOT_RUN`.
+
+Worker heads: W1 `ded01a071d58c6008b3de1bb83a7c6a78d32ce05`; W2 `cba269c49a7fdeaa5c1cf349c5d9e876700288c4`; W3 `a327411d7abc76fa716dec05c4aaa8d8267863e3`. Requested model configuration is `gpt-6-luna / high`; runtime unverified.

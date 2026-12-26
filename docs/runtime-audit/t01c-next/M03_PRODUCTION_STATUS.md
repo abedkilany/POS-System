@@ -427,3 +427,8 @@ M03 has 594 `ACCEPTED_NOT_RUN`, 94 `PARTIAL`, 69 `MISSING`, and 6 `BLOCKED` (169
 
 
 W1’s remaining assigned missing set is blocked by platform/time seams or a single-use replay contract. `AUX-024.concurrency` has been moved from W3 to W1 for a fresh LAN auto-sync overlap witness; no status change yet.
+
+
+## Continuation 42 update
+
+M03 now has 595 `ACCEPTED_NOT_RUN`, 94 `PARTIAL`, 68 `MISSING`, and 6 `BLOCKED` (168 open). Accepted: `AUX-067.cross_module`. The unrun witness shows automatic listener reconnection without replaying pending Host business changes. No test was run.

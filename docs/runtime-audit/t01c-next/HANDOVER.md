@@ -350,3 +350,8 @@ One more witness was accepted: `SYS-012.concurrency`. Two new keys moved to PART
 
 
 W1’s prior MISSING set had no remaining directly testable key under current constraints. The architect reassigned `AUX-024.concurrency` from M03-W3 to W1 for the automatic LAN overlap boundary; it remains MISSING and is under review. W3 was told to avoid this key.
+
+
+## Continuation 42 — Direct listener recovery
+
+Accepted `AUX-067.cross_module`: the Direct Host listener reconnects after its signaling WebSocket closes without consuming or replaying pending Host outbox state. Global balance is 2,335 accepted, 735 partial, 315 missing, and 43 blocked (1,093 open). M03: 595 accepted, 94 partial, 68 missing, 6 blocked (168 open). All execution remains `NOT_RUN`.
