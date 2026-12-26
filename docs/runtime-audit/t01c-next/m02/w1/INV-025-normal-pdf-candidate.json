@@ -1,0 +1,15 @@
+{
+  "worker": "M02-W1",
+  "requirement": "INV-025.normal",
+  "candidate_status": "ACCEPTANCE_READY_PENDING_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-INV-025-N-01 warehouse inventory output builds for persisted stock",
+  "test_path": "test/runtime_audit_t01c_m02_w1_warehouse_inventory_pdf_normal_test.dart",
+  "source_refs": [
+    "lib/features/inventory/inventory_page_split_03.dart:125-143",
+    "lib/core/services/warehouse_inventory_pdf_service.dart:20-87",
+    "test/runtime_audit_t01c_m02_w1_warehouse_inventory_pdf_normal_test.dart"
+  ],
+  "candidate_behavior": "The test seeds three units in one warehouse and independently reads the persisted batch balance. It builds the warehouse inventory PDF with that product and quantity, checks a nontrivial PDF header, and directly compares persisted balance and stock-movement count before and after output generation.",
+  "scope_limit": "Covers one successful warehouse inventory PDF build from a persisted stock fixture and verifies no inventory write. It does not claim rendered content decoding, platform print completion, other warehouses, or retry semantics. The test is authored but unexecuted; architect review determines central disposition."
+}
