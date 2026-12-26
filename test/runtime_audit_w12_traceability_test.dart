@@ -638,6 +638,11 @@ void main() {
       const <Variable<Object>>[],
     ), 0);
     expect(await _matchingRows(
+      'sync_events',
+      "entity_type = 'warehouse_transfer_order'",
+      const <Variable<Object>>[],
+    ), 0);
+    expect(await _matchingRows(
       'stock_movements',
       "movement_type IN ('transfer_out', 'transfer_in') AND deleted_at = ''",
       const <Variable<Object>>[],
