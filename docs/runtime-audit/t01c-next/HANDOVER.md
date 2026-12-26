@@ -425,3 +425,8 @@ Accepted `AUX-077.sync`: the actual Settings pairing timer posts the code/store/
 ## Continuation 54 — updater failure scope and Direct repair restart
 
 `AUX-002.failure_atomicity` moved to PARTIAL: the prior artifact and record survive a failed newer download, while failed-target cleanup remains unasserted. `AUX-075.restart` was reassigned to W1 for a file-backed monitoring repair/reopen route. Global ledger: 2,345 accepted, 739 PARTIAL, 301 MISSING, and 43 BLOCKED (1,083 open); M03: 605 accepted, 98 PARTIAL, 54 MISSING, and 6 BLOCKED (158 open). All execution remains `NOT_RUN`.
+
+
+## Continuation 55 — Direct repair state after reopen
+
+Accepted `AUX-075.restart`: the monitoring repair route’s local Host link/name/token survives reopening the same file-backed store. Global ledger: 2,346 accepted, 739 PARTIAL, 300 MISSING, and 43 BLOCKED (1,082 open); M03: 606 accepted, 98 PARTIAL, 53 MISSING, and 6 BLOCKED (157 open). Evidence remains `NOT_RUN`.

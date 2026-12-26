@@ -427,3 +427,8 @@ Accepted `AUX-077.sync`: the actual Settings pairing-status timer sends the exac
 ## Active checkpoint 63 — M03 updater failure preimage and repair restart
 
 `AUX-002.failure_atomicity` moved to PARTIAL: a failed newer download preserves prior installer bytes/record, but failed-target cleanup is not asserted and remains open. `AUX-075.restart` was reassigned from W3 to W1 for a file-backed monitoring repair/reopen check. Global balance: 2,345 accepted, 739 PARTIAL, 301 MISSING, 43 BLOCKED (1,083 open). M03: 605 accepted, 98 PARTIAL, 54 MISSING, 6 BLOCKED (158 open). Execution remains `NOT_RUN`.
+
+
+## Active checkpoint 64 — M03 Direct repair registry reopen
+
+Accepted `AUX-075.restart`: the file-backed Direct monitoring repair/re-list path populates the local Host registry, and the repaired Host link, refreshed name, and Client token survive reopening the same store. Global balance: 2,346 accepted, 739 PARTIAL, 300 MISSING, and 43 BLOCKED (1,082 open). M03: 606 accepted, 98 PARTIAL, 53 MISSING, and 6 BLOCKED (157 open). All execution remains `NOT_RUN`.

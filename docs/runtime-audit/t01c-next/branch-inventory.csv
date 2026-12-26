@@ -43,10 +43,10 @@ audit/t01c/next/m03/w2,c92f0cbbcce6ce01e18b5aaf8d174ec11309b004,current-next,wor
 audit/t01c/next/m03/w3,7f4858c9abb700facff3d6f7963683b3608800d1,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
 audit/t01c/preparation,d0d097c474d1e33cbb9852edf1facc1bd6d52eb3,reference,preparation source,reference branch; not active
 audit/test-registry-v1,578b9281841d620c112d2af5b7b497e1e48a6f8c,reference,test registry baseline,reference branch; not active
-audit/t01c/next/m03/architect-resume,51120f9,M03-resumption,architect branch,final handoff commit follows this published head; all execution NOT_RUN
+audit/t01c/next/m03/architect-resume,62f3c9f,M03-resumption,architect branch,final handoff commit follows this published head; all execution NOT_RUN
 audit/t01c/next/m03/w1-resume,d54aba65d88dc8f35f290f6dc4849467e0381bc0,M03-resumption,worker lane M03-W1,final static sweep published; no central merge; all execution NOT_RUN
 audit/t01c/next/m03/w2-resume,65e3eab3d089032548d002c752a6f4e06a3972ea,M03-resumption,worker lane M03-W2,final lane disposition published; no central merge; all execution NOT_RUN
 audit/t01c/next/m03/w3-resume,de4a325aaf0c98b538c31b0a8f4cfaf1ede3a419,M03-resumption,worker lane M03-W3,final lane disposition published; no central merge; all execution NOT_RUN
-audit/t01c/next/m03/w1-production,da5b4b871a771df237a2e19f419ce40d1d4613eb,M03-resumption,worker lane M03-W1,active; reports requested config gpt-6-luna/high; runtime unverified
+audit/t01c/next/m03/w1-production,f74eb54d9d61e99e11b0ec831a82a7def2bf30be,M03-resumption,worker lane M03-W1,active; reports requested config gpt-6-luna/high; runtime unverified
 audit/t01c/next/m03/w2-production,65061b0c7e2ae4e66c26fcc736393edf2cd0c8c0,M03-resumption,worker lane M03-W2,active; reports requested config gpt-6-luna/high; runtime unverified
 audit/t01c/next/m03/w3-production,6bf1b7618511b1777151628ae6b03e0575328bb0,M03-resumption,worker lane M03-W3,active; reports requested config gpt-6-luna/high; runtime unverified

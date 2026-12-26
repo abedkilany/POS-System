@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-075.restart",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "f74eb54d9d61e99e11b0ec831a82a7def2bf30be",
+      "witness_revision": "f74eb54d9d61e99e11b0ec831a82a7def2bf30be",
+      "test_path": "test/runtime_audit_t01c_m03_w1_direct_monitoring_repair_restart_test.dart",
+      "line": 17,
+      "selector": "repair-specific Direct registry name survives a fresh Host reopen",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DIRECT_MONITORING_REPAIR_REGISTRY_STATE_SURVIVES_STORE_REOPEN",
+      "reason": "The unrun file-backed Host witness runs the actual Direct monitoring repair/re-list path for one locally trusted paired Client, checks the repaired link/name in the local registry, closes the fixture, and reopens the same database. It then verifies the repair-path Host ID, refreshed name, and Client token survive. This covers durable local repair registry state across store reopen; it makes no remote persistence claim. Execution remains NOT_RUN.",
+      "source_sha256": "0be52d10ad05c3bc5b09a696101526d25b75fb3636900e6a38b6b3b5ad1b1932"
+    }
+  ]
+}
