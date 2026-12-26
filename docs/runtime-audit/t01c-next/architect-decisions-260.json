@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-013.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "ab3dd648842592655aeade54731d5dfda5d4211a",
+      "witness_revision": "ab3dd648842592655aeade54731d5dfda5d4211a",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+      "line": 142,
+      "end_line": 253,
+      "selector": "AUD-T01C-M01-W2-SAL013-NORMAL owner invoice print dispatches PDF",
+      "reason": "After the successful owner-route invoice print, the test makes the same print call against a platform observer that throws a deterministic printer-disconnected error. The UI shows that error, and an independent SQLite query confirms the sale ID and invoice number remain durable. This matches the indexed external print failure boundary; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
