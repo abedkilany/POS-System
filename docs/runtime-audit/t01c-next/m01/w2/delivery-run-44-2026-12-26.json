@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "e253816facf59c05f7ad2b73090067b7356a3f74",
+  "scope": "Delivery note durable identity and details survive fresh AppStore reopen",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "DLV-001.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_quotation_delivery_test.dart",
+        "selector": "AUD-T01C-M01-W2-DLV001-RESTART delivery note survives SQLite reopen",
+        "line": 466
+      },
+      "source_reference": "lib/data/app_store.dart: delivery note persistence/reload; test/runtime_audit_quotation_delivery_test.dart:34-50, 388-464",
+      "verification_logic": "The focused test creates a sale and delivery note, closes the active SQLite-backed store, reopens the validated SQLite database through a fresh AppStore, then queries the durable note and item rows and checks the restored model's identity, status, quantity, and related inventory state.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; restart persistence remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

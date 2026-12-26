@@ -462,4 +462,82 @@ void main() {
     expect(await reopened.inventory.totalStockFromSqlite('audit-quote-product'),
         3);
   });
+
+  test('AUD-T01C-M01-W2-DLV001-RESTART delivery note survives SQLite reopen',
+      () async {
+    final store = await _storeWithStock();
+    await _addCustomer(
+      store, 'audit-delivery-customer', 'Delivery evidence customer',
+    );
+    final sale = await store.commerce.createSale(
+      customerId: 'audit-delivery-customer',
+      customerName: 'Delivery evidence customer',
+      paymentMethod: 'Credit',
+      paymentStatus: 'credit',
+      items: _line,
+    );
+    final created = await store.commerce.createDeliveryNoteFromSale(
+      sale.id,
+      note: '  Leave at receiving  ',
+    );
+    expect(await store.inventory.totalStockFromSqlite('audit-quote-product'), 3);
+
+    final reopened = await _reopenStore();
+    final db = SqliteMigrationManager.database!;
+
+    final note = await db.customSelect(
+      '''
+      SELECT id, delivery_no, invoice_no, customer_name, status, note
+      FROM delivery_notes WHERE sale_id = ? AND deleted_at = ''
+      ''',
+      variables: [Variable<String>(sale.id)],
+    ).getSingle();
+    expect(note.read<String>('id'), created.id);
+    expect(note.read<String>('delivery_no'), created.deliveryNo);
+    expect(note.read<String>('invoice_no'), sale.invoiceNo);
+    expect(note.read<String>('customer_name'), 'Delivery evidence customer');
+    expect(note.read<String>('status'), 'Draft');
+    expect(note.read<String>('note'), 'Leave at receiving');
+
+    final item = await db.customSelect(
+      '''
+      SELECT product_id, quantity, unit_price FROM delivery_note_items
+      WHERE delivery_note_id = ?
+      ''',
+      variables: [Variable<String>(created.id)],
+    ).getSingle();
+    expect(item.read<String>('product_id'), 'audit-quote-product');
+    expect(item.read<double>('quantity'), 2);
+    expect(item.read<double>('unit_price'), 10);
+
+    final event = await db.customSelect(
+      '''
+      SELECT operation, payload_json FROM sync_events
+      WHERE entity_type = 'delivery_note' AND entity_id = ?
+      ''',
+      variables: [Variable<String>(created.id)],
+    ).getSingle();
+    expect(event.read<String>('operation'), 'create');
+    final payload = jsonDecode(event.read<String>('payload_json'))
+        as Map<String, dynamic>;
+    expect(payload['id'], created.id);
+    expect(payload['saleId'], sale.id);
+    expect(payload['status'], 'Draft');
+    expect(payload['note'], 'Leave at receiving');
+    expect(payload['items'], [
+      allOf(
+        containsPair('productId', 'audit-quote-product'),
+        containsPair('quantity', 2),
+      ),
+    ]);
+
+    final restored = reopened.commerce.deliveryNotes.singleWhere(
+      (note) => note.saleId == sale.id && !note.isDeleted,
+    );
+    expect(restored.id, created.id);
+    expect(restored.status, 'Draft');
+    expect(restored.items.single.quantity, 2);
+    expect(await reopened.inventory.totalStockFromSqlite('audit-quote-product'),
+        3);
+  });
 }
