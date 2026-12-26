@@ -8,7 +8,7 @@
 
 ## Manager proposals
 
-Six active `ACCEPTED_NOT_RUN` proposals await central review:
+Five active `ACCEPTED_NOT_RUN` proposals await central review:
 
 - `SAL-016.restart` — prior proposal; centrally accepted in batch 01, remove from pending queue.
 - `SAL-004.physical_reads_writes` — `PROPOSAL_SAL-004_physical_reads_writes_2026-12-26.json`.
