@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "d818ad2d966ab222e9d752cfe966ae1a269bface",
+  "scope": "DLV-004.concurrency independent overlapping-print evidence",
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "current_status": "MISSING",
+      "current_category": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "proposed_status": "ACCEPTED_NOT_RUN",
+      "proposed_category": "TEST_ONLY",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/sales/delivery_notes_page.dart",
+          "lines": "160-172,249-255",
+          "rationale": "The selected delivery-note detail's Print action calls _printNote(note), which builds the document from that exact note and dispatches SimpleReportPdfService.printReport."
+        },
+        {
+          "path": "lib/core/services/simple_report_pdf_service.dart",
+          "lines": "12-51",
+          "rationale": "The report service builds bytes and calls PrintService; the inspected path does not mutate delivery, sale, or other business state."
+        }
+      ],
+      "test_candidate": {
+        "test_revision": "d92ecff7fa16b541526761849112eba84b6e7505",
+        "path": "test/runtime_audit_t01c_m01_w3_delivery_note_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-DLV004: delivery note print dispatch emits a PDF while preserving its sale-linked persisted note",
+        "test_lines": "74-219",
+        "concurrency_lines": "201-217",
+        "sha256": "a02ccbf15be29a57e6db7a91e91b38d8501f5ec9a468fc13da02ebb983035b50",
+        "fixture": "Isolated phase-5 SQLite store with one product, a paid sale for three units, and a delivery note created from that sale; owner route opened with deliveryNotesManage permission. A PrintingPlatform observer holds layoutPdf on a Completer barrier while two more print actions are tapped before release.",
+        "independently_expected_assertions": "The observer sees four calls and four completed PDF outputs, including the two overlapping calls. An independent SQLite read of the delivery_notes row before and after dispatch yields identical sale_id, status, and deleted_at fields; tester.takeException() is null.",
+        "scope_limit": "This certifies concurrency safety of repeated print dispatch with respect to persisted delivery-note state; it does not assert a single external print dialog or output, since each explicit intent is expected to dispatch.",
+        "execution": "NOT_RUN"
+      },
+      "overlap_review": "The same test blob already supports separate DLV-004 normal, permissions, and physical_reads_writes rows. The concurrency evidence is a distinct assertion window with a blocked in-flight callback and two additional simultaneous intents; the pinned DLV-004.concurrency row has no accepted case key and remains MISSING. No assertion is borrowed from those other axes.",
+      "rationale": "The actual owner-route callback is invoked concurrently while external dispatch is held. Independent durable-state reads prove overlapping print intents do not alter the persisted delivery note. Repeated explicit print intents each produce a PDF, matching the external-print operation's semantics.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
