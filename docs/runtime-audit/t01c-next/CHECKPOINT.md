@@ -826,3 +826,10 @@ W2's latest verified head is `efbcb9080904fc31a0f331c1e01ae69c464a44a7`. W1/W3 c
 Decision 242 accepted `INV-017.concurrency`. Concurrent approval/cancellation of one inventory count has exactly one winner, and durable status, movement, journal, and warehouse quantity agree with that winner. Current M02 count is 488 accepted and 156 open (110 PARTIAL, 28 MISSING, 18 BLOCKED). Evidence remains `NOT_RUN`.
 
 W3's latest verified branch head is `1bc2ba2df87d487376cbe56bd635cf6e0f7fccf9`. W1/W2 continue production on their existing approved refs. Requested worker config remains `gpt-6-luna` / `high`, without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:35 UTC
+
+Decision 243 accepted `INV-010.normal` for one successful negative expiry-adjustment reversal, including stock/batch restoration, linked movement, journal reversal, and sync payload. Current M02 count is 489 accepted and 155 open; evidence remains `NOT_RUN`.
+
+W1's latest verified head is `cf913f9538dd12c8ba119734b65320c9a5df8198`; W2/W3 continue on their approved branches. Requested worker config is `gpt-6-luna` / `high`, without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
