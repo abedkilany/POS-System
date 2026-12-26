@@ -50573,6 +50573,21 @@
       "line": 21,
       "end_line": 101,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "ae6b530ea253a71d721b70d18e99d16d6751592b",
+      "requirement_id": "CUS-001.cross_module",
+      "witness_ref": "ae6b530ea253a71d721b70d18e99d16d6751592b",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quick_customer_sale_link_test.dart",
+      "selector": "CUS-001.cross_module quick-created customer identity is persisted on the sale",
+      "reason": "The Sales payment UI creates a customer through its quick-add dialog, then confirms a credit sale through the same UI. Independent SQLite reads find the active customer ID and a sale row carrying that exact customer_id and matching customer_name; the app customer list contains the same identity. This directly evidences customer-to-sales linkage; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 29,
+      "end_line": 103,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -88216,6 +88231,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 21,
         "end_line": 101,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CUS-001.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The Sales payment UI creates a customer through its quick-add dialog, then confirms a credit sale through the same UI. Independent SQLite reads find the active customer ID and a sale row carrying that exact customer_id and matching customer_name; the app customer list contains the same identity. This directly evidences customer-to-sales linkage; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "ae6b530ea253a71d721b70d18e99d16d6751592b",
+        "requirement_id": "CUS-001.cross_module",
+        "witness_ref": "ae6b530ea253a71d721b70d18e99d16d6751592b",
+        "test_path": "test/runtime_audit_t01c_m01_w1_quick_customer_sale_link_test.dart",
+        "selector": "CUS-001.cross_module quick-created customer identity is persisted on the sale",
+        "reason": "The Sales payment UI creates a customer through its quick-add dialog, then confirms a credit sale through the same UI. Independent SQLite reads find the active customer ID and a sale row carrying that exact customer_id and matching customer_name; the app customer list contains the same identity. This directly evidences customer-to-sales linkage; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 29,
+        "end_line": 103,
         "execution": "NOT_RUN"
       }
     }
