@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "e171e510e30f50285784b99784b419a0f292eb25",
+  "scope": "Sale cart quantity adjustment through the owner UI",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-016.normal",
+      "axis": "normal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_cart_quantity_ui_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL016-NORMAL sale cart quantity action updates the visible line total",
+        "line": 14
+      },
+      "source_reference": "lib/features/sales/sales_page_shortcuts_cart.dart:130-143; lib/features/sales/sales_page_cart_panel.dart:28-53,254-282",
+      "verification_logic": "The SalesPage owner route adds the fixture product through its product-search sheet twice, then invokes the visible increase-quantity action. The test asserts the visible cart field reaches quantity three, both the line amount and sale total display $33.00 for the 11.00 USD fixture, and the draft does not create a sale or stock movement.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; owner-route interaction and visible state remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
