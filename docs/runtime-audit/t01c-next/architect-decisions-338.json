@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-001.calculation",
+      "manager": "M01",
+      "manager_head": "96280916550e6a5dbfd306ef511cdfec2fc83a86",
+      "witness_revision": "96280916550e6a5dbfd306ef511cdfec2fc83a86",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_draft_normal_test.dart",
+      "line": 78,
+      "end_line": 144,
+      "selector": "AUD-T01C-M01-W3-EXP001-CALCULATION",
+      "reason": "The owner form creates an 11,000 LBP draft expense. The witness independently reads persisted original amount/currency and entry rate, derives USD as original amount divided by persisted rate, checks the stored USD value within 1e-8, verifies the inverse round-trip within 1e-6, and confirms Draft status without reusing the form conversion helper. This supports the expense calculation; execution remains NOT_RUN."
+    }
+  ]
+}
