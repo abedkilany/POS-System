@@ -50198,6 +50198,21 @@
       "line": 229,
       "end_line": 260,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "ab29b803b74e28b9f2f5f589f0c05d19128eccd1",
+      "requirement_id": "CSH-008.sync",
+      "witness_ref": "ab29b803b74e28b9f2f5f589f0c05d19128eccd1",
+      "test_path": "test/runtime_audit_t01c_m01_w2_cash_history_consumer_test.dart",
+      "selector": "AUD-T01C-M01-W2-CSH008-CROSS Cash history displays ledger row and details",
+      "reason": "The witness exports a full_store snapshot after creating and displaying the durable Cash Ledger row, reconstructs the snapshot payload, and asserts that the exact row ID is serialized with its fixture amount, direction and reference number. This matches the indexed cash-ledger inclusion in unified snapshots; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 140,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -87404,6 +87419,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 229,
         "end_line": 260,
+        "execution": "NOT_RUN"
+      }
+    },
+    "CSH-008.sync": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness exports a full_store snapshot after creating and displaying the durable Cash Ledger row, reconstructs the snapshot payload, and asserts that the exact row ID is serialized with its fixture amount, direction and reference number. This matches the indexed cash-ledger inclusion in unified snapshots; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "ab29b803b74e28b9f2f5f589f0c05d19128eccd1",
+        "requirement_id": "CSH-008.sync",
+        "witness_ref": "ab29b803b74e28b9f2f5f589f0c05d19128eccd1",
+        "test_path": "test/runtime_audit_t01c_m01_w2_cash_history_consumer_test.dart",
+        "selector": "AUD-T01C-M01-W2-CSH008-CROSS Cash history displays ledger row and details",
+        "reason": "The witness exports a full_store snapshot after creating and displaying the durable Cash Ledger row, reconstructs the snapshot payload, and asserts that the exact row ID is serialized with its fixture amount, direction and reference number. This matches the indexed cash-ledger inclusion in unified snapshots; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 140,
         "execution": "NOT_RUN"
       }
     }
