@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "CUS-001.normal",
+      "manager": "M01",
+      "manager_head": "dfa9db670a1849f66754928d4d47f0978e44e9b3",
+      "witness_revision": "dfa9db670a1849f66754928d4d47f0978e44e9b3",
+      "test_path": "test/runtime_audit_t01c_m01_w1_quick_customer_create_test.dart",
+      "line": 28,
+      "end_line": 93,
+      "selector": "CUS-001.normal quick customer dialog creates one durable customer row",
+      "reason": "The SalesPage payment flow opens the quick-customer form, saves entered name, phone and address, and then independently queries SQLite for exactly one active customer row with those values. The application customer list contains the same durable ID. This directly witnesses successful customer creation through the owning UI; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
