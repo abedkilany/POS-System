@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "8c9d93ede424d45c59f04f57b8cabfa69554ae75",
+  "scope": "Restoring a held cart consumes its durable entry and repeated restore attempts do not duplicate the cart",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-003.retry_idempotency",
+      "axis": "retry_idempotency",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_held_cart_replay_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003-RETRY-IDEMPOTENCY consumed held cart cannot restore twice",
+        "line": 20
+      },
+      "source_reference": "lib/features/sales/sales_page_held_carts_scanner.dart:154-205; lib/features/sales/sales_page_shortcuts_cart.dart:194-196",
+      "verification_logic": "Seed one persisted held-cart identity, restore it through the SalesPage control, assert one cart line and an empty durable held-cart list, then replay the F5 restore action twice and confirm no held item reappears and the cart quantity remains one.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; held-cart replay and stored preference behavior remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
