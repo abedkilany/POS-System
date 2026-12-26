@@ -721,3 +721,8 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 ## M01 continuation batch 48 — 2026-12-26 UTC
 
 قُبل `SAL-019.invalid_boundary`: رفض platform share لملف invoice يمر عبر مسار Sales وتظهر رسالة الخطأ، بينما تبقى صفوف البيع والآثار المرتبطة بها بلا تغيير. الإجمالي: 2,488 accepted؛ 387 partial؛ 508 missing؛ 45 blocked؛ 940 open. M01: 786 accepted؛ 47 partial؛ 51 missing؛ 15 blocked؛ 113 open. التنفيذ `NOT_RUN`؛ الإنتاج مستمر.
+
+
+## M01 continuation batch 49 — 2026-12-26 UTC
+
+قُبل `SAL-019.concurrency`: حاجز منصة المشاركة يثبت تداخل طلبي share مستقلين، مع ثبات لقطة SQLite للفواتير وآثارها قبل التحرير وبعده. لا يوجد ادعاء بمحتوى PDF. الإجمالي: 2,489 accepted؛ 386 partial؛ 508 missing؛ 45 blocked؛ 939 open. M01: 787 accepted؛ 46 partial؛ 51 missing؛ 15 blocked؛ 112 open (W1=22، W2=33، W3=56، خارج lanes=1). التنفيذ `NOT_RUN`؛ الإنتاج مستمر.

@@ -52058,6 +52058,21 @@
       "line": 125,
       "end_line": 202,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "d2f95085f7c2e9b5303d28f687df455fe17ee888",
+      "requirement_id": "SAL-019.concurrency",
+      "witness_ref": "d2f95085f7c2e9b5303d28f687df455fe17ee888",
+      "test_path": "test/runtime_audit_t01c_m01_w3_invoice_share_rejection_test.dart",
+      "selector": "AUD-T01C-M01-W3-SAL019-CONCURRENCY: overlapping invoice shares reach the platform as two independent requests",
+      "reason": "The SalesPage owner route is invoked twice while a gated PrintingPlatform adapter holds both sharePdf futures, proving actual overlap before release. The platform receives exactly two independent requests with the same persisted invoice filename; independent SQLite snapshots of the sale, lines, stock, journal, account/cash ledger, audit, and sync rows remain unchanged while both requests are pending and after completion. No PDF content semantics are asserted; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 231,
+      "end_line": 316,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -93233,6 +93248,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 125,
         "end_line": 202,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-019.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The SalesPage owner route is invoked twice while a gated PrintingPlatform adapter holds both sharePdf futures, proving actual overlap before release. The platform receives exactly two independent requests with the same persisted invoice filename; independent SQLite snapshots of the sale, lines, stock, journal, account/cash ledger, audit, and sync rows remain unchanged while both requests are pending and after completion. No PDF content semantics are asserted; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "d2f95085f7c2e9b5303d28f687df455fe17ee888",
+        "requirement_id": "SAL-019.concurrency",
+        "witness_ref": "d2f95085f7c2e9b5303d28f687df455fe17ee888",
+        "test_path": "test/runtime_audit_t01c_m01_w3_invoice_share_rejection_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL019-CONCURRENCY: overlapping invoice shares reach the platform as two independent requests",
+        "reason": "The SalesPage owner route is invoked twice while a gated PrintingPlatform adapter holds both sharePdf futures, proving actual overlap before release. The platform receives exactly two independent requests with the same persisted invoice filename; independent SQLite snapshots of the sale, lines, stock, journal, account/cash ledger, audit, and sync rows remain unchanged while both requests are pending and after completion. No PDF content semantics are asserted; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 231,
+        "end_line": 316,
         "execution": "NOT_RUN"
       }
     }
