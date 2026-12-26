@@ -15,16 +15,16 @@ At production revision `02b8cef554d2caf26b485b6813e366963d97ee49`, `WarehouseTra
 
 ## Witness
 
-- **Test revision:** `357b5062373f249a434b30bc791cdabd636fba7e`
+- **Test revision:** `991129f89a38c1dca57fa571098dfdb1ee05b3c1`
 - **File:** `test/runtime_audit_w12_traceability_test.dart`
 - **Selector:** `AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated`
-- **Relevant lines:** `485-645` (the restart portion is `584-645`; the test continues with separate boundary assertions through line 674)
-- **Full-file SHA-256:** `7beb976bf7535909262a30f247521fdd05f3f674929668ea3bce2e9788c448f7`
+- **Relevant lines:** `486-650` (the restart portion is `584-650`; the test continues with separate boundary assertions through line 680)
+- **Full-file SHA-256:** `b991de2f87893e558dfba6b980a9075c90c36066c121ac6201f9b8f35ea5e468`
 - **Fixture:** Isolated SQLite `support.readyPhase5SqliteStore()`, one tracked product, two warehouses, and a directly persisted source quantity of 5. The actual `WarehouseTransferPage` route is rendered with an authorized session, the product is added, and quantity 2 is entered. The test then shuts down the previous fixture and reopens the existing validated SQLite file through `SqliteMigrationManager.initializeFromExistingSqliteIfValidated()` before creating a fresh `AppStore`/page.
-- **Independent expected values:** Before restart the page shows one draft line and base total 2. After restart the cart and total are zero; direct SQL must find zero active warehouse-transfer orders, zero `warehouse_transfer_order` pending-sync changes, and zero active `transfer_out`/`transfer_in` movements; an independent warehouse balance read must remain 5. The newly added direct outbox and movement assertions are at lines 622-631.
+- **Independent expected values:** Before restart the page shows one draft line and base total 2. After restart the cart and total are zero; direct SQL must find zero active warehouse-transfer orders, zero `warehouse_transfer_order` pending-sync changes, zero `warehouse_transfer_order` sync events, and zero active `transfer_out`/`transfer_in` movements; an independent warehouse balance read must remain 5. The reopened durable side-effect assertions are at lines 630-650.
 
 ## Review basis and limitation
 
-The missing exact side-effect assertions are now present. The pre-existing test already checks the real UI draft-add route, fresh AppStore/page restart, empty draft projection, no transfer-order row, and unchanged source stock. Source inspection independently derives that unsubmitted `_cart` state is not a durable operation and that only submit reaches the order transaction. The candidate uses no mock for the owner route or durable observer.
+The test closes the original SQLite fixture, reopens the existing validated file through `SqliteMigrationManager.initializeFromExistingSqliteIfValidated()`, and only then checks the fresh AppStore/page and direct durable postimage. The direct assertions cover the transfer order, both queue layers (`pending_sync_changes` and `sync_events`), transfer movements, and unchanged source stock. The candidate uses no mock for the owner route or durable observer.
 
 This proposal does not infer that drafts generally persist across application restarts. It certifies the indexed operation's local draft state is discarded cleanly before submission, across a validated durable-file close/reopen. Central status is unchanged until the architect reviews the proposal. The corrected file-reopen path was statically checked but not executed.
