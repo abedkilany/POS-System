@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "069e6e3226dd6052d96d1d4ad7491083d5cd4e1e",
+  "scope": "DLV-004 concurrency evidence overlap correction",
+  "execution": "NOT_RUN",
+  "correction": {
+    "artifact": "delivery-resume-10.json",
+    "requirement_id": "DLV-004.concurrency",
+    "incorrect_statement": "The same test blob already supports separate DLV-004 normal, permissions, and physical_reads_writes rows.",
+    "corrected_evidence": "At pinned reconciliation 78c54d9, accepted DLV-004.normal, .permissions, and .physical_reads_writes point to test revision 64f6cd254729018016caa65eeab3e493fffe0225 with full-file SHA-256 a9f4d347f5e8faf3fc3e127db6487f73cf97f3ec9daa80ef541dc23fbfb89684. The concurrency candidate inspected in this lane is revision d92ecff7fa16b541526761849112eba84b6e7505 with full-file SHA-256 a02ccbf15be29a57e6db7a91e91b38d8501f5ec9a468fc13da02ebb983035b50. Thus it is a distinct test blob; pinned DLV-004.concurrency remains MISSING and records the candidate hash a02ccbf without an accepted case key.",
+    "effect": "The candidate has no accepted-blob overlap with those three DLV-004 axes. Its independent concurrency assertions and NOT_RUN status are unchanged."
+  }
+}
