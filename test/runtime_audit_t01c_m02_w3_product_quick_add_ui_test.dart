@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/features/products/products_page.dart';
+import 'package:ventio/features/sales/sales_page.dart';
 
 import 'phase5_manufacturing_transfer_test.dart' as support;
 
@@ -97,6 +98,22 @@ void main() {
       ).get();
       expect(mirrorRows, hasLength(1));
       expect(jsonDecode(mirrorRows.single.read<String>('value')), pages);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          home: SalesPage(store: store),
+        ),
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(find.text(productName), findsOneWidget);
     },
   );
 }
