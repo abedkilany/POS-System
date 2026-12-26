@@ -1,6 +1,6 @@
 # Restore Guide
 
-Each archive tag is annotated and points to the exact former branch head SHA recorded in `ARCHIVE_MANIFEST.csv`. To restore a branch locally:
+Each archive tag is annotated and points to the exact former branch head SHA recorded in `ARCHIVE_MANIFEST.csv`. To restore a deleted historical branch locally:
 
 ```sh
 git fetch origin --tags
@@ -76,3 +76,6 @@ Do not move or overwrite archive tags. Verify a tag by comparing `git rev-parse 
 ## Resolve legacy branch-name references
 
 Before removing an archived source ref, use `DEPENDENCY_AUDIT.csv` to map the historical name to its immutable archive tag and full target SHA. For a read-only checkout use the SHA or tag directly. If the continuation needs a writable branch, create it locally from the tag with the restore command above. This preserves the original commit and avoids depending on the removed branch ref.
+
+
+The 53 source branch refs are now deleted. Their archive tags remain published and are the supported restoration anchors.

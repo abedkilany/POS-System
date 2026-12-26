@@ -2,11 +2,11 @@
 
 Repository: `abedkilany/POS-System`  
 Scope: the 53 branch names in `ARCHIVE_MANIFEST.csv`, checked against retained M01/M02/M03, architect, main, and audit refs.  
-No branch or tag was modified by this dependency review.
+No architect or worker branch was modified by this dependency review or cleanup.
 
 ## Findings
 
-- All 53 archived branch heads have an annotated tag and matching full SHA, independently verified per the owner-provided validation. The final live-head recheck at 2026-12-26 01:27 UTC found 0 mismatches across the 53 candidates. The same mapping and per-ref check are in `DEPENDENCY_AUDIT.csv`.
+- All 53 archived branch heads have an annotated tag and matching full SHA. GitHub API verification after cleanup confirmed all 53 tags are annotated and each tag target equals the manifest SHA. Every deleted branch was rechecked immediately before deletion and was absent immediately afterward. The per-ref result is in `ARCHIVE_MANIFEST.csv` and `DEPENDENCY_AUDIT.csv`.
 - Exact archived branch-name references occur in retained `docs/runtime-audit` handover/checkpoint/evidence and branch-inventory material. 18 archived names appear in handover/checkpoint text; 40 appear in evidence/decision/manifest material; all 53 appear in branch-inventory snapshots. The current active refs were refreshed before this scan; 12 of the 16 previously inventoried keep refs had advanced linearly and 4 were unchanged. The CSV records matching source refs, files, and lines. These are documentation/provenance references. **No reference to an archived branch name was found outside `docs/runtime-audit` in the retained refs** (application source, test source, build/CI/config paths).
 - Replacement for every archived name is prepared as `archive tag` plus its full commit SHA. The tag preserves the historical commit graph, including unique commits. A user can restore a writable branch using the command in `RESTORE_GUIDE.md`.
 - Existing architect branches were not edited. Their old branch-name references remain as historical text; consult the mapping when resolving or restoring them.
@@ -23,6 +23,6 @@ The M01, M02, and M03 workflow branch names that were found in the handovers map
 
 The M01 decision/evidence files record `manager_head=d062b1e7869d9200a2208f4c8b69fdd43aaa6ecf`. This value is not present as a Git commit object in the fetched refs or archive tags. Its field is named `manager_head`, so it may be an external manager identifier rather than a Git commit; it cannot be resolved from this repository snapshot. It is not one of the 53 archived branch heads. Treat it as an M01 metadata blocker if the owner intended it to be a Git SHA. The M01 architect and exact worker delivery refs remain retained regardless.
 
-## Delete recommendation
+## Cleanup result
 
-All 53 archived refs are `SAFE_AFTER_OWNER_APPROVAL_WITH_TAG_OR_SHA_REMAP`. The pre-publication live-head check at 2026-12-26 01:27 UTC confirmed all 53 candidate branch SHAs still matched the archive manifest. The full per-branch proof and reference locations are in `DEPENDENCY_AUDIT.csv`. Recheck the live SHA immediately before deletion. Current count is 70 including the M04 branch; deleting the 53 candidates would leave the 17 requested active/dependency branches. No deletion was performed.
+All 53 archived refs were deleted after owner approval. Each immediate pre-delete SHA matched its manifest SHA, and each branch was confirmed absent immediately afterward. All 53 tags remain intact and address the original commit. The final GitHub count is 17 branches. No branch outside the approved 53 was removed. See `FINAL_CLEANUP_REPORT.md` for the complete outcome.

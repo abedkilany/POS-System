@@ -41,3 +41,7 @@ The repository contains many historical commits. This audit establishes ref name
 ## M04 dependency review
 
 The retained M01/M02/M03 and audit documents were scanned for exact archived branch names. All 53 names are accounted for in audit documentation; no such branch name was found outside `docs/runtime-audit` in the retained refs. The per-name reference locations and archive replacements are in `DEPENDENCY_AUDIT.csv`. M01/M02/M03 resume branches and the nine exact worker delivery refs remain in the proposed keep set. The branch name lookups can use an archive tag/full SHA or be restored as writable branches from the tag. The M01 `manager_head` value noted in `BLOCKERS.md` is not an available Git commit object and remains an independent metadata ambiguity.
+
+## Final cleanup outcome
+
+Owner approved deletion of the 53 archived source branch refs. All 53 were deleted after immediate pre-delete SHA checks and verified absent afterward. Their annotated archive tags remain intact and target the original SHAs. GitHub now reports 17 branches. The per-branch result is recorded in `FINAL_CLEANUP_REPORT.md` and `ARCHIVE_MANIFEST.csv`.
