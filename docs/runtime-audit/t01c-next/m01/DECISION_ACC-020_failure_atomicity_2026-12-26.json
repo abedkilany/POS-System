@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "requirement_id": "ACC-020.failure_atomicity",
+  "owner": "M01",
+  "lane": null,
+  "source_snapshot": "78c54d9de4556c1e0d3ec93216329c5f79d5f00e",
+  "current_status": "BLOCKED",
+  "current_category": "IMPLEMENTATION_DEFECT",
+  "proposed_status": "BLOCKED",
+  "proposed_category": "IMPLEMENTATION_DEFECT",
+  "execution": "NOT_RUN",
+  "source_evidence": [
+    {
+      "revision": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "path": "lib/core/services/accounting_service_cash_drawers.dart",
+      "lines": "398-433",
+      "finding": "createAccountingPeriod inserts into accounting_periods, then calls _notifyMutation, then awaits _writeAuditLog. The durable period insert and notification precede the audit write, and the method does not enclose both writes in a transaction."
+    },
+    {
+      "revision": "02b8cef554d2caf26b485b6813e366963d97ee49",
+      "path": "lib/core/services/accounting_service_accounting_helpers.dart",
+      "lines": "123-147,149-177",
+      "finding": "_writeAuditLog delegates to a separately invoked _writeAuditLogInTransaction using _db; this helper does not make the earlier period insert part of the same transaction."
+    }
+  ],
+  "existing_test_evidence": {
+    "revision": "dc015c3112b3f4bc8c9a7420fe483de9cec566f9",
+    "path": "test/runtime_audit_w03_accounting_behavior_test.dart",
+    "lines": "985-1003",
+    "selector": "failed period insert leaves no partial accounting-period row",
+    "scope": "A trigger aborts the initial accounting_periods insert and the test checks the call throws and no period row exists. It does not inject a failure into the later accounting_audit_log write, so it does not establish rollback after the period insert has succeeded."
+  },
+  "rationale": "Static source order supports a commit-stage failure-atomicity concern, while the existing witness only covers failure of the first write. Preserve the open blocked hypothesis; do not present it as a runtime failure or duplicate accepted evidence.",
+  "minimal_later_fix": "In a separately authorized implementation phase, place the period insert and audit insert in one database transaction and notify only after commit.",
+  "focused_future_witness": "Inject an accounting_audit_log insert failure after the period insert is attempted; assert the period row and audit row are both absent after rollback and that observers are not notified. Execution remains unauthorized in T01c."
+}
