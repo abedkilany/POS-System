@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ventio/core/localization/app_localizations.dart';
+import 'package:ventio/core/services/local_database_service.dart';
 import 'package:ventio/core/services/batch_inventory_service.dart';
 import 'package:ventio/core/storage/sqlite/sqlite_migration_manager.dart';
 import 'package:ventio/data/app_store.dart';
@@ -574,7 +575,7 @@ void main() {
     expect(find.textContaining('Quantity: 4'), findsOneWidget);
   });
 
-  testWidgets('AUD-T01C-W12-016 transfer draft add/remove stays local and permission gated',
+  testWidgets('AUD-T01C-W12-016 AUD-T01C-M02-W2-INV-031-R-01 transfer draft stays empty after SQLite reopen',
       (tester) async {
     // AUD-T01C-W12-INV030-PERMISSIONS
     // AUD-T01C-W12-INV022-PERMISSIONS
@@ -701,6 +702,14 @@ void main() {
     await tester.pumpAndSettle();
     await store.runtime.prepareForShutdown();
     store.dispose();
+    await SqliteMigrationManager.shutdown();
+    final reopenStatus =
+        await SqliteMigrationManager.initializeFromExistingSqliteIfValidated();
+    expect(reopenStatus.sqliteFoundationReady, isTrue);
+    await LocalDatabaseService.useSqliteDatabaseForTesting(
+      SqliteMigrationManager.database!,
+    );
+    await LocalDatabaseService.initialize();
     final restarted = AppStore();
     await restarted.runtime.initialize();
     await restarted.runtime.ensureHeavyDataLoaded(failOnError: true);
@@ -730,7 +739,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
     // AUD-T01C-W12-INV031-RESTART: the unsubmitted cart is intentionally
-    // page-local and must start empty after reopening the AppStore.
+    // page-local and must start empty after reopening the SQLite file.
     expect(find.byIcon(Icons.delete_outline), findsNothing);
     expect(find.textContaining('(0)'), findsOneWidget);
     expect(find.textContaining('Total: 0'), findsOneWidget);
