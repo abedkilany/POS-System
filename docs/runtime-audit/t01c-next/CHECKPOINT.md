@@ -535,3 +535,10 @@ This closes the current M03 continuation session only. It does not declare T01c 
 The Settings Direct witnesses reopened in status decision 088 cannot reach their local HTTP servers: Settings constructs `DirectControlPlaneService(store)` with the retired default client, whose `send` throws, and `http.runWithClient` cannot replace it. `AUX-070.invalid_boundary` remains accepted because its local-only guard returns before this client is used. `AUX-070.retry_idempotency` still lacks a stable intent ID. `AUX-070.cross_module` and `AUX-075.cross_module` lack a repository-side persisted receiving consumer. Updater launch/reversal routes need external installer behavior or a compensation contract; diagnostics cleanup has no restore identity; automatic sync permissions need a defined policy; platform-gated updater routes cannot be executed under the session constraints. These blockers are documented in worker rounds and `BLOCKERS.md`.
 
 No application code changed. No tests, Analyzer, Build, application, or Actions were run. No branches were merged, deleted, or created. Existing branch heads were published and checked against GitHub before handoff.
+
+
+## Continuation 79 — assistant failure and maintenance health
+
+- Accepted `AUX-005.failure_atomicity` for the real Assistant page provider-503 catch path, visible error, and independently queried failed SQLite exchange. Re-anchored the already-counted `AUX-001.normal` to a real MaintenancePage initial-refresh witness with independent SQLite PRAGMA confirmation.
+- Updated global totals: 2,355 accepted, 738 PARTIAL, 292 MISSING, and 43 BLOCKED (1,073 open); 68.6989% accepted. M03: 615 accepted, 97 PARTIAL, 45 MISSING, and 6 BLOCKED (148 open).
+- Both new witnesses are static-only and `NOT_RUN`. W2 found no safe PDF content decoder for `AUX-051.calculation`; it remains PARTIAL. Existing diagnostics download coverage for `AUX-038.physical_reads_writes` was reused without duplication. See [continuation-79.md](m03/continuation-79.md) for paths, selectors, and runtime configuration limits.
