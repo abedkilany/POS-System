@@ -467,3 +467,8 @@ Accepted `AUX-070.restart`: actual Settings backup import on a Direct Host publi
 ## Active checkpoint 69 — M03 conversation reopen and import guard
 
 Accepted `AUX-046.failure_atomicity`: a failed pending-to-interrupted SQLite update during saved conversation reopen preserves the pending turn content and one-row preimage. `AUX-070.invalid_boundary` moved from W2 to W1 for the actual local-only backup-import Direct guard. Global balance: 2,350 accepted, 739 PARTIAL, 296 MISSING, and 43 BLOCKED (1,078 open). M03: 610 accepted, 98 PARTIAL, 49 MISSING, and 6 BLOCKED (153 open). All execution remains `NOT_RUN`.
+
+
+## Active checkpoint 70 — M03 local-only import guard
+
+Accepted `AUX-070.invalid_boundary`: the actual Settings import succeeds with Host local-only mode while Direct settings/account credentials are present, persists the imported product, and sends zero requests to the configured Direct endpoint. This is scoped to the local-mode publication guard. Global balance: 2,351 accepted, 739 PARTIAL, 295 MISSING, and 43 BLOCKED (1,077 open). M03: 611 accepted, 98 PARTIAL, 48 MISSING, and 6 BLOCKED (152 open). Execution remains `NOT_RUN`.

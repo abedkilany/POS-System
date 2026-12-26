@@ -547,3 +547,8 @@ Accepted `AUX-070.restart` for local product/queue postimage after a successful 
 ## Continuation 61 update
 
 Accepted `AUX-046.failure_atomicity` for the pending assistant turn preimage after an injected reopen-status write failure. `AUX-070.invalid_boundary` was transferred to W1 for the local-only import guard. M03 now has 610 accepted, 98 PARTIAL, 49 MISSING, and 6 BLOCKED (153 open). W3 head: `103f120a29fbb6bb3434afcf0eb42993e870f67d`. Execution remains `NOT_RUN`.
+
+
+## Continuation 62 update
+
+Accepted `AUX-070.invalid_boundary` for the actual local-only backup-import guard with Direct credentials configured: imported state persists, Direct remains inactive, and the configured endpoint receives no request. M03 now has 611 accepted, 98 PARTIAL, 48 MISSING, and 6 BLOCKED (152 open). W1 head: `afb500e6e185c666cef788c1ec6371477b406f24`. Execution remains `NOT_RUN`.

@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-070.invalid_boundary",
+      "manager": "M03",
+      "lane": "M03-W1",
+      "worker_head": "afb500e6e185c666cef788c1ec6371477b406f24",
+      "witness_revision": "afb500e6e185c666cef788c1ec6371477b406f24",
+      "test_path": "test/runtime_audit_t01c_m03_w1_backup_import_direct_disabled_boundary_test.dart",
+      "line": 48,
+      "selector": "backup import skips Direct publication when active Host transport is local",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "LOCAL_ONLY_BACKUP_IMPORT_SKIPS_CONFIGURED_DIRECT_PUBLICATION",
+      "reason": "The unrun Settings backup-import witness keeps the Host’s active sync mode local-only while Direct API settings and an account token are present. It asserts the imported product is visible in memory and SQLite, Direct remains inactive, and the configured loopback endpoint receives zero requests. This covers the isDirectEnabled publication guard and local import state. Execution remains NOT_RUN.",
+      "source_sha256": "9c4a4f2b305e1e8a4a0db27002b0483ceacde20c1ad73cefd8467861066cc8b8"
+    }
+  ]
+}

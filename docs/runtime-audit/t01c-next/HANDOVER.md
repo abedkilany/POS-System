@@ -470,3 +470,8 @@ Accepted `AUX-070.restart`: the actual import and successful Host relay leave th
 ## Continuation 61 — conversation reopen failure
 
 Accepted `AUX-046.failure_atomicity`: an injected abort during saved-conversation reopen leaves the single pending turn and user content unchanged in SQLite. `AUX-070.invalid_boundary` moved to W1 for the local-only backup-import guard. Global ledger: 2,350 accepted, 739 PARTIAL, 296 MISSING, and 43 BLOCKED (1,078 open); M03: 610 accepted, 98 PARTIAL, 49 MISSING, and 6 BLOCKED (153 open). Execution remains `NOT_RUN`.
+
+
+## Continuation 62 — local-only backup import guard
+
+Accepted `AUX-070.invalid_boundary`: a local-only Host backup import persists locally and sends no request to its configured Direct endpoint despite available account credentials. Global ledger: 2,351 accepted, 739 PARTIAL, 295 MISSING, and 43 BLOCKED (1,077 open); M03: 611 accepted, 98 PARTIAL, 48 MISSING, and 6 BLOCKED (152 open). Execution remains `NOT_RUN`.
