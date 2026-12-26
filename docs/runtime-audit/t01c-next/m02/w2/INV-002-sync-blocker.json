@@ -1,0 +1,14 @@
+{
+  "worker_lane": "M02-W2",
+  "requirement": "INV-002.sync",
+  "status_effect": "none; remains MISSING / NOT_RUN pending architect review",
+  "source_refs": [
+    "lib/data/app_store_core_loading.dart:543-560",
+    "lib/data/app_store_domains_inventory.dart:51-56",
+    "lib/core/services/local_database_service_impl_03.dart:108-119"
+  ],
+  "source_observation": "The indexed sale-warehouse selection writes a store/branch scoped key through LocalDatabaseService.setString and notifies listeners. The selected warehouse is consumed by sale posting, but the setter has no sync event, outbox, or remote receiver call.",
+  "blocker": "The current setter exposes no synchronization receiver or ACK to drive. A local setting plus downstream sale behavior cannot prove the indexed sync payload or receiver outcome without an application sync path or an approved contract that this configuration is intentionally local-only.",
+  "execution": "NOT_RUN",
+  "scope": "Source inspection only; no test, analyzer, build, application, or Actions execution."
+}
