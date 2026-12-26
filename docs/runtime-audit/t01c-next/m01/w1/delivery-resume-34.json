@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "3559fa918c2552f634f14321e253627ddd0e993c",
+  "central_ledger_revision": "8bfc93042d88cad83b5a00632df70b40d901e17f",
+  "scope": "EXP-017 concurrent expense type edits in one category",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-017.concurrency",
+      "axis": "concurrency",
+      "current_status": "MISSING",
+      "tracking_lane": "M01-W1",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_expense_type_edit_concurrency_test.dart",
+        "selector": "EXP-017.concurrency overlapping type edits preserve both type rows",
+        "line": 16
+      },
+      "verification_logic": "Two separate edit callbacks are left awaiting editors for the Rent and Stationery types under Office. Both are submitted through the visible expense type manager; an independent SQLite read checks both renamed type rows remain under Office and the old names are absent.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The authored test was not executed. No application code was changed; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
