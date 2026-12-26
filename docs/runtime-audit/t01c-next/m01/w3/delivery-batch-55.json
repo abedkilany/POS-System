@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "956e95b700fdb658c257fb2061dd6be3f68c9c42",
+  "scope": "CUS-008 empty receivables report output boundary",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "CUS-008.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart",
+        "selector": "AUD-T01C-M01-W3-CUS008-EMPTY-REPORT",
+        "line": 252
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_customer_receivables_print_test.dart#L252",
+      "verification_logic": "Create a customer with no receivable balance, grant the report permission, invoke the customer page's unpaid-account report action, and assert one correctly named nonempty PDF is dispatched. Assert the source customer's receivable balance remains zero and there is no UI exception. This covers the empty-source report boundary only; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}

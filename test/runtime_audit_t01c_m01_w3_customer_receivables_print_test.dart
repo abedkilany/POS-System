@@ -248,4 +248,51 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  // AUD-T01C-M01-W3-CUS008-EMPTY-REPORT
+  testWidgets(
+    'unpaid customer report emits a valid PDF when the source has no receivables',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = (await tester.runAsync(() async {
+        final ready = await support.readyPhase5SqliteStore();
+        await ready.commerce.addOrUpdateCustomer(Customer(
+          id: 'm01-w3-cus008-no-receivable',
+          name: 'W3 No Receivable Customer',
+          phone: '555-0810',
+          address: 'W3 Empty Report Road',
+        ));
+        await _setActor(ready, canPrint: true);
+        return ready;
+      }))!;
+
+      final observer = _ReceivablePrintObserver();
+      final previous = PrintingPlatform.instance;
+      PrintingPlatform.instance = observer;
+      addTearDown(() => PrintingPlatform.instance = previous);
+
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final printButton = find.text('Print unpaid customer accounts');
+      expect(printButton, findsOneWidget);
+      expect(store.accounting.accountBalance(
+          'customer', 'm01-w3-cus008-no-receivable'), 0);
+      await tester.tap(printButton);
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(observer.calls, 1);
+      expect(observer.names, <String>['unpaid-customer-accounts']);
+      final bytes = await tester.runAsync(
+        () => observer.output.future.timeout(const Duration(seconds: 10)),
+      );
+      expect(String.fromCharCodes(bytes!), startsWith('%PDF-'));
+      expect(bytes.length, greaterThan(500));
+      expect(store.accounting.accountBalance(
+          'customer', 'm01-w3-cus008-no-receivable'), 0);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
