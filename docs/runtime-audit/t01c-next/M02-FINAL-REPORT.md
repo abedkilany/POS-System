@@ -428,3 +428,10 @@ Latest reviewed worker heads are W1 `375be6ad9f5ba418ea23846f72fbeb22af8a91d9`, 
 Decision 235 accepted `SEC-001.normal`: one successful initial setup creates a durable owner, non-plaintext password hash, active session, and persisted Host identity. Current M02 count is 481 accepted and 163 open (116 PARTIAL, 29 MISSING, 18 BLOCKED). W1's latest `INV-031.reversal` draft-add/remove candidate was reviewed and left open because it does not establish reversal of a posted transfer. All evidence remains `NOT_RUN`; no partial change counted as acceptance.
 
 W2's current remote head is `c3e594ec8a5c3d883cfc508a87a08ab1fee93d4d`; W1/W3 continue production on their approved refs. Requested worker overrides are `gpt-6-luna` / `high`, with no independent runtime receipts; architect model/effort remains unverified. No application code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:28 UTC
+
+Decision 236 accepted `SET-016.cross_module`: the Settings device-to-cash-drawer link is independently persisted and resolved by the AccountingService consumer. Current M02 count is 482 accepted and 162 open; inventory is regenerated and evidence remains `NOT_RUN`. W2 added sync-queue cardinality to its incomplete-bootstrap startup candidate; that row remains open because the witness does not establish the indexed sync event/receiver/ACK result. W1's draft-transfer add/remove candidate remains open for lack of a posted-transfer reversal outcome.
+
+W1's latest reviewed ref is `29b89f4d10adadf878191e69be82ada40ea92483`; workers continue production on approved refs. Requested worker model/effort remains `gpt-6-luna` / `high` without independent receipts; architect runtime configuration is unverifiable. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
