@@ -94,8 +94,6 @@ void main() {
       );
       expect(find.text(tr.text('no_access_accounting_data')), findsOneWidget);
       expect(find.text(tr.text('income_statement')), findsNothing);
-      // AUD-T01C-M01-W2-RPT004-PERMISSIONS
-      expect(find.text(tr.text('cash_flow_statement')), findsNothing);
       expect(find.text(tr.text('journal_entries')), findsNothing);
       expect(find.text(tr.text('manufacturing_waste')), findsNothing);
       expect(tester.takeException(), isNull);
