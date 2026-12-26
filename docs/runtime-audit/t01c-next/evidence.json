@@ -50438,6 +50438,21 @@
       "line": 17,
       "end_line": 124,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "2c3ea1ab974c1cd9388137b66f9c209d97051a71",
+      "requirement_id": "SAL-003.cross_module",
+      "witness_ref": "2c3ea1ab974c1cd9388137b66f9c209d97051a71",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+      "reason": "The owner-route flow selects a product from the catalog into SalesPage, holds the cart, and restores that product line. An independent SQLite query confirms the catalog row ID, name and price match the same product later visible in the restored cart with its quantity and total. This directly evidences catalog-to-sales-cart handoff; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 124,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -87905,6 +87920,25 @@
         "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
         "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
         "reason": "Independent SQLite reads verify the held-cart product ID and name in the serialized settings before restoration, then verify the persisted held-cart collection is empty after the UI restores the cart. The active cart line remains visible with the same product and quantity. This directly witnesses the relevant durable writes and reads; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 124,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-003.cross_module": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The owner-route flow selects a product from the catalog into SalesPage, holds the cart, and restores that product line. An independent SQLite query confirms the catalog row ID, name and price match the same product later visible in the restored cart with its quantity and total. This directly evidences catalog-to-sales-cart handoff; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "2c3ea1ab974c1cd9388137b66f9c209d97051a71",
+        "requirement_id": "SAL-003.cross_module",
+        "witness_ref": "2c3ea1ab974c1cd9388137b66f9c209d97051a71",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+        "reason": "The owner-route flow selects a product from the catalog into SalesPage, holds the cart, and restores that product line. An independent SQLite query confirms the catalog row ID, name and price match the same product later visible in the restored cart with its quantity and total. This directly evidences catalog-to-sales-cart handoff; static review only and execution remains NOT_RUN.",
         "structural_issues": [],
         "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
         "disposition": "ACCEPTED_NOT_RUN",
