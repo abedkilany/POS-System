@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-008.normal",
+      "manager": "M01",
+      "manager_head": "506c80b51b77ab287c4a844cb0037231b41fe4c0",
+      "witness_revision": "506c80b51b77ab287c4a844cb0037231b41fe4c0",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_owner_route_test.dart",
+      "line": 18,
+      "end_line": 141,
+      "selector": "AUD-T01C-M01-W2-EXP008-NORMAL cash owner action settles approved credit expense",
+      "reason": "The CashPage Expenses disbursement route settles a posted credit expense. Static review of the witness confirms a posted cash operation, its linked outgoing Cash Ledger row, and the drawer balance transition from 100.00 to 55.00 for the 45.00 fixture. This supports the normal owner route; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "EXP-008.calculation",
+      "manager": "M01",
+      "manager_head": "506c80b51b77ab287c4a844cb0037231b41fe4c0",
+      "witness_revision": "506c80b51b77ab287c4a844cb0037231b41fe4c0",
+      "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_owner_route_test.dart",
+      "line": 18,
+      "end_line": 141,
+      "selector": "AUD-T01C-M01-W2-EXP008-NORMAL cash owner action settles approved credit expense",
+      "reason": "For a posted credit expense of 45.00, the UI defaults the disbursement amount to 45.00 and the witness checks the accepted cash operation and linked outgoing ledger row at 45.00, with drawer balance 100.00 minus 45.00 equal to 55.00. Static review supports the fixture-derived settlement calculation; execution remains NOT_RUN."
+    }
+  ]
+}
