@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "cb5adfcb6c7d822ece406130f2db67b127f2c8b0",
+  "scope": "SAL-008 sale-return edit compensation and attribution",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-008.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL008-REVERSAL",
+        "line": 14
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_sale_return_edit_reversal_test.dart#L14",
+      "verification_logic": "Receive five units, sell two, fully return the sale, then edit the latest active return to one unit. Independently inspect the serialized credit note version and source-sale status, the original sale-return journal reference and reversal entry, and warehouse stock. Assert the prior journal is reversed exactly once, note version increments while retaining the original sale identity, sale status becomes Partially Returned, and stock reconciles from five before editing to four afterward. Execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
