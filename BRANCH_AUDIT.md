@@ -2,7 +2,7 @@
 
 Repository: `abedkilany/POS-System`  
 Snapshot: 2026-12-26 (UTC; refs fetched from GitHub)  
-Remote branch count: **69**. The user-provided estimate of 69 is confirmed.
+Initial remote branch count: **69**. The user-provided estimate of 69 is confirmed. Publishing this M04 branch adds one branch; current total is **70**, with this report branch treated as an additional `KEEP_ACTIVE` ref.
 
 ## Method and evidence
 
@@ -32,4 +32,4 @@ GitHub's `state=all` PR listing currently exposes PR #1 (`codex/p0-ci-auth` → 
 
 ## Limitations
 
-The repository contains many historical commits. This audit establishes ref names, heads, ancestry coverage against the approved 16, and immutable commit objects; it does not certify semantic equivalence of every cherry-pick or reimplementation. Therefore every unapproved head is retained, and deletion count is zero. `ARCHIVE_MANIFEST.csv` status remains pending until each annotated tag is remotely verified.
+The repository contains many historical commits. This audit establishes ref names, heads, ancestry coverage against the approved 16, and immutable commit objects; it does not certify semantic equivalence of every cherry-pick or reimplementation. Therefore every unapproved head is retained, and deletion count is zero. `ARCHIVE_MANIFEST.csv` status is verified: 53 annotated tags are present on GitHub and each peeled target matches the original branch head SHA.
