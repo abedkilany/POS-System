@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "c86bf41a49ca1c0fa633f78cd3b95120cc80d93f",
+  "scope": "M01-W3 expense category manager gate for an expenses-view actor",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-012.permissions",
+      "axis": "permissions",
+      "current_status": "MISSING",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP012-PERMISSIONS",
+        "line": 33
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart#L33",
+      "verification_logic": "Start ExpensesPage with an expensesView-only user and assert the Add Expense action is disabled, so the nested expense-category manager cannot be opened by that actor. Replace the session with an expensesManage grant, open the category manager and create a category through that route. Static actor/action boundary only; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "The witness has not been executed; review is static only and execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": [
+    {
+      "requirement_id": "EXP-012.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "MISSING",
+      "reason": "The required-field validation path is not the claim in this batch."
+    },
+    {
+      "requirement_id": "EXP-012.failure_atomicity",
+      "axis": "failure_atomicity",
+      "current_status": "MISSING",
+      "reason": "The category preference write is not failure-injected."
+    },
+    {
+      "requirement_id": "EXP-012.restart",
+      "axis": "restart",
+      "current_status": "MISSING",
+      "reason": "No restart boundary is tested in this batch."
+    }
+  ]
+}

@@ -30,6 +30,7 @@ void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
   // AUD-T01C-M01-W3-EXP012-NORMAL-CREATE
+  // AUD-T01C-M01-W3-EXP012-PERMISSIONS
   testWidgets(
     'expense category manager creates and persists a new active category',
     (tester) async {
@@ -40,8 +41,35 @@ void main() {
 
       final store = (await tester.runAsync(() async {
         final ready = await support.readyPhase5SqliteStore();
-        const permissions = <String>{AppPermission.expensesManage};
+        const permissions = <String>{AppPermission.expensesView};
         await ready.security.applySessionUser(
+          activeUser: const AppUser(
+            id: 'm01-w3-exp012-create-viewer',
+            fullName: 'Expense category viewer',
+            username: 'm01-w3-exp012-create-viewer',
+            roleId: 'm01-w3-exp012-create-viewer',
+            passwordHash: '',
+            extraPermissions: permissions,
+          ),
+          currentRole: 'Expense category viewer',
+          permissions: permissions,
+          rememberLogin: false,
+        );
+        return ready;
+      }))!;
+
+      await tester.pumpWidget(_page(store));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
+      final addExpense = find.widgetWithText(
+        FilledButton,
+        tr.text('add_expense'),
+      );
+      expect(tester.widget<FilledButton>(addExpense).onPressed, isNull);
+
+      await tester.runAsync(() async {
+        const permissions = <String>{AppPermission.expensesManage};
+        await store.security.applySessionUser(
           activeUser: const AppUser(
             id: 'm01-w3-exp012-create-manager',
             fullName: 'Expense category manager',
@@ -54,12 +82,9 @@ void main() {
           permissions: permissions,
           rememberLogin: false,
         );
-        return ready;
-      }))!;
-
+      });
       await tester.pumpWidget(_page(store));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
-      final tr = AppLocalizations.of(tester.element(find.byType(ExpensesPage)));
       await tester.tap(find.text(tr.text('add_expense')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       await tester.tap(find.byTooltip(tr.text('manage_expense_categories')));
