@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "c8e7ae5eca1462fe8d14bf490d6dbe5954b72183",
+  "scope": "SAL-003 permission blocker: F5 bypasses the disabled Restore button",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 1, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-003.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_held_cart_shortcut_permission_bypass_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003-PERMISSION-BYPASS salesView actor restores held cart through F5",
+        "line": 20
+      },
+      "source_reference": "lib/features/sales/sales_page_cart_panel.dart:249-260; lib/features/sales/sales_page_shortcuts_cart.dart:194-195",
+      "verification_logic": "The salesView-only actor sees a disabled Restore button, but the default F5 restore shortcut opens the held-cart dialog and consumes the persisted held cart into the sale cart. This is a technical permission bypass and does not support closure.",
+      "proposed_status": "OPEN_TECHNICAL_BLOCKER",
+      "blocker": "The keyboard shortcut path bypasses the UI salesCreate gate; owner code needs the same canSell permission check as the Restore button before an acceptance claim is supportable. App code is outside this worker's assigned scope. Not executed; behavior remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
