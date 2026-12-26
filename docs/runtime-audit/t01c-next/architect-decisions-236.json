@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-012.physical_reads_writes",
+      "manager": "M01",
+      "manager_head": "a8c312de18a4b7a087068307b2170de473c6500b",
+      "witness_revision": "a8c312de18a4b7a087068307b2170de473c6500b",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+      "line": 36,
+      "end_line": 138,
+      "selector": "AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES",
+      "reason": "After the visible category manager saves the new active category, the witness reads the setting through LocalDatabaseService and independently queries the SQLite settings.value row for expense_categories_master_v1. It asserts the raw persisted value exactly matches the JSON returned by the service and contains one active matching category. This directly observes the indexed physical write/read boundary without claiming a downstream consumer or restart; static review only and execution remains NOT_RUN."
+    }
+  ]
+}

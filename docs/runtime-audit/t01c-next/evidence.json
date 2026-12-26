@@ -49853,6 +49853,21 @@
       "line": 35,
       "end_line": 49,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "a8c312de18a4b7a087068307b2170de473c6500b",
+      "requirement_id": "EXP-012.physical_reads_writes",
+      "witness_ref": "a8c312de18a4b7a087068307b2170de473c6500b",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+      "selector": "AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES",
+      "reason": "After the visible category manager saves the new active category, the witness reads the setting through LocalDatabaseService and independently queries the SQLite settings.value row for expense_categories_master_v1. It asserts the raw persisted value exactly matches the JSON returned by the service and contains one active matching category. This directly observes the indexed physical write/read boundary without claiming a downstream consumer or restart; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 36,
+      "end_line": 138,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86622,6 +86637,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 35,
         "end_line": 49,
+        "execution": "NOT_RUN"
+      }
+    },
+    "EXP-012.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "After the visible category manager saves the new active category, the witness reads the setting through LocalDatabaseService and independently queries the SQLite settings.value row for expense_categories_master_v1. It asserts the raw persisted value exactly matches the JSON returned by the service and contains one active matching category. This directly observes the indexed physical write/read boundary without claiming a downstream consumer or restart; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "a8c312de18a4b7a087068307b2170de473c6500b",
+        "requirement_id": "EXP-012.physical_reads_writes",
+        "witness_ref": "a8c312de18a4b7a087068307b2170de473c6500b",
+        "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+        "selector": "AUD-T01C-M01-W3-EXP012-PHYSICAL_READS_WRITES",
+        "reason": "After the visible category manager saves the new active category, the witness reads the setting through LocalDatabaseService and independently queries the SQLite settings.value row for expense_categories_master_v1. It asserts the raw persisted value exactly matches the JSON returned by the service and contains one active matching category. This directly observes the indexed physical write/read boundary without claiming a downstream consumer or restart; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 36,
+        "end_line": 138,
         "execution": "NOT_RUN"
       }
     }
