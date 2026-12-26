@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "PUR-004.calculation",
+      "manager": "M01",
+      "manager_head": "dbe9b6421c6194c1725568c477b4ec1d81e151c2",
+      "witness_revision": "dbe9b6421c6194c1725568c477b4ec1d81e151c2",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_calculation_test.dart",
+      "line": 12,
+      "end_line": 112,
+      "selector": "AUD-T01C-M01-W2-PUR004-CALC received purchase quantity and journal total reconcile",
+      "reason": "The received purchase uses fixture quantity 3 and unit cost 7. The witness checks the 21.00 purchase subtotal, persisted item identity/quantity/cost and independently summed line total, received stock quantity, and the posted purchase journal's inventory debit and accounts-payable credit with balanced 21.00 totals. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}

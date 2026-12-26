@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "review_type": "final_scope_recheck",
+  "execution": "NOT_RUN",
+  "reopened": [
+    {
+      "requirement_id": "ACC-019.sync",
+      "prior_decision": 205,
+      "status": "MISSING",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The candidate proves the depreciation journal and lines appear in the accounting snapshot, but does not serialize or deliver the fixed_asset_depreciation schedule row. The existing technical blocker states that the schedule table has no snapshot or outbox mapping; journal inclusion alone does not prove synchronization of the indexed depreciation state.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "DLV-004.concurrency",
+      "prior_decision": 205,
+      "status": "MISSING",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The witness shows two overlapping external print dispatches complete and the note row remains unchanged. It does not prove an owner-approved concurrency contract for duplicate external print jobs; the source has no in-flight guard and the candidate documents multiple dispatches. Keep open pending owner policy or an application change.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "CSH-012.concurrency",
+      "prior_decision": 208,
+      "status": "MISSING",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The witness shows two overlapping receipt print dispatches complete while the single ledger row remains unchanged. The source has no in-flight latch and no owner-approved policy says duplicate external print jobs are the expected concurrency result. Keep open pending owner policy or an application change.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "RPT-019.invalid_boundary",
+      "prior_decision": 209,
+      "status": "MISSING",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The witness selects the exact supported lower date bound and observes an empty report and print dispatch, but does not attempt an out-of-range date or assert a visible rejection. That does not certify the indexed invalid-boundary behavior; keep the candidate saved and open.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

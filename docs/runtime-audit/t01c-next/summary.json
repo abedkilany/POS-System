@@ -11,37 +11,37 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 2300,
-    "PARTIAL": 553,
-    "MISSING": 530,
-    "BLOCKED": 45
+    "PARTIAL": 552,
+    "ACCEPTED_NOT_RUN": 2298,
+    "BLOCKED": 45,
+    "MISSING": 533
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 67.0945,
-  "newly_accepted": 988,
+  "accepted_percent_after": 67.0362,
+  "newly_accepted": 986,
   "reopened_or_unanchored": 11,
-  "net_change": 977,
-  "open_mandatory": 1128,
-  "open_historical_planning": 323,
+  "net_change": 975,
+  "open_mandatory": 1130,
+  "open_historical_planning": 322,
   "historical_cells": 298,
   "historical_approved_closed": 0,
   "historical_cells_with_additional_support": 23,
   "candidate_review": {
-    "ACCEPTED_NOT_RUN": 529,
+    "ACCEPTED_NOT_RUN": 525,
     "PARTIAL": 14,
     "DUPLICATE": 4,
     "PENDING": 1,
-    "REJECTED": 8
+    "REJECTED": 12
   },
   "reanchored_baseline_keys": 384,
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
-    "M01": 567,
-    "M02": 196,
-    "M03": 158
+    "M01": 596,
+    "M02": 218,
+    "M03": 172
   },
   "remaining_by_responsibility": {
-    "M01": 301,
+    "M01": 303,
     "M02": 363,
     "M03": 464
   },
@@ -606,7 +606,7 @@
     "W12-BACKFILL-COMPENSATION": 1
   },
   "continuation_02_newly_accepted": 20,
-  "active_workers_now": 3,
+  "active_workers_now": 0,
   "continuation_03_newly_accepted": 29,
   "continuation_04_newly_accepted": 24,
   "continuation_05_newly_accepted": 7,
@@ -617,13 +617,39 @@
   "continuation_10_newly_accepted": 21,
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
-  "workers_active_at_final_checkpoint": 3,
-  "final_checkpoint": "M01 active test production; architect report records the current branch HEAD in HANDOVER.md",
-  "round_status": "M01 continuation in progress under gpt-6-luna/high workers; no runtime execution authorized.",
+  "workers_active_at_final_checkpoint": 0,
+  "final_checkpoint": "M01 final handover; see HANDOVER.md and CHECKPOINT.md",
+  "round_status": "M01 session stopped after final handover; T01c remains open; all execution NOT_RUN.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
   "round_stop_deadline_utc": "2026-12-24 12:17:33 UTC",
   "round_start_accepted": 1906,
   "round_current_net_accepted": 11,
-  "round_elapsed_minutes": 33
+  "round_elapsed_minutes": 33,
+  "session_handover": {
+    "timestamp_utc": "2026-12-26 00:35 UTC",
+    "architect_branch": "audit/t01c/next/m01/architect-resume",
+    "architect_pre_handover_head": "14b5069ce2d7a068a687d2675420429e2034fe90",
+    "worker_heads": {
+      "M01-W1": "62be2066166d941d9bd2f5e31189332e547e94c1",
+      "M01-W2": "dbe9b6421c6194c1725568c477b4ec1d81e151c2",
+      "M01-W3": "70f8ce8d0281ac4482ac99ec5e6c552ac4bbe296"
+    },
+    "worker_state": "STOPPED",
+    "execution": "NOT_RUN",
+    "m01": {
+      "total": 899,
+      "ACCEPTED_NOT_RUN": 596,
+      "PARTIAL": 212,
+      "MISSING": 76,
+      "BLOCKED": 15,
+      "open": 303
+    },
+    "final_scope_reopened": [
+      "ACC-019.sync",
+      "DLV-004.concurrency",
+      "CSH-012.concurrency",
+      "RPT-019.invalid_boundary"
+    ]
+  }
 }

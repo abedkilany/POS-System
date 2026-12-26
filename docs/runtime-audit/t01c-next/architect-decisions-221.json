@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-009.reversal",
+      "manager": "M01",
+      "manager_head": "70f8ce8d0281ac4482ac99ec5e6c552ac4bbe296",
+      "witness_revision": "70f8ce8d0281ac4482ac99ec5e6c552ac4bbe296",
+      "test_path": "test/runtime_audit_t01c_m01_w3_opening_balance_reversal_test.dart",
+      "line": 18,
+      "end_line": 120,
+      "selector": "opening balance reversal preserves and compensates the original journal",
+      "reason": "The witness posts a 23.45 cash-location opening balance, reverses the referenced journal, and independently checks the original is reversed and linked to one posted compensation entry with balanced 23.45 debit/credit totals. A repeat reversal adds no second compensation, and the cash-location balance returns to zero. Static review only; execution remains NOT_RUN."
+    }
+  ]
+}
