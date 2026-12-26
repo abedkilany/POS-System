@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "34bc7ec179f9a60cfbe95afe59faeadacd772f61",
+  "scope": "CSH-012 receipt print rejection and cash-state atomicity",
+  "execution": "NOT_RUN",
+  "acceptance_claimed": false,
+  "requirements": [
+    {
+      "requirement_id": "CSH-012.failure_atomicity",
+      "owner": "M01-W3",
+      "old_status": "PARTIAL",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "TEST_ONLY",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/cash/cash_history_panel.dart",
+          "lines": "535-552",
+          "rationale": "The owner-route Print receipt callback invokes CashReceiptPdfService.printReceipt with the selected ledger item and catches dispatch/build errors for user feedback."
+        },
+        {
+          "path": "lib/core/services/cash_receipt_pdf_service.dart",
+          "lines": "84-121",
+          "rationale": "The service builds receipt PDF bytes and delegates them to PrintService; it does not call a cash, voucher, ledger, or sync mutation API."
+        },
+        {
+          "path": "lib/core/services/print_service.dart",
+          "lines": "61-118",
+          "rationale": "PrintService resolves presentation settings, builds or receives document bytes, and dispatches through the printing platform. The inspected path contains no business-ledger write."
+        }
+      ],
+      "test_candidate": {
+        "test_revision": "638b43977f8590995037eab63a77572c75a4d18d",
+        "path": "test/runtime_audit_t01c_m01_w3_cash_receipt_failure_atomicity_test.dart",
+        "selector": "rejected cash receipt print leaves its persisted voucher and ledger unchanged",
+        "lines": "91-233",
+        "sha256": "9cdf565260c7898e9ceac473a328947a6ad8ed62a3147bd417e0718c33842341",
+        "fixture": "Isolated phase-5 SQLite store; a customer, one credit sale, one cash drawer, and one posted 7.50 cash receipt. The operator opens the customer ledger and dispatches the selected receipt through the actual Print receipt owner route. A custom PrintingPlatform throws during layoutPdf.",
+        "independent_expected_outcomes": "Before dispatch, an independent SQL observer confirms one receipt cash_ledger_transactions row for 7.50 and one posted receipt_vouchers row for 7.50. After the print rejection, both exact ordered row sets remain equal to their pre-dispatch snapshots, the printer observer saw one call, and the widget tree has no uncaught exception.",
+        "execution": "NOT_RUN"
+      },
+      "prior_case_overlap_review": "The central CSH-012.failure_atomicity row has no accepted case key or linked witness. The existing W3 cash receipt file has distinct normal, permissions, calculation, physical-reads/writes, retry, concurrency, and restart case annotations; it has no failure-atomicity selector. The new test uses a different file, selector, and source blob.",
+      "rationale": "Static source review maps the failure boundary to external print dispatch and confirms no business mutation call in the print service path. The isolated owner-route test candidate checks the durable receipt and cash ledger state before and after a rejected print. The proposal remains PARTIAL pending independent central review.",
+      "expected_invariant": "A failed receipt print dispatch leaves the posted voucher and its cash-ledger transaction unchanged.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "ACC-011.failure_atomicity",
+      "owner": "M01-W3",
+      "old_status": "PARTIAL",
+      "old_category": "UNRESOLVED",
+      "proposed_status": "PARTIAL",
+      "proposed_category": "IMPLEMENTATION_DEFECT",
+      "source_revision": "8dc9984ab5fe4d562786aea3624ed6d189105421",
+      "source_references": [
+        {
+          "path": "lib/features/accounting/accounting_page_advanced_operations.dart",
+          "lines": "85-150",
+          "rationale": "The Accounting cheque form calls AccountingService.createCheque after confirmation."
+        },
+        {
+          "path": "lib/core/services/accounting_service_cash_transfers.dart",
+          "lines": "449-495",
+          "rationale": "createCheque inserts the cheque row, notifies mutation, and then separately awaits _writeAuditLog; no encompassing database transaction or rollback is present in this route. A late audit failure can leave the cheque persisted without its audit row."
+        }
+      ],
+      "historical_test_candidate": {
+        "test_revision": "7e00f1dd4eb0a4f7ddcf91d9c1cb14f038bc876e",
+        "path": "test/runtime_audit_t01c_m01_w3_cheque_audit_failure_test.dart",
+        "selector": "cheque remains persisted when its audit insert fails",
+        "lines": "10-55",
+        "actual_full_file_sha256": "b291a05ad2a7edef64cc46a2e2218f4b5fc4f8a8ad6f17d2367de672895da249",
+        "recorded_declaration_sha256": "2ac8500a182c173d8e6fa9268dcb3983683b05e20da6cb0e265856b3f3130754",
+        "test_intent": "Install a SQLite trigger that aborts create_cheque audit insertion, call AccountingService.createCheque, then independently query the cheque and audit tables. The source and assertions document a split-write failure: the API throws, one cheque remains, and no matching audit row exists.",
+        "execution": "NOT_RUN"
+      },
+      "evidence_integrity_note": "The historical test exists at its cited exact commit 7e00f1d and remains available by SHA, but that commit is not an ancestor of the current W3 branch head 8dc9984 and the file is absent from the current W3 tree. The current central evidence metadata's declaration_sha256 does not match the SHA-256 of the file bytes retrieved from 7e00f1d. The central row has no accepted_case_keys. Treat the historical witness as unaccepted negative evidence until its locator/fingerprint is reconciled; do not recreate or count it as new work.",
+      "rationale": "The current source reproduces the same insert-before-audit gap described in the historical candidate. Reclassify the source-backed concern as an implementation-defect hypothesis while keeping PARTIAL/open; this is not a runtime failure claim and the historical witness is not counted as independently accepted.",
+      "expected_invariant": "If the create_cheque audit write fails, no cheque row and no audit row should be committed, and observers should not be notified of a successful creation.",
+      "minimal_proposed_fix": "Write cheque and audit rows in the same SQLite transaction and notify observers only after commit.",
+      "future_focused_test": "After resolving the historical file hash/locator, the existing isolated trigger scenario can independently assert zero cheque and zero audit rows under the atomicity contract; do not rerun it during T01c.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
