@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "QUO-006.restart",
+      "manager": "M01",
+      "manager_head": "e171e510e30f50285784b99784b419a0f292eb25",
+      "witness_revision": "e171e510e30f50285784b99784b419a0f292eb25",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quotation_repeat_calculation_test.dart",
+      "line": 323,
+      "end_line": 420,
+      "selector": "AUD-T01C-M01-W2-QUO006-RESTART removing an unsaved line leaves no draft after SQLite reopen",
+      "reason": "The witness adds the sole line to an unsaved quotation draft and removes it, confirms saving is unavailable and no quotation row exists, then closes and reopens the SQLite file into a fresh AppStore. It verifies the new store and direct SQL both contain zero quotation rows, and the owning QuotationsPage shows its empty state and a new empty draft. This directly checks the restart outcome for removing the draft line; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
