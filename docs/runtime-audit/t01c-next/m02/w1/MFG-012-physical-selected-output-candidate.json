@@ -1,0 +1,15 @@
+{
+  "worker": "M02-W1",
+  "requirement": "MFG-012.physical_reads_writes",
+  "candidate_status": "ACCEPTANCE_READY_PENDING_ARCHITECT_REVIEW",
+  "execution": "NOT_RUN",
+  "witness_selector": "AUD-T01C-M02-W1-MFG-012-PH-01 selected order output reads persisted order and BOM without writes",
+  "test_path": "test/runtime_audit_t01c_m02_w1_manufacturing_selected_pdf_physical_test.dart",
+  "source_refs": [
+    "lib/features/inventory/manufacturing_page_methods_01.dart:352-401",
+    "lib/core/services/manufacturing_pdf_service.dart:228-320",
+    "lib/core/storage/sqlite/business_sqlite_store_purchase_reports.dart:736-780"
+  ],
+  "candidate_behavior": "The test creates a manufacturing order and BOM, then independently reads both from SQLite through BusinessSqliteStore and checks order status/quantity and BOM component quantity. It builds the selected-order PDF from those persisted models and confirms a PDF artifact was produced. Direct SQL before/after reads show the manufacturing order fields, stock movement count, and order sync-event count do not change during output generation.",
+  "scope_limit": "Covers one selected manufacturing order, its BOM read, and local PDF artifact generation without writes. It does not exercise the platform print dialog, multiple selected orders, file persistence, or remote output delivery. The test is authored but unexecuted; architect review determines central disposition."
+}

@@ -1,0 +1,11 @@
+{
+  "worker": "M02-W1",
+  "requirement": "INV-030.restart",
+  "status": "PARTIAL_RETAIN_NOT_RUN",
+  "execution": "NOT_RUN",
+  "source_refs": [
+    "lib/features/inventory/warehouse_transfer_page.dart:27-29,106-138",
+    "lib/features/inventory/warehouse_transfer_page.dart:169-205"
+  ],
+  "blocker": "Adding a product updates only the page-local _cart draft list. The indexed add action performs no durable write; the first transfer-order persistence occurs later in _submitTransfer after the user submits the complete order. A restart witness cannot establish survival of a durable add-side effect without an owner-approved contract that this unsaved draft must survive restart. No application code or test was changed for this key."
+}
