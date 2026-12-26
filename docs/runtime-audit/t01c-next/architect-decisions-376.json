@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-074.failure_atomicity",
+      "manager": "M01",
+      "manager_head": "148601f37055a9210f53c4424cc1b92691ddaff1",
+      "witness_revision": "148601f37055a9210f53c4424cc1b92691ddaff1",
+      "test_path": "test/runtime_audit_t01c_m01_w3_aux074_failure_atomicity_test.dart",
+      "line": 66,
+      "end_line": 303,
+      "selector": "foundation seeding recovers after a later default account insert aborts",
+      "reason": "A trigger aborts a later default account insert after `acc_assets` has already been durably written. The witness first identifies that partial state, then removes the fault and retries foundation initialization. Independent SQL verifies the complete seeded account-role map and active/postable references, full legacy/default setting key set, exact cash/bank payment accounts, default cost center and branch, engine/VAT settings, and the full recovered seed snapshot; a further initialization leaves that semantic snapshot unchanged. This establishes safe recovery after a partial write, not rollback of the failed attempt; execution remains NOT_RUN."
+    }
+  ]
+}

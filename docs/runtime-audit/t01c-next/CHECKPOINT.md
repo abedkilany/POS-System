@@ -701,3 +701,13 @@ Decisions 218–220 accepted purchase reversal, purchase restart, and cash recei
 ## M01 continuation batch 44 — 2026-12-26 UTC
 
 قُبلت ثلاثة شواهد: `CUS-001.retry_idempotency` (رفض duplicate-name replay مع ثبات العميل والمزامنة والتدقيق والسجل)، `ACC-022.invalid_boundary` (رفض table identifier غير مدعوم ثم تخزين payload مقتبس حرفياً في جدول الفروع المسموح)، و`SAL-020.physical_reads_writes` (قراءة credit note محفوظة وإرسال print واحد مع ثبات الجداول المرتبطة). الإجمالي: 2,482 accepted؛ 393 partial؛ 508 missing؛ 45 blocked؛ 946 open. M01: 780 accepted؛ 53 partial؛ 51 missing؛ 15 blocked؛ 119 open. التنفيذ `NOT_RUN`؛ استمر إنتاج الاختبارات والمراجعة.
+
+
+## M01 continuation batch 45 — 2026-12-26 UTC
+
+قُبل `SUP-001.retry_idempotency` و`SAL-014.retry_idempotency`: supplier duplicate-name replay يرفض المعرف الثاني دون تغيير الصف/cache أو إضافة sync/audit/log؛ وإعادة حفظ quick-grid بنفس intent تحفظ قيمة preference ذاتها في صف واحد. الإجمالي: 2,484 accepted؛ 391 partial؛ 508 missing؛ 45 blocked؛ 944 open. M01: 782 accepted؛ 51 partial؛ 51 missing؛ 15 blocked؛ 117 open. التنفيذ `NOT_RUN`.
+
+
+## M01 continuation batch 46 — 2026-12-26 UTC
+
+قُبل `AUX-074.failure_atomicity` كشاهد recovery بعد partial write: يفشل إدخال الحساب الثاني بعد أن يحفظ الأول، ثم يعيد التهيئة المجموعة الكاملة من الحسابات والأدوار والإعدادات والدفع ومركز التكلفة والفرع، وتظل اللقطة الكاملة ثابتة بعد تهيئة أخرى. هذا لا يثبت rollback للمحاولة الفاشلة. الإجمالي: 2,485 accepted؛ 390 partial؛ 508 missing؛ 45 blocked؛ 943 open. M01: 783 accepted؛ 50 partial؛ 51 missing؛ 15 blocked؛ 116 open. التنفيذ `NOT_RUN`؛ استمر العمل على بقية المفاتيح.

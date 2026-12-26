@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SUP-001.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "b2a6db4248b49ce02a6b313d3af8a9ec6529570b",
+      "witness_revision": "b2a6db4248b49ce02a6b313d3af8a9ec6529570b",
+      "test_path": "test/runtime_audit_t01c_m01_w1_supplier_natural_key_replay_test.dart",
+      "line": 18,
+      "end_line": 90,
+      "selector": "AUD-T01C-W01-SUP001-REPLAY-NATURAL-KEY duplicate normalized name is rejected without replay effects",
+      "reason": "The supplier owner method enforces active normalized-name uniqueness. Replaying the same supplier intent with a new generated ID and trimmed/case-normalized name is rejected with ArgumentError before cache, sync, or logging effects. Independent SQLite and cache checks prove one unchanged live supplier, one original create event, no replay event/audit/app log, and the original identity remains authoritative. This extends the accepted blank-name boundary with replay-specific side-effect invariants; execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "SAL-014.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "e89cb259fe5eb010be99d35f1cb71b997e4b72fa",
+      "witness_revision": "e89cb259fe5eb010be99d35f1cb71b997e4b72fa",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quick_product_grid_retry_test.dart",
+      "line": 15,
+      "end_line": 92,
+      "selector": "AUD-T01C-M01-W2-SAL014-RETRY_IDEMPOTENCY replaying the same saved quick grid keeps one exact durable preference",
+      "reason": "The SalesPage owner editor saves a changed quick-product grid, then reopens and resubmits the same intent. Independent SQLite checks of the stable preference key show one durable row with byte-identical serialized JSON after replay, and the owner operation has no journal, inventory, audit, or sync side effects in scope. This proves the supported replacement/upsert replay model at the durable preference boundary; execution remains NOT_RUN."
+    }
+  ]
+}

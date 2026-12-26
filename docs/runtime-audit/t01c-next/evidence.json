@@ -51968,6 +51968,51 @@
       "line": 126,
       "end_line": 221,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "b2a6db4248b49ce02a6b313d3af8a9ec6529570b",
+      "requirement_id": "SUP-001.retry_idempotency",
+      "witness_ref": "b2a6db4248b49ce02a6b313d3af8a9ec6529570b",
+      "test_path": "test/runtime_audit_t01c_m01_w1_supplier_natural_key_replay_test.dart",
+      "selector": "AUD-T01C-W01-SUP001-REPLAY-NATURAL-KEY duplicate normalized name is rejected without replay effects",
+      "reason": "The supplier owner method enforces active normalized-name uniqueness. Replaying the same supplier intent with a new generated ID and trimmed/case-normalized name is rejected with ArgumentError before cache, sync, or logging effects. Independent SQLite and cache checks prove one unchanged live supplier, one original create event, no replay event/audit/app log, and the original identity remains authoritative. This extends the accepted blank-name boundary with replay-specific side-effect invariants; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 18,
+      "end_line": 90,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "e89cb259fe5eb010be99d35f1cb71b997e4b72fa",
+      "requirement_id": "SAL-014.retry_idempotency",
+      "witness_ref": "e89cb259fe5eb010be99d35f1cb71b997e4b72fa",
+      "test_path": "test/runtime_audit_t01c_m01_w2_quick_product_grid_retry_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL014-RETRY_IDEMPOTENCY replaying the same saved quick grid keeps one exact durable preference",
+      "reason": "The SalesPage owner editor saves a changed quick-product grid, then reopens and resubmits the same intent. Independent SQLite checks of the stable preference key show one durable row with byte-identical serialized JSON after replay, and the owner operation has no journal, inventory, audit, or sync side effects in scope. This proves the supported replacement/upsert replay model at the durable preference boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 15,
+      "end_line": 92,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "148601f37055a9210f53c4424cc1b92691ddaff1",
+      "requirement_id": "AUX-074.failure_atomicity",
+      "witness_ref": "148601f37055a9210f53c4424cc1b92691ddaff1",
+      "test_path": "test/runtime_audit_t01c_m01_w3_aux074_failure_atomicity_test.dart",
+      "selector": "foundation seeding recovers after a later default account insert aborts",
+      "reason": "A trigger aborts a later default account insert after `acc_assets` has already been durably written. The witness first identifies that partial state, then removes the fault and retries foundation initialization. Independent SQL verifies the complete seeded account-role map and active/postable references, full legacy/default setting key set, exact cash/bank payment accounts, default cost center and branch, engine/VAT settings, and the full recovered seed snapshot; a further initialization leaves that semantic snapshot unchanged. This establishes safe recovery after a partial write, not rollback of the failed attempt; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 66,
+      "end_line": 303,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -66527,45 +66572,22 @@
       }
     },
     "SUP-001.retry_idempotency": {
-      "status": "PARTIAL",
-      "reason": "Partial only: the replay leaves one supplier row, but the second call emits an additional update event. The witness does not show deduplication of retry side effects or a stable request-identity boundary.",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The supplier owner method enforces active normalized-name uniqueness. Replaying the same supplier intent with a new generated ID and trimmed/case-normalized name is rejected with ArgumentError before cache, sync, or logging effects. Independent SQLite and cache checks prove one unchanged live supplier, one original create event, no replay event/audit/app log, and the original identity remains authoritative. This extends the accepted blank-name boundary with replay-specific side-effect invariants; execution remains NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "e63d880bf09fb65acf6ed6ccc7f517415f50bee2",
+        "head": "b2a6db4248b49ce02a6b313d3af8a9ec6529570b",
         "requirement_id": "SUP-001.retry_idempotency",
-        "witness_ref": "e63d880bf09fb65acf6ed6ccc7f517415f50bee2",
-        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_replay_test.dart",
-        "selector": "supplier replay with stable ID keeps one supplier and records update",
-        "reason": "Replays the same supplier intent twice with one stable ID; direct SQLite reads assert one supplier row and the exact create-then-update sync event sequence. This documents the observed outcome, including the update event on replay, and does not claim side-effect-free idempotency.",
+        "witness_ref": "b2a6db4248b49ce02a6b313d3af8a9ec6529570b",
+        "test_path": "test/runtime_audit_t01c_m01_w1_supplier_natural_key_replay_test.dart",
+        "selector": "AUD-T01C-W01-SUP001-REPLAY-NATURAL-KEY duplicate normalized name is rejected without replay effects",
+        "reason": "The supplier owner method enforces active normalized-name uniqueness. Replaying the same supplier intent with a new generated ID and trimmed/case-normalized name is rejected with ArgumentError before cache, sync, or logging effects. Independent SQLite and cache checks prove one unchanged live supplier, one original create event, no replay event/audit/app log, and the original identity remains authoritative. This extends the accepted blank-name boundary with replay-specific side-effect invariants; execution remains NOT_RUN.",
         "structural_issues": [],
-        "notes": null,
-        "disposition": "PENDING_INDEPENDENT_REVIEW",
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
         "line": 18,
-        "end_line": 49,
-        "assertions": [
-          {
-            "line": 36,
-            "expression": "expect(supplierRows, hasLength(1))"
-          },
-          {
-            "line": 37,
-            "expression": "expect(supplierRows.single.read<String>('id'), supplierId)"
-          },
-          {
-            "line": 38,
-            "expression": "expect(supplierRows.single.read<String>('name'), 'W1 Stable Supplier')"
-          },
-          {
-            "line": 39,
-            "expression": "expect(supplierRows.single.read<String>('phone'), '555-8100')"
-          },
-          {
-            "line": 46,
-            "expression": "expect(events.map((row) => row.read<String>('operation')).toList(), <String>['create', 'update'])"
-          }
-        ],
-        "declaration_sha256": "85dec994ca461bdff784ecd3bc37691a5780ad044230b1ce1a60b5cd0c1da790",
-        "worker": "M01-W1"
+        "end_line": 90,
+        "execution": "NOT_RUN"
       }
     },
     "ACC-005.retry_idempotency": {
@@ -93071,6 +93093,44 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 126,
         "end_line": 221,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-014.retry_idempotency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The SalesPage owner editor saves a changed quick-product grid, then reopens and resubmits the same intent. Independent SQLite checks of the stable preference key show one durable row with byte-identical serialized JSON after replay, and the owner operation has no journal, inventory, audit, or sync side effects in scope. This proves the supported replacement/upsert replay model at the durable preference boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "e89cb259fe5eb010be99d35f1cb71b997e4b72fa",
+        "requirement_id": "SAL-014.retry_idempotency",
+        "witness_ref": "e89cb259fe5eb010be99d35f1cb71b997e4b72fa",
+        "test_path": "test/runtime_audit_t01c_m01_w2_quick_product_grid_retry_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL014-RETRY_IDEMPOTENCY replaying the same saved quick grid keeps one exact durable preference",
+        "reason": "The SalesPage owner editor saves a changed quick-product grid, then reopens and resubmits the same intent. Independent SQLite checks of the stable preference key show one durable row with byte-identical serialized JSON after replay, and the owner operation has no journal, inventory, audit, or sync side effects in scope. This proves the supported replacement/upsert replay model at the durable preference boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 15,
+        "end_line": 92,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-074.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A trigger aborts a later default account insert after `acc_assets` has already been durably written. The witness first identifies that partial state, then removes the fault and retries foundation initialization. Independent SQL verifies the complete seeded account-role map and active/postable references, full legacy/default setting key set, exact cash/bank payment accounts, default cost center and branch, engine/VAT settings, and the full recovered seed snapshot; a further initialization leaves that semantic snapshot unchanged. This establishes safe recovery after a partial write, not rollback of the failed attempt; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "148601f37055a9210f53c4424cc1b92691ddaff1",
+        "requirement_id": "AUX-074.failure_atomicity",
+        "witness_ref": "148601f37055a9210f53c4424cc1b92691ddaff1",
+        "test_path": "test/runtime_audit_t01c_m01_w3_aux074_failure_atomicity_test.dart",
+        "selector": "foundation seeding recovers after a later default account insert aborts",
+        "reason": "A trigger aborts a later default account insert after `acc_assets` has already been durably written. The witness first identifies that partial state, then removes the fault and retries foundation initialization. Independent SQL verifies the complete seeded account-role map and active/postable references, full legacy/default setting key set, exact cash/bank payment accounts, default cost center and branch, engine/VAT settings, and the full recovered seed snapshot; a further initialization leaves that semantic snapshot unchanged. This establishes safe recovery after a partial write, not rollback of the failed attempt; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 66,
+        "end_line": 303,
         "execution": "NOT_RUN"
       }
     }
