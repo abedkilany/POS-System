@@ -929,3 +929,16 @@ Decision 256 accepted `SEC-012.physical_reads_writes`: the actual owner password
 ## M02 continuation — 2026-12-26 01:48 UTC
 
 Decision 257 accepted `AUX-063.invalid_boundary`, `INV-025.calculation`, and `SET-012.physical_reads_writes`. Current M02 count is 507 accepted and 137 open (91 PARTIAL, 28 MISSING, 18 BLOCKED); evidence remains `NOT_RUN`. W1's verified ref is `2953ba514cf2baa8c3651b868d36adbd057e80f8`; W2's verified ref is `b3bc40e0fe665f971d2852bf68ecb10f835bdca3`. W1's AUX-063 normal startup caller remains blocked by the documented native-only test seam; it was not counted as accepted. W3's first SET-005 concurrency candidate remains open pending deterministic proof that saves overlap; its other assigned SEC-012 physical witness was accepted in decision 256. New W1/W2 batches are BAR-004.permissions and SET-012.concurrency. Requested models remain `gpt-6-luna` / `high`; actual runtime settings are not independently verified. No app code or runtime tests/actions ran.
+
+## Session handoff — 2026-12-26 08:29 UTC
+
+Decisions 258–259 accepted `SET-005.concurrency`, `BAR-004.permissions`, `SET-012.concurrency`, and `INV-010.failure_atomicity`. Final M02 count for this session is 511 accepted of 644; 133 remain open (87 PARTIAL, 28 MISSING, 18 BLOCKED). No runtime tests, analyzer, build, app, or Actions were run; every accepted witness remains `NOT_RUN`. T01c remains open.
+
+Exact resumption refs, verified against GitHub after publication:
+
+- Architect: `audit/t01c/next/architect-m02` at `027fe36c3a87c9b43c8ccdca28b5e355cb0e634c` before this handoff commit; the handoff commit becomes the final architect resume head.
+- W1: `audit/t01c/next/m02/w1` at `34dd558ee648fb7d9da20925e8b85a688e8361f1`.
+- W2: `audit/t01c/closeout/m02/w2` at `9384eab701ed0d5aa604e1b2929eda94d2a6abb0`.
+- W3: `audit/t01c/closeout/m02/w3` at `7044ed9c3c430381537082ba593838a73f9e7780`.
+
+All three worker turns were stopped after their current local evidence was saved and published. Worker and architect model configuration requested `gpt-6-luna` / `high`; actual runtime model settings were not independently verifiable. No application source changed. This is a session handoff only, not T01c closure.

@@ -49598,6 +49598,66 @@
       "line": 19,
       "end_line": 95,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "47e90c038d51b3ee7e4a2045a05d3631b8699b3c",
+      "requirement_id": "SET-005.concurrency",
+      "witness_ref": "47e90c038d51b3ee7e4a2045a05d3631b8699b3c",
+      "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+      "selector": "AUD-T01C-M02-W3-SET-005-C-01 concurrent SettingsPage branding and general saves leave one complete durable profile",
+      "reason": "Two real SettingsPage dialogs are opened from the same profile snapshot. A held SQLite transaction provides a deterministic pending-write barrier: both UI save actions update their cache postimages while their completion notifications remain pending, then release allows both durable writes to settle. The final direct SQLite row must be one of the two complete expected snapshots and the AppStore cache must match it. Accepts this two-editor overlapping save boundary only; no broader multi-process concurrency guarantee is claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 594,
+      "end_line": 725,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
+      "requirement_id": "BAR-004.permissions",
+      "witness_ref": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
+      "test_path": "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_allowed_test.dart",
+      "selector": "AUD-T01C-M02-W1-BAR-004-P-03 edit permission gates barcode generation and authorized save persists generated value",
+      "reason": "The ProductsPage denies a view-only actor an enabled edit action and the witness confirms product barcode and sync-event count remain unchanged. With products.edit permission, the actual editor route generates a 13-digit barcode and saves it; AppStore cache, direct SQLite product row, and authorized sync-event count confirm the persisted result. Accepts this indexed product barcode editor access boundary only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 48,
+      "end_line": 143,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+      "requirement_id": "SET-012.concurrency",
+      "witness_ref": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-012-CON-01 overlapping printer profile saves persist both intents",
+      "reason": "Two same-preimage printer document profile updates are started while a held SQLite transaction blocks their durable completion. Both save futures remain pending until release, establishing overlap at the profile persistence boundary. After release, the durable profile matches the final complete profile, and the two independent sync-event payloads preserve the exact settings for both intents. Accepts concurrent StoreProfile printer-setting persistence and outbox outcomes only; SettingsPage dialog-level concurrency is not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 99,
+      "end_line": 238,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "7044ed9c3c430381537082ba593838a73f9e7780",
+      "requirement_id": "INV-010.failure_atomicity",
+      "witness_ref": "7044ed9c3c430381537082ba593838a73f9e7780",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "selector": "AUD-T01C-W11-INV008-010-BATCH AUD-T01C-M02-W3-INV-010-FA-01: batch status and adjustment reversal",
+      "reason": "The real expiry-adjustment reversal is forced to fail at journal insertion by an injected SQLite trigger after reversal work begins. The witness directly verifies stock and batch balance are unchanged, the cached movement and durable reversal movement/journal/sync records are absent, then removes the trigger and verifies the valid reversal succeeds once with the linked movement and journal-line inverse. Accepts this expiry reversal journal-write failure point only; other failure stages are not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 389,
+      "end_line": 771,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86132,6 +86192,82 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 19,
         "end_line": 95,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-005.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two real SettingsPage dialogs are opened from the same profile snapshot. A held SQLite transaction provides a deterministic pending-write barrier: both UI save actions update their cache postimages while their completion notifications remain pending, then release allows both durable writes to settle. The final direct SQLite row must be one of the two complete expected snapshots and the AppStore cache must match it. Accepts this two-editor overlapping save boundary only; no broader multi-process concurrency guarantee is claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "47e90c038d51b3ee7e4a2045a05d3631b8699b3c",
+        "requirement_id": "SET-005.concurrency",
+        "witness_ref": "47e90c038d51b3ee7e4a2045a05d3631b8699b3c",
+        "test_path": "test/runtime_audit_w14_store_currency_test.dart",
+        "selector": "AUD-T01C-M02-W3-SET-005-C-01 concurrent SettingsPage branding and general saves leave one complete durable profile",
+        "reason": "Two real SettingsPage dialogs are opened from the same profile snapshot. A held SQLite transaction provides a deterministic pending-write barrier: both UI save actions update their cache postimages while their completion notifications remain pending, then release allows both durable writes to settle. The final direct SQLite row must be one of the two complete expected snapshots and the AppStore cache must match it. Accepts this two-editor overlapping save boundary only; no broader multi-process concurrency guarantee is claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 594,
+        "end_line": 725,
+        "execution": "NOT_RUN"
+      }
+    },
+    "BAR-004.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The ProductsPage denies a view-only actor an enabled edit action and the witness confirms product barcode and sync-event count remain unchanged. With products.edit permission, the actual editor route generates a 13-digit barcode and saves it; AppStore cache, direct SQLite product row, and authorized sync-event count confirm the persisted result. Accepts this indexed product barcode editor access boundary only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
+        "requirement_id": "BAR-004.permissions",
+        "witness_ref": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
+        "test_path": "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_allowed_test.dart",
+        "selector": "AUD-T01C-M02-W1-BAR-004-P-03 edit permission gates barcode generation and authorized save persists generated value",
+        "reason": "The ProductsPage denies a view-only actor an enabled edit action and the witness confirms product barcode and sync-event count remain unchanged. With products.edit permission, the actual editor route generates a 13-digit barcode and saves it; AppStore cache, direct SQLite product row, and authorized sync-event count confirm the persisted result. Accepts this indexed product barcode editor access boundary only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 48,
+        "end_line": 143,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-012.concurrency": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Two same-preimage printer document profile updates are started while a held SQLite transaction blocks their durable completion. Both save futures remain pending until release, establishing overlap at the profile persistence boundary. After release, the durable profile matches the final complete profile, and the two independent sync-event payloads preserve the exact settings for both intents. Accepts concurrent StoreProfile printer-setting persistence and outbox outcomes only; SettingsPage dialog-level concurrency is not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+        "requirement_id": "SET-012.concurrency",
+        "witness_ref": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+        "test_path": "test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-012-CON-01 overlapping printer profile saves persist both intents",
+        "reason": "Two same-preimage printer document profile updates are started while a held SQLite transaction blocks their durable completion. Both save futures remain pending until release, establishing overlap at the profile persistence boundary. After release, the durable profile matches the final complete profile, and the two independent sync-event payloads preserve the exact settings for both intents. Accepts concurrent StoreProfile printer-setting persistence and outbox outcomes only; SettingsPage dialog-level concurrency is not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 99,
+        "end_line": 238,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-010.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The real expiry-adjustment reversal is forced to fail at journal insertion by an injected SQLite trigger after reversal work begins. The witness directly verifies stock and batch balance are unchanged, the cached movement and durable reversal movement/journal/sync records are absent, then removes the trigger and verifies the valid reversal succeeds once with the linked movement and journal-line inverse. Accepts this expiry reversal journal-write failure point only; other failure stages are not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "7044ed9c3c430381537082ba593838a73f9e7780",
+        "requirement_id": "INV-010.failure_atomicity",
+        "witness_ref": "7044ed9c3c430381537082ba593838a73f9e7780",
+        "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+        "selector": "AUD-T01C-W11-INV008-010-BATCH AUD-T01C-M02-W3-INV-010-FA-01: batch status and adjustment reversal",
+        "reason": "The real expiry-adjustment reversal is forced to fail at journal insertion by an injected SQLite trigger after reversal work begins. The witness directly verifies stock and batch balance are unchanged, the cached movement and durable reversal movement/journal/sync records are absent, then removes the trigger and verifies the valid reversal succeeds once with the linked movement and journal-line inverse. Accepts this expiry reversal journal-write failure point only; other failure stages are not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 389,
+        "end_line": 771,
         "execution": "NOT_RUN"
       }
     }

@@ -1,0 +1,26 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SET-012.concurrency",
+      "manager": "M02",
+      "manager_head": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+      "witness_revision": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+      "test_path": "test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart",
+      "line": 99,
+      "end_line": 238,
+      "selector": "AUD-T01C-M02-W2-SET-012-CON-01 overlapping printer profile saves persist both intents",
+      "reason": "Two same-preimage printer document profile updates are started while a held SQLite transaction blocks their durable completion. Both save futures remain pending until release, establishing overlap at the profile persistence boundary. After release, the durable profile matches the final complete profile, and the two independent sync-event payloads preserve the exact settings for both intents. Accepts concurrent StoreProfile printer-setting persistence and outbox outcomes only; SettingsPage dialog-level concurrency is not claimed. Execution remains NOT_RUN."
+    },
+    {
+      "requirement_id": "INV-010.failure_atomicity",
+      "manager": "M02",
+      "manager_head": "7044ed9c3c430381537082ba593838a73f9e7780",
+      "witness_revision": "7044ed9c3c430381537082ba593838a73f9e7780",
+      "test_path": "test/runtime_audit_w11_stock_expiry_test.dart",
+      "line": 389,
+      "end_line": 771,
+      "selector": "AUD-T01C-W11-INV008-010-BATCH AUD-T01C-M02-W3-INV-010-FA-01: batch status and adjustment reversal",
+      "reason": "The real expiry-adjustment reversal is forced to fail at journal insertion by an injected SQLite trigger after reversal work begins. The witness directly verifies stock and batch balance are unchanged, the cached movement and durable reversal movement/journal/sync records are absent, then removes the trigger and verifies the valid reversal succeeds once with the linked movement and journal-line inverse. Accepts this expiry reversal journal-write failure point only; other failure stages are not claimed. Execution remains NOT_RUN."
+    }
+  ]
+}

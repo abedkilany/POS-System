@@ -334,3 +334,7 @@ audit/t01c/next/architect-m02,20d072c1d2158c35615622a66e36349c26329557,closeout-
 audit/t01c/next/m02/w1,dd902765492f38dafac8285505945f5cb049d73d,closeout-2026-12-25,M02-W1,worker stopped; verify/publish established ref
 audit/t01c/closeout/m02/w2,8c4d743d6b3b399356392be312260ece35b2617e,closeout-2026-12-25,M02-W2,preserved worker tip; existing remote history diverges
 audit/t01c/closeout/m02/w3,5a64c09d5f0624c1c2ee8e10b637d0095546a315,closeout-2026-12-25,M02-W3,preserved worker tip; existing remote history diverges
+audit/t01c/next/architect-m02,027fe36c3a87c9b43c8ccdca28b5e355cb0e634c,session-closeout-2026-12-26,M02 architect,parent of final published handoff commit; architect resume is the exact branch tip reported in session closeout
+audit/t01c/next/m02/w1,34dd558ee648fb7d9da20925e8b85a688e8361f1,session-closeout-2026-12-26,M02-W1 worker lane,published and remote head verified; worker stopped; NOT_RUN
+audit/t01c/closeout/m02/w2,9384eab701ed0d5aa604e1b2929eda94d2a6abb0,session-closeout-2026-12-26,M02-W2 worker lane,published and remote head verified; worker stopped; NOT_RUN
+audit/t01c/closeout/m02/w3,7044ed9c3c430381537082ba593838a73f9e7780,session-closeout-2026-12-26,M02-W3 worker lane,published and remote head verified; worker stopped; NOT_RUN

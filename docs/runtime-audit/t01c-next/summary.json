@@ -11,17 +11,17 @@
     "MISSING": 844
   },
   "after": {
-    "ACCEPTED_NOT_RUN": 2302,
-    "PARTIAL": 497,
+    "ACCEPTED_NOT_RUN": 2306,
+    "PARTIAL": 493,
     "MISSING": 584,
     "BLOCKED": 45
   },
   "accepted_percent_before": 38.5939,
-  "accepted_percent_after": 67.1529,
-  "newly_accepted": 983,
+  "accepted_percent_after": 67.2695,
+  "newly_accepted": 987,
   "reopened_or_unanchored": 4,
-  "net_change": 979,
-  "open_mandatory": 1126,
+  "net_change": 983,
+  "open_mandatory": 1122,
   "open_historical_planning": 276,
   "historical_cells": 298,
   "historical_approved_closed": 0,
@@ -37,12 +37,12 @@
   "missing_repaired_anchors": [],
   "manager_or_architect_newly_accepted": {
     "M01": 343,
-    "M02": 415,
+    "M02": 419,
     "M03": 158
   },
   "remaining_by_responsibility": {
     "M01": 525,
-    "M02": 137,
+    "M02": 133,
     "M03": 464
   },
   "accepted_distinct_witnesses_now": 966,
@@ -373,9 +373,9 @@
       "model": "gpt-6-luna",
       "reasoning": "high",
       "branch": "audit/t01c/next/m02/w1",
-      "head": "c91872171d89903d4863c170f31e5d73a203c2c9",
+      "head": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
       "assigned_keys": 191,
-      "state": "STOPPED_AFTER_FINAL_HANDOVER",
+      "state": "STOPPED_AFTER_SESSION_HANDOFF",
       "authored_paths": [
         "test/runtime_audit_t01c_m02_inventory_transactions_test.dart",
         "test/runtime_audit_t01c_m02_w1_barcode_feedback_route_test.dart",
@@ -403,7 +403,8 @@
         "test/runtime_audit_t01c_m02_w1_shortcut_reset_restart_test.dart",
         "test/runtime_audit_t01c_m02_w1_store_profile_test.dart",
         "test/runtime_audit_t01c_m02_w1_user_sync_consumer_test.dart",
-        "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart"
+        "test/runtime_audit_t01c_m02_w1_warehouse_stock_view_test.dart",
+        "test/runtime_audit_t01c_m02_w1_barcode_editor_permission_allowed_test.dart"
       ],
       "shared_support_paths": [],
       "claimed": 55,
@@ -426,16 +427,17 @@
     "M02-W2": {
       "model": "gpt-6-luna",
       "reasoning": "high",
-      "branch": "audit/t01c/next/m02/w2",
-      "head": "161369537e134cf0dd5ac242b40b04ef81fd8658",
+      "branch": "audit/t01c/closeout/m02/w2",
+      "head": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
       "assigned_keys": 190,
-      "state": "PUBLISHED_NOT_RUN",
+      "state": "STOPPED_AFTER_SESSION_HANDOFF",
       "authored_paths": [
         "test/runtime_audit_t01c_m02_w2_catalog_bom_boundary_test.dart",
         "test/runtime_audit_t01c_m02_w2_costing_method_sqlite_test.dart",
         "test/runtime_audit_t01c_m02_w2_manual_adjustment_atomicity_test.dart",
         "test/runtime_audit_t01c_m02_w2_manual_adjustment_storage_test.dart",
-        "test/runtime_audit_t01c_m02_w2_manual_adjustment_sync_test.dart"
+        "test/runtime_audit_t01c_m02_w2_manual_adjustment_sync_test.dart",
+        "test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart"
       ],
       "shared_support_paths": [],
       "claimed": 11,
@@ -453,10 +455,10 @@
     "M02-W3": {
       "model": "gpt-6-luna",
       "reasoning": "high",
-      "branch": "audit/t01c/next/m02/w3",
-      "head": "06509aeca1e1725ef71f36c1f4d1228ec439d30f",
+      "branch": "audit/t01c/closeout/m02/w3",
+      "head": "7044ed9c3c430381537082ba593838a73f9e7780",
       "assigned_keys": 190,
-      "state": "PUBLISHED_NOT_RUN",
+      "state": "STOPPED_AFTER_SESSION_HANDOFF",
       "authored_paths": [
         "test/runtime_audit_t01c_m02_w3_expiry_status_atomicity_test.dart",
         "test/runtime_audit_t01c_m02_w3_expiry_status_boundary_test.dart",
@@ -465,7 +467,8 @@
         "test/runtime_audit_t01c_m02_w3_manufacturing_start_concurrency_test.dart",
         "test/runtime_audit_t01c_m02_w3_manufacturing_waste_boundary_test.dart",
         "test/runtime_audit_t01c_m02_w3_shortcut_replay_test.dart",
-        "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart"
+        "test/runtime_audit_t01c_m02_w3_shortcut_restart_test.dart",
+        "test/runtime_audit_w11_stock_expiry_test.dart"
       ],
       "shared_support_paths": [],
       "claimed": 8,
@@ -582,7 +585,7 @@
     "available_worker_slots_alongside_architect": 3,
     "published_worker_lanes": 9,
     "alternate_model_used": false,
-    "active_workers_now": 3,
+    "active_workers_now": 0,
     "separate_manager_agents": 0
   },
   "blocked_reason_counts": {
@@ -618,7 +621,7 @@
   "continuation_11_newly_accepted": 17,
   "continuation_12_newly_accepted": 23,
   "workers_active_at_final_checkpoint": 0,
-  "final_checkpoint": "M02 final handover; T01c remains open",
+  "final_checkpoint": "M02 session handoff; T01c remains open",
   "round_status": "M02 session handed over; T01c continuation remains open; no runtime execution authorized.",
   "continuation_13_newly_accepted": 11,
   "round_started_at_utc": "2026-12-24 09:17:33 UTC",
@@ -628,11 +631,11 @@
   "round_elapsed_minutes": 33,
   "m02_final_handover": {
     "scope_total": 644,
-    "accepted_not_run": 448,
-    "open_total": 196,
+    "accepted_not_run": 511,
+    "open_total": 133,
     "open_by_status": {
-      "PARTIAL": 148,
-      "MISSING": 30,
+      "PARTIAL": 87,
+      "MISSING": 28,
       "BLOCKED": 18
     },
     "accepted_since_assignment_baseline": 350,
@@ -642,19 +645,43 @@
       "missing_to_partial": 10
     },
     "execution": "NOT_RUN",
-    "phase_status": "T01c remains open",
+    "phase_status": "M02 session handed over; T01c remains open",
     "workers_stopped": true,
     "requested_worker_model": "gpt-6-luna",
     "requested_worker_reasoning": "high",
     "worker_runtime_receipts": "not independently available",
     "architect_model_reasoning": "not independently verifiable",
     "local_heads": {
-      "architect": "20d072c1d2158c35615622a66e36349c26329557",
-      "W1": "dd902765492f38dafac8285505945f5cb049d73d",
-      "W2": "8c4d743d6b3b399356392be312260ece35b2617e",
-      "W3": "5a64c09d5f0624c1c2ee8e10b637d0095546a315"
+      "architect": "027fe36c3a87c9b43c8ccdca28b5e355cb0e634c",
+      "W1": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
+      "W2": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+      "W3": "7044ed9c3c430381537082ba593838a73f9e7780"
     },
     "actions_run": false,
-    "application_code_changed": false
+    "application_code_changed": false,
+    "remote_heads": {
+      "architect": "027fe36c3a87c9b43c8ccdca28b5e355cb0e634c",
+      "W1": "34dd558ee648fb7d9da20925e8b85a688e8361f1",
+      "W2": "9384eab701ed0d5aa604e1b2929eda94d2a6abb0",
+      "W3": "7044ed9c3c430381537082ba593838a73f9e7780"
+    },
+    "session_start": {
+      "accepted_not_run": 448,
+      "open_total": 196,
+      "open_by_status": {
+        "PARTIAL": 148,
+        "MISSING": 30,
+        "BLOCKED": 18
+      }
+    },
+    "session_newly_accepted": 63,
+    "decisions_final": "254-259",
+    "branch_refs": {
+      "architect": "audit/t01c/next/architect-m02",
+      "W1": "audit/t01c/next/m02/w1",
+      "W2": "audit/t01c/closeout/m02/w2",
+      "W3": "audit/t01c/closeout/m02/w3"
+    },
+    "resume_point_note": "Final architect SHA is the tip of the architect ref after the session handoff commit; worker refs above are exact SHA-pinned checkpoints."
   }
 }

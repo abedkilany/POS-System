@@ -187,6 +187,20 @@ The current open inventory is 166 PARTIAL, 49 MISSING, and 18 BLOCKED. New candi
 
 
 `BAR-003.failure_atomicity` remains MISSING: the candidate injects a second product write failure and observes a cached/durable split, but no batch transaction or approved compensation is present. Evidence remains NOT_RUN and does not establish successful atomicity.
+
+## M02 session handoff — 2026-12-26 08:29 UTC
+
+The session ended at 511 accepted / 644 M02 requirements. The remaining 133 are 87 PARTIAL, 28 MISSING, and 18 BLOCKED; they remain `NOT_RUN`. The session closeout does not declare T01c closed.
+
+Current blockers and evidence gaps are grouped in `M02-remaining.csv`; representative reason-code counts are:
+
+- 18 PARTIAL rows lack independent axis certification (`AXIS_NOT_INDEPENDENTLY_CERTIFIED`), 19 still have historical planning only (`HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF`), and 18 are W14 reconsidered axes. These require new exact operation witnesses, not further restatement of source plans.
+- 8 PARTIAL rows show injected failure splits, including settings/profile, role deletion, support reset, registration, and barcode batch paths. They do not establish rollback, compensation, or an approved recovery contract.
+- 28 MISSING rows include 16 with no worker claim, plus replay, transport, remote credential outcome, or recovery cases without the necessary observable seam or approved contract.
+- 18 BLOCKED rows include 10 profile replay contracts, two manufacturing request-identity cases, and unresolved security replay, waste replay, hidden-index, cache/outbox ordering, reclassification sync, backfill compensation, and other owner-policy boundaries.
+- `AUX-063.normal` remains PARTIAL because the production startup caller is guarded out of the supported SQLite test fixture; the service-level witness does not prove the native startup route. No app change was authorized to create a test seam.
+
+All three approved worker refs and the architect ref are recorded in `branch-inventory.csv` and were checked against GitHub at handoff. Workers were stopped. Requested model/effort remains `gpt-6-luna` / `high`; no independent runtime receipts verify actual settings. No application code, tests, analyzer, build, app, or Actions ran.
 ## M02 final open inventory — 2026-12-25
 
 The final M02 tracker contains 196 open pairs: 148 PARTIAL, 30 MISSING, and 18 BLOCKED. `M02-remaining.csv` is the row-level source of truth; each item retains its technical source references and reason. The unaccepted continuation findings include:

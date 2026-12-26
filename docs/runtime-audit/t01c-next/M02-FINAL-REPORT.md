@@ -555,3 +555,7 @@ W1 and W3 continue production; W2 is working on concurrent warehouse report outp
 ## Continuation update — 2026-12-26 01:46 UTC
 
 Architect review accepted `INV-025.cross_module`, `INV-025.concurrency`, `SEC-012.physical_reads_writes`, `AUX-063.invalid_boundary`, `INV-025.calculation`, and `SET-012.physical_reads_writes` as scoped static witnesses. M02 now has 507 accepted requirements and 137 open (91 PARTIAL, 28 MISSING, 18 BLOCKED). Their execution state remains `NOT_RUN`. W1 and W2 remote approved refs match their reviewed heads: `2953ba514cf2baa8c3651b868d36adbd057e80f8` and `b3bc40e0fe665f971d2852bf68ecb10f835bdca3`. W3's SET-005 concurrency witness remains pending deterministic overlap review. Work remains assigned to all three workers. Model setting `gpt-6-luna` / `high` is requested; actual worker and architect runtime values remain unverified. No app code changed; no Tests, Analyzer, Build, app, or Actions ran.
+
+## Session closeout — 2026-12-26 08:29 UTC
+
+Decisions 258–259 accepted `SET-005.concurrency`, `BAR-004.permissions`, `SET-012.concurrency`, and `INV-010.failure_atomicity`. Final M02 total is 511 accepted and 133 open (87 PARTIAL, 28 MISSING, 18 BLOCKED), with all execution fields `NOT_RUN`. W1/W2/W3 refs were pushed and verified at `34dd558ee648fb7d9da20925e8b85a688e8361f1`, `9384eab701ed0d5aa604e1b2929eda94d2a6abb0`, and `7044ed9c3c430381537082ba593838a73f9e7780`. Worker turns are stopped. This handoff does not close T01c; it records the next architect resume point and unresolved evidence boundaries.
