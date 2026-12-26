@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "8889788b5edf5babd07a17a9df188f24b90906bd",
+  "scope": "Received credit purchase cancellation posts linked stock and payable compensation once",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "PUR-010.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_cancel_reversal_test.dart",
+        "selector": "AUD-T01C-M01-W2-PUR010-REVERSAL cancelling received credit purchase reverses stock payable and journal once",
+        "line": 12
+      },
+      "source_reference": "lib/data/app_store_purchases_reversal.dart:370-500",
+      "verification_logic": "Cancel a two-unit received credit purchase at $6 per unit; assert zero remaining stock, reversal_applied, one $12 supplier debit cancellation transaction, a posted linked journal reversal, and one reversal after a duplicate cancel.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; compensating purchase state remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
