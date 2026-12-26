@@ -142,6 +142,100 @@ void main() {
     },
   );
 
+
+  testWidgets(
+    'AUD-T01C-M01-W2-SAL005-PERMISSION sales viewer cannot edit posted invoice',
+    (tester) async {
+      tester.view.physicalSize = const Size(1440, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final store = await support.readyPhase5SqliteStore();
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'm01-w2-invoice-permission-product',
+          code: 'M01-W2-INVOICE-PERMISSION',
+          name: 'M01 W2 invoice permission product',
+          stock: 0,
+          price: 10,
+          cost: 4,
+        ),
+      );
+      await store.commerce.createPurchase(
+        supplierId: 'm01-w2-invoice-permission-supplier',
+        supplierName: 'M01 W2 invoice permission supplier',
+        receiveNow: true,
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <PurchaseItem>[
+          PurchaseItem(
+            productId: 'm01-w2-invoice-permission-product',
+            productName: 'M01 W2 invoice permission product',
+            quantity: 2,
+            unitCost: 4,
+          ),
+        ],
+      );
+      final sale = await store.commerce.createSale(
+        customerName: 'M01 W2 invoice permission customer',
+        paymentMethod: 'Credit',
+        paymentStatus: 'credit',
+        items: const <SaleItem>[
+          SaleItem(
+            productId: 'm01-w2-invoice-permission-product',
+            productName: 'M01 W2 invoice permission product',
+            quantity: 1,
+            unitPrice: 10,
+          ),
+        ],
+      );
+
+      const actorId = 'm01-w2-sales-viewer-no-print';
+      const grants = <AppPermission>{AppPermission.salesView};
+      await store.security.applySessionUser(
+        activeUser: const AppUser(
+          id: actorId,
+          fullName: 'M01 W2 sales viewer',
+          username: actorId,
+          roleId: 'm01-w2-sales-viewer-no-print-role',
+          passwordHash: '',
+        ),
+        currentRole: 'M01 W2 sales viewer without print',
+        permissions: grants,
+        rememberLogin: false,
+      );
+      expect(store.security.canViewSales, isTrue);
+      expect(store.security.hasPermission(AppPermission.salesEdit), isFalse);
+
+      expect(store.security.hasPermission(AppPermission.salesEdit), isFalse);
+
+      await tester.pumpWidget(MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        home: SalesPage(store: store),
+      ));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      final tr = AppLocalizations.of(tester.element(find.byType(SalesPage)));
+      final invoice = find.text(sale.invoiceNo);
+      expect(invoice, findsOneWidget);
+      await tester.tap(invoice);
+      await tester.pumpAndSettle();
+      final printButton = find.widgetWithText(
+        OutlinedButton,
+        tr.text('edit_sale'),
+      );
+      expect(printButton, findsOneWidget);
+      expect(tester.widget<OutlinedButton>(printButton).onPressed, isNull);
+    },
+  );
+
   testWidgets(
     'AUD-T01C-M01-W2-SAL013-NORMAL owner invoice print dispatches PDF',
     (tester) async {

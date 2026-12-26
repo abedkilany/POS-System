@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "1d4dd3a57e418f45cb1c8e99358850294867a219",
+  "scope": "Sales viewer cannot edit a posted invoice without salesEdit permission",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-005.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_invoice_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL005-PERMISSION sales viewer cannot edit posted invoice",
+        "line": 147
+      },
+      "source_reference": "lib/features/sales/sales_page_invoice_workflows.dart:512-520,757-760",
+      "verification_logic": "A salesView-only actor opens a persisted posted invoice in SalesPage, confirms salesEdit is absent, and observes the Edit sale owner-route action with no callback. The test checks the exact restricted actor and action gate.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; permission denial remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
