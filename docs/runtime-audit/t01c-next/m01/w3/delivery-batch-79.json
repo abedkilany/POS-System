@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "872947e028f7a4b344f3da67814a408318feee58",
+  "scope": "SAL-004 empty-cart clear shortcut boundary",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-004.invalid_boundary",
+      "axis": "invalid_boundary",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_clear_cart_empty_boundary_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL004-INVALID-BOUNDARY",
+        "line": 16
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_clear_cart_empty_boundary_test.dart#L16",
+      "verification_logic": "Mount SalesPage with an empty cart and invoke its default F12 clear-cart shortcut. Assert that no confirmation dialog appears, the cart remains at zero items, no sale row is created, and no exception is reported. The route calls _confirmClearCart(), which immediately returns when _cart.isEmpty; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
