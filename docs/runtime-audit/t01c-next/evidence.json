@@ -51353,6 +51353,21 @@
       "line": 10,
       "end_line": 67,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "54631686907530d92d8cd1fd619dfee8f3d99dca",
+      "requirement_id": "PUR-007.failure_atomicity",
+      "witness_ref": "54631686907530d92d8cd1fd619dfee8f3d99dca",
+      "test_path": "test/runtime_audit_t01c_m01_w2_purchase_return_failure_atomicity_test.dart",
+      "selector": "AUD-T01C-M01-W2-PUR007-FAILURE-ATOMICITY purchase return journal failure preserves source, stock, and queue",
+      "reason": "The witness injects a purchase_return journal insertion abort and checks that the source purchase status/total, SQLite stock, persisted return documents, posted return journals, and durable create_return sync-event count remain unchanged. This covers the specified return commit failure boundary; execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 13,
+      "end_line": 105,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -89984,6 +89999,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 10,
         "end_line": 67,
+        "execution": "NOT_RUN"
+      }
+    },
+    "PUR-007.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The witness injects a purchase_return journal insertion abort and checks that the source purchase status/total, SQLite stock, persisted return documents, posted return journals, and durable create_return sync-event count remain unchanged. This covers the specified return commit failure boundary; execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "54631686907530d92d8cd1fd619dfee8f3d99dca",
+        "requirement_id": "PUR-007.failure_atomicity",
+        "witness_ref": "54631686907530d92d8cd1fd619dfee8f3d99dca",
+        "test_path": "test/runtime_audit_t01c_m01_w2_purchase_return_failure_atomicity_test.dart",
+        "selector": "AUD-T01C-M01-W2-PUR007-FAILURE-ATOMICITY purchase return journal failure preserves source, stock, and queue",
+        "reason": "The witness injects a purchase_return journal insertion abort and checks that the source purchase status/total, SQLite stock, persisted return documents, posted return journals, and durable create_return sync-event count remain unchanged. This covers the specified return commit failure boundary; execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 13,
+        "end_line": 105,
         "execution": "NOT_RUN"
       }
     }
