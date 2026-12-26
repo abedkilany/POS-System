@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "e78510818e0442e5e77822b49d32692800353cff",
+  "source_ledger_head": "2b4ded3888d19bc4a416a115a937dc6b4836e592",
+  "scope": "SAL-017.permissions restricted-actor cart removal gap",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 0,
+    "gap_characterizations": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-017.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_sale_cart_remove_permission_gap_test.dart",
+        "selector": "SAL-017.permissions view-only actor can remove by button and arrow shortcut",
+        "line": 30
+      },
+      "verification_logic": "Candidate route creates two cart lines while authorized, switches the same SalesPage to a sales.view-only actor, then attempts direct delete and the two-step LTR ArrowLeft decrement/remove path. It is designed to assert the direct delete control remains enabled and both entry points reduce the visible cart count. Static source inspection shows no permission check in either callback. The candidate is unrun and does not certify observed runtime behavior.",
+      "proposed_status": "OPEN_GAP_CHARACTERIZATION",
+      "blocker": "The exact UI and hardware-key source paths have no sales.create guard. A restricted-actor behavioral witness remains NOT_RUN; do not accept the permissions pair until the gate is corrected or owner policy explicitly permits cart edits.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
