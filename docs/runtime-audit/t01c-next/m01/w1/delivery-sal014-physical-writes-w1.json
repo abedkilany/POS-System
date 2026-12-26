@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "base_commit": "bcc08181702415b6a69b086803d577da4e1f69ac",
+  "source_ledger_head": "41c90283b8cc196a69864b68618dc5e90700a469",
+  "scope": "SAL-014.physical_reads_writes quick-grid save persisted in SQLite",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "gap_characterizations": 0,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-014.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w1_quick_grid_persisted_save_test.dart",
+        "selector": "SAL-014.physical_reads_writes saved layout is present in SQLite",
+        "line": 31
+      },
+      "verification_logic": "Through SalesPage, enters quick-grid layout editing, adds a second page, and saves. After flushing pending local writes, reads `local_key_values.value` for `sale_quick_product_pages_v1` directly from SQLite and asserts both 12-slot pages and the visible second-page name are present. This is an independent persisted-state read; no app code changed.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static owner-route/persisted-row candidate only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
