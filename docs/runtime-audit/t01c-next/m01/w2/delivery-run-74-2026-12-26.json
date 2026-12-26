@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "2cb1cd3919537d29cbd463c82910109db4a202f5",
+  "scope": "Posted sale edit persists the exact sale edit_repost sync event",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-005.sync",
+      "axis": "sync",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_sale_edit_sync_payload_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL005-SYNC posted sale edit persists its exact edit_repost payload",
+        "line": 16
+      },
+      "source_reference": "lib/data/app_store_sales_returns_edit_sale.dart:763-770; lib/data/app_store_persistence_sync_core_outbox.dart:92-163",
+      "verification_logic": "A posted sale is edited from two lines to one. Independently query the durable sale row and pending_sync_changes, asserting one edit_repost payload with the updated sale ID, invoice, version, total, item product, quantity, unit price, and sync V2 envelope.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; event durability and delivery remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
