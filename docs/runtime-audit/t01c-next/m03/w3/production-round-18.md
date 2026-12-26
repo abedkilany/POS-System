@@ -16,7 +16,7 @@ This batch reviewed only the five `AUX-035.*` rows assigned to M03-W3 in the pin
 
 ## Scope counts
 
-At the pinned central snapshot, M03-W3 has 52 open rows: 41 PARTIAL, 7 MISSING, 4 BLOCKED. Categories are 36 UNRESOLVED, 7 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, and 1 ENVIRONMENT. This batch proposes no acceptance and no status reduction: it proposes 41 PARTIAL, 6 MISSING, 5 BLOCKED; category planning becomes 31 UNRESOLVED, 7 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 4 ENVIRONMENT, and 1 FUNCTIONAL_DECISION. Central independent review is required before any central ledger change.
+At the pinned central snapshot, M03-W3 has 52 open rows: 41 PARTIAL, 7 MISSING, 4 BLOCKED. Categories are 36 UNRESOLVED, 7 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, and 1 ENVIRONMENT. This batch proposes no acceptance and no status reduction: it proposes 41 PARTIAL, 6 MISSING, 5 BLOCKED; category planning becomes 31 UNRESOLVED, 7 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 5 ENVIRONMENT, and 1 FUNCTIONAL_DECISION. Central independent review is required before any central ledger change.
 
 ## Limitations
 

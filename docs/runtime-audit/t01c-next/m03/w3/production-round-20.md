@@ -10,6 +10,6 @@ Reviewed `AUX-042.concurrency` only from the pinned central M03 ownership rows. 
 
 ## Scope counts
 
-Pinned central snapshot remains 52 open: 41 PARTIAL, 7 MISSING, 4 BLOCKED. Across proposals in Rounds 18–20, statuses remain unchanged. Proposed category totals are 26 UNRESOLVED, 12 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 4 ENVIRONMENT, 1 FUNCTIONAL_DECISION. No central ledger is edited; independent review remains required.
+Pinned central snapshot remains 52 open: 41 PARTIAL, 7 MISSING, 4 BLOCKED. Across proposals in Rounds 18–20, proposed statuses are 41 PARTIAL, 6 MISSING, 5 BLOCKED. Proposed category totals are 26 UNRESOLVED, 12 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 5 ENVIRONMENT, 1 FUNCTIONAL_DECISION. No central ledger is edited; independent review remains required.
 
 No tests, analyzer, build, app, browser, Actions, external service, or production data were run or contacted. Execution remains `NOT_RUN`.

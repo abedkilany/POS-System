@@ -12,6 +12,6 @@ This is source-authored evidence only. It was not compiled or executed; all outc
 
 ## Scope counts
 
-Pinned central M03-W3 scope remains 52 open = 41 PARTIAL, 7 MISSING, 4 BLOCKED. Combining current proposals through Round 23 gives 41 PARTIAL, 6 MISSING, 5 BLOCKED; categories 19 UNRESOLVED, 16 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 6 ENVIRONMENT, 2 FUNCTIONAL_DECISION. Central independent review is required before any status or category change.
+Pinned central M03-W3 scope remains 52 open = 41 PARTIAL, 7 MISSING, 4 BLOCKED. Combining current proposals through Round 23 gives 42 PARTIAL, 4 MISSING, 6 BLOCKED; categories 19 UNRESOLVED, 16 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 7 ENVIRONMENT, 2 FUNCTIONAL_DECISION. Central independent review is required before any status or category change.
 
 No test, analyzer, build, app, browser, Actions, external service, or production data was run or contacted. Execution remains `NOT_RUN`.

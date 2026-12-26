@@ -10,6 +10,6 @@ The indexed operation is the Diagnostics page's clear-technical-logs action. It 
 
 ## Scope counts
 
-At the pinned central snapshot M03-W3 remains 52 open: 41 PARTIAL, 7 MISSING, 4 BLOCKED. Combining proposals in Rounds 18–21 leaves 41 PARTIAL, 6 MISSING, 5 BLOCKED, and categories 25 UNRESOLVED, 12 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 4 ENVIRONMENT, 2 FUNCTIONAL_DECISION. Central ledger is unchanged; independent review is required.
+At the pinned central snapshot M03-W3 remains 52 open: 41 PARTIAL, 7 MISSING, 4 BLOCKED. Combining proposals in Rounds 18–21 leaves 41 PARTIAL, 5 MISSING, 6 BLOCKED, and categories 25 UNRESOLVED, 12 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 5 ENVIRONMENT, 2 FUNCTIONAL_DECISION. Central ledger is unchanged; independent review is required.
 
 No tests, analyzer, build, app, browser, Actions, external service, or production data were run or contacted. Execution remains `NOT_RUN`.

@@ -14,6 +14,6 @@ No exact worker witness is linked for these rows in the central ledger. Candidat
 
 ## Scope counts
 
-Pinned central W3 scope: 52 open = 41 PARTIAL, 7 MISSING, 4 BLOCKED; categories = 36 UNRESOLVED, 7 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 1 ENVIRONMENT. Across proposals in Rounds 18–22, statuses remain 41 PARTIAL, 7 MISSING, 4 BLOCKED; categories become 20 UNRESOLVED, 15 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 6 ENVIRONMENT, 2 FUNCTIONAL_DECISION. Central ledger remains unchanged pending independent review.
+Pinned central W3 scope: 52 open = 41 PARTIAL, 7 MISSING, 4 BLOCKED; categories = 36 UNRESOLVED, 7 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 1 ENVIRONMENT. Across proposals in Rounds 18–22, proposed statuses are 41 PARTIAL, 5 MISSING, 6 BLOCKED; categories become 20 UNRESOLVED, 15 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 7 ENVIRONMENT, 2 FUNCTIONAL_DECISION. Central ledger remains unchanged pending independent review.
 
 No test, analyzer, build, app, browser, Actions, external service, or production data was run or contacted. All execution remains `NOT_RUN`.

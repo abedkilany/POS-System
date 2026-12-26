@@ -10,6 +10,6 @@ Proposed each as `PARTIAL / TEST_ONLY`. The candidate `test/runtime_audit_t01c_m
 
 ## Scope counts
 
-Pinned central M03-W3 snapshot: 52 open = 41 PARTIAL, 7 MISSING, 4 BLOCKED; categories = 36 UNRESOLVED, 7 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 1 ENVIRONMENT. Combining this proposal with Round 18 (central review pending) gives unchanged statuses of 41 PARTIAL, 7 MISSING, 4 BLOCKED and proposed categories of 27 UNRESOLVED, 11 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 4 ENVIRONMENT, 1 FUNCTIONAL_DECISION. No acceptance is proposed; execution remains `NOT_RUN`.
+Pinned central M03-W3 snapshot: 52 open = 41 PARTIAL, 7 MISSING, 4 BLOCKED; categories = 36 UNRESOLVED, 7 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 1 ENVIRONMENT. Combining proposals in Rounds 18–19 (central review pending) gives statuses of 41 PARTIAL, 6 MISSING, 5 BLOCKED and proposed categories of 27 UNRESOLVED, 11 TEST_ONLY, 8 IMPLEMENTATION_DEFECT, 5 ENVIRONMENT, 1 FUNCTIONAL_DECISION. No acceptance is proposed; execution remains `NOT_RUN`.
 
 No tests, analyzer, build, app, browser, Actions, external service, or production data were run or contacted. No production or test source was changed.
