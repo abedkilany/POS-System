@@ -399,3 +399,11 @@ Accepted `AUX-075.sync`: the actual Settings monitoring path requests repair for
 ## Continuation 50 — updater cancellation boundary
 
 `AUX-033.invalid_boundary` moved from MISSING to PARTIAL: the service callback cancels after partial bytes and leaves no registered installer path, but the partial file remains and the Settings cancel button cleanup is not covered. Global ledger: 2,341 accepted, 738 PARTIAL, 306 MISSING, 43 BLOCKED (1,087 open); M03: 601 accepted, 97 PARTIAL, 59 MISSING, 6 BLOCKED (162 open). All evidence remains `NOT_RUN`.
+
+
+## Continuation 51 — updater store reopen
+
+Accepted `AUX-002.restart`: the installer record and artifact bytes survive reopening the same file-backed store with a new service instance, without another GET. The witness is limited to store/service reopen, not OS restart or installer launch. Global ledger: 2,342 accepted, 738 PARTIAL, 305 MISSING, and 43 BLOCKED (1,086 open); M03: 602 accepted, 97 PARTIAL, 58 MISSING, and 6 BLOCKED (161 open). Execution remains `NOT_RUN`.
+
+
+W1 additionally owns `AUX-078.sync`, reassigned from W3 for the Settings sync-card account refresh and resulting Direct UI state. It remains MISSING pending a scoped witness.

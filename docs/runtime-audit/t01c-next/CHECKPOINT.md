@@ -403,3 +403,10 @@ Accepted `AUX-075.sync`: the actual Settings SyncMonitoringSection issues one tr
 ## Active checkpoint 59 — M03 updater cancellation scope
 
 `AUX-033.invalid_boundary` moved to PARTIAL: the Windows-gated service test cancels after partial bytes and confirms no installer path is registered, but the partial artifact remains and the Settings cancel button cleanup is not exercised. Global balance remains 2,341 accepted, 738 PARTIAL, 306 MISSING, and 43 BLOCKED (1,087 open). M03: 601 accepted, 97 PARTIAL, 59 MISSING, 6 BLOCKED (162 open). All execution remains `NOT_RUN`.
+
+
+## Active checkpoint 60 — M03 updater state after store reopen
+
+Accepted `AUX-002.restart`: a Windows-gated download record and its artifact bytes survive closing the file-backed fixture and reopening the same SQLite store with a new service instance, with no second GET. This is a store/service reopen witness, not an OS restart or installer launch. Global balance: 2,342 accepted, 738 PARTIAL, 305 MISSING, 43 BLOCKED (1,086 open). M03: 602 accepted, 97 PARTIAL, 58 MISSING, 6 BLOCKED (161 open). Execution remains `NOT_RUN`.
+
+W1 also owns `AUX-078.sync`, reassigned from W3 for the Settings sync-card account refresh and resulting Direct UI state boundary. Status remains MISSING.

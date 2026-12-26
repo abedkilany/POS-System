@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "AUX-002.restart",
+      "manager": "M03",
+      "lane": "M03-W2",
+      "worker_head": "9c78e09c1570dbb07e03675c1ef2a261a6a044ba",
+      "witness_revision": "9c78e09c1570dbb07e03675c1ef2a261a6a044ba",
+      "test_path": "test/runtime_audit_t01c_m03_w2_update_download_store_restart_test.dart",
+      "line": 11,
+      "selector": "M03 downloaded installer record survives local-store reopen",
+      "status": "ACCEPTED_NOT_RUN",
+      "reason_code": "DOWNLOADED_INSTALLER_RECORD_AND_BYTES_SURVIVE_STORE_REOPEN",
+      "reason": "The unrun Windows-gated witness downloads one controlled installer, closes the file-backed fixture, opens a fresh fixture over the same SQLite file, and uses a new AppUpdateService to resolve the same registered path and intact artifact bytes without another GET. This covers durable installer state across local-store/service reopen; it does not claim OS restart or installer launch behavior. Execution remains NOT_RUN.",
+      "source_sha256": "d25ec9a2559fe4b4fc8abc8b55562344d75b78b25166f436a7c4c83295e8b261"
+    }
+  ]
+}

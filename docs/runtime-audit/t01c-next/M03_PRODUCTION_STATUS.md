@@ -476,3 +476,11 @@ Accepted `AUX-075.sync` after static review of the Settings SyncMonitoringSectio
 ## Continuation 50 update
 
 `AUX-033.invalid_boundary` moved to PARTIAL. The service cancel callback rejects the download and does not register the partial artifact, but the temporary bytes remain and the exact Settings cancel button/cleanup route is uncovered. M03 now has 601 accepted, 97 PARTIAL, 59 MISSING, and 6 BLOCKED (162 open). W2 head: `5859ab0d14b0b683437f2b0e7caf1ede7785f099`. Execution remains `NOT_RUN`.
+
+
+## Continuation 51 update
+
+Accepted `AUX-002.restart` for durable installer record/path and artifact bytes across a file-backed local-store reopen with a new service instance. It does not cover an OS restart or installer launch. M03 now has 602 accepted, 97 PARTIAL, 58 MISSING, and 6 BLOCKED (161 open). W2 head: `9c78e09c1570dbb07e03675c1ef2a261a6a044ba`. Execution remains `NOT_RUN`.
+
+
+`AUX-078.sync` was reassigned from W3 to W1 for the Settings sync-card account refresh and Direct UI state route. It remains MISSING pending witness review.
