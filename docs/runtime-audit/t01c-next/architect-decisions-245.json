@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "INV-025.physical_reads_writes",
+      "manager": "M02",
+      "manager_head": "f01716411e1aea4352c61ed8570b00e509c3b79b",
+      "witness_revision": "f01716411e1aea4352c61ed8570b00e509c3b79b",
+      "test_path": "test/runtime_audit_w12_printing_test.dart",
+      "line": 30,
+      "end_line": 192,
+      "selector": "AUD-T01C-M02-W2-INV-025-PH-01 warehouse report reads durable stock into PDF",
+      "reason": "The test directly reads durable warehouse_inventory rows and feeds the observed quantity into PDF generation. The populated artifact differs from the valid empty report; repeated artifacts have valid PDF signatures, and independent reads confirm the physical quantity and movement state remain unchanged. Accepts this warehouse report physical-read/output path only. Execution remains NOT_RUN."
+    }
+  ]
+}

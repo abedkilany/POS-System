@@ -854,3 +854,10 @@ W1's latest verified head is `cf913f9538dd12c8ba119734b65320c9a5df8198`; W2/W3 c
 Decision 244 accepted `INV-025.normal` for successful PDF artifact generation from independently verified warehouse stock, and `PRD-021.cross_module` for the ProductsPage supplier-price removal handoff to durable supplier pricing and sync event state. Current M02 count is 491 accepted and 153 open; evidence remains `NOT_RUN`.
 
 W1/W2 latest reviewed refs are `d08abee0c6d3c4878e173cc74483b5c11dc1a0e3` and `0d4de7aaa61e9933775fb6142f75329a3e793c7b`. W3 continues production on its existing ref. Requested worker overrides remain `gpt-6-luna` / `high` without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
+
+
+## M02 continuation — 2026-12-26 01:37 UTC
+
+Decision 245 accepted `INV-025.physical_reads_writes`: an independently read durable warehouse quantity drives a distinct PDF artifact, with repeated output and unchanged physical inventory verified. Current M02 count is 492 accepted and 152 open; execution remains `NOT_RUN`.
+
+W2's latest verified branch head is `f01716411e1aea4352c61ed8570b00e509c3b79b`; W1/W3 continue production. Requested worker config is `gpt-6-luna` / `high` without independent runtime receipts; architect config remains unverified. No app code changed and no Tests, Analyzer, Build, app, or Actions were run.
