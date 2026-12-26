@@ -1,0 +1,9 @@
+# M03-W3 proposed triage — `SYS-014.normal`
+
+- **Central source:** pinned `requirements.csv` / `gap-triage.csv` at `78c54d9de4556c1e0d3ec93216329c5f79d5f00e`, lane M03-W3.
+- **Prior/current:** `PARTIAL / UNRESOLVED` (`HISTORICAL_PAIR_WITHOUT_INDEPENDENT_SIGNOFF`); execution `NOT_RUN`.
+- **Proposed:** `PARTIAL / TEST_ONLY`; no acceptance claim.
+- **Owner route/source:** source revision `02b8cef554d2caf26b485b6813e366963d97ee49`, `lib/features/settings/settings_page_sync_connect_dialog.dart:186-215` calls the Direct engine claim action and sets the active transport after success. `lib/core/services/direct_peer_pairing_service.dart:141-240` POSTs the pairing claim and updates the client identity from its response.
+- **Bounded witness plan:** mount the settings connect dialog for a Client fixture, point its Direct API base at a loopback `HttpServer`, return deterministic claim data, and independently read the resulting identity/active transport from SQLite-backed state. This covers the local owner route without a live VPS. A complete subsequent peer snapshot is separate `sync` evidence.
+- **Related existing candidate, not credited here:** W1 commit `74d7cc02724d523b0c75395dc37005507ca40e6e`, `test/runtime_audit_t01c_m03_w1_direct_pairing_persistence_test.dart:19-120`, selector `Direct pairing code action persists the server-issued code and expiry`, SHA-256 `1a8892f92689c097f6127470c9419f0c599a76985a82cf32cc9d660274a9b666`. It mounts `SettingsPage`, uses `http.runWithClient(MockClient)`, and verifies Host code creation/persistence. It is W1-owned and does not exercise Client claim or subsequent data transfer, so it is not a duplicate candidate for this W3 client-connect obligation without manager cross-lane review.
+- **Evidence status:** no exact worker witness for the W3 client-claim path is linked in the central row. The candidate witness has not been authored or run in this batch.
