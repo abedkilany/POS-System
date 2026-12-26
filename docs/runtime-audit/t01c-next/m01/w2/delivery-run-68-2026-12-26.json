@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "506c80b51b77ab287c4a844cb0037231b41fe4c0",
+  "scope": "Cash manager without expense permission cannot use expense disbursement action",
+  "bundle_summary": {"keys": 1, "review_candidates": 1, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-008.permissions",
+      "axis": "permissions",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_settlement_permission_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP008-PERMISSION cash manager without expense access cannot disburse expense",
+        "line": 17
+      },
+      "source_reference": "lib/features/cash/cash_page_methods_04.dart:358-363; lib/features/cash/cash_page_methods_02.dart:292-303",
+      "verification_logic": "A restricted actor has cashBoxManage but lacks expensesManage. With an open drawer and session mounted in CashPage, the Expenses disbursement control has no callback and SQLite shows no cash operation for the drawer.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; permission denial remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
