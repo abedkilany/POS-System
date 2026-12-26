@@ -41,7 +41,7 @@ This resume pass reconciled W1's assigned IDs against the pinned central triage 
 | `AUX-063.normal` | PARTIAL / UNRESOLVED | retain | [normal, physical, and cross-module delivery](AUX-063-normal-physical-cross-delivery.json) |
 | `AUX-063.physical_reads_writes` | PARTIAL / UNRESOLVED | retain | [normal, physical, and cross-module delivery](AUX-063-normal-physical-cross-delivery.json) |
 | `AUX-063.cross_module` | PARTIAL / UNRESOLVED | retain | [normal, physical, and cross-module delivery](AUX-063-normal-physical-cross-delivery.json) |
-| `AUX-063.failure_atomicity` | PARTIAL / UNRESOLVED | retain | [closure delivery](AUX-063-delivery.json) |
+| `AUX-063.failure_atomicity` | PARTIAL / UNRESOLVED | retain | [scoped failure-atomicity witness review](AUX-063-failure-atomicity-scoped-witness-review.md) |
 | `AUX-063.reversal` | MISSING / FUNCTIONAL_DECISION | retain | [post-commit reversal blocker](AUX-063-reversal-independent-blocker.json) |
 | `AUX-063.sync` | PARTIAL / UNRESOLVED | retain | [sync review](AUX-063-sync-review.json) |
 | `AUX-072.reversal` | BLOCKED / FUNCTIONAL_DECISION | retain | [startup witness review](AUX-072-startup-witness-review.json) |
@@ -54,5 +54,5 @@ This resume pass reconciled W1's assigned IDs against the pinned central triage 
 - The seven FUNCTIONAL_DECISION rows are grouped into four owner questions in [W1-owner-decision-questions-resume.md](W1-owner-decision-questions-resume.md).
 - The four IMPLEMENTATION_DEFECT rows have source-backed invariant, proposed-fix direction, and focused future-test notes in [W1-implementation-defect-review-resume.md](W1-implementation-defect-review-resume.md).
 - The ENVIRONMENT row has a concrete service seam, isolated future approach, and missing prerequisites in [W1-SEC-013-environment-seam-resume.md](W1-SEC-013-environment-seam-resume.md).
-- No independent test seam was identified that would resolve the remaining status without running tests, changing production code, or inventing owner policy. Existing candidates remain `NOT_RUN`; implementation-defect records remain hypotheses, not runtime failures.
+- The direct service rollback candidate for `AUX-063.failure_atomicity` was further strengthened and its startup-caller limitation is recorded in [AUX-063-failure-atomicity-scoped-witness-review.md](AUX-063-failure-atomicity-scoped-witness-review.md); it does not resolve the full indexed startup axis. Other residual routes either already have the strongest available isolated candidate or require the named decisions/seams/production changes in [W1-priorityA-residual-blockers-batch-004.md](W1-priorityA-residual-blockers-batch-004.md). Existing candidates remain `NOT_RUN`; implementation-defect records remain hypotheses, not runtime failures.
 - Preserve this lane's scope. Any category/status changes require new evidence and manager/architect review; these worker proposals are not central acceptance.
