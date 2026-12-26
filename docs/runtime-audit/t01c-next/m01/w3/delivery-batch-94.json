@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W3",
+  "base_commit": "d979a1a65b0f88deedc58152906c590c9844cdad",
+  "scope": "SAL-015 barcode-selected sale unit and configured line price",
+  "bundle_summary": {
+    "keys": 1,
+    "review_candidates": 1,
+    "open_no_exact_witness": 0,
+    "acceptance_claimed": false
+  },
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "SAL-015.calculation",
+      "axis": "calculation",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w3_sale_unit_calculation_test.dart",
+        "selector": "AUD-T01C-M01-W3-SAL015-CALCULATION",
+        "line": 13
+      },
+      "source_reference": "test/runtime_audit_t01c_m01_w3_sale_unit_calculation_test.dart#L13",
+      "verification_logic": "Configure a six-base-unit Box sale unit at 50.00 with its own barcode, enter that barcode on SalesPage, and assert the cart line uses the Box unit name, quantity one, and the effective 50.00 sale-unit price. This exercises barcode resolution and configured sale-unit pricing through the owner route; execution remains NOT_RUN.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Static source and witness review only; execution remains NOT_RUN.",
+      "execution": "NOT_RUN"
+    }
+  ],
+  "open_requirements": []
+}
