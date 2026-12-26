@@ -22,13 +22,16 @@ void main() {
       final store = await support.readyPhase5SqliteStore();
       const productId = 'm01-w2-sale-cart-visible-quantity';
       const productName = 'M01 W2 sale cart visible quantity item';
+      const fixtureUnitPrice = 11.0;
+      const expectedQuantity = 3;
+      const expectedLineTotal = fixtureUnitPrice * expectedQuantity;
       await store.catalog.addOrUpdateProduct(
         support.phase5Product(
           id: productId,
           code: 'M01-W2-SALE-CART-VISIBLE-QUANTITY',
           name: productName,
           stock: 8,
-          price: 11,
+          price: fixtureUnitPrice,
           cost: 4,
         ),
       );
@@ -75,8 +78,14 @@ void main() {
             key.endsWith('_3');
       });
       expect(quantityField, findsOneWidget);
-      expect(tester.widget<TextFormField>(quantityField).initialValue, '3');
-      expect(find.text(r'$33.00'), findsNWidgets(2));
+      expect(
+        tester.widget<TextFormField>(quantityField).initialValue,
+        expectedQuantity.toString(),
+      );
+      expect(
+        find.text('\$${expectedLineTotal.toStringAsFixed(2)}'),
+        findsNWidgets(2),
+      );
       expect(store.commerce.sales, isEmpty);
       final movementCount = await SqliteMigrationManager.database!.customSelect(
         'SELECT COUNT(*) AS count FROM stock_movements WHERE product_id = ?',
