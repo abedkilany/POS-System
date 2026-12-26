@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-001.cross_module",
+      "manager": "M01",
+      "manager_head": "5f5f9a8e4016e88a6307a9739de7393a2286c19b",
+      "witness_revision": "5f5f9a8e4016e88a6307a9739de7393a2286c19b",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_draft_post_cross_module_test.dart",
+      "line": 45,
+      "end_line": 152,
+      "selector": "AUD-T01C-M01-W3-EXP001-CROSS_MODULE",
+      "reason": "A persisted expense draft is posted through AppStore under the same expense ID. Independent SQLite reads verify the posted expense, linked posted journal and balanced lines, matching cash operation and cash-ledger row, store/branch scope, and drawer balance reduction by 42.50. This witnesses the expense-to-Accounting/Cash consumer boundary named by the requirement; execution remains NOT_RUN."
+    }
+  ]
+}
