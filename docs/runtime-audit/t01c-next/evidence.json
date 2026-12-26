@@ -49553,6 +49553,51 @@
       "line": 1138,
       "end_line": 1253,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "2953ba514cf2baa8c3651b868d36adbd057e80f8",
+      "requirement_id": "AUX-063.invalid_boundary",
+      "witness_ref": "2953ba514cf2baa8c3651b868d36adbd057e80f8",
+      "test_path": "test/runtime_audit_t01c_m02_w1_phase4_late_invalid_pair_rollback_test.dart",
+      "selector": "AUD-T01C-M02-W1-AUX-063-I-02 late negative warehouse pair rolls back earlier cutover",
+      "reason": "The service-level phase-four closure receives a valid first warehouse/product pair and a later negative pair while negative stock is disabled. It rejects the invalid boundary and direct SQLite reads confirm both source balances remain unchanged, with no cutover rows, batches, or closure marker. Accepts this late-negative service boundary only; the native startup caller and other migration paths are not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 50,
+      "end_line": 124,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "b3bc40e0fe665f971d2852bf68ecb10f835bdca3",
+      "requirement_id": "INV-025.calculation",
+      "witness_ref": "b3bc40e0fe665f971d2852bf68ecb10f835bdca3",
+      "test_path": "test/runtime_audit_w12_printing_test.dart",
+      "selector": "AUD-T01C-M02-W2-INV-025-CAL-01 indexed print preserves fixture fractional quantity",
+      "reason": "The actual warehouse print route uses a fixture quantity of 2.375, verifies it in the page and in an independent SQLite query, and captures the indexed print callback. The produced PDF exactly matches the expected report built from the observed durable quantity and has a valid PDF signature. Accepts this fractional warehouse quantity rendering path only; other document values and OS delivery are not claimed. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 177,
+      "end_line": 264,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M02",
+      "head": "b3bc40e0fe665f971d2852bf68ecb10f835bdca3",
+      "requirement_id": "SET-012.physical_reads_writes",
+      "witness_ref": "b3bc40e0fe665f971d2852bf68ecb10f835bdca3",
+      "test_path": "test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart",
+      "selector": "AUD-T01C-M02-W2-SET-012-PH-02 Settings printer save persists exact invoice defaults",
+      "reason": "The SettingsPage printer editor is opened and saved through its UI. Direct SQLite reads then compare the authoritative settings row and local-key-value mirror and verify the sales-invoice format, printer identifier, direct-print flag, and copy count match the persisted profile values. Accepts this saved printer-settings persistence path only. Execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 19,
+      "end_line": 95,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -86030,6 +86075,63 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 1138,
         "end_line": 1253,
+        "execution": "NOT_RUN"
+      }
+    },
+    "AUX-063.invalid_boundary": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The service-level phase-four closure receives a valid first warehouse/product pair and a later negative pair while negative stock is disabled. It rejects the invalid boundary and direct SQLite reads confirm both source balances remain unchanged, with no cutover rows, batches, or closure marker. Accepts this late-negative service boundary only; the native startup caller and other migration paths are not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "2953ba514cf2baa8c3651b868d36adbd057e80f8",
+        "requirement_id": "AUX-063.invalid_boundary",
+        "witness_ref": "2953ba514cf2baa8c3651b868d36adbd057e80f8",
+        "test_path": "test/runtime_audit_t01c_m02_w1_phase4_late_invalid_pair_rollback_test.dart",
+        "selector": "AUD-T01C-M02-W1-AUX-063-I-02 late negative warehouse pair rolls back earlier cutover",
+        "reason": "The service-level phase-four closure receives a valid first warehouse/product pair and a later negative pair while negative stock is disabled. It rejects the invalid boundary and direct SQLite reads confirm both source balances remain unchanged, with no cutover rows, batches, or closure marker. Accepts this late-negative service boundary only; the native startup caller and other migration paths are not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 50,
+        "end_line": 124,
+        "execution": "NOT_RUN"
+      }
+    },
+    "INV-025.calculation": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The actual warehouse print route uses a fixture quantity of 2.375, verifies it in the page and in an independent SQLite query, and captures the indexed print callback. The produced PDF exactly matches the expected report built from the observed durable quantity and has a valid PDF signature. Accepts this fractional warehouse quantity rendering path only; other document values and OS delivery are not claimed. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "b3bc40e0fe665f971d2852bf68ecb10f835bdca3",
+        "requirement_id": "INV-025.calculation",
+        "witness_ref": "b3bc40e0fe665f971d2852bf68ecb10f835bdca3",
+        "test_path": "test/runtime_audit_w12_printing_test.dart",
+        "selector": "AUD-T01C-M02-W2-INV-025-CAL-01 indexed print preserves fixture fractional quantity",
+        "reason": "The actual warehouse print route uses a fixture quantity of 2.375, verifies it in the page and in an independent SQLite query, and captures the indexed print callback. The produced PDF exactly matches the expected report built from the observed durable quantity and has a valid PDF signature. Accepts this fractional warehouse quantity rendering path only; other document values and OS delivery are not claimed. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 177,
+        "end_line": 264,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SET-012.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "The SettingsPage printer editor is opened and saved through its UI. Direct SQLite reads then compare the authoritative settings row and local-key-value mirror and verify the sales-invoice format, printer identifier, direct-print flag, and copy count match the persisted profile values. Accepts this saved printer-settings persistence path only. Execution remains NOT_RUN.",
+      "case": {
+        "manager": "M02",
+        "head": "b3bc40e0fe665f971d2852bf68ecb10f835bdca3",
+        "requirement_id": "SET-012.physical_reads_writes",
+        "witness_ref": "b3bc40e0fe665f971d2852bf68ecb10f835bdca3",
+        "test_path": "test/runtime_audit_t01c_m02_w2_settings_printer_physical_test.dart",
+        "selector": "AUD-T01C-M02-W2-SET-012-PH-02 Settings printer save persists exact invoice defaults",
+        "reason": "The SettingsPage printer editor is opened and saved through its UI. Direct SQLite reads then compare the authoritative settings row and local-key-value mirror and verify the sales-invoice format, printer identifier, direct-print flag, and copy count match the persisted profile values. Accepts this saved printer-settings persistence path only. Execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 19,
+        "end_line": 95,
         "execution": "NOT_RUN"
       }
     }
