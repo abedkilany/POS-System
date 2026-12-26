@@ -520,3 +520,6 @@ Accepted `AUX-043.invalid_boundary` for failed StartupTimingService measurement 
 ## Continuation 57 update
 
 Accepted `AUX-043.invalid_boundary` for the actual DiagnosticsPage failed-measurement copy route. `AUX-067.sync` remains MISSING because listener-only restart emits no business event/ACK without an authenticated peer and the reconnect witness already covers the observed no-replay behavior. `AUX-075.cross_module` moved to W2 for remote receiver-state review. M03 now has 607 accepted, 98 PARTIAL, 52 MISSING, and 6 BLOCKED (156 open).
+
+
+`AUX-070.failure_atomicity` was reassigned from W2 to W1 for the imported local product state after Direct ticket publication failure. It remains MISSING pending witness review.

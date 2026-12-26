@@ -444,3 +444,5 @@ Accepted `AUX-043.invalid_boundary`: the actual DiagnosticsPage Copy action pres
 ## Active checkpoint 66 — M03 diagnostics failure copy and protocol blocker
 
 Accepted `AUX-043.invalid_boundary`: the DiagnosticsPage copy action preserves a failed startup measurement label, failure status, and error detail. W2 documented that `AUX-067.sync` has no serialized business event or ACK on listener-only restart without an authenticated peer; the existing reconnect witness already covers that route, so no duplicate declaration was added and the key remains MISSING. `AUX-075.cross_module` moved from W3 to W2 for a distinct remote receiver-state review. Global balance: 2,347 accepted, 739 PARTIAL, 299 MISSING, 43 BLOCKED (1,081 open). M03: 607 accepted, 98 PARTIAL, 52 MISSING, 6 BLOCKED (156 open).
+
+W1 also owns `AUX-070.failure_atomicity`, transferred from W2 for the local product postimage after Direct best-effort publication fails during Settings backup import. It remains MISSING pending review.
