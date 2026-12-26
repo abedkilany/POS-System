@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "ACC-007.retry_idempotency",
+      "manager": "M01",
+      "manager_head": "2f95e6d00d21f8688eab38351faccd24fa579942",
+      "witness_revision": "2f95e6d00d21f8688eab38351faccd24fa579942",
+      "test_path": "test/runtime_audit_t01c_m01_w2_manual_journal_retry_test.dart",
+      "line": 15,
+      "end_line": 145,
+      "selector": "AUD-T01C-M01-W2-ACC007-RETRY same edit token replay rejects without writes",
+      "reason": "The test creates and posts a manual journal, edits it using the original active entry ID, then replays the identical edit intent and token. The owner service rejects the stale token with its defined StateError. Independent SQLite snapshots prove journal entries, lines, and audit rows are unchanged by replay; the journal family remains exactly one original plus one posted replacement with one reversal link. This proves the retry boundary without duplicate durable effects; execution remains NOT_RUN."
+    }
+  ]
+}
