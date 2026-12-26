@@ -386,7 +386,7 @@ void main() {
 // Assigned case IDs: AUD-T01C-W11-INV-008-RESTART
 // Assigned case IDs: AUD-T01C-W11-INV-010-RESTART
   // AUD-T01C-M02-W3-INV008-REVERSAL
-  test('AUD-T01C-W11-INV008-010-BATCH: batch status and adjustment reversal',
+  test('AUD-T01C-W11-INV008-010-BATCH AUD-T01C-M02-W3-INV-010-FA-01: batch status and adjustment reversal',
       () async {
     final store = await support.readyPhase5SqliteStore();
     await store.catalog.addOrUpdateProduct(
@@ -589,6 +589,71 @@ void main() {
       permissions: const <String>{AppPermission.inventoryCorrectionsManage},
       rememberLogin: false,
     );
+    // Fail inside the reversal transaction after batch restoration starts but
+    // before the accounting reversal is inserted. The failed commit must leave
+    // the stock, original journal, movement history, cache, and sync queue at
+    // their exact pre-attempt postimages.
+    await db.customStatement('''
+      CREATE TRIGGER w3_abort_expiry_reversal_journal
+      BEFORE INSERT ON journal_entries
+      WHEN NEW.reference_type = 'inventory_waste_reversal'
+      BEGIN
+        SELECT RAISE(ABORT, 'injected expiry reversal journal failure');
+      END;
+    ''');
+    try {
+      await expectLater(
+        store.inventory.reverseExpiryBatchAdjustment(original.id),
+        throwsA(anything),
+      );
+      expect(await store.inventory.totalStockFromSqlite('w11-batch-product'), 3);
+      final afterFailedReversal = await db.customSelect(
+        'SELECT quantity FROM inventory_batch_balances '
+        'WHERE batch_id = ? AND warehouse_id = ?',
+        variables: <Variable<Object>>[
+          Variable<String>(batchId),
+          Variable<String>(warehouse.id),
+        ],
+      ).getSingle();
+      expect(afterFailedReversal.read<double>('quantity'), 3);
+      expect(
+        store.inventory.stockMovements.any(
+          (movement) => movement.id == 'reversal_${original.id}',
+        ),
+        isFalse,
+      );
+      expect(
+        await _count(
+          'stock_movements',
+          'reversal_of_movement_id = ? AND deleted_at = ?',
+          <Variable<Object>>[
+            Variable<String>(original.id),
+            const Variable<String>(''),
+          ],
+        ),
+        0,
+      );
+      expect(
+        await _count(
+          'journal_entries',
+          "reference_type = 'inventory_waste_reversal' AND reference_id = ? AND deleted_at = ''",
+          <Variable<Object>>[Variable<String>(original.movementGroupId)],
+        ),
+        0,
+      );
+      expect(
+        await _count(
+          'sync_events',
+          "entity_type = 'stock_movement' AND operation = 'reverse_expiry_batch'",
+          const <Variable<Object>>[],
+        ),
+        0,
+      );
+    } finally {
+      await db.customStatement(
+        'DROP TRIGGER IF EXISTS w3_abort_expiry_reversal_journal',
+      );
+    }
     Future<bool> reverseExpiry() async {
       try {
         await store.inventory.reverseExpiryBatchAdjustment(original.id);
