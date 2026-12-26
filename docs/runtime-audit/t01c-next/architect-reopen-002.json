@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "review_type": "witness_source_correction",
+  "execution": "NOT_RUN",
+  "reopened": [
+    {
+      "requirement_id": "SAL-003.normal",
+      "prior_decision": 264,
+      "status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The prior witness asserted that the held-cart settings still contained the held cart after restoration. The inspected restore path removes the restored cart from the held collection and saves that change, so the assertion is inconsistent with the source contract. Do not retain the prior acceptance; review the corrected witness that checks the serialized snapshot before restore and the empty collection afterward.",
+      "corrected_candidate_revision": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "SAL-003.calculation",
+      "prior_decision": 264,
+      "status": "PARTIAL",
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The prior witness used the same contradictory post-restore held-cart assertion as the normal-axis case. Reopen it because the test would not establish a successful restoration as written. A corrected witness now checks the saved row before restore and the emptied persisted held-cart collection after restore, in addition to the fixture-derived visible line and total.",
+      "corrected_candidate_revision": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

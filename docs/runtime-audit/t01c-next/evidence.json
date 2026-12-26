@@ -50393,6 +50393,51 @@
       "line": 146,
       "end_line": 237,
       "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+      "requirement_id": "SAL-003.normal",
+      "witness_ref": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+      "reason": "The corrected witness confirms the held cart is serialized before restore, restores the named cart through SalesPage, and then confirms the durable held-cart collection is empty after the cart has been restored into the active cart. The restored product and quantity are visible in the UI. This directly verifies successful restoration and its persisted lifecycle; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 124,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+      "requirement_id": "SAL-003.calculation",
+      "witness_ref": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+      "reason": "The corrected test restores a held product with fixture unit price 12.00 and quantity 1, then checks the visible quantity and 12.00 line/cart totals. It also verifies the held-cart JSON existed before restoration and was cleared afterward. This directly covers the restored-line calculation; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 124,
+      "execution": "NOT_RUN"
+    },
+    {
+      "manager": "M01",
+      "head": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+      "requirement_id": "SAL-003.physical_reads_writes",
+      "witness_ref": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+      "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+      "reason": "Independent SQLite reads verify the held-cart product ID and name in the serialized settings before restoration, then verify the persisted held-cart collection is empty after the UI restores the cart. The active cart line remains visible with the same product and quantity. This directly witnesses the relevant durable writes and reads; static review only and execution remains NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 17,
+      "end_line": 124,
+      "execution": "NOT_RUN"
     }
   ],
   "architect_decisions": {
@@ -87737,39 +87782,39 @@
     },
     "SAL-003.normal": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "The SalesPage flow adds a catalog item, saves a named held cart, restores it through the held-cart UI and opens that same cart. The restored quantity is visible, and the persisted held-cart settings contain the product ID and held-cart name. This directly witnesses successful held-cart restoration; static review only and execution remains NOT_RUN.",
+      "reason": "The corrected witness confirms the held cart is serialized before restore, restores the named cart through SalesPage, and then confirms the durable held-cart collection is empty after the cart has been restored into the active cart. The restored product and quantity are visible in the UI. This directly verifies successful restoration and its persisted lifecycle; static review only and execution remains NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+        "head": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
         "requirement_id": "SAL-003.normal",
-        "witness_ref": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+        "witness_ref": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
         "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
         "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
-        "reason": "The SalesPage flow adds a catalog item, saves a named held cart, restores it through the held-cart UI and opens that same cart. The restored quantity is visible, and the persisted held-cart settings contain the product ID and held-cart name. This directly witnesses successful held-cart restoration; static review only and execution remains NOT_RUN.",
+        "reason": "The corrected witness confirms the held cart is serialized before restore, restores the named cart through SalesPage, and then confirms the durable held-cart collection is empty after the cart has been restored into the active cart. The restored product and quantity are visible in the UI. This directly verifies successful restoration and its persisted lifecycle; static review only and execution remains NOT_RUN.",
         "structural_issues": [],
         "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 17,
-        "end_line": 117,
+        "end_line": 124,
         "execution": "NOT_RUN"
       }
     },
     "SAL-003.calculation": {
       "status": "ACCEPTED_NOT_RUN",
-      "reason": "The restored held line uses a fixture catalog unit price of 12.00 and quantity 1; the UI exposes the expected 12.00 line and cart totals after restoration. The persisted held-cart JSON is also tied to the same product ID. This directly covers the restoration calculation for the fixture; static review only and execution remains NOT_RUN.",
+      "reason": "The corrected test restores a held product with fixture unit price 12.00 and quantity 1, then checks the visible quantity and 12.00 line/cart totals. It also verifies the held-cart JSON existed before restoration and was cleared afterward. This directly covers the restored-line calculation; static review only and execution remains NOT_RUN.",
       "case": {
         "manager": "M01",
-        "head": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+        "head": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
         "requirement_id": "SAL-003.calculation",
-        "witness_ref": "22a049efe9b3eaf36e20700ac1eef3bc16a7ca98",
+        "witness_ref": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
         "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
         "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
-        "reason": "The restored held line uses a fixture catalog unit price of 12.00 and quantity 1; the UI exposes the expected 12.00 line and cart totals after restoration. The persisted held-cart JSON is also tied to the same product ID. This directly covers the restoration calculation for the fixture; static review only and execution remains NOT_RUN.",
+        "reason": "The corrected test restores a held product with fixture unit price 12.00 and quantity 1, then checks the visible quantity and 12.00 line/cart totals. It also verifies the held-cart JSON existed before restoration and was cleared afterward. This directly covers the restored-line calculation; static review only and execution remains NOT_RUN.",
         "structural_issues": [],
         "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 17,
-        "end_line": 117,
+        "end_line": 124,
         "execution": "NOT_RUN"
       }
     },
@@ -87846,6 +87891,25 @@
         "disposition": "ACCEPTED_NOT_RUN",
         "line": 146,
         "end_line": 237,
+        "execution": "NOT_RUN"
+      }
+    },
+    "SAL-003.physical_reads_writes": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Independent SQLite reads verify the held-cart product ID and name in the serialized settings before restoration, then verify the persisted held-cart collection is empty after the UI restores the cart. The active cart line remains visible with the same product and quantity. This directly witnesses the relevant durable writes and reads; static review only and execution remains NOT_RUN.",
+      "case": {
+        "manager": "M01",
+        "head": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+        "requirement_id": "SAL-003.physical_reads_writes",
+        "witness_ref": "fbfd718fe15be0996655c3364f9eec25c4cdfdd6",
+        "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+        "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+        "reason": "Independent SQLite reads verify the held-cart product ID and name in the serialized settings before restoration, then verify the persisted held-cart collection is empty after the UI restores the cart. The active cart line remains visible with the same product and quantity. This directly witnesses the relevant durable writes and reads; static review only and execution remains NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Applied an explicit architect decision; execution remains NOT_RUN.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 17,
+        "end_line": 124,
         "execution": "NOT_RUN"
       }
     }
@@ -88119,6 +88183,24 @@
         "test/runtime_audit_t01c_m01_w2_accounting_report_permission_test.dart"
       ],
       "status": "MISSING"
+    },
+    "SAL-003.normal": {
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The prior witness asserted that the held-cart settings still contained the held cart after restoration. The inspected restore path removes the restored cart from the held collection and saves that change, so the assertion is inconsistent with the source contract. Do not retain the prior acceptance; review the corrected witness that checks the serialized snapshot before restore and the empty collection afterward.",
+      "sources": [
+        "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+        "lib/features/sales/sales_page_held_carts_scanner.dart:154-190"
+      ],
+      "execution": "NOT_RUN"
+    },
+    "SAL-003.calculation": {
+      "reason_code": "AXIS_NOT_INDEPENDENTLY_CERTIFIED",
+      "reason": "The prior witness used the same contradictory post-restore held-cart assertion as the normal-axis case. Reopen it because the test would not establish a successful restoration as written. A corrected witness now checks the saved row before restore and the emptied persisted held-cart collection after restore, in addition to the fixture-derived visible line and total.",
+      "sources": [
+        "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+        "lib/features/sales/sales_page_held_carts_scanner.dart:154-190"
+      ],
+      "execution": "NOT_RUN"
     }
   },
   "authored_declarations": [
