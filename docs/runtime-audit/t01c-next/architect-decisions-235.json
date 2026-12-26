@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "EXP-012.invalid_boundary",
+      "manager": "M01",
+      "manager_head": "dcbb0b31a52285f797ff468987a67ade2cc08ca1",
+      "witness_revision": "dcbb0b31a52285f797ff468987a67ade2cc08ca1",
+      "test_path": "test/runtime_audit_t01c_m01_w3_expense_category_create_test.dart",
+      "line": 35,
+      "end_line": 49,
+      "selector": "AUD-T01C-M01-W3-EXP012-INVALID-BOUNDARY",
+      "reason": "The visible category editor is submitted with both required names empty. The witness asserts the required-field validation message and confirms the persisted category setting is unchanged before entering valid values and completing creation. This is a direct invalid-input boundary with a checked no-mutation invariant; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
