@@ -121,6 +121,67 @@ void main() {
     );
 
     test(
+      'AUD-T01C-M02-W2-PRD-007-RI-01 replaying the same brand identity preserves one row and records each effect',
+      () async {
+        final requestTime = DateTime.utc(2026, 3, 1, 10);
+        final request = CatalogItem(
+          id: 'w2-prd-007-replay-brand',
+          nameEn: 'Replay Stable Brand',
+          nameAr: 'علامة ثابتة',
+          code: 'W2-BRAND-REPLAY',
+          createdAt: requestTime,
+          updatedAt: requestTime,
+        );
+        await store.catalog.addOrUpdateBrand(request);
+        await store.catalog.addOrUpdateBrand(request);
+
+        final db = SqliteMigrationManager.database!;
+        final rows = await db.customSelect(
+          '''
+          SELECT id, name_en, name_ar, code, deleted_at
+          FROM catalog_brands
+          WHERE id = ?
+          ''',
+          variables: const <Variable<Object>>[
+            Variable<String>('w2-prd-007-replay-brand'),
+          ],
+        ).get();
+        expect(rows, hasLength(1));
+        expect(rows.single.read<String>('name_en'), 'Replay Stable Brand');
+        expect(rows.single.read<String>('name_ar'), 'علامة ثابتة');
+        expect(rows.single.read<String>('code'), 'W2-BRAND-REPLAY');
+        expect(rows.single.read<String>('deleted_at'), '');
+        expect(
+          store.catalog.brands
+              .where((brand) => brand.id == 'w2-prd-007-replay-brand'),
+          hasLength(1),
+        );
+
+        final events = await db.customSelect(
+          '''
+          SELECT operation, payload_json FROM sync_events
+          WHERE entity_type = 'brand' AND entity_id = ?
+          ORDER BY sequence
+          ''',
+          variables: const <Variable<Object>>[
+            Variable<String>('w2-prd-007-replay-brand'),
+          ],
+        ).get();
+        expect(events, hasLength(2));
+        expect(events[0].read<String>('operation'), 'create');
+        expect(events[1].read<String>('operation'), 'update');
+        for (final event in events) {
+          final payload =
+              jsonDecode(event.read<String>('payload_json')) as Map<String, dynamic>;
+          expect(payload['id'], 'w2-prd-007-replay-brand');
+          expect(payload['nameEn'], 'Replay Stable Brand');
+          expect(payload['nameAr'], 'علامة ثابتة');
+          expect(payload['code'], 'W2-BRAND-REPLAY');
+        }
+      },
+    );
+
+    test(
       'used categories and units require a valid replacement before deletion',
       () async {
         // AUD-T01C-M02-W2-PRD-009-INVALID: reject missing, self, and unknown
