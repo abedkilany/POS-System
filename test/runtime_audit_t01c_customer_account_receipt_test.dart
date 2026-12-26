@@ -23,15 +23,27 @@ Future<AppStore> _readyReceiptStore() async {
   return store;
 }
 
-Future<void> _receive(AppStore store) => store.accounting.settleAccountPayment(
+Future<void> _receiveIntent(
+  AppStore store, {
+  required String key,
+  required double amount,
+  double discount = 0,
+}) => store.accounting.settleAccountPayment(
       accountType: 'customer',
       accountId: _customerId,
       accountName: 'Customer account receipt fixture',
-      amount: 16.50,
-      discount: 3.50,
+      amount: amount,
+      discount: discount,
       paymentMethod: 'Bank transfer',
       date: DateTime.utc(2030, 4, 20),
-      idempotencyKey: _alphaReceipt,
+      idempotencyKey: key,
+    );
+
+Future<void> _receive(AppStore store) => _receiveIntent(
+      store,
+      key: _alphaReceipt,
+      amount: 16.50,
+      discount: 3.50,
     );
 
 Future<int> _receiptCount() async {
@@ -104,6 +116,79 @@ void main() {
       ('acc_customer_settlement_discount', 3.50, 0),
       ('acc_customers', 0, 20),
     ]);
+  });
+
+  test('CUS-004.concurrency distinct unallocated receipts persist both postings',
+      () async {
+    final store = await _readyReceiptStore();
+    final db = SqliteMigrationManager.database!;
+    const firstKey = 't01c-customer-account-receipt-concurrent-a';
+    const secondKey = 't01c-customer-account-receipt-concurrent-b';
+    await Future.wait([
+      _receiveIntent(store, key: firstKey, amount: 7.25),
+      _receiveIntent(store, key: secondKey, amount: 4.25),
+    ]);
+
+    final vouchers = await db.customSelect(
+      '''
+      SELECT id, idempotency_key, amount, unallocated_amount, status
+      FROM receipt_vouchers WHERE idempotency_key IN (?, ?) AND deleted_at = ''
+      ORDER BY idempotency_key
+      ''',
+      variables: const [
+        Variable<String>(firstKey),
+        Variable<String>(secondKey),
+      ],
+    ).get();
+    expect(vouchers.map((row) => (
+      row.read<String>('idempotency_key'),
+      row.read<double>('amount'),
+      row.read<double>('unallocated_amount'),
+      row.read<String>('status'),
+    )), [
+      (firstKey, 7.25, 7.25, 'posted'),
+      (secondKey, 4.25, 4.25, 'posted'),
+    ]);
+    final receiptIds = vouchers.map((row) => row.read<String>('id')).toList();
+    final effects = await db.customSelect(
+      '''
+      SELECT
+        (SELECT COUNT(*) FROM journal_entries
+         WHERE reference_type = 'receipt_voucher' AND reference_id IN (?, ?)
+           AND status = 'posted' AND deleted_at = '') AS journals,
+        (SELECT COUNT(*) FROM account_transactions
+         WHERE account_type = 'customer' AND account_id = ?
+           AND transaction_type = 'paymentReceived' AND reference_id IN (?, ?)
+           AND deleted_at = '') AS movements,
+        (SELECT COUNT(*) FROM payment_allocations
+         WHERE voucher_type = 'receipt' AND voucher_id IN (?, ?)
+           AND deleted_at = '') AS allocations
+      ''',
+      variables: [
+        Variable<String>(receiptIds[0]),
+        Variable<String>(receiptIds[1]),
+        Variable<String>(_customerId),
+        Variable<String>(receiptIds[0]),
+        Variable<String>(receiptIds[1]),
+        Variable<String>(receiptIds[0]),
+        Variable<String>(receiptIds[1]),
+      ],
+    ).getSingle();
+    expect(effects.data, {'journals': 2, 'movements': 2, 'allocations': 0});
+    final ledger = await db.customSelect(
+      '''
+      SELECT SUM(credit) AS credits FROM account_transactions
+      WHERE account_type = 'customer' AND account_id = ?
+        AND transaction_type = 'paymentReceived' AND reference_id IN (?, ?)
+        AND deleted_at = ''
+      ''',
+      variables: [
+        Variable<String>(_customerId),
+        Variable<String>(receiptIds[0]),
+        Variable<String>(receiptIds[1]),
+      ],
+    ).getSingle();
+    expect(ledger.read<double>('credits'), 11.50);
   });
 
   test('late customer ledger fault rolls back the unallocated receipt posting',

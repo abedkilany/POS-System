@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W1",
+  "scope": "Preserve overlapping unallocated receipt candidate after central acceptance",
+  "execution": "NOT_RUN",
+  "reconciliations": [
+    {
+      "requirement_id": "CUS-004.concurrency",
+      "source": "test/runtime_audit_t01c_customer_account_receipt_test.dart :: CUS-004.concurrency distinct unallocated receipts persist both postings",
+      "action": "DUPLICATE_SUPPORTING_EVIDENCE",
+      "reason": "The central ledger already marks CUS-004.concurrency ACCEPTED_NOT_RUN. This in-flight witness is preserved as supplemental coverage and does not create another acceptance."
+    }
+  ],
+  "remaining_candidate_keys": []
+}
