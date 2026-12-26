@@ -696,7 +696,7 @@
     },
     "actual_model_settings": "unverified; runtime metadata unavailable",
     "t01c_status": "OPEN; this batch does not close T01c",
-    "architect_head_after_batch_before_inventory_note": "4182f194845654c0ff3bf0032f875f09c45cfb74"
+    "architect_head_after_batch_before_inventory_note": "3cbb7db11ba0043e17ab48258bf613d3ba1d910a"
   },
   "continuation_14_newly_accepted": 3
 }

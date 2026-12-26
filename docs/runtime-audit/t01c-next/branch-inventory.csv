@@ -43,7 +43,7 @@ audit/t01c/next/m03/w2,c92f0cbbcce6ce01e18b5aaf8d174ec11309b004,current-next,wor
 audit/t01c/next/m03/w3,7f4858c9abb700facff3d6f7963683b3608800d1,current-next,worker lane,worker stopped; clean remote ref verified 2026-12-25 10:28 UTC
 audit/t01c/preparation,d0d097c474d1e33cbb9852edf1facc1bd6d52eb3,reference,preparation source,reference branch; not active
 audit/test-registry-v1,578b9281841d620c112d2af5b7b497e1e48a6f8c,reference,test registry baseline,reference branch; not active
-audit/t01c/next/m01/architect-resume,4182f194845654c0ff3bf0032f875f09c45cfb74,current-next,M01 architect,M01 architect batch 24 published; continuation remains active
+audit/t01c/next/m01/architect-resume,3cbb7db11ba0043e17ab48258bf613d3ba1d910a,current-next,M01 architect,M01 architect batch 25 published; continuation remains active
 audit/t01c/next/m01/w1-resume-2026-12-25,547159fddb0df2c9342da2414b0a41fa9d10ef7e,current-next,M01-W1 worker,active M01-W1 continuation; ownership crosswalk and concurrency witness published; gpt-6-luna high
 audit/t01c/next/m01/w2-resume-2026-12-25,0c8e6743caddf6b5230f0054f43e68cd31362093,current-next,M01-W2 worker,final ownership crosswalk published; no further candidate duplication; gpt-6-luna high
 audit/t01c/next/m01/w3-resume-2026-12-25,a1017d64d641e79805305cb3d76a121fc6255594,current-next,M01-W3 worker,final ownership crosswalk complete; no further eligible witness identified; gpt-6-luna high
