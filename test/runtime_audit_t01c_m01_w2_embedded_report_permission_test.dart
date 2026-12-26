@@ -15,6 +15,8 @@ import 'phase5_manufacturing_transfer_test.dart' as support;
 void main() {
   tearDown(support.shutdownPhase5SqliteStoreForTesting);
 
+  // AUD-T01C-M01-W2-AUX083-NORMAL
+  // AUD-T01C-M01-W2-AUX083-PHYSICAL-READS-WRITES
   testWidgets(
     'AUD-T01C-M01-W2-AUX083-PERM reports viewer rebuilds the persisted summary through the report route',
     (tester) async {
