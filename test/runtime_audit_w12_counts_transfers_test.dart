@@ -456,6 +456,70 @@ void main() {
     },
   );
 
+  test(
+    'AUD-T01C-M02-W2-INV-012-FA-01 failed count creation leaves a cache-only session',
+    () async {
+      final store = await support.readyPhase5SqliteStore();
+      final db = SqliteMigrationManager.database!;
+      await store.catalog.addOrUpdateProduct(
+        support.phase5Product(
+          id: 'w2-inv-012-create-failure-product',
+          code: 'W2-INV-012',
+          stock: 0,
+        ),
+      );
+      final countRowsBefore = await _countRows(
+        'inventory_counts',
+        '1 = 1',
+        <Variable<Object>>[],
+      );
+      final cachedCountBefore =
+          store.inventory.inventoryCountSessions.length;
+      final lineRowsBefore = await _countRows(
+        'inventory_count_lines',
+        '1 = 1',
+        <Variable<Object>>[],
+      );
+      await db.customStatement('''
+        CREATE TRIGGER w2_reject_inventory_count_insert
+        BEFORE INSERT ON inventory_counts
+        BEGIN
+          SELECT RAISE(ABORT, 'injected inventory count creation failure');
+        END
+      ''');
+
+      try {
+        await expectLater(
+          store.inventory.createInventoryCountSession(
+            notes: 'W2 injected persistence failure',
+          ),
+          throwsA(anything),
+        );
+
+        expect(
+          store.inventory.inventoryCountSessions,
+          hasLength(cachedCountBefore + 1),
+        );
+        expect(
+          (await db.customSelect('SELECT COUNT(*) AS n FROM inventory_counts')
+                  .getSingle())
+              .read<int>('n'),
+          countRowsBefore,
+        );
+        expect(
+          (await db.customSelect(
+            'SELECT COUNT(*) AS n FROM inventory_count_lines',
+          ).getSingle()).read<int>('n'),
+          lineRowsBefore,
+        );
+      } finally {
+        await db.customStatement(
+          'DROP TRIGGER IF EXISTS w2_reject_inventory_count_insert',
+        );
+      }
+    },
+  );
+
   test('AUD-T01C-W12-004 approval posts counted stock and accounting once',
       () async {
     // AUD-T01C-W12-INV015-RESTART
