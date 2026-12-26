@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "base_commit": "2bb21b10450c9251b55ac259a26020860c276fc5",
+  "scope": "Expense cancellation durably records status and linked compensating journal",
+  "bundle_summary": {"keys": 2, "review_candidates": 2, "open_no_exact_witness": 0, "acceptance_claimed": false},
+  "execution": "NOT_RUN",
+  "requirements": [
+    {
+      "requirement_id": "EXP-007.physical_reads_writes",
+      "axis": "physical_reads_writes",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+        "line": 18
+      },
+      "source_reference": "lib/features/expenses/expenses_page_split_01.dart:689-739; expenses and journal_entries/journal_lines SQLite rows",
+      "verification_logic": "After the UI cancellation, independent SQLite reads inspect the exact expense status/reason and linked original/reversal journal lines grouped by account ID. These are the physical persisted effects of the owner action.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; durable cancellation writes remain unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "requirement_id": "EXP-007.reversal",
+      "axis": "reversal",
+      "current_status": "PARTIAL",
+      "witness": {
+        "test_path": "test/runtime_audit_t01c_m01_w2_expense_cancel_owner_route_test.dart",
+        "selector": "AUD-T01C-M01-W2-EXP007-NORMAL expense owner action cancels and reverses posted amount",
+        "line": 18
+      },
+      "source_reference": "lib/core/services/accounting_service_journal_reversals.dart; journal_entries.reversed_entry_id and journal_lines.account_id/debit/credit",
+      "verification_logic": "For a 27.00 fixture expense, the persisted reversal references the original journal and the debit/credit sums swap for matching account IDs, preserving the compensating financial history.",
+      "proposed_status": "REVIEW_CANDIDATE",
+      "blocker": "Not executed; compensating journal behavior remains unobserved runtime evidence.",
+      "execution": "NOT_RUN"
+    }
+  ]
+}
