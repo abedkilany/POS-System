@@ -27,6 +27,7 @@ void main() {
   test(
     'AUD-T01C-M01-W3-CSH006-NORMAL posts direct cash expense to drawer and journal',
     () async {
+      // AUD-T01C-M01-W3-CSH006-CROSS_MODULE
       final database = await _openDatabase();
       addTearDown(() async {
         await database.close();
