@@ -1,18 +1,18 @@
 branch,classification,previous_inventory_head,current_head_or_note,head_relation,checked_at_utc
-android-apk-build,KEEP_ACTIVE,094091c0093b84ecaca57ff504cbd2655dcc2041,094091c0093b84ecaca57ff504cbd2655dcc2041,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/closeout/m02/w2,KEEP_DEPENDENCY,8c4d743d6b3b399356392be312260ece35b2617e,fb2b76b91704468b4b0ac549ac70dc81429c97c9,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/closeout/m02/w3,KEEP_DEPENDENCY,5a64c09d5f0624c1c2ee8e10b637d0095546a315,1bc2ba2df87d487376cbe56bd635cf6e0f7fccf9,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/m04/branch-audit,KEEP_ACTIVE,77ee6f105269b96441e2273d0ac9d9f28bb628a6,cd022b1f38c7086595c424426c35db8f89e80831,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/architect-delivery,KEEP_ACTIVE,5ea516a2c663b372705028ee61ed983d1b46478d,5ea516a2c663b372705028ee61ed983d1b46478d,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/architect-m02,KEEP_ACTIVE,38c93a9545b925272acf59d435dd63ca14562f30,502016ec63766106c0080a90d53145e7cfdd8a21,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m01/architect-resume,KEEP_ACTIVE,175e6c00e0c0198fa562177dee78a0734ccad1cd,ea8c5786943f23774f276878965f179c0fc1291f,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m01/w1-run-2026-12-25,KEEP_DEPENDENCY,62be2066166d941d9bd2f5e31189332e547e94c1,2a1ad908af88580f6c65659c75e46a6452499656,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m01/w2-run-2026-12-25,KEEP_DEPENDENCY,dbe9b6421c6194c1725568c477b4ec1d81e151c2,897153bde48e80fec873d2c8d68f10819cd45992,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m01/w3-run-2026-12-25,KEEP_DEPENDENCY,70f8ce8d0281ac4482ac99ec5e6c552ac4bbe296,d9d84768383ad461496f5a32a79aa4c6876f141e,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m02/w1,KEEP_DEPENDENCY,dd902765492f38dafac8285505945f5cb049d73d,d08abee0c6d3c4878e173cc74483b5c11dc1a0e3,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m03/architect-resume,KEEP_ACTIVE,2aba53d81e5f6e125de403307bac502667b693c8,e516a8a20dbf4561054f0238608264f8d2eda1d9,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m03/w1-production,KEEP_DEPENDENCY,d55fe772c8a499e35e9c716b478a4cd918ccd1f6,2016f888fdc4ec55d5228f69af7bc8a28a092e25,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m03/w2-production,KEEP_DEPENDENCY,c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9,ef9a9613e90503a42323ec26a110add3fd548819,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/t01c/next/m03/w3-production,KEEP_DEPENDENCY,a8746e31d2fa28d425edfec5c1519a7fe917bcef,42f8d320d50f4de1b85ff98333ea120fc21d71c8,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-audit/test-registry-v1,KEEP_ACTIVE,578b9281841d620c112d2af5b7b497e1e48a6f8c,578b9281841d620c112d2af5b7b497e1e48a6f8c,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
-main,KEEP_ACTIVE,02b8cef554d2caf26b485b6813e366963d97ee49,02b8cef554d2caf26b485b6813e366963d97ee49,RETAINED; HEAD read from GitHub after cleanup,2026-12-26 UTC
+android-apk-build,KEEP_ACTIVE,094091c0093b84ecaca57ff504cbd2655dcc2041,094091c0093b84ecaca57ff504cbd2655dcc2041,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/closeout/m02/w2,KEEP_DEPENDENCY,8c4d743d6b3b399356392be312260ece35b2617e,fb2b76b91704468b4b0ac549ac70dc81429c97c9,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/closeout/m02/w3,KEEP_DEPENDENCY,5a64c09d5f0624c1c2ee8e10b637d0095546a315,1bc2ba2df87d487376cbe56bd635cf6e0f7fccf9,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/m04/branch-audit,KEEP_ACTIVE,77ee6f105269b96441e2273d0ac9d9f28bb628a6,673c3dacebf615a22e7a76db2bf1de092bf4b06d,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/architect-delivery,KEEP_ACTIVE,5ea516a2c663b372705028ee61ed983d1b46478d,5ea516a2c663b372705028ee61ed983d1b46478d,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/architect-m02,KEEP_ACTIVE,38c93a9545b925272acf59d435dd63ca14562f30,502016ec63766106c0080a90d53145e7cfdd8a21,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m01/architect-resume,KEEP_ACTIVE,175e6c00e0c0198fa562177dee78a0734ccad1cd,17f3cac200e489ea63e7424b15ea7605d87d1c61,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m01/w1-run-2026-12-25,KEEP_DEPENDENCY,62be2066166d941d9bd2f5e31189332e547e94c1,dfa9db670a1849f66754928d4d47f0978e44e9b3,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m01/w2-run-2026-12-25,KEEP_DEPENDENCY,dbe9b6421c6194c1725568c477b4ec1d81e151c2,f9259ee1a3e1bb13593b321534a9157bb42d60a3,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m01/w3-run-2026-12-25,KEEP_DEPENDENCY,70f8ce8d0281ac4482ac99ec5e6c552ac4bbe296,d1d3d2585745db1187c9f999d58c31c45ce7c848,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m02/w1,KEEP_DEPENDENCY,dd902765492f38dafac8285505945f5cb049d73d,d08abee0c6d3c4878e173cc74483b5c11dc1a0e3,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m03/architect-resume,KEEP_ACTIVE,2aba53d81e5f6e125de403307bac502667b693c8,046de447744c00ba55aa0899f183ab094a82a61e,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m03/w1-production,KEEP_DEPENDENCY,d55fe772c8a499e35e9c716b478a4cd918ccd1f6,2016f888fdc4ec55d5228f69af7bc8a28a092e25,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m03/w2-production,KEEP_DEPENDENCY,c72c2166d4a3d9ba8fece45c587b3aa3ef7ae6f9,a0b60d748b7d02c1bf2c2dfd9fefd1a37f7ef1e8,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/t01c/next/m03/w3-production,KEEP_DEPENDENCY,a8746e31d2fa28d425edfec5c1519a7fe917bcef,42f8d320d50f4de1b85ff98333ea120fc21d71c8,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+audit/test-registry-v1,KEEP_ACTIVE,578b9281841d620c112d2af5b7b497e1e48a6f8c,578b9281841d620c112d2af5b7b497e1e48a6f8c,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
+main,KEEP_ACTIVE,02b8cef554d2caf26b485b6813e366963d97ee49,02b8cef554d2caf26b485b6813e366963d97ee49,RETAINED; final GitHub API snapshot; active refs may advance,2026-12-26 UTC
