@@ -1,0 +1,15 @@
+{
+  "decisions": [
+    {
+      "requirement_id": "SAL-003.restart",
+      "manager": "M01",
+      "manager_head": "89acd15c58790e772ed07a64296ddc511de6c5bf",
+      "witness_revision": "89acd15c58790e772ed07a64296ddc511de6c5bf",
+      "test_path": "test/runtime_audit_t01c_m01_w2_sales_held_cart_restore_test.dart",
+      "line": 17,
+      "end_line": 175,
+      "selector": "AUD-T01C-M01-W2-SAL003 restore held cart restores catalog product quantity and total",
+      "reason": "The owner flow serializes a named held cart, closes the first SQLite-backed store, reopens the validated SQLite database into a fresh AppStore, and restores the same held cart through a newly mounted SalesPage. It verifies the restored product and quantity, visible fixture total, and empty durable held-cart collection after restoration. This directly witnesses restart persistence and recovery; static review only and execution remains NOT_RUN."
+    }
+  ]
+}
