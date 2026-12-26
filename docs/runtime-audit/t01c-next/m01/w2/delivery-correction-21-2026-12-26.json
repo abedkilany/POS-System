@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "worker": "M01-W2",
+  "canonical_basis": "Current architect ledger contains SAL-009.cross_module as ACCEPTED_NOT_RUN with an existing CashPage-independent sale settlement witness.",
+  "execution": "NOT_RUN",
+  "entries": [
+    {
+      "requirement_id": "SAL-009.cross_module",
+      "canonical_status": "ACCEPTED_NOT_RUN",
+      "disposition": "DUPLICATE_DO_NOT_COUNT",
+      "reason": "The new CashPage partial-receipt witness is an additional owner-route example for a cross-module axis already accepted in the central ledger; it is preserved as supporting evidence and does not add or reopen a requirement."
+    }
+  ]
+}
