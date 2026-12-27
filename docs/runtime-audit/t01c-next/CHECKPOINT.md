@@ -7,6 +7,14 @@
 - Execution order: [R10_EXECUTION_ASSIGNMENTS.csv](R10_EXECUTION_ASSIGNMENTS.csv) and [R10_EXECUTION_PROTOCOL.md](R10_EXECUTION_PROTOCOL.md).
 - Independent review of 11 published repair candidates: [R10_CENTRAL_REPAIR_REVIEW.csv](R10_CENTRAL_REPAIR_REVIEW.csv). No status promoted. Do not redo existing branch work.
 
+## Central repair continuation — 2026-12-27
+
+- Branch `audit/t01c/next/central-defect-remediation-r1`, pushed head `12ade1a9b069389956f220edde3091c99d772649` (`Make R10 settings and security writes atomic [skip ci]`). No requirement status or ledger projection changed.
+- Added source and regression witnesses for SET-009/012/014/015, SEC-003/006/009, and SYS-018. The witnesses cover injected failure and successful route, exact profile policy fields, durable settings/local_key_values mirrors, event/outbox state, post-commit cache and reload, secure identity persistence, audit rollback, and `_wants` routing. SEC-003 remains open because `AccountAuthCache.clear` follows the local preference commit and secure-store failure has no compensation contract.
+- Test selectors: `test/runtime_audit_settings_test.dart` — `store profile and outbox roll back together on event failure`, `device name and sync event roll back together on event failure`, `Host transfer request and outbox roll back together on event failure`; `test/runtime_audit_w16_security_accounts_test.dart` — `AUD-T01C-W16-SEC-003 failed logout keeps session and preferences`, `AUD-T01C-W16-SEC-006 deleting a user removes the database row`, `AUD-T01C-W16-SEC-006 failed user delete leaves cache and outbox unchanged`, `AUD-T01C-W16-SEC-009 failed role delete leaves cache and outbox unchanged`. All `NOT_RUN`.
+- SHA-256: settings test `568047655ded9bc2477270706dcaedabcb5a99b48ba136313cfd447f2add30b7`; security test `65b8dd38b349566fcd0e58c25bc561e99df585d70858a295bc9358dbcbc047e9`.
+- Next: continue with the next executable `CENTRAL_REPAIR` row in R10 routing, keeping the 16 disputed R9 classifications separate. Do not promote these candidates without independent review.
+
 ## Historical material (not the current counters)
 
 # نقطة استئناف T01c والمراجعة المعمارية
