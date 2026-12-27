@@ -60229,6 +60229,36 @@
       "line": 104,
       "execution": "NOT_RUN",
       "witness_source_sha256": "acb538eca8dad26d46d3bf4c2974ab86b0bba2943aaf06369f2304f1ec8e91eb"
+    },
+    {
+      "manager": "M03",
+      "head": "9309a7a34562667d845634fb8633809b5a01db2c",
+      "requirement_id": "AUX-065.failure_atomicity",
+      "witness_ref": "9309a7a34562667d845634fb8633809b5a01db2c",
+      "test_path": "test/runtime_audit_t01c_r8_sync_ack_compaction_test.dart",
+      "selector": "AUX-065 host compaction rolls back queue deletions with history",
+      "reason": "Host and Client plan retention and queue deletions before publication, committing both within one SQLite transaction. Host witness aborts history deletion after queue deletion and checks full durable and visible preimages, then retries with retained recent and pending events. Separate client witness aborts stale queue deletion and retries. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped SQLite source repair; static review only. Peer cursor persistence is outside settlement; non-SQLite, remote orchestration and cross-path concurrency not certified.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 55,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "aaa0eaa417e48425bbeffc1f9f807e02730ef9c9ad68b749086152fdaa3905f4"
+    },
+    {
+      "manager": "M03",
+      "head": "9309a7a34562667d845634fb8633809b5a01db2c",
+      "requirement_id": "AUX-066.failure_atomicity",
+      "witness_ref": "9309a7a34562667d845634fb8633809b5a01db2c",
+      "test_path": "test/runtime_audit_t01c_r8_sync_ack_compaction_test.dart",
+      "selector": "AUX-066 peer settlement rolls back events pending rows and queue",
+      "reason": "Peer settlement uses the positive minimum active peer ACK floor and exact eligible local event IDs, commits event/pending/queue updates together, and publishes only after SQLite commit. Authored witness faults the second synced queue insert, checks full app/durable preimages, retries and confirms upper-floor events remain pending. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped SQLite source repair; static review only. Peer cursor persistence is outside settlement; non-SQLite, remote orchestration and cross-path concurrency not certified.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 140,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "aaa0eaa417e48425bbeffc1f9f807e02730ef9c9ad68b749086152fdaa3905f4"
     }
   ],
   "architect_decisions": {
@@ -111458,6 +111488,44 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "acb538eca8dad26d46d3bf4c2974ab86b0bba2943aaf06369f2304f1ec8e91eb"
       }
+    },
+    "AUX-065.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Host and Client plan retention and queue deletions before publication, committing both within one SQLite transaction. Host witness aborts history deletion after queue deletion and checks full durable and visible preimages, then retries with retained recent and pending events. Separate client witness aborts stale queue deletion and retries. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9309a7a34562667d845634fb8633809b5a01db2c",
+        "requirement_id": "AUX-065.failure_atomicity",
+        "witness_ref": "9309a7a34562667d845634fb8633809b5a01db2c",
+        "test_path": "test/runtime_audit_t01c_r8_sync_ack_compaction_test.dart",
+        "selector": "AUX-065 host compaction rolls back queue deletions with history",
+        "reason": "Host and Client plan retention and queue deletions before publication, committing both within one SQLite transaction. Host witness aborts history deletion after queue deletion and checks full durable and visible preimages, then retries with retained recent and pending events. Separate client witness aborts stale queue deletion and retries. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped SQLite source repair; static review only. Peer cursor persistence is outside settlement; non-SQLite, remote orchestration and cross-path concurrency not certified.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 55,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "aaa0eaa417e48425bbeffc1f9f807e02730ef9c9ad68b749086152fdaa3905f4"
+      }
+    },
+    "AUX-066.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Peer settlement uses the positive minimum active peer ACK floor and exact eligible local event IDs, commits event/pending/queue updates together, and publishes only after SQLite commit. Authored witness faults the second synced queue insert, checks full app/durable preimages, retries and confirms upper-floor events remain pending. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "9309a7a34562667d845634fb8633809b5a01db2c",
+        "requirement_id": "AUX-066.failure_atomicity",
+        "witness_ref": "9309a7a34562667d845634fb8633809b5a01db2c",
+        "test_path": "test/runtime_audit_t01c_r8_sync_ack_compaction_test.dart",
+        "selector": "AUX-066 peer settlement rolls back events pending rows and queue",
+        "reason": "Peer settlement uses the positive minimum active peer ACK floor and exact eligible local event IDs, commits event/pending/queue updates together, and publishes only after SQLite commit. Authored witness faults the second synced queue insert, checks full app/durable preimages, retries and confirms upper-floor events remain pending. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped SQLite source repair; static review only. Peer cursor persistence is outside settlement; non-SQLite, remote orchestration and cross-path concurrency not certified.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 140,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "aaa0eaa417e48425bbeffc1f9f807e02730ef9c9ad68b749086152fdaa3905f4"
+      }
     }
   },
   "reopened": {
@@ -116286,6 +116354,14 @@
           "SYS-023.failure_atomicity",
           "AUX-059.failure_atomicity",
           "AUX-082.failure_atomicity"
+        ]
+      },
+      {
+        "baseline": "2641a2f5818d92e977013e5d15b14d1c18021224",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_12_2026-12-27.json",
+        "ids": [
+          "AUX-065.failure_atomicity",
+          "AUX-066.failure_atomicity"
         ]
       }
     ],

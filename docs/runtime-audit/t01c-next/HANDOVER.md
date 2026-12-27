@@ -335,3 +335,10 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Three scoped M03 keys accepted NOT_RUN: SYS-023.failure_atomicity, AUX-059.failure_atomicity, AUX-082.failure_atomicity. Independent authored witnesses inject SQLite aborts, compare durable and app-visible state, then retry. Other sync paths, cross-path/distributed concurrency and non-SQLite atomicity are not certified. AUX-065 and AUX-066 remain open.
 - Canonical: 3056/3428 accepted (89.1482%); 372 open (222 PARTIAL, 120 MISSING, 30 BLOCKED). M01=85, M02=119, M03=168. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
 - See CENTRAL_ACCEPTANCE_BATCH_11_2026-12-27.json and R7_REMEDIATION_ROUTING_2026-12-27.csv. Continue from central branch; preserve prior witnesses and pending decisions.
+
+## 2026-12-27 — Central remediation batch 12
+
+- Source/witness commit: 9309a7a34562667d845634fb8633809b5a01db2c. Host and Client compaction plan queue/history removals before transactional SQLite persistence. Peer ACK settlement and shared acknowledged-event persistence stage event and queue updates, commit pending-row effects together, and publish only after commit. Safe-floor settlement uses exact eligible local event IDs.
+- Two M03 keys accepted NOT_RUN: AUX-065.failure_atomicity, AUX-066.failure_atomicity. Three authored tests cover Host late history fault, Client stale queue fault, and peer ACK late queue fault with retries. Peer cursor persistence, non-SQLite, distributed/cross-path concurrency and automatic controller routes are not certified. AUX-011/AUX-024 remain open pending controller-route witnesses.
+- Canonical: 3058/3428 accepted (89.2065%); 370 open (221 PARTIAL, 120 MISSING, 29 BLOCKED). M01=85, M02=119, M03=166. 44 open rows provisionally classified implementation defects. All execution NOT_RUN. No tests, analyzer, build, app, Actions, main merge or worker resumption.
+- See CENTRAL_ACCEPTANCE_BATCH_12_2026-12-27.json and R8_REMEDIATION_ROUTING_2026-12-27.csv. Continue central remediation before assigning new architects.
