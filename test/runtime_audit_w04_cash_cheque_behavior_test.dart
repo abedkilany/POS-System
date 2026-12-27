@@ -1508,18 +1508,40 @@ void main() {
         storeId: store.runtime.identity.storeId,
         branchId: store.runtime.identity.branchId,
       );
-      final row = await SqliteMigrationManager.database!.customSelect(
+      await AccountingService.createCheque(
+        chequeNo: 'W04-SNAPSHOT-BOUNCE',
+        direction: 'issued',
+        partyType: 'supplier',
+        partyId: 'w04-snapshot-supplier',
+        partyName: 'Snapshot supplier',
+        bankName: 'Test bank',
+        dueDate: DateTime.utc(2026, 9, 1),
+        amount: 19.50,
+        notes: 'before bounce',
+        storeId: store.runtime.identity.storeId,
+        branchId: store.runtime.identity.branchId,
+      );
+      final rows = await SqliteMigrationManager.database!.customSelect(
         "SELECT id FROM cheques WHERE cheque_no='W04-SNAPSHOT-CHEQUE'",
       ).getSingle();
-      final chequeId = row.read<String>('id');
+      final chequeId = rows.read<String>('id');
+      final bouncedRow = await SqliteMigrationManager.database!.customSelect(
+        "SELECT id FROM cheques WHERE cheque_no='W04-SNAPSHOT-BOUNCE'",
+      ).getSingle();
+      final bouncedId = bouncedRow.read<String>('id');
+      await AccountingService.bounceCheque(chequeId: bouncedId, reason: 'NSF');
       final chunks = await store.sync.exportSnapshotChunks(kind: 'full_store');
       final payload = store.sync.snapshotPayloadFromChunks(chunks);
       final cheques = (payload['cheques'] as List<dynamic>)
           .cast<Map<String, dynamic>>();
       final snapshotCheque = cheques.singleWhere((item) => item['id'] == chequeId);
+      final snapshotBounced = cheques.singleWhere((item) => item['id'] == bouncedId);
       expect(snapshotCheque['status'], 'pending');
       expect(snapshotCheque['notes'], 'snapshot cheque');
       expect(snapshotCheque['amount'], 57.25);
+      expect(snapshotBounced['status'], 'bounced');
+      expect(snapshotBounced['notes'], contains('Bounced: NSF'));
+      expect(snapshotBounced['amount'], 19.5);
     });
 
   });
