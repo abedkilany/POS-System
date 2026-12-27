@@ -256,3 +256,80 @@ Next key is `AUX-047.retry_idempotency` (sequence 26). Continue through sequence
 ## Resume point after batch 2, slice 2
 
 Next R10 assignment is `AUX-075.concurrency` (batch 3, sequence 31).
+
+## Batch 3 — IDs 31–40
+
+
+### 31. `AUX-075.concurrency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart`; selector: M03 overlapping Direct legacy-link repairs preserve both requests
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `55608b9d1b872cbb9dd651fd4b3628116a3a982b4d02455fab94b57f384fc7d1`.
+- **Review note:** Two Host repair calls are held until both POSTs arrive; the candidate asserts distinct client IDs and the same Host ID in both bodies. It does not observe receiver concurrency or server durable registry results; keep PARTIAL.
+
+### 32. `AUX-075.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart`; selector: M03 failed Direct legacy-link repair leaves local SQLite unchanged
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `55608b9d1b872cbb9dd651fd4b3628116a3a982b4d02455fab94b57f384fc7d1`.
+- **Review note:** An injected 503 is followed by an ordered independent `local_key_values` read proving the full local SQLite preimage is unchanged. Remote partial-repair effects cannot be observed without the control-plane server; keep PARTIAL.
+
+### 33. `AUX-075.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_direct_repair_retry_identity_test.dart`; selector: M03 replayed Direct legacy-link repair sends the same client IDs
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `55608b9d1b872cbb9dd651fd4b3628116a3a982b4d02455fab94b57f384fc7d1`.
+- **Review note:** The same linked-client repair intent is sent twice with identical bodies. The witness proves duplicate dispatch only; receiver dedupe/cardinality and the owning Settings page route remain unobserved.
+
+### 34. `AUX-076.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_direct_monitoring_failure_atomicity_test.dart`; selector: failed local Direct registry adoption leaves no partial row
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `e06d71436c8879b9612ae4f39c47fa440b33a88f8cfa1955e0c37cf072581404`.
+- **Review note:** The test injects an SQLite abort during local registry adoption and verifies a fresh local read sees no partially persisted registry row. It does not verify remote source state or successful retry/adoption.
+
+### 35. `AUX-078.concurrency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart`; selector: M03 overlapping Direct entitlement refreshes persist one coherent cache
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `566552453217e185fba4a45eb94393638cd4de4c7bb7b9bcfae86992ef9fcffd`.
+- **Review note:** Two refresh calls share the same controlled account response; the candidate independently reads one persisted account-auth cache row with refreshed token and Direct entitlement. The Settings UI overlap and provider rotation are not covered.
+
+### 36. `AUX-078.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart`; selector: M03 failed Direct entitlement refresh preserves cached session state
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `566552453217e185fba4a45eb94393638cd4de4c7bb7b9bcfae86992ef9fcffd`.
+- **Review note:** A mocked 503 preserves the exact account cache JSON and loaded account token/entitlement. This is local failure safety; no remote mutation/postimage or Settings fallback is observed.
+
+### 37. `AUX-078.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w3_direct_entitlement_cache_test.dart`; selector: M03 successful Direct entitlement refresh persists account cache result
+- **Source revision:** `874d70dc90f496892a16a8bd68a1812c8f0bbdba`; current candidate SHA-256: `566552453217e185fba4a45eb94393638cd4de4c7bb7b9bcfae86992ef9fcffd`.
+- **Review note:** The stable refresh token is sent twice and both success results are cached. The server-side rotation/deduplication and owning Settings retry route remain unknown.
+
+### 38. `SYS-002.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_selected_backup_import_retry_test.dart`; selector: replaying the same selected-products restore keeps one durable row
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `c5bb6b31d2e52d28317784190bd5a2465d610bb42905a914b1884dab602d117e`.
+- **Review note:** Two separately authorized imports of the selected-products backup leave one product row in memory and `products_v4`. The witness does not cover batches, allocations, warehouse inventory, or stock operations.
+
+### 39. `SYS-005.retry_idempotency` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w1_direct_recovery_retry_test.dart`; selector: replaying a denied Direct recovery claim has no local side effects
+- **Source revision:** `8ce9eec206710712ef905081914fae73e795a2f0`; current candidate SHA-256: `16e7b9518e8a9fa8d816dd2d278f61a63a2b357e23baa998898b2ac5c6247f7a`.
+- **Review note:** The same expired Direct recovery claim body is posted twice; two 409 results leave local identity unchanged. Successful recovery replay, relay effects, and post-claim state are untested.
+
+### 40. `SYS-006.failure_atomicity` — PARTIAL
+
+- **Action:** `REVIEW_PINNED_WITNESS_THEN_EXTEND_IF_NEEDED`; execution `NOT_RUN`.
+- **Candidate:** `test/runtime_audit_t01c_m03_w2_rebuild_snapshot_failure_test.dart`; selector: SYS-006 failed Host snapshot chunk leaves the Client preimage intact
+- **Source revision:** `5f354fab00ae0865664ef7992747494ecfcec0ba`; current candidate SHA-256: `6fa80dc158f9e4321414d3ee58ff3b0099cbb47606678a64080668e45f5f5cdd`.
+- **Review note:** Extended the failed Host snapshot-chunk witness with an independent SQLite `products_v4` read; Client product ID/name/stock now remain at their persisted preimage as well as the runtime preimage. It still injects failure before the multi-table restore commit, so keep PARTIAL.
+
+## Resume point after batch 3, slice 1
+
+Next R10 assignment is `SYS-007.retry_idempotency` (sequence 41). Continue in assignment order.
