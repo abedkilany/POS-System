@@ -60094,6 +60094,96 @@
       "line": 433,
       "execution": "NOT_RUN",
       "witness_source_sha256": "9519d5e98cb354163f18072478d164406fd89ab3fb8ae2d78292c5d20344646d"
+    },
+    {
+      "manager": "M03",
+      "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "requirement_id": "AUX-045.failure_atomicity",
+      "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+      "selector": "AUD-T01C-ARCH-M03-AUX045-NEW-CONVERSATION-ATOMIC",
+      "reason": "New conversation and first pending turn plus conversation timestamp update commit in one SQLite transaction. Faults on turn insert and conversation update preserve all durable rows and visible history projection; retry creates exactly one pending turn. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 112,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+    },
+    {
+      "manager": "M03",
+      "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "requirement_id": "AUX-006.failure_atomicity",
+      "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+      "selector": "AUD-T01C-ARCH-M03-AUX006-EXISTING-CONVERSATION-ATOMIC",
+      "reason": "A new/continued conversation writes the pending exchange and timestamp atomically. Faults on initial insert, append insert, and subsequent timestamp update preserve previous durable rows and history projection; retry appends one turn to the existing completed conversation. Provider calls are outside this scoped repair. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 131,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+    },
+    {
+      "manager": "M03",
+      "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "requirement_id": "SYS-038.failure_atomicity",
+      "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+      "selector": "AUD-T01C-ARCH-M03-SYS038-SCALAR-MIRROR-ATOMIC",
+      "reason": "For ordinary scalar raw-key edits, settings and local_key_values are transacted; cache publishes after successful return. Fixture injects a mirror insert abort, compares both durable preimages and cache, and retries, checking both stores. Other raw-editor audit stages remain separate. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 160,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+    },
+    {
+      "manager": "M03",
+      "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "requirement_id": "SYS-027.failure_atomicity",
+      "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+      "selector": "AUD-T01C-ARCH-M03-SYS027-BACKUP-SETTINGS-ATOMIC",
+      "reason": "Five automatic local backup schedule fields commit via a scalar-only SQLite batch with cache publication after commit. Faults at the last key on primary and compatibility mirror preserve all five durable and cache preimages; subsequent retry checks both tables and service readback. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 187,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+    },
+    {
+      "manager": "M03",
+      "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "requirement_id": "AUX-040.permissions",
+      "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+      "selector": "AUD-T01C-ARCH-M03-AUX040-CLEANUP-PERMISSION",
+      "reason": "Maintenance view does not grant destructive cleanup/clear actions. Both rendered controls and action handlers require maintenance.manage. Real DiagnosticsPage fixture checks disabled controls, retained eligible log after stale callbacks, and authorized deletion. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 230,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+    },
+    {
+      "manager": "M03",
+      "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "requirement_id": "SYS-041.permissions",
+      "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+      "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+      "selector": "AUD-T01C-ARCH-M03-SYS041-CREDENTIAL-IMPORT-PERMISSION",
+      "reason": "Drive credential import requires backup.manage and eligible device before opening the picker and rechecks permission after return; save and connection changes are gated. Real Settings widget fixture verifies export-only actor has no import control, revocation during delayed picker leaves credentials unchanged, and explicitly authorized actor imports fixture credentials. No live Google call. NOT_RUN.",
+      "structural_issues": [],
+      "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+      "disposition": "ACCEPTED_NOT_RUN",
+      "line": 271,
+      "execution": "NOT_RUN",
+      "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
     }
   ],
   "architect_decisions": {
@@ -111152,6 +111242,120 @@
         "execution": "NOT_RUN",
         "witness_source_sha256": "9519d5e98cb354163f18072478d164406fd89ab3fb8ae2d78292c5d20344646d"
       }
+    },
+    "AUX-045.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "New conversation and first pending turn plus conversation timestamp update commit in one SQLite transaction. Faults on turn insert and conversation update preserve all durable rows and visible history projection; retry creates exactly one pending turn. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "requirement_id": "AUX-045.failure_atomicity",
+        "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+        "selector": "AUD-T01C-ARCH-M03-AUX045-NEW-CONVERSATION-ATOMIC",
+        "reason": "New conversation and first pending turn plus conversation timestamp update commit in one SQLite transaction. Faults on turn insert and conversation update preserve all durable rows and visible history projection; retry creates exactly one pending turn. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 112,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+      }
+    },
+    "AUX-006.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "A new/continued conversation writes the pending exchange and timestamp atomically. Faults on initial insert, append insert, and subsequent timestamp update preserve previous durable rows and history projection; retry appends one turn to the existing completed conversation. Provider calls are outside this scoped repair. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "requirement_id": "AUX-006.failure_atomicity",
+        "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+        "selector": "AUD-T01C-ARCH-M03-AUX006-EXISTING-CONVERSATION-ATOMIC",
+        "reason": "A new/continued conversation writes the pending exchange and timestamp atomically. Faults on initial insert, append insert, and subsequent timestamp update preserve previous durable rows and history projection; retry appends one turn to the existing completed conversation. Provider calls are outside this scoped repair. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 131,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+      }
+    },
+    "SYS-038.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "For ordinary scalar raw-key edits, settings and local_key_values are transacted; cache publishes after successful return. Fixture injects a mirror insert abort, compares both durable preimages and cache, and retries, checking both stores. Other raw-editor audit stages remain separate. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "requirement_id": "SYS-038.failure_atomicity",
+        "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+        "selector": "AUD-T01C-ARCH-M03-SYS038-SCALAR-MIRROR-ATOMIC",
+        "reason": "For ordinary scalar raw-key edits, settings and local_key_values are transacted; cache publishes after successful return. Fixture injects a mirror insert abort, compares both durable preimages and cache, and retries, checking both stores. Other raw-editor audit stages remain separate. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 160,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+      }
+    },
+    "SYS-027.failure_atomicity": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Five automatic local backup schedule fields commit via a scalar-only SQLite batch with cache publication after commit. Faults at the last key on primary and compatibility mirror preserve all five durable and cache preimages; subsequent retry checks both tables and service readback. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "requirement_id": "SYS-027.failure_atomicity",
+        "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+        "selector": "AUD-T01C-ARCH-M03-SYS027-BACKUP-SETTINGS-ATOMIC",
+        "reason": "Five automatic local backup schedule fields commit via a scalar-only SQLite batch with cache publication after commit. Faults at the last key on primary and compatibility mirror preserve all five durable and cache preimages; subsequent retry checks both tables and service readback. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 187,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+      }
+    },
+    "AUX-040.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Maintenance view does not grant destructive cleanup/clear actions. Both rendered controls and action handlers require maintenance.manage. Real DiagnosticsPage fixture checks disabled controls, retained eligible log after stale callbacks, and authorized deletion. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "requirement_id": "AUX-040.permissions",
+        "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+        "selector": "AUD-T01C-ARCH-M03-AUX040-CLEANUP-PERMISSION",
+        "reason": "Maintenance view does not grant destructive cleanup/clear actions. Both rendered controls and action handlers require maintenance.manage. Real DiagnosticsPage fixture checks disabled controls, retained eligible log after stale callbacks, and authorized deletion. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 230,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+      }
+    },
+    "SYS-041.permissions": {
+      "status": "ACCEPTED_NOT_RUN",
+      "reason": "Drive credential import requires backup.manage and eligible device before opening the picker and rechecks permission after return; save and connection changes are gated. Real Settings widget fixture verifies export-only actor has no import control, revocation during delayed picker leaves credentials unchanged, and explicitly authorized actor imports fixture credentials. No live Google call. NOT_RUN.",
+      "case": {
+        "manager": "M03",
+        "head": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "requirement_id": "SYS-041.permissions",
+        "witness_ref": "471dfcc0cd460c57195fad05418b1623c7b5eb8b",
+        "test_path": "test/runtime_audit_architect_m03_local_atomicity_permissions_test.dart",
+        "selector": "AUD-T01C-ARCH-M03-SYS041-CREDENTIAL-IMPORT-PERMISSION",
+        "reason": "Drive credential import requires backup.manage and eligible device before opening the picker and rechecks permission after return; save and connection changes are gated. Real Settings widget fixture verifies export-only actor has no import control, revocation during delayed picker leaves credentials unchanged, and explicitly authorized actor imports fixture credentials. No live Google call. NOT_RUN.",
+        "structural_issues": [],
+        "notes": "Owner-approved scoped source repair; static review only. No runtime execution, no cloud/Google or cross-device certification.",
+        "disposition": "ACCEPTED_NOT_RUN",
+        "line": 271,
+        "execution": "NOT_RUN",
+        "witness_source_sha256": "7768a8e1d7f2acfd1768136b05578d6c9b1349c9084a97df5ae435f1405c6696"
+      }
     }
   },
   "reopened": {
@@ -115959,6 +116163,18 @@
         "ids": [
           "MFG-006.failure_atomicity",
           "INV-001.failure_atomicity"
+        ]
+      },
+      {
+        "baseline": "60acc1f54cc28eb966aa07775f5cb6157e228dd8",
+        "decision_artifact": "CENTRAL_ACCEPTANCE_BATCH_10_2026-12-27.json",
+        "ids": [
+          "AUX-045.failure_atomicity",
+          "AUX-006.failure_atomicity",
+          "SYS-038.failure_atomicity",
+          "SYS-027.failure_atomicity",
+          "AUX-040.permissions",
+          "SYS-041.permissions"
         ]
       }
     ],
