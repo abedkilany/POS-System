@@ -299,3 +299,11 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Canonical scope: 3025/3428 accepted (88.24%); 403 open (240 PARTIAL, 120 MISSING, 43 BLOCKED). M01 100, M02 126, M03 177. Historical planning remains separately tracked. T01c OPEN; all execution NOT_RUN.
 - Next: three separately scoped architects from the central checkpoint, one per tracking_manager, isolated branches; produce reviewed witness proposals and blocker evidence without overwriting the central ledger. Do not resume previous managers or workers. No tests, analyzer, build, app, Actions or main merge.
 - Decision artifact: CENTRAL_ACCEPTANCE_BATCH_06_2026-12-27.json.
+
+## M01 architect delivery — 2026-12-27
+
+The isolated branch `audit/t01c/next/arch-m01-r2` starts at `cd777be4f72ff52064c5c1b230ab7a16f04b9c5a` and is published. Static review covered CHECKPOINT, HANDOVER, requirements.csv, gaps.csv, and evidence.json. The canonical ledger was not edited: M01 remains 100 open (35 PARTIAL, 50 MISSING, 15 BLOCKED), all execution is NOT_RUN.
+
+Published commits: `40831f091eb14cc4ee3a56e803b28b7f71abedec` adds [M01_ARCHITECT_DELIVERY.md](M01_ARCHITECT_DELIVERY.md), including the exact open inventory and blockers; `1a82905f192284a41fbc96417ceb14417e04bf10` adds three unrun sales permission candidates for SAL-003/016/017. Source review supports the SAL-003 denied-restore expectation. SAL-016/017 expose unguarded quantity/delete callbacks and therefore record an app permission defect. No calculation candidate was added for SAL-013 because the PDF interface has no stable amount-output contract. Other previous candidate evidence was independently reviewed; exact paths, selectors, source defects, and unresolved decisions are in the delivery report.
+
+No test, Analyzer, Build, app, or Actions command ran. No app code changed and nothing merged to main. Newly assigned reviewers were used; no prior worker was resumed. Phase remains OPEN.

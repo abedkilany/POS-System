@@ -294,3 +294,16 @@ Owner authorized review of the eleven held architect proposals. Eight accepted a
 - Canonical scope: 3025/3428 accepted (88.24%); 403 open (240 PARTIAL, 120 MISSING, 43 BLOCKED). M01 100, M02 126, M03 177. Historical planning remains separately tracked. T01c OPEN; all execution NOT_RUN.
 - Next: three separately scoped architects from the central checkpoint, one per tracking_manager, isolated branches; produce reviewed witness proposals and blocker evidence without overwriting the central ledger. Do not resume previous managers or workers. No tests, analyzer, build, app, Actions or main merge.
 - Decision artifact: CENTRAL_ACCEPTANCE_BATCH_06_2026-12-27.json.
+
+## M01 architect delivery — `audit/t01c/next/arch-m01-r2`
+
+تم إنشاء الفرع من `cd777be4f72ff52064c5c1b230ab7a16f04b9c5a` ونشره إلى GitHub. راجع المعماري ملفات CHECKPOINT وHANDOVER وسجلات requirements/gaps/evidence. ظل السجل المركزي دون تعديل: M01 ما زال يحوي 100 صف مفتوحاً، منها 35 `PARTIAL` و50 `MISSING` و15 `BLOCKED`. كل التنفيذ باقٍ `NOT_RUN`.
+
+نُشرت دفعتان متتاليتان:
+
+- `40831f091eb14cc4ee3a56e803b28b7f71abedec` — تقرير مستقل يسرد الحالات المئة، مؤشرات الاختبارات السابقة، و15 سبب حجب: [M01_ARCHITECT_DELIVERY.md](M01_ARCHITECT_DELIVERY.md).
+- `1a82905f192284a41fbc96417ceb14417e04bf10` — أضاف `test/runtime_audit_architect_m01_sales_permissions_test.dart` بثلاثة محددات: `SAL-003.permissions` / `AUD-T01C-M01-SAL003-PERMISSION sales viewer cannot restore a held cart`، و`SAL-016.permissions` / `AUD-T01C-M01-SAL016-PERMISSION sales viewer cannot change cart quantity`، و`SAL-017.permissions` / `AUD-T01C-M01-SAL017-PERMISSION sales viewer cannot remove a cart line`.
+
+مراجعة المصدر تؤيد حجب الاستعادة للمشاهد في SAL-003. أما مصدرا زيادة الكمية والحذف في SAL-016/017 فينشئان callbacks دون فحص `canSell`، لذلك يثبت الاختباران فجوة صلاحية قائمة، ولا يُقدمان كاختبارين ناجحين. لم يُضف اختبار SAL-013 لأن واجهة PDF لا توفر عقداً مستقراً لقراءة المبلغ المطبوع. اختبارات أخرى في الشرائح المفتوحة إما تكشف عيوباً قائمة أو تفتقد قراراً وظيفياً/عقد مزامنة أو assertion يثبت الناتج؛ التفاصيل ومساراتها في التقرير المستقل.
+
+لم يُعدل التطبيق أو السجل المركزي، ولم تُشغّل Tests أو Analyzer أو Build أو التطبيق أو Actions. لا دمج إلى `main`. العمال المستخدمون في المراجعة جدد ومخصصون لهذه الجولة؛ لم يُستأنف أي عامل سابق. الحالة النهائية لهذا الـcheckpoint: 100 صف مفتوح كما هي في السجل المركزي، مع ثلاثة مرشحات اختبار جديدة غير مشغلة، وقيود الإصلاح والقرار موثقة قبل أي تغيير إنتاجي.
