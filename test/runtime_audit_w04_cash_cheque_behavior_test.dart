@@ -1099,6 +1099,82 @@ void main() {
       expect(bounced.read<String>('notes').split('Bounced: NSF').length - 1, 1);
     });
 
+    test('cheque settlement and bounce roll back status when audit write fails', () async {
+      final db = await _db();
+      addTearDown(() async {
+        await db.close();
+        SqliteMigrationManager.resetForTesting();
+      });
+      await AccountingService.createCheque(
+        chequeNo: 'W04-ATOMIC-CLEAR',
+        direction: 'issued',
+        partyType: 'supplier',
+        partyId: 'w04-atomic-supplier',
+        partyName: 'Atomic supplier',
+        bankName: 'Test bank',
+        dueDate: DateTime.utc(2026, 9, 1),
+        amount: 40,
+      );
+      await AccountingService.createCheque(
+        chequeNo: 'W04-ATOMIC-BOUNCE',
+        direction: 'received',
+        partyType: 'customer',
+        partyId: 'w04-atomic-customer',
+        partyName: 'Atomic customer',
+        bankName: 'Test bank',
+        dueDate: DateTime.utc(2026, 9, 1),
+        amount: 22,
+      );
+      final settleId = (await db.customSelect(
+        "SELECT id FROM cheques WHERE cheque_no='W04-ATOMIC-CLEAR'",
+      ).getSingle()).read<String>('id');
+      final bounceId = (await db.customSelect(
+        "SELECT id FROM cheques WHERE cheque_no='W04-ATOMIC-BOUNCE'",
+      ).getSingle()).read<String>('id');
+      await db.customStatement('''
+        CREATE TRIGGER w04_reject_clear_audit
+        BEFORE INSERT ON accounting_audit_log
+        WHEN NEW.action = 'clear_cheque' AND NEW.entity_id = '$settleId'
+        BEGIN SELECT RAISE(ABORT, 'W04 injected clear audit failure'); END;
+      ''');
+      await db.customStatement('''
+        CREATE TRIGGER w04_reject_bounce_audit
+        BEFORE INSERT ON accounting_audit_log
+        WHEN NEW.action = 'bounce_cheque' AND NEW.entity_id = '$bounceId'
+        BEGIN SELECT RAISE(ABORT, 'W04 injected bounce audit failure'); END;
+      ''');
+
+      await expectLater(
+        AccountingService.settleCheque(chequeId: settleId),
+        throwsA(anything),
+      );
+      await expectLater(
+        AccountingService.bounceCheque(chequeId: bounceId, reason: 'NSF'),
+        throwsA(anything),
+      );
+
+      final rows = await db.customSelect('''
+        SELECT cheque_no, status, notes FROM cheques
+        WHERE id IN (?, ?) ORDER BY cheque_no
+      ''', variables: <Variable<Object>>[
+        Variable<String>(bounceId),
+        Variable<String>(settleId),
+      ]).get();
+      expect(rows, hasLength(2));
+      expect(rows.map((row) => row.read<String>('status')), everyElement('pending'));
+      expect(rows.map((row) => row.read<String>('notes')), everyElement(''));
+      expect(
+        await db.customSelect('''
+          SELECT COUNT(*) AS n FROM accounting_audit_log
+          WHERE entity_id IN (?, ?) AND action IN ('clear_cheque', 'bounce_cheque')
+        ''', variables: <Variable<Object>>[
+          Variable<String>(settleId),
+          Variable<String>(bounceId),
+        ]).getSingle().then((row) => row.read<int>('n')),
+        0,
+      );
+    });
+
     test('cash reversal survives SQLite reopen with original and inverse rows', () async {
       final directory = await Directory.systemTemp.createTemp('w04-reversal-restart-');
       final file = File('${directory.path}/cash.sqlite');
@@ -1415,5 +1491,6 @@ void main() {
       expect(report.legacyPaymentsFound, 0);
       expect(report.ledgerRowsCreated, 0);
     });
+
   });
 }
