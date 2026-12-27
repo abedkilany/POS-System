@@ -46,6 +46,12 @@
 - Current source already commits SQLite ACK queue/event changes in `LocalDatabaseService.commitSyncMaintenance` before `_commitSyncMaintenance` publishes them to memory (`9309a7a34562667d845634fb8633809b5a01db2c`). The routed R10 witness description claims the reverse order and refers to a W3 test path that is absent from this branch. The related lower-level `AUX-066` rollback witness in `test/runtime_audit_t01c_r8_sync_ack_compaction_test.dart` is also `NOT_RUN` and does not prove the exact automatic controller route.
 - Updated the R1 register with this source mismatch and kept AUX-011/AUX-024 open. No status was promoted and no test was run. Continue with SYS-005, then proceed to the next row without waiting on its protocol decision.
 
+## Central repair continuation — remote recovery and factory reset boundaries
+
+- SYS-005 remains blocked at the Direct recovery boundary: the remote recovery claim completes before `recoverExistingStoreIdentity` writes local identity, and local/secure-storage rollback cannot undo the remote claim. Its R1 row records the required idempotent reconciliation or approved compensation contract; continue without changing the remote protocol.
+- SYS-006 remains blocked at snapshot-generation completion: business snapshot application and generation/ACK completion are separate phases. The R1 row records the required atomic marker or startup recovery contract; do not claim a locally atomic transaction covers the remote ACK.
+- Traced SYS-008 to `factoryResetLocalDevice`, `_saveAll`, and `_ensureDefaultAdminUser`. Runtime state and admin role rows mutate before scattered persistence; identity rotation additionally crosses secure storage outside SQLite. Updated its R1 row with these source locations and the exact requirement for a staged durable reset journal. No reset behavior was changed because a partial transaction would risk inventory and identity divergence. Next: continue through SYS-013 and later rows.
+
 ## Historical material (not the current counters)
 
 # نقطة استئناف T01c والمراجعة المعمارية
