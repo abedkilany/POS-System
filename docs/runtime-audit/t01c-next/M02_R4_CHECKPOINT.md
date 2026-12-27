@@ -82,3 +82,17 @@ R10 batch 1 sequences 1–20 are reviewed and the row-level checkpoint is comple
 ## Resume point
 
 R10 batch 2 sequences 21–25 are reviewed. Next is sequence 26, `INV-002.sync`. Row 25 remains a source/test seam gap, not a queue stop.
+
+## R10 batch 2 — sequences 26–30
+
+| Seq | Requirement | Candidate evidence reviewed | What it supports | Remaining boundary / next action |
+|---:|---|---|---|---|
+| 26 | `INV-002.sync` | Source `lib/data/app_store_core_loading.dart`, `setSaleWarehouseId`, lines 552–562 at R10 base `ca70c8a96c23209604fcbdfbe91495d8e868286a` | The method checks settings permission and persists the selected warehouse key through `LocalDatabaseService.setString`. | The bounded method has no direct sync-event/outbox call. No approved transport contract or pinned consumer witness is attached. Keep missing and refer the local-only versus cross-device expectation to central contract review; continue. |
+| 27 | `SEC-014.concurrency` | New local projection test at R4 commit `565a1e47b6fc5f855b8e127bf8c4ae492a488d92`, SHA-256 `4bba39223e389723696d6c486e36b5cdd624d28f92b1c63b287d96f3493575aa`; source `login_gate_page.dart` lines 224–227 and `login_gate_page_methods_01.dart` lines 67–93 | The UI disables the resume action while `_checkingSuspension` is true; the authored tests cover only durable local state. | No pending controlled sync response test asserts one in-flight request, final UI state and all session/SQLite outcomes. Keep missing; continue. |
+| 28 | `SEC-014.failure_atomicity` | Source LoginGate route above; new SEC-014 local persistence tests are adjacent evidence only. | The resume action awaits `activeEngine(...).syncNow()` and reports result or thrown error. | No controlled failure at push/pull/ACK boundaries compares memory, SQLite and pending queue/peer state. Keep missing; continue. |
+| 29 | `SEC-014.retry_idempotency` | Source LoginGate route above; no pinned resume retry witness in the assigned row. | The UI permits a later attempt after the in-flight flag clears. | There is no stable request identity or observed receiver-side dedupe/cardinality in the current evidence. Keep missing; continue. |
+| 30 | `SEC-014.sync` | Source LoginGate route above; R4 local-only SEC-014 witness does not invoke `syncNow()`. | The operation delegates to the active transport and uses its result to show resumed/still-suspended feedback. | No test observes exact transport payload, receiving Host state or ACK. Keep missing; obtain a controlled Direct peer receiver fixture for a future focused witness. |
+
+## Resume point
+
+R10 batch 2 sequences 21–30 are reviewed. Next is sequence 31, `AUX-063.cross_module`. The cross-device SEC-014 assertions remain absent, but that gap does not stop the queue.
