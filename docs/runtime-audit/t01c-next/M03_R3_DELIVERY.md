@@ -1151,7 +1151,7 @@ Each row below carries its current status, routing class, evidence locator, and 
 ## Batch 2 — final static reconciliation
 
 - Delivery inventory was cross-checked against the three supplied CSVs by exact `requirement_id`; the selected scope has 139 unique keys and no key missing from `requirements.csv` or the M03 R9 routing rows.
-- Status totals remain 113 `PARTIAL`, 20 `MISSING`, and 6 `BLOCKED` within the 139-key scope. No canonical status, reason, or witness field was edited.
+- Status totals remain 95 `PARTIAL`, 36 `MISSING`, and 8 `BLOCKED` within the 139-key scope. No canonical status, reason, or witness field was edited.
 - `gap-triage.csv` and R9 classification disagreement is preserved as an explicit central-routing hold for the three listed keys; no defect repair is attempted in this branch.
 - Source/test paths and hashes in this report are inherited evidence references from the supplied ledger. They were not executed. The branch carries documentation only.
 - Resume at the 139 entries above, starting with exact pinned-source verification and static test-declaration review. A later central reviewer must decide whether any requirement can move status; the current delivery makes no acceptance claim.
