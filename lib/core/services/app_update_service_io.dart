@@ -277,12 +277,9 @@ class AppUpdateService {
       client.close(force: true);
     });
 
-    final filename = uri.pathSegments.isNotEmpty
-        ? uri.pathSegments.last
-        : 'VentioSetup-${update.version}.exe';
-    final file = File('${Directory.systemTemp.path}${Platform.pathSeparator}'
-        '${filename.trim().isEmpty ? 'VentioSetup-${update.version}.exe' : filename}');
-    final sink = file.openWrite();
+    // Each attempt owns its own directory. Do not truncate a previously
+    // downloaded installer or expose a partial path as ready to install.
+    Directory? attemptDirectory;
     final bytes = <int>[];
     var received = 0;
     status.value = status.value.copyWith(
@@ -299,89 +296,91 @@ class AppUpdateService {
         throw StateError(
             'Update download failed: HTTP ${response.statusCode}.');
       }
+      if (cancelled) throw StateError('Update download cancelled.');
+
+      final temp = await Directory.systemTemp.createTemp('ventio-update-');
+      attemptDirectory = temp;
+      final partial = File('${temp.path}${Platform.pathSeparator}installer.part');
+      final sink = partial.openWrite();
       final responseLength = response.contentLength;
       final total = responseLength > 0
           ? responseLength
           : update.sizeBytes > 0
               ? update.sizeBytes
               : 0;
-      await for (final chunk in response) {
-        if (cancelled) {
-          throw StateError('Update download cancelled.');
+      try {
+        await for (final chunk in response) {
+          if (cancelled) throw StateError('Update download cancelled.');
+          bytes.addAll(chunk);
+          sink.add(chunk);
+          received += chunk.length;
+          if (total > 0) {
+            final progress = received / total;
+            status.value = status.value.copyWith(downloadProgress: progress);
+            onProgress?.call(progress);
+          }
         }
-        bytes.addAll(chunk);
-        sink.add(chunk);
-        received += chunk.length;
-        if (total > 0) {
-          final progress = received / total;
-          status.value = status.value.copyWith(downloadProgress: progress);
-          onProgress?.call(progress);
-        }
+      } finally {
+        await sink.close();
       }
-    } on HttpException {
-      if (cancelled) {
-        status.value = status.value.copyWith(
-          downloading: false,
-          installing: false,
-          clearDownloadProgress: true,
-          clearDownloadedInstallerPath: true,
-        );
-        throw StateError('Update download cancelled.');
+      if (cancelled) throw StateError('Update download cancelled.');
+      if (received == 0 ||
+          (responseLength > 0 && received != responseLength) ||
+          (update.sizeBytes > 0 && received != update.sizeBytes)) {
+        throw StateError('Downloaded update has an unexpected size.');
       }
-      rethrow;
-    } catch (error) {
-      if (cancelled) {
-        status.value = status.value.copyWith(
-          downloading: false,
-          installing: false,
-          clearDownloadProgress: true,
-          clearDownloadedInstallerPath: true,
-        );
-        throw StateError('Update download cancelled.');
-      }
-      rethrow;
-    } finally {
-      await sink.close();
-      client.close(force: true);
-    }
 
-    // A cancelled transport can terminate its stream normally rather than
-    // throw. Never validate or register its partial installer as complete.
-    if (cancelled) {
+      final expectedHash = update.sha256.trim().toLowerCase();
+      if (expectedHash.isNotEmpty &&
+          sha256.convert(bytes).toString().toLowerCase() != expectedHash) {
+        throw StateError('Downloaded update failed integrity verification.');
+      }
+
+      final installer = await partial.rename(
+        '${temp.path}${Platform.pathSeparator}VentioSetup.exe',
+      );
+      if (cancelled) throw StateError('Update download cancelled.');
+      await _saveDownloadedUpdate(update, installer.path);
+      status.value = status.value.copyWith(
+        downloading: false,
+        installing: false,
+        downloadProgress: 1,
+        downloadedInstallerPath: installer.path,
+        clearLastError: true,
+      );
+      return installer.path;
+    } catch (error) {
+      // No rejected/cancelled attempt is registered. Delete both the staging
+      // file and any renamed installer if validation or record persistence fails.
+      Object? cleanupError;
+      final temp = attemptDirectory;
+      if (temp != null) {
+        try {
+          await temp.delete(recursive: true);
+        } catch (failure) {
+          cleanupError = failure;
+        }
+      }
+      final failure = cancelled
+          ? StateError('Update download cancelled.')
+          : error;
       status.value = status.value.copyWith(
         downloading: false,
         installing: false,
         clearDownloadProgress: true,
         clearDownloadedInstallerPath: true,
+        lastError: cleanupError == null
+            ? (cancelled ? '' : failure.toString())
+            : 'Update cleanup failed: $cleanupError',
       );
-      throw StateError('Update download cancelled.');
-    }
-
-    final expectedHash = update.sha256.trim().toLowerCase();
-    if (expectedHash.isNotEmpty) {
-      final actualHash = sha256.convert(bytes).toString().toLowerCase();
-      if (actualHash != expectedHash) {
-        await file.delete().catchError((_) => file);
-        status.value = status.value.copyWith(
-          downloading: false,
-          installing: false,
-          clearDownloadProgress: true,
-          clearDownloadedInstallerPath: true,
-          lastError: 'Downloaded update failed integrity verification.',
-        );
-        throw StateError('Downloaded update failed integrity verification.');
+      if (cleanupError != null) {
+        throw StateError('$failure; update cleanup failed: $cleanupError');
       }
+      if (cancelled) throw failure;
+      rethrow;
+    } finally {
+      client.close(force: true);
     }
-
-    await _saveDownloadedUpdate(update, file.path);
-    status.value = status.value.copyWith(
-      downloading: false,
-      installing: false,
-      downloadProgress: 1,
-      downloadedInstallerPath: file.path,
-      clearLastError: true,
-    );
-    return file.path;
   }
 
   Future<String?> getDownloadedInstallerPath(AppUpdateInfo update) async {
