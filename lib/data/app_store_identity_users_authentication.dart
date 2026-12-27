@@ -220,6 +220,12 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     final user = _activeUser;
     _clearSensitiveActionAuthorization();
     final authCache = AccountAuthCache.load();
+    await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+      AppStore._activeUserKey: '',
+      AppStore._rememberLoginKey: 'false',
+    });
+    _activeUser = null;
+    _rememberLogin = false;
     if (authCache != null) {
       try {
         await AccountAuthService().logout(
@@ -231,10 +237,6 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
       }
       await AccountAuthCache.clear();
     }
-    _activeUser = null;
-    _rememberLogin = false;
-    await LocalDatabaseService.setString(AppStore._activeUserKey, '');
-    await LocalDatabaseService.setString(AppStore._rememberLoginKey, 'false');
     unawaited(
       AppLogger.info(
         area: 'login',
@@ -298,11 +300,14 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
 
   Future<void> clearSessionUser() async {
     _clearSensitiveActionAuthorization();
+    await LocalDatabaseService.setScalarStringsAtomically(<String, String>{
+      AppStore._activeUserKey: '',
+      AppStore._currentRoleKey: 'admin',
+      AppStore._rememberLoginKey: 'false',
+    });
     _activeUser = null;
+    _currentRole = 'admin';
     _rememberLogin = false;
-    await LocalDatabaseService.setString(AppStore._activeUserKey, '');
-    await LocalDatabaseService.setString(AppStore._currentRoleKey, 'admin');
-    await LocalDatabaseService.setString(AppStore._rememberLoginKey, 'false');
     notifyListeners();
   }
 

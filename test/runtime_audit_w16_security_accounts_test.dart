@@ -141,6 +141,35 @@ void main() {
       expect(await store.security.login('owner', 'OwnerPass123'), isTrue);
     });
 
+    test('AUD-T01C-W16-SEC-003 failed logout keeps session and preferences', () async {
+      final database = SqliteMigrationManager.database!;
+      const trigger = 'w16_reject_logout_preferences';
+      final activeBefore = store.security.activeUser;
+      final activeValue = (await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'active_user_v1'",
+      ).getSingle()).data['value'];
+      final rememberValue = (await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'remember_login_v1'",
+      ).getSingle()).data['value'];
+      await database.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON settings
+        WHEN NEW.key = 'remember_login_v1'
+        BEGIN SELECT RAISE(ABORT, 'injected logout preference failure'); END
+      ''');
+      try {
+        await expectLater(store.security.logout(), throwsA(anything));
+      } finally {
+        await database.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+      expect(store.security.activeUser?.id, activeBefore?.id);
+      expect((await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'active_user_v1'",
+      ).getSingle()).data['value'], activeValue);
+      expect((await database.customSelect(
+        "SELECT value FROM settings WHERE key = 'remember_login_v1'",
+      ).getSingle()).data['value'], rememberValue);
+    });
+
     test('AUD-T01C-W16-SEC-004 invalid and duplicate user writes are rejected atomically', () async {
       // AUD-T01C-W16-SEC-004-INVALID: invalid/duplicate request makes no account rows.
       // AUD-T01C-W16-SEC-004-ATOMIC: both memory and SQLite remain unchanged.
