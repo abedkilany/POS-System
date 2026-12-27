@@ -1,6 +1,59 @@
 part of 'app_store.dart';
 
 extension _AppStoreSplitInventory on AppStore {
+  // Drafts have no stock, ledger or outbound-sync effects. Publish the cache
+  // only after the complete parent/line write succeeds.
+  Future<void> _persistInventoryCountDraft(
+    InventoryCountSession session, {
+    bool creating = false,
+  }) async {
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) {
+        throw StateError('Inventory count database is unavailable.');
+      }
+      await db.transaction(() async {
+        if (creating) {
+          final existing = await db.customSelect(
+            "SELECT id FROM inventory_counts WHERE status = 'open' AND deleted_at = '' LIMIT 1",
+          ).getSingleOrNull();
+          if (existing != null) {
+            throw StateError('There is already an open inventory count session.');
+          }
+        } else {
+          final persisted = await db.customSelect(
+            "SELECT status FROM inventory_counts WHERE id = ? AND deleted_at = '' LIMIT 1",
+            variables: <Variable<Object>>[Variable<String>(session.id)],
+          ).getSingleOrNull();
+          if (persisted == null || persisted.data['status'] != 'open') {
+            throw StateError('Only open inventory count sessions can be edited.');
+          }
+        }
+        await BusinessSqliteStore.upsertInventoryCountInTransaction(db, session);
+      });
+    } else {
+      final staged = List<InventoryCountSession>.from(_inventoryCounts);
+      final index = staged.indexWhere((item) => item.id == session.id);
+      if (creating) {
+        staged.add(session);
+      } else {
+        staged[index] = session;
+      }
+      await LocalDatabaseService.setString(
+        AppStore._inventoryCountsKey,
+        jsonEncode(staged.map((item) => item.toJson()).toList()),
+      );
+    }
+    final index = _inventoryCounts.indexWhere((item) => item.id == session.id);
+    if (index < 0) {
+      _inventoryCounts.add(session);
+    } else {
+      _inventoryCounts[index] = session;
+    }
+    _touchDataRevisions(inventoryCounts: true);
+    notifyListeners();
+  }
+
   double _stockAt(String productId, DateTime at) {
     final productIndex = _productIndexById[productId];
     var stock = productIndex == null ? 0.0 : _products[productIndex].stock;
@@ -17,7 +70,9 @@ extension _AppStoreSplitInventory on AppStore {
     String notes = '',
     String warehouseId = '',
     String warehouseName = '',
-  }) async {
+  }) => _serializeInventoryCountMutation(() async {
+    requirePermission(AppPermission.inventoryCountsManage);
+    await _ensureInventoryCountsLoaded();
     requirePermission(AppPermission.inventoryCountsManage);
     if (_activeInventoryCountSession != null) {
       throw StateError('There is already an open inventory count session.');
@@ -56,20 +111,18 @@ extension _AppStoreSplitInventory on AppStore {
       notes: notes.trim(),
       lines: lines,
     );
-    _inventoryCounts.add(session);
-    _rememberSqliteDirtyBusinessRow(
-        AppStore._inventoryCountsKey, session.toJson());
-    await _saveDirty(inventoryCounts: true);
-    notifyListeners();
+    await _persistInventoryCountDraft(session, creating: true);
     return session;
-  }
+  });
 
   Future<void> countInventoryLine({
     required String sessionId,
     required String productId,
     required double countedQty,
     String note = '',
-  }) async {
+  }) => _serializeInventoryCountMutation(() async {
+    requirePermission(AppPermission.inventoryCountsManage);
+    await _ensureInventoryCountsLoaded();
     requirePermission(AppPermission.inventoryCountsManage);
     if (countedQty < 0) {
       throw ArgumentError('Counted quantity cannot be negative.');
@@ -98,22 +151,17 @@ extension _AppStoreSplitInventory on AppStore {
       countedBy: _actorName(),
       note: note.trim(),
     );
-    _inventoryCounts[sessionIndex] = session.copyWith(
-      lines: lines,
-      updatedAt: now,
+    await _persistInventoryCountDraft(
+      session.copyWith(lines: lines, updatedAt: now),
     );
-    _rememberSqliteDirtyBusinessRow(
-      AppStore._inventoryCountsKey,
-      _inventoryCounts[sessionIndex].toJson(),
-    );
-    await _saveDirty(inventoryCounts: true);
-    notifyListeners();
-  }
+  });
 
   Future<void> resetInventoryCountLine({
     required String sessionId,
     required String productId,
-  }) async {
+  }) => _serializeInventoryCountMutation(() async {
+    requirePermission(AppPermission.inventoryCountsManage);
+    await _ensureInventoryCountsLoaded();
     requirePermission(AppPermission.inventoryCountsManage);
     final sessionIndex = _inventoryCounts.indexWhere(
       (session) => session.id == sessionId,
@@ -136,19 +184,14 @@ extension _AppStoreSplitInventory on AppStore {
     final now = DateTime.now();
     final lines = List<InventoryCountLine>.from(session.lines);
     lines[lineIndex] = lines[lineIndex].resetCount();
-    _inventoryCounts[sessionIndex] = session.copyWith(
-      lines: lines,
-      updatedAt: now,
+    await _persistInventoryCountDraft(
+      session.copyWith(lines: lines, updatedAt: now),
     );
-    _rememberSqliteDirtyBusinessRow(
-      AppStore._inventoryCountsKey,
-      _inventoryCounts[sessionIndex].toJson(),
-    );
-    await _saveDirty(inventoryCounts: true);
-    notifyListeners();
-  }
+  });
 
-  Future<void> approveInventoryCount(String sessionId) async {
+  Future<void> approveInventoryCount(String sessionId) => _serializeInventoryCountMutation(() async {
+    requirePermission(AppPermission.inventoryCountsManage);
+    await _ensureInventoryCountsLoaded();
     requirePermission(AppPermission.inventoryCountsManage);
     final sessionIndex = _inventoryCounts.indexWhere(
       (session) => session.id == sessionId,
@@ -669,5 +712,5 @@ extension _AppStoreSplitInventory on AppStore {
       sync: true,
     );
     notifyListeners();
-  }
+  });
 }

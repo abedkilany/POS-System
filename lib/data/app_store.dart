@@ -256,6 +256,18 @@ class AppStore extends ChangeNotifier
     implements BusinessSessionContext, ApplicationSession {
   static AppStoreTraceSink? _traceSink;
 
+  Future<void> _inventoryCountMutationTail = Future<void>.value();
+
+  Future<T> _serializeInventoryCountMutation<T>(Future<T> Function() action) {
+    final result = _inventoryCountMutationTail.then<T>((_) => action());
+    // A rejected operation must not poison the queue for subsequent attempts.
+    _inventoryCountMutationTail = result.then<void>(
+      (_) {},
+      onError: (Object error, StackTrace stack) {},
+    );
+    return result;
+  }
+
   /// Preferred typed domain boundaries for new callers.
   @override
   late final AppRuntimeDomainPort runtime = _AppRuntimeDomain(this);

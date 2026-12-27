@@ -4,7 +4,9 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
   Future<void> reverseInventoryCount(
     String sessionId, {
     String reason = '',
-  }) async {
+  }) => _serializeInventoryCountMutation(() async {
+    requirePermission(AppPermission.inventoryCountsManage);
+    await _ensureInventoryCountsLoaded();
     requirePermission(AppPermission.inventoryCountsManage);
     final sessionIndex = _inventoryCounts.indexWhere(
       (session) => session.id == sessionId,
@@ -220,9 +222,11 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
       AccountingService.notifyCommittedMutation();
     }
     notifyListeners();
-  }
+  });
 
-  Future<void> cancelInventoryCount(String sessionId) async {
+  Future<void> cancelInventoryCount(String sessionId) => _serializeInventoryCountMutation(() async {
+    requirePermission(AppPermission.inventoryCountsManage);
+    await _ensureInventoryCountsLoaded();
     requirePermission(AppPermission.inventoryCountsManage);
     final sessionIndex = _inventoryCounts.indexWhere(
       (session) => session.id == sessionId,
@@ -233,17 +237,10 @@ extension _AppStoreInventoryCountReversalBatches on AppStore {
     final session = _inventoryCounts[sessionIndex];
     if (!session.isOpen) return;
     final now = DateTime.now();
-    _inventoryCounts[sessionIndex] = session.copyWith(
-      status: 'cancelled',
-      updatedAt: now,
+    await _persistInventoryCountDraft(
+      session.copyWith(status: 'cancelled', updatedAt: now),
     );
-    _rememberSqliteDirtyBusinessRow(
-      AppStore._inventoryCountsKey,
-      _inventoryCounts[sessionIndex].toJson(),
-    );
-    await _saveDirty(inventoryCounts: true);
-    notifyListeners();
-  }
+  });
 
   Future<void> reviewAutoCorrection(
     String movementId, {
