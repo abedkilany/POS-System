@@ -716,3 +716,79 @@ R10 IDs 71–80 are source-traced and their evidence boundaries are documented a
 ## Resume point after batch 5
 
 R10 IDs 81–90 are source-traced; one local-only backup replay witness was added but not run. No requirement was accepted. Next R10 assignment is sequence 91. Continue in order; all execution remains `NOT_RUN`.
+
+## Batch 6 — IDs 91–100
+
+### 91. `AUX-025.invalid_boundary` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/core/sync_unified/unified_auto_sync_controller.dart`; selector/route: Direct Client tick gates (active transport, enabled, configured, role, running/disposed)
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `342a02312f9f46907564649cadb79000afb80d4e0d9d5966dae968ee24b5d09f`.
+- **Review note:** The source contains precondition returns, but current automatic Direct witnesses exercise bootstrap failure/retry, not each invalid setting/role boundary with independent durable queue/transport readback. No invalid-boundary outcome is claimed from source text alone.
+
+### 92. `AUX-025.physical_reads_writes` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_w1_auto_direct_sync_failure_atomicity_test.dart`; selector/route: automatic Direct ICE failure and local queue/product preimage readback
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; candidate source SHA-256 is recorded in the existing Batch 2 row for `AUX-025.failure_atomicity`.
+- **Review note:** Existing witness independently compares queue and product preimages after failure before peer push/ACK. This establishes a local no-mutation boundary for the tested bootstrap failure, not physical peer-side state after a real transport error. Keep PARTIAL.
+
+### 93. `AUX-025.retry_idempotency` — PARTIAL
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `test/runtime_audit_t01c_m03_w1_auto_direct_sync_concurrency_test.dart`; selector/route: automatic Direct ICE failure → second controller start retry
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; candidate SHA-256: `2a4f175a65bd43bd8573bdc398d7be37c49ce4b8a230834b08032bfd2adc2247`.
+- **Review note:** Candidate observes one failed bootstrap followed by a later second ICE request. It does not submit the same business command twice and read receiver-side deduplication/cardinality; automatic sync has no stable operation identity at this controller seam. Keep PARTIAL.
+
+### 94. `AUX-042.concurrency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/maintenance/diagnostics_page.dart`; selector/route: diagnostics Verify audit integrity button → `_verifyAuditIntegrity`
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `af6199d11627339a9c22085371d4f3ec2527942861665ae39ce364d237430165`.
+- **Review note:** No current witness overlaps two integrity-verification actions and asserts both outcomes against a stable audit-chain snapshot. The page has a concrete UI action but no dedicated injectable verifier seam; no concurrency result is evidenced.
+
+### 95. `AUX-042.failure_atomicity` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/maintenance/diagnostics_page.dart`; selector/route: audit integrity verification failure/result presentation
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `af6199d11627339a9c22085371d4f3ec2527942861665ae39ce364d237430165`.
+- **Review note:** No candidate injects a verification read/write fault and independently confirms the audit chain remains unchanged and usable. Existing source only shows result messaging and calls the logging integrity verifier; transaction/fault boundary is not observed. Keep MISSING; refer any source defect to central architecture.
+
+### 96. `SYS-002.sync` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/data/app_store_backup_recovery_import.dart`; selector/route: selected-section import completion → Settings Direct snapshot publication
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `8c4a34c0df3468bc8aa07a0b9a96faa2205a5bb82813fe461ef14f73e5438193`.
+- **Review note:** Import supports selected sections, and the Settings flow invokes a separate Direct publication helper after local import. No candidate observes a receiving Direct Client’s synchronized selected-section result; existing selected-import replay coverage reads only local SQLite. Cross-module sync remains unproven.
+
+### 97. `SYS-003.retry_idempotency` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/data/app_store_backup_recovery_merge.dart`; selector/route: merge backup contract versus selected-section import UI
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `5dc6caf3ecabec273574bd6def762d74e42b800d0dbc209860fb2f15beb1deeb`.
+- **Review note:** The requirement source itself notes that merge is not proven as a separate action and verified UI imports selected sections. No distinct merge UI/route exists in the cited evidence, so replay cardinality for a merge intent has no owning action to drive. Keep MISSING pending central scope/route clarification; do not reinterpret selected import as merge.
+
+### 98. `SYS-005.normal` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_backup.dart`; selector/route: Recover existing business data via Direct → `recoverStoreData`
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `4c1a36a9729f3410db2613dc079a3376ee13b51b2a10c7dabe3b8b2a049eb35c`.
+- **Review note:** Existing `test/runtime_audit_t01c_m03_w1_direct_recovery_retry_test.dart` covers repeat denied claims and unchanged local identity, not a successful recovery manifest/chunk transfer and restored business data. No live Direct service or receiving route was used; keep MISSING.
+
+### 99. `SYS-005.physical_reads_writes` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_backup.dart`; selector/route: Direct business-data recovery → independent persisted SQLite readback
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `4c1a36a9729f3410db2613dc079a3376ee13b51b2a10c7dabe3b8b2a049eb35c`.
+- **Review note:** The only current M03 recovery witness checks that a denied recovery claim leaves identity unchanged. It does not produce recovered business rows or independently query the post-recovery SQLite tables. Keep MISSING; no production/remote data was accessed.
+
+### 100. `SYS-005.restart` — MISSING
+
+- **Action:** `TRACE_EXACT_ROUTE_THEN_AUTHOR_WITNESS_OR_REFER_SPECIFIC_DEFECT`; execution `NOT_RUN`.
+- **Candidate/source:** `lib/features/settings/settings_page_backup.dart`; selector/route: successful Direct recovery → close/reopen durable store → verify recovered business data
+- **Source revision:** `ca70c8a96c23209604fcbdfbe91495d8e868286a`; current source SHA-256: `4c1a36a9729f3410db2613dc079a3376ee13b51b2a10c7dabe3b8b2a049eb35c`.
+- **Review note:** No successful recovery witness exists to reopen. The denied-claim test asserts no mutation in the same service instance, so it cannot establish recovered data persistence across restart. Keep MISSING; live Direct recovery is prohibited.
+
+## Resume point after batch 6
+
+R10 IDs 91–100 are traced; the remaining exact evidence gaps are listed per requirement above. No tests ran, no CI results were processed, and no central ledger or application source was edited. Next assignment is sequence 101.
