@@ -129,3 +129,15 @@ Rows 43–47 are documented; all remain `NOT_RUN`. No app code or central ledger
 | 52 | `EXP-015.failure_atomicity` | Delete/archive removes an unused category or marks a used category archived in memory, then saves categories and types separately. The route has no restoration on persistence failure, and the two keys can diverge. Refer specific failed-save rollback gap centrally; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | Batch 3 row 53 |
 
 Rows 48–52 are documented; all remain `NOT_RUN`. No app code or central ledger was changed. Next assigned ID: `EXP-015.retry_idempotency` (assignment row 53).
+
+## Sub-batch 10: assignment rows 53–57
+
+| Seq | Requirement | Reviewed candidate / result | Revision and SHA-256 | Next |
+| ---: | --- | --- | --- | --- |
+| 53 | `EXP-015.retry_idempotency` | Delete/archive applies once to the local category list; a repeated delete in the same dialog finds no active position and returns. Reopening reloads persisted catalog. However the two-key save can fail halfway, so replay may repair state but external persistence outcome is unproven. Keep PARTIAL; no retry witness was run. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | 54 |
+| 54 | `EXP-016.failure_atomicity` | Create expense type appends to the selected category's local list before `_saveCatalog`; categories/types are then persisted in separate awaited key writes. A failure can leave the type in memory or only one persisted key. Refer transaction/rollback gap centrally; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | 55 |
+| 55 | `EXP-017.failure_atomicity` | Edit expense type replaces the local list element and updates selected type before save. The save sequence can partially persist category/type JSON and has no prior-value restore. Refer rollback boundary centrally; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | 56 |
+| 56 | `EXP-018.concurrency` | Type management uses an in-memory per-dialog list, without shared catalog revision or compare-and-swap. Two expense dialogs can both edit the same category's types and the last whole-map save overwrites the other's changes. Refer lost-update prevention centrally; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | 57 |
+| 57 | `EXP-018.failure_atomicity` | Delete/archive type removes or marks the local type before the two-key save; no rollback exists on persistence failure. A later reload can therefore disagree with editor state or with the separately saved category key. Refer precise failed-save atomicity gap centrally; keep MISSING. | R10 source commit `ca70c8a96c23209604fcbdfbe91495d8e868286a`; source unchanged | Batch 3 row 58 |
+
+Rows 53–57 are documented; all remain `NOT_RUN`. No app code or central ledger was changed. Next assigned ID: `EXP-018.retry_idempotency` (assignment row 58).
