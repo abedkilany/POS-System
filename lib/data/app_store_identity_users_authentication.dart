@@ -347,11 +347,16 @@ extension _AppStoreIdentityUsersAuthentication on AppStore {
     );
     if (index < 0) return false;
     final current = _users[index];
-    _users[index] = current.copyWith(
+    final resetUser = current.copyWith(
       passwordHash: await _hashPasswordAsync(cleanPassword),
       updatedAt: DateTime.now(),
     );
-    await _saveRolesAndUsers();
+    final usersAfterReset = List<AppUser>.of(_users)..[index] = resetUser;
+    await LocalDatabaseService.setString(
+      AppStore._usersKey,
+      jsonEncode(usersAfterReset.map((user) => user.toJson()).toList()),
+    );
+    _users[index] = resetUser;
     notifyListeners();
     return true;
   }
