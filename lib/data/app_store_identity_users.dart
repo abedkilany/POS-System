@@ -75,11 +75,33 @@ Future<void> updateDeviceName(String deviceName) async {
     final normalized = _normalizedLocalIdentity(
       current.copyWith(deviceName: cleanName),
     );
-    _appIdentity = normalized;
+    if (LocalDatabaseService.isSqliteAuthoritative) {
+      final db = SqliteMigrationManager.database;
+      if (db == null) throw StateError('Identity database is unavailable.');
+      final persistedIdentity = Map<String, dynamic>.from(normalized.toJson())
+        ..remove('deviceToken')
+        ..remove('recoveryKey');
+      await _persistBusinessAndSync(
+        db,
+        entityType: 'app_identity',
+        entityId: _deviceId,
+        operation: 'update',
+        payload: normalized.toJson(),
+        writeBusiness: () => BusinessSqliteStore.saveKeyJson(
+          db,
+          AppStore._appIdentityKey,
+          jsonEncode(persistedIdentity),
+        ),
+      );
+      _appIdentity = normalized;
+      notifyListeners();
+      return;
+    }
     await LocalDatabaseService.setString(
       AppStore._appIdentityKey,
       jsonEncode(normalized.toJson()),
     );
+    _appIdentity = normalized;
     _recordSyncChange(
       entityType: 'app_identity',
       entityId: _deviceId,

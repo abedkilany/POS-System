@@ -249,6 +249,46 @@ void main() {
       );
     });
 
+    test('device name and sync event roll back together on event failure',
+        () async {
+      final db = SqliteMigrationManager.database!;
+      const trigger = 'audit_fail_device_name_outbox';
+      await store.sync.ensureLoaded();
+      final before = store.runtime.identity;
+      final beforeRaw = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).getSingle()).data['value'];
+      final beforeEvents = store.sync.changes
+          .where((change) => change.entityType == 'app_identity')
+          .length;
+      await db.customStatement('''
+        CREATE TRIGGER $trigger BEFORE INSERT ON sync_events
+        WHEN NEW.entity_type = 'app_identity'
+        BEGIN SELECT RAISE(ABORT, 'injected identity outbox failure'); END;
+      ''');
+
+      try {
+        await expectLater(
+          store.runtime.updateDeviceName('Uncommitted device name'),
+          throwsA(anything),
+        );
+      } finally {
+        await db.customStatement('DROP TRIGGER IF EXISTS $trigger');
+      }
+
+      final afterRaw = (await db.customSelect(
+        "SELECT value FROM settings WHERE key = 'app_identity_v1'",
+      ).getSingle()).data['value'];
+      expect(afterRaw, beforeRaw);
+      expect(store.runtime.identity.deviceName, before.deviceName);
+      expect(
+        store.sync.changes
+            .where((change) => change.entityType == 'app_identity')
+            .length,
+        beforeEvents,
+      );
+    });
+
     test('Google Drive scalar settings commit together on write failure',
         () async {
       final db = SqliteMigrationManager.database!;
