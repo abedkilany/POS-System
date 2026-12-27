@@ -54,3 +54,17 @@ R10 batch 1 sequences 1–10 have been reviewed and checkpointed. Next is sequen
 ## Resume point
 
 R10 batch 1 sequences 1–15 are now reviewed. Next is sequence 16, `SET-001.sync`. Existing candidate evidence cannot be promoted by this pass; all statuses remain unaccepted and `NOT_RUN`.
+
+## R10 batch 1 — sequences 16–20
+
+| Seq | Requirement | Candidate evidence reviewed | What it supports | Remaining boundary / next action |
+|---:|---|---|---|---|
+| 16 | `SET-001.sync` | `test/runtime_audit_w14_store_currency_test.dart`, revision `dc015c3112b3f4bc8c9a7420fe483de9cec566f9`, SHA-256 `608715e4badae6f405aac4238ddff834d1f02e1c785ff622d7d23d9d8482539f`, selector `AUD-T01C-W14-SET-001-RI-01 ... replaying setup identity keeps the same effective identity` | Repeated setup identity leaves one effective identity after reload and does not emit a duplicate local identity event. | It does not inspect the transport/device-state projection expected by the indexed sync basis. Keep partial; continue with exact persisted SyncDeviceStateStore and consumer assertions if feasible. |
+| 17 | `SET-004.concurrency` | Same pinned W14 file/revision/hash, selector `concurrent edits preserve one complete profile snapshot` | Two overlapping profile writes are followed by a reload; the durable winner has a coherent legal-name/logo/branch/rate/numbering/currency field set. | It checks correlated snapshots but does not exercise the SettingsPage action itself or every indexed concurrent edit. Retain scoped partial evidence. |
+| 18 | `SET-005.invalid_boundary` | `test/runtime_audit_t01c_m02_w3_currency_decimal_ui_boundary_test.dart`, revision `30bd0f0a458b85f81bc51f0440453a463ea643f2`, SHA-256 `056aa2c7054f2c8a24bef7c528fe4f7c17a1a0435bdd84d1144f2f4aa2c7e1df`, selector `AUD-T01C-M02-W3-SET-005-I-02 currency decimal range is clamped through settings UI and persisted` | The UI clamps currency decimal counts 7 and 8 to 6 and reads the KWD profile row from SQLite. | The requirement description is “Edit organization branding”; this witness tests currency decimal range. The semantic mismatch means it cannot support this axis. Leave open and continue. |
+| 19 | `SET-007.concurrency` | Pinned W14 file/revision/hash and shared selector `concurrent edits preserve one complete profile snapshot` | The candidate includes an exchange-rate edit in one concurrent profile value and confirms the surviving rate after reload when that value wins. | It does not guarantee that the exchange-rate branch wins, nor compare event/outbox cardinality or all final projections. Keep scoped/partial. |
+| 20 | `SET-008.concurrency` | Same pinned W14 file/revision/hash and shared selector. | The candidate includes document numbering in one concurrent profile value and confirms the prefix after reload when that value wins. | It does not guarantee that branch wins or independently inspect each persisted mirror/outbox effect. Keep scoped/partial. |
+
+## Batch 1 complete
+
+R10 batch 1 sequences 1–20 are reviewed and the row-level checkpoint is complete. No row is accepted here. Next is batch 2 sequence 21, `SET-008.cross_module`. Continue assignment order.
