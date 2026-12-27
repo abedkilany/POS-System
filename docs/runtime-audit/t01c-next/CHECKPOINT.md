@@ -34,6 +34,13 @@
 - The database page leaves `app_identity_v1` on the legacy path because secure identity writes cross the SQLite transaction boundary. SYS-012/039 remain open pending review of all supported key classes.
 - ACC-011/015/021/022 share a decision blocker: `OWNER_DECISIONS.md` OD-021 still says same-company sync scope needs an owner decision, while R10 routing labels those rows implementation defects and describes the scope as authorized. D01–D09 does not resolve this sync scope. No payload scope was changed; the register records the exact mismatch. Continue to SYS-005.failure_atomicity.
 
+## Central repair continuation — AUX-004 tombstone cleanup
+
+- Commit `34af09d1` (`[skip ci] Make tombstone cleanup durable and atomic`) stages eligible collections, persists changed business values and sync state in one SQLite transaction, then publishes the collections and rebuilds indexes. Concurrent cleanup calls serialize; after a failed first attempt, a waiting caller makes its own retry.
+- Test `test/runtime_audit_t01c_m03_w2_soft_deleted_cleanup_test.dart` (all `NOT_RUN`) covers durable removal and retention, injected persistence failure with runtime/durable preimage preservation and retry, same-file reopen, and overlapping cleanup. No tests or analyzer were run.
+- SHA-256: source `c29934c313e7a63ca48bd682fe7fc77a6cfd718e398da77293022ba9ef6ed075`; test `34335dd0824f0b59be419ed557d8bf0dc21e92fe50d71aa8a640071ad330fae3`.
+- `CENTRAL_DEFECT_REMEDIATION_R1.csv` maps AUX-004.physical_reads_writes, AUX-004.failure_atomicity, and AUX-004.restart to this commit. The rows remain open for independent review; the witnesses are `NOT_RUN`. Continue to SYS-005.failure_atomicity.
+
 ## Historical material (not the current counters)
 
 # نقطة استئناف T01c والمراجعة المعمارية
